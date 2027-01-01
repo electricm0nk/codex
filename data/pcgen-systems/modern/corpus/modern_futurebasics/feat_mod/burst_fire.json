@@ -1,0 +1,32 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "data": {
+    "key": "Burst Fire",
+    "name": "Burst Fire",
+    "description": null,
+    "mod_of": {
+      "kind": "feat",
+      "key": "Burst Fire",
+      "category": "FEAT"
+    },
+    "raw_tokens": [
+      {
+        "key": "TYPE",
+        "value": "Dreadnought"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "modern/wizards_of_the_coast/msrd/future/future_basics/futurebasics_feats_mod.lst",
+    "sha256": "d3eb4a70f310bc8a1acc923ff69e7e2f9c976838a11a57319a64b257f2516e1c",
+    "line": 21,
+    "record_key": "CATEGORY=FEAT|Burst Fire.MOD"
+  },
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

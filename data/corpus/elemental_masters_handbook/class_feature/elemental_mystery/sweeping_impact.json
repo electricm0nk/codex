@@ -1,0 +1,49 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T06:47:31Z",
+  "data": {
+    "key": "Elemental Mystery ~ Sweeping Impact",
+    "name": "Sweeping Impact",
+    "class": "Oracle",
+    "description": "You can shake the earth and buffet foes with the roaring force of wind you draw from the Elemental Plane of Air. When performing a bull rush as part of a charge, if you push the target at least 5 feet, you can attempt a trip combat maneuver against that creature as a free action. You are not tripped if you fail this check by 10 or more. At 7th level, you can bull rush or trip creatures two size categories larger than you; for every 4 levels you gain beyond 7th, you can bull rush or trip creatures an additional size category larger.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Elemental Mystery ~ Sweeping Impact"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "OracleClassFeatures.SpecialQuality.OracleRevelation.ElementalRevelation.Extraordinary"
+      },
+      {
+        "key": "DESC",
+        "value": "You can shake the earth and buffet foes with the roaring force of wind you draw from the Elemental Plane of Air. When performing a bull rush as part of a charge, if you push the target at least 5 feet, you can attempt a trip combat maneuver against that creature as a free action. You are not tripped if you fail this check by 10 or more. At 7th level, you can bull rush or trip creatures two size categories larger than you; for every 4 levels you gain beyond 7th, you can bull rush or trip creatures an additional size category larger."
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.29"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/elemental_masters_handbook/emh_abilities_class.lst",
+    "sha256": "ba9afb047cece05f5a5c4e31b6173fdd3593f563fd2f5d315fccde12f8a99b05",
+    "line": 181,
+    "record_key": "Elemental Mystery ~ Sweeping Impact"
+  },
+  "wiring_class": "ambiguous",
+  "wiring_class_signals": [
+    "ambiguous:prose_scaling_phrase",
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

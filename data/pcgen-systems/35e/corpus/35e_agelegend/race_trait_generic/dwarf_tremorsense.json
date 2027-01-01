@@ -1,0 +1,74 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:38:50Z",
+  "data": {
+    "key": "Dwarf Tremorsense",
+    "name": "Dwarf Tremorsense",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "DwarfRacialTransformation"
+      },
+      {
+        "key": "VISIBLE",
+        "value": "DISPLAY"
+      },
+      {
+        "key": "DEFINE",
+        "value": "DwarfTremorsense|0"
+      },
+      {
+        "key": "STACK",
+        "value": "YES"
+      },
+      {
+        "key": "MULT",
+        "value": "YES"
+      },
+      {
+        "key": "CHOOSE",
+        "value": "NOCHOICE"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|DwarfTremorsense|5"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|DwarfTremorsense|10|TYPE=Base"
+      },
+      {
+        "key": "BONUS",
+        "value": "VISION|Tremorsense|DwarfTremorsense"
+      },
+      {
+        "key": "VISION",
+        "value": "Tremorsense"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.7"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/fantasy_flight_games/dawn_forge/age_of_legend/agelegend_abilities_racial.lst",
+    "sha256": "7c322833f6a2fa525d82ca571ec9de511e5fbce5f5ba54ffb7582d2ec50e2d1a",
+    "line": 185,
+    "record_key": "Dwarf Tremorsense"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

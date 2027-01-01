@@ -1,0 +1,110 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:28:22Z",
+  "data": {
+    "key": "Decapussywhipper",
+    "name": "Decapussywhipper",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "HD",
+        "value": "8"
+      },
+      {
+        "key": "TYPE",
+        "value": "Monster"
+      },
+      {
+        "key": "MAXLEVEL",
+        "value": "NOLIMIT"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "Improving_Monsters"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Aberration Traits|PREVAREQ:NoTypeTraits,0"
+      },
+      {
+        "key": "BONUS",
+        "value": "COMBAT|BASEAB|((classlevel(\"APPLIEDAS=NONEPIC\")*3)/4)+1|TYPE=Base.REPLACE"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|BASE.Will|classlevel(\"APPLIEDAS=NONEPIC\")/2+2"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|BASE.Fortitude,BASE.Reflex|classlevel(\"APPLIEDAS=NONEPIC\")/3"
+      }
+    ],
+    "class_lines": [
+      {
+        "line": 40,
+        "head": "CLASS:Decapussywhipper",
+        "raw_tokens": [
+          {
+            "key": "PRERACETYPE",
+            "value": "Aberration"
+          }
+        ]
+      },
+      {
+        "line": 42,
+        "head": "CLASS:Decapussywhipper",
+        "raw_tokens": [
+          {
+            "key": "STARTSKILLPTS",
+            "value": "2"
+          },
+          {
+            "key": "MODTOSKILLS",
+            "value": "YES"
+          }
+        ]
+      },
+      {
+        "line": 43,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "PCLEVEL|Sorcerer|1"
+          },
+          {
+            "key": "ADD",
+            "value": "SPELLCASTER|Sorcerer"
+          }
+        ]
+      },
+      {
+        "line": 44,
+        "head": "2:REPEATLEVEL:1|MAX=10",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "PCLEVEL|Sorcerer|1"
+          }
+        ]
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/skirmisher_publishing/nuisances/nuisances_class.lst",
+    "sha256": "c8f47a54eadbb0c1923cdbdc8282c958d4c8f9e9faa0b6f1d45737a1bd4cadc9",
+    "line": 38,
+    "record_key": "Decapussywhipper"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

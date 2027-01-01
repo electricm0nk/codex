@@ -1,0 +1,27 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T06:45:11Z",
+  "data": {
+    "key": "Umbral Infusion (Mass)",
+    "school": "Necromancy",
+    "level": 8,
+    "description": "You infuse the target mindless undead creatures with power drawn from the Shadow Plane, immediately granting them the advanced creature simple template. The undead creatures' destructive instincts take hold for the duration of this spell, and any attempts to control or command the undead creatures have a 50%% chance of failing; if uncontrolled, the undead creatures attack any living creatures they see. This spell has no effect on undead creatures that already have the advanced creature template."
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/blood_of_shadows/bos_spells.lst",
+    "sha256": "b67055b690af7489af658dd3756377529b7311e3915432cfc3e856af6bfc85b3",
+    "line": 32,
+    "record_key": "Umbral Infusion (Mass)"
+  },
+  "wiring_class": "derived",
+  "wiring_class_signals": [
+    "derived:prose_expr",
+    "derived:range_keyword"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

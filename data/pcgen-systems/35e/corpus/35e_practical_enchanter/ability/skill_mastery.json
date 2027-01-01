@@ -1,0 +1,72 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:22:50Z",
+  "data": {
+    "key": "Skill Mastery ~ At Will",
+    "name": "Skill Mastery",
+    "description": "+5 to selected skills",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Skill Mastery ~ At Will"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "TalentVirtualGoldChoice.EclipseAbilityOutput"
+      },
+      {
+        "key": "DESC",
+        "value": "+5 to selected skills"
+      },
+      {
+        "key": "STACK",
+        "value": "NO"
+      },
+      {
+        "key": "MULT",
+        "value": "YES"
+      },
+      {
+        "key": "CHOOSE",
+        "value": "SKILL|RANKS=1|USEUNTRAINED"
+      },
+      {
+        "key": "SELECT",
+        "value": "1"
+      },
+      {
+        "key": "BONUS",
+        "value": "SKILL|%LIST|5"
+      },
+      {
+        "key": "COST",
+        "value": "2000"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.179"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/distant_horizons_games/the_practical_enchanter/practical_enchanter_abilities_talents.lst",
+    "sha256": "2bbedce86ca3f5f74a5c028ca088faba1e53db399343dc58d35dc8f2441dbda0",
+    "line": 70,
+    "record_key": "Skill Mastery ~ At Will"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

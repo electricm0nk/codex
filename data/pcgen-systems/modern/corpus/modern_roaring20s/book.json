@@ -1,0 +1,146 @@
+{
+  "campaign": "RPGObjects - Timeline - The Roaring 20s",
+  "files": {
+    "listed_but_absent": [],
+    "listed_from_other_books": [],
+    "not_enumerated": [
+      "roaring20s_ability_categories.lst",
+      "roaring20s_weaponprof.lst"
+    ],
+    "not_ingested": {
+      "modern/rpg_objects/timeline/roaring20s_ability_categories.lst": {
+        "rows": 5,
+        "tag": "ABILITYCATEGORY"
+      },
+      "modern/rpg_objects/timeline/roaring20s_weaponprof.lst": {
+        "rows": 10,
+        "tag": "WEAPONPROF"
+      }
+    },
+    "options_on_files_of_other_books": [],
+    "own": [
+      "modern/rpg_objects/timeline/roaring20s_abilities_occupations.lst",
+      "modern/rpg_objects/timeline/roaring20s_ability_categories.lst",
+      "modern/rpg_objects/timeline/roaring20s_class.lst",
+      "modern/rpg_objects/timeline/roaring20s_equipment.lst",
+      "modern/rpg_objects/timeline/roaring20s_feats.lst",
+      "modern/rpg_objects/timeline/roaring20s_feats_hidden.lst",
+      "modern/rpg_objects/timeline/roaring20s_feats_mod.lst",
+      "modern/rpg_objects/timeline/roaring20s_weaponprof.lst"
+    ],
+    "read_as_windows_1252": []
+  },
+  "game_mode": "Modern",
+  "generated_by": "scripts/book_lane.py",
+  "id": "modern_roaring20s",
+  "kinds": {
+    "ability": {
+      "excluded": {},
+      "held": 3,
+      "pcgen": 3
+    },
+    "class": {
+      "excluded": {},
+      "held": 5,
+      "pcgen": 5
+    },
+    "equipment": {
+      "excluded": {},
+      "held": 19,
+      "pcgen": 19
+    },
+    "feat": {
+      "excluded": {},
+      "held": 17,
+      "pcgen": 17
+    }
+  },
+  "license": {
+    "copyright_lines": 5,
+    "islicensed": null,
+    "isogl": true,
+    "license_lines": 0,
+    "license_lines_claiming_names": [],
+    "pi_names": 0,
+    "pi_review": "not needed",
+    "records_processed": 150,
+    "records_redacted": 0,
+    "third_party_copyright_lines": []
+  },
+  "needs": [],
+  "oracle_sha": "7f818006e371188e5717fd18d74d18a420747fc6",
+  "pcgen_path": "modern/rpg_objects/timeline/roaring20s.pcc",
+  "rows": {
+    "mod_rows_as_records": 106,
+    "mod_rows_merged": 2,
+    "mod_rows_not_merged": [],
+    "not_units": {
+      "class level or SUBCLASS line (in its class record: data.class_lines)": [
+        "roaring20s_class.lst:10",
+        "roaring20s_class.lst:11",
+        "roaring20s_class.lst:12",
+        "roaring20s_class.lst:13",
+        "roaring20s_class.lst:14",
+        "roaring20s_class.lst:15",
+        "roaring20s_class.lst:16",
+        "roaring20s_class.lst:17",
+        "roaring20s_class.lst:25",
+        "roaring20s_class.lst:26",
+        "roaring20s_class.lst:27",
+        "roaring20s_class.lst:28",
+        "roaring20s_class.lst:36",
+        "roaring20s_class.lst:37",
+        "roaring20s_class.lst:38",
+        "roaring20s_class.lst:39",
+        "roaring20s_class.lst:40",
+        "roaring20s_class.lst:41",
+        "roaring20s_class.lst:49",
+        "roaring20s_class.lst:50",
+        "roaring20s_class.lst:51",
+        "roaring20s_class.lst:52",
+        "roaring20s_class.lst:53",
+        "roaring20s_class.lst:54",
+        "roaring20s_class.lst:55",
+        "roaring20s_class.lst:63",
+        "roaring20s_class.lst:64",
+        "roaring20s_class.lst:65",
+        "roaring20s_class.lst:66",
+        "roaring20s_class.lst:67",
+        "roaring20s_class.lst:68"
+      ],
+      "further CLASS: line of the class above (in its class record: data.class_lines)": [
+        "roaring20s_class.lst:22",
+        "roaring20s_class.lst:24",
+        "roaring20s_class.lst:33",
+        "roaring20s_class.lst:35",
+        "roaring20s_class.lst:46",
+        "roaring20s_class.lst:48",
+        "roaring20s_class.lst:60",
+        "roaring20s_class.lst:62",
+        "roaring20s_class.lst:7",
+        "roaring20s_class.lst:9"
+      ]
+    },
+    "pcc_rule_lines": [],
+    "source_rows": 193
+  },
+  "schema_version": 1,
+  "system": "modern",
+  "todo": [
+    {
+      "command": "grep -c -v -E '^(#|[[:space:]]*$|SOURCE[A-Z]*:)' \"$PCGEN_CORPUS_ROOT/modern/rpg_objects/timeline/roaring20s_ability_categories.lst\"",
+      "what": "5 row(s) of 1 ABILITYCATEGORY file(s) not ingested: no record shape for the kind (book.json files.not_ingested)",
+      "where": "modern/rpg_objects/timeline/roaring20s_ability_categories.lst"
+    },
+    {
+      "command": "grep -c -v -E '^(#|[[:space:]]*$|SOURCE[A-Z]*:)' \"$PCGEN_CORPUS_ROOT/modern/rpg_objects/timeline/roaring20s_weaponprof.lst\"",
+      "what": "10 row(s) of 1 WEAPONPROF file(s) not ingested: no record shape for the kind (book.json files.not_ingested)",
+      "where": "modern/rpg_objects/timeline/roaring20s_weaponprof.lst"
+    },
+    {
+      "command": "find data/pcgen-systems/modern/corpus/modern_roaring20s -path '*_mod/*.json' | wc -l",
+      "what": "106 .MOD row(s) of another book's records held as <kind>_mod/ records of this book, not merged into the record they change (book.json rows.mod_rows_as_records)",
+      "where": "roaring20s_abilities_occupations.lst"
+    }
+  ]
+}

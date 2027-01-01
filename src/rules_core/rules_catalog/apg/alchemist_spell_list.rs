@@ -22,8 +22,9 @@ mod tests {
     use super::{alchemist_spell_level, ALCHEMIST_SPELL_LIST};
 
     #[test]
-    fn contains_exactly_147_records_matching_the_raw_corpus_token_count() {
-        assert_eq!(ALCHEMIST_SPELL_LIST.len(), 147);
+    fn contains_the_records_of_every_held_book() {
+        // STC-47 E4.1: the list carries every held book's rows (class/spell census), not only CRB/APG/ACG.
+        assert_eq!(ALCHEMIST_SPELL_LIST.len(), 279);
     }
 
     #[test]
@@ -32,7 +33,7 @@ mod tests {
         for (_, level) in &*ALCHEMIST_SPELL_LIST {
             counts[*level as usize] += 1;
         }
-        assert_eq!(counts, [0, 28, 36, 29, 23, 15, 16]);
+        assert_eq!(counts, [0, 48, 71, 57, 43, 35, 25]);
     }
 
     #[test]

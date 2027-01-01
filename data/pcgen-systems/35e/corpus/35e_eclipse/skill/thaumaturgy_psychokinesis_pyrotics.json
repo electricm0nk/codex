@@ -1,0 +1,48 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:22:14Z",
+  "data": {
+    "key": "Thaumaturgy (Psychokinesis ~ Pyrotics)",
+    "name": "Thaumaturgy (Psychokinesis ~ Pyrotics)",
+    "raw_tokens": [
+      {
+        "key": "SORTKEY",
+        "value": "z_t"
+      },
+      {
+        "key": "USEUNTRAINED",
+        "value": "NO"
+      },
+      {
+        "key": "ACHECK",
+        "value": "YES"
+      },
+      {
+        "key": "TYPE",
+        "value": "AdeptChoice.Thaumaturgy.ThaumaturgyPsychokinesis.NormalSkill.OccultSkill"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.104"
+      }
+    ],
+    "description": null
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/distant_horizons_games/eclipse_d20_classless/eclipse_skills.lst",
+    "sha256": "ed4096f6b34752f9dda099425ebbe2bc09d51fbe948150dcee9b6ba97c6a2483",
+    "line": 106,
+    "record_key": "Thaumaturgy (Psychokinesis ~ Pyrotics)"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:simple_filename_kind_ingest"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

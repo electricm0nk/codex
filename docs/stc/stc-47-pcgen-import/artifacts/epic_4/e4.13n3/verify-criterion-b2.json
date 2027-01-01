@@ -1,0 +1,29 @@
+{
+  "card": "E4.13n3",
+  "lens": "criterion",
+  "stage": "refute-criterion",
+  "read_at": {"origin/tranche-47": "f875878fd86d99955ab0a6dfe3779c8691cf1510", "origin/stc47/e4.13n3": "be2582a62b937b84d6d3ba3829b94f72dc2af86e"},
+  "refuted": true,
+  "points": [
+    {
+      "claim": "Acceptance: 'the sheet and the print show the whole name, wrapped (a test each)' holds for the population.",
+      "evidence": "The population is 2 rows of ONE Starfinder build (sf_mechanic, receipt 'Comparison'). Both tests prove the Pathfinder twins only: GearDetail.test.ts renders GearPanels (the PF CharacterSheet Gear tab); custom_item_long_name_prints_whole_and_wrapped prints the PF sheet of a seeded PF character. A Starfinder character opens StarfinderCharacterSheet (CharacterHubPage.tsx:243), which has no gear or custom-item list (its only gear mention is the 'Feats, spells and gear' dialog button), and print/layout/sf1e.rs has no Gear or Custom block. So the player of the one build that carries the population sees the whole name on neither the sheet nor the print. The receipt discloses both gaps under 'Does not cover' but files no card ('Discovered cards: none filed'); AGENTS.md: a value is not wired until it moves on the twin the player reads. The import half (map.rs MAX_NAME 400, the 2 rows gone from the lists) is real and verified.",
+      "command": "git grep -n 'custom\\|Gear' origin/tranche-47 -- apps/desktop/src/characterHub/StarfinderCharacterSheet.tsx apps/desktop/src-tauri/src/print/layout/sf1e.rs ; git grep -n StarfinderCharacterSheet origin/tranche-47 -- apps/desktop/src/characterHub/CharacterHubPage.tsx"
+    },
+    {
+      "claim": "Receipt (B2): '`git cherry -v origin/tranche-47 origin/stc47/e4.13n3` prints 5 lines, all `-`'.",
+      "evidence": "Run now, it prints 6 lines, all '+': after the merge f453f9d922 the merge-base is 94396f2d42, so the rebased copies on tranche-47 are no longer on the upstream side of the comparison. The '5 lines, all -' result only reproduces against the pre-merge head (git cherry -v origin/tranche-47 62b14a9ffa). The B2 scout itself recorded '+' for the same command. The figure does not re-derive from the command written next to it; the substantive fact (the 5 commits' content is on tranche-47) holds: git diff 94396f2d42 f453f9d922 is empty.",
+      "command": "git cherry -v origin/tranche-47 origin/stc47/e4.13n3 ; git cherry -v origin/tranche-47 62b14a9ffa ; git diff --stat 94396f2d42 f453f9d922"
+    }
+  ],
+  "checked_and_held": [
+    "Population 0: difference-table.tsv, differences-import.tsv, differences-sheet.tsv at origin/tranche-47 hold 0 rows of custom-name-cut-at-120-characters (awk count, 0 each).",
+    "Old RED moved because of this card's own B1 fold 7ada95960a (10394 -> 10392; parent count 10394), not E4.13a's 8f9494ea6a: git log -S custom-name-cut-at-120-characters over table + mechanisms.tsv prints only 7ada95960a and f1332c09f4.",
+    "difference-count.txt = 10392 at both heads; check_difference_table.py over a git-archive of origin/tranche-47 -> '10392 rows, 70 mechanisms, 21 cards: OK'; list lines 1534 + 8860 non-empty (2 headers) = 10394.",
+    "MAX_NAME = 400 in map.rs:179, character_custom.rs:48, customModel.ts:148, fixtures_tests.rs:234 (<= 400).",
+    "RED reproduced in B1 log red-map.log (custom_record_keeps_a_150_character_name_whole FAILED); GREEN in B2 accept-lib.log line 30 'ok', '19 passed'.",
+    "B2 logs: lib 19 passed, root parity 7 passed, desktop 14 passed incl. custom_item_long_name_prints_whole_and_wrapped, npm 231/231; all ran while lane HEAD was f453f9d922 (reflog 09:38:42 to 10:25:33, log mtimes 09:44-10:24).",
+    "Lead's RED (merge-base --is-ancestor) still exits 1: expected until the fold merges be2582a62b; kanban row still 'todo' (fold/close not run) - not counted as a defect of this stage."
+  ],
+  "not_checked": "No cargo or npm run by this refuter (read-only stage); the wrap on a laid-out screen; the 38 local samples and the operator file."
+}

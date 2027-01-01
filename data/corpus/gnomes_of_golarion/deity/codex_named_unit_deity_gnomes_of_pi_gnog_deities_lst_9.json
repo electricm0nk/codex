@@ -1,0 +1,58 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T01:04:19Z",
+  "data": {
+    "key": "Codex-Named Unit (deity_gnomes_of_pi_gnog_deities_lst_9)",
+    "name": "Codex-Named Unit (deity_gnomes_of_pi_gnog_deities_lst_9)",
+    "raw_tokens": [
+      {
+        "key": "NAMEISPI",
+        "value": "YES"
+      },
+      {
+        "key": "DOMAINS",
+        "value": "Artifice,Earth,Fire,Knowledge|PREALIGN:TN,NG,CN,NE,LN"
+      },
+      {
+        "key": "DESC",
+        "value": "Goddess of invention, clockwork"
+      },
+      {
+        "key": "FACTSET",
+        "value": "Pantheon|Pathfinder Chronicles"
+      },
+      {
+        "key": "DEITYWEAP",
+        "value": "Hammer (Light)"
+      },
+      {
+        "key": "ALIGN",
+        "value": "TN"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.24"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/gnomes_of_golarion/gnog_deities.lst",
+    "sha256": "f0f3b91bb68cf0ad767a307560d35cec3ca1305b5d4ab6b9951445aae2446f7a",
+    "line": 9,
+    "record_key": "Codex-Named Unit (deity_gnomes_of_pi_gnog_deities_lst_9)"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "PI-REDACTED",
+  "pi_field": "name",
+  "pi_marker": "redacted",
+  "codex_generated_name": true,
+  "rename": {
+    "reason": "name_pi_blocked",
+    "coordinate": "gnomes_of_golarion:gnog_deities.lst:9"
+  }
+}

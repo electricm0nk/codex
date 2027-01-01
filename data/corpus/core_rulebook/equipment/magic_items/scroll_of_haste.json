@@ -5,7 +5,7 @@
     "cost_gp": 375.0,
     "description": "One creature/level moves faster, +1 on attack rolls, AC, and Reflex saves.",
     "key": "Scroll of Haste",
-    "name": "Scroll",
+    "name": "Scroll of Haste",
     "raw_bonus_chains": [],
     "raw_tokens": [
       {

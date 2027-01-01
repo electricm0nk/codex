@@ -1,0 +1,31 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T03:04:07Z",
+  "data": {
+    "key": "Linnorm Vengeance",
+    "category": "Combat",
+    "name": "Linnorm Vengeance",
+    "description": "Your rigorous training allows you to redirect some of the energy from blows you take, turning your enemies' strength against them. Even death can't stop you from having your revenge. While you're using the Linnorm Style feat and an enemy hits you with a melee attack, you gain a +2 bonus on unarmed strike attack rolls you make against that creature until the beginning of that creature's next turn. If a creature's melee attack would normally miss you, you can allow it to hit you to gain this bonus; the attack deals the minimum amount of damage (as though the attacker had rolled a natural 1 on each damage die). Furthermore, if a melee attack deals enough damage to knock you unconscious or kill you, you can make a single retaliatory unarmed strike attack against that opponent as a free action before you drop unconscious or die. If you do so, when you are restored to consciousness or to life, you are stunned for 1 round.",
+    "prerequisites": [
+      "PREABILITY:2,CATEGORY=FEAT,Improved Unarmed Strike,Linnorm Style",
+      "PREMULT:1,[PRETOTALAB:6],[PRECLASS:1,Monk=6]",
+      "PRETEXT:Wis 13, Improved Unarmed Strike, Linnorm Style, base attack bonus +6 or monk level 6th.",
+      "PREVARGTEQ:PreStatScore_WIS,13"
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/legacy_of_dragons/lod_feats.lst",
+    "sha256": "fa75872701a7bce55e74407b9bca5440cf8e426e07a22ae35b20a1f86f690a30",
+    "line": 16,
+    "record_key": "Linnorm Vengeance"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

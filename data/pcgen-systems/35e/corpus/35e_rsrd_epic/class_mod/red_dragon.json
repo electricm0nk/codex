@@ -1,0 +1,115 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "data": {
+    "key": "Red Dragon",
+    "name": "Red Dragon",
+    "description": null,
+    "mod_of": {
+      "kind": "class",
+      "key": "Red Dragon",
+      "category": null
+    },
+    "raw_tokens": [],
+    "class_lines": [
+      {
+        "line": 110,
+        "head": "43",
+        "raw_tokens": [
+          {
+            "key": "DR",
+            "value": "15/Epic"
+          }
+        ]
+      },
+      {
+        "line": 112,
+        "head": "43:REPEATLEVEL:3",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "VAR|DragonAge|1"
+          }
+        ]
+      },
+      {
+        "line": 113,
+        "head": "43:REPEATLEVEL:3",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "MISC|CR|2"
+          },
+          {
+            "key": "BONUS",
+            "value": "MISC|SR|2"
+          }
+        ]
+      },
+      {
+        "line": 114,
+        "head": "43:REPEATLEVEL:3",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "STAT|STR|2|TYPE=Racial.STACK"
+          },
+          {
+            "key": "BONUS",
+            "value": "STAT|CON|2|TYPE=Racial.STACK"
+          }
+        ]
+      },
+      {
+        "line": 116,
+        "head": "46:REPEATLEVEL:6",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "STAT|INT|2|TYPE=Racial.STACK"
+          },
+          {
+            "key": "BONUS",
+            "value": "STAT|WIS|2|TYPE=Racial.STACK"
+          },
+          {
+            "key": "BONUS",
+            "value": "STAT|CHA|2|TYPE=Racial.STACK"
+          }
+        ]
+      },
+      {
+        "line": 118,
+        "head": "46:REPEATLEVEL:9",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "ABILITYPOOL|Improved Spell Capacity|1"
+          }
+        ]
+      },
+      {
+        "line": 119,
+        "head": "51:REPEATLEVEL:9",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "ABILITYPOOL|Improved Spell Capacity|1"
+          }
+        ]
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/wizards_of_the_coast/rsrd/epic/rsrd_classes_monsters_dragons_epic.lst",
+    "sha256": "5340ec641f165fb0b9352922c43fade54579f94a59946d096d8029a3d057d66f",
+    "line": 109,
+    "record_key": "CLASS:Red Dragon.MOD"
+  },
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

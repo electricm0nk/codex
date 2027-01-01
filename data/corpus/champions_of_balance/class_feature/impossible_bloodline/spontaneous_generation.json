@@ -1,0 +1,100 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T06:47:31Z",
+  "data": {
+    "key": "Impossible Bloodline ~ Spontaneous Generation",
+    "name": "Spontaneous Generation",
+    "class": "Sorcerer",
+    "description": "You gain Craft Wondrous Item as a bonus feat. In addition, when you craft a magic item (except a potion, a spell-trigger item, or a spell-completion item), you may ignore",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Impossible Bloodline ~ Spontaneous Generation"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Class Feature.Sorcerer Class Feature.Impossible Bloodline ~ Power LVL 03.Sorcerer Bloodline Power.SpecialQuality.Special Quality"
+      },
+      {
+        "key": "PREABILITY",
+        "value": "1,CATEGORY=Special Ability,Sorcerer Bloodline ~ Impossible"
+      },
+      {
+        "key": "PREVARGTEQ",
+        "value": "Sorcerer_Impossible_BloodlineProgressionLVL,3"
+      },
+      {
+        "key": "DEFINE",
+        "value": "Sorcerer_Impossible_BloodlinePower3LVL|0"
+      },
+      {
+        "key": "DESC",
+        "value": "You gain Craft Wondrous Item as a bonus feat. In addition, when you craft a magic item (except a potion, a spell-trigger item, or a spell-completion item), you may ignore"
+      },
+      {
+        "key": "DESC",
+        "value": "one|PREVARGTEQ:Sorcerer_Impossible_BloodlineProgressionLVL,3|PREVARLT:Sorcerer_Impossible_BloodlineProgressionLVL,9"
+      },
+      {
+        "key": "DESC",
+        "value": "two|PREVARGTEQ:Sorcerer_Impossible_BloodlineProgressionLVL,9|PREVARLT:Sorcerer_Impossible_BloodlineProgressionLVL,15"
+      },
+      {
+        "key": "DESC",
+        "value": "three|PREVARGTEQ:Sorcerer_Impossible_BloodlineProgressionLVL,15|PREVARLT:Sorcerer_Impossible_BloodlineProgressionLVL,20"
+      },
+      {
+        "key": "DESC",
+        "value": "four|PREVARGTEQ:Sorcerer_Impossible_BloodlineProgressionLVL,20"
+      },
+      {
+        "key": "DESC",
+        "value": "spell"
+      },
+      {
+        "key": "DESC",
+        "value": "prerequisite|PREVARLT:Sorcerer_Impossible_BloodlineProgressionLVL,9"
+      },
+      {
+        "key": "DESC",
+        "value": "prerequisites|PREVARGTEQ:Sorcerer_Impossible_BloodlineProgressionLVL,9"
+      },
+      {
+        "key": "DESC",
+        "value": "without increasing the creation DC."
+      },
+      {
+        "key": "ABILITY",
+        "value": "FEAT|AUTOMATIC|Craft Wondrous Item"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.21"
+      },
+      {
+        "key": "ASPECT",
+        "value": "ChildAbility|ImpossibleBloodlinePowers"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/champions_of_balance/cob_abilities_class.lst",
+    "sha256": "d0cbc6ef935740867c2adce8e959d99f7e3592b480a0c16c3f34a88b06c69e09",
+    "line": 109,
+    "record_key": "Impossible Bloodline ~ Spontaneous Generation"
+  },
+  "wiring_class": "computed",
+  "wiring_class_signals": [
+    "computed:pre_guard"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

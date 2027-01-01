@@ -1,0 +1,28 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-16T00:51:06Z",
+  "data": {
+    "key": "Mobile Acrobat",
+    "category": "General",
+    "name": "Mobile Acrobat",
+    "description": "You harness your acrobatic momentum to quickly propel yourself forward. When attempting an Acrobatics check that would reduce your speed, treat your base speed as 10 feet faster before making speed reductions.",
+    "prerequisites": [
+      "PRETEXT:Racial bonus to Dexterity."
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/blood_of_the_beast/botb_feats.lst",
+    "sha256": "75613a886d39499ffe50f160d344fc57598034187463bfbc070dfa34393a3023",
+    "line": 22,
+    "record_key": "Mobile Acrobat"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

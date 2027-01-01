@@ -1,0 +1,59 @@
+{
+  "codex_generated_name": false,
+  "completeness": "full",
+  "data": {
+    "category": "Equipmods",
+    "cost_gp": null,
+    "description": "If an attack reduces wearer to 0 or less hit points, wearer can negate damage and have armor explode (10-ft. radius, 1d6 damage/point of armor bonus, DC 20 Reflex for half)",
+    "key": "Special Ability ~ Unbowed ~ Armor",
+    "name": "Unbowed",
+    "raw_bonus_chains": [],
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Special Ability ~ Unbowed ~ Armor"
+      },
+      {
+        "key": "TYPE",
+        "value": "Armor.Heavy"
+      },
+      {
+        "key": "PLUS",
+        "value": "5"
+      },
+      {
+        "key": "VISIBLE",
+        "value": "QUALIFY"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.28"
+      },
+      {
+        "key": "PRETYPE",
+        "value": "3,ArmorEnhancement,Armor,Heavy"
+      },
+      {
+        "key": "SPROP",
+        "value": "If an attack reduces wearer to 0 or less hit points, wearer can negate damage and have armor explode (10-ft. radius, 1d6 damage/point of armor bonus, DC 20 Reflex for half)"
+      }
+    ],
+    "weight_lbs": null
+  },
+  "ingested_at": "2026-12-23T16:39:11Z",
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "population": "in_scope",
+  "source": {
+    "kind": "lst_token",
+    "line": 32,
+    "path": "pathfinder/paizo/player_companion/armor_masters_handbook/amh_equipmods.lst",
+    "record_key": "Special Ability ~ Unbowed ~ Armor",
+    "sha256": "ad514f5c8003f2ce60b00dd8fb4d102fbaae29a105cda521dcad96e5d40669f6"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ]
+}

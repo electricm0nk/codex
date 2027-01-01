@@ -1,0 +1,27 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T02:23:27Z",
+  "data": {
+    "key": "Telekinetic Volley",
+    "school": "Transmutation",
+    "level": 2,
+    "description": "When you cast the spell and once per round thereafter, you can launch one item at a target of your choice as a standard action. The ranged attack is made as if you had thrown the item unless it's ammunition for a weapon, in which case the attack is made as if fired from the appropriate weapon (arrows as from a composite longbow with a +2 Strength rating and a firearm pellet functions as a shuriken). You take the usual -4 penalty for throwing an improvised weapon if you launch an item not intended to be used as a weapon. The attack roll is made at +%1. Range increment and proficiency penalties apply as normal. The attack has an effective Strength bonus, if applicable, of %2. The spell is discharged when all touched items have been launched."
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/ranged_tactics_toolbox/rtt_spells.lst",
+    "sha256": "4316b7d77465e35f2a55fc617301544f0569b32f96d35452eff771240d2e4c0c",
+    "line": 17,
+    "record_key": "Telekinetic Volley"
+  },
+  "wiring_class": "derived",
+  "wiring_class_signals": [
+    "derived:prose_expr",
+    "derived:prose_formula_segment"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

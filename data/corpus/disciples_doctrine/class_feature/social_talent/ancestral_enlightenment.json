@@ -1,0 +1,56 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T06:47:31Z",
+  "data": {
+    "key": "Social Talent ~ Ancestral Enlightenment",
+    "name": "Ancestral Enlightenment",
+    "class": "Social Talent",
+    "description": "The vigilante can attempt any Knowledge check untrained. If he already has ranks in a particular Knowledge skill, he gains a +4 bonus on checks with that skill.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Social Talent ~ Ancestral Enlightenment"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Social Talent.SpecialQuality.Extraordinary"
+      },
+      {
+        "key": "PREVARGTEQ",
+        "value": "VigilanteTalentLVL,5"
+      },
+      {
+        "key": "!PREABILITY",
+        "value": "1,CATEGORY=Special Ability,Social Talent ~ Ancestral Enlightenment"
+      },
+      {
+        "key": "DESC",
+        "value": "The vigilante can attempt any Knowledge check untrained. If he already has ranks in a particular Knowledge skill, he gains a +4 bonus on checks with that skill."
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.23 "
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/disciples_doctrine/dd_abilities_class.lst",
+    "sha256": "e78d5da087d6d6c954c72a2f70acdfe74aa9a94d9d04a4e40a1495feb6f29ab1",
+    "line": 179,
+    "record_key": "Social Talent ~ Ancestral Enlightenment"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

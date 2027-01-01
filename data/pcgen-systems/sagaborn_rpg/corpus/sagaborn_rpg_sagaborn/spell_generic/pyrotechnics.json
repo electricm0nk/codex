@@ -1,0 +1,60 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T18:13:41Z",
+  "data": {
+    "key": "Pyrotechnics",
+    "name": "Pyrotechnics",
+    "description": "Pyrotechnics turns a fire into either a burst of blinding fireworks or a thick cloud of choking smoke, depending on the version you choose. Fireworks The fireworks are a flashing, fiery, momentary burst of glowing, colored aerial lights. This effect causes creatures within 120' of the fire source to become blinded for 1d4+1 rounds (Will negates). These creatures must have line of sight to the fire to be affected. Spell resistance can prevent blindness. Smoke Cloud A writhing stream of smoke billows out from the source, forming a choking cloud. The cloud spreads 20' in all directions and lasts for one round per caster level. All sight, even Darkvision, is ineffective in or through the cloud. All within the cloud take -4 penalties to Strength and Dexterity (Fortitude negates). These effects last for 1d4+1 rounds after the cloud dissipates or after the creature leaves the area of the cloud. Spell resistance does not apply.",
+    "raw_tokens": [
+      {
+        "key": "CLASSES",
+        "value": "Mana=3"
+      },
+      {
+        "key": "CASTTIME",
+        "value": "1 standard action"
+      },
+      {
+        "key": "RANGE",
+        "value": "Long (400')"
+      },
+      {
+        "key": "TARGETAREA",
+        "value": "One fire source, up to a 20' cube"
+      },
+      {
+        "key": "DURATION",
+        "value": "1d4+1 rounds, or 1d4+1 rounds after creatures leave the smoke cloud; see text"
+      },
+      {
+        "key": "SAVEINFO",
+        "value": "Will negates or Fortitude negates; see text"
+      },
+      {
+        "key": "DESC",
+        "value": "Pyrotechnics turns a fire into either a burst of blinding fireworks or a thick cloud of choking smoke, depending on the version you choose. Fireworks The fireworks are a flashing, fiery, momentary burst of glowing, colored aerial lights. This effect causes creatures within 120' of the fire source to become blinded for 1d4+1 rounds (Will negates). These creatures must have line of sight to the fire to be affected. Spell resistance can prevent blindness. Smoke Cloud A writhing stream of smoke billows out from the source, forming a choking cloud. The cloud spreads 20' in all directions and lasts for one round per caster level. All sight, even Darkvision, is ineffective in or through the cloud. All within the cloud take -4 penalties to Strength and Dexterity (Fortitude negates). These effects last for 1d4+1 rounds after the cloud dissipates or after the creature leaves the area of the cloud. Spell resistance does not apply."
+      },
+      {
+        "key": "FACT",
+        "value": "MANA|3"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "sagaborn_rpg/lone_wanderer_entertainment/campaign/srs_spells.lst",
+    "sha256": "930a4475adeca2e0da1245f1cb5f70b29a74ae6e76149e08134a73feff9f1a39",
+    "line": 150,
+    "record_key": "Pyrotechnics"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

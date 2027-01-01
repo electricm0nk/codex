@@ -1,0 +1,81 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-16T00:51:41Z",
+  "data": {
+    "key": "Ravener Hunter ~ Time Mystery ~ Erase from Time",
+    "name": "Erase from Time",
+    "class": "Inquisitor",
+    "description": "As a melee touch attack, you can temporarily remove a creature from time altogether. The target creature must make a Fortitude save (DC %1) or vanish completely for %2 rounds. No magic or divinations can detect the creature during this time, as it exists outside of time and space-in effect, the creature ceases to exist for the duration of this ability. At the end of the duration, the creature reappears unharmed in the space it last occupied (or the nearest possible space, if the original space is now occupied). You can use this ability %3/day.|RavenerHunterEraseFromTimeDC|RavenerHunterEraseFromTimeDuration|RavenerHunterEraseFromTimeTimes",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Ravener Hunter ~ Time Mystery ~ Erase from Time"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Inquisitor Class Feature.RavenerHunterRevelation.RavenerHunterTimeRevelation.SpecialAttack.Supernatural"
+      },
+      {
+        "key": "DEFINE",
+        "value": "RavenerHunterEraseFromTimeDC|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "RavenerHunterEraseFromTimeDuration|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "RavenerHunterEraseFromTimeTimes|0"
+      },
+      {
+        "key": "DESC",
+        "value": "As a melee touch attack, you can temporarily remove a creature from time altogether. The target creature must make a Fortitude save (DC %1) or vanish completely for %2 rounds. No magic or divinations can detect the creature during this time, as it exists outside of time and space-in effect, the creature ceases to exist for the duration of this ability. At the end of the duration, the creature reappears unharmed in the space it last occupied (or the nearest possible space, if the original space is now occupied). You can use this ability %3/day.|RavenerHunterEraseFromTimeDC|RavenerHunterEraseFromTimeDuration|RavenerHunterEraseFromTimeTimes"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|RavenerHunterEraseFromTimeDC|10+InquisitorLVL/2+CHA"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|RavenerHunterEraseFromTimeDuration|max(1,InquisitorLVL/2)"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|RavenerHunterEraseFromTimeTimes|1"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|RavenerHunterEraseFromTimeTimes|1|PRECLASS:1,Inquisitor=11"
+      },
+      {
+        "key": "TYPE",
+        "value": "PFSLegal"
+      },
+      {
+        "key": "PRETYPE",
+        "value": "1,PFSLegal"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/blood_of_the_beast/botb_abilities_class.lst",
+    "sha256": "d2d24209b4a19a9f3fa7171cd3f015de0fe07c16a9dfeb9ebfa9a54b44707cc6",
+    "line": 552,
+    "record_key": "Ravener Hunter ~ Time Mystery ~ Erase from Time"
+  },
+  "wiring_class": "computed",
+  "wiring_class_signals": [
+    "computed:pre_guard",
+    "derived:bonus"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

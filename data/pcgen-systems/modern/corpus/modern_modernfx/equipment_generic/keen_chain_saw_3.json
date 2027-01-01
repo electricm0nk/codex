@@ -1,0 +1,76 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T18:02:38Z",
+  "data": {
+    "key": "Keen Chain Saw +3",
+    "name": "Keen Chain Saw +3",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "PROFICIENCY",
+        "value": "WEAPON|Chain Saw"
+      },
+      {
+        "key": "TYPE",
+        "value": "FX.Specific.Weapon.Exotic.Melee.Bludgeoning.Standard.Wooden"
+      },
+      {
+        "key": "COST",
+        "value": "19"
+      },
+      {
+        "key": "WT",
+        "value": "2"
+      },
+      {
+        "key": "BASEITEM",
+        "value": "Chain saw"
+      },
+      {
+        "key": "CRITMULT",
+        "value": "x2"
+      },
+      {
+        "key": "CRITRANGE",
+        "value": "2"
+      },
+      {
+        "key": "DAMAGE",
+        "value": "1d6"
+      },
+      {
+        "key": "EQMOD",
+        "value": "PLUS3W"
+      },
+      {
+        "key": "SIZE",
+        "value": "S"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "msrdfxitems"
+      },
+      {
+        "key": "SPROP",
+        "value": "Threat range doubled"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "modern/wizards_of_the_coast/msrd/basics/modern_fx/modernfx_equip.lst",
+    "sha256": "d488e31c8d8f1efd9cfa2467e38955d8b3881b410f66180e321ef993a5266b10",
+    "line": 38,
+    "record_key": "Keen Chain Saw +3"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

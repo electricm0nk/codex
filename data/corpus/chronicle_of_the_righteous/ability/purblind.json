@@ -1,0 +1,48 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-23T09:30:20Z",
+  "data": {
+    "key": "Celestial Boon ~ Black Butterfly ~ Purblind",
+    "name": "Purblind",
+    "description": "If you have performed your daily obedience, you Your form grows shadowed and indistinct. You gain a +6 sacred bonus on Stealth checks. In any condition of illumination other than full daylight, physical attacks against you have a 20%% miss chance. If an attacker can see ethereal or invisible creatures, the miss chance is negated. At will, you can manifest a pair of shadowy butterfly wings that allow you to fly with a speed of 60 feet (normal maneuverability).",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Celestial Boon ~ Black Butterfly ~ Purblind"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Faith Based Boon.SpecialQuality.Supernatural"
+      },
+      {
+        "key": "DESC",
+        "value": "If you have performed your daily obedience, you Your form grows shadowed and indistinct. You gain a +6 sacred bonus on Stealth checks. In any condition of illumination other than full daylight, physical attacks against you have a 20%% miss chance. If an attacker can see ethereal or invisible creatures, the miss chance is negated. At will, you can manifest a pair of shadowy butterfly wings that allow you to fly with a speed of 60 feet (normal maneuverability)."
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.9"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/campaign_setting/chronicle_of_the_righteous/cotr_abilities_faith.lst",
+    "sha256": "f967b6a5176362a17b09f65462059957cc4dacd80c7abe188bfaf644f50b7d0d",
+    "line": 61,
+    "record_key": "Celestial Boon ~ Black Butterfly ~ Purblind"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

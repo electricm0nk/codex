@@ -1,0 +1,60 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:22:14Z",
+  "data": {
+    "key": "Hand of Darkness ~ Shadowmastery",
+    "name": "Hand of Darkness / Shadowmastery",
+    "description": "(6 CP). You may expend a Channeling attempt to fill an radius of up to (2 x Intensity) feet with utter darkness for (Magnitude) rounds. While normal darksight and light-producing spells of less than 7th level will not penetrate this darkness, within it you have Shadowsense - the ability to pinpoint the location of anything within your darkness - and suffer no penalties for being unable to see.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Hand of Darkness ~ Shadowmastery"
+      },
+      {
+        "key": "SORTKEY",
+        "value": "Channel_Path_3a"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Paths.Channeling.ChannelingOutput.HandOfDarkness"
+      },
+      {
+        "key": "PREABILITY",
+        "value": "1,CATEGORY=Special Ability,Channeling ~ Negative"
+      },
+      {
+        "key": "DESC",
+        "value": "(6 CP). You may expend a Channeling attempt to fill an radius of up to (2 x Intensity) feet with utter darkness for (Magnitude) rounds. While normal darksight and light-producing spells of less than 7th level will not penetrate this darkness, within it you have Shadowsense - the ability to pinpoint the location of anything within your darkness - and suffer no penalties for being unable to see."
+      },
+      {
+        "key": "COST",
+        "value": "6"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.69"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/distant_horizons_games/eclipse_d20_classless/eclipse_abilities_paths.lst",
+    "sha256": "3f67f3883b6c75ba41ab60f4619ac522fd536197d3783e68a97c1a082beb50d5",
+    "line": 111,
+    "record_key": "Hand of Darkness ~ Shadowmastery"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

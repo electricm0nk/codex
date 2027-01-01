@@ -1,0 +1,132 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:57:25Z",
+  "data": {
+    "key": "Half-Fiend",
+    "name": "Half-Fiend",
+    "raw_tokens": [
+      {
+        "key": "CR",
+        "value": "2"
+      },
+      {
+        "key": "TEMPLATE",
+        "value": "CHOOSE:Fiendish Wings|w/o Fiendish Wings"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "srdmonsterstemplates"
+      },
+      {
+        "key": "PREALIGN",
+        "value": "LE,NE,CE"
+      },
+      {
+        "key": "BONUS",
+        "value": "COMBAT|AC|1|TYPE=NaturalArmor.STACK"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|STR|4"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|DEX|4"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|CON|2"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|INT|4"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|CHA|2"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|AcidResistanceBonus,ColdResistanceBonus,ElectricityResistanceBonus,FireResistanceBonus|20"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Immunity To Poison|Resistance To Acid|Resistance To Cold|Resistance To Electricity|Resistance To Fire"
+      },
+      {
+        "key": "REMOVABLE",
+        "value": "YES"
+      },
+      {
+        "key": "RACETYPE",
+        "value": "Outsider"
+      },
+      {
+        "key": "VISION",
+        "value": "Darkvision (60')"
+      },
+      {
+        "key": "SPELLS",
+        "value": "Innate|TIMES=1|CASTERLEVEL=TL|Blasphemy,17+CHA|PRELEVEL:MIN=11|PRESTAT:1,INT=8,WIS=8"
+      },
+      {
+        "key": "SPELLS",
+        "value": "Innate|TIMES=1|CASTERLEVEL=TL|Unhallow,15+CHA|PRELEVEL:MIN=13|PRESTAT:1,INT=8,WIS=8"
+      },
+      {
+        "key": "SPELLS",
+        "value": "Innate|TIMES=1|CASTERLEVEL=TL|Horrid Wilting,18+CHA|PRELEVEL:MIN=15|PRESTAT:1,INT=8,WIS=8"
+      },
+      {
+        "key": "SPELLS",
+        "value": "Innate|TIMES=1|CASTERLEVEL=TL|Summon Monster IX,19+CHA|PRELEVEL:MIN=17|PRESTAT:1,INT=8,WIS=8"
+      },
+      {
+        "key": "SPELLS",
+        "value": "Innate|TIMES=1|CASTERLEVEL=TL|Destruction,17+CHA|PRELEVEL:MIN=19|PRESTAT:1,INT=8,WIS=8"
+      },
+      {
+        "key": "SPELLS",
+        "value": "Innate|TIMES=1|CASTERLEVEL=TL|Desecrate,12+CHA|PRELEVEL:MIN=3|PRESTAT:1,INT=8,WIS=8"
+      },
+      {
+        "key": "SPELLS",
+        "value": "Innate|TIMES=1|CASTERLEVEL=TL|Unholy Blight,14+CHA|PRELEVEL:MIN=5|PRESTAT:1,INT=8,WIS=8"
+      },
+      {
+        "key": "SPELLS",
+        "value": "Innate|TIMES=1|CASTERLEVEL=TL|Contagion,13+CHA|PRELEVEL:MIN=9|PRESTAT:1,INT=8,WIS=8"
+      },
+      {
+        "key": "SPELLS",
+        "value": "Innate|TIMES=3|CASTERLEVEL=TL|Unholy Aura,18+CHA|PRELEVEL:MIN=13|PRESTAT:1,INT=8,WIS=8"
+      },
+      {
+        "key": "SPELLS",
+        "value": "Innate|TIMES=3|CASTERLEVEL=TL|Darkness,12+CHA|PRELEVEL:MIN=1|PRESTAT:1,INT=8,WIS=8"
+      },
+      {
+        "key": "SPELLS",
+        "value": "Innate|TIMES=3|CASTERLEVEL=TL|Poison,14+CHA|PRELEVEL:MIN=7|PRESTAT:1,INT=8,WIS=8"
+      }
+    ],
+    "description": null
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/wizards_of_the_coast/srd/monsters/srd_templates.lst",
+    "sha256": "74d4e10374dde365b42aee85da34d87880e2446fecc6b41b4da374eca0cfc4f9",
+    "line": 67,
+    "record_key": "Half-Fiend"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:simple_filename_kind_ingest"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

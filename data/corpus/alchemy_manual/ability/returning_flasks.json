@@ -1,0 +1,48 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-23T09:32:59Z",
+  "data": {
+    "key": "Mythic Path Ability ~ Returning Flasks",
+    "name": "Returning Flasks",
+    "description": "Whenever you throw a splash weapon but fail to land a direct hit against your target, as a free action you can will your splash weapon to return to you at the beginning of your next turn, as if it were enchanted with the returning weapon special ability. The splash weapon has no effect and deals no damage when you use this ability. Alternatively, by expending one use of mythic power as a swift action when you make a failed ranged attack with a splash weapon, you can choose which square the splash weapon lands in.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Mythic Path Ability ~ Returning Flasks"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Mythic Path Ability.SpecialQuality.Supernatural"
+      },
+      {
+        "key": "PREVARGTEQ",
+        "value": "MythicLevel,1"
+      },
+      {
+        "key": "DESC",
+        "value": "Whenever you throw a splash weapon but fail to land a direct hit against your target, as a free action you can will your splash weapon to return to you at the beginning of your next turn, as if it were enchanted with the returning weapon special ability. The splash weapon has no effect and deals no damage when you use this ability. Alternatively, by expending one use of mythic power as a swift action when you make a failed ranged attack with a splash weapon, you can choose which square the splash weapon lands in."
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/alchemy_manual/am_abilities.lst",
+    "sha256": "22e8e2a4a718ea36524664ede965747e35f86c022221a0e9571eed1e7fcb3ce2",
+    "line": 10,
+    "record_key": "Mythic Path Ability ~ Returning Flasks"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

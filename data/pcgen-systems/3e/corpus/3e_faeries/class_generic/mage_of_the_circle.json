@@ -1,0 +1,222 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:52:20Z",
+  "data": {
+    "key": "Mage of the Circle",
+    "name": "Mage of the Circle",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "HD",
+        "value": "4"
+      },
+      {
+        "key": "TYPE",
+        "value": "PC.Prestige"
+      },
+      {
+        "key": "MAXLEVEL",
+        "value": "10"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.30"
+      },
+      {
+        "key": "BONUS",
+        "value": "COMBAT|BASEAB|classlevel(\"APPLIEDAS=NONEPIC\")/2|TYPE=Base.REPLACE"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|BASE.Fortitude,BASE.Reflex|classlevel(\"APPLIEDAS=NONEPIC\")/3"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|BASE.Will|classlevel(\"APPLIEDAS=NONEPIC\")/2+2"
+      },
+      {
+        "key": "FACT",
+        "value": "Abb|MoC"
+      }
+    ],
+    "class_lines": [
+      {
+        "line": 178,
+        "head": "CLASS:Mage of the Circle",
+        "raw_tokens": [
+          {
+            "key": "PREABILITY",
+            "value": "3,CATEGORY=FEAT,Fey Magic,Craft Wondrous Item,Scribe Scroll"
+          },
+          {
+            "key": "PRESKILL",
+            "value": "2,Knowledge (Arcana)=8,Knowledge (Fey)=8"
+          },
+          {
+            "key": "PRESPELLTYPE",
+            "value": "1,Arcane=3"
+          }
+        ]
+      },
+      {
+        "line": 180,
+        "head": "CLASS:Mage of the Circle",
+        "raw_tokens": [
+          {
+            "key": "STARTSKILLPTS",
+            "value": "4"
+          },
+          {
+            "key": "CSKILL",
+            "value": "Alchemy|Concentration|TYPE=Craft|Knowledge (Fey)|Knowledge (Nature)|Spellcraft"
+          }
+        ]
+      },
+      {
+        "line": 181,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "VAR|Encircle|(CL+2)/3"
+          },
+          {
+            "key": "ADD",
+            "value": "SPELLCASTER|ANY"
+          },
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Encircle"
+          }
+        ]
+      },
+      {
+        "line": 182,
+        "head": "2",
+        "raw_tokens": [
+          {
+            "key": "ADD",
+            "value": "SPELLCASTER|ANY"
+          },
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Sand Circles"
+          }
+        ]
+      },
+      {
+        "line": 183,
+        "head": "3",
+        "raw_tokens": [
+          {
+            "key": "ADD",
+            "value": "SPELLCASTER|ANY"
+          }
+        ]
+      },
+      {
+        "line": 184,
+        "head": "4",
+        "raw_tokens": [
+          {
+            "key": "ADD",
+            "value": "SPELLCASTER|ANY"
+          }
+        ]
+      },
+      {
+        "line": 185,
+        "head": "5",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "ABILITYPOOL|Extra Slot|1"
+          },
+          {
+            "key": "ADD",
+            "value": "SPELLCASTER|ANY"
+          },
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Extra Slot"
+          }
+        ]
+      },
+      {
+        "line": 186,
+        "head": "6",
+        "raw_tokens": [
+          {
+            "key": "ADD",
+            "value": "SPELLCASTER|ANY"
+          }
+        ]
+      },
+      {
+        "line": 187,
+        "head": "7",
+        "raw_tokens": [
+          {
+            "key": "ADD",
+            "value": "SPELLCASTER|ANY"
+          }
+        ]
+      },
+      {
+        "line": 188,
+        "head": "8",
+        "raw_tokens": [
+          {
+            "key": "ADD",
+            "value": "SPELLCASTER|ANY"
+          }
+        ]
+      },
+      {
+        "line": 189,
+        "head": "9",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "ABILITYPOOL|Extra Slot|1"
+          },
+          {
+            "key": "ADD",
+            "value": "SPELLCASTER|ANY"
+          }
+        ]
+      },
+      {
+        "line": 190,
+        "head": "10",
+        "raw_tokens": [
+          {
+            "key": "ADD",
+            "value": "SPELLCASTER|ANY"
+          },
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Circle Mastery"
+          }
+        ]
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/dragonwing_games/bastion_press/faeries/faeries_classes.lst",
+    "sha256": "3a65507b013dc4f9cd3bb8afd6ebab551c6da9ae86ea85343a71bea872fe1463",
+    "line": 176,
+    "record_key": "Mage of the Circle"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

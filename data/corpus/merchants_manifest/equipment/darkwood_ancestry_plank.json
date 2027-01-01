@@ -1,0 +1,59 @@
+{
+  "codex_generated_name": false,
+  "completeness": "full",
+  "data": {
+    "category": "General",
+    "cost_gp": 10.0,
+    "description": "[redacted PI]",
+    "key": "Darkwood Ancestry Plank",
+    "name": "Darkwood Ancestry Plank",
+    "raw_bonus_chains": [],
+    "raw_tokens": [
+      {
+        "key": "TYPE",
+        "value": "Goods.General"
+      },
+      {
+        "key": "COST",
+        "value": "10"
+      },
+      {
+        "key": "WT",
+        "value": ".5"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.20"
+      },
+      {
+        "key": "EQMOD",
+        "value": "Material ~ Blackwood"
+      },
+      {
+        "key": "DESCISPI",
+        "value": "YES"
+      },
+      {
+        "key": "DESC",
+        "value": "[redacted PI]"
+      }
+    ],
+    "weight_lbs": 0.5
+  },
+  "ingested_at": "2026-12-24T03:03:29Z",
+  "license": "PI-REDACTED",
+  "pi_field": "description",
+  "pi_marker": "redacted",
+  "population": "in_scope",
+  "source": {
+    "kind": "lst_token",
+    "line": 52,
+    "path": "pathfinder/paizo/player_companion/merchants_manifest/mmf_equip_general.lst",
+    "record_key": "Darkwood Ancestry Plank",
+    "sha256": "f3e90d75e53dc1b5667b24071dddef0bf0ff3b2f6504ddbcdd17900a8f3448aa"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:literal_magnitudes_only"
+  ]
+}

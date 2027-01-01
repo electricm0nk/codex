@@ -1,0 +1,76 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:57:03Z",
+  "data": {
+    "key": "Life Drinker",
+    "name": "Life Drinker",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "OUTPUTNAME",
+        "value": "Life-Drinker"
+      },
+      {
+        "key": "PROFICIENCY",
+        "value": "WEAPON|Greataxe"
+      },
+      {
+        "key": "TYPE",
+        "value": "Enhancement.Weapon.Martial.Melee.Slashing.Specific.Axe"
+      },
+      {
+        "key": "COST",
+        "value": "40320"
+      },
+      {
+        "key": "WT",
+        "value": "15"
+      },
+      {
+        "key": "CRITMULT",
+        "value": "x3"
+      },
+      {
+        "key": "CRITRANGE",
+        "value": "1"
+      },
+      {
+        "key": "DAMAGE",
+        "value": "1d12"
+      },
+      {
+        "key": "EQMOD",
+        "value": "STEEL"
+      },
+      {
+        "key": "SIZE",
+        "value": "L"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "srdmagicitemsweapons"
+      },
+      {
+        "key": "BONUS",
+        "value": "WEAPON|DAMAGE,TOHIT|1|TYPE=Enhancement"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/wizards_of_the_coast/srd/advanced/srd_equip_weap_melee_specific.lst",
+    "sha256": "2da932d674a319190dbce77d40fc33968bcffcd34d526672d2fafeff7bb5aebf",
+    "line": 14,
+    "record_key": "Life Drinker"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

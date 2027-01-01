@@ -1,0 +1,31 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T03:04:07Z",
+  "data": {
+    "member_types": [
+      "Teamwork"
+    ],
+    "key": "Brutal Grappler",
+    "category": "Combat",
+    "name": "Brutal Grappler",
+    "description": "When helping an ally grapple, you can damage the target. When you and an ally with this feat have grappled the same creature, you may attempt to damage the opponent on your turn (whether you were the one who first initiated the grapple or were assisting your ally in doing so). You and the ally are treated as aiding each other in the grapple (+2 bonus on your grapple combat maneuver) as long as you both decide to maintain the grapple.",
+    "prerequisites": [
+      "PREFACT:1,TEMPLATES,IsOrc=true"
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/orcs_of_golarion/oog_feats.lst",
+    "sha256": "4ef80e84e20ff26d7c796a1c1d27cfafcbef170d3b1bff35fc55f318d3cd98e3",
+    "line": 9,
+    "record_key": "Brutal Grappler"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

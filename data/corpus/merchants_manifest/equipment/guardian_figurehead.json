@@ -1,0 +1,75 @@
+{
+  "codex_generated_name": false,
+  "completeness": "full",
+  "data": {
+    "category": "MagicItems",
+    "cost_gp": 1350.0,
+    "description": "This elegantly carved figurehead typically depicts a fantastic magical creature, divine figure, or local hero, and it is either attached to the prow of a sailing vessel or carved into the hull of the ship. Once per day, the figurehead can be activated by speaking its command word as a swift action, awakening its protective power for 1 minute. While the figurehead is active, all ranged attacks originating from anywhere other than the ship have a 20% miss chance against the vessel and anyone aboard it. This ability has no effect on melee attacks, rays, or ranged attacks that do not require an attack roll to hit (such as magic missile).",
+    "key": "Guardian Figurehead",
+    "name": "Guardian Figurehead",
+    "raw_bonus_chains": [],
+    "raw_tokens": [
+      {
+        "key": "TYPE",
+        "value": "Magic.Wondrous"
+      },
+      {
+        "key": "COST",
+        "value": "1350"
+      },
+      {
+        "key": "WT",
+        "value": "50"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.26"
+      },
+      {
+        "key": "EQMOD",
+        "value": "Special Ability ~ Uses per Day / 1|CHARGES[1]"
+      },
+      {
+        "key": "QUALITY",
+        "value": "Aura|faint abjuration"
+      },
+      {
+        "key": "QUALITY",
+        "value": "Caster Level|3rd"
+      },
+      {
+        "key": "QUALITY",
+        "value": "Slot|none"
+      },
+      {
+        "key": "QUALITY",
+        "value": "Construction Cost|675 gp"
+      },
+      {
+        "key": "QUALITY",
+        "value": "Construction Requirements|Craft Wondrous Item, entropic shield"
+      },
+      {
+        "key": "DESC",
+        "value": "This elegantly carved figurehead typically depicts a fantastic magical creature, divine figure, or local hero, and it is either attached to the prow of a sailing vessel or carved into the hull of the ship. Once per day, the figurehead can be activated by speaking its command word as a swift action, awakening its protective power for 1 minute. While the figurehead is active, all ranged attacks originating from anywhere other than the ship have a 20%% miss chance against the vessel and anyone aboard it. This ability has no effect on melee attacks, rays, or ranged attacks that do not require an attack roll to hit (such as magic missile)."
+      }
+    ],
+    "weight_lbs": 50.0
+  },
+  "ingested_at": "2026-12-24T03:03:29Z",
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "population": "in_scope",
+  "source": {
+    "kind": "lst_token",
+    "line": 82,
+    "path": "pathfinder/paizo/player_companion/merchants_manifest/mmf_equip_magic_items.lst",
+    "record_key": "Guardian Figurehead",
+    "sha256": "c44eb5163022bfff9ce5eb161158be665edd1114864fabaa452a385fc0e222b7"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:literal_magnitudes_only"
+  ]
+}

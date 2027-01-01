@@ -1,0 +1,158 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:42:39Z",
+  "data": {
+    "key": "Divination",
+    "name": "Divination",
+    "description": "Provides useful advice for specific proposed actions.",
+    "raw_tokens": [
+      {
+        "key": "TYPE",
+        "value": "Divine"
+      },
+      {
+        "key": "CLASSES",
+        "value": "Cleric=4"
+      },
+      {
+        "key": "DOMAINS",
+        "value": "Knowledge=4"
+      },
+      {
+        "key": "SCHOOL",
+        "value": "Divination"
+      },
+      {
+        "key": "COMPS",
+        "value": "V, S, M"
+      },
+      {
+        "key": "CASTTIME",
+        "value": "10 minutes"
+      },
+      {
+        "key": "RANGE",
+        "value": "Personal"
+      },
+      {
+        "key": "TARGETAREA",
+        "value": "You"
+      },
+      {
+        "key": "DURATION",
+        "value": "Instantaneous"
+      },
+      {
+        "key": "SAVEINFO",
+        "value": "None"
+      },
+      {
+        "key": "SPELLRES",
+        "value": "No"
+      },
+      {
+        "key": "COST",
+        "value": "25"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "SpellsD-E"
+      },
+      {
+        "key": "DESC",
+        "value": "Provides useful advice for specific proposed actions.|!PRERULE:1,DisplayFullSpell"
+      }
+    ],
+    "mods": [
+      {
+        "path": "35e/wizards_of_the_coast/rsrd/basics/rsrd_spells.lst",
+        "line": 918,
+        "raw_tokens": [
+          {
+            "key": "DESC",
+            "value": "Similar to augury but more powerful, a divination spell can provide you with a useful piece of advice in reply to a question concerning a specific goal, event, or activity that is to occur within one week. The advice can be as simple as a short phrase, or it might take the form of a cryptic rhyme or omen. If your party doesn't act on the information, the conditions may change so that the information is no longer useful. The base chance for a correct divination is 70%% + 1%% per caster level, to a maximum of 90%%. If the dice roll fails, you know the spell failed, unless specific magic yielding false information is at work. As with augury, multiple divinations about the same topic by the same caster use the same dice result as the first divination spell and yield the same answer each time. Material Component: Incense and a sacrificial offering appropriate to your religion, together worth at least 25 gp.|PRERULE:1,DisplayFullSpell"
+          }
+        ]
+      }
+    ],
+    "effective_tokens": [
+      {
+        "key": "TYPE",
+        "value": "Divine"
+      },
+      {
+        "key": "CLASSES",
+        "value": "Cleric=4"
+      },
+      {
+        "key": "DOMAINS",
+        "value": "Knowledge=4"
+      },
+      {
+        "key": "SCHOOL",
+        "value": "Divination"
+      },
+      {
+        "key": "COMPS",
+        "value": "V, S, M"
+      },
+      {
+        "key": "CASTTIME",
+        "value": "10 minutes"
+      },
+      {
+        "key": "RANGE",
+        "value": "Personal"
+      },
+      {
+        "key": "TARGETAREA",
+        "value": "You"
+      },
+      {
+        "key": "DURATION",
+        "value": "Instantaneous"
+      },
+      {
+        "key": "SAVEINFO",
+        "value": "None"
+      },
+      {
+        "key": "SPELLRES",
+        "value": "No"
+      },
+      {
+        "key": "COST",
+        "value": "25"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "SpellsD-E"
+      },
+      {
+        "key": "DESC",
+        "value": "Provides useful advice for specific proposed actions.|!PRERULE:1,DisplayFullSpell"
+      },
+      {
+        "key": "DESC",
+        "value": "Similar to augury but more powerful, a divination spell can provide you with a useful piece of advice in reply to a question concerning a specific goal, event, or activity that is to occur within one week. The advice can be as simple as a short phrase, or it might take the form of a cryptic rhyme or omen. If your party doesn't act on the information, the conditions may change so that the information is no longer useful. The base chance for a correct divination is 70%% + 1%% per caster level, to a maximum of 90%%. If the dice roll fails, you know the spell failed, unless specific magic yielding false information is at work. As with augury, multiple divinations about the same topic by the same caster use the same dice result as the first divination spell and yield the same answer each time. Material Component: Incense and a sacrificial offering appropriate to your religion, together worth at least 25 gp.|PRERULE:1,DisplayFullSpell"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/wizards_of_the_coast/rsrd/basics/rsrd_spells.lst",
+    "sha256": "3abaea061bdf4de70b8b2bfc4b6578f1ac5e34cc32d4abe31a891d87a0cd7b4e",
+    "line": 172,
+    "record_key": "Divination"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

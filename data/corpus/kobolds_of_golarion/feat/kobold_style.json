@@ -1,0 +1,33 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T03:04:07Z",
+  "data": {
+    "member_types": [
+      "Style"
+    ],
+    "key": "Kobold Style",
+    "category": "Combat",
+    "name": "Kobold Style",
+    "description": "You're able to manipulate foes that are caught off guard. You gain a +4 bonus on combat maneuver checks against enemies denied their Dexterity bonus to AC.",
+    "prerequisites": [
+      "PREABILITY:3,CATEGORY=FEAT,Combat Expertise",
+      "PRESIZELTEQ:S",
+      "PRETEXT:Combat Expertise, Small size or smaller."
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/kobolds_of_golarion/kog_feats.lst",
+    "sha256": "afe76b184a08ba8386e58a7b0d7b959eeea86d7bb9e387c8a0cf2d54a6041e3d",
+    "line": 25,
+    "record_key": "Kobold Style"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

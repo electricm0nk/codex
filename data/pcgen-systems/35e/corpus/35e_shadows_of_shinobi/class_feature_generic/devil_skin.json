@@ -1,0 +1,48 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:28:13Z",
+  "data": {
+    "key": "Devil Skin",
+    "name": "Devil Skin",
+    "description": "%1/adamantine",
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "ClassAbility.SpecialQuality.Supernatural"
+      },
+      {
+        "key": "DEFINE",
+        "value": "DevilSkin|0"
+      },
+      {
+        "key": "DESC",
+        "value": "%1/adamantine|DevilSkin"
+      },
+      {
+        "key": "DR",
+        "value": "DevilSkin/adamantine"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/secular_games/shadows_of_shinobi/shadows_of_shinobi_abilities_class.lst",
+    "sha256": "d7291b16574de803123855ce9f0fa9845fa696e4c6fe030334f20e8accd0101a",
+    "line": 34,
+    "record_key": "Devil Skin"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

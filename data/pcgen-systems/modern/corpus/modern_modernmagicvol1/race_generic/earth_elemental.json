@@ -1,0 +1,108 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T18:01:27Z",
+  "data": {
+    "key": "Earth Elemental",
+    "name": "Earth Elemental",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "SIZE",
+        "value": "L"
+      },
+      {
+        "key": "MOVE",
+        "value": "Walk,20"
+      },
+      {
+        "key": "FACE",
+        "value": "10,10"
+      },
+      {
+        "key": "REACH",
+        "value": "10"
+      },
+      {
+        "key": "VISION",
+        "value": "Darkvision (60')"
+      },
+      {
+        "key": "BONUS",
+        "value": "COMBAT|AC|10|TYPE=Natural"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|STR|14"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|DEX|-2"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|CON|8"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|INT|-4"
+      },
+      {
+        "key": "NATURALATTACKS",
+        "value": "Slam,Weapon.Melee.Natural.Bludgeoning,*2,2d6"
+      },
+      {
+        "key": "SAB",
+        "value": "Earth Mastery (Ex)"
+      },
+      {
+        "key": "SAB",
+        "value": "Push (Ex)"
+      },
+      {
+        "key": "SAB",
+        "value": "Earth Glide (Ex)"
+      },
+      {
+        "key": "DR",
+        "value": "5/-"
+      },
+      {
+        "key": "TYPE",
+        "value": "Elemental"
+      },
+      {
+        "key": "TEMPLATE",
+        "value": "Elemental"
+      },
+      {
+        "key": "HITDICEADVANCEMENT",
+        "value": "8,15"
+      },
+      {
+        "key": "CR",
+        "value": "6"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.44"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "modern/the_game_mechanics/modern_magic/volume_1/modernmagicvol1_race.lst",
+    "sha256": "9f19746c8761ebb45f9144342724391788fd00ee5e8864252fe33a1b3701e410",
+    "line": 9,
+    "record_key": "Earth Elemental"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

@@ -1,0 +1,99 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T19:11:15Z",
+  "data": {
+    "key": "Codex-Named Unit (race_3e_codexarcanis_codexarcanis_races_lst_8)",
+    "name": "Codex-Named Unit (race_3e_codexarcanis_codexarcanis_races_lst_8)",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "NAMEISPI",
+        "value": "YES"
+      },
+      {
+        "key": "FAVCLASS",
+        "value": "Ranger"
+      },
+      {
+        "key": "STARTFEATS",
+        "value": "1"
+      },
+      {
+        "key": "SIZE",
+        "value": "M"
+      },
+      {
+        "key": "MOVE",
+        "value": "Walk,30"
+      },
+      {
+        "key": "VISION",
+        "value": "Low-Light Vision"
+      },
+      {
+        "key": "LANGBONUS",
+        "value": "Low Coryani"
+      },
+      {
+        "key": "BONUS",
+        "value": "COMBAT|AC|2|TYPE=Natural"
+      },
+      {
+        "key": "BONUS",
+        "value": "SKILL|Balance,Jump,Swim|2"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|DEX|2"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|INT|-2"
+      },
+      {
+        "key": "AUTO",
+        "value": "LANG|[redacted PI]|Milandisian"
+      },
+      {
+        "key": "ABILITY",
+        "value": "FEAT|AUTOMATIC|Improved Unarmed Strike"
+      },
+      {
+        "key": "NATURALATTACKS",
+        "value": "Claw,Weapon.Natural.Melee.Piercing.Slashing,1,1d4"
+      },
+      {
+        "key": "SAB",
+        "value": "Cold vulnerability [-4 penalty to all Dex checks and Dex based skills and attack rolls when < 40 F (Will save DC 12 for half)]"
+      },
+      {
+        "key": "RACETYPE",
+        "value": "Humanoid"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.162"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/paradigm_concepts/arcanis/codex_arcanis/codexarcanis_races.lst",
+    "sha256": "597e816e56a447788e4ba549b85333287e419c6a70580cda75ec0a6e6616d48a",
+    "line": 8,
+    "record_key": "Codex-Named Unit (race_3e_codexarcanis_codexarcanis_races_lst_8)"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "PI-REDACTED",
+  "pi_field": "name,raw_tokens",
+  "pi_marker": "redacted",
+  "codex_generated_name": true,
+  "rename": {
+    "reason": "name_pi_blocked",
+    "coordinate": "3e_codexarcanis:codexarcanis_races.lst:8"
+  }
+}

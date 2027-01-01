@@ -1,0 +1,52 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T18:02:58Z",
+  "data": {
+    "key": "VAR_CHRG_GDGT",
+    "name": "Variable Charge Gadget",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "VAR_CHRG_GDGT"
+      },
+      {
+        "key": "TYPE",
+        "value": "Weapon"
+      },
+      {
+        "key": "COST",
+        "value": "6"
+      },
+      {
+        "key": "VISIBLE",
+        "value": "QUALIFY"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "FutureEquipment"
+      },
+      {
+        "key": "SPROP",
+        "value": "may be primed as an attack action, increasing the damage of its next shot by +1 die"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "modern/wizards_of_the_coast/msrd/future/future_equipment/futureequipment_equipmods_gadgets.lst",
+    "sha256": "fe25411b0027153ff1ecec4616cf668a33f24ee1841cf9b28e405236dbb54e13",
+    "line": 55,
+    "record_key": "VAR_CHRG_GDGT"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

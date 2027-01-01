@@ -1,0 +1,48 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:53:16Z",
+  "data": {
+    "key": "Trace Enchantment III",
+    "name": "Trace Enchantment III",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "SAB",
+        "value": "Trace Enchantment (unlimited range) (Su)|ShadowFeatTraceEnch3"
+      },
+      {
+        "key": "DEFINE",
+        "value": "ShadowFeatTraceEnch3|0"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|ShadowFeatTraceEnch3|COUNT[FEATNAME=Trace Enchantment IV]-1"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.14"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/fantasy_flight_games/legends_and_lairs/path_of_shadow/pathshadow_abilities_class.lst",
+    "sha256": "d03eb29a93768c925bb1bbe6192c04f0d1372f0c2646f2e48385e8a17b612dcb",
+    "line": 62,
+    "record_key": "Trace Enchantment III"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

@@ -1,0 +1,108 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-23T09:48:45Z",
+  "data": {
+    "key": "Half-Janni",
+    "name": "Half-Janni",
+    "raw_tokens": [
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.27"
+      },
+      {
+        "key": "DEFINE",
+        "value": "Maneuverability|0"
+      },
+      {
+        "key": "PREFACT",
+        "value": "1,TEMPLATES,IsHuman=true,IsHalfElf=true,IsHalfOrc=true"
+      },
+      {
+        "key": "BONUS",
+        "value": "MISC|CR|2"
+      },
+      {
+        "key": "BONUS",
+        "value": "MOVEADD|TYPE.Fly|20"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|STR,DEX,INT|2"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|WIS,CHA|4"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|AC_Natural_Armor|1|TYPE=Base.STACK"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|Maneuverability|4"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|FireResistanceBonus|10|TYPE=Resistance"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Immunity to Disease|Resistance to Fire"
+      },
+      {
+        "key": "SUBRACE",
+        "value": "Half-Janni"
+      },
+      {
+        "key": "RACETYPE",
+        "value": "Outsider"
+      },
+      {
+        "key": "RACESUBTYPE",
+        "value": "Native"
+      },
+      {
+        "key": "VISION",
+        "value": "Darkvision (60')"
+      },
+      {
+        "key": "SPELLS",
+        "value": "Innate|TIMES=3|CASTERLEVEL=TL|Speak with Animals|PRESTAT:1,INT=8,WIS=8"
+      },
+      {
+        "key": "SPELLS",
+        "value": "Innate|TIMES=2|CASTERLEVEL=TL|Enlarge Person|Reduce Person|PRELEVEL:MIN=3|PRESTAT:1,INT=8,WIS=8"
+      },
+      {
+        "key": "SPELLS",
+        "value": "Innate|TIMES=3|CASTERLEVEL=TL|Invisibility|PRELEVEL:MIN=7|PRESTAT:1,INT=8,WIS=8"
+      },
+      {
+        "key": "SPELLS",
+        "value": "Innate|TIMES=1|CASTERLEVEL=TL|Create Food and Water|PRELEVEL:MIN=9|PRESTAT:1,INT=8,WIS=8"
+      },
+      {
+        "key": "SPELLS",
+        "value": "Innate|TIMES=1|CASTERLEVEL=TL|Ethereal Jaunt|PRELEVEL:MIN=15|PRESTAT:1,INT=8,WIS=8"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/qadira_gateway_to_the_east/qgtte_templates.lst",
+    "sha256": "d922109d58d4e8a6a0318bc1b88737047eb7dc2af8e4e8d9c7d3247ca8d0bd82",
+    "line": 12,
+    "record_key": "Half-Janni"
+  },
+  "wiring_class": "computed",
+  "wiring_class_signals": [
+    "computed:pre_guard",
+    "derived:spells"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

@@ -154,8 +154,8 @@ ARGS=("$@")
 # §4.1, 5 of 34) and a ~490-binary root-full build is exactly what tips a box
 # over — it must fail loudly before that build starts, not be discovered by
 # `ld terminated with signal 7 [Bus error]` partway through it.
-ALL_STAGES=(preflight-disk preflight-oracle oracle-pin-selftest producer-selftest doneness-selftest package-name-guard-selftest package-name-guard name-terms slow-list-check doc-links-selftest doc-links test-inventory pi-redaction-selftest provenance-selftest reachability-audit-selftest reachability-audit groundtruth-guard-selftest supersession-gate-selftest shape-coverage-standing-gate-selftest shape-coverage-standing-gate cycle-scope-gate-selftest missing-engine-tables corpus-bundle tauri-resources-tracked pcgen-residue-gate crate-wall token-coverage-selftest token-coverage pi-sweep declared-pi-audit audit-selftest reclaim-selftest driver-selftest corpus-sweep-selftest corpus-trap-audit-selftest root-lib root-full ingest-full packs-full desktop slow corpus-sweep sheet-rules-check sf-sheet-rules-check rules-schema-check corpus-trap-audit supersession-gate frontend-install frontend-test frontend-typecheck clippy class-dump class-census)
-QUICK_STAGES=(preflight-disk preflight-oracle oracle-pin-selftest producer-selftest doneness-selftest package-name-guard-selftest package-name-guard name-terms slow-list-check doc-links-selftest doc-links test-inventory pi-redaction-selftest provenance-selftest reachability-audit-selftest reachability-audit groundtruth-guard-selftest supersession-gate-selftest shape-coverage-standing-gate-selftest shape-coverage-standing-gate cycle-scope-gate-selftest missing-engine-tables corpus-bundle tauri-resources-tracked pcgen-residue-gate crate-wall token-coverage-selftest token-coverage pi-sweep declared-pi-audit audit-selftest reclaim-selftest driver-selftest corpus-sweep-selftest corpus-trap-audit-selftest root-lib frontend-install frontend-test frontend-typecheck class-dump class-census)
+ALL_STAGES=(preflight-disk preflight-oracle oracle-pin-selftest producer-selftest doneness-selftest package-name-guard-selftest package-name-guard name-terms slow-list-check doc-links-selftest doc-links test-inventory book-registry pi-redaction-selftest provenance-selftest reachability-audit-selftest reachability-audit groundtruth-guard-selftest supersession-gate-selftest shape-coverage-standing-gate-selftest shape-coverage-standing-gate cycle-scope-gate-selftest missing-engine-tables corpus-bundle tauri-resources-tracked pcgen-residue-gate crate-wall token-coverage-selftest token-coverage pi-sweep declared-pi-audit audit-selftest reclaim-selftest driver-selftest corpus-sweep-selftest corpus-trap-audit-selftest root-lib root-full ingest-full packs-full desktop slow corpus-sweep sheet-rules-check sf-sheet-rules-check rules-schema-check corpus-trap-audit supersession-gate frontend-install frontend-test frontend-typecheck clippy class-dump class-census)
+QUICK_STAGES=(preflight-disk preflight-oracle oracle-pin-selftest producer-selftest doneness-selftest package-name-guard-selftest package-name-guard name-terms slow-list-check doc-links-selftest doc-links test-inventory book-registry pi-redaction-selftest provenance-selftest reachability-audit-selftest reachability-audit groundtruth-guard-selftest supersession-gate-selftest shape-coverage-standing-gate-selftest shape-coverage-standing-gate cycle-scope-gate-selftest missing-engine-tables corpus-bundle tauri-resources-tracked pcgen-residue-gate crate-wall token-coverage-selftest token-coverage pi-sweep declared-pi-audit audit-selftest reclaim-selftest driver-selftest corpus-sweep-selftest corpus-trap-audit-selftest root-lib frontend-install frontend-test frontend-typecheck class-dump class-census)
 
 usage() {
     sed -n '3,51p' "${BASH_SOURCE[0]}" | sed 's/^# \{0,1\}//'
@@ -238,6 +238,8 @@ if (( RELEASE )); then
                 || refuse "could not create the release tree $RELEASE_TREE"
         fi
         # fd 9 (the lock) stays open across exec; the commit's own verify.sh runs the check.
+        # Its retro events go to the caller's tree: one written in the release tree dirties it and the next check refuses.
+        export RETRO_EVENTS_DIR=${RETRO_EVENTS_DIR:-$HERE/docs/retro/events}
         exec bash "$RELEASE_TREE/scripts/verify.sh" "${ARGS[@]}"
     fi
 fi
@@ -695,13 +697,17 @@ run_name_terms() {
 # row with no marked test) cannot land: the full gate's `slow` stage would
 # run nothing for it. Python + git grep, no cargo: in BOTH stage sets. Its
 # self-test (a fixture tree holding an unlisted slow test must fail) is in
-# scripts/tests/test_slow_tier.py and runs first.
+# scripts/tests/test_slow_tier.py and runs first, with the test picker's tests
+# (scripts/tests/test_affected_tests.py, Python and git only), the brief checker's and the merge script's
+# (scripts/tests/test_brief_check.py, test_merge_pr.py: fake trees and fake gh/git, no network).
 # ---------------------------------------------------------------------------
 
 run_slow_list_check() {
     stage_start "slow-list-check — python3 scripts/slow_tier.py check"
     local log="$LOG_DIR/slow-list-check.log"
-    ( cd "$REPO_ROOT" && python3 -m unittest scripts/tests/test_slow_tier.py && python3 scripts/slow_tier.py check ) >"$log" 2>&1
+    ( cd "$REPO_ROOT" && python3 -m unittest scripts/tests/test_slow_tier.py scripts/tests/test_affected_tests.py \
+        scripts/tests/test_brief_check.py \
+        scripts/tests/test_merge_pr.py && python3 scripts/slow_tier.py check ) >"$log" 2>&1
     local status=$?
     if (( status != 0 )); then
         stage_fail slow-list-check "exit $status; $(grep -vE '^(\.|-|Ran|OK|$)' "$log" | head -1) — $log"
@@ -808,6 +814,31 @@ run_test_inventory() {
     fi
 
     stage_pass test-inventory "$ran selftest cases; $(tail -1 "$log")"
+}
+
+# ---------------------------------------------------------------------------
+# Stage: book-registry
+#
+# The per-book registration lists (the book table, the RuleSetId variants, the
+# catalog chains and registry lines, the generator tables) are generated from
+# data/corpus/*/book.json by scripts/book_registry.py. Runs its selftest, then
+# --check: a list whose block differs from what the manifests render fails.
+# Python, no build, no network: in BOTH stage sets.
+# ---------------------------------------------------------------------------
+
+run_book_registry() {
+    stage_start "book-registry — scripts/book_registry.py selftest, then --check"
+    local log="$LOG_DIR/book-registry.log"
+
+    ( cd "$REPO_ROOT" && python3 -m unittest -v scripts/tests/test_book_registry.py \
+        && exec python3 scripts/book_registry.py --check ) >"$log" 2>&1
+    local status=$?
+
+    if (( status != 0 )); then
+        stage_fail book-registry "exit $status; $(grep -m1 -E 'stale|FAIL|Error' "$log") — $log"
+        return
+    fi
+    stage_pass book-registry "$(tail -1 "$log")"
 }
 
 # ---------------------------------------------------------------------------
@@ -2018,9 +2049,9 @@ run_packs_full() {
 # ---------------------------------------------------------------------------
 
 run_desktop() {
-    stage_start "desktop — cargo test --locked -j $JOBS  (apps/desktop/src-tauri)"
+    stage_start "desktop — cargo test --locked --no-fail-fast -j $JOBS  (apps/desktop/src-tauri)"
     local log="$LOG_DIR/desktop.log"
-    cargo_suite "$log" "$TAURI_DIR" desktop --locked -j "$JOBS"
+    cargo_suite "$log" "$TAURI_DIR" desktop --locked --no-fail-fast -j "$JOBS"
     local status=$?
 
     if (( status != 0 )); then
@@ -2051,6 +2082,8 @@ run_slow() {
     local status=$?
     local summary; summary=$(grep -E '^slow tier (root|desktop):' "$log" | tr '\n' ';')
     if (( status != 0 )); then
+        # Name each failed test here: through the door the log stays in the guest's /tmp.
+        grep -E '^  (FAILED|listed but did not run:) ' "$log" | while IFS= read -r line; do say "    $line"; done
         stage_fail slow "exit $status; ${summary:-no tally} — $log"
         return
     fi
@@ -3020,6 +3053,7 @@ for stage in "${SELECTED[@]}"; do
         doc-links-selftest)  run_doc_links_selftest ;;
         doc-links)           run_doc_links ;;
         test-inventory)      run_test_inventory ;;
+        book-registry)       run_book_registry ;;
         pi-redaction-selftest) run_pi_redaction_selftest ;;
         provenance-selftest) run_provenance_selftest ;;
         reachability-audit-selftest) run_reachability_audit_selftest ;;

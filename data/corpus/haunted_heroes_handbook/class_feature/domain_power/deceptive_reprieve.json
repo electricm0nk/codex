@@ -1,0 +1,73 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-15T17:53:56Z",
+  "data": {
+    "key": "Domain Power ~ Deceptive Reprieve",
+    "name": "Deceptive Reprieve",
+    "class": "Domain Power",
+    "classes": [
+      "Cleric",
+      "Inquisitor",
+      "Paladin"
+    ],
+    "description": "When you touch a creature under direct mental control (such as that granted via dominate person, but not via charm person) or the victim of possession, that creature can attempt a new Will save against the control or possession effect with a +2 bonus. If the creature succeeds, the effect or possession is temporarily halted, as per protection from evil, for %1 rounds. While this ability is active, the target takes a –2 penalty on saves against new mind-affecting effects and new attempts at possession. You can use this ability %2 times per day.|TL/2|DeceptiveReprieveTimes",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Domain Power ~ Deceptive Reprieve"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "ClericClassFeatures.SpecialQuality.SpellLike.DomainPower.Trickery Domain"
+      },
+      {
+        "key": "DEFINE",
+        "value": "DeceptiveReprieveTimes|0"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.8"
+      },
+      {
+        "key": "DESC",
+        "value": "When you touch a creature under direct mental control (such as that granted via dominate person, but not via charm person) or the victim of possession, that creature can attempt a new Will save against the control or possession effect with a +2 bonus. If the creature succeeds, the effect or possession is temporarily halted, as per protection from evil, for %1 rounds. While this ability is active, the target takes a –2 penalty on saves against new mind-affecting effects and new attempts at possession. You can use this ability %2 times per day.|TL/2|DeceptiveReprieveTimes"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|DeceptiveReprieveTimes|DomainTrickeryTimes"
+      },
+      {
+        "key": "ASPECT",
+        "value": "Ability Benefit|(%1/day)|DeceptiveReprieveTimes"
+      },
+      {
+        "key": "ASPECT",
+        "value": "CheckCount|%1|DeceptiveReprieveTimes"
+      },
+      {
+        "key": "ASPECT",
+        "value": "CheckType|Uses per Day"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/haunted_heroes_handbook/hhh_abilities_class.lst",
+    "sha256": "702536dc1341f2a4f0c4f2640dcad73cbad4271d36f094dbb7a3097c2e7ee93e",
+    "line": 27,
+    "record_key": "Domain Power ~ Deceptive Reprieve"
+  },
+  "wiring_class": "derived",
+  "wiring_class_signals": [
+    "derived:prose_formula_segment"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

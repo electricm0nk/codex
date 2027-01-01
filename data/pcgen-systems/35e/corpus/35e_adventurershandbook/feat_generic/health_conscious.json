@@ -1,0 +1,52 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:40:57Z",
+  "data": {
+    "key": "Health Conscious",
+    "name": "Health Conscious",
+    "description": "You are so into the foods you eat that you are particularly careful of what types of food you eat, never over-eating, and ensuring you eat a healthy combination of foods, with plenty of vegetables and fruits.",
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "FEAT"
+      },
+      {
+        "key": "TYPE",
+        "value": "General"
+      },
+      {
+        "key": "PREABILITY",
+        "value": "1,CATEGORY=FEAT,Great Fortitude"
+      },
+      {
+        "key": "PRESTAT",
+        "value": "2,CON=13,WIS=13"
+      },
+      {
+        "key": "DESC",
+        "value": "You are so into the foods you eat that you are particularly careful of what types of food you eat, never over-eating, and ensuring you eat a healthy combination of foods, with plenty of vegetables and fruits."
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.82"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/nitehawk_interactive/adventurers_handbook/ahb_feats.lst",
+    "sha256": "0471e107264a51dfd728a8e63ce060e5da689e728f7cf32a0fb33f6da495cf07",
+    "line": 18,
+    "record_key": "Health Conscious"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

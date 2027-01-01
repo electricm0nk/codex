@@ -1,0 +1,32 @@
+[
+  {
+    "key": "Nameless Shadow ~ Face in the Crowd",
+    "class": "Rogue",
+    "level": 4,
+    "level_explicit": true,
+    "gate": "preclass",
+    "granted_via_archetype": true,
+    "corpus_record_exists": true,
+    "source": {
+      "kind": "class_feature_grant",
+      "path": "pathfinder/paizo/player_companion/merchants_manifest/mmf_abilities_class.lst",
+      "sha256": "c74592baf46d3cf6a284cf4fa78d5e45ff5b512b6f5db4487e2329f04969836e",
+      "line": 40
+    }
+  },
+  {
+    "key": "Nameless Shadow ~ Harmless Guise",
+    "class": "Rogue",
+    "level": 1,
+    "level_explicit": true,
+    "gate": "preclass",
+    "granted_via_archetype": true,
+    "corpus_record_exists": true,
+    "source": {
+      "kind": "class_feature_grant",
+      "path": "pathfinder/paizo/player_companion/merchants_manifest/mmf_abilities_class.lst",
+      "sha256": "c74592baf46d3cf6a284cf4fa78d5e45ff5b512b6f5db4487e2329f04969836e",
+      "line": 40
+    }
+  }
+]

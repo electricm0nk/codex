@@ -1,0 +1,164 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:23:43Z",
+  "data": {
+    "key": "Unsuffering",
+    "name": "Unsuffering",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "HD",
+        "value": "12"
+      },
+      {
+        "key": "TYPE",
+        "value": "PC.Prestige"
+      },
+      {
+        "key": "MAXLEVEL",
+        "value": "5"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.82"
+      },
+      {
+        "key": "BONUS",
+        "value": "COMBAT|BASEAB|classlevel(\"APPLIEDAS=NONEPIC\")|TYPE=Base.REPLACE"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|BASE.Reflex,BASE.Fortitude|classlevel(\"APPLIEDAS=NONEPIC\")/2+2"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|BASE.Will|classlevel(\"APPLIEDAS=NONEPIC\")/3"
+      },
+      {
+        "key": "FACT",
+        "value": "Abb|Uns"
+      }
+    ],
+    "class_lines": [
+      {
+        "line": 76,
+        "head": "CLASS:Unsuffering",
+        "raw_tokens": [
+          {
+            "key": "PREABILITY",
+            "value": "2,CATEGORY=FEAT,Diehard,Toughness"
+          },
+          {
+            "key": "PREABILITY",
+            "value": "1,CATEGORY=FEAT,Path of the Unyielding 5th Circle"
+          },
+          {
+            "key": "PRESKILL",
+            "value": "1,Concentration=4"
+          }
+        ]
+      },
+      {
+        "line": 78,
+        "head": "CLASS:Unsuffering",
+        "raw_tokens": [
+          {
+            "key": "STARTSKILLPTS",
+            "value": "2"
+          },
+          {
+            "key": "CSKILL",
+            "value": "Climb|TYPE=Craft|Handle Animal|Intimidate|Jump|Ride|Swim"
+          }
+        ]
+      },
+      {
+        "line": 79,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "ABILITYPOOL|Unsuffering Level 1 Choice|1"
+          },
+          {
+            "key": "ABILITY",
+            "value": "Internal|AUTOMATIC|TYPE=WeaponProfMartial"
+          },
+          {
+            "key": "ABILITY",
+            "value": "FEAT|AUTOMATIC|Simple Weapon Proficiency"
+          },
+          {
+            "key": "ABILITY",
+            "value": "FEAT|AUTOMATIC|Armor Proficiency (Light)|Armor Proficiency (Medium)"
+          },
+          {
+            "key": "ABILITY",
+            "value": "FEAT|AUTOMATIC|Shield Proficiency"
+          },
+          {
+            "key": "AUTO",
+            "value": "WEAPONPROF|TYPE=Martial"
+          }
+        ]
+      },
+      {
+        "line": 80,
+        "head": "2",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "ABILITYPOOL|Unsuffering Level 2 Choice|1"
+          }
+        ]
+      },
+      {
+        "line": 81,
+        "head": "3",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "ABILITYPOOL|Unsuffering Level 3 Choice|1"
+          }
+        ]
+      },
+      {
+        "line": 82,
+        "head": "4",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "ABILITYPOOL|Unsuffering Level 4 Choice|1"
+          }
+        ]
+      },
+      {
+        "line": 83,
+        "head": "5",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "ABILITYPOOL|Unsuffering Level 5 Choice|1"
+          }
+        ]
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/fantasy_flight_games/dawn_forge/dawn_forge_campaign_setting/dawnforge_classes_legendary.lst",
+    "sha256": "9d163d4b2e3ec6de32871d94ac34315599a093aad8d79d9ae1119e1847e4384f",
+    "line": 74,
+    "record_key": "Unsuffering"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

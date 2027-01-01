@@ -1,0 +1,96 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:21:45Z",
+  "data": {
+    "key": "Armor of Waves",
+    "name": "Armor of Waves",
+    "description": "Spout of water provides +4 deflection, +2 grapple checks, swim speed and water breathing",
+    "raw_tokens": [
+      {
+        "key": "TYPE",
+        "value": "Divine"
+      },
+      {
+        "key": "CLASSES",
+        "value": "Cleric,Druid=6"
+      },
+      {
+        "key": "SCHOOL",
+        "value": "Conjuration"
+      },
+      {
+        "key": "SUBSCHOOL",
+        "value": "Creation"
+      },
+      {
+        "key": "DESCRIPTOR",
+        "value": "Water"
+      },
+      {
+        "key": "COMPS",
+        "value": "V, S, M, DF"
+      },
+      {
+        "key": "CASTTIME",
+        "value": "1 standard action"
+      },
+      {
+        "key": "RANGE",
+        "value": "Personal"
+      },
+      {
+        "key": "TARGETAREA",
+        "value": "Caster"
+      },
+      {
+        "key": "DURATION",
+        "value": "(CASTERLEVEL) rounds [D]"
+      },
+      {
+        "key": "SAVEINFO",
+        "value": "Reflex negates (objects only) see text"
+      },
+      {
+        "key": "SPELLRES",
+        "value": "No"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.9"
+      },
+      {
+        "key": "DESC",
+        "value": "Spout of water provides +4 deflection, +2 grapple checks, swim speed and water breathing"
+      },
+      {
+        "key": "TEMPBONUS",
+        "value": "ANYPC|COMBAT|AC|4|TYPE=Deflection"
+      },
+      {
+        "key": "TEMPBONUS",
+        "value": "ANYPC|COMBAT|TOHIT.GRAPPLE|2|TYPE=Circumstance"
+      },
+      {
+        "key": "TEMPBONUS",
+        "value": "ANYPC|SKILL|Swim|10"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/bloodstone_press/god_spells/godspells_spells.lst",
+    "sha256": "d57b0f0c5b79dd3f69c218b9913e01683ae26daf5dc902fb4f4cd16519ae9ee3",
+    "line": 13,
+    "record_key": "Armor of Waves"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

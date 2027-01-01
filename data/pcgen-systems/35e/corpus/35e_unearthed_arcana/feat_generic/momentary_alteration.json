@@ -1,0 +1,52 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:30:33Z",
+  "data": {
+    "key": "Momentary Alteration",
+    "name": "Momentary Alteration",
+    "description": "[Not Implemented] You can briefly transform yourself into a second form, acquiring its physical qualities.",
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "FEAT"
+      },
+      {
+        "key": "TYPE",
+        "value": "Spelltouched"
+      },
+      {
+        "key": "PRETEXT",
+        "value": "Prerequisite: Exposure to alter self spell."
+      },
+      {
+        "key": "DESC",
+        "value": "[Not Implemented] You can briefly transform yourself into a second form, acquiring its physical qualities."
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.94"
+      },
+      {
+        "key": "BENEFIT",
+        "value": "Choose one specific form that you've turned yourself into with the alter self spell. Once per day, you can use alter self as a spell-like ability to turn yourself into this form for 1 minute. Special: You can gain Momentary Alteration multiple times. Each time you take the feat, you can either extend the duration of an already chosen alternate form by 1 minute or choose another specific form from among those you've experienced after casting alter self on yourself."
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/wizards_of_the_coast/unearthed_arcana/ua_feats.lst",
+    "sha256": "a603b20ecd9b1ce419b2face7d8632614347c904d30818fefb2acb25cbc37aba",
+    "line": 31,
+    "record_key": "Momentary Alteration"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

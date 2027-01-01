@@ -1,0 +1,166 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:57:34Z",
+  "data": {
+    "key": "See Sound",
+    "name": "See Sound",
+    "description": "You use visual sensation to hear",
+    "raw_tokens": [
+      {
+        "key": "TYPE",
+        "value": "Psionic"
+      },
+      {
+        "key": "CLASSES",
+        "value": "Psion,Psychic Warrior=1"
+      },
+      {
+        "key": "STAT",
+        "value": "STR"
+      },
+      {
+        "key": "SCHOOL",
+        "value": "Psychometabolism"
+      },
+      {
+        "key": "COMPS",
+        "value": "Vi"
+      },
+      {
+        "key": "CASTTIME",
+        "value": "1 action"
+      },
+      {
+        "key": "RANGE",
+        "value": "Personal"
+      },
+      {
+        "key": "TARGETAREA",
+        "value": "You"
+      },
+      {
+        "key": "DURATION",
+        "value": "(10*CASTERLEVEL) minutes [D]"
+      },
+      {
+        "key": "SAVEINFO",
+        "value": "None"
+      },
+      {
+        "key": "SPELLRES",
+        "value": "No"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "srdpsionicpowersqrstuvw"
+      },
+      {
+        "key": "DESC",
+        "value": "You use visual sensation to hear|!PRERULE:1,DisplayFullSpell"
+      },
+      {
+        "key": "TEMPDESC",
+        "value": "Grants bonus to Listen.  Stacks with Feel Sound"
+      },
+      {
+        "key": "TEMPBONUS",
+        "value": "PC|SKILL|Listen|1|TYPE=Enhancement.REPLACE"
+      }
+    ],
+    "mods": [
+      {
+        "path": "3e/wizards_of_the_coast/srd/psionics/srd_spells_psionic.lst",
+        "line": 559,
+        "raw_tokens": [
+          {
+            "key": "DESC",
+            "value": "The manifester experiences sound translated through visual sensation (by sight). The manifester must be able to see normally or also have feel light active. The manifester's eyes convert sound to light: he or she can see sound even in darkness, as long as some noise is present to give objects shape. The manifester is \"blinded\" in complete silence. The character's range of sight does not change. If the manifester's ears are working normally, the expanded reception gives a +1 enhancement bonus on all Listen checks. If used in conjunction with feel light, the bonus is +2.|PRERULE:1,DisplayFullSpell"
+          }
+        ]
+      }
+    ],
+    "effective_tokens": [
+      {
+        "key": "TYPE",
+        "value": "Psionic"
+      },
+      {
+        "key": "CLASSES",
+        "value": "Psion,Psychic Warrior=1"
+      },
+      {
+        "key": "STAT",
+        "value": "STR"
+      },
+      {
+        "key": "SCHOOL",
+        "value": "Psychometabolism"
+      },
+      {
+        "key": "COMPS",
+        "value": "Vi"
+      },
+      {
+        "key": "CASTTIME",
+        "value": "1 action"
+      },
+      {
+        "key": "RANGE",
+        "value": "Personal"
+      },
+      {
+        "key": "TARGETAREA",
+        "value": "You"
+      },
+      {
+        "key": "DURATION",
+        "value": "(10*CASTERLEVEL) minutes [D]"
+      },
+      {
+        "key": "SAVEINFO",
+        "value": "None"
+      },
+      {
+        "key": "SPELLRES",
+        "value": "No"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "srdpsionicpowersqrstuvw"
+      },
+      {
+        "key": "DESC",
+        "value": "You use visual sensation to hear|!PRERULE:1,DisplayFullSpell"
+      },
+      {
+        "key": "TEMPDESC",
+        "value": "Grants bonus to Listen.  Stacks with Feel Sound"
+      },
+      {
+        "key": "TEMPBONUS",
+        "value": "PC|SKILL|Listen|1|TYPE=Enhancement.REPLACE"
+      },
+      {
+        "key": "DESC",
+        "value": "The manifester experiences sound translated through visual sensation (by sight). The manifester must be able to see normally or also have feel light active. The manifester's eyes convert sound to light: he or she can see sound even in darkness, as long as some noise is present to give objects shape. The manifester is \"blinded\" in complete silence. The character's range of sight does not change. If the manifester's ears are working normally, the expanded reception gives a +1 enhancement bonus on all Listen checks. If used in conjunction with feel light, the bonus is +2.|PRERULE:1,DisplayFullSpell"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/wizards_of_the_coast/srd/psionics/srd_spells_psionic.lst",
+    "sha256": "ed72e3f02073614a34e6876366c9caf6a1d53798152b4cff66f823979b85a4b6",
+    "line": 256,
+    "record_key": "See Sound"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

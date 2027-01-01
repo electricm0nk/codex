@@ -1,0 +1,168 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-27T01:05:03Z",
+  "data": {
+    "key": "Animal Messenger",
+    "name": "Animal Messenger",
+    "description": "By means of this spell, you use an animal to deliver a message. Choose a Tiny beast you can see within range, such as a squirrel, a blue jay, or a bat. You specify a location, which you must have visited, and a recipient who matches a general description, such as \"a man or woman dressed in the uniform of the town guard\" or \"a red-haired dwarf wearing a pointed hat.\" You also speak a message of up to twenty-five words. The target beast travels for the duration of the spell toward the specified location, covering about 50 miles per 24 hours for a flying messenger, or 25 miles for other animals. When the messenger arrives, it delivers your message to the creature that you described, replicating the sound of your voice. The messenger speaks only to a creature matching the description you gave. If the messenger doesn't reach its destination before the spell ends, the message is lost, and the beast makes its way back to where you cast this spell. At Higher Levels. If you cast this spell using a spell slot of 3nd level or higher, the duration of the spell increases by 48 hours for each slot level above 2nd.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Animal Messenger"
+      },
+      {
+        "key": "TYPE",
+        "value": "Arcane.Divine.Spell"
+      },
+      {
+        "key": "SCHOOL",
+        "value": "Enchantment"
+      },
+      {
+        "key": "SUBSCHOOL",
+        "value": "Ritual"
+      },
+      {
+        "key": "COMPS",
+        "value": "V, S, M (a morsel of food)"
+      },
+      {
+        "key": "CASTTIME",
+        "value": "1 action"
+      },
+      {
+        "key": "RANGE",
+        "value": "30 feet"
+      },
+      {
+        "key": "DURATION",
+        "value": "24 hours"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.115"
+      },
+      {
+        "key": "DESC",
+        "value": "By means of this spell, you use an animal to deliver a message. Choose a Tiny beast you can see within range, such as a squirrel, a blue jay, or a bat. You specify a location, which you must have visited, and a recipient who matches a general description, such as \"a man or woman dressed in the uniform of the town guard\" or \"a red-haired dwarf wearing a pointed hat.\" You also speak a message of up to twenty-five words. The target beast travels for the duration of the spell toward the specified location, covering about 50 miles per 24 hours for a flying messenger, or 25 miles for other animals. When the messenger arrives, it delivers your message to the creature that you described, replicating the sound of your voice. The messenger speaks only to a creature matching the description you gave. If the messenger doesn't reach its destination before the spell ends, the message is lost, and the beast makes its way back to where you cast this spell. At Higher Levels. If you cast this spell using a spell slot of 3nd level or higher, the duration of the spell increases by 48 hours for each slot level above 2nd."
+      }
+    ],
+    "mods": [
+      {
+        "path": "5e/wizards_of_the_coast/srd5/srd5_spells.lst",
+        "line": 368,
+        "raw_tokens": [
+          {
+            "key": "CLASSES",
+            "value": "Bard=2"
+          }
+        ]
+      },
+      {
+        "path": "5e/wizards_of_the_coast/srd5/srd5_spells.lst",
+        "line": 586,
+        "raw_tokens": [
+          {
+            "key": "CLASSES",
+            "value": "Druid=2"
+          }
+        ]
+      },
+      {
+        "path": "5e/wizards_of_the_coast/srd5/srd5_spells.lst",
+        "line": 728,
+        "raw_tokens": [
+          {
+            "key": "CLASSES",
+            "value": "Ranger=2"
+          }
+        ]
+      },
+      {
+        "path": "5e/wizards_of_the_coast/srd5/srd5_spells.lst",
+        "line": 1149,
+        "raw_tokens": [
+          {
+            "key": "CLASSES",
+            "value": "Warlock Book of Shadows=1"
+          }
+        ]
+      }
+    ],
+    "effective_tokens": [
+      {
+        "key": "KEY",
+        "value": "Animal Messenger"
+      },
+      {
+        "key": "TYPE",
+        "value": "Arcane.Divine.Spell"
+      },
+      {
+        "key": "SCHOOL",
+        "value": "Enchantment"
+      },
+      {
+        "key": "SUBSCHOOL",
+        "value": "Ritual"
+      },
+      {
+        "key": "COMPS",
+        "value": "V, S, M (a morsel of food)"
+      },
+      {
+        "key": "CASTTIME",
+        "value": "1 action"
+      },
+      {
+        "key": "RANGE",
+        "value": "30 feet"
+      },
+      {
+        "key": "DURATION",
+        "value": "24 hours"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.115"
+      },
+      {
+        "key": "DESC",
+        "value": "By means of this spell, you use an animal to deliver a message. Choose a Tiny beast you can see within range, such as a squirrel, a blue jay, or a bat. You specify a location, which you must have visited, and a recipient who matches a general description, such as \"a man or woman dressed in the uniform of the town guard\" or \"a red-haired dwarf wearing a pointed hat.\" You also speak a message of up to twenty-five words. The target beast travels for the duration of the spell toward the specified location, covering about 50 miles per 24 hours for a flying messenger, or 25 miles for other animals. When the messenger arrives, it delivers your message to the creature that you described, replicating the sound of your voice. The messenger speaks only to a creature matching the description you gave. If the messenger doesn't reach its destination before the spell ends, the message is lost, and the beast makes its way back to where you cast this spell. At Higher Levels. If you cast this spell using a spell slot of 3nd level or higher, the duration of the spell increases by 48 hours for each slot level above 2nd."
+      },
+      {
+        "key": "CLASSES",
+        "value": "Bard=2"
+      },
+      {
+        "key": "CLASSES",
+        "value": "Druid=2"
+      },
+      {
+        "key": "CLASSES",
+        "value": "Ranger=2"
+      },
+      {
+        "key": "CLASSES",
+        "value": "Warlock Book of Shadows=1"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "5e/wizards_of_the_coast/srd5/srd5_spells.lst",
+    "sha256": "5f2292c78fa582faaa584f710044bd01dfa5f9ff2cde0848255744f5b2202d5f",
+    "line": 30,
+    "record_key": "Animal Messenger"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

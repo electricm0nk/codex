@@ -1,0 +1,44 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:28:06Z",
+  "data": {
+    "key": "Extra Domain SPELL",
+    "name": "Extra Domain SPELL",
+    "description": "Extra Domain Spell",
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "SpecialQuality.ClassAbility"
+      },
+      {
+        "key": "DESC",
+        "value": "Extra Domain Spell"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.18"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/secular_games/lines_of_legend/winter_elves/winterelves_abilities_class.lst",
+    "sha256": "8f9ad074231e7512610c282630c535d1e918bdfb5628a42f3510b30cc8759de7",
+    "line": 11,
+    "record_key": "Extra Domain SPELL"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

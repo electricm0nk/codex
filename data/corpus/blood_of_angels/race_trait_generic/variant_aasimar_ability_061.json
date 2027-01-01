@@ -1,0 +1,70 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-23T09:35:18Z",
+  "data": {
+    "key": "Variant Aasimar Ability 061",
+    "name": "Offensive Training Against Evil Outsiders",
+    "description": "You gain a +1 racial bonus on attack and damage rolls against evil outsiders.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Variant Aasimar Ability 061"
+      },
+      {
+        "key": "SORTKEY",
+        "value": "Variant Aasimar Ability 061"
+      },
+      {
+        "key": "OUTPUTNAME",
+        "value": "Offensive Training"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "RacialTraits.Aasimar Racial Trait.Variant Aasimar Ability.SpecialAttack.Special Attack"
+      },
+      {
+        "key": "PREABILITY",
+        "value": "1,CATEGORY=Special Ability,Aasimar ~ Variant Ability"
+      },
+      {
+        "key": "DESC",
+        "value": "You gain a +1 racial bonus on attack and damage rolls against evil outsiders."
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.19"
+      },
+      {
+        "key": "ASPECT",
+        "value": "ChildAbility|Variant Aasimar Ability"
+      },
+      {
+        "key": "ASPECT",
+        "value": "CombatBonus|+1 racial bonus on attack and damage rolls against evil outsiders."
+      },
+      {
+        "key": "ASPECT",
+        "value": "StatBlockName|+1 on attack and damage rolls against evil outsiders"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/blood_of_angels/boa_abilities_race.lst",
+    "sha256": "1851f5b0689f07b521ff383a441c5ab90125fc0d605fca6c6b29f5e29e01449a",
+    "line": 198,
+    "record_key": "Variant Aasimar Ability 061"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

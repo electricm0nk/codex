@@ -5,10 +5,16 @@
   "data": {
     "key": "Gauntlet (Spiked)",
     "category": "arms_armor",
-    "name": "Spiked Gauntlet (Base)",
+    "name": "Gauntlet, Spiked",
     "cost_gp": 5.0,
     "weight_lbs": null,
-    "description": "The cost and weight given are for a single gauntlet. An attack with a spiked gauntlet is considered an armed attack. Your opponent cannot use a disarm action to disarm you of spiked gauntlets."
+    "description": "The cost and weight given are for a single gauntlet. An attack with a spiked gauntlet is considered an armed attack. Your opponent cannot use a disarm action to disarm you of spiked gauntlets.",
+    "raw_tokens": [
+      {
+        "key": "BASEITEM",
+        "value": "Spiked Gauntlet (Base)"
+      }
+    ]
   },
   "source": {
     "kind": "lst_inherited_copy",

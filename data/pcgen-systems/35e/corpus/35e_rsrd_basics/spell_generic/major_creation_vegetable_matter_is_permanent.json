@@ -1,0 +1,76 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:42:39Z",
+  "data": {
+    "key": "Major Creation (vegetable matter is permanent)",
+    "name": "Major Creation (vegetable matter is permanent)",
+    "description": "As minor creation, plus stone and metal.",
+    "raw_tokens": [
+      {
+        "key": "TYPE",
+        "value": "Arcane.Divine"
+      },
+      {
+        "key": "SCHOOL",
+        "value": "Conjuration"
+      },
+      {
+        "key": "SUBSCHOOL",
+        "value": "Creation"
+      },
+      {
+        "key": "COMPS",
+        "value": "None"
+      },
+      {
+        "key": "CASTTIME",
+        "value": "10 minutes"
+      },
+      {
+        "key": "RANGE",
+        "value": "Close"
+      },
+      {
+        "key": "TARGETAREA",
+        "value": "Unattended, nonmagical object of nonliving plant matter, up to 1 cu. ft./level"
+      },
+      {
+        "key": "DURATION",
+        "value": "See text"
+      },
+      {
+        "key": "SAVEINFO",
+        "value": "None"
+      },
+      {
+        "key": "SPELLRES",
+        "value": "No"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "SpellsM-O"
+      },
+      {
+        "key": "DESC",
+        "value": "As minor creation, plus stone and metal."
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/wizards_of_the_coast/rsrd/basics/rsrd_spells.lst",
+    "sha256": "3abaea061bdf4de70b8b2bfc4b6578f1ac5e34cc32d4abe31a891d87a0cd7b4e",
+    "line": 1492,
+    "record_key": "Major Creation (vegetable matter is permanent)"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

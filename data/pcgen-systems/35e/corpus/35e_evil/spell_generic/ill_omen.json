@@ -1,0 +1,76 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-26T22:38:18Z",
+  "data": {
+    "key": "Ill Omen",
+    "name": "Ill Omen",
+    "description": "This spell gives the caster insight into his future actions.  However, it only reveals whether a decision results in a detrimental effect or not.",
+    "raw_tokens": [
+      {
+        "key": "TYPE",
+        "value": "Divine"
+      },
+      {
+        "key": "CLASSES",
+        "value": "Cleric=2"
+      },
+      {
+        "key": "SCHOOL",
+        "value": "Divination"
+      },
+      {
+        "key": "COMPS",
+        "value": "V S DF"
+      },
+      {
+        "key": "CASTTIME",
+        "value": "1 full round"
+      },
+      {
+        "key": "RANGE",
+        "value": "0"
+      },
+      {
+        "key": "TARGETAREA",
+        "value": "Personal"
+      },
+      {
+        "key": "DURATION",
+        "value": "Instantaneous"
+      },
+      {
+        "key": "SAVEINFO",
+        "value": "None"
+      },
+      {
+        "key": "SPELLRES",
+        "value": "No"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.64"
+      },
+      {
+        "key": "DESC",
+        "value": "This spell gives the caster insight into his future actions.  However, it only reveals whether a decision results in a detrimental effect or not."
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/alderac_entertainment_group/evil/evil_35e/evil_spells_35e.lst",
+    "sha256": "ba530a57ba6350983c09df0261a669042abf93013bfd7bff38c3a4bddbf0854a",
+    "line": 10,
+    "record_key": "Ill Omen"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

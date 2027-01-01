@@ -1,0 +1,165 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:43:29Z",
+  "data": {
+    "member_types": [
+      "EpicWizard",
+      "EpicLoremaster",
+      "CosmicDescryer"
+    ],
+    "key": "Craft Epic Magic Arms and Armor",
+    "name": "Craft Epic Magic Arms and Armor",
+    "description": "You can craft magic arms and armor which exceed the normal limits for such items.",
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "FEAT"
+      },
+      {
+        "key": "TYPE",
+        "value": "ItemCreation.Epic"
+      },
+      {
+        "key": "PREABILITY",
+        "value": "1,CATEGORY=FEAT,Craft Magic Arms and Armor"
+      },
+      {
+        "key": "PRELEVEL",
+        "value": "MIN=21"
+      },
+      {
+        "key": "PRESKILL",
+        "value": "2,Knowledge (Arcana)=28,Spellcraft=28"
+      },
+      {
+        "key": "DESC",
+        "value": "You can craft magic arms and armor which exceed the normal limits for such items."
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "EpicFeats"
+      }
+    ],
+    "mods": [
+      {
+        "path": "35e/wizards_of_the_coast/rsrd/epic/rsrd_feats_epic.lst",
+        "line": 520,
+        "raw_tokens": [
+          {
+            "key": "TYPE",
+            "value": "EpicWizard"
+          }
+        ]
+      },
+      {
+        "path": "35e/wizards_of_the_coast/rsrd/epic/rsrd_feats_epic.lst",
+        "line": 746,
+        "raw_tokens": [
+          {
+            "key": "TYPE",
+            "value": "EpicLoremaster"
+          }
+        ]
+      },
+      {
+        "path": "35e/wizards_of_the_coast/rsrd/epic/rsrd_feats_epic.lst",
+        "line": 846,
+        "raw_tokens": [
+          {
+            "key": "TYPE",
+            "value": "CosmicDescryer"
+          }
+        ]
+      },
+      {
+        "path": "35e/wizards_of_the_coast/rsrd/epic/rsrd_feats_epic_mods.lst",
+        "line": 302,
+        "raw_tokens": [
+          {
+            "key": "TYPE",
+            "value": "EpicWizard"
+          }
+        ]
+      },
+      {
+        "path": "35e/wizards_of_the_coast/rsrd/epic/rsrd_feats_epic_mods.lst",
+        "line": 528,
+        "raw_tokens": [
+          {
+            "key": "TYPE",
+            "value": "EpicLoremaster"
+          }
+        ]
+      },
+      {
+        "path": "35e/wizards_of_the_coast/rsrd/epic/rsrd_feats_epic_mods.lst",
+        "line": 628,
+        "raw_tokens": [
+          {
+            "key": "TYPE",
+            "value": "CosmicDescryer"
+          }
+        ]
+      }
+    ],
+    "effective_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "FEAT"
+      },
+      {
+        "key": "TYPE",
+        "value": "ItemCreation.Epic"
+      },
+      {
+        "key": "PREABILITY",
+        "value": "1,CATEGORY=FEAT,Craft Magic Arms and Armor"
+      },
+      {
+        "key": "PRELEVEL",
+        "value": "MIN=21"
+      },
+      {
+        "key": "PRESKILL",
+        "value": "2,Knowledge (Arcana)=28,Spellcraft=28"
+      },
+      {
+        "key": "DESC",
+        "value": "You can craft magic arms and armor which exceed the normal limits for such items."
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "EpicFeats"
+      },
+      {
+        "key": "TYPE",
+        "value": "EpicWizard"
+      },
+      {
+        "key": "TYPE",
+        "value": "EpicLoremaster"
+      },
+      {
+        "key": "TYPE",
+        "value": "CosmicDescryer"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/wizards_of_the_coast/rsrd/epic/rsrd_feats_epic.lst",
+    "sha256": "5febdae919faab2195fc419745764a599f15655c1a89c5d702450e6adb28fab7",
+    "line": 179,
+    "record_key": "Craft Epic Magic Arms and Armor"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

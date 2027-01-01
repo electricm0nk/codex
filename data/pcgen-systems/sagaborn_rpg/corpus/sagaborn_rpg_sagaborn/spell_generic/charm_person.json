@@ -1,0 +1,60 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T18:13:41Z",
+  "data": {
+    "key": "Charm Person",
+    "name": "Charm Person",
+    "description": "This spell makes a humanoid creature regard you as its trusted friend and ally (treat the target's attitude as friendly). If the creature is currently being threatened or attacked by you or your allies, however, it receives a +5 bonus on its saving throw. The spell does not enable you to control the charmed person as if it were an automaton, but it perceives your words and actions in the most favorable way. You can try to give the subject orders, but you must win an opposed Heroic Action to convince it to do anything it wouldn't ordinarily do. (Retries are not allowed.) An affected creature never obeys suicidal or obviously harmful orders, but it might be convinced that something very dangerous is worth doing. Any act by you or your apparent allies that threatens the Charmed person breaks the spell. You must speak the person's language to communicate your commands, or else be good at pantomiming.",
+    "raw_tokens": [
+      {
+        "key": "CLASSES",
+        "value": "Mana=1"
+      },
+      {
+        "key": "CASTTIME",
+        "value": "1 standard action"
+      },
+      {
+        "key": "RANGE",
+        "value": "25'"
+      },
+      {
+        "key": "TARGETAREA",
+        "value": "One humanoid creature"
+      },
+      {
+        "key": "DURATION",
+        "value": "1 hour per level"
+      },
+      {
+        "key": "SAVEINFO",
+        "value": "Will negates"
+      },
+      {
+        "key": "DESC",
+        "value": "This spell makes a humanoid creature regard you as its trusted friend and ally (treat the target's attitude as friendly). If the creature is currently being threatened or attacked by you or your allies, however, it receives a +5 bonus on its saving throw. The spell does not enable you to control the charmed person as if it were an automaton, but it perceives your words and actions in the most favorable way. You can try to give the subject orders, but you must win an opposed Heroic Action to convince it to do anything it wouldn't ordinarily do. (Retries are not allowed.) An affected creature never obeys suicidal or obviously harmful orders, but it might be convinced that something very dangerous is worth doing. Any act by you or your apparent allies that threatens the Charmed person breaks the spell. You must speak the person's language to communicate your commands, or else be good at pantomiming."
+      },
+      {
+        "key": "FACT",
+        "value": "MANA|1"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "sagaborn_rpg/lone_wanderer_entertainment/campaign/srs_spells.lst",
+    "sha256": "930a4475adeca2e0da1245f1cb5f70b29a74ae6e76149e08134a73feff9f1a39",
+    "line": 26,
+    "record_key": "Charm Person"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

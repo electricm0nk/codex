@@ -1,0 +1,55 @@
+{
+  "format": "codex.rules_tables/1",
+  "table": "adventurers_armory_2/spell_list/SPELL_LIST",
+  "licence": {
+    "license": "OGL",
+    "book": "adventurers_armory_2",
+    "screen": "pi_screening::classify_field",
+    "pi_hits": [],
+    "redacted": []
+  },
+  "rows": [
+    {
+      "key": "Allied Cloak",
+      "name_pi_line": null,
+      "school": "Abjuration",
+      "level": 2,
+      "description": "You cause a cloak, shawl, poncho, or other outer garment you are wearing to animate to aid and defend you. The cloak provides a +2 shield bonus to your AC. In addition, once each round during your turn, you can take a free action to direct your cloak to use the aid another action to assist your skill check, attack roll, or AC. The cloak has an attack bonus or a total skill bonus equal to your caster level plus your key spellcasting ability score modifier (Charisma for bards, Intelligence for wizards, and so on). If another creature dons the cloak during the duration, the cloak provides its protection and aid to the wearer, but it still uses the same bonus on the aid another actions as if you were the wearer. The cloak cannot take any other type of action."
+    },
+    {
+      "key": "Billowing Skirt",
+      "name_pi_line": null,
+      "school": "Transmutation",
+      "level": 2,
+      "description": "A skirt, kilt, or gown you are wearing enables you to control your falls through the air. A creature wearing the enchanted item of clothing falls slowly as if affected by feather fall and can attempt a DC 15 Fly skill check as a move action to hover in place for 1 round."
+    },
+    {
+      "key": "Grappling Scarf",
+      "name_pi_line": null,
+      "school": "Transmutation",
+      "level": 1,
+      "description": "A scarf you are wearing frays at the end into hook-like shapes and can extend to incredible lengths. Although your scarf retains its weight, its frayed ends function as a grappling hook that can be thrown with a range increment of 20 feet. Your scarf elongates to 100 feet the first time it is thrown during the spell duration. Regardless of its apparent material, the scarf is as strong and easy to climb as a knotted silk rope. At the end of the duration, the scarf detaches and returns to its former shape, fluttering down from its position if you haven't already retrieved it."
+    },
+    {
+      "key": "Restful Cloak",
+      "name_pi_line": null,
+      "school": "Conjuration",
+      "level": 2,
+      "description": "A cloak you are wearing transforms into a canvas tent large enough to hold four Medium creatures, firmly pitched in a flat area adjacent to you (if there is no such area, this spell simply fails). A creature regains 1 hit point for each hour it rests in the tent, in addition to any other benefits of resting. Additionally, a fatigued creature resting within the tent for 1 hour loses the fatigued condition, but a creature cannot recover from being fatigued more than once per casting of restful cloak. At the end of the spell's duration, the tent transforms back into a cloak. If the tent is moved prior to the expiration of the spell's duration, the spell immediately ends."
+    },
+    {
+      "key": "Sculpted Cape",
+      "name_pi_line": null,
+      "school": "Transmutation",
+      "level": 1,
+      "description": "Your cape, cloak, or shawl stiffens and maintains its shape even if removed. A sculpted cape has hardness 2 and %1 hit points, and it can support %1 pounds of weight. An unworn sculpted cape can provide cover."
+    },
+    {
+      "key": "Surefoot Boots",
+      "name_pi_line": null,
+      "school": "Transmutation",
+      "level": 2,
+      "description": "You touch your boots, shoes, or other footwear and imbue them with the ability to find purchase on even the most treacherous ground. While the spell is in effect, the footwear's wearer treats any Acrobatics skill check to balance as though the wearer had rolled a 20."
+    }
+  ]
+}

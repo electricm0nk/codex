@@ -1,0 +1,123 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:43:29Z",
+  "data": {
+    "member_types": [
+      "EpicDruid"
+    ],
+    "key": "Magical Beast Wild Shape",
+    "name": "Magical Beast Wild Shape",
+    "description": "You can use your normal wild shape ability to take the form of a magical beast. The size limitation is the same as your limitation on animal size. You gain all supernatural abilities of the magical beast whose form you take.",
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "FEAT"
+      },
+      {
+        "key": "TYPE",
+        "value": "Wild.Epic"
+      },
+      {
+        "key": "PRELEVEL",
+        "value": "MIN=21"
+      },
+      {
+        "key": "PRESKILL",
+        "value": "1,Knowledge (Nature)=27"
+      },
+      {
+        "key": "PRESTAT",
+        "value": "1,WIS=25"
+      },
+      {
+        "key": "PREVARGTEQ",
+        "value": "WildShapeTimes,6"
+      },
+      {
+        "key": "DESC",
+        "value": "You can use your normal wild shape ability to take the form of a magical beast. The size limitation is the same as your limitation on animal size. You gain all supernatural abilities of the magical beast whose form you take."
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "EpicFeats"
+      }
+    ],
+    "mods": [
+      {
+        "path": "35e/wizards_of_the_coast/rsrd/epic/rsrd_feats_epic.lst",
+        "line": 335,
+        "raw_tokens": [
+          {
+            "key": "TYPE",
+            "value": "EpicDruid"
+          }
+        ]
+      },
+      {
+        "path": "35e/wizards_of_the_coast/rsrd/epic/rsrd_feats_epic_mods.lst",
+        "line": 117,
+        "raw_tokens": [
+          {
+            "key": "TYPE",
+            "value": "EpicDruid"
+          }
+        ]
+      }
+    ],
+    "effective_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "FEAT"
+      },
+      {
+        "key": "TYPE",
+        "value": "Wild.Epic"
+      },
+      {
+        "key": "PRELEVEL",
+        "value": "MIN=21"
+      },
+      {
+        "key": "PRESKILL",
+        "value": "1,Knowledge (Nature)=27"
+      },
+      {
+        "key": "PRESTAT",
+        "value": "1,WIS=25"
+      },
+      {
+        "key": "PREVARGTEQ",
+        "value": "WildShapeTimes,6"
+      },
+      {
+        "key": "DESC",
+        "value": "You can use your normal wild shape ability to take the form of a magical beast. The size limitation is the same as your limitation on animal size. You gain all supernatural abilities of the magical beast whose form you take."
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "EpicFeats"
+      },
+      {
+        "key": "TYPE",
+        "value": "EpicDruid"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/wizards_of_the_coast/rsrd/epic/rsrd_feats_epic.lst",
+    "sha256": "5febdae919faab2195fc419745764a599f15655c1a89c5d702450e6adb28fab7",
+    "line": 207,
+    "record_key": "Magical Beast Wild Shape"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

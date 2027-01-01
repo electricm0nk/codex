@@ -1,0 +1,44 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:53:25Z",
+  "data": {
+    "key": "Enhanced Resistance",
+    "name": "Enhanced Resistance",
+    "description": "One of your energy resistances is now more powerful.",
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "FEAT"
+      },
+      {
+        "key": "TYPE",
+        "value": "General"
+      },
+      {
+        "key": "DESC",
+        "value": "One of your energy resistances is now more powerful."
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.23"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/fantasy_flight_games/legends_and_lairs/school_of_evocation/schoolevocation_feats.lst",
+    "sha256": "48b7cb6de29845e1ebd51cac7b7b13a9e2c5fac77039a73195f39b31615adbf1",
+    "line": 10,
+    "record_key": "Enhanced Resistance"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

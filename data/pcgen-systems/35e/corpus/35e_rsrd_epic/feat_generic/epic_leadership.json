@@ -1,0 +1,223 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:43:29Z",
+  "data": {
+    "member_types": [
+      "EpicBard",
+      "EpicFighter",
+      "EpicPaladin",
+      "EpicBlackguard",
+      "DivineEmissary"
+    ],
+    "key": "Epic Leadership",
+    "name": "Epic Leadership",
+    "description": "You attract a more powerful cohort and followers.",
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "FEAT"
+      },
+      {
+        "key": "TYPE",
+        "value": "Epic"
+      },
+      {
+        "key": "PREABILITY",
+        "value": "1,CATEGORY=FEAT,Leadership"
+      },
+      {
+        "key": "PRELEVEL",
+        "value": "MIN=21"
+      },
+      {
+        "key": "PRESTAT",
+        "value": "1,CHA=25"
+      },
+      {
+        "key": "PREVARGTEQ",
+        "value": "LeadershipScore,25"
+      },
+      {
+        "key": "DESC",
+        "value": "You attract a more powerful cohort and followers."
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "EpicFeats"
+      }
+    ],
+    "mods": [
+      {
+        "path": "35e/wizards_of_the_coast/rsrd/epic/rsrd_feats_epic.lst",
+        "line": 254,
+        "raw_tokens": [
+          {
+            "key": "TYPE",
+            "value": "EpicBard"
+          }
+        ]
+      },
+      {
+        "path": "35e/wizards_of_the_coast/rsrd/epic/rsrd_feats_epic.lst",
+        "line": 359,
+        "raw_tokens": [
+          {
+            "key": "TYPE",
+            "value": "EpicFighter"
+          }
+        ]
+      },
+      {
+        "path": "35e/wizards_of_the_coast/rsrd/epic/rsrd_feats_epic.lst",
+        "line": 416,
+        "raw_tokens": [
+          {
+            "key": "TYPE",
+            "value": "EpicPaladin"
+          }
+        ]
+      },
+      {
+        "path": "35e/wizards_of_the_coast/rsrd/epic/rsrd_feats_epic.lst",
+        "line": 601,
+        "raw_tokens": [
+          {
+            "key": "TYPE",
+            "value": "EpicBlackguard"
+          }
+        ]
+      },
+      {
+        "path": "35e/wizards_of_the_coast/rsrd/epic/rsrd_feats_epic.lst",
+        "line": 878,
+        "raw_tokens": [
+          {
+            "key": "TYPE",
+            "value": "DivineEmissary"
+          }
+        ]
+      },
+      {
+        "path": "35e/wizards_of_the_coast/rsrd/epic/rsrd_feats_epic_mods.lst",
+        "line": 36,
+        "raw_tokens": [
+          {
+            "key": "TYPE",
+            "value": "EpicBard"
+          }
+        ]
+      },
+      {
+        "path": "35e/wizards_of_the_coast/rsrd/epic/rsrd_feats_epic_mods.lst",
+        "line": 141,
+        "raw_tokens": [
+          {
+            "key": "TYPE",
+            "value": "EpicFighter"
+          }
+        ]
+      },
+      {
+        "path": "35e/wizards_of_the_coast/rsrd/epic/rsrd_feats_epic_mods.lst",
+        "line": 198,
+        "raw_tokens": [
+          {
+            "key": "TYPE",
+            "value": "EpicPaladin"
+          }
+        ]
+      },
+      {
+        "path": "35e/wizards_of_the_coast/rsrd/epic/rsrd_feats_epic_mods.lst",
+        "line": 383,
+        "raw_tokens": [
+          {
+            "key": "TYPE",
+            "value": "EpicBlackguard"
+          }
+        ]
+      },
+      {
+        "path": "35e/wizards_of_the_coast/rsrd/epic/rsrd_feats_epic_mods.lst",
+        "line": 660,
+        "raw_tokens": [
+          {
+            "key": "TYPE",
+            "value": "DivineEmissary"
+          }
+        ]
+      }
+    ],
+    "effective_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "FEAT"
+      },
+      {
+        "key": "TYPE",
+        "value": "Epic"
+      },
+      {
+        "key": "PREABILITY",
+        "value": "1,CATEGORY=FEAT,Leadership"
+      },
+      {
+        "key": "PRELEVEL",
+        "value": "MIN=21"
+      },
+      {
+        "key": "PRESTAT",
+        "value": "1,CHA=25"
+      },
+      {
+        "key": "PREVARGTEQ",
+        "value": "LeadershipScore,25"
+      },
+      {
+        "key": "DESC",
+        "value": "You attract a more powerful cohort and followers."
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "EpicFeats"
+      },
+      {
+        "key": "TYPE",
+        "value": "EpicBard"
+      },
+      {
+        "key": "TYPE",
+        "value": "EpicFighter"
+      },
+      {
+        "key": "TYPE",
+        "value": "EpicPaladin"
+      },
+      {
+        "key": "TYPE",
+        "value": "EpicBlackguard"
+      },
+      {
+        "key": "TYPE",
+        "value": "DivineEmissary"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/wizards_of_the_coast/rsrd/epic/rsrd_feats_epic.lst",
+    "sha256": "5febdae919faab2195fc419745764a599f15655c1a89c5d702450e6adb28fab7",
+    "line": 42,
+    "record_key": "Epic Leadership"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

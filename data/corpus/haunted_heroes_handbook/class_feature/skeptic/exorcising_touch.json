@@ -1,0 +1,48 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-15T17:53:56Z",
+  "data": {
+    "key": "Skeptic ~ Exorcising Touch",
+    "name": "Exorcising Touch",
+    "class": "Investigator",
+    "description": "A skeptic can damage a creature currently possessing another without lethally harming the possessed creature. To make an exorcising strike, the skeptic must make a touch attack against the possessed creature. On a hit, she damages the possessing creature or entity, dealing %1d%2 lethal damage. The possessed creature takes this amount of damage as nonlethal damage at the same time.|InvestigatorStudiedStrikeDice|InvestigatorStudiedStrikeDieSize",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Skeptic ~ Exorcising Touch"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Investigator Class Feature.SkepticClassFeatures.SpecialQuality.Supernatural"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.11"
+      },
+      {
+        "key": "DESC",
+        "value": "A skeptic can damage a creature currently possessing another without lethally harming the possessed creature. To make an exorcising strike, the skeptic must make a touch attack against the possessed creature. On a hit, she damages the possessing creature or entity, dealing %1d%2 lethal damage. The possessed creature takes this amount of damage as nonlethal damage at the same time.|InvestigatorStudiedStrikeDice|InvestigatorStudiedStrikeDieSize"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/haunted_heroes_handbook/hhh_abilities_class.lst",
+    "sha256": "702536dc1341f2a4f0c4f2640dcad73cbad4271d36f094dbb7a3097c2e7ee93e",
+    "line": 70,
+    "record_key": "Skeptic ~ Exorcising Touch"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

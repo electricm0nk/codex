@@ -1,0 +1,60 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-23T09:45:33Z",
+  "data": {
+    "key": "Builder Racial Trait ~ Dragon Magic",
+    "name": "Dragon Magic",
+    "description": "[NOT IMPLEMENTED] Elves with this racial trait who take a draconic bloodline as a class feature treat their Charisma scores as 2 points higher when determining the DC and uses per day of all bloodline abilities and bloodline spells. Additionally, elves with this trait add spells with the draconic descriptor to their class spell lists for any spellcasting classes in which they have levels.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Builder Racial Trait ~ Dragon Magic"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "RacialTrait.SpecialQuality.Extraordinary.BuilderFeatSkillTrait.Standard"
+      },
+      {
+        "key": "DESC",
+        "value": "[NOT IMPLEMENTED] Elves with this racial trait who take a draconic bloodline as a class feature treat their Charisma scores as 2 points higher when determining the DC and uses per day of all bloodline abilities and bloodline spells. Additionally, elves with this trait add spells with the draconic descriptor to their class spell lists for any spellcasting classes in which they have levels."
+      },
+      {
+        "key": "DESC",
+        "value": "[Cost: %1]|2"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|ARG_RaceBuilderPoints|-2"
+      },
+      {
+        "key": "COST",
+        "value": "0"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.10"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/legacy_of_dragons/lod_abilities_builder.lst",
+    "sha256": "4952bfab2642dbd0066f3bcb9cb727af0f206d7fa5caa97722c0bed7fe372d34",
+    "line": 13,
+    "record_key": "Builder Racial Trait ~ Dragon Magic"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:literal_magnitudes_only"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

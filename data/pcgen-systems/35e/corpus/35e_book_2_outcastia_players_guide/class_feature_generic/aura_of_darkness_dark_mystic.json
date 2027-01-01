@@ -1,0 +1,56 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:41:07Z",
+  "data": {
+    "key": "Aura of Darkness ~ Dark Mystic",
+    "name": "Aura of Darkness",
+    "description": "Anyone within 10 feet must make a Will save DC %1 or suffer the following effects: Good individuals receive 2d8 points of damage and are nauseous for 1d4 rounds thereafter. Even if they make their save, they still are nauseous. Neutral individuals only suffer the nauseous upon a failed save, and evil individuals are not required to make a save, suffering no ill effects. Conversely, if an evil-aligned individual is within 10 feet of a dark mystic who has this aura of darkness, he is inspired and gains a +1 morale bonus to all attack and damage rolls.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Aura of Darkness ~ Dark Mystic"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "SpecialQuality.Supernatural"
+      },
+      {
+        "key": "DEFINE",
+        "value": "DarkMysticAuraOfDarknessDC|0"
+      },
+      {
+        "key": "DESC",
+        "value": "Anyone within 10 feet must make a Will save DC %1 or suffer the following effects: Good individuals receive 2d8 points of damage and are nauseous for 1d4 rounds thereafter. Even if they make their save, they still are nauseous. Neutral individuals only suffer the nauseous upon a failed save, and evil individuals are not required to make a save, suffering no ill effects. Conversely, if an evil-aligned individual is within 10 feet of a dark mystic who has this aura of darkness, he is inspired and gains a +1 morale bonus to all attack and damage rolls.|DarkMysticAuraOfDarknessDC"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|DarkMysticAuraOfDarknessDC|15+classlevel(\"Dark Mystic\")+CHA"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.95"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/nitehawk_interactive/outcastia_campaign_setting/players_guidebook/ocs_book_2_abilities_class_prestige.lst",
+    "sha256": "dddff8fa7364f47afa665a64e26cdd6698a520298fcac8e41d31b40491968a7a",
+    "line": 83,
+    "record_key": "Aura of Darkness ~ Dark Mystic"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

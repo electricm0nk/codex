@@ -1,0 +1,40 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:20:36Z",
+  "data": {
+    "key": "Focused Attack ~ Shock Trooper",
+    "name": "Focused Attack",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Focused Attack ~ Shock Trooper"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "SpecialAttack"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/alderac_entertainment_group/dungeons/dungeons_abilities_class.lst",
+    "sha256": "456d66b2b61d8e69268ba8800192df5742c3bb5c9f2a18f149d91e7a33fce921",
+    "line": 21,
+    "record_key": "Focused Attack ~ Shock Trooper"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

@@ -1,0 +1,68 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:59:15Z",
+  "data": {
+    "key": "Chained Shot",
+    "name": "Chained Shot",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "TYPE",
+        "value": "Arcane.Divine"
+      },
+      {
+        "key": "CLASSES",
+        "value": "Acolyte,Mage=3"
+      },
+      {
+        "key": "SCHOOL",
+        "value": "Transmutation"
+      },
+      {
+        "key": "COMPS",
+        "value": "V, M"
+      },
+      {
+        "key": "CASTTIME",
+        "value": "1 free action"
+      },
+      {
+        "key": "RANGE",
+        "value": "Touch"
+      },
+      {
+        "key": "TARGETAREA",
+        "value": "Firearm touched"
+      },
+      {
+        "key": "DURATION",
+        "value": "(CASTERLEVEL/2) rounds"
+      },
+      {
+        "key": "COST",
+        "value": "15"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.2"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "modern/gallantry_productions/firearm_arcana/firearmarcana_spells.lst",
+    "sha256": "820ab32281d21ea3a2d396c75d3b0d152b8822af4c36546ff35d5c66f2d12c91",
+    "line": 7,
+    "record_key": "Chained Shot"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

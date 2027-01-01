@@ -1,0 +1,48 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:20:36Z",
+  "data": {
+    "key": "Produce Explosives ~ Demolitionist",
+    "name": "Produce Explosives",
+    "description": "%1d6",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Produce Explosives ~ Demolitionist"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "SpecialQuality"
+      },
+      {
+        "key": "DEFINE",
+        "value": "ProduceExplosive|0"
+      },
+      {
+        "key": "DESC",
+        "value": "%1d6|ProduceExplosive"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/alderac_entertainment_group/dungeons/dungeons_abilities_class.lst",
+    "sha256": "456d66b2b61d8e69268ba8800192df5742c3bb5c9f2a18f149d91e7a33fce921",
+    "line": 12,
+    "record_key": "Produce Explosives ~ Demolitionist"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

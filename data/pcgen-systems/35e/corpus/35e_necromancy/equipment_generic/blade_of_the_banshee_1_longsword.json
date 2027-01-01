@@ -1,0 +1,72 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:25:15Z",
+  "data": {
+    "key": "Blade of the Banshee (+1 Longsword)",
+    "name": "Blade of the Banshee (+1 Longsword)",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "PROFICIENCY",
+        "value": "WEAPON|Longsword"
+      },
+      {
+        "key": "TYPE",
+        "value": "Magic.Weapon.Martial.Melee.Slashing.Specific"
+      },
+      {
+        "key": "COST",
+        "value": "306000"
+      },
+      {
+        "key": "WT",
+        "value": "4"
+      },
+      {
+        "key": "CRITMULT",
+        "value": "x2"
+      },
+      {
+        "key": "CRITRANGE",
+        "value": "2"
+      },
+      {
+        "key": "DAMAGE",
+        "value": "1d8"
+      },
+      {
+        "key": "SIZE",
+        "value": "M"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.46"
+      },
+      {
+        "key": "BONUS",
+        "value": "WEAPON|DAMAGE,TOHIT|1"
+      },
+      {
+        "key": "SPROP",
+        "value": "MP - Necromancy - See Text p.46"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/mongoose_publishing/encyclopaedia_arcane/necromancy/necromancy_equip_weap_melee_specific.lst",
+    "sha256": "72a27343f0e1d2a3fdbb903d05428a2bba40e1258455a01f35af768b34167880",
+    "line": 5,
+    "record_key": "Blade of the Banshee (+1 Longsword)"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

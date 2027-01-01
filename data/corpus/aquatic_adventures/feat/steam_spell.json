@@ -1,0 +1,26 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-23T10:32:29Z",
+  "data": {
+    "key": "Steam Spell",
+    "category": "Metamagic",
+    "name": "Steam Spell",
+    "description": "You've built off of some of the closely-guarded secrets of the undine steamcasters, allowing you to use fire magic underwater easily. You can apply Steam Spell only to a spell with the fire descriptor. A steam spell works underwater without a caster level check, but it requires a caster level check to function above water. A steam spell uses up a slot the same spell level as the spell's actual level.",
+    "prerequisites": null
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/campaign_setting/aquatic_adventures/aqua_feats.lst",
+    "sha256": "42912bf3d86bceab1f9b5d9306e8e8dceec4139732c98fd4815ae199ace586f2",
+    "line": 24,
+    "record_key": "Steam Spell"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

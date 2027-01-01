@@ -1,0 +1,64 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T01:08:42Z",
+  "data": {
+    "key": "Trait ~ Purity of Faith",
+    "name": "Purity of Faith",
+    "description": "Your soul is clean, and you are deeply committed to fulfilling your duties to the church. You take +1 trait bonus on all Will saves and a +1 bonus on all saving throws made against spells and effects originating from an outsider with the evil subtype.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Trait ~ Purity of Faith"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Trait.ReligionTrait"
+      },
+      {
+        "key": "PREDEITY",
+        "value": "[redacted PI]"
+      },
+      {
+        "key": "PREMULT",
+        "value": "1,[PREABILITY:1,CATEGORY=Special Ability,Trait ~ Purity of Faith],[PREVAREQ:BypassTraitRestriction,1],[!PREABILITY:1,CATEGORY=Special Ability,TYPE.ReligionTrait]"
+      },
+      {
+        "key": "DESC",
+        "value": "Your soul is clean, and you are deeply committed to fulfilling your duties to the church. You take +1 trait bonus on all Will saves and a +1 bonus on all saving throws made against spells and effects originating from an outsider with the evil subtype."
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|Will|1|TYPE=Trait"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.11"
+      },
+      {
+        "key": "ASPECT",
+        "value": "SaveBonus|+1 bonus vs. spells and effects originating from an outsider with the evil subtype."
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/faiths_of_purity/fop_abilities.lst",
+    "sha256": "296ad1cb242fbbbc4c7e47176a3fdfdac717751609cce6d0c7dfff59debc4c96",
+    "line": 20,
+    "record_key": "Trait ~ Purity of Faith"
+  },
+  "wiring_class": "computed",
+  "wiring_class_signals": [
+    "computed:pre_guard"
+  ],
+  "license": "PI-REDACTED",
+  "pi_field": "raw_tokens",
+  "pi_marker": "redacted",
+  "codex_generated_name": false,
+  "rename": null
+}

@@ -1,0 +1,93 @@
+{
+  "campaign": "Modern Dispatch - #47 - New Tortuga",
+  "files": {
+    "listed_but_absent": [],
+    "listed_from_other_books": [],
+    "not_enumerated": [],
+    "not_ingested": {},
+    "options_on_files_of_other_books": [],
+    "own": [
+      "modern/rpg_objects/modern_dispatch/047_new_tortuga/md_047_class.lst",
+      "modern/rpg_objects/modern_dispatch/047_new_tortuga/md_047_equip.lst",
+      "modern/rpg_objects/modern_dispatch/047_new_tortuga/md_047_feat.lst"
+    ],
+    "read_as_windows_1252": []
+  },
+  "game_mode": "Modern",
+  "generated_by": "scripts/book_lane.py",
+  "id": "modern_dispatch_47_new_tortuga",
+  "kinds": {
+    "class": {
+      "excluded": {},
+      "held": 2,
+      "pcgen": 2
+    },
+    "equipment": {
+      "excluded": {},
+      "held": 2,
+      "pcgen": 2
+    },
+    "feat": {
+      "excluded": {},
+      "held": 5,
+      "pcgen": 5
+    }
+  },
+  "license": {
+    "copyright_lines": 10,
+    "islicensed": null,
+    "isogl": true,
+    "license_lines": 0,
+    "license_lines_claiming_names": [],
+    "pi_names": 0,
+    "pi_review": "not needed",
+    "records_processed": 9,
+    "records_redacted": 0,
+    "third_party_copyright_lines": [
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9
+    ]
+  },
+  "needs": [],
+  "oracle_sha": "7f818006e371188e5717fd18d74d18a420747fc6",
+  "pcgen_path": "modern/rpg_objects/modern_dispatch/047_new_tortuga/modern_dispatch_47_new_tortuga.pcc",
+  "rows": {
+    "mod_rows_as_records": 0,
+    "mod_rows_merged": 0,
+    "mod_rows_not_merged": [],
+    "not_units": {
+      "class level or SUBCLASS line (in its class record: data.class_lines)": [
+        "md_047_class.lst:10",
+        "md_047_class.lst:11",
+        "md_047_class.lst:12",
+        "md_047_class.lst:13",
+        "md_047_class.lst:21",
+        "md_047_class.lst:22",
+        "md_047_class.lst:23",
+        "md_047_class.lst:24"
+      ],
+      "further CLASS: line of the class above (in its class record: data.class_lines)": [
+        "md_047_class.lst:18",
+        "md_047_class.lst:20",
+        "md_047_class.lst:7",
+        "md_047_class.lst:9"
+      ]
+    },
+    "pcc_rule_lines": [],
+    "source_rows": 21
+  },
+  "schema_version": 1,
+  "system": "modern",
+  "todo": [
+    {
+      "command": "grep -h '^COPYRIGHT:' \"$PCGEN_CORPUS_ROOT/modern/rpg_objects/modern_dispatch/047_new_tortuga/modern_dispatch_47_new_tortuga.pcc\"",
+      "what": "third-party COPYRIGHT line(s) [3, 4, 5, 6, 7, 8, 9] (1-based, among the COPYRIGHT: lines): review the units they name before records ship",
+      "where": "modern/rpg_objects/modern_dispatch/047_new_tortuga/modern_dispatch_47_new_tortuga.pcc"
+    }
+  ]
+}

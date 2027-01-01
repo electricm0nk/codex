@@ -61,7 +61,7 @@
         "value": "This special ring comes in four kinds (ring of wizardry I, ring of wizardry II, ring of wizardry III, and ring of wizardry IV), all of them useful only to arcane spellcasters. The wearer's arcane spells per day are doubled for one specific spell level. A ring of wizardry I doubles 1st-level spells, a ring of wizardry II doubles 2nd-level spells, a ring of wizardry III doubles 3rd-level spells, and a ring of wizardry IV doubles 4th-level spells. Bonus spells from high ability scores or school specialization are not doubled."
       }
     ],
-    "weight_lbs": null
+    "weight_lbs": 0.0
   },
   "ingested_at": "2026-08-03T17:42:22Z",
   "license": "OGL",

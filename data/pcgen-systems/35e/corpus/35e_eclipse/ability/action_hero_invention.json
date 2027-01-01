@@ -1,0 +1,48 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:22:14Z",
+  "data": {
+    "key": "Action Hero ~ Invention",
+    "name": "Action Hero / Invention",
+    "description": "lets a character expend Action Points to develop new technologies, jury-rig equipment, create new spells, or simply to have brilliant ideas (i.e., getting a suggestion from the Game Master). A simple idea costs a mere 1 AP and a temporary jury-rig costs 1d3. Inventions are quite expensive, however. A minor improvement to an existing design costs 2 AP, an original design 4 AP, a minor innovation 7, a notable development 10, a dramatic discovery 15, and brand new fields of technology 25. Paying the base costs results in a prototype that only the inventor can effectively use or maintain. Twice that allows the inventor to make and sell the item, but others cannot - although they may begin investing AP in the invention as well. When the total reaches three times the base cost, the device can be duplicated by the creator's students. At four times the base AP cost specialists throughout the campaign will be able to make devices using the principles of the item, and at five times the base AP cost, it becomes generally available.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Action Hero ~ Invention"
+      },
+      {
+        "key": "SORTKEY",
+        "value": "Action Hero_1e"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "EclipseAbilityOutput.ActionHeroChoice"
+      },
+      {
+        "key": "DESC",
+        "value": "lets a character expend Action Points to develop new technologies, jury-rig equipment, create new spells, or simply to have brilliant ideas (i.e., getting a suggestion from the Game Master). A simple idea costs a mere 1 AP and a temporary jury-rig costs 1d3. Inventions are quite expensive, however. A minor improvement to an existing design costs 2 AP, an original design 4 AP, a minor innovation 7, a notable development 10, a dramatic discovery 15, and brand new fields of technology 25. Paying the base costs results in a prototype that only the inventor can effectively use or maintain. Twice that allows the inventor to make and sell the item, but others cannot - although they may begin investing AP in the invention as well. When the total reaches three times the base cost, the device can be duplicated by the creator's students. At four times the base AP cost specialists throughout the campaign will be able to make devices using the principles of the item, and at five times the base AP cost, it becomes generally available."
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/distant_horizons_games/eclipse_d20_classless/eclipse_abilities.lst",
+    "sha256": "21e88645f8d6f1ba5d17efb01ba03ddfb8704cd56abbc8052133373690a6652c",
+    "line": 90,
+    "record_key": "Action Hero ~ Invention"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

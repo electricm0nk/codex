@@ -1,0 +1,143 @@
+{
+  "campaign": "Inner Sea Primer",
+  "generated_by": "scripts/book_lane.py",
+  "id": "inner_sea_primer",
+  "kinds": {
+    "ability": {
+      "excluded": {},
+      "files": [
+        "isp_abilities.lst"
+      ],
+      "held": 53,
+      "pcgen": 53
+    },
+    "class_feature": {
+      "excluded": {},
+      "files": [
+        "isp_abilities_class.lst"
+      ],
+      "held": 29,
+      "pcgen": 29
+    },
+    "equipment": {
+      "excluded": {},
+      "files": [
+        "isp_equip_arms_and_armor.lst"
+      ],
+      "held": 1,
+      "pcgen": 1
+    },
+    "language": {
+      "excluded": {},
+      "files": [
+        "isp_languages.lst"
+      ],
+      "held": 12,
+      "pcgen": 12
+    },
+    "skill": {
+      "excluded": {},
+      "files": [
+        "isp_skills.lst"
+      ],
+      "held": 1,
+      "pcgen": 1
+    },
+    "template": {
+      "excluded": {},
+      "files": [
+        "isp_templates.lst"
+      ],
+      "held": 53,
+      "pcgen": 53
+    },
+    "trait": {
+      "excluded": {},
+      "files": [
+        "isp_abilities.lst"
+      ],
+      "held": 76,
+      "pcgen": 76
+    }
+  },
+  "license": {
+    "copyright_lines": 4,
+    "isogl": true,
+    "records_processed": 225,
+    "records_redacted": 184,
+    "third_party_copyright_lines": [
+      3
+    ]
+  },
+  "needs": [
+    {
+      "campaign": "Advanced Player's Guide",
+      "path": "pathfinder/paizo/roleplaying_game/advanced_players_guide",
+      "status": "held:advanced_players_guide"
+    }
+  ],
+  "oracle_sha": "7f818006e371188e5717fd18d74d18a420747fc6",
+  "pcgen_path": "pathfinder/paizo/player_companion/inner_sea_primer",
+  "registry": {
+    "book_dirs": [
+      {}
+    ],
+    "book_source_dates": [
+      {
+        "at": 122,
+        "date": "2010-11"
+      }
+    ],
+    "class_feature_primary_files": [
+      {
+        "at": 60,
+        "file": "isp_abilities_class.lst"
+      }
+    ],
+    "equipment_catalog_book": [
+      {
+        "at": 87,
+        "code": "ISP"
+      }
+    ],
+    "equipment_gap_chain": [
+      {
+        "at": 97
+      }
+    ],
+    "equipment_gap_package": [
+      {
+        "at": 97
+      }
+    ],
+    "equipment_gap_replaced": [
+      {
+        "at": 97
+      }
+    ],
+    "equipment_gap_routing": [
+      {
+        "at": 97,
+        "code": "ISP"
+      }
+    ],
+    "equipment_gap_static": [
+      {
+        "at": 97
+      }
+    ],
+    "equipment_raw_token_books": [
+      {
+        "at": 93
+      }
+    ]
+  },
+  "schema_version": 1,
+  "todo": [
+    {
+      "command": "grep -h '^COPYRIGHT:' \"$PCGEN_CORPUS_ROOT/pathfinder/paizo/player_companion/inner_sea_primer\"/*.pcc",
+      "what": "third-party COPYRIGHT line(s) [3] (1-based, among the COPYRIGHT: lines): review the units they name before records ship",
+      "where": "pathfinder/paizo/player_companion/inner_sea_primer/*.pcc"
+    }
+  ]
+}

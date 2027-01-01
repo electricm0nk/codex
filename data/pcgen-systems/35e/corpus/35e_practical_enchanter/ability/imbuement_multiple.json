@@ -1,0 +1,48 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:22:50Z",
+  "data": {
+    "key": "Imbuement ~ Multiple",
+    "name": "Imbuement / Multiple",
+    "description": "You may place multiple spell formulas in the same item, although all must use the same caster level. The cost is based on the highest level spell used plus 75%% of the value of the next highest level spell plus 50%% of the value of any other spells used. You may reduce the cost of a particular spell by increasing the number of charges it costs to use (2 for half cost, 3 for one third, etc, up to a limit of 5 for one fifth).",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Imbuement ~ Multiple"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "SpecialQuality.ImbuementFeatChoice"
+      },
+      {
+        "key": "DESC",
+        "value": "You may place multiple spell formulas in the same item, although all must use the same caster level. The cost is based on the highest level spell used plus 75%% of the value of the next highest level spell plus 50%% of the value of any other spells used. You may reduce the cost of a particular spell by increasing the number of charges it costs to use (2 for half cost, 3 for one third, etc, up to a limit of 5 for one fifth)."
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.134"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/distant_horizons_games/the_practical_enchanter/practical_enchanter_abilities.lst",
+    "sha256": "1eef29cb1bff86fa4f870bd157adc605646ad9202fb589604366903eb5849226",
+    "line": 192,
+    "record_key": "Imbuement ~ Multiple"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

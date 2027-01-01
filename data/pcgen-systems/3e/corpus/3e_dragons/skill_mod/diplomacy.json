@@ -1,0 +1,32 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "data": {
+    "key": "Diplomacy",
+    "name": "Diplomacy",
+    "description": null,
+    "mod_of": {
+      "kind": "skill",
+      "key": "Diplomacy",
+      "category": null
+    },
+    "raw_tokens": [
+      {
+        "key": "TYPE",
+        "value": "Charisma.Diplomacy"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/alderac_entertainment_group/dragons/dragonsskills.lst",
+    "sha256": "3152b5eebfda04cd9b6b534536d29425467050976018f24e1163787a15499a3d",
+    "line": 22,
+    "record_key": "Diplomacy.MOD"
+  },
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

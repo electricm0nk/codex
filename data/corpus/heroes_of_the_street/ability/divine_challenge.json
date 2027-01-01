@@ -1,0 +1,49 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-23T09:43:59Z",
+  "data": {
+    "key": "Domain Power ~ Divine Challenge",
+    "name": "Divine Challenge",
+    "description": "As a swift action, you can challenge a visible foe within 30 feet, gaining a +1 sacred bonus to your AC against that creature's attacks and a +%1 bonus on Bluff skill checks to feint against it. These bonuses last for %1 rounds. You can use this ability %2 times per day.|DomainLVL/2|3+WIS",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Domain Power ~ Divine Challenge"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "SpecialQuality.Supernatural.DomainPower"
+      },
+      {
+        "key": "DESC",
+        "value": "As a swift action, you can challenge a visible foe within 30 feet, gaining a +1 sacred bonus to your AC against that creature's attacks and a +%1 bonus on Bluff skill checks to feint against it. These bonuses last for %1 rounds. You can use this ability %2 times per day.|DomainLVL/2|3+WIS"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.18"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/heroes_of_the_street/hots_abilities.lst",
+    "sha256": "ee576ae8538f6486b8b6a4aaf0d2c514351eedf5a25331fd374a856bdbda6084",
+    "line": 36,
+    "record_key": "Domain Power ~ Divine Challenge"
+  },
+  "wiring_class": "derived",
+  "wiring_class_signals": [
+    "derived:prose_formula_segment",
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

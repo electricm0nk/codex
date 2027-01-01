@@ -1,0 +1,96 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-15T20:51:08Z",
+  "data": {
+    "key": "Medium Archetype ~ Spirit Eater",
+    "name": "Spirit Eater",
+    "class": "Medium Archetype",
+    "description": "Shenmen is a ghost-haunted nation trapped in the shadow of  the Gossamer Mountains and held beneath the yoke of jorogumo witches. The mediums of Shenmen face brazen yokai that hunger for the living, and these mediums have learned to devour them instead. Guardians of their communities, spirit eaters absorb the dead to channel their power and serve as a line of defense against all manner of incorporeal yokai.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Medium Archetype ~ Spirit Eater"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.24"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Archetype"
+      },
+      {
+        "key": "TYPE",
+        "value": "Archetype.MediumArchetype"
+      },
+      {
+        "key": "PRECLASS",
+        "value": "1,Medium=1"
+      },
+      {
+        "key": "PREMULT",
+        "value": "1,[PREABILITY:1,CATEGORY=Archetype,Medium Archetype ~ Spirit Eater],[!PREFACT:1,ABILITIES,Medium_Archetype_HauntChanneler=True,Medium_Archetype_LocationChannel=True,Medium_Archetype_ConnectionChannel=True]"
+      },
+      {
+        "key": "DESC",
+        "value": "Shenmen is a ghost-haunted nation trapped in the shadow of  the Gossamer Mountains and held beneath the yoke of jorogumo witches. The mediums of Shenmen face brazen yokai that hunger for the living, and these mediums have learned to devour them instead. Guardians of their communities, spirit eaters absorb the dead to channel their power and serve as a line of defense against all manner of incorporeal yokai."
+      },
+      {
+        "key": "ABILITY",
+        "value": "Medium Class Feature|AUTOMATIC|Spirit Eater ~ Ectoplasmic Strikes|PRECLASS:1,Medium=3"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Medium Class Feature|AUTOMATIC|Spirit Eater ~ Consume Spirit|PRECLASS:1,Medium=7"
+      },
+      {
+        "key": "COST",
+        "value": "0"
+      },
+      {
+        "key": "FACT",
+        "value": "Medium_Archetype_HauntChanneler|True"
+      },
+      {
+        "key": "FACT",
+        "value": "Medium_Archetype_LocationChannel|True"
+      },
+      {
+        "key": "FACT",
+        "value": "Medium_Archetype_ConnectionChannel|True"
+      },
+      {
+        "key": "FACT",
+        "value": "Medium_CF_HauntChanneler|True"
+      },
+      {
+        "key": "FACT",
+        "value": "Medium_CF_LocationChannel|True"
+      },
+      {
+        "key": "FACT",
+        "value": "Medium_CF_ConnectionChannel|True"
+      },
+      {
+        "key": "ASPECT",
+        "value": "Archetype Base Class|Medium"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/heroes_of_golarion/support/heog_abilities_class_oa.lst",
+    "sha256": "3301fdc67b9822636b0342fccb1593cb2e99ce456f484e5e26518d406c8e1feb",
+    "line": 13,
+    "record_key": "Medium Archetype ~ Spirit Eater"
+  },
+  "wiring_class": "computed",
+  "wiring_class_signals": [
+    "computed:pre_guard"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

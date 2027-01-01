@@ -1,0 +1,68 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:22:14Z",
+  "data": {
+    "key": "Action Hero ~ Heroism ~ Increase to d8",
+    "name": "Action Hero / Heroism / d8",
+    "description": "For +3 CP you may roll d8's instead of d6's.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Action Hero ~ Heroism ~ Increase to d8"
+      },
+      {
+        "key": "SORTKEY",
+        "value": "Action Hero_1h"
+      },
+      {
+        "key": "OUTPUTNAME",
+        "value": "Heroism, increase to d8"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "General.EclipseAbilityOutput.Abilities.Corruptable"
+      },
+      {
+        "key": "PREABILITY",
+        "value": "2,CATEGORY=Special Ability,Action Hero,Action Hero ~ Heroism,Action Hero ~ Heroism ~ Increase to d8"
+      },
+      {
+        "key": "PREABILITY",
+        "value": "1,CATEGORY=Special Ability,Action Hero"
+      },
+      {
+        "key": "DESC",
+        "value": "For +3 CP you may roll d8's instead of d6's."
+      },
+      {
+        "key": "COST",
+        "value": "3"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.23"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/distant_horizons_games/eclipse_d20_classless/eclipse_abilities.lst",
+    "sha256": "21e88645f8d6f1ba5d17efb01ba03ddfb8704cd56abbc8052133373690a6652c",
+    "line": 94,
+    "record_key": "Action Hero ~ Heroism ~ Increase to d8"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

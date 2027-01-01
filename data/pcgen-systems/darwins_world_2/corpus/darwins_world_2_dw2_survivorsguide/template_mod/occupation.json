@@ -1,0 +1,36 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "data": {
+    "key": "Occupation",
+    "name": "Occupation",
+    "description": null,
+    "mod_of": {
+      "kind": "template",
+      "key": "Occupation",
+      "category": null
+    },
+    "raw_tokens": [
+      {
+        "key": "TEMPLATE",
+        "value": "ADDCHOICE:PApocSkills"
+      },
+      {
+        "key": "BONUS",
+        "value": "ABILITYPOOL|Occupation|-1"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "darwins_world_2/rpg_objects/darwins_world_2/survivors_guide/dw2sg_templates.lst",
+    "sha256": "e3d8c4aa907aafad0358b7b38b6f03bb30e45b8c101dfe249e0e8b16e7a49d47",
+    "line": 7,
+    "record_key": "Occupation.MOD"
+  },
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

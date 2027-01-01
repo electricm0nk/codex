@@ -1,0 +1,64 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-15T20:51:08Z",
+  "data": {
+    "key": "Frost Spirit ~ Ice Splinter",
+    "name": "Ice Splinter",
+    "class": "Shaman",
+    "description": "As a standard action, the shaman can shoot razor-sharp icicles at an enemy within 30 feet as a ranged touch attack. This barrage deals 1d6+%1 points of piercing damage. The shaman can use this ability %2 times per day. At 11th level, any weapon she wields is treated as a frost weapon.|ShamanIceSplinterDamage|ShamanIceSplinterTimes",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Frost Spirit ~ Ice Splinter"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.11"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Shaman Class Feature.Supernatural.SpecialAttack"
+      },
+      {
+        "key": "DEFINE",
+        "value": "ShamanIceSplinterDamage|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "ShamanIceSplinterTimes|0"
+      },
+      {
+        "key": "DESC",
+        "value": "As a standard action, the shaman can shoot razor-sharp icicles at an enemy within 30 feet as a ranged touch attack. This barrage deals 1d6+%1 points of piercing damage. The shaman can use this ability %2 times per day. At 11th level, any weapon she wields is treated as a frost weapon.|ShamanIceSplinterDamage|ShamanIceSplinterTimes"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|ShamanIceSplinterDamage|ShamanSpiritLVL/2"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|ShamanIceSplinterTimes|3+CHA"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/heroes_of_golarion/heog_abilities_class.lst",
+    "sha256": "dd1cf1089516e3f51a57c06da70954c3cf2a4c255ab95ce00245c90d81d0aeac",
+    "line": 290,
+    "record_key": "Frost Spirit ~ Ice Splinter"
+  },
+  "wiring_class": "derived",
+  "wiring_class_signals": [
+    "derived:bonus"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

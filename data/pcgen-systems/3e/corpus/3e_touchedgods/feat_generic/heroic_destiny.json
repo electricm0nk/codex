@@ -1,0 +1,48 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:51:21Z",
+  "data": {
+    "key": "Heroic Destiny",
+    "name": "Heroic Destiny",
+    "description": "As a member of the Legion; once per day you may choose to give yourself a +1 bonus to any attack, attribute check, saving throw, threat check, damage roll, or skill check before making the roll. This stacks with anything. It can turn a normal hit into a threat.",
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "FEAT"
+      },
+      {
+        "key": "TYPE",
+        "value": "Special"
+      },
+      {
+        "key": "PRECLASS",
+        "value": "1,Barbarian=1"
+      },
+      {
+        "key": "DESC",
+        "value": "As a member of the Legion; once per day you may choose to give yourself a +1 bonus to any attack, attribute check, saving throw, threat check, damage roll, or skill check before making the roll. This stacks with anything. It can turn a normal hit into a threat."
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.109"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/atlas_games/penumbra/touched_by_the_gods/touchedgodsfeats.lst",
+    "sha256": "96d44553d2992ab642039ed42b212ad86efb4702c7db1e20a44e76b3270b21f4",
+    "line": 11,
+    "record_key": "Heroic Destiny"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

@@ -1,0 +1,226 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T18:02:03Z",
+  "data": {
+    "key": "Arcane Arranger ~ Class",
+    "name": "Arcane Arranger",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Arcane Arranger ~ Class"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Class"
+      },
+      {
+        "key": "DEFINE",
+        "value": "Arcane_Archer_CFP_Level|0"
+      },
+      {
+        "key": "BONUS",
+        "value": "ABILITYPOOL|Arcane Arranger Feat|ArcaneArrangerLVL/3"
+      },
+      {
+        "key": "BONUS",
+        "value": "COMBAT|BASEAB|NonEpicArcaneArrangerLVL/2"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|BASE.Fortitude|NonEpicArcaneArrangerLVL/3"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|BASE.Reflex|NonEpicArcaneArrangerLVL/3"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|BASE.Will|(NonEpicArcaneArrangerLVL+3)*2/5"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|Action|ArcaneArrangerLVL*6"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|Arcane_Archer_CFP_Level|ArcaneArrangerLVL"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|ClassDefense|(ArcaneArrangerLVL+1)/3"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|Reputation|(ArcaneArrangerLVL+5)/3"
+      }
+    ],
+    "mods": [
+      {
+        "path": "modern/wizards_of_the_coast/msrd/arcana/basics/arcanabasics_abilities_class.lst",
+        "line": 8,
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Arcane Arranger Class Feature|AUTOMATIC|Arcane Arranger ~ Expert in Your Field|PREVARGTEQ:Arcane_Archer_CFP_Level,7"
+          }
+        ]
+      },
+      {
+        "path": "modern/wizards_of_the_coast/msrd/arcana/basics/arcanabasics_abilities_class.lst",
+        "line": 9,
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Arcane Arranger Class Feature|AUTOMATIC|Arcane Arranger ~ False Allegiance|PREVARGTEQ:Arcane_Archer_CFP_Level,2"
+          }
+        ]
+      },
+      {
+        "path": "modern/wizards_of_the_coast/msrd/arcana/basics/arcanabasics_abilities_class.lst",
+        "line": 10,
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Arcane Arranger Class Feature|AUTOMATIC|Arcane Arranger ~ Pack Rat|PREVARGTEQ:Arcane_Archer_CFP_Level,5"
+          }
+        ]
+      },
+      {
+        "path": "modern/wizards_of_the_coast/msrd/arcana/basics/arcanabasics_abilities_class.lst",
+        "line": 11,
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Arcane Arranger Class Feature|AUTOMATIC|Arcane Arranger ~ Shadow Resources|PREVARGTEQ:Arcane_Archer_CFP_Level,4"
+          }
+        ]
+      },
+      {
+        "path": "modern/wizards_of_the_coast/msrd/arcana/basics/arcanabasics_abilities_class.lst",
+        "line": 12,
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Arcane Arranger Class Feature|AUTOMATIC|Arcane Arranger ~ Up My Sleeve|PREVARGTEQ:Arcane_Archer_CFP_Level,8"
+          }
+        ]
+      },
+      {
+        "path": "modern/wizards_of_the_coast/msrd/arcana/basics/arcanabasics_abilities_class.lst",
+        "line": 13,
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Arcane Arranger Class Feature|AUTOMATIC|Arcane Arranger ~ Word on the Street|PREVARGTEQ:Arcane_Archer_CFP_Level,1"
+          }
+        ]
+      },
+      {
+        "path": "modern/wizards_of_the_coast/msrd/arcana/basics/arcanabasics_abilities_class.lst",
+        "line": 14,
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Arcane Arranger Class Feature|AUTOMATIC|Arcane Arranger ~ Skills|PREVARGTEQ:Arcane_Archer_CFP_Level,1"
+          }
+        ]
+      }
+    ],
+    "effective_tokens": [
+      {
+        "key": "KEY",
+        "value": "Arcane Arranger ~ Class"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Class"
+      },
+      {
+        "key": "DEFINE",
+        "value": "Arcane_Archer_CFP_Level|0"
+      },
+      {
+        "key": "BONUS",
+        "value": "ABILITYPOOL|Arcane Arranger Feat|ArcaneArrangerLVL/3"
+      },
+      {
+        "key": "BONUS",
+        "value": "COMBAT|BASEAB|NonEpicArcaneArrangerLVL/2"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|BASE.Fortitude|NonEpicArcaneArrangerLVL/3"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|BASE.Reflex|NonEpicArcaneArrangerLVL/3"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|BASE.Will|(NonEpicArcaneArrangerLVL+3)*2/5"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|Action|ArcaneArrangerLVL*6"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|Arcane_Archer_CFP_Level|ArcaneArrangerLVL"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|ClassDefense|(ArcaneArrangerLVL+1)/3"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|Reputation|(ArcaneArrangerLVL+5)/3"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Arcane Arranger Class Feature|AUTOMATIC|Arcane Arranger ~ Expert in Your Field|PREVARGTEQ:Arcane_Archer_CFP_Level,7"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Arcane Arranger Class Feature|AUTOMATIC|Arcane Arranger ~ False Allegiance|PREVARGTEQ:Arcane_Archer_CFP_Level,2"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Arcane Arranger Class Feature|AUTOMATIC|Arcane Arranger ~ Pack Rat|PREVARGTEQ:Arcane_Archer_CFP_Level,5"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Arcane Arranger Class Feature|AUTOMATIC|Arcane Arranger ~ Shadow Resources|PREVARGTEQ:Arcane_Archer_CFP_Level,4"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Arcane Arranger Class Feature|AUTOMATIC|Arcane Arranger ~ Up My Sleeve|PREVARGTEQ:Arcane_Archer_CFP_Level,8"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Arcane Arranger Class Feature|AUTOMATIC|Arcane Arranger ~ Word on the Street|PREVARGTEQ:Arcane_Archer_CFP_Level,1"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Arcane Arranger Class Feature|AUTOMATIC|Arcane Arranger ~ Skills|PREVARGTEQ:Arcane_Archer_CFP_Level,1"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "modern/wizards_of_the_coast/msrd/arcana/basics/arcanabasics_abilities_class.lst",
+    "sha256": "bf90a117d3063f6bb8dda416fcf3f504096a42902a118eae0e4f3a97ebdbed0b",
+    "line": 6,
+    "record_key": "Arcane Arranger ~ Class"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

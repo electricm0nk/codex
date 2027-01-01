@@ -1,0 +1,30 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T03:04:07Z",
+  "data": {
+    "key": "Relentless Shot",
+    "category": "Combat",
+    "name": "Relentless Shot",
+    "description": "You keep your aim steady on a downed foe. When you trip an opponent within 30 feet with a ranged attack, you threaten that opponent until your next turn. You can make attacks of opportunity against that opponent with ranged weapons. This effect ends if you attack another target or the opponent moves from its current square.",
+    "prerequisites": [
+      "PREABILITY:1,CATEGORY=FEAT,Point-Blank Shot",
+      "PRETEXT:Point-Blank Shot, base attack bonus +6.",
+      "PRETOTALAB:6"
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/ranged_tactics_toolbox/rtt_feats.lst",
+    "sha256": "1a928e2bb49f1720fb7a60c5615dde5f2e822d82959ab1d882026e0b6f6b9b6d",
+    "line": 27,
+    "record_key": "Relentless Shot"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

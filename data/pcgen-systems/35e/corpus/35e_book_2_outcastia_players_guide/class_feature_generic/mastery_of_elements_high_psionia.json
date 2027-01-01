@@ -1,0 +1,48 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:41:07Z",
+  "data": {
+    "key": "Mastery of Elements ~ High Psionia",
+    "name": "Mastery of Elements",
+    "description": "The mastermind can alter a psionic power when manifested so that it utilizes a different element from the one it normally uses. For example, a mastermind could manifest a Breath of the Black Dragon that does sonic damage instead of acid damage, or Claw of Energy could be used with acid or sonic damage. This ability can only alter a power with the acid, cold, fire, electricity, or sonic descriptor. The power's manifesting time is unaffected. The psion decides whether to alter the power's energy type and chooses the new energy type when he begins manifesting. This ability costs you a permanent 11 power points.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Mastery of Elements ~ High Psionia"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "SpecialQuality.HighPsionia.Supernatural"
+      },
+      {
+        "key": "DESC",
+        "value": "The mastermind can alter a psionic power when manifested so that it utilizes a different element from the one it normally uses. For example, a mastermind could manifest a Breath of the Black Dragon that does sonic damage instead of acid damage, or Claw of Energy could be used with acid or sonic damage. This ability can only alter a power with the acid, cold, fire, electricity, or sonic descriptor. The power's manifesting time is unaffected. The psion decides whether to alter the power's energy type and chooses the new energy type when he begins manifesting. This ability costs you a permanent 11 power points."
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.120"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/nitehawk_interactive/outcastia_campaign_setting/players_guidebook/ocs_book_2_abilities_class_prestige.lst",
+    "sha256": "dddff8fa7364f47afa665a64e26cdd6698a520298fcac8e41d31b40491968a7a",
+    "line": 233,
+    "record_key": "Mastery of Elements ~ High Psionia"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

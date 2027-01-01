@@ -1,0 +1,48 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-23T09:30:20Z",
+  "data": {
+    "key": "Celestial Boon ~ Irez ~ Lucky Cards",
+    "name": "Lucky Cards",
+    "description": "If you have performed your daily obedience, once per day, you can summon 2d6 shimmering cards that trail in your wake. The cards dart around you during combat, intercepting deadly attacks. At your discretion, each card can absorb a single damage die from either a sneak attack or a critical hit that would normally hit you. For example, if you would be hit by a sneak attack dealing an extra 3d6 points of damage and you had two cards remaining, you could reduce the sneak attack damage to 1d6 (these dice are removed before being rolled). Once a card absorbs a damage die, it disappears. Unused cards disappear at the end of each day.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Celestial Boon ~ Irez ~ Lucky Cards"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Faith Based Boon.SpecialQuality.Supernatural"
+      },
+      {
+        "key": "DESC",
+        "value": "If you have performed your daily obedience, once per day, you can summon 2d6 shimmering cards that trail in your wake. The cards dart around you during combat, intercepting deadly attacks. At your discretion, each card can absorb a single damage die from either a sneak attack or a critical hit that would normally hit you. For example, if you would be hit by a sneak attack dealing an extra 3d6 points of damage and you had two cards remaining, you could reduce the sneak attack damage to 1d6 (these dice are removed before being rolled). Once a card absorbs a damage die, it disappears. Unused cards disappear at the end of each day."
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.15"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/campaign_setting/chronicle_of_the_righteous/cotr_abilities_faith.lst",
+    "sha256": "f967b6a5176362a17b09f65462059957cc4dacd80c7abe188bfaf644f50b7d0d",
+    "line": 134,
+    "record_key": "Celestial Boon ~ Irez ~ Lucky Cards"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

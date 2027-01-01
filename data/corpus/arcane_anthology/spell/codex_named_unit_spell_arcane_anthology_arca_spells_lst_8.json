@@ -1,0 +1,30 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T06:45:11Z",
+  "data": {
+    "key": "Codex-Named Unit (spell_arcane_anthology_arca_spells_lst_8)",
+    "school": "Transmutation",
+    "level": 3,
+    "description": "You can hide a rod or staff in an extradimensional space within a target weapon."
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/arcane_anthology/arca_spells.lst",
+    "sha256": "e614f1b9692f94520eb02b0c9ff218e13b824f3f849fc17f4c12aba75fd8fde1",
+    "line": 8,
+    "record_key": "Codex-Named Unit (spell_arcane_anthology_arca_spells_lst_8)"
+  },
+  "wiring_class": "derived",
+  "wiring_class_signals": [
+    "derived:prose_expr"
+  ],
+  "license": "PI-REDACTED",
+  "pi_field": "name",
+  "pi_marker": "redacted",
+  "codex_generated_name": true,
+  "rename": {
+    "reason": "name_pi_blocked",
+    "coordinate": "arcane_anthology:arca_spells.lst:8"
+  }
+}

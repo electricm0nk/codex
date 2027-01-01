@@ -1,0 +1,67 @@
+{
+  "codex_generated_name": false,
+  "completeness": "full",
+  "data": {
+    "category": "General",
+    "cost_gp": 144000.0,
+    "description": "usable 3/day, deals 1d6 damage to user.",
+    "key": "Atom Gun",
+    "name": "Atom Gun",
+    "raw_bonus_chains": [],
+    "raw_tokens": [
+      {
+        "key": "PROFICIENCY",
+        "value": "WEAPON|Atom Gun"
+      },
+      {
+        "key": "TYPE",
+        "value": "Heavy Weaponry.Two-Handed Ranged.Ranged.Weapon.Technological.TwoHanded"
+      },
+      {
+        "key": "COST",
+        "value": "144000"
+      },
+      {
+        "key": "WT",
+        "value": "24"
+      },
+      {
+        "key": "WIELD",
+        "value": "TwoHanded"
+      },
+      {
+        "key": "RANGE",
+        "value": "40"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.22"
+      },
+      {
+        "key": "QUALITY",
+        "value": "Special|Scatter, slow-firing, touch"
+      },
+      {
+        "key": "SPROP",
+        "value": "usable 3/day, deals 1d6 damage to user."
+      }
+    ],
+    "weight_lbs": 24.0
+  },
+  "ingested_at": "2026-12-14T11:41:02Z",
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "population": "in_scope",
+  "source": {
+    "kind": "lst_token",
+    "line": 6,
+    "path": "pathfinder/paizo/campaign_setting/technology_guide/tg_equip.lst",
+    "record_key": "Atom Gun",
+    "sha256": "35116313758e99884225a61c845e333d10e82abe2a902ee2d43acdd8ccaabc26"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:literal_magnitudes_only"
+  ]
+}

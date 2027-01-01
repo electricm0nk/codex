@@ -1,0 +1,102 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T18:11:24Z",
+  "data": {
+    "key": "Improved Critical",
+    "name": "Improved Critical",
+    "description": "See Text",
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "FEAT"
+      },
+      {
+        "key": "TYPE",
+        "value": "General"
+      },
+      {
+        "key": "PRETOTALAB",
+        "value": "8"
+      },
+      {
+        "key": "DESC",
+        "value": "See Text"
+      },
+      {
+        "key": "MULT",
+        "value": "YES"
+      },
+      {
+        "key": "CHOOSE",
+        "value": "WEAPONPROFICIENCY|PC"
+      },
+      {
+        "key": "BONUS",
+        "value": "WEAPONPROF=%LIST|CRITRANGEDOUBLE|1|TYPE=NonStackingCrit"
+      }
+    ],
+    "mods": [
+      {
+        "path": "gaslight/battlefield_press/gaslight/gaslight_players_guide_2nd/gaslight_feats_mods.lst",
+        "line": 109,
+        "raw_tokens": [
+          {
+            "key": "SOURCEPAGE",
+            "value": "p.177"
+          }
+        ]
+      }
+    ],
+    "effective_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "FEAT"
+      },
+      {
+        "key": "TYPE",
+        "value": "General"
+      },
+      {
+        "key": "PRETOTALAB",
+        "value": "8"
+      },
+      {
+        "key": "DESC",
+        "value": "See Text"
+      },
+      {
+        "key": "MULT",
+        "value": "YES"
+      },
+      {
+        "key": "CHOOSE",
+        "value": "WEAPONPROFICIENCY|PC"
+      },
+      {
+        "key": "BONUS",
+        "value": "WEAPONPROF=%LIST|CRITRANGEDOUBLE|1|TYPE=NonStackingCrit"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.177"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "gaslight/battlefield_press/gaslight/gaslight_players_guide_2nd/gaslight_feats.lst",
+    "sha256": "9345f80152d109e6bd503baabf732ade0601fc26d53d52cb90e5ed6771a9d375",
+    "line": 142,
+    "record_key": "Improved Critical"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

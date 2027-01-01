@@ -1,0 +1,100 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:53:03Z",
+  "data": {
+    "key": "Sendasti",
+    "name": "Sendasti",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "FAVCLASS",
+        "value": "Rogue"
+      },
+      {
+        "key": "STARTFEATS",
+        "value": "1"
+      },
+      {
+        "key": "SIZE",
+        "value": "M"
+      },
+      {
+        "key": "MOVE",
+        "value": "Walk,30"
+      },
+      {
+        "key": "FACE",
+        "value": "5,5"
+      },
+      {
+        "key": "REACH",
+        "value": "5"
+      },
+      {
+        "key": "VISION",
+        "value": "Low-Light Vision"
+      },
+      {
+        "key": "LANGBONUS",
+        "value": "Dwarven,Elven,Gnome,Goblin,Orc"
+      },
+      {
+        "key": "WEAPONBONUS",
+        "value": "Falchion|Scimitar"
+      },
+      {
+        "key": "BONUS",
+        "value": "SKILL|Handle Animal,Intuit Direction,Listen,Spot,Wilderness Lore|2"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|CON|2"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|CHA|-2"
+      },
+      {
+        "key": "AUTO",
+        "value": "LANG|Common|Sendasti"
+      },
+      {
+        "key": "LEGS",
+        "value": "2"
+      },
+      {
+        "key": "SAB",
+        "value": "+2 to saving throws against poison/disease and charm person/illusion spells"
+      },
+      {
+        "key": "SAB",
+        "value": "Fasting"
+      },
+      {
+        "key": "RACETYPE",
+        "value": "Humanoid"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.128"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/fantasy_flight_games/legends_and_lairs/mythic_races/mythicracesraces.lst",
+    "sha256": "343f92cbee9756f3db5f87585a041c533aff4b454c79ea240af83ed6538d4344",
+    "line": 29,
+    "record_key": "Sendasti"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

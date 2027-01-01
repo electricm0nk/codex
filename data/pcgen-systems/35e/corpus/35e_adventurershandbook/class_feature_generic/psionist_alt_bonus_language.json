@@ -1,0 +1,36 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:40:57Z",
+  "data": {
+    "key": "Psionist Alt ~ Bonus Language",
+    "name": "Psionist Alt ~ Bonus Language",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "DEFINE",
+        "value": "PsiBonusLang|0"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/nitehawk_interactive/adventurers_handbook/ahb_abilities_class.lst",
+    "sha256": "b185c3cf6682e6aa4642c89b146b9882f6c9860d1638b8ffafa0f047f7f4a3c2",
+    "line": 36,
+    "record_key": "Psionist Alt ~ Bonus Language"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

@@ -1,0 +1,254 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:57:25Z",
+  "data": {
+    "key": "Drider Cleric",
+    "name": "Drider Cleric",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "HD",
+        "value": "8"
+      },
+      {
+        "key": "TYPE",
+        "value": "Monster"
+      },
+      {
+        "key": "MAXLEVEL",
+        "value": "6"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "srdmonstersd"
+      },
+      {
+        "key": "LEVELSPERFEAT",
+        "value": "4"
+      },
+      {
+        "key": "BONUS",
+        "value": "COMBAT|BASEAB|classlevel()*3/4|TYPE=Base.REPLACE"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|BASE.Fortitude,BASE.Reflex|classlevel()/3"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|BASE.Will|classlevel()/2+2"
+      },
+      {
+        "key": "FACT",
+        "value": "ClassType|Monster"
+      }
+    ],
+    "class_lines": [
+      {
+        "line": 21,
+        "head": "CLASS:Drider Cleric",
+        "raw_tokens": [
+          {
+            "key": "PRERACE",
+            "value": "1,Drider (Cleric)"
+          },
+          {
+            "key": "PRERACETYPE",
+            "value": "Aberration"
+          }
+        ]
+      },
+      {
+        "line": 23,
+        "head": "CLASS:Drider Cleric",
+        "raw_tokens": [
+          {
+            "key": "STARTSKILLPTS",
+            "value": "2"
+          },
+          {
+            "key": "MODTOSKILLS",
+            "value": "NO"
+          },
+          {
+            "key": "MONSKILL",
+            "value": "2*INTSCORE"
+          },
+          {
+            "key": "MONNONSKILLHD",
+            "value": "1|PRESIZELTEQ:M"
+          },
+          {
+            "key": "MONNONSKILLHD",
+            "value": "2|PRESIZEEQ:L"
+          },
+          {
+            "key": "MONNONSKILLHD",
+            "value": "4|PRESIZEEQ:H"
+          },
+          {
+            "key": "MONNONSKILLHD",
+            "value": "16|PRESIZEEQ:G"
+          },
+          {
+            "key": "MONNONSKILLHD",
+            "value": "32|PRESIZEEQ:C"
+          }
+        ]
+      },
+      {
+        "line": 25,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "ABILITYPOOL|Turn Undead|1|TYPE=ClassAbility"
+          },
+          {
+            "key": "BONUS",
+            "value": "VAR|TurnTimesBase|3+CHA|TYPE=Base"
+          },
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Basic Turning"
+          }
+        ]
+      },
+      {
+        "line": 26,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "VAR|TurnLevelBase|classlevel()|TYPE=Level.REPLACE"
+          },
+          {
+            "key": "BONUS",
+            "value": "VAR|AllowExtraTurning|1"
+          },
+          {
+            "key": "DEFINE",
+            "value": "AllowExtraTurning|0"
+          }
+        ]
+      },
+      {
+        "line": 27,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "VAR|TurnDamagePlusBase|classlevel()|TYPE=Level.REPLACE"
+          }
+        ]
+      },
+      {
+        "line": 28,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "VAR|TurnCheckBase|CHA|TYPE=Base"
+          }
+        ]
+      },
+      {
+        "line": 30,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|VIRTUAL|Spontaneous casting - Cure spells|PREABILITY:1,CATEGORY=Special Ability,Turn Undead"
+          }
+        ]
+      },
+      {
+        "line": 31,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|VIRTUAL|Spontaneous casting - Inflict spells|PREABILITY:1,CATEGORY=Special Ability,Rebuke Undead"
+          }
+        ]
+      },
+      {
+        "line": 33,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "ADD",
+            "value": "SPELLCASTER|Cleric"
+          }
+        ]
+      },
+      {
+        "line": 34,
+        "head": "2",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "PCLEVEL|Cleric|1"
+          }
+        ]
+      },
+      {
+        "line": 35,
+        "head": "3",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "PCLEVEL|Cleric|1"
+          }
+        ]
+      },
+      {
+        "line": 36,
+        "head": "4",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "PCLEVEL|Cleric|1"
+          }
+        ]
+      },
+      {
+        "line": 37,
+        "head": "5",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "PCLEVEL|Cleric|1"
+          }
+        ]
+      },
+      {
+        "line": 38,
+        "head": "6",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "PCLEVEL|Cleric|1"
+          }
+        ]
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/wizards_of_the_coast/srd/monsters/srd_classes_creature_specific.lst",
+    "sha256": "7471ffdaac4d1c72c0e0dd6c29c3c83fcf25a7b0b7679bd85523b5a1678053f9",
+    "line": 19,
+    "record_key": "Drider Cleric"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

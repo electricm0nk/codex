@@ -1,0 +1,33 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-23T16:39:31Z",
+  "data": {
+    "key": "Intense Blows",
+    "category": "ArmorMastery",
+    "name": "Intense Blows",
+    "description": "Your forceful blows and your armor's weight make you more difficult to hinder in combat. When you are using Power Attack, you gain a bonus to your CMD until the beginning of your next turn.",
+    "prerequisites": [
+      "PREABILITY:1,CATEGORY=FEAT,Power Attack",
+      "PREABILITY:1,CATEGORY=Special Ability,Fighter ~ Armor Training",
+      "PREMULT:1,[PRETOTALAB:6],[PRECLASS:1,Fighter=4]",
+      "PREABILITY:1,CATEGORY=FEAT,Armor Proficiency (Heavy)",
+      "PREVARGTEQ:PreStatScore_STR,13"
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/armor_masters_handbook/amh_feats.lst",
+    "sha256": "059276051c6d9bd195147d96710e0c4a8a10cff3aa0c096b7f05e27609fad817",
+    "line": 18,
+    "record_key": "Intense Blows"
+  },
+  "wiring_class": "computed",
+  "wiring_class_signals": [
+    "computed:pre_guard",
+    "derived:bonus"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

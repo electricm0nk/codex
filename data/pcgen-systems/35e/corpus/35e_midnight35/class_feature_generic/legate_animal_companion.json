@@ -1,0 +1,64 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-26T22:38:44Z",
+  "data": {
+    "key": "Legate ~ Animal Companion",
+    "name": "Animal Companion",
+    "description": "After having proven himself to the masters of his order, each legate is assigned an astirax that acts as his companion and helps him to seek out those who would carry and use magic against the decree of the Shadow.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Legate ~ Animal Companion"
+      },
+      {
+        "key": "SORTKEY",
+        "value": "Class_Legate"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "ClassFeatures.Extraordinary.SpecialQuality.LegateAbilities"
+      },
+      {
+        "key": "VISIBLE",
+        "value": "YES"
+      },
+      {
+        "key": "DESC",
+        "value": "After having proven himself to the masters of his order, each legate is assigned an astirax that acts as his companion and helps him to seek out those who would carry and use magic against the decree of the Shadow."
+      },
+      {
+        "key": "FOLLOWERS",
+        "value": "Astirax Companion|1"
+      },
+      {
+        "key": "COMPANIONLIST",
+        "value": "Astirax Companion|Companion ~ Astirax"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "281"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/fantasy_flight_games/midnight_campaign/campaign_setting/midnight_abilities_class.lst",
+    "sha256": "c647c965f5b1a455f5b6677679df56d30ac5d6481eb054406ec24391e2cdac9d",
+    "line": 459,
+    "record_key": "Legate ~ Animal Companion"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

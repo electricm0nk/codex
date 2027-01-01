@@ -1,0 +1,100 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:42:38Z",
+  "data": {
+    "key": "Animal Companion (Base)",
+    "name": "Animal Companion (Base)",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "Internal"
+      },
+      {
+        "key": "DEFINE",
+        "value": "AnimalCompanionLVL|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "CompanionDetermination|0"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|CompanionDetermination|1|PREABILITY:1,CATEGORY=Special Ability,TYPE.RangerAnimalCompanion|!PREABILITY:1,CATEGORY=Special Ability,TYPE.DruidAnimalCompanion"
+      },
+      {
+        "key": "FOLLOWERS",
+        "value": "Animal Companion|1"
+      }
+    ],
+    "mods": [
+      {
+        "path": "35e/wizards_of_the_coast/rsrd/basics/rsrd_abilities_class.lst",
+        "line": 574,
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Animal Companion Selection|AUTOMATIC|Standard Selection ~ Animal Companion (Druid)|!PREABILITY:1,CATEGORY=Internal,TYPE.AnimalCompanionAlternate|PREVAREQ:CompanionDetermination,0"
+          }
+        ]
+      },
+      {
+        "path": "35e/wizards_of_the_coast/rsrd/basics/rsrd_abilities_class.lst",
+        "line": 575,
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Animal Companion Selection|AUTOMATIC|Standard Selection ~ Animal Companion (Ranger)|!PREABILITY:1,CATEGORY=Internal,TYPE.AnimalCompanionAlternate|PREVAREQ:CompanionDetermination,1"
+          }
+        ]
+      }
+    ],
+    "effective_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "Internal"
+      },
+      {
+        "key": "DEFINE",
+        "value": "AnimalCompanionLVL|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "CompanionDetermination|0"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|CompanionDetermination|1|PREABILITY:1,CATEGORY=Special Ability,TYPE.RangerAnimalCompanion|!PREABILITY:1,CATEGORY=Special Ability,TYPE.DruidAnimalCompanion"
+      },
+      {
+        "key": "FOLLOWERS",
+        "value": "Animal Companion|1"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Animal Companion Selection|AUTOMATIC|Standard Selection ~ Animal Companion (Druid)|!PREABILITY:1,CATEGORY=Internal,TYPE.AnimalCompanionAlternate|PREVAREQ:CompanionDetermination,0"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Animal Companion Selection|AUTOMATIC|Standard Selection ~ Animal Companion (Ranger)|!PREABILITY:1,CATEGORY=Internal,TYPE.AnimalCompanionAlternate|PREVAREQ:CompanionDetermination,1"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/wizards_of_the_coast/rsrd/basics/rsrd_abilities_class.lst",
+    "sha256": "ca0bef1fcc6708cfcef9840bf114c26eae5b37fb0d5bf5c81e6b4e1cb7b31677",
+    "line": 568,
+    "record_key": "Animal Companion (Base)"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

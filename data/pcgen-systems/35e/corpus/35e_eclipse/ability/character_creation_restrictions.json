@@ -1,0 +1,72 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:22:14Z",
+  "data": {
+    "key": "Eclipse Restrictions",
+    "name": "Character Creation Restrictions",
+    "description": "A character with restrictions has major limitations on the use of some ability or type of equipment. He or she may never (ever!) acquire or use such talents without major penalties. For example, Witch- Hunters never cast spells except to fix the problems caused by other magic on pain of losing most of their abilities. The point bonus is per category which applies. A character only gains the bonus points for restrictions on things that would obviously useful to him or her. Common restrictions include wearing no armor, using no weapons, using no magic or psionics, or skill-related feats. A good explanation is in order. Why is the character restricted in this way? &nl;You have specified restrictions. Gain 1 CP per level per restriction. [+%1 total CP].",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Eclipse Restrictions"
+      },
+      {
+        "key": "OUTPUTNAME",
+        "value": "Restrictions"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Character Creation.CharCreation.General"
+      },
+      {
+        "key": "DESC",
+        "value": "A character with restrictions has major limitations on the use of some ability or type of equipment. He or she may never (ever!) acquire or use such talents without major penalties. For example, Witch- Hunters never cast spells except to fix the problems caused by other magic on pain of losing most of their abilities. The point bonus is per category which applies. A character only gains the bonus points for restrictions on things that would obviously useful to him or her. Common restrictions include wearing no armor, using no weapons, using no magic or psionics, or skill-related feats. A good explanation is in order. Why is the character restricted in this way?"
+      },
+      {
+        "key": "DESC",
+        "value": " &nl;You have specified restrictions. Gain 1 CP per level per restriction. [+%1 total CP].|EclipseClassLvl"
+      },
+      {
+        "key": "MULT",
+        "value": "YES"
+      },
+      {
+        "key": "CHOOSE",
+        "value": "USERINPUT|TITLE=Restrictions"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|CharacterPoints,CharacterPointsTotal|var(\"EclipseClassLvl\")"
+      },
+      {
+        "key": "COST",
+        "value": "0"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.17"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/distant_horizons_games/eclipse_d20_classless/eclipse_abilities.lst",
+    "sha256": "21e88645f8d6f1ba5d17efb01ba03ddfb8704cd56abbc8052133373690a6652c",
+    "line": 55,
+    "record_key": "Eclipse Restrictions"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

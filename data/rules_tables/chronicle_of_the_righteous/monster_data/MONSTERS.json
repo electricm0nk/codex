@@ -1,0 +1,799 @@
+{
+  "format": "codex.rules_tables/1",
+  "table": "chronicle_of_the_righteous/monster_data/MONSTERS",
+  "licence": {
+    "license": "OGL",
+    "book": "chronicle_of_the_righteous",
+    "screen": "pi_screening::classify_field",
+    "pi_hits": [],
+    "redacted": []
+  },
+  "rows": [
+    {
+      "key": "Agathion (Cervinal)",
+      "name": "Agathion (Cervinal)",
+      "size": "L",
+      "speeds": [
+        {
+          "mode": "Walk",
+          "feet": 30
+        }
+      ],
+      "race_type": "Outsider",
+      "race_subtype": "Agathion|Extraplanar|Good",
+      "challenge_rating": "17",
+      "monster_class": "Outsider (Fort/Will):21",
+      "source_page": "p.58",
+      "natural_attacks": [
+        {
+          "name": "Slam",
+          "damage_dice": "1d6"
+        },
+        {
+          "name": "Hoof",
+          "damage_dice": "2d6"
+        }
+      ],
+      "stat_adjustments": [
+        {
+          "ability": "STR",
+          "amount": 20
+        },
+        {
+          "ability": "DEX",
+          "amount": 10
+        },
+        {
+          "ability": "CON",
+          "amount": 16
+        },
+        {
+          "ability": "INT",
+          "amount": 8
+        },
+        {
+          "ability": "CHA",
+          "amount": 8
+        },
+        {
+          "ability": "WIS",
+          "amount": 14
+        }
+      ],
+      "has_spell_like_abilities": false,
+      "sla_cl_token": null,
+      "spell_like_abilities": [
+        {
+          "label": "Innate",
+          "times": "ATWILL",
+          "time_unit": null,
+          "caster_level_token": "20",
+          "spell": "Discern Lies",
+          "save_dc_token": null
+        },
+        {
+          "label": "Innate",
+          "times": "ATWILL",
+          "time_unit": null,
+          "caster_level_token": "20",
+          "spell": "Freedom of Movement",
+          "save_dc_token": null
+        },
+        {
+          "label": "Innate",
+          "times": "ATWILL",
+          "time_unit": null,
+          "caster_level_token": "20",
+          "spell": "Teleport (Greater)",
+          "save_dc_token": null
+        },
+        {
+          "label": "Innate",
+          "times": "ATWILL",
+          "time_unit": null,
+          "caster_level_token": "20",
+          "spell": "Invisibility Purge",
+          "save_dc_token": null
+        },
+        {
+          "label": "Innate",
+          "times": "ATWILL",
+          "time_unit": null,
+          "caster_level_token": "20",
+          "spell": "Light",
+          "save_dc_token": null
+        },
+        {
+          "label": "Innate",
+          "times": "ATWILL",
+          "time_unit": null,
+          "caster_level_token": "20",
+          "spell": "Message",
+          "save_dc_token": null
+        },
+        {
+          "label": "Innate",
+          "times": "5",
+          "time_unit": null,
+          "caster_level_token": "20",
+          "spell": "Clairaudience/Clairvoyance",
+          "save_dc_token": null
+        },
+        {
+          "label": "Innate",
+          "times": "5",
+          "time_unit": null,
+          "caster_level_token": "20",
+          "spell": "Cure Critical Wounds",
+          "save_dc_token": null
+        },
+        {
+          "label": "Innate",
+          "times": "5",
+          "time_unit": null,
+          "caster_level_token": "20",
+          "spell": "Dismissal",
+          "save_dc_token": "14+CHA"
+        },
+        {
+          "label": "Innate",
+          "times": "5",
+          "time_unit": null,
+          "caster_level_token": "20",
+          "spell": "Dispel Magic",
+          "save_dc_token": null
+        },
+        {
+          "label": "Innate",
+          "times": "3",
+          "time_unit": null,
+          "caster_level_token": "20",
+          "spell": "Breath of Life",
+          "save_dc_token": null
+        },
+        {
+          "label": "Innate",
+          "times": "3",
+          "time_unit": null,
+          "caster_level_token": "20",
+          "spell": "Bull's Strength (Mass)",
+          "save_dc_token": null
+        },
+        {
+          "label": "Innate",
+          "times": "3",
+          "time_unit": null,
+          "caster_level_token": "20",
+          "spell": "Plane Shift",
+          "save_dc_token": "15+CHA"
+        },
+        {
+          "label": "Innate",
+          "times": null,
+          "time_unit": null,
+          "caster_level_token": "20",
+          "spell": "Discern Location",
+          "save_dc_token": null
+        },
+        {
+          "label": "Innate",
+          "times": null,
+          "time_unit": null,
+          "caster_level_token": "20",
+          "spell": "Scrying (Greater)",
+          "save_dc_token": null
+        }
+      ],
+      "ability_keys": [
+        "Cervinal ~ Gallop",
+        "Cervinal ~ Detect Scrying",
+        "Cervinal ~ Powerful Charge",
+        "Cervinal ~ Stagger",
+        "Cervinal ~ Undersized Weapons"
+      ],
+      "external_ability_refs": [
+        "See Invisibility ~ Constant"
+      ],
+      "source_file": "cotr_races",
+      "source_line": 11
+    },
+    {
+      "key": "Angel (Balisse)",
+      "name": "Angel (Balisse)",
+      "size": "M",
+      "speeds": [
+        {
+          "mode": "Walk",
+          "feet": 40
+        },
+        {
+          "mode": "Fly",
+          "feet": 60
+        }
+      ],
+      "race_type": "Outsider",
+      "race_subtype": "Angel|Extraplanar|Good",
+      "challenge_rating": "8",
+      "monster_class": "Outsider (Fort/Will):10",
+      "source_page": "p.59",
+      "natural_attacks": [],
+      "stat_adjustments": [
+        {
+          "ability": "STR",
+          "amount": 6
+        },
+        {
+          "ability": "WIS",
+          "amount": 6
+        },
+        {
+          "ability": "DEX",
+          "amount": 4
+        },
+        {
+          "ability": "CON",
+          "amount": 8
+        },
+        {
+          "ability": "CHA",
+          "amount": 8
+        },
+        {
+          "ability": "INT",
+          "amount": 2
+        }
+      ],
+      "has_spell_like_abilities": false,
+      "sla_cl_token": null,
+      "spell_like_abilities": [
+        {
+          "label": "Innate",
+          "times": "ATWILL",
+          "time_unit": null,
+          "caster_level_token": "10",
+          "spell": "Aid",
+          "save_dc_token": null
+        },
+        {
+          "label": "Innate",
+          "times": "ATWILL",
+          "time_unit": null,
+          "caster_level_token": "10",
+          "spell": "Dispel Evil",
+          "save_dc_token": "15+CHA"
+        },
+        {
+          "label": "Innate",
+          "times": "ATWILL",
+          "time_unit": null,
+          "caster_level_token": "10",
+          "spell": "Dispel Magic",
+          "save_dc_token": null
+        },
+        {
+          "label": "Innate",
+          "times": "ATWILL",
+          "time_unit": null,
+          "caster_level_token": "10",
+          "spell": "Holy Smite",
+          "save_dc_token": "14+CHA"
+        },
+        {
+          "label": "Innate",
+          "times": "ATWILL",
+          "time_unit": null,
+          "caster_level_token": "10",
+          "spell": "Invisibility (self only)",
+          "save_dc_token": null
+        },
+        {
+          "label": "Innate",
+          "times": "ATWILL",
+          "time_unit": null,
+          "caster_level_token": "10",
+          "spell": "Plane Shift",
+          "save_dc_token": "16+CHA"
+        },
+        {
+          "label": "Innate",
+          "times": "ATWILL",
+          "time_unit": null,
+          "caster_level_token": "10",
+          "spell": "Remove Curse",
+          "save_dc_token": null
+        },
+        {
+          "label": "Innate",
+          "times": "ATWILL",
+          "time_unit": null,
+          "caster_level_token": "10",
+          "spell": "Remove Disease",
+          "save_dc_token": null
+        },
+        {
+          "label": "Innate",
+          "times": "ATWILL",
+          "time_unit": null,
+          "caster_level_token": "10",
+          "spell": "Remove Fear",
+          "save_dc_token": null
+        },
+        {
+          "label": "Innate",
+          "times": "3",
+          "time_unit": null,
+          "caster_level_token": "10",
+          "spell": "Cure Serious Wounds",
+          "save_dc_token": null
+        },
+        {
+          "label": "Innate",
+          "times": "3",
+          "time_unit": null,
+          "caster_level_token": "10",
+          "spell": "Hold Person",
+          "save_dc_token": "12+CHA"
+        },
+        {
+          "label": "Innate",
+          "times": null,
+          "time_unit": null,
+          "caster_level_token": "10",
+          "spell": "Atonement",
+          "save_dc_token": null
+        },
+        {
+          "label": "Innate",
+          "times": null,
+          "time_unit": null,
+          "caster_level_token": "10",
+          "spell": "Mark of Justice",
+          "save_dc_token": null
+        }
+      ],
+      "ability_keys": [
+        "Balisse ~ Brand of the Impenitent"
+      ],
+      "external_ability_refs": [
+        "Detect Evil ~ Constant"
+      ],
+      "source_file": "cotr_races",
+      "source_line": 12
+    },
+    {
+      "key": "Angel (Choral)",
+      "name": "Angel (Choral)",
+      "size": "S",
+      "speeds": [
+        {
+          "mode": "Walk",
+          "feet": 40
+        },
+        {
+          "mode": "Fly",
+          "feet": 60
+        }
+      ],
+      "race_type": "Outsider",
+      "race_subtype": "Angel|Extraplanar|Good",
+      "challenge_rating": "6",
+      "monster_class": "Outsider (Ref/Will):8",
+      "source_page": "p.60",
+      "natural_attacks": [
+        {
+          "name": "Slam",
+          "damage_dice": "1d3"
+        }
+      ],
+      "stat_adjustments": [
+        {
+          "ability": "STR",
+          "amount": 2
+        },
+        {
+          "ability": "DEX",
+          "amount": 6
+        },
+        {
+          "ability": "INT",
+          "amount": 6
+        },
+        {
+          "ability": "WIS",
+          "amount": 6
+        },
+        {
+          "ability": "CHA",
+          "amount": 6
+        },
+        {
+          "ability": "CON",
+          "amount": 4
+        }
+      ],
+      "has_spell_like_abilities": false,
+      "sla_cl_token": null,
+      "spell_like_abilities": [
+        {
+          "label": "Innate",
+          "times": "ATWILL",
+          "time_unit": null,
+          "caster_level_token": "8",
+          "spell": "Aid",
+          "save_dc_token": null
+        },
+        {
+          "label": "Innate",
+          "times": "ATWILL",
+          "time_unit": null,
+          "caster_level_token": "8",
+          "spell": "Dispel Evil",
+          "save_dc_token": "15+CHA"
+        },
+        {
+          "label": "Innate",
+          "times": "ATWILL",
+          "time_unit": null,
+          "caster_level_token": "8",
+          "spell": "Dispel Magic",
+          "save_dc_token": null
+        },
+        {
+          "label": "Innate",
+          "times": "ATWILL",
+          "time_unit": null,
+          "caster_level_token": "8",
+          "spell": "Ghost Sound",
+          "save_dc_token": "10+CHA"
+        },
+        {
+          "label": "Innate",
+          "times": "ATWILL",
+          "time_unit": null,
+          "caster_level_token": "8",
+          "spell": "Invisibility (self only)",
+          "save_dc_token": null
+        },
+        {
+          "label": "Innate",
+          "times": "ATWILL",
+          "time_unit": null,
+          "caster_level_token": "8",
+          "spell": "Plane Shift",
+          "save_dc_token": "16+CHA"
+        },
+        {
+          "label": "Innate",
+          "times": "ATWILL",
+          "time_unit": null,
+          "caster_level_token": "8",
+          "spell": "Remove Curse",
+          "save_dc_token": null
+        },
+        {
+          "label": "Innate",
+          "times": "ATWILL",
+          "time_unit": null,
+          "caster_level_token": "8",
+          "spell": "Remove Disease",
+          "save_dc_token": null
+        },
+        {
+          "label": "Innate",
+          "times": "ATWILL",
+          "time_unit": null,
+          "caster_level_token": "8",
+          "spell": "Remove Fear",
+          "save_dc_token": null
+        },
+        {
+          "label": "Innate",
+          "times": "3",
+          "time_unit": null,
+          "caster_level_token": "8",
+          "spell": "Cure Moderate Wounds",
+          "save_dc_token": null
+        },
+        {
+          "label": "Innate",
+          "times": "3",
+          "time_unit": null,
+          "caster_level_token": "8",
+          "spell": "Sculpt Sound",
+          "save_dc_token": "13+CHA"
+        },
+        {
+          "label": "Innate",
+          "times": "3",
+          "time_unit": null,
+          "caster_level_token": "8",
+          "spell": "Sound Burst",
+          "save_dc_token": "12+CHA"
+        }
+      ],
+      "ability_keys": [
+        "Choral Angel ~ Countersong",
+        "Choral Angel ~ Harmonize",
+        "Choral Angel ~ Piercing Hymn"
+      ],
+      "external_ability_refs": [
+        "Detect Evil ~ Constant"
+      ],
+      "source_file": "cotr_races",
+      "source_line": 13
+    },
+    {
+      "key": "Archon (Spyglass)",
+      "name": "Archon (Spyglass)",
+      "size": "M",
+      "speeds": [
+        {
+          "mode": "Walk",
+          "feet": 40
+        },
+        {
+          "mode": "Fly",
+          "feet": 40
+        }
+      ],
+      "race_type": "Outsider",
+      "race_subtype": "Archon|Extraplanar|Good|Lawful",
+      "challenge_rating": "3",
+      "monster_class": "Outsider (Ref/Will):4",
+      "source_page": "p.61",
+      "natural_attacks": [],
+      "stat_adjustments": [
+        {
+          "ability": "STR",
+          "amount": 4
+        },
+        {
+          "ability": "DEX",
+          "amount": 4
+        },
+        {
+          "ability": "CON",
+          "amount": 2
+        },
+        {
+          "ability": "INT",
+          "amount": 2
+        },
+        {
+          "ability": "CHA",
+          "amount": -2
+        }
+      ],
+      "has_spell_like_abilities": false,
+      "sla_cl_token": null,
+      "spell_like_abilities": [
+        {
+          "label": "Innate",
+          "times": "ATWILL",
+          "time_unit": null,
+          "caster_level_token": "4",
+          "spell": "Aid",
+          "save_dc_token": null
+        },
+        {
+          "label": "Innate",
+          "times": "ATWILL",
+          "time_unit": null,
+          "caster_level_token": "4",
+          "spell": "Continual Flame",
+          "save_dc_token": null
+        },
+        {
+          "label": "Innate",
+          "times": "ATWILL",
+          "time_unit": null,
+          "caster_level_token": "4",
+          "spell": "Teleport (Greater)",
+          "save_dc_token": null
+        },
+        {
+          "label": "Innate",
+          "times": "3",
+          "time_unit": null,
+          "caster_level_token": "4",
+          "spell": "Darkness",
+          "save_dc_token": null
+        },
+        {
+          "label": "Innate",
+          "times": "3",
+          "time_unit": null,
+          "caster_level_token": "4",
+          "spell": "Entropic Shield",
+          "save_dc_token": null
+        },
+        {
+          "label": "Innate",
+          "times": "3",
+          "time_unit": null,
+          "caster_level_token": "4",
+          "spell": "Undetectable Alignment",
+          "save_dc_token": null
+        }
+      ],
+      "ability_keys": [
+        "Spyglass Archon ~ Hone Senses"
+      ],
+      "external_ability_refs": [
+        "Detect Evil ~ Constant",
+        "Magic Circle against Evil ~ Constant",
+        "Sneak Attack"
+      ],
+      "source_file": "cotr_races",
+      "source_line": 14
+    },
+    {
+      "key": "Azata (Veranallia)",
+      "name": "Azata (Veranallia)",
+      "size": "L",
+      "speeds": [
+        {
+          "mode": "Walk",
+          "feet": 50
+        }
+      ],
+      "race_type": "Outsider",
+      "race_subtype": "Azata|Chaotic|Extraplanar|Good",
+      "challenge_rating": "20",
+      "monster_class": "Outsider (Fort/Will):24",
+      "source_page": "p.62",
+      "natural_attacks": [
+        {
+          "name": "Vine",
+          "damage_dice": "1d8"
+        }
+      ],
+      "stat_adjustments": [
+        {
+          "ability": "STR",
+          "amount": 18
+        },
+        {
+          "ability": "CHA",
+          "amount": 18
+        },
+        {
+          "ability": "DEX",
+          "amount": 16
+        },
+        {
+          "ability": "WIS",
+          "amount": 16
+        },
+        {
+          "ability": "CON",
+          "amount": 14
+        },
+        {
+          "ability": "INT",
+          "amount": 8
+        }
+      ],
+      "has_spell_like_abilities": false,
+      "sla_cl_token": null,
+      "spell_like_abilities": [
+        {
+          "label": "Innate",
+          "times": "ATWILL",
+          "time_unit": null,
+          "caster_level_token": "20",
+          "spell": "Blight",
+          "save_dc_token": null
+        },
+        {
+          "label": "Innate",
+          "times": "ATWILL",
+          "time_unit": null,
+          "caster_level_token": "20",
+          "spell": "Cure Serious Wounds",
+          "save_dc_token": null
+        },
+        {
+          "label": "Innate",
+          "times": "ATWILL",
+          "time_unit": null,
+          "caster_level_token": "20",
+          "spell": "Diminish Plants",
+          "save_dc_token": null
+        },
+        {
+          "label": "Innate",
+          "times": "ATWILL",
+          "time_unit": null,
+          "caster_level_token": "20",
+          "spell": "Entangle",
+          "save_dc_token": "11+CHA"
+        },
+        {
+          "label": "Innate",
+          "times": "ATWILL",
+          "time_unit": null,
+          "caster_level_token": "20",
+          "spell": "Plant Growth",
+          "save_dc_token": null
+        },
+        {
+          "label": "Innate",
+          "times": "5",
+          "time_unit": null,
+          "caster_level_token": "20",
+          "spell": "Control Plants",
+          "save_dc_token": "18+CHA"
+        },
+        {
+          "label": "Innate",
+          "times": "5",
+          "time_unit": null,
+          "caster_level_token": "20",
+          "spell": "Grove of Respite",
+          "save_dc_token": null
+        },
+        {
+          "label": "Innate",
+          "times": "5",
+          "time_unit": null,
+          "caster_level_token": "20",
+          "spell": "Wall of Thorns",
+          "save_dc_token": null
+        },
+        {
+          "label": "Innate",
+          "times": "3",
+          "time_unit": null,
+          "caster_level_token": "20",
+          "spell": "Animate Plants",
+          "save_dc_token": null
+        },
+        {
+          "label": "Innate",
+          "times": "3",
+          "time_unit": null,
+          "caster_level_token": "20",
+          "spell": "Awaken",
+          "save_dc_token": null
+        },
+        {
+          "label": "Innate",
+          "times": "3",
+          "time_unit": null,
+          "caster_level_token": "20",
+          "spell": "Repel Metal or Stone",
+          "save_dc_token": null
+        },
+        {
+          "label": "Innate",
+          "times": null,
+          "time_unit": null,
+          "caster_level_token": "20",
+          "spell": "Regenerate",
+          "save_dc_token": null
+        },
+        {
+          "label": "Innate",
+          "times": null,
+          "time_unit": null,
+          "caster_level_token": "20",
+          "spell": "Shambler",
+          "save_dc_token": null
+        }
+      ],
+      "ability_keys": [
+        "Veranallia ~ Autumnal Embrace",
+        "Veranallia ~ Detect Animals or Plants",
+        "Veranallia ~ Rebirth",
+        "Veranallia ~ Speak with Plants",
+        "Veranallia ~ Transport Via Plants",
+        "Veranallia ~ Undersized Weapons",
+        "Veranallia ~ Winter Sickle"
+      ],
+      "external_ability_refs": [],
+      "source_file": "cotr_races",
+      "source_line": 15
+    }
+  ]
+}

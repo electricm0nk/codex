@@ -1,0 +1,52 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:22:50Z",
+  "data": {
+    "key": "Wardstones (Talisman)",
+    "name": "Wardstones (Talisman)",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "OUTPUTNAME",
+        "value": "Wardstones, [NAME]"
+      },
+      {
+        "key": "TYPE",
+        "value": "Talisman"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.199"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Charms and Talismans"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|TalismanCount|1"
+      },
+      {
+        "key": "SPROP",
+        "value": "These enchanted gems provide resistance to a particular source of injury - typically about 1-3 points, depending on how specific the effect is. A wardstone might provide resistance-2 to fire, arrows, or slashing weapons, 1 versus weapons, 3 versus snake venoms (reducing normal or attribute damage) and so on. Almost uniquely, wardstones are cumulative; a wealthy character who fears a specific threat can gain a fair degree of protection against it. Wardstones can only be crafted from fine gems - a limitation that drastically reduces their popularity. They're popular gifts from wealthy parents to younger - and more venturesome - offspring however. \"Lifestones\" protect against bleeding wounds. Users will not suffer continuing damage or constitution loss from \"Wounding\" weapons, or lose HP over time if below zero HP. Talismanic wardstones can provide an immediate extra saving throw against a particular effect or a type of energy. While they only function 2d4 times in a given week, they're still popular among X-slayers and other specialists who can afford them."
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/distant_horizons_games/the_practical_enchanter/practical_enchanter_equipment.lst",
+    "sha256": "cf88eba5b88f2a5df8ce4450caea5c51e74d7c372606f614c6ff10d24fff35d9",
+    "line": 195,
+    "record_key": "Wardstones (Talisman)"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

@@ -1,0 +1,60 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:22:14Z",
+  "data": {
+    "key": "Grant of Aid ~ Spark of Life",
+    "name": "Grant of Aid / Spark of Life",
+    "description": "(+6 CP) allows the user to cling to life, and heal or be healed normally, for (Con score x 5) rounds after he or she ought to be dead unless driven below (- Total hit points). This doesn't work with Stoic: Ferocity (page 45); you'll still lose consciousness once you ought to be dead.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Grant of Aid ~ Spark of Life"
+      },
+      {
+        "key": "SORTKEY",
+        "value": "Grant of Aid_1d"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "General.EclipseAbilityOutput.Abilities.Corruptable"
+      },
+      {
+        "key": "PREABILITY",
+        "value": "1,CATEGORY=Special Ability,Grant of Aid"
+      },
+      {
+        "key": "DESC",
+        "value": "(+6 CP) allows the user to cling to life, and heal or be healed normally, for (Con score x 5) rounds after he or she ought to be dead unless driven below (- Total hit points). This doesn't work with Stoic: Ferocity (page 45); you'll still lose consciousness once you ought to be dead."
+      },
+      {
+        "key": "COST",
+        "value": "6"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.32"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/distant_horizons_games/eclipse_d20_classless/eclipse_abilities.lst",
+    "sha256": "21e88645f8d6f1ba5d17efb01ba03ddfb8704cd56abbc8052133373690a6652c",
+    "line": 285,
+    "record_key": "Grant of Aid ~ Spark of Life"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

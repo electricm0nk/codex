@@ -1,0 +1,307 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:43:29Z",
+  "data": {
+    "member_types": [
+      "EpicCleric",
+      "EpicDruid",
+      "EpicSorcerer",
+      "EpicWizard",
+      "EpicEldritchKnight",
+      "EpicLoremaster",
+      "EpicMysticTheurge",
+      "CosmicDescryer",
+      "HighProselytizer"
+    ],
+    "key": "Epic Spell Penetration",
+    "name": "Epic Spell Penetration",
+    "description": "You get a +2 bonus on caster level checks to beat a creature's spell resistance.",
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "FEAT"
+      },
+      {
+        "key": "TYPE",
+        "value": "Epic"
+      },
+      {
+        "key": "PREABILITY",
+        "value": "2,CATEGORY=FEAT,Greater Spell Penetration,Spell Penetration"
+      },
+      {
+        "key": "PRELEVEL",
+        "value": "MIN=21"
+      },
+      {
+        "key": "DESC",
+        "value": "You get a +2 bonus on caster level checks to beat a creature's spell resistance."
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "EpicFeats"
+      }
+    ],
+    "mods": [
+      {
+        "path": "35e/wizards_of_the_coast/rsrd/epic/rsrd_feats_epic.lst",
+        "line": 285,
+        "raw_tokens": [
+          {
+            "key": "TYPE",
+            "value": "EpicCleric"
+          }
+        ]
+      },
+      {
+        "path": "35e/wizards_of_the_coast/rsrd/epic/rsrd_feats_epic.lst",
+        "line": 322,
+        "raw_tokens": [
+          {
+            "key": "TYPE",
+            "value": "EpicDruid"
+          }
+        ]
+      },
+      {
+        "path": "35e/wizards_of_the_coast/rsrd/epic/rsrd_feats_epic.lst",
+        "line": 497,
+        "raw_tokens": [
+          {
+            "key": "TYPE",
+            "value": "EpicSorcerer"
+          }
+        ]
+      },
+      {
+        "path": "35e/wizards_of_the_coast/rsrd/epic/rsrd_feats_epic.lst",
+        "line": 527,
+        "raw_tokens": [
+          {
+            "key": "TYPE",
+            "value": "EpicWizard"
+          }
+        ]
+      },
+      {
+        "path": "35e/wizards_of_the_coast/rsrd/epic/rsrd_feats_epic.lst",
+        "line": 694,
+        "raw_tokens": [
+          {
+            "key": "TYPE",
+            "value": "EpicEldritchKnight"
+          }
+        ]
+      },
+      {
+        "path": "35e/wizards_of_the_coast/rsrd/epic/rsrd_feats_epic.lst",
+        "line": 753,
+        "raw_tokens": [
+          {
+            "key": "TYPE",
+            "value": "EpicLoremaster"
+          }
+        ]
+      },
+      {
+        "path": "35e/wizards_of_the_coast/rsrd/epic/rsrd_feats_epic.lst",
+        "line": 781,
+        "raw_tokens": [
+          {
+            "key": "TYPE",
+            "value": "EpicMysticTheurge"
+          }
+        ]
+      },
+      {
+        "path": "35e/wizards_of_the_coast/rsrd/epic/rsrd_feats_epic.lst",
+        "line": 853,
+        "raw_tokens": [
+          {
+            "key": "TYPE",
+            "value": "CosmicDescryer"
+          }
+        ]
+      },
+      {
+        "path": "35e/wizards_of_the_coast/rsrd/epic/rsrd_feats_epic.lst",
+        "line": 939,
+        "raw_tokens": [
+          {
+            "key": "TYPE",
+            "value": "HighProselytizer"
+          }
+        ]
+      },
+      {
+        "path": "35e/wizards_of_the_coast/rsrd/epic/rsrd_feats_epic_mods.lst",
+        "line": 67,
+        "raw_tokens": [
+          {
+            "key": "TYPE",
+            "value": "EpicCleric"
+          }
+        ]
+      },
+      {
+        "path": "35e/wizards_of_the_coast/rsrd/epic/rsrd_feats_epic_mods.lst",
+        "line": 104,
+        "raw_tokens": [
+          {
+            "key": "TYPE",
+            "value": "EpicDruid"
+          }
+        ]
+      },
+      {
+        "path": "35e/wizards_of_the_coast/rsrd/epic/rsrd_feats_epic_mods.lst",
+        "line": 279,
+        "raw_tokens": [
+          {
+            "key": "TYPE",
+            "value": "EpicSorcerer"
+          }
+        ]
+      },
+      {
+        "path": "35e/wizards_of_the_coast/rsrd/epic/rsrd_feats_epic_mods.lst",
+        "line": 309,
+        "raw_tokens": [
+          {
+            "key": "TYPE",
+            "value": "EpicWizard"
+          }
+        ]
+      },
+      {
+        "path": "35e/wizards_of_the_coast/rsrd/epic/rsrd_feats_epic_mods.lst",
+        "line": 476,
+        "raw_tokens": [
+          {
+            "key": "TYPE",
+            "value": "EpicEldritchKnight"
+          }
+        ]
+      },
+      {
+        "path": "35e/wizards_of_the_coast/rsrd/epic/rsrd_feats_epic_mods.lst",
+        "line": 535,
+        "raw_tokens": [
+          {
+            "key": "TYPE",
+            "value": "EpicLoremaster"
+          }
+        ]
+      },
+      {
+        "path": "35e/wizards_of_the_coast/rsrd/epic/rsrd_feats_epic_mods.lst",
+        "line": 563,
+        "raw_tokens": [
+          {
+            "key": "TYPE",
+            "value": "EpicMysticTheurge"
+          }
+        ]
+      },
+      {
+        "path": "35e/wizards_of_the_coast/rsrd/epic/rsrd_feats_epic_mods.lst",
+        "line": 635,
+        "raw_tokens": [
+          {
+            "key": "TYPE",
+            "value": "CosmicDescryer"
+          }
+        ]
+      },
+      {
+        "path": "35e/wizards_of_the_coast/rsrd/epic/rsrd_feats_epic_mods.lst",
+        "line": 721,
+        "raw_tokens": [
+          {
+            "key": "TYPE",
+            "value": "HighProselytizer"
+          }
+        ]
+      }
+    ],
+    "effective_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "FEAT"
+      },
+      {
+        "key": "TYPE",
+        "value": "Epic"
+      },
+      {
+        "key": "PREABILITY",
+        "value": "2,CATEGORY=FEAT,Greater Spell Penetration,Spell Penetration"
+      },
+      {
+        "key": "PRELEVEL",
+        "value": "MIN=21"
+      },
+      {
+        "key": "DESC",
+        "value": "You get a +2 bonus on caster level checks to beat a creature's spell resistance."
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "EpicFeats"
+      },
+      {
+        "key": "TYPE",
+        "value": "EpicCleric"
+      },
+      {
+        "key": "TYPE",
+        "value": "EpicDruid"
+      },
+      {
+        "key": "TYPE",
+        "value": "EpicSorcerer"
+      },
+      {
+        "key": "TYPE",
+        "value": "EpicWizard"
+      },
+      {
+        "key": "TYPE",
+        "value": "EpicEldritchKnight"
+      },
+      {
+        "key": "TYPE",
+        "value": "EpicLoremaster"
+      },
+      {
+        "key": "TYPE",
+        "value": "EpicMysticTheurge"
+      },
+      {
+        "key": "TYPE",
+        "value": "CosmicDescryer"
+      },
+      {
+        "key": "TYPE",
+        "value": "HighProselytizer"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/wizards_of_the_coast/rsrd/epic/rsrd_feats_epic.lst",
+    "sha256": "5febdae919faab2195fc419745764a599f15655c1a89c5d702450e6adb28fab7",
+    "line": 49,
+    "record_key": "Epic Spell Penetration"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

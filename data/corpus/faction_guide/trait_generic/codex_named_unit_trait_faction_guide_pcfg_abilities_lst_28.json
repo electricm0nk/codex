@@ -1,0 +1,63 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T06:22:52Z",
+  "data": {
+    "key": "Codex-Named Unit (trait_faction_guide_pcfg_abilities_lst_28)",
+    "name": "Codex-Named Unit (trait_faction_guide_pcfg_abilities_lst_28)",
+    "description": "Your aura of courage class ability grants an additional +1 trait bonus on saving throws against fear effects.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "[redacted PI]"
+      },
+      {
+        "key": "NAMEISPI",
+        "value": "YES"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Trait.BasicTrait.FaithTrait"
+      },
+      {
+        "key": "PRECLASS",
+        "value": "1,Paladin=1"
+      },
+      {
+        "key": "PREMULT",
+        "value": "[redacted PI]"
+      },
+      {
+        "key": "DESC",
+        "value": "Your aura of courage class ability grants an additional +1 trait bonus on saving throws against fear effects."
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.63"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/campaign_setting/faction_guide/pcfg_abilities.lst",
+    "sha256": "d3458cce32b7a5f6de7df4b4d4fcd3a06cf44d29ce9402e0813b3a1a443c2224",
+    "line": 28,
+    "record_key": "Codex-Named Unit (trait_faction_guide_pcfg_abilities_lst_28)"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "PI-REDACTED",
+  "pi_field": "name,raw_tokens",
+  "pi_marker": "redacted",
+  "codex_generated_name": true,
+  "rename": {
+    "reason": "name_pi_blocked",
+    "coordinate": "faction_guide:pcfg_abilities.lst:28"
+  }
+}

@@ -1,0 +1,60 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T01:03:13Z",
+  "data": {
+    "key": "Trait ~ Open-Minded Explorer",
+    "name": "Open-Minded Explorer",
+    "description": "Gain a +1 bonus on Diplomacy checks. This bonus increases to +2 when you're speaking the racial or ethnic language of the target creature.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Trait ~ Open-Minded Explorer"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Trait.RegionalTrait"
+      },
+      {
+        "key": "PREMULT",
+        "value": "1,[PREVAREQ:BypassTraitRestriction,1],[!PREABILITY:1,CATEGORY=Special Ability,TYPE.RegionalTrait],[PREABILITY:1,CATEGORY=Special Ability,Trait ~ Open-Minded Explorer]"
+      },
+      {
+        "key": "PREREGION",
+        "value": "Averaka"
+      },
+      {
+        "key": "DESC",
+        "value": "Gain a +1 bonus on Diplomacy checks. This bonus increases to +2 when you're speaking the racial or ethnic language of the target creature."
+      },
+      {
+        "key": "BONUS",
+        "value": "SKILL|Diplomacy|1|TYPE=Trait"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.15"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/bastards_of_golarion/bog_abilities.lst",
+    "sha256": "0070c2dff7a73a0e2325fdad89349f1efc3e69853acda32be1bd41bf525e4081",
+    "line": 39,
+    "record_key": "Trait ~ Open-Minded Explorer"
+  },
+  "wiring_class": "computed",
+  "wiring_class_signals": [
+    "computed:pre_guard"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

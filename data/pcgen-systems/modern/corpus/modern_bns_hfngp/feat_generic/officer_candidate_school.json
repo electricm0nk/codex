@@ -1,0 +1,52 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:59:42Z",
+  "data": {
+    "key": "Officer Candidate School",
+    "name": "Officer Candidate School",
+    "description": "You have graduated from an elite officer-training program allowing you to begin your military career as an officer.",
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "FEAT"
+      },
+      {
+        "key": "TYPE",
+        "value": "AdvancedTraining"
+      },
+      {
+        "key": "PREABILITY",
+        "value": "1,CATEGORY=FEAT,Teamwork"
+      },
+      {
+        "key": "PRESTAT",
+        "value": "2,INT=13,CHA=13"
+      },
+      {
+        "key": "DESC",
+        "value": "You have graduated from an elite officer-training program allowing you to begin your military career as an officer."
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.14"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "modern/rpg_objects/blood_and_space/high_flyers_and_ground_pounders/bns_hfngp_feats_advanced_training.lst",
+    "sha256": "ffbaf4867ddfecf2c283f4b6e4a6b48c1584a05365372528849804faf690619c",
+    "line": 10,
+    "record_key": "Officer Candidate School"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

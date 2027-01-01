@@ -1,0 +1,194 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T18:01:16Z",
+  "data": {
+    "key": "Covert Hero",
+    "name": "Covert Hero",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "HD",
+        "value": "6"
+      },
+      {
+        "key": "TYPE",
+        "value": "PC.Specialized"
+      },
+      {
+        "key": "MAXLEVEL",
+        "value": "10"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p."
+      },
+      {
+        "key": "BONUS",
+        "value": "COMBAT|BASEAB|classlevel(\"APPLIEDAS=NONEPIC\")*3/4|TYPE=Base.REPLACE"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|BASE.Fortitude,BASE.Will|classlevel(\"APPLIEDAS=NONEPIC\")/3"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|BASE.Reflex|classlevel(\"APPLIEDAS=NONEPIC\")/2+2"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|ClassDefense|(CL+1)/2"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|Reputation|(CL-1)/4"
+      }
+    ],
+    "class_lines": [
+      {
+        "line": 7,
+        "head": "CLASS:Covert Hero",
+        "raw_tokens": [
+          {
+            "key": "PREABILITY",
+            "value": "1,CATEGORY=FEAT,Alertness,Deceptive,Nimble,Stealthy"
+          },
+          {
+            "key": "PRESKILL",
+            "value": "1,Hide=4,Move Silently=4"
+          }
+        ]
+      },
+      {
+        "line": 9,
+        "head": "CLASS:Covert Hero",
+        "raw_tokens": [
+          {
+            "key": "STARTSKILLPTS",
+            "value": "6"
+          },
+          {
+            "key": "CSKILL",
+            "value": "Appraise|Balance|Bluff|Climb|TYPE=Craft|Decipher Script|Diplomacy|Disable Device|Disguise|Drive|Escape Artist|Forgery|Gamble|Gather Information|Hide|Intimidate|Jump|TYPE=Knowledge|Listen|Move Silently|TYPE=Perform|Profession|READ/WRITE LANGUAGE|Search|Sense Motive|Sleight of Hand|SPEAK LANGUAGE|Spot|Swim|Tumble"
+          }
+        ]
+      },
+      {
+        "line": 10,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "ABILITYPOOL|Covert Hero Talent|1"
+          }
+        ]
+      },
+      {
+        "line": 11,
+        "head": "2",
+        "raw_tokens": [
+          {
+            "key": "ADD",
+            "value": "ABILITY|FEAT|NORMAL|TYPE=CovertHero"
+          }
+        ]
+      },
+      {
+        "line": 12,
+        "head": "3",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "ABILITYPOOL|Covert Hero Talent|1"
+          }
+        ]
+      },
+      {
+        "line": 13,
+        "head": "4",
+        "raw_tokens": [
+          {
+            "key": "ADD",
+            "value": "ABILITY|FEAT|NORMAL|TYPE=CovertHero"
+          }
+        ]
+      },
+      {
+        "line": 14,
+        "head": "5",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "ABILITYPOOL|Covert Hero Talent|1"
+          }
+        ]
+      },
+      {
+        "line": 15,
+        "head": "6",
+        "raw_tokens": [
+          {
+            "key": "ADD",
+            "value": "ABILITY|FEAT|NORMAL|TYPE=CovertHero"
+          }
+        ]
+      },
+      {
+        "line": 16,
+        "head": "7",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "ABILITYPOOL|Covert Hero Talent|1"
+          }
+        ]
+      },
+      {
+        "line": 17,
+        "head": "8",
+        "raw_tokens": [
+          {
+            "key": "ADD",
+            "value": "ABILITY|FEAT|NORMAL|TYPE=CovertHero"
+          }
+        ]
+      },
+      {
+        "line": 18,
+        "head": "9",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "ABILITYPOOL|Covert Hero Talent|1"
+          }
+        ]
+      },
+      {
+        "line": 19,
+        "head": "10",
+        "raw_tokens": [
+          {
+            "key": "ADD",
+            "value": "ABILITY|FEAT|NORMAL|TYPE=CovertHero"
+          }
+        ]
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "modern/swords_edge_publishing/roles_and_classes/covert_hero/coverthero_class.lst",
+    "sha256": "5bfc656d1a636de80005dc211bae8f66e95c50753befea79b9f8655728f901bb",
+    "line": 5,
+    "record_key": "Covert Hero"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

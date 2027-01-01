@@ -1,0 +1,64 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:22:14Z",
+  "data": {
+    "key": "Rider ~ Vehicle",
+    "name": "Rider / Vehicle",
+    "description": "(+6 CP) allows these bonuses to apply to a vehicle type instead of any creature. At the GM's option, this may make a specific vehicle at least partially sentient and give it basic mental ability scores. This further applies to all future feats taken from this list. Vehicles normally use a \"Pilot\" check instead of Ride, but the skills are identical save for the name.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Rider ~ Vehicle"
+      },
+      {
+        "key": "SORTKEY",
+        "value": "Rider_1b"
+      },
+      {
+        "key": "OUTPUTNAME",
+        "value": "Rider / Vehicle"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "General.EclipseAbilityOutput.Abilities.Corruptable"
+      },
+      {
+        "key": "PREABILITY",
+        "value": "1,CATEGORY=Special Ability,Rider"
+      },
+      {
+        "key": "DESC",
+        "value": "(+6 CP) allows these bonuses to apply to a vehicle type instead of any creature. At the GM's option, this may make a specific vehicle at least partially sentient and give it basic mental ability scores. This further applies to all future feats taken from this list. Vehicles normally use a \"Pilot\" check instead of Ride, but the skills are identical save for the name."
+      },
+      {
+        "key": "COST",
+        "value": "6"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.41"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/distant_horizons_games/eclipse_d20_classless/eclipse_abilities.lst",
+    "sha256": "21e88645f8d6f1ba5d17efb01ba03ddfb8704cd56abbc8052133373690a6652c",
+    "line": 670,
+    "record_key": "Rider ~ Vehicle"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

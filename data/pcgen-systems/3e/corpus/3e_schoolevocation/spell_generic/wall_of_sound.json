@@ -1,0 +1,88 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:53:25Z",
+  "data": {
+    "key": "Wall of Sound",
+    "name": "Wall of Sound",
+    "description": "Creates a sonic wall. Passing through wall deals 1d6 +1/level sonic damage, deafens creature for 1d3 rounds/level, and shatters objects.",
+    "raw_tokens": [
+      {
+        "key": "TYPE",
+        "value": "Arcane"
+      },
+      {
+        "key": "CLASSES",
+        "value": "Bard,Sorcerer,Wizard=6"
+      },
+      {
+        "key": "SCHOOL",
+        "value": "Evocation"
+      },
+      {
+        "key": "SUBSCHOOL",
+        "value": "Sound"
+      },
+      {
+        "key": "DESCRIPTOR",
+        "value": "Sonic"
+      },
+      {
+        "key": "COMPS",
+        "value": "V, S, M"
+      },
+      {
+        "key": "CASTTIME",
+        "value": "1 action"
+      },
+      {
+        "key": "RANGE",
+        "value": "Close"
+      },
+      {
+        "key": "ITEM",
+        "value": "Potion"
+      },
+      {
+        "key": "TARGETAREA",
+        "value": "Wall whose area is up to (CASTERLEVEL) 10-ft. squares or a sphere with a radius of up to (CASTERLEVEL) ft."
+      },
+      {
+        "key": "DURATION",
+        "value": "(CASTERLEVEL) minutes [D]"
+      },
+      {
+        "key": "SAVEINFO",
+        "value": "See text"
+      },
+      {
+        "key": "SPELLRES",
+        "value": "Yes"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.48"
+      },
+      {
+        "key": "DESC",
+        "value": "Creates a sonic wall. Passing through wall deals 1d6 +1/level sonic damage, deafens creature for 1d3 rounds/level, and shatters objects."
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/fantasy_flight_games/legends_and_lairs/school_of_evocation/schoolevocation_spells.lst",
+    "sha256": "42c7d9e6d7b965c9c6e4a739efd514979c70109e3661d72e9e53f2d1d865c804",
+    "line": 69,
+    "record_key": "Wall of Sound"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

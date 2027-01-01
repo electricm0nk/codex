@@ -1,0 +1,32 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "data": {
+    "key": "Guide",
+    "name": "Guide",
+    "description": null,
+    "mod_of": {
+      "kind": "feat",
+      "key": "Guide",
+      "category": "FEAT"
+    },
+    "raw_tokens": [
+      {
+        "key": "TYPE",
+        "value": "Feral.Tribal.Resentful.PAHero.Barbarian.Survivalist.Symbiote.Trader.MutantHunter"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "darwins_world_2/rpg_objects/darwins_world_2/survivors_guide/dw2sg_feats.lst",
+    "sha256": "90147b52c89dc9d44d3690a76ad00c7f379136a1215d895458fa0d1d1bc99f28",
+    "line": 51,
+    "record_key": "CATEGORY=FEAT|Guide.MOD"
+  },
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

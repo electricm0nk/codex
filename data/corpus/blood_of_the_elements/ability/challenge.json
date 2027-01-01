@@ -1,0 +1,48 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-23T09:36:33Z",
+  "data": {
+    "key": "Order of the Flame ~ Challenge",
+    "name": "Challenge",
+    "description": "A cavalier of the order of the flame becomes ever more emboldened with each glorious victory. As an immediate action after reducing the target of his challenge to 0 hit points or fewer, the cavalier can elect to issue a Glorious Challenge to an opponent within 15 feet (see text).",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Order of the Flame ~ Challenge"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "CavalierOrderAbility.SpecialQuality"
+      },
+      {
+        "key": "DESC",
+        "value": "A cavalier of the order of the flame becomes ever more emboldened with each glorious victory. As an immediate action after reducing the target of his challenge to 0 hit points or fewer, the cavalier can elect to issue a Glorious Challenge to an opponent within 15 feet (see text)."
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.7"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/blood_of_the_elements/bote_abilities.lst",
+    "sha256": "6ad37392d1b7ff2381242fddd8e82110e89eac5464e90e99e49ed84d77a0c3e9",
+    "line": 50,
+    "record_key": "Order of the Flame ~ Challenge"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

@@ -1,0 +1,56 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T01:03:39Z",
+  "data": {
+    "key": "Trait ~ Smoke Resistant",
+    "name": "Smoke Resistant",
+    "description": "Your vision isn't impaired by nonmagical smoke, and you gain a +5 trait bonus on Fortitude saves to avoid coughing and choking because of smoke inhalation (CRB p.426). This trait confers no benefits against magically created smoke, such as that produced by pyrotechnics.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Trait ~ Smoke Resistant"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Trait.RaceTrait.Kobold Race Trait"
+      },
+      {
+        "key": "PREMULT",
+        "value": "1,[PREVAREQ:BypassTraitRestriction,1],[!PREABILITY:1,CATEGORY=Special Ability,TYPE.RaceTrait],[PREABILITY:1,CATEGORY=Special Ability,Trait ~ Smoke Resistant]"
+      },
+      {
+        "key": "PREFACT",
+        "value": "1,TEMPLATES,IsKobold=true"
+      },
+      {
+        "key": "DESC",
+        "value": "Your vision isn't impaired by nonmagical smoke, and you gain a +5 trait bonus on Fortitude saves to avoid coughing and choking because of smoke inhalation (CRB p.426). This trait confers no benefits against magically created smoke, such as that produced by pyrotechnics."
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.19"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/kobolds_of_golarion/kog_abilities.lst",
+    "sha256": "de2738ba9de79d0e6225ceb12bb90b445f2e0e68e4895a3ae73f5e4a0878794b",
+    "line": 38,
+    "record_key": "Trait ~ Smoke Resistant"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

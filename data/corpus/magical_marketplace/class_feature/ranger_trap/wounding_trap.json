@@ -1,0 +1,53 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T06:47:31Z",
+  "data": {
+    "key": "Ranger Trap ~ Wounding Trap",
+    "name": "Wounding Trap",
+    "class": "Ranger Trap",
+    "description": "This trap makes a melee attack against the target with a +%1 on the attack roll. It deals 1d6 + %2 the ranger's level. The ranger chooses whether this damage is bludgeoning, piercing, or slashing.|BAB+WIS|floor(RangerTrapLVL/2)",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Ranger Trap ~ Wounding Trap"
+      },
+      {
+        "key": "SORTKEY",
+        "value": "Trap Wounding"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "RangerClassFeatures.SpecialAttack.RangerTrap.Extraordinary.Supernatural"
+      },
+      {
+        "key": "DESC",
+        "value": "This trap makes a melee attack against the target with a +%1 on the attack roll. It deals 1d6 + %2 the ranger's level. The ranger chooses whether this damage is bludgeoning, piercing, or slashing.|BAB+WIS|floor(RangerTrapLVL/2)"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.12"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/magical_marketplace/mm_abilities_class.lst",
+    "sha256": "846127760d48ac05a4f56b030eabb02cf15ddb6c81d750860ae52df90f052fa8",
+    "line": 45,
+    "record_key": "Ranger Trap ~ Wounding Trap"
+  },
+  "wiring_class": "derived",
+  "wiring_class_signals": [
+    "derived:prose_formula_segment",
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

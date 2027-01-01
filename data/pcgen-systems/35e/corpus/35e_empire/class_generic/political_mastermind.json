@@ -1,0 +1,160 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:20:42Z",
+  "data": {
+    "key": "Political Mastermind",
+    "name": "Political Mastermind",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "HD",
+        "value": "6"
+      },
+      {
+        "key": "TYPE",
+        "value": "PC.Prestige"
+      },
+      {
+        "key": "MAXLEVEL",
+        "value": "5"
+      },
+      {
+        "key": "BONUS",
+        "value": "COMBAT|BASEAB|classlevel(\"APPLIEDAS=NONEPIC\")/2|TYPE=Base.REPLACE"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|BASE.Will|classlevel(\"APPLIEDAS=NONEPIC\")/2+2"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|BASE.Fortitude,BASE.Reflex|classlevel(\"APPLIEDAS=NONEPIC\")/3"
+      },
+      {
+        "key": "FACT",
+        "value": "Abb|PMM"
+      }
+    ],
+    "class_lines": [
+      {
+        "line": 56,
+        "head": "CLASS:Political Mastermind",
+        "raw_tokens": [
+          {
+            "key": "PREABILITY",
+            "value": "2,CATEGORY=FEAT,Clever Businessman,Leadership"
+          },
+          {
+            "key": "PRESKILL",
+            "value": "1,Diplomacy=13"
+          },
+          {
+            "key": "PRESKILL",
+            "value": "1,Gather Information=13"
+          },
+          {
+            "key": "PRESKILL",
+            "value": "1,Intimidate=13"
+          },
+          {
+            "key": "PRESKILL",
+            "value": "1,Sense Motive=13"
+          },
+          {
+            "key": "PRESTAT",
+            "value": "1,CHA=16"
+          }
+        ]
+      },
+      {
+        "line": 58,
+        "head": "CLASS:Political Mastermind",
+        "raw_tokens": [
+          {
+            "key": "STARTSKILLPTS",
+            "value": "4"
+          },
+          {
+            "key": "CSKILL",
+            "value": "Bluff|Diplomacy|Forgery|Gather Information|Intimidate|Listen|TYPE=Perform|Search|Sense Motive|Speak Language"
+          }
+        ]
+      },
+      {
+        "line": 59,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Friends in high places"
+          }
+        ]
+      },
+      {
+        "line": 60,
+        "head": "2",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Friend in need"
+          }
+        ]
+      },
+      {
+        "line": 61,
+        "head": "3",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "VAR|WebOfPowerCount|1"
+          },
+          {
+            "key": "DEFINE",
+            "value": "WebOfPowerCount|0"
+          },
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Web of power"
+          }
+        ]
+      },
+      {
+        "line": 62,
+        "head": "4",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Staunch allies"
+          }
+        ]
+      },
+      {
+        "line": 63,
+        "head": "5",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "VAR|WebOfPowerCount|1"
+          }
+        ]
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/alderac_entertainment_group/empire/empire_classes.lst",
+    "sha256": "50552686bd29ac603cd1aaa33111fbb416e7b78d0706941cb918c3d493d91f4b",
+    "line": 54,
+    "record_key": "Political Mastermind"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

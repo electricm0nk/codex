@@ -1,0 +1,31 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T03:04:07Z",
+  "data": {
+    "key": "Slipslinger Bombardment",
+    "category": "Combat",
+    "name": "Slipslinger Bombardment",
+    "description": "You can sling a rain of splash weapons at your enemies. You can use a sling to hurl alchemical splash weapons as ammunition with Slipslinger Grenadier during an attack action or a full-attack action, loading your sling with such weapons as a free action. Special: This feat can't be used with alchemists' bombs.",
+    "prerequisites": [
+      "PREABILITY:1,CATEGORY=Special Ability,Halfling ~ Warslinger",
+      "PREABILITY:4,CATEGORY=FEAT,Quick Draw,Slipslinger Grenadier,Slipslinger Style,Throw Anything",
+      "PREMULT:1,[PREABILITY:1,CATEGORY=FEAT,Weapon Focus (sling)],[PREABILITY:1,CATEGORY=Special Ability,TYPE.WeaponTrainingThrown]",
+      "PRETEXT:Prerequisites: Quick Draw, Slipslinger Grenadier, Slipslinger Style, Throw Anything, Weapon Focus (sling) or weapon training (thrown) class feature, warslinger racial traitARG."
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/weapon_masters_handbook/wmh_feats.lst",
+    "sha256": "09993336f753ecfa0092c4f4595d6959af673c5939f1f0dbc5679b16083189ce",
+    "line": 24,
+    "record_key": "Slipslinger Bombardment"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

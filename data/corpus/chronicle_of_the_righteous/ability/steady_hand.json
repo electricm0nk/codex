@@ -1,0 +1,48 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-23T09:30:20Z",
+  "data": {
+    "key": "Celestial Boon ~ Korada ~ Steady Hand",
+    "name": "Steady Hand",
+    "description": "If you have performed your daily obedience, three times per day as a swift action, you can choose to deal nonlethal damage with a weapon that normally deals lethal damage for 1 hour. When you use this ability, you do not take the normal -4 penalty on attack rolls for dealing nonlethal damage with a lethal weapon, and the damage die of your weapon increases by one step as long as you deal nonlethal damage with it.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Celestial Boon ~ Korada ~ Steady Hand"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Faith Based Boon.SpecialQuality.Supernatural"
+      },
+      {
+        "key": "DESC",
+        "value": "If you have performed your daily obedience, three times per day as a swift action, you can choose to deal nonlethal damage with a weapon that normally deals lethal damage for 1 hour. When you use this ability, you do not take the normal -4 penalty on attack rolls for dealing nonlethal damage with a lethal weapon, and the damage die of your weapon increases by one step as long as you deal nonlethal damage with it."
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.17"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/campaign_setting/chronicle_of_the_righteous/cotr_abilities_faith.lst",
+    "sha256": "f967b6a5176362a17b09f65462059957cc4dacd80c7abe188bfaf644f50b7d0d",
+    "line": 157,
+    "record_key": "Celestial Boon ~ Korada ~ Steady Hand"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

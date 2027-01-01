@@ -1,0 +1,150 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T18:11:24Z",
+  "data": {
+    "key": "Magic Missile",
+    "name": "Magic Missile",
+    "description": "1d4+1 damage; +1 missile/two levels above 1st (max 5).",
+    "raw_tokens": [
+      {
+        "key": "TYPE",
+        "value": "Arcane"
+      },
+      {
+        "key": "CLASSES",
+        "value": "Apprentice=1"
+      },
+      {
+        "key": "SCHOOL",
+        "value": "Evocation"
+      },
+      {
+        "key": "DESCRIPTOR",
+        "value": "Force"
+      },
+      {
+        "key": "COMPS",
+        "value": "V,S"
+      },
+      {
+        "key": "CASTTIME",
+        "value": "Attack action"
+      },
+      {
+        "key": "RANGE",
+        "value": "Medium"
+      },
+      {
+        "key": "TARGETAREA",
+        "value": "Up to five creatures, no two of which can be more than 15 ft. apart"
+      },
+      {
+        "key": "DURATION",
+        "value": "Instantaneous"
+      },
+      {
+        "key": "SAVEINFO",
+        "value": "No"
+      },
+      {
+        "key": "SPELLRES",
+        "value": "Yes"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.301"
+      },
+      {
+        "key": "DESC",
+        "value": "1d4+1 damage; (min(floor((CASTERLEVEL)/2),5)) missiles."
+      }
+    ],
+    "mods": [
+      {
+        "path": "gaslight/battlefield_press/gaslight/gaslight_players_guide_2nd/gaslight_spells.lst",
+        "line": 312,
+        "raw_tokens": [
+          {
+            "key": "DESC",
+            "value": ".CLEAR"
+          },
+          {
+            "key": "DESC",
+            "value": "1d4+1 damage; +1 missile/two levels above 1st (max 5)."
+          }
+        ]
+      }
+    ],
+    "effective_tokens": [
+      {
+        "key": "TYPE",
+        "value": "Arcane"
+      },
+      {
+        "key": "CLASSES",
+        "value": "Apprentice=1"
+      },
+      {
+        "key": "SCHOOL",
+        "value": "Evocation"
+      },
+      {
+        "key": "DESCRIPTOR",
+        "value": "Force"
+      },
+      {
+        "key": "COMPS",
+        "value": "V,S"
+      },
+      {
+        "key": "CASTTIME",
+        "value": "Attack action"
+      },
+      {
+        "key": "RANGE",
+        "value": "Medium"
+      },
+      {
+        "key": "TARGETAREA",
+        "value": "Up to five creatures, no two of which can be more than 15 ft. apart"
+      },
+      {
+        "key": "DURATION",
+        "value": "Instantaneous"
+      },
+      {
+        "key": "SAVEINFO",
+        "value": "No"
+      },
+      {
+        "key": "SPELLRES",
+        "value": "Yes"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.301"
+      },
+      {
+        "key": "DESC",
+        "value": "1d4+1 damage; +1 missile/two levels above 1st (max 5)."
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "gaslight/battlefield_press/gaslight/gaslight_players_guide_2nd/gaslight_spells.lst",
+    "sha256": "c0af58c4f12871cd301b63a03f5b8af815477c9c60e278deacd031d0c50f399f",
+    "line": 118,
+    "record_key": "Magic Missile"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

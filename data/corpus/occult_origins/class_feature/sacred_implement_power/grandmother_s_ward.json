@@ -1,0 +1,49 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-15T15:21:15Z",
+  "data": {
+    "key": "Sacred Implement Power ~ Grandmother's Ward",
+    "name": "Grandmother's Ward",
+    "class": "Sacred Implement Power",
+    "description": "As a standard action, you can expend 3 points of psychic focus to create a 5-foot-radius ward centered on you for %1 rounds. This ward burns undead creatures, dealing an amount of damage equal to %2d4 when the undead enter the ward and each round they begin their turns within this area of effect. The warded area moves with you and can be used only defensively. Any attempt to force the ward against an undead creature immediately ends the effect.|OccultistLVL|1+OccultistLVL/2",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Sacred Implement Power ~ Grandmother's Ward"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "SpecialQuality.Supernatural"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.15"
+      },
+      {
+        "key": "DESC",
+        "value": "As a standard action, you can expend 3 points of psychic focus to create a 5-foot-radius ward centered on you for %1 rounds. This ward burns undead creatures, dealing an amount of damage equal to %2d4 when the undead enter the ward and each round they begin their turns within this area of effect. The warded area moves with you and can be used only defensively. Any attempt to force the ward against an undead creature immediately ends the effect.|OccultistLVL|1+OccultistLVL/2"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/occult_origins/oo_abilities_class.lst",
+    "sha256": "3939510143ab2e494ca8048a7bc6a314a0c8f665271b64218ff5d6bf37f97a39",
+    "line": 160,
+    "record_key": "Sacred Implement Power ~ Grandmother's Ward"
+  },
+  "wiring_class": "derived",
+  "wiring_class_signals": [
+    "derived:prose_formula_segment",
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

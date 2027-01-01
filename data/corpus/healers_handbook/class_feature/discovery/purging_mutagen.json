@@ -1,0 +1,48 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T06:47:31Z",
+  "data": {
+    "key": "Discovery ~ Purging Mutagen",
+    "name": "Purging Mutagen",
+    "class": "Alchemist",
+    "description": "The alchemist's mutagen combines ipecac and other purgative components. A non-alchemist who consumes the mutagen is nauseated for only 1 round, during which time her body rapidly metabolizes or expels all extant toxins, granting her an immediate second saving throw against each ongoing disease and poison currently affecting her. Each successful save counts as two consecutive successful saving throws for the purpose of curing the affliction. Any failed saving throws do not result in additional damage or other effects. A non-alchemist who consumes a second purging mutagen in a 24-hour period is instead nauseated for 1 hour. When an alchemist drinks the mutagen, he can choose whether or not to also be affected by this discovery in addition to the mutagen's other effects.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Discovery ~ Purging Mutagen"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "SpecialQuality.AlchemistDiscovery.Supernatural"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.11"
+      },
+      {
+        "key": "DESC",
+        "value": "The alchemist's mutagen combines ipecac and other purgative components. A non-alchemist who consumes the mutagen is nauseated for only 1 round, during which time her body rapidly metabolizes or expels all extant toxins, granting her an immediate second saving throw against each ongoing disease and poison currently affecting her. Each successful save counts as two consecutive successful saving throws for the purpose of curing the affliction. Any failed saving throws do not result in additional damage or other effects. A non-alchemist who consumes a second purging mutagen in a 24-hour period is instead nauseated for 1 hour. When an alchemist drinks the mutagen, he can choose whether or not to also be affected by this discovery in addition to the mutagen's other effects."
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/healers_handbook/hhb_abilities_class.lst",
+    "sha256": "c2cd39ed2ebcd5e9cf9e78e8c5e9f8cd8d4d1f395ccc992cb6d5bccee2c20801",
+    "line": 11,
+    "record_key": "Discovery ~ Purging Mutagen"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

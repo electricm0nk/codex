@@ -1,0 +1,96 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:57:34Z",
+  "data": {
+    "key": "FERROPLASM",
+    "name": "Ferroplasm",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "FERROPLASM"
+      },
+      {
+        "key": "TYPE",
+        "value": "Ammunition.Weapon.Armor.Shield.BaseMaterial.MasterworkQuality"
+      },
+      {
+        "key": "COST",
+        "value": "1500"
+      },
+      {
+        "key": "VISIBLE",
+        "value": "QUALIFY"
+      },
+      {
+        "key": "ITYPE",
+        "value": "Metal.FerroPlasm.Masterwork"
+      },
+      {
+        "key": "REPLACES",
+        "value": "STEEL,MWORKA,MWORKW"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "srdpsionicitems"
+      },
+      {
+        "key": "PRETYPE",
+        "value": "1,Metal"
+      },
+      {
+        "key": "BONUS",
+        "value": "COMBAT|AC|1|TYPE=Armor|PREMULT:1,[PRETYPE:2,Armor,Light],[PRETYPE:1,Shield]"
+      },
+      {
+        "key": "BONUS",
+        "value": "COMBAT|AC|2|TYPE=Armor|PRETYPE:2,Armor,Medium"
+      },
+      {
+        "key": "BONUS",
+        "value": "COMBAT|AC|3|TYPE=Armor|PRETYPE:2,Armor,Heavy"
+      },
+      {
+        "key": "BONUS",
+        "value": "ITEMCOST|TYPE.Armor.Medium|2500"
+      },
+      {
+        "key": "BONUS",
+        "value": "ITEMCOST|TYPE.Heavy|6500"
+      },
+      {
+        "key": "BONUS",
+        "value": "ITEMCOST|TYPE.Weapon|1000+(min(floor(DMGDIE/8),1)*5000)"
+      },
+      {
+        "key": "BONUS",
+        "value": "WEAPON|TOHIT|1+min(floor(DMGDIE/8),1)|TYPE=Enhancement|PRETYPE:1,Weapon"
+      },
+      {
+        "key": "SPROP",
+        "value": "Usable only by psionic creatures"
+      },
+      {
+        "key": "ASSIGNTOALL",
+        "value": "YES"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/wizards_of_the_coast/srd/psionics/srd_equipmods_psionic.lst",
+    "sha256": "fe229099e4a2433adb770433f1e24e34b536845b9ab08fc179571b5e2cc978e4",
+    "line": 6,
+    "record_key": "FERROPLASM"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

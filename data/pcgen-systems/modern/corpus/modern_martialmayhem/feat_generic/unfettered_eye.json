@@ -1,0 +1,48 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T18:01:21Z",
+  "data": {
+    "key": "Unfettered Eye",
+    "name": "Unfettered Eye",
+    "description": "Your keen perceptions give you insight into your opponent's psychic abilities",
+    "raw_tokens": [
+      {
+        "key": "TYPE",
+        "value": "Psionic.Battlemind.Telepath"
+      },
+      {
+        "key": "PREABILITY",
+        "value": "2,CATEGORY=FEAT,Wild Talent,Alertness"
+      },
+      {
+        "key": "PRETEXT",
+        "value": "You must have at least 3 reserve power points left to use this feat."
+      },
+      {
+        "key": "DESC",
+        "value": "Your keen perceptions give you insight into your opponent's psychic abilities"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.29"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "modern/the_game_mechanics/martial_arts_mayhem/martialmayhem_feats_psionic.lst",
+    "sha256": "40aca76db0d98c6fe4204e2d49e409cd55a872fec82a1c591d239e430dcb130b",
+    "line": 16,
+    "record_key": "Unfettered Eye"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

@@ -1,0 +1,60 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-24T06:47:31Z",
+  "data": {
+    "key": "Dragon Mystery ~ Breath Weapon",
+    "name": "Breath Weapon",
+    "class": "Oracle",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Dragon Mystery ~ Breath Weapon"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "OracleClassFeatures.SpecialAttack.OracleRevelation.DragonRevelation.Supernatural.PerDayOracleRevelation"
+      },
+      {
+        "key": "DEFINE",
+        "value": "DragonMysteriesBreathWeaponCount|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "DragonMysteriesBreathWeaponDice|0"
+      },
+      {
+        "key": "BONUS",
+        "value": "ABILITYPOOL|Oracle Dragon Mystery Breath Weapon Shape|1"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|DragonMysteriesBreathWeaponCount|1+(OracleLVL/5)"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|DragonMysteriesBreathWeaponDice|min(1,(OracleLVL/2))"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/legacy_of_dragons/lod_abilities_class.lst",
+    "sha256": "439b1aa76c4a30fba91ce4f719ed946d3163ebe5c0de69bed94c781ed23496a9",
+    "line": 179,
+    "record_key": "Dragon Mystery ~ Breath Weapon"
+  },
+  "wiring_class": "derived",
+  "wiring_class_signals": [
+    "derived:bonus"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

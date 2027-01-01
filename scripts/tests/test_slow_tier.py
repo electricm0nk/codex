@@ -80,5 +80,126 @@ class Check(unittest.TestCase):
         self.assertEqual(slow_tier.check(slow_tier.rows()), [])
 
 
+def real(ws="desktop"):
+    return [r for r in slow_tier.rows() if r["workspace"] == ws]
+
+
+class Parts(unittest.TestCase):
+    def test_parts_cover_every_listed_row_exactly_once(self):
+        for ws in ("root", "desktop"):
+            want = sorted((r["suite"], r["test"]) for r in real(ws))
+            for n in range(1, 5):
+                got = [(r["suite"], r["test"]) for p in slow_tier.parts(ws, slow_tier.rows(), n) for r in p]
+                self.assertEqual(sorted(got), want, (ws, n))
+                self.assertEqual(len(got), len(set(got)), (ws, n))
+
+    def test_rows_sharing_a_test_name_land_in_one_part(self):
+        # `--exact` names a test, not a suite: a name in two parts would run in both and break each tally.
+        for n in range(1, 5):
+            home = {}
+            for i, p in enumerate(slow_tier.parts("desktop", slow_tier.rows(), n)):
+                for r in p:
+                    self.assertEqual(home.setdefault(r["test"], i), i, r["test"])
+
+    def test_the_split_is_deterministic_from_the_list(self):
+        a = slow_tier.parts("desktop", slow_tier.rows(), 2)
+        b = slow_tier.parts("desktop", list(reversed(slow_tier.rows())), 2)
+        self.assertEqual(a, b)
+
+    def test_parts_are_balanced_by_listed_seconds(self):
+        # Greedy largest-first puts each unit on the lightest part, so no part exceeds the mean by more than
+        # the heaviest single unit (a test name with all its rows).
+        for ws in ("root", "desktop"):
+            units = {}
+            for r in real(ws):
+                units[r["test"]] = units.get(r["test"], 0.0) + float(r["seconds"])
+            for n in range(1, 5):
+                loads = [sum(float(r["seconds"]) for r in p) for p in slow_tier.parts(ws, slow_tier.rows(), n)]
+                self.assertLessEqual(max(loads), sum(loads) / n + max(units.values()) + 1e-6, (ws, n, loads))
+
+
+    def test_parts_command_prints_each_part_count_and_seconds(self):
+        done = subprocess.run([sys.executable, str(Path(slow_tier.__file__)), "parts", "desktop", "2"],
+                              capture_output=True, text=True)
+        self.assertEqual(done.returncode, 0, done.stderr)
+        lines = done.stdout.strip().splitlines()
+        self.assertEqual(len(lines), 2)
+        self.assertEqual(sum(int(l.split()[2]) for l in lines), len(real()))
+
+
+class FakeCargo:
+    """Stands in for subprocess.Popen for `cargo`: records the command and prints `test <name> ... ok` per given
+    name, except the names in `drop`. Any other program (the `git grep` of `check`) goes to the real Popen."""
+    calls, real, drop = [], subprocess.Popen, []
+
+    def __new__(cls, cmd, **kw):
+        return super().__new__(cls) if cmd[0] == "cargo" else cls.real(cmd, **kw)
+
+    def __init__(self, cmd, **_):
+        FakeCargo.calls.append(cmd)
+        names = [n for n in cmd[cmd.index("--exact") + 1:] if n not in FakeCargo.drop]
+        by_suite = {}
+        for r in slow_tier.rows():
+            if r["test"] in names:
+                by_suite.setdefault(r["suite"], []).append(r["test"])
+        out = []
+        for suite, tests in sorted(by_suite.items()):
+            target, binary = suite.rsplit(" [", 1)
+            out += [f"     Running {target} (target/debug/deps/{binary[:-1]}-0123abcd)\n", f"running {len(tests)} tests\n"]
+            out += [f"test {t} ... ok\n" for t in tests + FakeCargo.extra]
+        self.stdout = out
+
+    def wait(self):
+        return 0
+
+
+class Run(unittest.TestCase):
+    def run_main(self, *argv, extra=(), drop=()):
+        FakeCargo.calls, FakeCargo.extra, FakeCargo.drop = [], list(extra), list(drop)
+        slow_tier.subprocess.Popen = FakeCargo
+        self.addCleanup(setattr, slow_tier.subprocess, "Popen", FakeCargo.real)
+        with open("/dev/null", "w") as sink:
+            real_out, sys.stdout = sys.stdout, sink
+            try:
+                code = slow_tier.main(list(argv))
+            finally:
+                sys.stdout = real_out
+        return code, FakeCargo.calls
+
+    def test_a_run_without_a_part_builds_the_whole_workspace_command(self):
+        for ws in ("root", "desktop"):
+            code, calls = self.run_main("run", ws)
+            self.assertEqual((code, calls), (0, [slow_tier.command(ws, slow_tier.rows())]))
+
+    def test_a_part_runs_only_its_names_and_passes_when_they_all_pass(self):
+        whole = []
+        for k in (1, 2):
+            code, [cmd] = self.run_main("run", "desktop", "--part", f"{k}/2")
+            self.assertEqual(code, 0)
+            self.assertEqual(cmd, slow_tier.command("desktop", slow_tier.parts("desktop", slow_tier.rows(), 2)[k - 1]))
+            whole += cmd[cmd.index("--exact") + 1:]
+        self.assertEqual(sorted(whole), sorted({r["test"] for r in real()}))
+
+    def test_a_bad_part_exits_non_zero_with_a_message_and_starts_no_cargo(self):
+        for bad in ("0/2", "3/2", "1/0", "x", "1/", "/2", "1/2/3", "-1/2", "a/b", "300/300"):
+            with self.assertRaises(SystemExit) as stop:
+                self.run_main("run", "desktop", "--part", bad)
+            self.assertIn("--part", str(stop.exception.code), bad)
+            self.assertEqual(FakeCargo.calls, [], bad)
+        with self.assertRaises(SystemExit):
+            self.run_main("run", "desktop", "--part")
+
+    def test_a_part_fails_when_one_of_its_listed_tests_did_not_run(self):
+        dropped = slow_tier.parts("desktop", slow_tier.rows(), 2)[0][0]["test"]
+        code, [cmd] = self.run_main("run", "desktop", "--part", "1/2", drop=[dropped])
+        self.assertIn(dropped, cmd)  # cargo was asked for it, and printed no line for it
+        self.assertEqual(code, 1)
+
+    def test_a_part_fails_when_a_test_of_another_part_ran(self):
+        other = slow_tier.parts("desktop", slow_tier.rows(), 2)[1][0]["test"]
+        code, _ = self.run_main("run", "desktop", "--part", "1/2", extra=[other])
+        self.assertEqual(code, 1)
+
+
 if __name__ == "__main__":
     unittest.main()

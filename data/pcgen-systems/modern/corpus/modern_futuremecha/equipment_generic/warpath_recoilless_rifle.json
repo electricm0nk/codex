@@ -1,0 +1,76 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T18:03:05Z",
+  "data": {
+    "key": "Warpath Recoilless Rifle",
+    "name": "Warpath Recoilless Rifle",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "PROFICIENCY",
+        "value": "WEAPON|Warpath Recoilless Rifle"
+      },
+      {
+        "key": "TYPE",
+        "value": "Weapon.Ranged.Standard.Mecha.Ballistic"
+      },
+      {
+        "key": "COST",
+        "value": "22"
+      },
+      {
+        "key": "WT",
+        "value": "50"
+      },
+      {
+        "key": "CRITMULT",
+        "value": "x2"
+      },
+      {
+        "key": "CRITRANGE",
+        "value": "1"
+      },
+      {
+        "key": "DAMAGE",
+        "value": "10d6"
+      },
+      {
+        "key": "RANGE",
+        "value": "40"
+      },
+      {
+        "key": "SIZE",
+        "value": "H"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "FutureMecha"
+      },
+      {
+        "key": "SPROP",
+        "value": "20 box, Mil(+3)"
+      },
+      {
+        "key": "FACT",
+        "value": "RateOfFire|S,A"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "modern/wizards_of_the_coast/msrd/future/future_mecha/futuremecha_equip_weap.lst",
+    "sha256": "67614bc071e25c69fa11a587827c5da96ce6e2df37aa2573c9496f620889762b",
+    "line": 18,
+    "record_key": "Warpath Recoilless Rifle"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

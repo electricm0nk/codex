@@ -1,0 +1,76 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:22:50Z",
+  "data": {
+    "key": "Goldberg",
+    "name": "Goldberg",
+    "description": "Goldberg allows the user to tinker up an improvised repair or component replacement on a device  whether that's a spacecraft air recycler, a power generator, or a vehicle engine. Such improvisations are generally bulky, clumsy, and unreliable  but they will work to some extent if the user manages to make a successful skill roll. Such repairs normally last some 1D6 days, but rush jobs [such as getting the engine working before the plane crashes] reduces the duration to 2D6 minutes. Each time the duration on a \"Goldberged\" repair runs out, there is a 1 in 6 chance that further attempts will be ineffective. Eventually, you simply have to do it right.",
+    "raw_tokens": [
+      {
+        "key": "CLASSES",
+        "value": "ALL=1"
+      },
+      {
+        "key": "SCHOOL",
+        "value": "Illusion"
+      },
+      {
+        "key": "COMPS",
+        "value": "V, S"
+      },
+      {
+        "key": "CASTTIME",
+        "value": "One Standard Action"
+      },
+      {
+        "key": "RANGE",
+        "value": "Touch"
+      },
+      {
+        "key": "TARGETAREA",
+        "value": "One device"
+      },
+      {
+        "key": "DURATION",
+        "value": "Special."
+      },
+      {
+        "key": "SAVEINFO",
+        "value": "Will Negates"
+      },
+      {
+        "key": "SPELLRES",
+        "value": "Yes (Harmless)"
+      },
+      {
+        "key": "PRETEMPLATE",
+        "value": "2,01 - Allow Hedge Magic Spells for non-feat users,01 - Allow Techno Hedge Magic Spells"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.132"
+      },
+      {
+        "key": "DESC",
+        "value": "Goldberg allows the user to tinker up an improvised repair or component replacement on a device  whether that's a spacecraft air recycler, a power generator, or a vehicle engine. Such improvisations are generally bulky, clumsy, and unreliable  but they will work to some extent if the user manages to make a successful skill roll. Such repairs normally last some 1D6 days, but rush jobs [such as getting the engine working before the plane crashes] reduces the duration to 2D6 minutes. Each time the duration on a \"Goldberged\" repair runs out, there is a 1 in 6 chance that further attempts will be ineffective. Eventually, you simply have to do it right."
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/distant_horizons_games/the_practical_enchanter/practical_enchanter_spells.lst",
+    "sha256": "246d323484d4d225c6b33012838872f113a5f2c3df1cf0f4e942293d6bf84778",
+    "line": 692,
+    "record_key": "Goldberg"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

@@ -1,0 +1,52 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:30:33Z",
+  "data": {
+    "key": "Weapon Group (Exotic Weapons)",
+    "name": "Weapon Group (Exotic Weapons)",
+    "description": "[Not Implemented] You understand how to use the exotic weapons associated with the weapon groups that you have mastered.",
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "FEAT"
+      },
+      {
+        "key": "TYPE",
+        "value": "Weapon Group"
+      },
+      {
+        "key": "PRETEXT",
+        "value": "Prerequisite: Base attack bonus +1."
+      },
+      {
+        "key": "DESC",
+        "value": "[Not Implemented] You understand how to use the exotic weapons associated with the weapon groups that you have mastered."
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.96"
+      },
+      {
+        "key": "BENEFIT",
+        "value": "When you take this feat, you gain proficiency in the exotic weapons associated with the weapon groups that you already know how to use. Whenever you take a Weapon Group proficiency feat, you also gain proficiency in the exotic weapons (but not the exotic double weapons) associated with that group. Axes: dwarven waraxe (one-handed use). Bows: elven double bowA, greatbowW, composite greatbowW. Claw Weapons: bladed gauntletA, claw bracerA, panther clawA, stump knifeA, tiger clawsA, ward cestusA. Clubs and Maces: warmaceW (one-handed use), tonfaA. Crossbows: great crossbowA, hand crossbow. Druid Weapons: greatspearW. Flails and Chains: chain-and-daggerA, scourge, spiked chain, three-section staffA, whip, whip-daggerA. Heavy Blades: bastard sword (one-handed use), khopeshA, mercurial longswordA, mercurial greatswordA. Light Blades: kukri, saparaA, triple daggerA, war fanA. Monk Weapons: butterfl y swordA, tonfaA. Picks and Hammers: dire pickW, gnome battlepickA, maulA (onehanded use). Polearms: heavy poleaxeW. Slings and Thrown Weapons: bolas, chakramA, gnome calculusA, halfl ing skiprockA, orc shotputA, shuriken, throwing ironA. Spears and Lances: duomA, greatspearW, harpoonA, mantiA, spinning javelinA. Normal: When using a weapon with which you are not profi cient, you take a -4 penalty on attack rolls. Special: If you include exotic weapons from sources other than the Player's Handbook, the DM should feel free to assign those weapons to a weapon group as appropriate for the campaign. The list above includes weapons featured in the Arms and Equipment Guide (marked A) and Complete Warrior (marked W)."
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/wizards_of_the_coast/unearthed_arcana/ua_feats.lst",
+    "sha256": "a603b20ecd9b1ce419b2face7d8632614347c904d30818fefb2acb25cbc37aba",
+    "line": 49,
+    "record_key": "Weapon Group (Exotic Weapons)"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

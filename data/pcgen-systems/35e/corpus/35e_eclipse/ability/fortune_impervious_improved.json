@@ -1,0 +1,64 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:22:14Z",
+  "data": {
+    "key": "Fortune ~ Impervious Improved",
+    "name": "Fortune / Impervious / Improved",
+    "description": "upgrades the ability so that the character takes half damage or effect even on an unsuccessful save. Alternatively, for many Will or Fort saves, half duration may be appropriate. &nl;As Fortune (Impervious), only on failed save only take half effect.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Fortune ~ Impervious Improved"
+      },
+      {
+        "key": "SORTKEY",
+        "value": "Fortune_1e (Impervious Improved)"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "EclipseAbilityOutput.CombatEnhancements.Corruptable"
+      },
+      {
+        "key": "PREABILITY",
+        "value": "1,CATEGORY=Special Ability,Fortune ~ Impervious"
+      },
+      {
+        "key": "DESC",
+        "value": "upgrades the ability so that the character takes half damage or effect even on an unsuccessful save. Alternatively, for many Will or Fort saves, half duration may be appropriate."
+      },
+      {
+        "key": "DESC",
+        "value": " &nl;As Fortune (Impervious), only on failed save only take half effect."
+      },
+      {
+        "key": "COST",
+        "value": "6"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.53"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/distant_horizons_games/eclipse_d20_classless/eclipse_abilities_combat_enhancements.lst",
+    "sha256": "636b07f45ec6835e97baf5c1063d1ac7733d6aa5b3f024f0afd82d4ef3a66644",
+    "line": 124,
+    "record_key": "Fortune ~ Impervious Improved"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

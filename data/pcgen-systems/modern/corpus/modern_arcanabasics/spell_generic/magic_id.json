@@ -1,0 +1,148 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T18:02:03Z",
+  "data": {
+    "key": "Magic ID",
+    "name": "Magic ID",
+    "description": "Creates a false but visually accurate identification card.",
+    "raw_tokens": [
+      {
+        "key": "TYPE",
+        "value": "Arcane"
+      },
+      {
+        "key": "CLASSES",
+        "value": "Mage,Techno Mage=0"
+      },
+      {
+        "key": "SCHOOL",
+        "value": "Illusion"
+      },
+      {
+        "key": "COMPS",
+        "value": "V, S, F"
+      },
+      {
+        "key": "CASTTIME",
+        "value": "Attack action"
+      },
+      {
+        "key": "RANGE",
+        "value": "Touch"
+      },
+      {
+        "key": "TARGETAREA",
+        "value": "Illusory identification card"
+      },
+      {
+        "key": "DURATION",
+        "value": "See description"
+      },
+      {
+        "key": "SAVEINFO",
+        "value": "Will disbelief (if interacted with)"
+      },
+      {
+        "key": "SPELLRES",
+        "value": "No"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "ArcanaSpells"
+      }
+    ],
+    "mods": [
+      {
+        "path": "modern/wizards_of_the_coast/msrd/arcana/basics/arcanabasics_spells.lst",
+        "line": 104,
+        "raw_tokens": [
+          {
+            "key": "DESC",
+            "value": "Creates a false but visually accurate identification card.|!PRERULE:1,DisplayFullSpell"
+          }
+        ]
+      },
+      {
+        "path": "modern/wizards_of_the_coast/msrd/arcana/basics/arcanabasics_spells.lst",
+        "line": 166,
+        "raw_tokens": [
+          {
+            "key": "DESC",
+            "value": "With this glamer, you make a small card or slip of paper appear to be a valid identification card of your choosing. The card bears your name, likeness, and all other data expected by anyone examining such a card. However, it is only visually accurate and does not contain any valid machine-readable data or electronic coding. You cannot use this spell to make an electronic passkey. The illusion lasts only as long as you touch the card, to a maximum of 5 rounds. Focus: A small card or slip of paper.|PRERULE:1,DisplayFullSpell"
+          }
+        ]
+      }
+    ],
+    "effective_tokens": [
+      {
+        "key": "TYPE",
+        "value": "Arcane"
+      },
+      {
+        "key": "CLASSES",
+        "value": "Mage,Techno Mage=0"
+      },
+      {
+        "key": "SCHOOL",
+        "value": "Illusion"
+      },
+      {
+        "key": "COMPS",
+        "value": "V, S, F"
+      },
+      {
+        "key": "CASTTIME",
+        "value": "Attack action"
+      },
+      {
+        "key": "RANGE",
+        "value": "Touch"
+      },
+      {
+        "key": "TARGETAREA",
+        "value": "Illusory identification card"
+      },
+      {
+        "key": "DURATION",
+        "value": "See description"
+      },
+      {
+        "key": "SAVEINFO",
+        "value": "Will disbelief (if interacted with)"
+      },
+      {
+        "key": "SPELLRES",
+        "value": "No"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "ArcanaSpells"
+      },
+      {
+        "key": "DESC",
+        "value": "Creates a false but visually accurate identification card.|!PRERULE:1,DisplayFullSpell"
+      },
+      {
+        "key": "DESC",
+        "value": "With this glamer, you make a small card or slip of paper appear to be a valid identification card of your choosing. The card bears your name, likeness, and all other data expected by anyone examining such a card. However, it is only visually accurate and does not contain any valid machine-readable data or electronic coding. You cannot use this spell to make an electronic passkey. The illusion lasts only as long as you touch the card, to a maximum of 5 rounds. Focus: A small card or slip of paper.|PRERULE:1,DisplayFullSpell"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "modern/wizards_of_the_coast/msrd/arcana/basics/arcanabasics_spells.lst",
+    "sha256": "6da7840976d79a5d33ec3dc062ad67c46e55fa3861e685c59abe0f4cf5f22075",
+    "line": 27,
+    "record_key": "Magic ID"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

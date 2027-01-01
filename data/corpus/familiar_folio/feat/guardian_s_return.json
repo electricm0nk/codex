@@ -1,0 +1,32 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T03:04:07Z",
+  "data": {
+    "member_types": [
+      "WizardBonus"
+    ],
+    "key": "Guardian's Return",
+    "category": "Familiar",
+    "name": "Guardian's Return",
+    "description": "Your familiar can teleport to you when you're in need. Once per day when you take damage from a melee attack, as long as your familiar is within empathic link range, it can teleport back to your square as an immediate action. It can bring no more than 5 pounds of items with it when it teleports in this way. This ability otherwise functions as dimension door.",
+    "prerequisites": [
+      "PRETEXT:Must have a familiar with the protector archetype.",
+      "PREVARGTEQ:FamiliarMasterLVL,1"
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/familiar_folio/ff_feats.lst",
+    "sha256": "3cca217217b3d53892ebf12354b3750068d835a3a94f2ebbc6a20b5b53a24e43",
+    "line": 13,
+    "record_key": "Guardian's Return"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

@@ -1,0 +1,31 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-23T10:32:29Z",
+  "data": {
+    "key": "Touch of the Brackish Emperor",
+    "category": "General",
+    "name": "Touch of the Brackish Emperor",
+    "description": "Your touch can suppress spells that aid in breathing water. times per day while underwater, you can touch a creature in order to suppress any spells that allow the creature to breathe underwater (air bubble, life bubble, water breathing, and so on) for 5 minutes. Suppressing the spells requires you to roll 1d20 + ; the DC for each spell is 11 + the spell's caster level (if the spells affecting the creature have differing caster levels, you might dispel some but not the others) This is a spell-like ability.",
+    "prerequisites": [
+      "PREDEITY:1,Kelizandri",
+      "PRELEVEL:MIN=5"
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/campaign_setting/aquatic_adventures/aqua_feats.lst",
+    "sha256": "42912bf3d86bceab1f9b5d9306e8e8dceec4139732c98fd4815ae199ace586f2",
+    "line": 25,
+    "record_key": "Touch of the Brackish Emperor"
+  },
+  "wiring_class": "computed",
+  "wiring_class_signals": [
+    "computed:pre_guard",
+    "derived:bonus",
+    "derived:prose_formula_segment"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

@@ -1,0 +1,92 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-15T15:21:15Z",
+  "data": {
+    "key": "Bloodrager Archetype ~ Id Rager",
+    "name": "Id Rager",
+    "class": "Bloodrager Archetype",
+    "description": "An id rager lacks a supernatural taint to his blood, instead drawing power from pure emotion.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Bloodrager Archetype ~ Id Rager"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Archetype"
+      },
+      {
+        "key": "TYPE",
+        "value": "Archetype.BloodragerArchetype"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.23"
+      },
+      {
+        "key": "DESC",
+        "value": "An id rager lacks a supernatural taint to his blood, instead drawing power from pure emotion."
+      },
+      {
+        "key": "PRECLASS",
+        "value": "1,Bloodrager=1"
+      },
+      {
+        "key": "PREMULT",
+        "value": "1,[PREABILITY:1,CATEGORY=Archetype,Bloodrager Archetype ~ Id Rager],[!PREFACT:1,ABILITIES,Bloodrager_Archetype_Bloodline=True,Bloodrager_Archetype_Spells=True,Bloodrager_Archetype_EschewMaterials=True]"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Id Rager ~ Atavistic Avatar|PRECLASS:1,Bloodrager=1"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Id Rager ~ Atavistic Caster|PRECLASS:1,Bloodrager=4"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Id Rager ~ Bonus Feats|PRECLASS:1,Bloodrager=6"
+      },
+      {
+        "key": "FACT",
+        "value": "Bloodrager_Archetype_Bloodline|true"
+      },
+      {
+        "key": "FACT",
+        "value": "Bloodrager_Archetype_Spells|true"
+      },
+      {
+        "key": "FACT",
+        "value": "Bloodrager_Archetype_EschewMaterials|true"
+      },
+      {
+        "key": "FACT",
+        "value": "Bloodrager_CF_Bloodline|true"
+      },
+      {
+        "key": "FACT",
+        "value": "Bloodrager_CF_EschewMaterials|true"
+      },
+      {
+        "key": "COST",
+        "value": "0"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/occult_origins/oo_abilities_class.lst",
+    "sha256": "3939510143ab2e494ca8048a7bc6a314a0c8f665271b64218ff5d6bf37f97a39",
+    "line": 266,
+    "record_key": "Bloodrager Archetype ~ Id Rager"
+  },
+  "wiring_class": "computed",
+  "wiring_class_signals": [
+    "computed:pre_guard"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

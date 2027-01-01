@@ -1,0 +1,30 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-16T00:51:06Z",
+  "data": {
+    "key": "Lucky",
+    "category": "General",
+    "name": "Lucky",
+    "description": "Your luck-based abilities seem limitless. You gain additional uses of your chosen luck-based feat.",
+    "prerequisites": [
+      "PREABILITY:1,CATEGORY=FEAT,Black Cat,Lucky Halfling",
+      "PREMULT:1,[PREABILITY:1,CATEGORY=Special Ability,Halfling ~ Halfling Luck],[PREABILITY:1,CATEGORY=Special Ability,Halfling ~ Adaptable Luck],[PREABILITY:1,CATEGORY=Special Ability,Catfolk ~ Cat's Luck]",
+      "PRETEXT:Black Cat or Lucky Halfling; must have a racial trait with \"luck\" in its name. A character with the Defiant Luck feat can ignore this feat's prerequisites."
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/blood_of_the_beast/botb_feats.lst",
+    "sha256": "75613a886d39499ffe50f160d344fc57598034187463bfbc070dfa34393a3023",
+    "line": 21,
+    "record_key": "Lucky"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

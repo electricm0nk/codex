@@ -1,0 +1,140 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:30:33Z",
+  "data": {
+    "key": "Human Paragon",
+    "name": "Human Paragon",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "HD",
+        "value": "8"
+      },
+      {
+        "key": "TYPE",
+        "value": "PC.Prestige.Paragon"
+      },
+      {
+        "key": "MAXLEVEL",
+        "value": "3"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.43"
+      },
+      {
+        "key": "DEFINE",
+        "value": "HumanParagonLVL|0"
+      },
+      {
+        "key": "BONUS",
+        "value": "COMBAT|BASEAB|classlevel(\"APPLIEDAS=NONEPIC\")*3/4|TYPE=Base.REPLACE"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|BASE.Will|classlevel(\"APPLIEDAS=NONEPIC\")/2+2"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|BASE.Fortitude,BASE.Reflex|classlevel(\"APPLIEDAS=NONEPIC\")/3"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|HumanParagonLVL|CL"
+      },
+      {
+        "key": "FACT",
+        "value": "Abb|Par"
+      }
+    ],
+    "class_lines": [
+      {
+        "line": 1053,
+        "head": "CLASS:Human Paragon",
+        "raw_tokens": [
+          {
+            "key": "PREMULT",
+            "value": "1,[PRERACE:1,Human],[PREMULT:3,[PRERACE:1,Half-Orc],[PRECLASS:1,Half-Orc Paragon=1],[!PRECLASS:1,Orc Paragon=1]],[PREMULT:3,[PRERACE:1,Half-Elf],[PRECLASS:1,Half-Elf Paragon=1],[!PRECLASS:1,Elf Paragon=1]]"
+          }
+        ]
+      },
+      {
+        "line": 1055,
+        "head": "CLASS:Human Paragon",
+        "raw_tokens": [
+          {
+            "key": "STARTSKILLPTS",
+            "value": "4"
+          }
+        ]
+      },
+      {
+        "line": 1057,
+        "head": "2",
+        "raw_tokens": [
+          {
+            "key": "ADD",
+            "value": "SPELLCASTER|ANY"
+          }
+        ]
+      },
+      {
+        "line": 1058,
+        "head": "3",
+        "raw_tokens": [
+          {
+            "key": "ADD",
+            "value": "SPELLCASTER|ANY"
+          }
+        ]
+      },
+      {
+        "line": 1060,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Adaptive Learning ~ Human Paragon|Weapon and Armor Proficiency ~ Human Paragon"
+          }
+        ]
+      },
+      {
+        "line": 1061,
+        "head": "2",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Bonus Feat ~ Human Paragon|Spells ~ Human Paragon"
+          }
+        ]
+      },
+      {
+        "line": 1062,
+        "head": "3",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Ability Boost ~ Human Paragon"
+          }
+        ]
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/wizards_of_the_coast/unearthed_arcana/ua_classes.lst",
+    "sha256": "d1336b89b8176a02ef798f7a9babe19ad501844f34f8b96f2e3d10a0845d995c",
+    "line": 1051,
+    "record_key": "Human Paragon"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

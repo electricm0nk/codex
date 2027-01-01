@@ -1,0 +1,51 @@
+{
+  "codex_generated_name": false,
+  "completeness": "full",
+  "data": {
+    "category": "MagicItems",
+    "cost_gp": 20.0,
+    "description": "Grants a one-time +2 resistance bonus on all saving throws against the hexes, spells, spell-like abilities, and supernatural abilities of fey, hags, and witches.",
+    "key": "Hex Nail",
+    "name": "Hex Nail",
+    "raw_bonus_chains": [],
+    "raw_tokens": [
+      {
+        "key": "TYPE",
+        "value": "Magic.Wondrous.Consumable"
+      },
+      {
+        "key": "COST",
+        "value": "20"
+      },
+      {
+        "key": "WT",
+        "value": "0"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.5"
+      },
+      {
+        "key": "SPROP",
+        "value": "Grants a one-time +2 resistance bonus on all saving throws against the hexes, spells, spell-like abilities, and supernatural abilities of fey, hags, and witches."
+      }
+    ],
+    "weight_lbs": 0.0
+  },
+  "ingested_at": "2026-12-24T03:03:29Z",
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "population": "in_scope",
+  "source": {
+    "kind": "lst_token",
+    "line": 5,
+    "path": "pathfinder/paizo/adventure_path/reign_of_winter/players_guide/rowpg_equip_magic_items.lst",
+    "record_key": "Hex Nail",
+    "sha256": "52de76a28b003470e66dd7f7fa8e8c5cb0bd58ba28c6af26e5a617b3e5fe6e2b"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:literal_magnitudes_only"
+  ]
+}

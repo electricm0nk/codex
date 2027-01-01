@@ -1,0 +1,55 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:53:03Z",
+  "data": {
+    "key": "Codex-Named Unit (deity_3e_mythicraces_mythicracesdeities_lst_11)",
+    "name": "Codex-Named Unit (deity_3e_mythicraces_mythicracesdeities_lst_11)",
+    "raw_tokens": [
+      {
+        "key": "NAMEISPI",
+        "value": "YES"
+      },
+      {
+        "key": "DOMAINS",
+        "value": "Death,Evil,Magic|PREALIGN:LN,LE,NE"
+      },
+      {
+        "key": "DESC",
+        "value": "Diabolical Lord of Death"
+      },
+      {
+        "key": "FACTSET",
+        "value": "Pantheon|The Curst"
+      },
+      {
+        "key": "ALIGN",
+        "value": "LE"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.43"
+      }
+    ],
+    "description": "Diabolical Lord of Death"
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/fantasy_flight_games/legends_and_lairs/mythic_races/mythicracesdeities.lst",
+    "sha256": "894a407a9c0343b19d9f85405feb2527479c60135fc5a62042075a8101284ef6",
+    "line": 11,
+    "record_key": "Codex-Named Unit (deity_3e_mythicraces_mythicracesdeities_lst_11)"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:simple_filename_kind_ingest"
+  ],
+  "license": "PI-REDACTED",
+  "pi_field": "name",
+  "pi_marker": "redacted",
+  "codex_generated_name": true,
+  "rename": {
+    "reason": "name_pi_blocked",
+    "coordinate": "3e_mythicraces:mythicracesdeities.lst:11"
+  }
+}

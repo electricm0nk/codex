@@ -1,0 +1,52 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T18:01:21Z",
+  "data": {
+    "key": "Archaic Weapons Proficiency (Kobujutsu - Combination 6)",
+    "name": "Archaic Weapons Proficiency (Kobujutsu - Combination 6)",
+    "description": "See text",
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "FEAT"
+      },
+      {
+        "key": "TYPE",
+        "value": "Adventurer.Acolyte.Mage.Battlemind.General.Occultist.Athlete.Soldier.Dedicated.Strong.MartialArtist.FieldScientist"
+      },
+      {
+        "key": "!PREABILITY",
+        "value": "1,CATEGORY=FEAT,Archaic Weapons Proficiency"
+      },
+      {
+        "key": "DESC",
+        "value": "See text"
+      },
+      {
+        "key": "AUTO",
+        "value": "WEAPONPROF|Hatchet"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.30"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "modern/the_game_mechanics/martial_arts_mayhem/martialmayhem_feats.lst",
+    "sha256": "d5dad3722e99367f6957264cde59197f1b01e625ba492658c1f88eb004a7d040",
+    "line": 56,
+    "record_key": "Archaic Weapons Proficiency (Kobujutsu - Combination 6)"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

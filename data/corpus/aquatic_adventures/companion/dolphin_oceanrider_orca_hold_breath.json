@@ -1,0 +1,41 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T06:53:28Z",
+  "data": {
+    "corpus_key": "Dolphin (Oceanrider Orca) ~ Hold Breath",
+    "delivery": "Extraordinary",
+    "description": "You can hold your breath for %1 rounds before it risks drowning.",
+    "description_variables": [
+      "HoldBreathDuration"
+    ],
+    "description_variants": [],
+    "facet": "SpecialQuality",
+    "key": "aquatic_adventures:companion:dolphin_oceanrider_orca_hold_breath",
+    "name": "Hold Breath",
+    "owners": [
+      "aquatic_adventures:companion:companion_dolphin_oceanrider_orca"
+    ],
+    "record_type": "ability",
+    "source_page": "p.88",
+    "stat_adjustments": [],
+    "type_segments": [
+      "SpecialQuality",
+      "Extraordinary"
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/campaign_setting/aquatic_adventures/aqua_abilities_companion.lst",
+    "sha256": "f0780b2643c242449d114f7c444505217472a52e5bd9206db731614d2687dd73",
+    "line": 17,
+    "record_key": "Dolphin (Oceanrider Orca) ~ Hold Breath"
+  },
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "wiring_class": "derived",
+  "wiring_class_signals": [
+    "derived:bonus"
+  ]
+}

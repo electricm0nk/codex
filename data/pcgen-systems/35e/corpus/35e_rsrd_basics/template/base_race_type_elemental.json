@@ -1,0 +1,48 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:42:35Z",
+  "data": {
+    "key": "Base Race Type ~ Elemental",
+    "name": "Base Race Type ~ Elemental",
+    "raw_tokens": [
+      {
+        "key": "VISIBLE",
+        "value": "YES"
+      },
+      {
+        "key": "DEFINE",
+        "value": "BaseRaceTypeUnchanged|0"
+      },
+      {
+        "key": "PRERACE",
+        "value": "2,RACETYPE=Elemental,TYPE=Elemental"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|BaseRaceTypeUnchanged|1|!PRERACE:2,RACETYPE=Elemental,TYPE=Elemental"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Internal|AUTOMATIC|Augmented Elemental|PREVAREQ:BaseRaceTypeUnchanged,1"
+      }
+    ],
+    "description": null
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/wizards_of_the_coast/rsrd/basics/rsrd_templates.lst",
+    "sha256": "cc1c98691a7c4b7823d274f1d39bedfb9cf1a330be543c02c8d0c4a9d1269f1a",
+    "line": 91,
+    "record_key": "Base Race Type ~ Elemental"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:simple_filename_kind_ingest"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

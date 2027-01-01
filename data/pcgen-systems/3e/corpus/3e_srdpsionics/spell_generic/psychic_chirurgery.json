@@ -1,0 +1,150 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:57:34Z",
+  "data": {
+    "key": "Psychic Chirurgery",
+    "name": "Psychic Chirurgery",
+    "description": "You repair psychic damage and impart knowledge of new powers at an cost in experience - see text",
+    "raw_tokens": [
+      {
+        "key": "TYPE",
+        "value": "Psionic"
+      },
+      {
+        "key": "CLASSES",
+        "value": "Psion=9"
+      },
+      {
+        "key": "STAT",
+        "value": "CHA"
+      },
+      {
+        "key": "SCHOOL",
+        "value": "Telepathy"
+      },
+      {
+        "key": "COMPS",
+        "value": "Vi, Au, Me"
+      },
+      {
+        "key": "CASTTIME",
+        "value": "10 minutes"
+      },
+      {
+        "key": "RANGE",
+        "value": "Close"
+      },
+      {
+        "key": "TARGETAREA",
+        "value": "One living creature"
+      },
+      {
+        "key": "DURATION",
+        "value": "Instantaneous"
+      },
+      {
+        "key": "SAVEINFO",
+        "value": "Will negates"
+      },
+      {
+        "key": "SPELLRES",
+        "value": "Yes"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "srdpsionicpowersijklmnop"
+      },
+      {
+        "key": "DESC",
+        "value": "You repair psychic damage and impart knowledge of new powers at an cost in experience - see text|!PRERULE:1,DisplayFullSpell"
+      }
+    ],
+    "mods": [
+      {
+        "path": "3e/wizards_of_the_coast/srd/psionics/srd_spells_psionic.lst",
+        "line": 543,
+        "raw_tokens": [
+          {
+            "key": "DESC",
+            "value": "The manifester can repair psychic damage. He or she can also grant another creature knowledge of powers the manifester knows. Repair Damage: The manifester can remove any compulsions and charms, even those higher than 6th level. The manifester can remove any ongoing or permanent effect caused by a psychic power with psychic chirurgery, save for hit points. The manifester can also restore all drained levels (or disperse all negative levels) afflicting the subject, regardless of how he or she lost those levels, restoring him or her to the highest level he or she had previously achieved. The drained levels are restored only if the time since the subject lost the level is no more than 1 hour per manifester level. These effects end or are reversed as soon as the manifestation time is completed without need for another saving throw. The manifester can also remove all psionic effects penalizing the subject's abilities, heal all temporary damage to all ability scores, and restore all points permanently drained from all ability scores. Psychic chirurgery also removes all forms of insanity, confusion, and so on, but it does not restore levels or Constitution points lost due to death. Transfer Knowledge: If desired, the manifester can directly transfer knowledge of a power known to another psionic character. A manifester can't give a character knowledge of a psionic power of a level higher than he or she could normally manifest, but the manifester could give him or her knowledge of a power that is not normally on the character's power list. Knowledge of powers granted through psychic chirurgery does not count toward the maximum number of powers a character can know per level. XP Cost: Each time the manifester uses psychic chirurgery to implant knowledge of a power in another creature, the manifester pays an XP cost equal to 3,000 x the level of the power implanted.|PRERULE:1,DisplayFullSpell"
+          }
+        ]
+      }
+    ],
+    "effective_tokens": [
+      {
+        "key": "TYPE",
+        "value": "Psionic"
+      },
+      {
+        "key": "CLASSES",
+        "value": "Psion=9"
+      },
+      {
+        "key": "STAT",
+        "value": "CHA"
+      },
+      {
+        "key": "SCHOOL",
+        "value": "Telepathy"
+      },
+      {
+        "key": "COMPS",
+        "value": "Vi, Au, Me"
+      },
+      {
+        "key": "CASTTIME",
+        "value": "10 minutes"
+      },
+      {
+        "key": "RANGE",
+        "value": "Close"
+      },
+      {
+        "key": "TARGETAREA",
+        "value": "One living creature"
+      },
+      {
+        "key": "DURATION",
+        "value": "Instantaneous"
+      },
+      {
+        "key": "SAVEINFO",
+        "value": "Will negates"
+      },
+      {
+        "key": "SPELLRES",
+        "value": "Yes"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "srdpsionicpowersijklmnop"
+      },
+      {
+        "key": "DESC",
+        "value": "You repair psychic damage and impart knowledge of new powers at an cost in experience - see text|!PRERULE:1,DisplayFullSpell"
+      },
+      {
+        "key": "DESC",
+        "value": "The manifester can repair psychic damage. He or she can also grant another creature knowledge of powers the manifester knows. Repair Damage: The manifester can remove any compulsions and charms, even those higher than 6th level. The manifester can remove any ongoing or permanent effect caused by a psychic power with psychic chirurgery, save for hit points. The manifester can also restore all drained levels (or disperse all negative levels) afflicting the subject, regardless of how he or she lost those levels, restoring him or her to the highest level he or she had previously achieved. The drained levels are restored only if the time since the subject lost the level is no more than 1 hour per manifester level. These effects end or are reversed as soon as the manifestation time is completed without need for another saving throw. The manifester can also remove all psionic effects penalizing the subject's abilities, heal all temporary damage to all ability scores, and restore all points permanently drained from all ability scores. Psychic chirurgery also removes all forms of insanity, confusion, and so on, but it does not restore levels or Constitution points lost due to death. Transfer Knowledge: If desired, the manifester can directly transfer knowledge of a power known to another psionic character. A manifester can't give a character knowledge of a psionic power of a level higher than he or she could normally manifest, but the manifester could give him or her knowledge of a power that is not normally on the character's power list. Knowledge of powers granted through psychic chirurgery does not count toward the maximum number of powers a character can know per level. XP Cost: Each time the manifester uses psychic chirurgery to implant knowledge of a power in another creature, the manifester pays an XP cost equal to 3,000 x the level of the power implanted.|PRERULE:1,DisplayFullSpell"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/wizards_of_the_coast/srd/psionics/srd_spells_psionic.lst",
+    "sha256": "ed72e3f02073614a34e6876366c9caf6a1d53798152b4cff66f823979b85a4b6",
+    "line": 236,
+    "record_key": "Psychic Chirurgery"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

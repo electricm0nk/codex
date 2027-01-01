@@ -1,0 +1,26 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T02:23:27Z",
+  "data": {
+    "key": "Early Judgment",
+    "school": "Divination",
+    "level": 2,
+    "description": "Show a creature a glimpse of the afterlife, possibly affecting it negatively for 1d4 rounds."
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/faiths_of_balance/fob_spells.lst",
+    "sha256": "59fad0078ec087ea83d113b61cc96ce86b01dd62dbf8a78f0d23c6312e9d66e0",
+    "line": 16,
+    "record_key": "Early Judgment"
+  },
+  "wiring_class": "derived",
+  "wiring_class_signals": [
+    "derived:range_keyword"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

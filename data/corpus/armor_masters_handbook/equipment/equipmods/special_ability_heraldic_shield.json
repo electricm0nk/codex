@@ -1,0 +1,59 @@
+{
+  "codex_generated_name": false,
+  "completeness": "full",
+  "data": {
+    "category": "Equipmods",
+    "cost_gp": null,
+    "description": "Can act as a cavalier's banner or as a holy symbol for a weilder with a deity.",
+    "key": "Special Ability ~ Heraldic ~ Shield",
+    "name": "Heraldic",
+    "raw_bonus_chains": [],
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Special Ability ~ Heraldic ~ Shield"
+      },
+      {
+        "key": "TYPE",
+        "value": "Shield.Heavy.Tower"
+      },
+      {
+        "key": "PLUS",
+        "value": "1"
+      },
+      {
+        "key": "VISIBLE",
+        "value": "QUALIFY"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.30"
+      },
+      {
+        "key": "PRETYPE",
+        "value": "3,ShieldEnhancement,Shield,Heavy,Tower"
+      },
+      {
+        "key": "SPROP",
+        "value": "Can act as a cavalier's banner or as a holy symbol for a weilder with a deity."
+      }
+    ],
+    "weight_lbs": null
+  },
+  "ingested_at": "2026-12-23T16:39:11Z",
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "population": "in_scope",
+  "source": {
+    "kind": "lst_token",
+    "line": 21,
+    "path": "pathfinder/paizo/player_companion/armor_masters_handbook/amh_equipmods.lst",
+    "record_key": "Special Ability ~ Heraldic ~ Shield",
+    "sha256": "ad514f5c8003f2ce60b00dd8fb4d102fbaae29a105cda521dcad96e5d40669f6"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ]
+}

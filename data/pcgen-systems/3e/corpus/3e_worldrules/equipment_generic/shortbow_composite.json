@@ -1,0 +1,166 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:56:40Z",
+  "data": {
+    "key": "Shortbow (Composite)",
+    "name": "Shortbow (Composite)",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "OUTPUTNAME",
+        "value": "Shortbow, [NAME]"
+      },
+      {
+        "key": "PROFICIENCY",
+        "value": "WEAPON|Shortbow (Composite)"
+      },
+      {
+        "key": "TYPE",
+        "value": "Weapon.Martial.Ranged.Standard.Piercing.Container.Projectile.Bow.Shortbow.Composite"
+      },
+      {
+        "key": "CONTAINS",
+        "value": "UNLIM|Arrow"
+      },
+      {
+        "key": "COST",
+        "value": "75"
+      },
+      {
+        "key": "WT",
+        "value": "2"
+      },
+      {
+        "key": "SLOTS",
+        "value": "2"
+      },
+      {
+        "key": "CRITMULT",
+        "value": "x3"
+      },
+      {
+        "key": "CRITRANGE",
+        "value": "1"
+      },
+      {
+        "key": "DAMAGE",
+        "value": "1d6"
+      },
+      {
+        "key": "EQMOD",
+        "value": "WOOD"
+      },
+      {
+        "key": "RANGE",
+        "value": "70"
+      },
+      {
+        "key": "SIZE",
+        "value": "M"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "SRDEquipmentI"
+      },
+      {
+        "key": "BONUS",
+        "value": "WEAPON|DAMAGE|min(STR,0)"
+      }
+    ],
+    "mods": [
+      {
+        "path": "3e/rpg_objects/darwins_world/world_rules/worldrulesequipweapranged.lst",
+        "line": 21,
+        "raw_tokens": [
+          {
+            "key": "TYPE",
+            "value": ".CLEAR"
+          },
+          {
+            "key": "TYPE",
+            "value": "Weapon.Simple.Ranged.Standard.Piercing.Wooden"
+          }
+        ]
+      }
+    ],
+    "effective_tokens": [
+      {
+        "key": "OUTPUTNAME",
+        "value": "Shortbow, [NAME]"
+      },
+      {
+        "key": "PROFICIENCY",
+        "value": "WEAPON|Shortbow (Composite)"
+      },
+      {
+        "key": "CONTAINS",
+        "value": "UNLIM|Arrow"
+      },
+      {
+        "key": "COST",
+        "value": "75"
+      },
+      {
+        "key": "WT",
+        "value": "2"
+      },
+      {
+        "key": "SLOTS",
+        "value": "2"
+      },
+      {
+        "key": "CRITMULT",
+        "value": "x3"
+      },
+      {
+        "key": "CRITRANGE",
+        "value": "1"
+      },
+      {
+        "key": "DAMAGE",
+        "value": "1d6"
+      },
+      {
+        "key": "EQMOD",
+        "value": "WOOD"
+      },
+      {
+        "key": "RANGE",
+        "value": "70"
+      },
+      {
+        "key": "SIZE",
+        "value": "M"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "SRDEquipmentI"
+      },
+      {
+        "key": "BONUS",
+        "value": "WEAPON|DAMAGE|min(STR,0)"
+      },
+      {
+        "key": "TYPE",
+        "value": "Weapon.Simple.Ranged.Standard.Piercing.Wooden"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/rpg_objects/darwins_world/world_rules/wr_equip_srd.lst",
+    "sha256": "1336091cecdfc0ffa20f1a70f6a36dc67adc4bd5f0c0c69ff8494347fae3f430",
+    "line": 160,
+    "record_key": "Shortbow (Composite)"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

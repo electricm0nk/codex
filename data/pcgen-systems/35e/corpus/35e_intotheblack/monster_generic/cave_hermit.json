@@ -1,0 +1,112 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:23:00Z",
+  "data": {
+    "key": "Cave Hermit",
+    "name": "Cave Hermit",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "STARTFEATS",
+        "value": "1"
+      },
+      {
+        "key": "SIZE",
+        "value": "L"
+      },
+      {
+        "key": "MOVE",
+        "value": "Walk,20,Climb,20"
+      },
+      {
+        "key": "FACE",
+        "value": "10,10"
+      },
+      {
+        "key": "REACH",
+        "value": "5"
+      },
+      {
+        "key": "VISION",
+        "value": "Darkvision (60')"
+      },
+      {
+        "key": "BONUS",
+        "value": "COMBAT|AC|12|TYPE=NaturalArmor"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|STR|8"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|DEX|-2"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|CON|6"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|INT|-2"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|SneakAttackDice|3"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|RaceSizeIsLong|1"
+      },
+      {
+        "key": "MONCSKILL",
+        "value": "Appraise|Bluff|Diplomacy|Hide|Search"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Dissolving Burst|Shell ~ Cave Hermit|Sneak Attack"
+      },
+      {
+        "key": "NATURALATTACKS",
+        "value": "Gore,Weapon.Natural.Melee,*1,2d6"
+      },
+      {
+        "key": "DEFINE",
+        "value": "RaceSizeIsLong|0"
+      },
+      {
+        "key": "MONSTERCLASS",
+        "value": "Monstrous Humanoid:8"
+      },
+      {
+        "key": "RACETYPE",
+        "value": "Monstrous Humanoid"
+      },
+      {
+        "key": "CR",
+        "value": "6"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.19"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/dragonwing_games/bastion_press/into_the_black/intotheblack_races.lst",
+    "sha256": "bf5c21010b45734c2dc7af5b204110b940a615eae40338a09a248e1736956432",
+    "line": 9,
+    "record_key": "Cave Hermit"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

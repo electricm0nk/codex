@@ -1,0 +1,44 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:24:29Z",
+  "data": {
+    "key": "Wooden Wedge",
+    "name": "Wooden Wedge",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "TYPE",
+        "value": "Goods"
+      },
+      {
+        "key": "COST",
+        "value": "0.05"
+      },
+      {
+        "key": "WT",
+        "value": "0.25"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.79"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/mongoose_publishing/collectors_series/quintessential_ranger/quintranger_equip.lst",
+    "sha256": "cc4ce2fc29067c571d671a9b34cd7d4a1d4c7bc415bf3a86e6aec1e7e614044e",
+    "line": 66,
+    "record_key": "Wooden Wedge"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

@@ -1,0 +1,56 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T06:47:31Z",
+  "data": {
+    "key": "Wilderness Medic ~ Herbalist Training",
+    "name": "Herbalist Training",
+    "class": "Ranger",
+    "description": "A wilderness medic can attempt Profession (herbalism) checks untrained and gains a +%1 bonus on Heal checks and Profession (herbalism) checks. When he successfully forages for herbs, he finds twice as many doses of any herb he would normally.|WildernessMedicHerbalistTrainingBonus",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Wilderness Medic ~ Herbalist Training"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Ranger Class Features.Wilderness MedicClassFeatures.SpecialQuality.Extraordinary"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.5"
+      },
+      {
+        "key": "DEFINE",
+        "value": "WildernessMedicHerbalistTrainingBonus|0"
+      },
+      {
+        "key": "DESC",
+        "value": "A wilderness medic can attempt Profession (herbalism) checks untrained and gains a +%1 bonus on Heal checks and Profession (herbalism) checks. When he successfully forages for herbs, he finds twice as many doses of any herb he would normally.|WildernessMedicHerbalistTrainingBonus"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|WildernessMedicHerbalistTrainingBonus|max(1,classlevel(\"Ranger\")/2)"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/healers_handbook/hhb_abilities_class.lst",
+    "sha256": "c2cd39ed2ebcd5e9cf9e78e8c5e9f8cd8d4d1f395ccc992cb6d5bccee2c20801",
+    "line": 278,
+    "record_key": "Wilderness Medic ~ Herbalist Training"
+  },
+  "wiring_class": "derived",
+  "wiring_class_signals": [
+    "derived:bonus"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

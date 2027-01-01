@@ -1,0 +1,29 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T03:04:07Z",
+  "data": {
+    "key": "Racial Item Mastery",
+    "category": "Item Mastery",
+    "name": "Racial Item Mastery",
+    "description": "You can use certain magic items to fuel your innate powers. You can focus on an item associated with your race to use a racial spell-like ability that you have without expending any uses per day from that spell-like ability. A racial spell-like ability is any spell-like ability that you have gained from a racial trait, from a feat or trait that lists your race as a prerequisite, or from a class option or archetype that is available only to members of your race. You must use an item with a spell in its construction requirement that belongs to the same school and is at least of the same level as the spell-like ability that you wish to use. You can use this feat once per day, plus an additional time per day when your base Fortitude save bonus reaches +9 and +12.",
+    "prerequisites": [
+      "PRESKILL:1,Use Magic Device=6",
+      "PRECHECKBASE:1,Fortitude=3"
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/magic_tactics_toolbox/magtt_feats.lst",
+    "sha256": "f67788b5f4340cc66bd71a7f097386a4fd9dc96caf80741690918a5d05c6db7a",
+    "line": 41,
+    "record_key": "Racial Item Mastery"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

@@ -5,7 +5,7 @@
     "cost_gp": 24500.0,
     "description": "The wielder can cast up to three spells per day that are extended as though using the Extend Spell feat.",
     "key": "Rod (Extend/Greater)",
-    "name": "Rod",
+    "name": "Greater Extend Metamagic Rod",
     "raw_bonus_chains": [],
     "raw_tokens": [
       {

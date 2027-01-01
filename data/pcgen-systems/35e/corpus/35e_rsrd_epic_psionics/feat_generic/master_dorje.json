@@ -1,0 +1,56 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:30:04Z",
+  "data": {
+    "key": "Master Dorje",
+    "name": "Master Dorje",
+    "description": "See Master Wand",
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "FEAT"
+      },
+      {
+        "key": "TYPE",
+        "value": "Epic"
+      },
+      {
+        "key": "PREABILITY",
+        "value": "1,CATEGORY=FEAT,Craft Dorje"
+      },
+      {
+        "key": "PRELEVEL",
+        "value": "MIN=21"
+      },
+      {
+        "key": "PRESKILL",
+        "value": "1,Psicraft=15"
+      },
+      {
+        "key": "DESC",
+        "value": "See Master Wand"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "EpicFeats"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/wizards_of_the_coast/rsrd/epic_psionics/rsrd_feats_psionic_epic.lst",
+    "sha256": "8623bf18e0bf3613327aecab016d8c3f96000e4ed85f96dd8392611edef8d318",
+    "line": 17,
+    "record_key": "Master Dorje"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

@@ -1,0 +1,52 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:20:49Z",
+  "data": {
+    "key": "The Chosen One",
+    "name": "The Chosen One",
+    "description": "Whether it is true or not, a group of people believes you to be their chosen savior.",
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "FEAT"
+      },
+      {
+        "key": "TYPE",
+        "value": "Quest"
+      },
+      {
+        "key": "PREABILITY",
+        "value": "1,CATEGORY=FEAT,Leadership,Tyrant"
+      },
+      {
+        "key": "PRETEXT",
+        "value": "Additionally, you must make contact with a cult or minor religion (fewer than 50 members), be able to speak their language, and have an identifying, natural mark or feature such as a birthmark, a scar, mismatched eyes, etc."
+      },
+      {
+        "key": "DESC",
+        "value": "Whether it is true or not, a group of people believes you to be their chosen savior."
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.135"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/alderac_entertainment_group/feats/35e/aeg_feats_35e_feats_quest.lst",
+    "sha256": "8086c14e21b3614ea27da4c0003a71a964fd5d3d1d63ab5c255c03a9fbc9ccd7",
+    "line": 14,
+    "record_key": "The Chosen One"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

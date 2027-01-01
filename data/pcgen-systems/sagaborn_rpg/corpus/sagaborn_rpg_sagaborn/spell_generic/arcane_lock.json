@@ -1,0 +1,60 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T18:13:41Z",
+  "data": {
+    "key": "Arcane Lock",
+    "name": "Arcane Lock",
+    "description": "An Arcane Lock spell cast upon a door, chest, or portal magically locks it. You can freely pass your own Arcane Lock without affecting it; otherwise, a door or object secured with this spell can be opened only by breaking it or with a successful Dispel Magic or Knock spell. Add 10 to the normal DC to break open a door or portal affected by this spell. (A Knock spell does not remove an Arcane Lock; it only suppresses the effect for 10 minutes.)",
+    "raw_tokens": [
+      {
+        "key": "CLASSES",
+        "value": "Mana=3"
+      },
+      {
+        "key": "CASTTIME",
+        "value": "1 standard action"
+      },
+      {
+        "key": "RANGE",
+        "value": "Touch"
+      },
+      {
+        "key": "TARGETAREA",
+        "value": "Door, chest, or portal"
+      },
+      {
+        "key": "DURATION",
+        "value": "Permanent"
+      },
+      {
+        "key": "SAVEINFO",
+        "value": "None"
+      },
+      {
+        "key": "DESC",
+        "value": "An Arcane Lock spell cast upon a door, chest, or portal magically locks it. You can freely pass your own Arcane Lock without affecting it; otherwise, a door or object secured with this spell can be opened only by breaking it or with a successful Dispel Magic or Knock spell. Add 10 to the normal DC to break open a door or portal affected by this spell. (A Knock spell does not remove an Arcane Lock; it only suppresses the effect for 10 minutes.)"
+      },
+      {
+        "key": "FACT",
+        "value": "MANA|3"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "sagaborn_rpg/lone_wanderer_entertainment/campaign/srs_spells.lst",
+    "sha256": "930a4475adeca2e0da1245f1cb5f70b29a74ae6e76149e08134a73feff9f1a39",
+    "line": 12,
+    "record_key": "Arcane Lock"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

@@ -1,0 +1,37 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T03:04:54Z",
+  "data": {
+    "codex_generated_name": false,
+    "corpus_key": "Soul Scream",
+    "delivery": "Supernatural",
+    "description": "DC %1. Capable of channeling all of its rage and terror into a single unnatural noise, an irnakurse can unleash a sound of alien horror.",
+    "description_variables": [
+      "SoulScreamDC"
+    ],
+    "facet": "SpecialAttack",
+    "key": "second_darkness_ap16:monster_ability:soul_scream",
+    "name": "Soul Scream",
+    "owners": [
+      "second_darkness_ap16:monster:irnakurse"
+    ],
+    "rename": null,
+    "source_page": "p.86",
+    "traits": []
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/adventure_path/second_darkness/ap16/ap16_abilities_race.lst",
+    "sha256": "cbedb465a8709cf79dc233dc1dbee40188caf316bdfa9052e4be350c06518497",
+    "line": 34,
+    "record_key": "Soul Scream"
+  },
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "wiring_class": "derived",
+  "wiring_class_signals": [
+    "derived:bonus"
+  ]
+}

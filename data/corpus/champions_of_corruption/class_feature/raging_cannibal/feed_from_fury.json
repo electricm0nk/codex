@@ -1,0 +1,52 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T06:47:31Z",
+  "data": {
+    "member_types": [
+      "SpecialQuality"
+    ],
+    "key": "Raging Cannibal ~ Feed from Fury",
+    "name": "Feed from Fury",
+    "class": "Barbarian",
+    "description": "When a raging cannibal confirms a critical hit against a creature of the same creature type as herself with her bite attack while raging, she gains %1 temporary hit points. These temporary hit points stack with other temporary hit points gained from this ability, but not with those from other sources. These temporary hit points fade after %2 minutes.|BarbarianLVL|BarbarianLVL*10",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Raging Cannibal ~ Feed from Fury"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "ClassFeatures.BarbarianClassFeatures.SpecialAttack.Extraordinary.ArchetypeAbility.BarbarianImprovedUncannyDodge"
+      },
+      {
+        "key": "DESC",
+        "value": "When a raging cannibal confirms a critical hit against a creature of the same creature type as herself with her bite attack while raging, she gains %1 temporary hit points. These temporary hit points stack with other temporary hit points gained from this ability, but not with those from other sources. These temporary hit points fade after %2 minutes.|BarbarianLVL|BarbarianLVL*10"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.27"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/champions_of_corruption/coc_abilities_class.lst",
+    "sha256": "ed0abb0878a38104019a60957e17fe11d8318a188e6fb533b04394791554cce3",
+    "line": 34,
+    "record_key": "Raging Cannibal ~ Feed from Fury"
+  },
+  "wiring_class": "derived",
+  "wiring_class_signals": [
+    "derived:prose_formula_segment",
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

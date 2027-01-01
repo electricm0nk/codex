@@ -7,7 +7,7 @@
     "category": "ArmsArmor",
     "name": "Talonstrike Sword",
     "cost_gp": 33035.0,
-    "weight_lbs": null,
+    "weight_lbs": 3.0,
     "description": null
   },
   "source": {

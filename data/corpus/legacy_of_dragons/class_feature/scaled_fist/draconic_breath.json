@@ -1,0 +1,69 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T06:47:31Z",
+  "data": {
+    "key": "Scaled Fist ~ Draconic Breath",
+    "name": "Draconic Breath",
+    "class": "Monk",
+    "description": "A scaled fist can spend 3 points from her ki pool to make a breath weapon attack as a standard action. This breath weapon deals %1d6 points of|MonkLVL",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Scaled Fist ~ Draconic Breath"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Monk Class Features.ScaledFistClassFeatures.SpecialAttack.Supernatural"
+      },
+      {
+        "key": "DESC",
+        "value": "A scaled fist can spend 3 points from her ki pool to make a breath weapon attack as a standard action. This breath weapon deals %1d6 points of|MonkLVL"
+      },
+      {
+        "key": "DESC",
+        "value": " acid|PREVAREQ:ScaledFist_Acid,1"
+      },
+      {
+        "key": "DESC",
+        "value": " cold|PREVAREQ:ScaledFist_Cold,1"
+      },
+      {
+        "key": "DESC",
+        "value": " electricity|PREVAREQ:ScaledFist_Electricity,1"
+      },
+      {
+        "key": "DESC",
+        "value": " fire|PREVAREQ:ScaledFist_Fire,1"
+      },
+      {
+        "key": "DESC",
+        "value": " damage. Those caught in the area of the breath can attempt a Reflex save (DC %1) to halve the normal damage.|10+MonkLVL/2+CHA"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.14"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/legacy_of_dragons/lod_abilities_class.lst",
+    "sha256": "439b1aa76c4a30fba91ce4f719ed946d3163ebe5c0de69bed94c781ed23496a9",
+    "line": 282,
+    "record_key": "Scaled Fist ~ Draconic Breath"
+  },
+  "wiring_class": "derived",
+  "wiring_class_signals": [
+    "derived:prose_formula_segment",
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

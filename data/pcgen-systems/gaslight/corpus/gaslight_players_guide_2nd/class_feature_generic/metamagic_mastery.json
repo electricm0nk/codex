@@ -1,0 +1,48 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T18:11:23Z",
+  "data": {
+    "key": "Metamagic Mastery",
+    "name": "Metamagic Mastery",
+    "description": "You can apply any metamagic feat that you know to a spell you are about to cast.",
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "Talent"
+      },
+      {
+        "key": "TYPE",
+        "value": "Talent.ApprenticeTalent.Supernatural"
+      },
+      {
+        "key": "PREABILITY",
+        "value": "1,CATEGORY=Talent,Hand of the Apprentice"
+      },
+      {
+        "key": "DESC",
+        "value": "You can apply any metamagic feat that you know to a spell you are about to cast."
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.99"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "gaslight/battlefield_press/gaslight/gaslight_players_guide_2nd/gaslight_abilities_class.lst",
+    "sha256": "d2bf77812139332c56a3d544c6d190d15d848e94b3599b501b12daf6a6e9bfbd",
+    "line": 181,
+    "record_key": "Metamagic Mastery"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

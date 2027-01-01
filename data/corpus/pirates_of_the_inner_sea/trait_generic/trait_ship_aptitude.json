@@ -1,0 +1,64 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T01:08:17Z",
+  "data": {
+    "key": "Trait ~ Ship Aptitude",
+    "name": "Ship Aptitude",
+    "description": "You are used to crewing on many of the different types of ships that sail the Shackles. As a result, you have a knack for quickly determining the weaknesses and strengths of any ship, even ones you've never set foot on before. You gain a +1 trait bonus on Profession (sailor) checks, and Profession (sailor) becomes a class skill for you.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Trait ~ Ship Aptitude"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Trait.RegionalTrait"
+      },
+      {
+        "key": "PREMULT",
+        "value": "1,[PREABILITY:1,CATEGORY=Special Ability,Ship Aptitude],[PREVAREQ:BypassTraitRestriction,1],[!PREABILITY:1,CATEGORY=Special Ability,TYPE.RegionalTrait]"
+      },
+      {
+        "key": "PREREGION",
+        "value": "The Shackles"
+      },
+      {
+        "key": "DESC",
+        "value": "You are used to crewing on many of the different types of ships that sail the Shackles. As a result, you have a knack for quickly determining the weaknesses and strengths of any ship, even ones you've never set foot on before. You gain a +1 trait bonus on Profession (sailor) checks, and Profession (sailor) becomes a class skill for you."
+      },
+      {
+        "key": "BONUS",
+        "value": "SKILL|Profession (Sailor)|1|TYPE=Trait"
+      },
+      {
+        "key": "CSKILL",
+        "value": "Profession (Sailor)"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.15"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/pirates_of_the_inner_sea/potis_abilities.lst",
+    "sha256": "453a4ea799ab1f2d3cfa7a1ad2f8f24c284b11e9c96b099b7ddad29af0bfd577",
+    "line": 37,
+    "record_key": "Trait ~ Ship Aptitude"
+  },
+  "wiring_class": "computed",
+  "wiring_class_signals": [
+    "computed:pre_guard"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

@@ -1,0 +1,174 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:30:33Z",
+  "data": {
+    "key": "Rogue (Wilderness Rogue)",
+    "name": "Rogue (Wilderness Rogue)",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "HD",
+        "value": "6"
+      },
+      {
+        "key": "TYPE",
+        "value": "Base.PC"
+      },
+      {
+        "key": "MAXLEVEL",
+        "value": "20"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "ClassesII"
+      },
+      {
+        "key": "BONUS",
+        "value": "COMBAT|BASEAB|classlevel(\"APPLIEDAS=NONEPIC\")*3/4|TYPE=Base.REPLACE"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|BASE.Reflex|classlevel(\"APPLIEDAS=NONEPIC\")/2+2"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|BASE.Fortitude,BASE.Will|classlevel(\"APPLIEDAS=NONEPIC\")/3"
+      },
+      {
+        "key": "ROLE",
+        "value": "Skill"
+      },
+      {
+        "key": "FACT",
+        "value": "ClassType|PC"
+      },
+      {
+        "key": "FACT",
+        "value": "Abb|Rog"
+      }
+    ],
+    "class_lines": [
+      {
+        "line": 553,
+        "head": "CLASS:Rogue (Wilderness Rogue)",
+        "raw_tokens": [
+          {
+            "key": "STARTSKILLPTS",
+            "value": "8"
+          },
+          {
+            "key": "CSKILL",
+            "value": "Balance|Bluff|Climb|TYPE=Craft|Disable Device|Disguise|Escape Artist|Hide|Intimidate|Jump|Knowledge (local)|Listen|Move Silently|Open Lock|TYPE=Perform|TYPE=Profession|Search|Sense Motive|Sleight of Hand|Spot|Swim|Tumble|Use Magic Device|Use Rope|Handle Animal|Knowledge (geography)|Knowledge (Nature)|Ride|Survival"
+          }
+        ]
+      },
+      {
+        "line": 555,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Rogue ~ Weapon and Armor Proficiency|!PREABILITY:1,CATEGORY=ACF,TYPE.RogueProficiencies"
+          }
+        ]
+      },
+      {
+        "line": 557,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "VAR|RogueSneakAttackLVL|CL"
+          },
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Rogue ~ Sneak Attack|Rogue ~ Trapfinding"
+          }
+        ]
+      },
+      {
+        "line": 558,
+        "head": "2",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "VAR|EvasionUsable,ImprovedEvasionUsable|1|TYPE=Prerequisite|PREEQUIP:1,TYPE=Medium,TYPE=Heavy"
+          },
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Rogue ~ Evasion"
+          }
+        ]
+      },
+      {
+        "line": 559,
+        "head": "3",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "VAR|RogueTrapSenseLVL|CL"
+          },
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Rogue ~ Trap Sense"
+          }
+        ]
+      },
+      {
+        "line": 560,
+        "head": "4",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "VAR|UncannyDodgeFlankingLevel|CL|TYPE=EachClass.REPLACE"
+          },
+          {
+            "key": "BONUS",
+            "value": "VAR|UncannyDodgeLevel|CL/4"
+          },
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Uncanny Dodge ~ Base"
+          }
+        ]
+      },
+      {
+        "line": 561,
+        "head": "10",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "ABILITYPOOL|Rogue Special Ability|min(4,(CL-7)/3)"
+          }
+        ]
+      },
+      {
+        "line": 562,
+        "head": "7",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Wilderness Rogue ~ Woodland Stride"
+          }
+        ]
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/wizards_of_the_coast/unearthed_arcana/ua_classes.lst",
+    "sha256": "d1336b89b8176a02ef798f7a9babe19ad501844f34f8b96f2e3d10a0845d995c",
+    "line": 551,
+    "record_key": "Rogue (Wilderness Rogue)"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

@@ -1,28 +1,47 @@
 {
-  "population": "in_scope",
+  "codex_generated_name": false,
   "completeness": "chassis_only",
-  "ingested_at": "2026-08-23T18:26:33Z",
   "data": {
-    "key": "Codex-Named Unit (equipment_inner_sea_combat_isc_equip_magic_lst_26)",
     "category": "MagicItems",
-    "name": "Codex-Named Unit (equipment_inner_sea_combat_isc_equip_magic_lst_26)",
     "cost_gp": 7500.0,
-    "weight_lbs": 3.0,
-    "description": null
+    "description": null,
+    "key": "Codex-Named Unit (equipment_inner_sea_combat_isc_equip_magic_lst_26)",
+    "name": "Codex-Named Unit (equipment_inner_sea_combat_isc_equip_magic_lst_26)",
+    "raw_bonus_chains": [],
+    "raw_tokens": [
+      {
+        "key": "TYPE",
+        "value": "Wondrous.Magic"
+      },
+      {
+        "key": "COST",
+        "value": "7500"
+      },
+      {
+        "key": "WT",
+        "value": "3"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.61"
+      }
+    ],
+    "weight_lbs": 3.0
   },
+  "ingested_at": "2026-08-23T18:26:33Z",
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "population": "in_scope",
   "source": {
     "kind": "lst_token",
-    "path": "pathfinder/paizo/campaign_setting/inner_sea_combat/isc_equip_magic.lst",
-    "sha256": "6fc68dc8e7c39e038c3ac499020b7e86f948cf8b9303db583243e19028959f9e",
     "line": 26,
-    "record_key": "Codex-Named Unit (equipment_inner_sea_combat_isc_equip_magic_lst_26)"
+    "path": "pathfinder/paizo/campaign_setting/inner_sea_combat/isc_equip_magic.lst",
+    "record_key": "Codex-Named Unit (equipment_inner_sea_combat_isc_equip_magic_lst_26)",
+    "sha256": "6fc68dc8e7c39e038c3ac499020b7e86f948cf8b9303db583243e19028959f9e"
   },
   "wiring_class": "static",
   "wiring_class_signals": [
     "static:literal_magnitudes_only"
-  ],
-  "license": "OGL",
-  "pi_field": null,
-  "pi_marker": null,
-  "codex_generated_name": false
+  ]
 }

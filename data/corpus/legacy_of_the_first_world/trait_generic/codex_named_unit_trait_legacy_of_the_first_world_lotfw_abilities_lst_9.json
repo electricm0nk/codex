@@ -1,0 +1,59 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T01:07:43Z",
+  "data": {
+    "key": "Codex-Named Unit (trait_legacy_of_the_first_world_lotfw_abilities_lst_9)",
+    "name": "Codex-Named Unit (trait_legacy_of_the_first_world_lotfw_abilities_lst_9)",
+    "description": "You have learned to incorporate fey enchantments into your hexes to snare victims that shake off your curses. Once per day as a free action, when a creature succeeds at its saving throw against your hex that cannot target the same creature more than once per day, you can declare that creature to be subject to your fey hex. You can attempt the failed hex against the creature a second time, so long as you do so within 1 minute.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "[redacted PI]"
+      },
+      {
+        "key": "NAMEISPI",
+        "value": "YES"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Trait.RegionalTrait"
+      },
+      {
+        "key": "PREMULT",
+        "value": "[redacted PI]"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.3"
+      },
+      {
+        "key": "DESC",
+        "value": "[redacted PI]"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/legacy_of_the_first_world/lotfw_abilities.lst",
+    "sha256": "046956083ee46ba5aaebca44f1ac66ce45df6cfbe99ba2394b18fc1308b1bf32",
+    "line": 9,
+    "record_key": "Codex-Named Unit (trait_legacy_of_the_first_world_lotfw_abilities_lst_9)"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "PI-REDACTED",
+  "pi_field": "name,raw_tokens",
+  "pi_marker": "redacted",
+  "codex_generated_name": true,
+  "rename": {
+    "reason": "name_pi_blocked",
+    "coordinate": "legacy_of_the_first_world:lotfw_abilities.lst:9"
+  }
+}

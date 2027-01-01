@@ -1,0 +1,56 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:57:03Z",
+  "data": {
+    "key": "Ring (Evasion)",
+    "name": "Ring (Evasion)",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "OUTPUTNAME",
+        "value": "Ring of [NAME]"
+      },
+      {
+        "key": "TYPE",
+        "value": "Magic.Ring"
+      },
+      {
+        "key": "COST",
+        "value": "25000"
+      },
+      {
+        "key": "WT",
+        "value": "0"
+      },
+      {
+        "key": "EQMOD",
+        "value": "RING"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "srdmagicitemsrings"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|VIRTUAL|Evasion"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/wizards_of_the_coast/srd/advanced/srd_equip_rings.lst",
+    "sha256": "a5945b1629260ce4545e7c95dd38cbf56b54c71829cbfb5af05aa1e6ea61fa47",
+    "line": 15,
+    "record_key": "Ring (Evasion)"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

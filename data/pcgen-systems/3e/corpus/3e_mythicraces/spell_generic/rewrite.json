@@ -1,0 +1,80 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:53:03Z",
+  "data": {
+    "key": "Rewrite",
+    "name": "Rewrite",
+    "description": "See Text",
+    "raw_tokens": [
+      {
+        "key": "TYPE",
+        "value": "Divine"
+      },
+      {
+        "key": "CLASSES",
+        "value": "Verman Corrupter=2"
+      },
+      {
+        "key": "SCHOOL",
+        "value": "Transformation"
+      },
+      {
+        "key": "COMPS",
+        "value": "V S M"
+      },
+      {
+        "key": "CASTTIME",
+        "value": "1 action + Special"
+      },
+      {
+        "key": "RANGE",
+        "value": "Touch"
+      },
+      {
+        "key": "ITEM",
+        "value": "Potion"
+      },
+      {
+        "key": "TARGETAREA",
+        "value": "None"
+      },
+      {
+        "key": "DURATION",
+        "value": "1 page of written text/lvl"
+      },
+      {
+        "key": "SAVEINFO",
+        "value": "None (See Text)"
+      },
+      {
+        "key": "SPELLRES",
+        "value": "No"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.169"
+      },
+      {
+        "key": "DESC",
+        "value": "See Text"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/fantasy_flight_games/legends_and_lairs/mythic_races/mythicracesspells.lst",
+    "sha256": "4743bea2eed7b0f3c8274545416683271f0a67a2fc03a2a6a955d3f84ccb28c9",
+    "line": 7,
+    "record_key": "Rewrite"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

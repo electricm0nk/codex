@@ -1,0 +1,60 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:22:14Z",
+  "data": {
+    "key": "Create Item ~ Transference",
+    "name": "Create Item / Transference",
+    "description": "(+6 CP) allows you to accept freely donated experience points for making magical items instead of supplying them all yourself, although you cannot use such donated points for any other purpose. You can also put spirits into items to power them; this provides the equivalent of (200 x creature's CR) XP. As a rule, spirits are only willing if the binding is for a limited time. For an additional +6 CP you may bind unwilling spirits or drain XP from unwilling victims. Unfortunately, items created in this fashion are invariably cursed in some fashion. Secondarily, binding spirits into items often upsets more powerful entities.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Create Item ~ Transference"
+      },
+      {
+        "key": "SORTKEY",
+        "value": "Create Item_1h"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "General.EclipseAbilityOutput.Abilities.Corruptable"
+      },
+      {
+        "key": "PREABILITY",
+        "value": "1,CATEGORY=Special Ability,Create Item"
+      },
+      {
+        "key": "DESC",
+        "value": "(+6 CP) allows you to accept freely donated experience points for making magical items instead of supplying them all yourself, although you cannot use such donated points for any other purpose. You can also put spirits into items to power them; this provides the equivalent of (200 x creature's CR) XP. As a rule, spirits are only willing if the binding is for a limited time. For an additional +6 CP you may bind unwilling spirits or drain XP from unwilling victims. Unfortunately, items created in this fashion are invariably cursed in some fashion. Secondarily, binding spirits into items often upsets more powerful entities."
+      },
+      {
+        "key": "COST",
+        "value": "6"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.29"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/distant_horizons_games/eclipse_d20_classless/eclipse_abilities.lst",
+    "sha256": "21e88645f8d6f1ba5d17efb01ba03ddfb8704cd56abbc8052133373690a6652c",
+    "line": 197,
+    "record_key": "Create Item ~ Transference"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

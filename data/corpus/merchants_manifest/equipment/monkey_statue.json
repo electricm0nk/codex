@@ -1,0 +1,51 @@
+{
+  "codex_generated_name": false,
+  "completeness": "full",
+  "data": {
+    "category": "General",
+    "cost_gp": 150.0,
+    "description": "For some unknown reason, this finely crafted but mundane monkey statue repulses oni. Any creature with the oni subtype that is within 30 feet of a monkey statue takes a –1 penalty on all d20 rolls. The monkey statue can be unattended or presented by its wielder as a swift action to cause this effect; the statue has no effect on oni if it is simply stored on a wielder's person. A wielder must have a free hand available to present the statue and gain its effect. This penalty does not stack with that from other monkey statues.",
+    "key": "Monkey Statue",
+    "name": "Monkey Statue",
+    "raw_bonus_chains": [],
+    "raw_tokens": [
+      {
+        "key": "TYPE",
+        "value": "Goods.General"
+      },
+      {
+        "key": "COST",
+        "value": "150"
+      },
+      {
+        "key": "WT",
+        "value": ".5"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.23"
+      },
+      {
+        "key": "DESC",
+        "value": "For some unknown reason, this finely crafted but mundane monkey statue repulses oni. Any creature with the oni subtype that is within 30 feet of a monkey statue takes a –1 penalty on all d20 rolls. The monkey statue can be unattended or presented by its wielder as a swift action to cause this effect; the statue has no effect on oni if it is simply stored on a wielder's person. A wielder must have a free hand available to present the statue and gain its effect. This penalty does not stack with that from other monkey statues."
+      }
+    ],
+    "weight_lbs": 0.5
+  },
+  "ingested_at": "2026-12-24T03:03:29Z",
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "population": "in_scope",
+  "source": {
+    "kind": "lst_token",
+    "line": 63,
+    "path": "pathfinder/paizo/player_companion/merchants_manifest/mmf_equip_general.lst",
+    "record_key": "Monkey Statue",
+    "sha256": "f3e90d75e53dc1b5667b24071dddef0bf0ff3b2f6504ddbcdd17900a8f3448aa"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:literal_magnitudes_only"
+  ]
+}

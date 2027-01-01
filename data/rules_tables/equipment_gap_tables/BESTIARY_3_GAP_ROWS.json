@@ -35,7 +35,7 @@
       "name": "Shears",
       "category": "ArmsArmor",
       "cost_gp": 164000.0,
-      "weight_lbs": 4.0,
+      "weight_lbs": 2.0,
       "description": null,
       "name_pi_citation": null
     },

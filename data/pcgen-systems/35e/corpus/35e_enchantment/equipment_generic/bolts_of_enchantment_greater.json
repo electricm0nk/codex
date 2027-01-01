@@ -1,0 +1,52 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:25:07Z",
+  "data": {
+    "key": "Bolts of Enchantment (Greater)",
+    "name": "Bolts of Enchantment (Greater)",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "TYPE",
+        "value": "Magic.Ammunition.Specific.Bolt"
+      },
+      {
+        "key": "COST",
+        "value": "4820"
+      },
+      {
+        "key": "WT",
+        "value": "0"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.51"
+      },
+      {
+        "key": "BONUS",
+        "value": "WEAPON|DAMAGE,TOHIT|2"
+      },
+      {
+        "key": "SPROP",
+        "value": "Carries one 0 or 1st level enchantment (+2 DC)"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/mongoose_publishing/encyclopaedia_arcane/enchantment/enchantment_equip_weap.lst",
+    "sha256": "795f4cd48972c8ab2b0ef485e646183d74aeb4f6eb98907c7f759c06f5652dca",
+    "line": 7,
+    "record_key": "Bolts of Enchantment (Greater)"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

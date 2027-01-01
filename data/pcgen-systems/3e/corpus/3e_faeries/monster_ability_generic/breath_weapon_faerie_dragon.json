@@ -1,0 +1,48 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:52:20Z",
+  "data": {
+    "key": "Breath Weapon ~ Faerie Dragon",
+    "name": "Breath Weapon",
+    "description": "Fortitude DC %1",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Breath Weapon ~ Faerie Dragon"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "SpecialAttack"
+      },
+      {
+        "key": "DEFINE",
+        "value": "FaerieDragonBreathDC|0"
+      },
+      {
+        "key": "DESC",
+        "value": "Fortitude DC %1|FaerieDragonBreathDC"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/dragonwing_games/bastion_press/faeries/faeries_abilities_racial.lst",
+    "sha256": "2b6c0776bfc5f0a80e1998d649c6376d96085106e8e3d12b8a447abac034b876",
+    "line": 109,
+    "record_key": "Breath Weapon ~ Faerie Dragon"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

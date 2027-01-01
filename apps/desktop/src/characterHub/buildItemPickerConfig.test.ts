@@ -1,3 +1,4 @@
+import { readFileSync } from 'node:fs';
 import { buildItemPickerConfig } from './CharacterSheet';
 import type { ItemPickerEntry } from './itemPickerFilter';
 import { assert, assertEqual } from '../testSupport/asserts';
@@ -24,7 +25,19 @@ const MODIFIER_ENTRY: ItemPickerEntry = {
  * wiring the rendered picker uses.
  */
 
+/**
+ * The picker loads its rows when it mounts or opens; a weapon feat's pick moves `itemPickerOpen` from
+ * 'feat' to 'featTarget' while the picker stays open, so the sheet keys the picker on the kind and the
+ * target step mounts a fresh picker that loads the feat's own weapon list.
+ */
+function verifiesTheSheetRemountsThePickerWhenItsKindChanges() {
+  const sheet = readFileSync(new URL('./CharacterSheet.tsx', import.meta.url), 'utf8');
+  const tag = sheet.slice(sheet.indexOf('<ItemPickerModal'), sheet.indexOf('onClose=', sheet.indexOf('<ItemPickerModal')));
+  assert(tag.includes('key={itemPickerOpen'), 'the sheet keys the item picker on its kind, so the weapon step reloads its list');
+}
+
 async function main() {
+  verifiesTheSheetRemountsThePickerWhenItsKindChanges();
   verifiesSpellKindLoadsSpellCatalogAndWiresSpellHandler();
   verifiesFeatKindLoadsFeatCatalogAndWiresFeatHandler();
   verifiesNullKindProducesNoPickerConfig();

@@ -1,0 +1,76 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T18:02:58Z",
+  "data": {
+    "key": "Concussion Rifle",
+    "name": "Concussion Rifle",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "PROFICIENCY",
+        "value": "WEAPON|Concussion Rifle"
+      },
+      {
+        "key": "TYPE",
+        "value": "Weapon.Ranged.Standard.Firearm.Longarm.Concussion.Personal.Semiauto.PL7"
+      },
+      {
+        "key": "COST",
+        "value": "22"
+      },
+      {
+        "key": "WT",
+        "value": "6"
+      },
+      {
+        "key": "CRITMULT",
+        "value": "x2"
+      },
+      {
+        "key": "CRITRANGE",
+        "value": "1"
+      },
+      {
+        "key": "DAMAGE",
+        "value": "2d10"
+      },
+      {
+        "key": "RANGE",
+        "value": "20"
+      },
+      {
+        "key": "SIZE",
+        "value": "L"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "FutureEquipment"
+      },
+      {
+        "key": "SPROP",
+        "value": "target is thrown back 5' for every 5 points of damage, Fort save (DC = damage) or be knocked prone, Lic(+1)"
+      },
+      {
+        "key": "FACT",
+        "value": "RateOfFire|S"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "modern/wizards_of_the_coast/msrd/future/future_equipment/futureequipment_weapons_ranged.lst",
+    "sha256": "900cd87458f6a2466e78ee79eb7327ff9a59c4c7735c5b8c0b58d76179b6d881",
+    "line": 21,
+    "record_key": "Concussion Rifle"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

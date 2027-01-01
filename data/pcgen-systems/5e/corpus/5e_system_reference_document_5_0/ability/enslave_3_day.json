@@ -1,0 +1,48 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-27T01:05:02Z",
+  "data": {
+    "key": "Aboleth ~ Enslave",
+    "name": "Enslave (3/Day)",
+    "description": "The aboleth targets one creature it can see within 30 fe et of it. The target must succeed on a DC 14 Wisdom saving throw or be magically charmed by the aboleth until the aboleth dies or until it is on a different plane of existence from the target. The charmed target is under the aboleth's control and can't take reactions, and the aboleth and the target can com muni cate telepathically with each other over any distance. Whenever the charmed target takes damage, the ta rget can repeat the saving throw. On a success, the effect ends. No more than once every 24 hours, the target can also repeat the saving throw when it is at least 1 mile away from the aboleth.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Aboleth ~ Enslave"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Aboleth Race Trait.SpecialQuality"
+      },
+      {
+        "key": "DESC",
+        "value": "The aboleth targets one creature it can see within 30 fe et of it. The target must succeed on a DC 14 Wisdom saving throw or be magically charmed by the aboleth until the aboleth dies or until it is on a different plane of existence from the target. The charmed target is under the aboleth's control and can't take reactions, and the aboleth and the target can com muni cate telepathically with each other over any distance. Whenever the charmed target takes damage, the ta rget can repeat the saving throw. On a success, the effect ends. No more than once every 24 hours, the target can also repeat the saving throw when it is at least 1 mile away from the aboleth."
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p."
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "5e/wizards_of_the_coast/srd5/srd5_abilities_monster.lst",
+    "sha256": "0b2e1d6a9b6c72c19f0e2a5daf0f144761da2f6b2ff1f797479569369d8896d2",
+    "line": 372,
+    "record_key": "Aboleth ~ Enslave"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

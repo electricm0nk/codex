@@ -1,0 +1,72 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-26T22:38:44Z",
+  "data": {
+    "key": "Spellcasting (Necromancy)",
+    "name": "Spellcasting (Necromancy)",
+    "description": "You gain knowledge of spells from the Necromancy school of magic.",
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "FEAT"
+      },
+      {
+        "key": "TYPE",
+        "value": "Channeling.Spellcasting"
+      },
+      {
+        "key": "VISIBLE",
+        "value": "YES"
+      },
+      {
+        "key": "PREABILITY",
+        "value": "1,CATEGORY=FEAT,TYPE.Magecraft"
+      },
+      {
+        "key": "!PRETEMPLATE",
+        "value": "1,Heroic Path (Spellsoul)"
+      },
+      {
+        "key": "DESC",
+        "value": "You gain knowledge of spells from the Necromancy school of magic."
+      },
+      {
+        "key": "STACK",
+        "value": "YES"
+      },
+      {
+        "key": "MULT",
+        "value": "YES"
+      },
+      {
+        "key": "CHOOSE",
+        "value": "NOCHOICE"
+      },
+      {
+        "key": "BONUS",
+        "value": "ABILITYPOOL|Spell Pool|1"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "124"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/fantasy_flight_games/midnight_campaign/campaign_setting/midnight_feats.lst",
+    "sha256": "b4ce41353951dfda2c6b7d81b5a67c63e946480c4dc242c4f2157e6969a1bbdf",
+    "line": 39,
+    "record_key": "Spellcasting (Necromancy)"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

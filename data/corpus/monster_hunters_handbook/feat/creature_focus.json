@@ -1,0 +1,29 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-15T01:31:35Z",
+  "data": {
+    "key": "Creature Focus",
+    "category": "General",
+    "name": "Creature Focus",
+    "description": "You have deadly experience with a certain type of creature, granting you an edge in fighting its kind. Choose a creature type from the ranger favored enemies table (Core Rulebook 64) except for humanoid or monstrous humanoid. You gain a +2 bonus on Perception checks, Survival checks, and weapon damage rolls against creatures of the selected type. You can attempt Knowledge skill checks untrained when attempting to identify such creatures. [Special] This feat counts as the favored enemy class feature for the purpose of meeting feat prerequisites. If another ability references your favored enemy bonus for the creature type selected, you treat your favored enemy bonus as +2. If you later gain the favored enemy class feature, you can replace this feat with a different feat for which you qualify and whose prerequisites include the favored enemy class feature. You can gain this feat multiple times. Its effects do not stack. Each time you take the feat, it applies to a different creature type.",
+    "prerequisites": [
+      "!PREABILITY:1,CATEGORY=Special Ability,Basic Favored Enemy",
+      "PRETEXT:No levels in a class that grants the favored enemy class feature."
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/monster_hunters_handbook/mhh_feats.lst",
+    "sha256": "d53f15d515248e36d82b0213a832a1a791506f478f2c5985ad573942b076e2fc",
+    "line": 9,
+    "record_key": "Creature Focus"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

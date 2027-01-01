@@ -1,0 +1,80 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:21:45Z",
+  "data": {
+    "key": "Tongue of Swords",
+    "name": "Tongue of Swords",
+    "description": "Targets take (min((CASTERLEVEL/4),5))d6 points of piercing damage and slashing damage",
+    "raw_tokens": [
+      {
+        "key": "TYPE",
+        "value": "Divine"
+      },
+      {
+        "key": "CLASSES",
+        "value": "Cleric=4"
+      },
+      {
+        "key": "SCHOOL",
+        "value": "Conjuration"
+      },
+      {
+        "key": "SUBSCHOOL",
+        "value": "Creation"
+      },
+      {
+        "key": "COMPS",
+        "value": "V, S, DF"
+      },
+      {
+        "key": "CASTTIME",
+        "value": "1 standard action"
+      },
+      {
+        "key": "RANGE",
+        "value": "Close"
+      },
+      {
+        "key": "TARGETAREA",
+        "value": "Line of blades"
+      },
+      {
+        "key": "DURATION",
+        "value": "Instantaneous and (CASTERLEVEL) rounds"
+      },
+      {
+        "key": "SAVEINFO",
+        "value": "Reflex negates"
+      },
+      {
+        "key": "SPELLRES",
+        "value": "No"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.18"
+      },
+      {
+        "key": "DESC",
+        "value": "Targets take (min((CASTERLEVEL/4),5))d6 points of piercing damage and slashing damage"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/bloodstone_press/god_spells/godspells_spells.lst",
+    "sha256": "d57b0f0c5b79dd3f69c218b9913e01683ae26daf5dc902fb4f4cd16519ae9ee3",
+    "line": 53,
+    "record_key": "Tongue of Swords"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

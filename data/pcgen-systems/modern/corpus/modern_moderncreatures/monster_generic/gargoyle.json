@@ -1,0 +1,136 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T18:02:32Z",
+  "data": {
+    "key": "Gargoyle",
+    "name": "Gargoyle",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "STARTFEATS",
+        "value": "1"
+      },
+      {
+        "key": "FACT",
+        "value": "BaseSize|M"
+      },
+      {
+        "key": "SIZE",
+        "value": "M"
+      },
+      {
+        "key": "MOVE",
+        "value": "Walk,45,Fly,75"
+      },
+      {
+        "key": "FACE",
+        "value": "5,5"
+      },
+      {
+        "key": "REACH",
+        "value": "5"
+      },
+      {
+        "key": "VISION",
+        "value": "Darkvision (60')|Low-Light Vision"
+      },
+      {
+        "key": "BONUS",
+        "value": "COMBAT|AC|4|TYPE=NaturalArmor"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|DEX|4"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|CON|8"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|INT|-4"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|CHA|-4"
+      },
+      {
+        "key": "MONCSKILL",
+        "value": "Hide|Listen|Spot"
+      },
+      {
+        "key": "AUTO",
+        "value": "LANG|Terran"
+      },
+      {
+        "key": "ABILITY",
+        "value": "FEAT|AUTOMATIC|Weapon Finesse (Bite)|Weapon Finesse (Claw)|Weapon Finesse (Gore)"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Freeze|Hide in Stone"
+      },
+      {
+        "key": "LEGS",
+        "value": "2"
+      },
+      {
+        "key": "HANDS",
+        "value": "4"
+      },
+      {
+        "key": "NATURALATTACKS",
+        "value": "Claw,Weapon.Natural.Melee.Piercing.Slashing,*2,1d4|Bite,Weapon.Natural.Melee.Bludgeoning.Piercing.Slashing,*1,1d6|Gore,Weapon.Natural.Melee.Piercing,*1,1d6"
+      },
+      {
+        "key": "DR",
+        "value": "15/+1"
+      },
+      {
+        "key": "SKILLMULT",
+        "value": "1"
+      },
+      {
+        "key": "MONSTERCLASS",
+        "value": "Magical Beast:4"
+      },
+      {
+        "key": "RACETYPE",
+        "value": "Magical Beast"
+      },
+      {
+        "key": "TYPE",
+        "value": "Magical Beast"
+      },
+      {
+        "key": "HITDICEADVANCEMENT",
+        "value": "6,12"
+      },
+      {
+        "key": "CR",
+        "value": "4"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "msrdcreatures"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "modern/wizards_of_the_coast/msrd/basics/modern_creatures/moderncreatures_races.lst",
+    "sha256": "ca1828536c413d6bdf7f42ef3caf39a73731411e9ff16d1814312987463d3bf7",
+    "line": 20,
+    "record_key": "Gargoyle"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

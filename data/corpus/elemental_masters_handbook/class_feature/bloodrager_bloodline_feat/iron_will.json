@@ -1,0 +1,60 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T06:47:31Z",
+  "data": {
+    "key": "Bloodrager Bloodline Feat ~ Iron Will",
+    "name": "Iron Will",
+    "class": "Bloodrager Bloodline Feat",
+    "description": "Iron Will",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Bloodrager Bloodline Feat ~ Iron Will"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Internal"
+      },
+      {
+        "key": "TYPE",
+        "value": "Bloodrager Bloodline Feat"
+      },
+      {
+        "key": "PREVARGTEQ",
+        "value": "Bloodrager_BloodlineFeat_IronWill,1"
+      },
+      {
+        "key": "ABILITY",
+        "value": "FEAT|AUTOMATIC|Iron Will"
+      },
+      {
+        "key": "DESC",
+        "value": "Iron Will"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.x"
+      },
+      {
+        "key": "BENEFIT",
+        "value": "Iron Will"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/elemental_masters_handbook/emh_abilities_class.lst",
+    "sha256": "ba9afb047cece05f5a5c4e31b6173fdd3593f563fd2f5d315fccde12f8a99b05",
+    "line": 86,
+    "record_key": "Bloodrager Bloodline Feat ~ Iron Will"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

@@ -396,7 +396,12 @@ export function CampaignSheet(props: {
               {tab === 'resources' ? (
                 <PartyResourcesTab campaignDir={props.campaignDir} tree={loaded.tree} onTreeChanged={reloadTree} />
               ) : tab === 'adventureLog' ? (
-                <AdventureLogTab campaignDir={props.campaignDir} tree={loaded.tree} onTreeChanged={reloadTree} />
+                <AdventureLogTab
+                  campaignDir={props.campaignDir}
+                  tree={loaded.tree}
+                  showDate={campaign.showAdventureLogDate ?? false}
+                  onTreeChanged={reloadTree}
+                />
               ) : tab === 'maps' ? (
                 <MapsTab
                   campaignDir={props.campaignDir}

@@ -1,0 +1,92 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:22:14Z",
+  "data": {
+    "key": "The Path of Spirits ~ Ridden by the Loa",
+    "name": "Path of Spirits / Ridden by the Loa",
+    "description": "This ability allows Witches to temporarily gain the benefits of an appropriate Template, with built-in downsides. It may grant a Template of up to +4 ECL and costs 1 Power per hour. Any attribute change from the Template does not affect the character's Power pool. The Witch may also change his or her Template simply by reusing this ability. The GM decides what \"appropriate\" is according to the game world. Unlike normal Templates, however, the character is actually possessed. The character's basic goals remain intact, but the spirit ~ of a type related to the Template is mostly in control and does as it pleases. By spending an additional 6 CP on this ability, the character becomes an equal partner, but the spirit is still able to control much of the affected character's actions. For a further 6 CP, the character becomes firmly in control. The spirit still has the strength to do minor acts and can keep the character from doing things it doesn't like. Game masters who don't mind improvising may allow characters to host a wide variety of spirits, such as \"the spirit of the forest\" or \"the spirit of darkness.\" This usually means gaining access to various supernatural abilities and some extra hit points. Sadly, unique spirits cannot be reduced to less than \"equal partners\" ~ gods are always \"mostly in control,\" but almost never allow this sort of thing anyway. The Witch usually has no idea what powers such a spirit may have anyway.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "The Path of Spirits ~ Ridden by the Loa"
+      },
+      {
+        "key": "SORTKEY",
+        "value": "Witchcraft_4m"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Paths.WitchcraftOutput.WitchcraftAdvancedAbilities"
+      },
+      {
+        "key": "PREABILITY",
+        "value": "2,CATEGORY=Special Ability,Witchcraft"
+      },
+      {
+        "key": "DEFINE",
+        "value": "RidenByLoaCount|0"
+      },
+      {
+        "key": "DESC",
+        "value": "This ability allows Witches to temporarily gain the benefits of an appropriate Template, with built-in downsides. It may grant a Template of up to +4 ECL and costs 1 Power per hour. Any attribute change from the Template does not affect the character's Power pool. The Witch may also change his or her Template simply by reusing this ability. The GM decides what \"appropriate\" is according to the game world. Unlike normal Templates, however, the character is actually possessed. The character's basic goals remain intact, but the spirit ~ of a type related to the Template is mostly in control and does as it pleases. By spending an additional 6 CP on this ability, the character becomes an equal partner, but the spirit is still able to control much of the affected character's actions. For a further 6 CP, the character becomes firmly in control. The spirit still has the strength to do minor acts and can keep the character from doing things it doesn't like. Game masters who don't mind improvising may allow characters to host a wide variety of spirits, such as \"the spirit of the forest\" or \"the spirit of darkness.\" This usually means gaining access to various supernatural abilities and some extra hit points. Sadly, unique spirits cannot be reduced to less than \"equal partners\" ~ gods are always \"mostly in control,\" but almost never allow this sort of thing anyway. The Witch usually has no idea what powers such a spirit may have anyway."
+      },
+      {
+        "key": "DESC",
+        "value": " &nl;The character is possessed. The character's basic goals remain intact, but the spirit ~ of a type related to the Template is mostly in control and does as it pleases.|PREVAREQ:RidenByLoaCount,1"
+      },
+      {
+        "key": "DESC",
+        "value": " &nl;The character is an equal partner, but the spirit is still able to control much of the affected character's actions.|PREVAREQ:RidenByLoaCount,2"
+      },
+      {
+        "key": "DESC",
+        "value": " &nl;The character is firmly in control. The spirit still has the strength to do minor acts and can keep the character from doing things it doesn't like.|PREVAREQ:RidenByLoaCount,3"
+      },
+      {
+        "key": "STACK",
+        "value": "YES"
+      },
+      {
+        "key": "MULT",
+        "value": "YES"
+      },
+      {
+        "key": "CHOOSE",
+        "value": "NUMCHOICES=3|NOCHOICE"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|RiddenByLoaCount|count(\"ABILITIES\",\"CATEGORY=Special Ability\",\"NAME=Path of Spirits / Ridden by the Loa\")|TYPE=NoStack"
+      },
+      {
+        "key": "COST",
+        "value": "6"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.117"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/distant_horizons_games/eclipse_d20_classless/eclipse_abilities_paths.lst",
+    "sha256": "3f67f3883b6c75ba41ab60f4619ac522fd536197d3783e68a97c1a082beb50d5",
+    "line": 666,
+    "record_key": "The Path of Spirits ~ Ridden by the Loa"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

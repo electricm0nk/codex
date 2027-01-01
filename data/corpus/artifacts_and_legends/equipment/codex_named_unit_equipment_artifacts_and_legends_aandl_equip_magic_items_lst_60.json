@@ -1,0 +1,34 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-23T10:32:24Z",
+  "data": {
+    "key": "Codex-Named Unit (equipment_artifacts_and_legends_aandl_equip_magic_items_lst_60)",
+    "category": "MagicItems",
+    "name": "Codex-Named Unit (equipment_artifacts_and_legends_aandl_equip_magic_items_lst_60)",
+    "cost_gp": 0.0,
+    "weight_lbs": 1.0,
+    "description": "Functions as a major crown of blasting"
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/campaign_setting/artifacts_and_legends/aandl_equip_magic_items.lst",
+    "sha256": "355c73d6ad641470fb139cfcc166a453cf48bb87e3c7f50ea515e0f084747681",
+    "line": 60,
+    "record_key": "Codex-Named Unit (equipment_artifacts_and_legends_aandl_equip_magic_items_lst_60)"
+  },
+  "wiring_class": "computed",
+  "wiring_class_signals": [
+    "computed:pre_guard",
+    "derived:bonus",
+    "derived:prose_formula_segment"
+  ],
+  "license": "PI-REDACTED",
+  "pi_field": "name",
+  "pi_marker": "redacted",
+  "codex_generated_name": true,
+  "rename": {
+    "reason": "name_pi_blocked",
+    "coordinate": "artifacts_and_legends:aandl_equip_magic_items.lst:60"
+  }
+}

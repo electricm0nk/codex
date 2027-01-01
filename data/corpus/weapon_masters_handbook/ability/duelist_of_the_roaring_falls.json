@@ -1,0 +1,48 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-23T09:50:42Z",
+  "data": {
+    "key": "Combat Trick ~ Duelist of the Roaring Falls",
+    "name": "Duelist of the Roaring Falls",
+    "description": "[redacted PI]",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Combat Trick ~ Duelist of the Roaring Falls"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Combat Trick.SpecialQuality.Combat"
+      },
+      {
+        "key": "DESC",
+        "value": "[redacted PI]"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.24"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/weapon_masters_handbook/support/wmh_abilities_isc.lst",
+    "sha256": "e7db52c38a148c165571f66d5aae6c2ae643efbb53a38110e7ef62ab3631b626",
+    "line": 9,
+    "record_key": "Combat Trick ~ Duelist of the Roaring Falls"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "PI-REDACTED",
+  "pi_field": "description",
+  "pi_marker": "redacted",
+  "codex_generated_name": false,
+  "rename": null
+}

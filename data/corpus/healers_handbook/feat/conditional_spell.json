@@ -1,0 +1,26 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T03:04:07Z",
+  "data": {
+    "key": "Conditional Spell",
+    "category": "Metamagic",
+    "name": "Conditional Spell",
+    "description": "You know how to apply restrictions on how a creature can use the benefits of your spells. A conditional spell is subject to the rules laid out in the spell conditional favor (Pathfinder RPG Ultimate Intrigue 206). A conditional spell takes up a spell slot 1 level higher than normal.",
+    "prerequisites": null
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/healers_handbook/hhb_feats.lst",
+    "sha256": "d3fed3da033503d90e2afb6e1e732c322107a28df606678ef852e1229148b934",
+    "line": 13,
+    "record_key": "Conditional Spell"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

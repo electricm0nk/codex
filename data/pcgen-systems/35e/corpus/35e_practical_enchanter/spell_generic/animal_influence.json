@@ -1,0 +1,80 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:22:50Z",
+  "data": {
+    "key": "Animal Influence",
+    "name": "Animal Influence",
+    "description": "Animal Influence is similar to Suggestion, but only works on non-sapient creatures - and only if the user means no harm to the creature targeted. The user may easily calm a panicky mount, get a bird to carry a small item a few blocks, befriend and pet a creature, or get a rat to drag the key to the cell over within reach. Of course, creatures with such low intelligence are unlikely to manage anything too complicated, and the creatures affected won't take major risks or go to enormous efforts to assist - but they do make excellent distractions and can run many small errands.",
+    "raw_tokens": [
+      {
+        "key": "CLASSES",
+        "value": "ALL=1"
+      },
+      {
+        "key": "SCHOOL",
+        "value": "Enchantment"
+      },
+      {
+        "key": "COMPS",
+        "value": "V, S"
+      },
+      {
+        "key": "CASTTIME",
+        "value": "One Standard Action"
+      },
+      {
+        "key": "RANGE",
+        "value": "Medium"
+      },
+      {
+        "key": "TARGETAREA",
+        "value": "One creature with Int 2 or less"
+      },
+      {
+        "key": "DURATION",
+        "value": "Up to one hour"
+      },
+      {
+        "key": "SAVEINFO",
+        "value": "Will Negates"
+      },
+      {
+        "key": "SAVEINFO",
+        "value": "None if the user has some food appropriate to the creature being targeted and is willing to give it to it [if, perhaps, later], otherwise Will negates."
+      },
+      {
+        "key": "SPELLRES",
+        "value": "Yes (Harmless)"
+      },
+      {
+        "key": "PRETEMPLATE",
+        "value": "1,01 - Allow Hedge Magic Spells for non-feat users"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.132"
+      },
+      {
+        "key": "DESC",
+        "value": "Animal Influence is similar to Suggestion, but only works on non-sapient creatures - and only if the user means no harm to the creature targeted. The user may easily calm a panicky mount, get a bird to carry a small item a few blocks, befriend and pet a creature, or get a rat to drag the key to the cell over within reach. Of course, creatures with such low intelligence are unlikely to manage anything too complicated, and the creatures affected won't take major risks or go to enormous efforts to assist - but they do make excellent distractions and can run many small errands."
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/distant_horizons_games/the_practical_enchanter/practical_enchanter_spells.lst",
+    "sha256": "246d323484d4d225c6b33012838872f113a5f2c3df1cf0f4e942293d6bf84778",
+    "line": 651,
+    "record_key": "Animal Influence"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

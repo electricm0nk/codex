@@ -1,0 +1,48 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T18:11:23Z",
+  "data": {
+    "key": "Knight of the Fey ~ Lucky Hit",
+    "name": "Lucky Hit",
+    "description": "At 2nd level, a knight of the fey gains the ability to add his prestige class level as an attack bonus to a missed attack roll once per day. At 6th level, this ability can be used twice per day. At 9th level, this ability can be used three times per day. This stacks with all attack bonuses.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Knight of the Fey ~ Lucky Hit"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Knight of the Fey Class Feature.SpecialQuality"
+      },
+      {
+        "key": "DESC",
+        "value": "At 2nd level, a knight of the fey gains the ability to add his prestige class level as an attack bonus to a missed attack roll once per day. At 6th level, this ability can be used twice per day. At 9th level, this ability can be used three times per day. This stacks with all attack bonuses."
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p."
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "gaslight/battlefield_press/gaslight/gaslight_players_guide_2nd/gaslight_abilities_class.lst",
+    "sha256": "d2bf77812139332c56a3d544c6d190d15d848e94b3599b501b12daf6a6e9bfbd",
+    "line": 629,
+    "record_key": "Knight of the Fey ~ Lucky Hit"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

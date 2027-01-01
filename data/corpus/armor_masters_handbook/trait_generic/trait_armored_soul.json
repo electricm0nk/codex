@@ -1,0 +1,56 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T06:16:42Z",
+  "data": {
+    "key": "Trait ~ Armored Soul",
+    "name": "Armored Soul",
+    "description": "When wearing armor or using a shield, you gain a +1 trait bonus on saving throws against divine spells that deal damage.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Trait ~ Armored Soul"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Trait.CombatTrait"
+      },
+      {
+        "key": "PREMULT",
+        "value": "1,[!PREABILITY:1,CATEGORY=Special Ability,TYPE.CombatTrait],[PREVAREQ:BypassTraitRestriction,1],[PREABILITY:1,CATEGORY=Special Ability,Trait ~ Armored Soul]"
+      },
+      {
+        "key": "DESC",
+        "value": "When wearing armor or using a shield, you gain a +1 trait bonus on saving throws against divine spells that deal damage."
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.3"
+      },
+      {
+        "key": "ASPECT",
+        "value": "SaveBonus|+1 on saves vs. divine spells that deal damage when wearing armor or using a shield."
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/armor_masters_handbook/amh_abilities.lst",
+    "sha256": "8ed30bdbad1d9b2b374650c2ae65d45e182ddd201827e0a6ea8f9b5dbc9f1bde",
+    "line": 77,
+    "record_key": "Trait ~ Armored Soul"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

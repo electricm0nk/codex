@@ -1,0 +1,40 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:52:20Z",
+  "data": {
+    "key": "Charm (Fox +6)",
+    "name": "Charm (Fox +6)",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "TYPE",
+        "value": "Charm"
+      },
+      {
+        "key": "COST",
+        "value": "36000"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|INT|6|TYPE=Enhancement"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/dragonwing_games/bastion_press/faeries/faeries_equipment.lst",
+    "sha256": "bc03cf6f411446f40d191c89226f98419d7c65303374ec46583367ad91e22887",
+    "line": 24,
+    "record_key": "Charm (Fox +6)"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

@@ -1,0 +1,56 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:52:07Z",
+  "data": {
+    "key": "AAREINVIGORATING",
+    "name": "Reinvigorating",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "AAREINVIGORATING"
+      },
+      {
+        "key": "TYPE",
+        "value": "Armor"
+      },
+      {
+        "key": "PLUS",
+        "value": "2"
+      },
+      {
+        "key": "VISIBLE",
+        "value": "QUALIFY"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.70"
+      },
+      {
+        "key": "PRETYPE",
+        "value": "2,Armor,Enhancement"
+      },
+      {
+        "key": "SPROP",
+        "value": "When the wearer is reduced to 0 or fewer hit points, but still alive the armor casts cure serious wounds on the wearer as cast by a 5th level cleric."
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/dragonwing_games/bastion_press/arms_and_armor/arms_equipmod.lst",
+    "sha256": "91ae3ba47af265c9a8131d9324c6f4ec63a1f7ed48ee2b97ae9a337d66aa924b",
+    "line": 73,
+    "record_key": "AAREINVIGORATING"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

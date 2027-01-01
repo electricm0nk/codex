@@ -1,0 +1,64 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:22:05Z",
+  "data": {
+    "key": "Dist_Gifts_2",
+    "name": "Gifts / 2",
+    "description": "are minor special talents which turn up for no known reason. Minor psychic and/or magical talents are the most common, but gifts vary a lot. Some more common gifts include informative (Clairvoyance, preor post-cognitive effects, having vague memories of \"prior lives\" or of other people's lives, and other exotic sources of information) having meaningful dreams, simple unusual longevity, artistic talent (One can be quite competent without having the \"touch\" that makes a great composer/painter/whatever, but you probably won't become known as a great master in later centuries. Of course, if you're not extremely long-lived, you'll never know), being \"The Destined One!\", weather prediction, having an innate spell (Generally of fairly low power and usable a modest number of times each day. A specific shapechanger is a good example), being a very light sleeper or having a \"sixth sense\" about danger, always knowing the exact time, having perfect pitch, an unusually good memory (Adds a fair bonus to rolls to remember things that you've run into earlier), and being a lightning calculator (You're entitled to keep a real one handy during the game).",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Dist_Gifts_2"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Distinctions"
+      },
+      {
+        "key": "DESC",
+        "value": "are minor special talents which turn up for no known reason. Minor psychic and/or magical talents are the most common, but gifts vary a lot. Some more common gifts include informative (Clairvoyance, preor post-cognitive effects, having vague memories of \"prior lives\" or of other people's lives, and other exotic sources of information) having meaningful dreams, simple unusual longevity, artistic talent (One can be quite competent without having the \"touch\" that makes a great composer/painter/whatever, but you probably won't become known as a great master in later centuries. Of course, if you're not extremely long-lived, you'll never know), being \"The Destined One!\", weather prediction, having an innate spell (Generally of fairly low power and usable a modest number of times each day. A specific shapechanger is a good example), being a very light sleeper or having a \"sixth sense\" about danger, always knowing the exact time, having perfect pitch, an unusually good memory (Adds a fair bonus to rolls to remember things that you've run into earlier), and being a lightning calculator (You're entitled to keep a real one handy during the game)."
+      },
+      {
+        "key": "MULT",
+        "value": "YES"
+      },
+      {
+        "key": "CHOOSE",
+        "value": "USERINPUT|TITLE=Write-in your Selection"
+      },
+      {
+        "key": "COST",
+        "value": "2"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.7"
+      },
+      {
+        "key": "BENEFIT",
+        "value": "See Text."
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/distant_horizons_games/distinctions_and_demerits/distinctionsdemerits_abilities.lst",
+    "sha256": "2b2281d1a89ef593915f82fd044eb1af804ab9cc7aff7dbe84cf692cb3b98b4a",
+    "line": 87,
+    "record_key": "Dist_Gifts_2"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

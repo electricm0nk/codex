@@ -1,0 +1,34 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-23T09:41:53Z",
+  "data": {
+    "key": "False Curse",
+    "name": "False Curse",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "Ability Focus"
+      },
+      {
+        "key": "TYPE",
+        "value": "Ability Focus"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/familiar_folio/ff_abilities_race.lst",
+    "sha256": "e206fde0c44e6b16bf24a9d7239a88e592d65fa3b2de3aeb8c29898cafb6dae8",
+    "line": 91,
+    "record_key": "False Curse"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

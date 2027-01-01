@@ -1,0 +1,52 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:50:51Z",
+  "data": {
+    "key": "Stronghold",
+    "name": "Stronghold",
+    "description": "You have and run a base of operations, which gives you access to certain amenities.",
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "FEAT"
+      },
+      {
+        "key": "TYPE",
+        "value": "Quest"
+      },
+      {
+        "key": "PREABILITY",
+        "value": "1,CATEGORY=FEAT,Leadership"
+      },
+      {
+        "key": "PRETEXT",
+        "value": "At least one cohort (who will act as seneschal in your absence). The purchase (or gift) of the lands and all buildings upon it. A means of using this stronghold as a source of income."
+      },
+      {
+        "key": "DESC",
+        "value": "You have and run a base of operations, which gives you access to certain amenities."
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.141"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/alderac_entertainment_group/feats/aeg_feats_feats_quest.lst",
+    "sha256": "8086c14e21b3614ea27da4c0003a71a964fd5d3d1d63ab5c255c03a9fbc9ccd7",
+    "line": 39,
+    "record_key": "Stronghold"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

@@ -1,0 +1,64 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:52:20Z",
+  "data": {
+    "key": "The Stars",
+    "name": "The Stars",
+    "description": "Capable spellcasting (darkness) Crude spellcasting (light)",
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "SpecialQuality.AspectOfNature.AspectOfTheDarkness"
+      },
+      {
+        "key": "PRETEMPLATE",
+        "value": "1,Aspect of the Darkness"
+      },
+      {
+        "key": "DESC",
+        "value": "Capable spellcasting (darkness)"
+      },
+      {
+        "key": "DESC",
+        "value": "Crude spellcasting (light)"
+      },
+      {
+        "key": "STACK",
+        "value": "NO"
+      },
+      {
+        "key": "MULT",
+        "value": "NO"
+      },
+      {
+        "key": "COST",
+        "value": "0"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.39"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/dragonwing_games/bastion_press/faeries/faeries_abilities_aspects.lst",
+    "sha256": "47ac31675b2aead7bd338769becd5db20d4ad261c2d8151996302f3d1533f7fd",
+    "line": 34,
+    "record_key": "The Stars"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

@@ -1,0 +1,44 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:56:39Z",
+  "data": {
+    "key": "Traits Output ~ Fire",
+    "name": "Fire Traits",
+    "description": "A creature with the fire subtype has immunity to fire. It has vulnerability to cold, which means it takes half again as much (+50%%) damage as normal from cold, regardless of whether a saving throw is allowed, or if the save is a success or failure.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Traits Output ~ Fire"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "SpecialQuality.RacialTrait"
+      },
+      {
+        "key": "DESC",
+        "value": "A creature with the fire subtype has immunity to fire. It has vulnerability to cold, which means it takes half again as much (+50%%) damage as normal from cold, regardless of whether a saving throw is allowed, or if the save is a success or failure."
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/rpg_objects/darwins_world/world_rules/wr_abilities_srd.lst",
+    "sha256": "e373cd0b91c239f9fbd09dcacedff8fc7ba82ea2aa83b8a387e44fc502d730f4",
+    "line": 162,
+    "record_key": "Traits Output ~ Fire"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

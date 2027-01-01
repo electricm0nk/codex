@@ -1,0 +1,115 @@
+{
+  "format": "codex.rules_tables/1",
+  "table": "feat_gap_tables/CHAMPIONS_OF_CORRUPTION_FEAT_GAP_ROWS",
+  "licence": {
+    "license": "OGL",
+    "book": "feat_gap_tables",
+    "screen": "pi_screening::classify_field",
+    "pi_hits": [],
+    "redacted": []
+  },
+  "rows": [
+    {
+      "key": "Ally Shield",
+      "category": "Betrayal",
+      "name": "Ally Shield",
+      "description": "You are willing to use your allies as shields to ward off attacks aimed at you. Whenever you are the target of an attack and are adjacent to an ally who also has this feat, you can pull the abettor into harm's way or dodge behind the abettor as an immediate action."
+    },
+    {
+      "key": "Callous Casting",
+      "category": "Betrayal",
+      "name": "Callous Casting",
+      "description": "You don't care if your allies are harmed by your spells. The smart ones know this and start running. You initiate this feat by including an abetting ally in the area of any spell that deals damage of a type to which the abettor is not immune. The callousness of the attack disheartens foes in the area."
+    },
+    {
+      "key": "Chairbreaker",
+      "category": "Combat",
+      "name": "Chairbreaker",
+      "description": "You deal more damage by breaking nearby objects against your enemies. When you attack a target with an improvised weapon, you can give that weapon the broken condition to deal 1d4 points of additional damage on that attack. You gain a +4 bonus on the roll to confirm a critical hit with this attack. If you confirm the crit, the extra damage granted by this feat is also multiplied and the improvised weapon is destroyed."
+    },
+    {
+      "key": "Craft Shadow Piercing",
+      "category": "ItemCreation",
+      "name": "Craft Shadow Piercing",
+      "description": "You can craft magical piercings infused with the power of shadow. You can create special wondrous items that adorn piercings in the wearer's flesh and grant magical abilities. Both you and the recipient of the piercing (if not yourself) must be present for the entire piercing process."
+    },
+    {
+      "key": "Destructive Persuasion",
+      "category": "Combat",
+      "name": "Destructive Persuasion",
+      "description": "Sometimes, you have to break things if you want people to get your point. As a standard action, you can attempt to smash an unattended inanimate object while attempting an Intimidate check (see Smashing an Object, CRB 173). If you break the object, you gain a bonus to the Intimidate check equal to half its hardness (minimum +1). If you destroy the object, the bonus is equal to its hardness (minimum +1)."
+    },
+    {
+      "key": "Fiendskin",
+      "category": "Damnation",
+      "name": "Fiendskin",
+      "description": "The forces of darkness gird you against the light. You gain defensive abilities related to your patron's outsider subtype. For example, if your patron is a devil, the abilities tie into the devil subtype (see Creature Subtypes, Bestiary p.310). The number of damnation feats you possess determines the exact benefit this feat provides."
+    },
+    {
+      "key": "Friendly Fire",
+      "category": "Betrayal",
+      "name": "Friendly Fire",
+      "description": "Your ranged attacks startle your enemies, partly because you're not even trying to avoid hitting your allies. As a standard action, you make a ranged attack against a foe engaged in melee with at least one abettor. You gain a +2 bonus on your attack roll if the attack passes through an abettor's space. If your shot misses the target, you must immediately make a second attack roll against the abettor. When the attack resolves (regardless of the result), the intended target's startled reaction provokes an attack of opportunity from the abettor."
+    },
+    {
+      "key": "Maleficium",
+      "category": "Damnation",
+      "name": "Maleficium",
+      "description": "You are a master of dark magic. You cast spells with the evil descriptor with increased potency. The number of damnation feats you possess determines the exact benefit this feat provides."
+    },
+    {
+      "key": "Mask of Virtue",
+      "category": "Damnation",
+      "name": "Mask of Virtue",
+      "description": "Your alignment is known to you and you alone. Those who try to learn your true alignment find it hidden or receive a false result. Depending on the number of damnation feats you possess, spells or special abilities that would normally reveal your alignment return a vague or incorrect result."
+    },
+    {
+      "key": "Reckless Moves",
+      "category": "Betrayal",
+      "name": "Reckless Moves",
+      "description": "You and your teammates push and pull each other to maintain your balance in precarious circumstances. If you are adjacent to an ally who also has this feat, you can initiate this feat as a free action to use the ally as a counterweight to improve your balance. You gain a +4 bonus on Acrobatics, Climb, and Stealth checks while the abettor takes a -2 penalty on Acrobatics, Climb, and Stealth checks as long as this feat remains in effect."
+    },
+    {
+      "key": "Shrapnel Strike",
+      "category": "Combat",
+      "name": "Shrapnel Strike",
+      "description": "You can bash things to damage nearby opponents. When you break an object that can shatter (nothing made of soft, pliable material), you can send shards of its material flying out in all directions, dealing an amount of piercing, slashing, and bludgeoning damage equal to all creatures within 10 feet of the object, including yourself. A successful Reflex save halves the damage."
+    },
+    {
+      "key": "Soulless Gaze",
+      "category": "Damnation",
+      "name": "Soulless Gaze",
+      "description": "Otherworldly dread infuses your gaze. You can use the Intimidate skill to manipulate and terrify others.  The number of damnation feats you possess determines the exact benefit this feat provides."
+    },
+    {
+      "key": "Splash Volley",
+      "category": "Betrayal",
+      "name": "Splash Volley",
+      "description": "Your allies are used to being in the splash zone of your hurled weapons, and try to ensure that at least your opponent gets hit. You initiate this feat whenever you throw a splash weapon into a square within the reach of an ally who also has this feat but miss your target. Rather than you rolling to see where the weapon lands, the abettor can try to redirect it as an immediate action by making a melee touch attack against any adjacent foe. If the abettor's attack hits that foe, the splash weapon impacts in the nearest square the targeted foe occupies."
+    },
+    {
+      "key": "Stunning Irruption",
+      "category": "Combat",
+      "name": "Stunning Irruption",
+      "description": "When you smash your way into a room, you gain more than just the element of surprise. Before starting combat, you can attempt to break through a door, window, or wall to enter a room. If you succeed, the violence of your arrival is so great that all characters within 20 feet of your entry point must succeed at a Fortitude saving throw or be stunned instead of acting in the surprise round (if there is one) plus 1 round thereafter. Characters who succeed at this save are instead shaken for 1d4 rounds."
+    },
+    {
+      "key": "Vile Leadership",
+      "category": "General",
+      "name": "Vile Leadership",
+      "description": "You rule over your own cabal of minions with a villainous cohort as your lieutenant. You can attract a loyal cohort and a number of cowed followers to assist you in your journeys. This feat is similar to Leadership, except Vile Leadership rewards-rather than hinders-leaders who have cruel reputations or who cause the deaths of their followers. Once you take this feat, you cannot take the Leadership feat without retraining your feat selection."
+    },
+    {
+      "key": "Wild Flanking",
+      "category": "Betrayal",
+      "name": "Wild Flanking",
+      "description": "When flanking, you use your position to rain grievous blows upon a trapped foe, with little regard to the well-being of your flanking partner. When you are flanking an opponent with an ally who also possesses this feat, you can attack in such a way that your opponent takes extra damage, at the risk of these attacks striking your ally as well."
+    },
+    {
+      "key": "Summon Evil Monster",
+      "category": "General",
+      "name": "Summon Evil Monster",
+      "description": "You can summon the aid of creatures driven their very nature to destroy goodness. When casting a summon monster spell, you gain access to a list of powerful, evil creatures you can summon."
+    }
+  ]
+}

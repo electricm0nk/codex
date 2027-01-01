@@ -1,0 +1,69 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T06:47:31Z",
+  "data": {
+    "key": "Dragonblood Chymist ~ Draconic Resistances",
+    "name": "Draconic Resistances",
+    "class": "Alchemist",
+    "description": "A dragonblood chymist gains a +%1 bonus on all saving throws against paralysis and sleep effects.|DragonbloodChymistResistanceBonus A dragonblood chymist becomes immune to paralysis and sleep effects.|PRECLASS:1,Alchemist=10",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Dragonblood Chymist ~ Draconic Resistances"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Alchemist Class Features.DragonbloodChymistClassFeatures.SpecialQuality.Extraordinary"
+      },
+      {
+        "key": "DEFINE",
+        "value": "DragonbloodChymistResistanceBonus|0"
+      },
+      {
+        "key": "DESC",
+        "value": "A dragonblood chymist gains a +%1 bonus on all saving throws against paralysis and sleep effects.|DragonbloodChymistResistanceBonus"
+      },
+      {
+        "key": "DESC",
+        "value": "A dragonblood chymist becomes immune to paralysis and sleep effects.|PRECLASS:1,Alchemist=10"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Immunity to Paralysis"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Immunity to Sleep"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|DragonbloodChymistResistanceBonus|(1+(AlchemistLVL>=6)+(AlchemistLVL>=10))*2"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.12"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/legacy_of_dragons/lod_abilities_class.lst",
+    "sha256": "439b1aa76c4a30fba91ce4f719ed946d3163ebe5c0de69bed94c781ed23496a9",
+    "line": 213,
+    "record_key": "Dragonblood Chymist ~ Draconic Resistances"
+  },
+  "wiring_class": "computed",
+  "wiring_class_signals": [
+    "computed:pre_guard",
+    "derived:bonus"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

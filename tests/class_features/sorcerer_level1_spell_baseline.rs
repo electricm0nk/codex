@@ -156,6 +156,8 @@ fn sorcerer_level1_fabricates_no_spell_math() {
                 || explanation
                     .id
                     .starts_with("class_chassis.sorcerer.spontaneous.spell_save_dc.")
+                // The cantrip (spell level 0) save DC every casting class now carries.
+                || explanation.id == "class_chassis.sorcerer.spell_save_dc.spell_level_0"
                 // The spells_known family (a further SD13-E5 slice,
                 // tests/class_features/sorcerer_spells_known_counts.rs): base
                 // known-count table records, allowed by prefix.

@@ -1,0 +1,56 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T01:03:13Z",
+  "data": {
+    "key": "Trait ~ Practiced Impression",
+    "name": "Practiced Impression",
+    "description": "You gain a +2 trait bonus on Diplomacy checks made against NPCs whom you have known for less than 1 hour.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Trait ~ Practiced Impression"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Trait.RaceTrait.Suli Race Trait"
+      },
+      {
+        "key": "PREMULT",
+        "value": "1,[PREVAREQ:BypassTraitRestriction,1],[!PREABILITY:1,CATEGORY=Special Ability,TYPE.RaceTrait],[PREABILITY:1,CATEGORY=Special Ability,Trait ~ Practiced Impression]"
+      },
+      {
+        "key": "PREMULT",
+        "value": "1,[PREFACT:1,TEMPLATES,IsSuli=true],[PREABILITY:1,CATEGORY=Special Ability,Adoptive Race ~ Suli]"
+      },
+      {
+        "key": "DESC",
+        "value": "You gain a +2 trait bonus on Diplomacy checks made against NPCs whom you have known for less than 1 hour."
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.29"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/bastards_of_golarion/bog_abilities.lst",
+    "sha256": "0070c2dff7a73a0e2325fdad89349f1efc3e69853acda32be1bd41bf525e4081",
+    "line": 24,
+    "record_key": "Trait ~ Practiced Impression"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

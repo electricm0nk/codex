@@ -1,0 +1,48 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-15T10:06:43Z",
+  "data": {
+    "key": "Monk Bonus Feat ~ Default",
+    "name": "Monk Bonus Feat ~ Default",
+    "class": "Monk Bonus Feat",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "BONUS",
+        "value": "VAR|MonkBonusFeat_WhirlingHold|1|PREVARGTEQ:MonkBonusFeatLVL,1"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|MonkBonusFeat_WhirlingHold|1|PREVARGTEQ:MonkBonusFeatLVL,1"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|MonkBonusFeat_DramaticSlam|1|PREVARGTEQ:MonkBonusFeatLVL,6"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|MonkBonusFeat_OverheadFlip|1|PREVARGTEQ:MonkBonusFeatLVL,6"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|MonkBonusFeat_SavageLeap|1|PREVARGTEQ:MonkBonusFeatLVL,10"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/martial_arts_handbook/mah_abilities_class.lst",
+    "sha256": "e49667178a3dca3680cdb8e95392216fb7eecfe1311aca4a24cde568ed69f925",
+    "line": 149,
+    "record_key": "Monk Bonus Feat ~ Default"
+  },
+  "wiring_class": "computed",
+  "wiring_class_signals": [
+    "computed:pre_guard"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

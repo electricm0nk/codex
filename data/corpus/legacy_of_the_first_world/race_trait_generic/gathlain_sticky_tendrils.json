@@ -1,0 +1,66 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-23T09:45:40Z",
+  "data": {
+    "key": "Gathlain ~ Sticky Tendrils",
+    "name": "Sticky Tendrils",
+    "description": "When a gathlain seed finds itself taking root in an environment that warps and changes erratically, the resulting gathlain learns to cling tenaciously with its vines. The gathlain can cling to walls and even ceilings as long as the surface has handholds, and it is treated as being constantly under the effects of a nonmagical spider climb spell (except that the gathlain may not cling to smooth surfaces). The gathlain's vines provide only the ability to glide rather than true flight; the gathlain takes no damage from falling, as if subject to a constant nonmagical feather fall spell. While in midair, a gathlain can move up to 5 feet horizontally for every 1 foot it falls, at a speed of 60 feet per round. The gathlain cannot gain height with its wings, but instead coasts in other directions as it falls. If subjected to strong winds or any other effect that causes it to rise, the gathlain can take advantage of this updraft to increase the distance it can glide.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Gathlain ~ Sticky Tendrils"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "RacialTraits.Gathlain Racial Trait.SpecialQuality.Special Quality.Special Ability"
+      },
+      {
+        "key": "PREMULT",
+        "value": "1,[PREABILITY:1,CATEGORY=Special Ability,Gathlain ~ Sticky Tendrils],[!PREFACT:1,ABILITIES,Gathlain_ReplaceSpeed=True]"
+      },
+      {
+        "key": "DESC",
+        "value": "When a gathlain seed finds itself taking root in an environment that warps and changes erratically, the resulting gathlain learns to cling tenaciously with its vines. The gathlain can cling to walls and even ceilings as long as the surface has handholds, and it is treated as being constantly under the effects of a nonmagical spider climb spell (except that the gathlain may not cling to smooth surfaces). The gathlain's vines provide only the ability to glide rather than true flight; the gathlain takes no damage from falling, as if subject to a constant nonmagical feather fall spell. While in midair, a gathlain can move up to 5 feet horizontally for every 1 foot it falls, at a speed of 60 feet per round. The gathlain cannot gain height with its wings, but instead coasts in other directions as it falls. If subjected to strong winds or any other effect that causes it to rise, the gathlain can take advantage of this updraft to increase the distance it can glide."
+      },
+      {
+        "key": "DESC",
+        "value": "This racial trait replaces the gathlain's fly speed.|!PREABILITY:1,CATEGORY=Special Ability,Gathlain ~ Sticky Tendrils"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Gathlain Racial Trait|AUTOMATIC|Sticky Tendrils ~ Gathlain ~ Speed"
+      },
+      {
+        "key": "COST",
+        "value": "0"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.8"
+      },
+      {
+        "key": "FACT",
+        "value": "Gathlain_ReplaceSpeed|True"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/legacy_of_the_first_world/support/lotfw_abilities_race_uw.lst",
+    "sha256": "24d6a275e739f011671c84510bbf32814fe9070d7e26fa6911890908a29b9fd5",
+    "line": 16,
+    "record_key": "Gathlain ~ Sticky Tendrils"
+  },
+  "wiring_class": "computed",
+  "wiring_class_signals": [
+    "computed:pre_guard"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

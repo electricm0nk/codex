@@ -1,0 +1,56 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:20:49Z",
+  "data": {
+    "key": "Wounding Strike",
+    "name": "Wounding Strike",
+    "description": "Your sneak attack is by far the most devastating or any known, bringing your opponents to their knees.",
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "FEAT"
+      },
+      {
+        "key": "TYPE",
+        "value": "General"
+      },
+      {
+        "key": "PREMULT",
+        "value": "2,[PREABILITY:1,CATEGORY=Special Ability,Sneak Attack],[PREABILITY:4,CATEGORY=FEAT,Agonizing Strike,Back Alley Brawler,Crippling Strike,Painful Strike]"
+      },
+      {
+        "key": "PRESTAT",
+        "value": "1,DEX=15"
+      },
+      {
+        "key": "PRETOTALAB",
+        "value": "9"
+      },
+      {
+        "key": "DESC",
+        "value": "Your sneak attack is by far the most devastating or any known, bringing your opponents to their knees."
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.90"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/alderac_entertainment_group/feats/35e/aeg_feats_35e_feats_general.lst",
+    "sha256": "d804502252904f947ccbf310fcf44545576765e4dc3144da1d9149f6f972ac19",
+    "line": 702,
+    "record_key": "Wounding Strike"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

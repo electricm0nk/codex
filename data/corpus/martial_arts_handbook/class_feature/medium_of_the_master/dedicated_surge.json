@@ -1,0 +1,76 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-15T10:06:43Z",
+  "data": {
+    "key": "Medium of the Master ~ Dedicated Surge",
+    "name": "Dedicated Surge",
+    "class": "Medium of the Master",
+    "description": "After failing a d20 roll that was modified by his spirit bonus, a medium of the master can allow his spirit to gain 1 additional point of influence over him in order to add %1d%2 to the check's result without taking an action. A medium of the master can use this ability twice per day without incurring this influence (this stacks with any additional uses gained from accepting a taboo). This can cause the check to succeed instead of fail. The medium of the master must be conscious and aware to use this ability, and he can use this ability at most once per round.|DedicatedSurgeDice|DedicatedSurgeDie",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Medium of the Master ~ Dedicated Surge"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "MediumClassFeatures.MediumoftheMasterClassFeatures.SpecialQuality.Supernatural"
+      },
+      {
+        "key": "DEFINE",
+        "value": "DedicatedSurgeDice|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "DedicatedSurgeDie|0"
+      },
+      {
+        "key": "DESC",
+        "value": "After failing a d20 roll that was modified by his spirit bonus, a medium of the master can allow his spirit to gain 1 additional point of influence over him in order to add %1d%2 to the check's result without taking an action. A medium of the master can use this ability twice per day without incurring this influence (this stacks with any additional uses gained from accepting a taboo). This can cause the check to succeed instead of fail. The medium of the master must be conscious and aware to use this ability, and he can use this ability at most once per round.|DedicatedSurgeDice|DedicatedSurgeDie"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|DedicatedSurgeDice|1"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|DedicatedSurgeDice|1|PREVARGTEQ:MediumLVL,20"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|DedicatedSurgeDie|8"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|DedicatedSurgeDie|2|PREVARGTEQ:MediumLVL,10"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|DedicatedSurgeDie|-14|PREVARGTEQ:MediumLVL,20"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.5"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/martial_arts_handbook/support/mah_abilities_class_oa.lst",
+    "sha256": "acdd548e33e67b68c66a0d9551eb4bcaaa6f231b51eb49a50e1ead226e314e6d",
+    "line": 16,
+    "record_key": "Medium of the Master ~ Dedicated Surge"
+  },
+  "wiring_class": "computed",
+  "wiring_class_signals": [
+    "computed:pre_guard"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

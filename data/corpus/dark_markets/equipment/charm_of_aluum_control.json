@@ -1,0 +1,51 @@
+{
+  "codex_generated_name": false,
+  "completeness": "full",
+  "data": {
+    "category": "MagicItems",
+    "cost_gp": 20000.0,
+    "description": "You may give orders to any generic aluum within 100 feet; the construct obeys you as if you were using dominate person on a humanoid creature-",
+    "key": "Charm of Aluum Control",
+    "name": "Charm of Aluum Control",
+    "raw_bonus_chains": [],
+    "raw_tokens": [
+      {
+        "key": "TYPE",
+        "value": "Magic.Wondrous.Amulet"
+      },
+      {
+        "key": "COST",
+        "value": "20000"
+      },
+      {
+        "key": "WT",
+        "value": "0"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.59"
+      },
+      {
+        "key": "SPROP",
+        "value": "You may give orders to any generic aluum within 100 feet; the construct obeys you as if you were using dominate person on a humanoid creature-"
+      }
+    ],
+    "weight_lbs": 0.0
+  },
+  "ingested_at": "2026-12-23T10:32:24Z",
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "population": "in_scope",
+  "source": {
+    "kind": "lst_token",
+    "line": 7,
+    "path": "pathfinder/paizo/campaign_setting/dark_markets/dm_equip_magic_items.lst",
+    "record_key": "Charm of Aluum Control",
+    "sha256": "40ba9e9040de28395ea7b935c50c1c6a44c46c093638b6d6d29db0d32911371f"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:literal_magnitudes_only"
+  ]
+}

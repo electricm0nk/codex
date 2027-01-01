@@ -1,0 +1,31 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-15T17:53:42Z",
+  "data": {
+    "key": "Codex-Named Unit (spell_haunted_heroes_handbook_hhh_spells_lst_11)",
+    "school": "Necromancy",
+    "level": 2,
+    "description": "[redacted PI]"
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/haunted_heroes_handbook/hhh_spells.lst",
+    "sha256": "97da1ab4c1cefe11712c149758c538d8d95e0702835b0176e68bd3ce53d23e9b",
+    "line": 11,
+    "record_key": "Codex-Named Unit (spell_haunted_heroes_handbook_hhh_spells_lst_11)"
+  },
+  "wiring_class": "derived",
+  "wiring_class_signals": [
+    "derived:prose_expr",
+    "derived:range_keyword"
+  ],
+  "license": "PI-REDACTED",
+  "pi_field": "description,name",
+  "pi_marker": "redacted",
+  "codex_generated_name": true,
+  "rename": {
+    "reason": "name_pi_blocked",
+    "coordinate": "haunted_heroes_handbook:hhh_spells.lst:11"
+  }
+}

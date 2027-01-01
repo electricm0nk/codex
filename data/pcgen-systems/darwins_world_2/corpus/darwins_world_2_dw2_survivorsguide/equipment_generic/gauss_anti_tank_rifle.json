@@ -1,0 +1,80 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T18:05:34Z",
+  "data": {
+    "key": "Gauss Anti-tank Rifle",
+    "name": "Gauss Anti-tank Rifle",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "PROFICIENCY",
+        "value": "WEAPON|Gauss Anti-tank Rifle"
+      },
+      {
+        "key": "TYPE",
+        "value": "Weapon.Ranged.Standard.Firearm.Ballistic.Container.Projectile.Futuristic"
+      },
+      {
+        "key": "CONTAINS",
+        "value": "2|PwrMini=1|Gauss=10"
+      },
+      {
+        "key": "COST",
+        "value": "30000"
+      },
+      {
+        "key": "WT",
+        "value": "50"
+      },
+      {
+        "key": "CRITMULT",
+        "value": "x2"
+      },
+      {
+        "key": "CRITRANGE",
+        "value": "1"
+      },
+      {
+        "key": "DAMAGE",
+        "value": "10d8"
+      },
+      {
+        "key": "RANGE",
+        "value": "100"
+      },
+      {
+        "key": "SIZE",
+        "value": "L"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.118"
+      },
+      {
+        "key": "SPROP",
+        "value": "Minifusion Cell; Magazine 10"
+      },
+      {
+        "key": "FACT",
+        "value": "RateOfFire|Single"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "darwins_world_2/rpg_objects/darwins_world_2/survivors_guide/dw2sg_equip_arms_armor.lst",
+    "sha256": "867b7c9e866066c852e5224cca0184ebf0954ab7fbb5370d5d247591eda638b4",
+    "line": 316,
+    "record_key": "Gauss Anti-tank Rifle"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

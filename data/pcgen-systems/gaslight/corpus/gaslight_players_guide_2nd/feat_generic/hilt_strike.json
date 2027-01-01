@@ -1,0 +1,78 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T18:11:24Z",
+  "data": {
+    "key": "Hilt Strike",
+    "name": "Hilt Strike",
+    "description": "You are skilled with attacking using the hilt of your weapon",
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "FEAT"
+      },
+      {
+        "key": "TYPE",
+        "value": "General"
+      },
+      {
+        "key": "PRETOTALAB",
+        "value": "3"
+      },
+      {
+        "key": "DESC",
+        "value": "You are skilled with attacking using the hilt of your weapon"
+      }
+    ],
+    "mods": [
+      {
+        "path": "gaslight/battlefield_press/gaslight/gaslight_players_guide_2nd/gaslight_feats_mods.lst",
+        "line": 105,
+        "raw_tokens": [
+          {
+            "key": "SOURCEPAGE",
+            "value": "p.176"
+          }
+        ]
+      }
+    ],
+    "effective_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "FEAT"
+      },
+      {
+        "key": "TYPE",
+        "value": "General"
+      },
+      {
+        "key": "PRETOTALAB",
+        "value": "3"
+      },
+      {
+        "key": "DESC",
+        "value": "You are skilled with attacking using the hilt of your weapon"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.176"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "gaslight/battlefield_press/gaslight/gaslight_players_guide_2nd/gaslight_feats.lst",
+    "sha256": "9345f80152d109e6bd503baabf732ade0601fc26d53d52cb90e5ed6771a9d375",
+    "line": 135,
+    "record_key": "Hilt Strike"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

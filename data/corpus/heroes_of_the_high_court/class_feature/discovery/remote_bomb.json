@@ -1,0 +1,48 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T06:47:31Z",
+  "data": {
+    "key": "Discovery ~ Remote Bomb",
+    "name": "Remote Bomb",
+    "class": "Alchemist",
+    "description": "The alchemist can spend two uses of his daily bombs to create a special bomb that is manually detonated. When the bomb is created, the alchemist also creates a catalyst distillate, which requires no extra time or cost. A remote bomb is inert unless triggered by this distillate. The bomb is detonated as a standard action when the distillate fumes are exposed to the rest of the bomb. An alchemist must be within 60 feet of the bomb for the distillate to successfully trigger the bomb. A catalyst distillate can detonate a bomb even if the bomb has already been hurled at a target. Triggering the distillate outside of the 60-foot range or after 1 hour has no effect.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Discovery ~ Remote Bomb"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "AlchemistClassFeatures.SpecialAttack.AlchemistDiscovery.AlchemistBombModifier"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.11"
+      },
+      {
+        "key": "DESC",
+        "value": "The alchemist can spend two uses of his daily bombs to create a special bomb that is manually detonated. When the bomb is created, the alchemist also creates a catalyst distillate, which requires no extra time or cost. A remote bomb is inert unless triggered by this distillate. The bomb is detonated as a standard action when the distillate fumes are exposed to the rest of the bomb. An alchemist must be within 60 feet of the bomb for the distillate to successfully trigger the bomb. A catalyst distillate can detonate a bomb even if the bomb has already been hurled at a target. Triggering the distillate outside of the 60-foot range or after 1 hour has no effect."
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/heroes_of_the_high_court/hothc_abilities_class.lst",
+    "sha256": "1fee1fd3dc165fdd06fa0e69d721d93eacffa0a6e0a06682ddc8285252b5034b",
+    "line": 19,
+    "record_key": "Discovery ~ Remote Bomb"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

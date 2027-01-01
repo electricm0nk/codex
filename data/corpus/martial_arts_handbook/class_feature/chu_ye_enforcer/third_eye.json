@@ -1,0 +1,68 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-15T10:06:43Z",
+  "data": {
+    "key": "Chu Ye Enforcer ~ Third Eye",
+    "name": "Third Eye",
+    "class": "Chu Ye Enforcer",
+    "description": "A Chu Ye enforcer's mask manifests a third eye. As a swift action %1 times per day, he can launch a beam of fire from the eye as a ranged touch attack with a range of 180 feet. On a hit, the beam deals %2d6 points of fire damage.|ChuYeThirdEyeTimes|ChuYeThirdEyeDmg",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Chu Ye Enforcer ~ Third Eye"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "VigilanteClassFeatures.ChuYeEnforcerClassFeatures.SpecialAttack.Supernatural"
+      },
+      {
+        "key": "DEFINE",
+        "value": "ChuYeThirdEyeTimes|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "ChuYeThirdEyeDmg|0"
+      },
+      {
+        "key": "DESC",
+        "value": "A Chu Ye enforcer's mask manifests a third eye. As a swift action %1 times per day, he can launch a beam of fire from the eye as a ranged touch attack with a range of 180 feet. On a hit, the beam deals %2d6 points of fire damage.|ChuYeThirdEyeTimes|ChuYeThirdEyeDmg"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|ChuYeThirdEyeTimes|VigilanteLVL"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|ChuYeThirdEyeDmg|4"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|ChuYeThirdEyeDmg|4|PREVARGTEQ:VigilanteLVL,18"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.18"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/martial_arts_handbook/support/mah_abilities_class_ui.lst",
+    "sha256": "f330d0828a61dd0b1e40ab7b138dcff6cead5090e3d1d950a0f64fd3c137e40a",
+    "line": 17,
+    "record_key": "Chu Ye Enforcer ~ Third Eye"
+  },
+  "wiring_class": "computed",
+  "wiring_class_signals": [
+    "computed:pre_guard"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

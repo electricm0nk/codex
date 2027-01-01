@@ -1,0 +1,116 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:22:34Z",
+  "data": {
+    "key": "Mystic Artist Skill ~ Perform (Comedy)",
+    "name": "Mystic Artist Skill ~ Perform (Comedy)",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "SORTKEY",
+        "value": "00_A"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "MysticArtistOutput"
+      },
+      {
+        "key": "DEFINE",
+        "value": "MysticArtistSkillComedy|0"
+      },
+      {
+        "key": "STACK",
+        "value": "YES"
+      },
+      {
+        "key": "MULT",
+        "value": "YES"
+      },
+      {
+        "key": "CHOOSE",
+        "value": "NOCHOICE"
+      },
+      {
+        "key": "BONUS",
+        "value": "ABILITYPOOL|Mystic Artist Skill|MysticArtistSkillComedy"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|MysticArtistSkillComedy|1|PRESKILL:1,Perform (Comedy)=3"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|MysticArtistSkillComedy|1|PRESKILL:1,Perform (Comedy)=4"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|MysticArtistSkillComedy|1|PRESKILL:1,Perform (Comedy)=5"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|MysticArtistSkillComedy|1|PRESKILL:1,Perform (Comedy)=6"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|MysticArtistSkillComedy|1|PRESKILL:1,Perform (Comedy)=9"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|MysticArtistSkillComedy|1|PRESKILL:1,Perform (Comedy)=12"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|MysticArtistSkillComedy|1|PRESKILL:1,Perform (Comedy)=15"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|MysticArtistSkillComedy|1|PRESKILL:1,Perform (Comedy)=18"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|MysticArtistSkillComedy|1|PRESKILL:1,Perform (Comedy)=21"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|MysticArtistSkillComedy|1|PRESKILL:1,Perform (Comedy)=24"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|MysticArtistSkillComedy|1|PRESKILL:1,Perform (Comedy)=30"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|MysticArtistSkillComedy|1|PRESKILL:1,Perform (Comedy)=36"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|MysticArtistSkillComedy|1|PRESKILL:1,Perform (Comedy)=48"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|MysticArtistSkillComedy|1|PRESKILL:1,Perform (Comedy)=60"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/distant_horizons_games/eclipse_d20_classless/rsrd_support/eclipse_rsrd_abilities_skills.lst",
+    "sha256": "532629721e36c86a3b8df987171e0efbd8f71177777e039ecbfbc718fc5adc65",
+    "line": 100,
+    "record_key": "Mystic Artist Skill ~ Perform (Comedy)"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

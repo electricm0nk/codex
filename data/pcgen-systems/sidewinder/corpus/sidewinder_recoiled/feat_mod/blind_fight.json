@@ -1,0 +1,44 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "data": {
+    "key": "Blind-Fight",
+    "name": "Blind-Fight",
+    "description": "You are able to move and fight more effectively in darkness.",
+    "mod_of": {
+      "kind": "feat",
+      "key": "Blind-Fight",
+      "category": "FEAT"
+    },
+    "raw_tokens": [
+      {
+        "key": "TYPE",
+        "value": ".CLEAR"
+      },
+      {
+        "key": "TYPE",
+        "value": "General.Strong.Dedicated.Rifleman"
+      },
+      {
+        "key": "DESC",
+        "value": "You are able to move and fight more effectively in darkness."
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.106"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "sidewinder/doghouse_rules/sidewinder_recoiled_rpg/sr_feats.lst",
+    "sha256": "4061faefcf1b83e6c7b0e4c1321d8b6d74153251ad1c674ddccfb681ae6f910c",
+    "line": 60,
+    "record_key": "CATEGORY=FEAT|Blind-Fight.MOD"
+  },
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

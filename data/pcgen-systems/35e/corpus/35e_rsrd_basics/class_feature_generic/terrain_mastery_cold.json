@@ -1,0 +1,76 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:42:38Z",
+  "data": {
+    "key": "Terrain Mastery ~ Cold",
+    "name": "Cold Planar",
+    "description": "+%1 insight bonus on attack and damage rolls against outsiders and elementals with the cold subtype",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Terrain Mastery ~ Cold"
+      },
+      {
+        "key": "OUTPUTNAME",
+        "value": "Cold Planar Mastery"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "ClassFeatures.Horizon WalkerClassFeatures.Planar.SpecialQuality"
+      },
+      {
+        "key": "VISIBLE",
+        "value": "YES"
+      },
+      {
+        "key": "DEFINE",
+        "value": "ColdPlanarTerrainMasteryBonus|0"
+      },
+      {
+        "key": "DESC",
+        "value": "+%1 insight bonus on attack and damage rolls against outsiders and elementals with the cold subtype|ColdPlanarTerrainMasteryBonus"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Resistance To Cold"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|ColdPlanarTerrainMasteryBonus|1"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|ColdResistanceBonus|20"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "PrestigeClasses"
+      },
+      {
+        "key": "BENEFIT",
+        "value": "This kind of planar terrain mastery provides you with resistance to cold 20. You gain a +1 insight bonus on attack and damage rolls against outsiders and elementals with the cold subtype."
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/wizards_of_the_coast/rsrd/basics/rsrd_abilities_class.lst",
+    "sha256": "ca0bef1fcc6708cfcef9840bf114c26eae5b37fb0d5bf5c81e6b4e1cb7b31677",
+    "line": 791,
+    "record_key": "Terrain Mastery ~ Cold"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

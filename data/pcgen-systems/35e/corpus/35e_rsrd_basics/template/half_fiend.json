@@ -1,0 +1,176 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:42:35Z",
+  "data": {
+    "key": "Half Fiend",
+    "name": "Half Fiend",
+    "raw_tokens": [
+      {
+        "key": "OUTPUTNAME",
+        "value": "Half-Fiend"
+      },
+      {
+        "key": "DR",
+        "value": "5/Magic"
+      },
+      {
+        "key": "LEVELADJUSTMENT",
+        "value": "4"
+      },
+      {
+        "key": "TEMPLATE",
+        "value": "CHOOSE:Bite ~ Claw (Fine)|Bite ~ Claw (Diminutive)|Bite ~ Claw (Tiny)|Bite ~ Claw (Small)|Bite ~ Claw (Medium)|Bite ~ Claw (Large)|Bite ~ Claw (Huge)|Bite ~ Claw (Gargantuan)|Bite ~ Claw (Colossal)"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "MonstersG-H"
+      },
+      {
+        "key": "DEFINE",
+        "value": "HalfFiendSR|0"
+      },
+      {
+        "key": "PREALIGN",
+        "value": "LE,NE,CE"
+      },
+      {
+        "key": "BONUS",
+        "value": "COMBAT|AC|1|TYPE=NaturalArmor.STACK"
+      },
+      {
+        "key": "BONUS",
+        "value": "DR|Magic|5|PRELEVEL:MIN=12"
+      },
+      {
+        "key": "BONUS",
+        "value": "MISC|CR|1"
+      },
+      {
+        "key": "BONUS",
+        "value": "MISC|CR|1|PRELEVEL:MIN=5"
+      },
+      {
+        "key": "BONUS",
+        "value": "MISC|CR|1|PRELEVEL:MIN=11"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|STR|4"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|DEX|4"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|CON|2"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|INT|4"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|CHA|2"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|AcidResistanceBonus,ColdResistanceBonus,ElectricityResistanceBonus,FireResistanceBonus|10"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|HalfFiendSR|TL+10"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|SmiteGood|1"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|SmiteGoodDamage|min(TL,20)"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|DarkvisionRange|60|TYPE=Base"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Bat Wings|Immunity To Poison|Natural Magic Weapons|Resistance To Acid|Resistance To Cold|Resistance To Electricity|Resistance To Fire|Smite Good"
+      },
+      {
+        "key": "MOVECLONE",
+        "value": "Walk,Fly,*1"
+      },
+      {
+        "key": "SR",
+        "value": "HalfFiendSR"
+      },
+      {
+        "key": "RACETYPE",
+        "value": "Outsider"
+      },
+      {
+        "key": "SPELLS",
+        "value": "Innate|TIMES=1|CASTERLEVEL=TL|Blasphemy,17+CHA|PRELEVEL:MIN=11|PRESTAT:1,INT=8,WIS=8"
+      },
+      {
+        "key": "SPELLS",
+        "value": "Innate|TIMES=1|CASTERLEVEL=TL|Unhallow,15+CHA|PRELEVEL:MIN=13|PRESTAT:1,INT=8,WIS=8"
+      },
+      {
+        "key": "SPELLS",
+        "value": "Innate|TIMES=1|CASTERLEVEL=TL|Horrid Wilting,18+CHA|PRELEVEL:MIN=15|PRESTAT:1,INT=8,WIS=8"
+      },
+      {
+        "key": "SPELLS",
+        "value": "Innate|TIMES=1|CASTERLEVEL=TL|Summon Monster IX,14+CHA|PRELEVEL:MIN=17|PRESTAT:1,INT=8,WIS=8"
+      },
+      {
+        "key": "SPELLS",
+        "value": "Innate|TIMES=1|CASTERLEVEL=TL|Destruction,17+CHA|PRELEVEL:MIN=19|PRESTAT:1,INT=8,WIS=8"
+      },
+      {
+        "key": "SPELLS",
+        "value": "Innate|TIMES=1|CASTERLEVEL=TL|Desecrate,12+CHA|PRELEVEL:MIN=3|PRESTAT:1,INT=8,WIS=8"
+      },
+      {
+        "key": "SPELLS",
+        "value": "Innate|TIMES=1|CASTERLEVEL=TL|Unholy Blight,14+CHA|PRELEVEL:MIN=5|PRESTAT:1,INT=8,WIS=8"
+      },
+      {
+        "key": "SPELLS",
+        "value": "Innate|TIMES=1|CASTERLEVEL=TL|Contagion,13+CHA|PRELEVEL:MIN=9|PRESTAT:1,INT=8,WIS=8"
+      },
+      {
+        "key": "SPELLS",
+        "value": "Innate|TIMES=3|CASTERLEVEL=TL|Unholy Aura,18+CHA|PRELEVEL:MIN=13|PRESTAT:1,INT=8,WIS=8"
+      },
+      {
+        "key": "SPELLS",
+        "value": "Innate|TIMES=3|CASTERLEVEL=TL|Poison,14+CHA|PRELEVEL:MIN=7|PRESTAT:1,INT=8,WIS=8"
+      },
+      {
+        "key": "SPELLS",
+        "value": "Innate|TIMES=3|CASTERLEVEL=TL|Darkness,12+CHA|PRESTAT:1,INT=8,WIS=8"
+      }
+    ],
+    "description": null
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/wizards_of_the_coast/rsrd/basics/rsrd_templates.lst",
+    "sha256": "cc1c98691a7c4b7823d274f1d39bedfb9cf1a330be543c02c8d0c4a9d1269f1a",
+    "line": 689,
+    "record_key": "Half Fiend"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:simple_filename_kind_ingest"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

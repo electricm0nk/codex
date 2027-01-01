@@ -1,0 +1,80 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:20:17Z",
+  "data": {
+    "key": "Crumble",
+    "name": "Crumble",
+    "description": "Many objects or one large structure crumble to dust.",
+    "raw_tokens": [
+      {
+        "key": "TYPE",
+        "value": "Arcane"
+      },
+      {
+        "key": "CLASSES",
+        "value": "Sorcerer,Wizard=9"
+      },
+      {
+        "key": "SCHOOL",
+        "value": "Evocation"
+      },
+      {
+        "key": "COMPS",
+        "value": "V, S, M(C)"
+      },
+      {
+        "key": "CASTTIME",
+        "value": "1 standard action"
+      },
+      {
+        "key": "RANGE",
+        "value": "Medium"
+      },
+      {
+        "key": "TARGETAREA",
+        "value": "Nonliving mater within a 30 ft. radius, or a single construction of nonliving matter, up to (CASTERLEVEL*1000) cubic feet in volume"
+      },
+      {
+        "key": "DURATION",
+        "value": "Instantaneous"
+      },
+      {
+        "key": "SAVEINFO",
+        "value": "Fortitude partial (object)"
+      },
+      {
+        "key": "SPELLRES",
+        "value": "Yes (object)"
+      },
+      {
+        "key": "COST",
+        "value": "1000"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.15"
+      },
+      {
+        "key": "DESC",
+        "value": "Many objects or one large structure crumble to dust."
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/12_to_midnight/50_new_ways_to_blow_things_up/50newwaystoblowthingsup_spells.lst",
+    "sha256": "41ec667573d75f5ee2caeeb493a1b116645319b4bce65eb6611ee15c9282a2c4",
+    "line": 17,
+    "record_key": "Crumble"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

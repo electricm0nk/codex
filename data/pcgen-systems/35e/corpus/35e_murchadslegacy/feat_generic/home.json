@@ -1,0 +1,80 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:27:19Z",
+  "data": {
+    "key": "Home",
+    "name": "Home",
+    "description": "You are from Provincia Minutia, the conquered Halfling province.",
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "FEAT"
+      },
+      {
+        "key": "TYPE",
+        "value": "Cultural"
+      },
+      {
+        "key": "!PREABILITY",
+        "value": "1,CATEGORY=FEAT,TYPE.Cultural"
+      },
+      {
+        "key": "PREPCLEVEL",
+        "value": "MAX=1"
+      },
+      {
+        "key": "PRETEXT",
+        "value": "May not follow cult god or Elemental Lords."
+      },
+      {
+        "key": "SAB",
+        "value": "+2 culture bonus to save against any poison"
+      },
+      {
+        "key": "DESC",
+        "value": "You are from Provincia Minutia, the conquered Halfling province."
+      },
+      {
+        "key": "AUTO",
+        "value": "LANG|Remarian"
+      },
+      {
+        "key": "BONUS",
+        "value": "ABILITYPOOL|Home Language|1"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|Fortitude|1|TYPE=Culture"
+      },
+      {
+        "key": "BONUS",
+        "value": "SKILL|Craft (Alchemy),Hide|2"
+      },
+      {
+        "key": "CSKILL",
+        "value": "Knowledge (Local/Home)"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.17"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/parents_basement_games/murchads_legacy/murchadslegacy_feats.lst",
+    "sha256": "724e9a29f49936b38baaba2879d1feb7d0a51dd6409c069c0ee80b9016ee4db1",
+    "line": 34,
+    "record_key": "Home"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

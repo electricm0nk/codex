@@ -1,0 +1,60 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:22:14Z",
+  "data": {
+    "key": "The Path of Darkness ~ Tenebrium's Coin",
+    "name": "Path of Darkness / Tenebrium's Coin",
+    "description": "Your powers bring you a steady income. You gain 1%% of your base cash allowance for your current level in common goods or services, albeit not direct cash, every month. Magic applied to acquiring wealth has major impacts on some campaigns, so be warned.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "The Path of Darkness ~ Tenebrium's Coin"
+      },
+      {
+        "key": "SORTKEY",
+        "value": "Witchcraft_4v"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Paths.WitchcraftOutput.WitchcraftAdvancedAbilities"
+      },
+      {
+        "key": "PREABILITY",
+        "value": "2,CATEGORY=Special Ability,Witchcraft"
+      },
+      {
+        "key": "DESC",
+        "value": "Your powers bring you a steady income. You gain 1%% of your base cash allowance for your current level in common goods or services, albeit not direct cash, every month. Magic applied to acquiring wealth has major impacts on some campaigns, so be warned."
+      },
+      {
+        "key": "COST",
+        "value": "6"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.118"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/distant_horizons_games/eclipse_d20_classless/eclipse_abilities_paths.lst",
+    "sha256": "3f67f3883b6c75ba41ab60f4619ac522fd536197d3783e68a97c1a082beb50d5",
+    "line": 677,
+    "record_key": "The Path of Darkness ~ Tenebrium's Coin"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

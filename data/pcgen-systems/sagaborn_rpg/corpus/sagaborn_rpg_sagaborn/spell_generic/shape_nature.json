@@ -1,0 +1,60 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T18:13:41Z",
+  "data": {
+    "key": "Shape Nature",
+    "name": "Shape Nature",
+    "description": "A spellcaster casts a spell which allows them to communicate to a natural object, such as a tree, stone, or ore. The caster may then ask the item to form to a desired item. The object can not destroy itself, nor can it change size.  This spell was learned from the elves, and was used often when building elven living spaces.",
+    "raw_tokens": [
+      {
+        "key": "CLASSES",
+        "value": "Mana=7"
+      },
+      {
+        "key": "CASTTIME",
+        "value": "5 rounds"
+      },
+      {
+        "key": "RANGE",
+        "value": "60'"
+      },
+      {
+        "key": "TARGETAREA",
+        "value": "One raw item"
+      },
+      {
+        "key": "DURATION",
+        "value": "Permanent"
+      },
+      {
+        "key": "SAVEINFO",
+        "value": "None; see text"
+      },
+      {
+        "key": "DESC",
+        "value": "A spellcaster casts a spell which allows them to communicate to a natural object, such as a tree, stone, or ore. The caster may then ask the item to form to a desired item. The object can not destroy itself, nor can it change size.  This spell was learned from the elves, and was used often when building elven living spaces."
+      },
+      {
+        "key": "FACT",
+        "value": "MANA|7"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "sagaborn_rpg/lone_wanderer_entertainment/campaign/srs_spells.lst",
+    "sha256": "930a4475adeca2e0da1245f1cb5f70b29a74ae6e76149e08134a73feff9f1a39",
+    "line": 173,
+    "record_key": "Shape Nature"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

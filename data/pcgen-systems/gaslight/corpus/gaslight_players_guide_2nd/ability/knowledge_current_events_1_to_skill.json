@@ -1,0 +1,56 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T18:11:23Z",
+  "data": {
+    "key": "Knowledge (Current Events - +1 to skill)",
+    "name": "Knowledge (Current Events - +1 to skill)",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "Starting Occupation"
+      },
+      {
+        "key": "TYPE",
+        "value": "Occupation_Skill.Academic_Skills.Bohemian_Skills.Bureaucrat_Skills.Circus_Performer_Skills.Dilettante_Skills.Drifter_Skills.Escape_Artist_Skills.Gentry_Skills.Heir_Skills.Politician_Skills.Student_Skills.World_Traveller_Skills"
+      },
+      {
+        "key": "VISIBLE",
+        "value": "DISPLAY"
+      },
+      {
+        "key": "!PREABILITY",
+        "value": "1,CATEGORY=Starting Occupation,Knowledge (Current Events - class skill)"
+      },
+      {
+        "key": "PRECSKILL",
+        "value": "1,Knowledge (Current Events)"
+      },
+      {
+        "key": "BONUS",
+        "value": "SKILL|Knowledge (Current Events)|1|TYPE=Competance"
+      },
+      {
+        "key": "CSKILL",
+        "value": "Knowledge (Current Events)"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "gaslight/battlefield_press/gaslight/gaslight_players_guide_2nd/gaslight_abilities_occupations.lst",
+    "sha256": "02fe57c6d44b0274183981beecfe76488cc0cb5bb5a331683e740f1609ceba70",
+    "line": 126,
+    "record_key": "Knowledge (Current Events - +1 to skill)"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

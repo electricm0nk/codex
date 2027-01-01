@@ -1,0 +1,60 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:22:14Z",
+  "data": {
+    "key": "Warcraft Output",
+    "name": "Warcraft",
+    "description": "+%1 BASE Attack Bonus",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Warcraft Output"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "SpecialAttack"
+      },
+      {
+        "key": "DEFINE",
+        "value": "WarcraftBonus|0"
+      },
+      {
+        "key": "DESC",
+        "value": "+%1 BASE Attack Bonus|WarcraftBonus"
+      },
+      {
+        "key": "BONUS",
+        "value": "COMBAT|BASEAB|var(\"WarcraftBonus\")|TYPE=Base.REPLACE"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|WarcraftBonus|count(\"ABILITIES\",\"CATEGORY=Special Ability\",\"KEY=Warcraft ~ Normal Progression\")"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.10"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/distant_horizons_games/eclipse_d20_classless/eclipse_abilities.lst",
+    "sha256": "21e88645f8d6f1ba5d17efb01ba03ddfb8704cd56abbc8052133373690a6652c",
+    "line": 19,
+    "record_key": "Warcraft Output"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

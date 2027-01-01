@@ -1,0 +1,60 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:59:53Z",
+  "data": {
+    "key": "Pirate",
+    "name": "Pirate",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "Starting Occupation"
+      },
+      {
+        "key": "TYPE",
+        "value": "Occupation"
+      },
+      {
+        "key": "VISIBLE",
+        "value": "DISPLAY"
+      },
+      {
+        "key": "BONUS",
+        "value": "ABILITYPOOL|Pirate Occupation Skills|1"
+      },
+      {
+        "key": "BONUS",
+        "value": "ABILITYPOOL|Pirate Feat|1"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|WealthBonus|2"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|Reputation|1"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.13"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "modern/rpg_objects/blood_and_space/prometheus_rising/bns_pr_abilities_occupation.lst",
+    "sha256": "9f090af501c02111efcab644044711ce9297bd66c056549b4af15572b7d08f1c",
+    "line": 10,
+    "record_key": "Pirate"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

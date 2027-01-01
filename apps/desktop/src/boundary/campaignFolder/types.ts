@@ -18,6 +18,8 @@ export interface CampaignFolderSnapshot {
   members: FolderMember[];
   createdAt: string;
   updatedAt: string;
+  /** Show the in-game date column in the Adventure Log list; off when absent (optional so the many snapshot literals outside this lane keep compiling). */
+  showAdventureLogDate?: boolean;
 }
 
 export interface OpenedCampaign {

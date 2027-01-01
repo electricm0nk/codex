@@ -1,0 +1,64 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-15T11:51:14Z",
+  "data": {
+    "key": "Mantis Zealot ~ Sneak Attack",
+    "name": "Sneak Attack",
+    "class": "Warpriest",
+    "description": "A mantis zealot can make a sneak attack. This ability functions as the rogue ability of the same name. If the zealot gets a sneak attack bonus from another source, the bonuses on damage stack.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Mantis Zealot ~ Sneak Attack"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Warpriest Class Features.MantisZealotClassFeatures.SpecialQuality.Supernatural"
+      },
+      {
+        "key": "DEFINE",
+        "value": "MantisZealotSneakAttackLVL|0"
+      },
+      {
+        "key": "DESC",
+        "value": "A mantis zealot can make a sneak attack. This ability functions as the rogue ability of the same name. If the zealot gets a sneak attack bonus from another source, the bonuses on damage stack."
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Sneak Attack"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|MantisZealotSneakAttackLVL|WarpriestLVL"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|SneakAttackDice|MantisZealotSneakAttackLVL/4"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.25"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/advanced_class_origins/aco_abilities_class.lst",
+    "sha256": "774655ff930b470196459b838950bf0e7ec0a32ba615056e9608d2a13abd3f5a",
+    "line": 416,
+    "record_key": "Mantis Zealot ~ Sneak Attack"
+  },
+  "wiring_class": "derived",
+  "wiring_class_signals": [
+    "derived:bonus"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

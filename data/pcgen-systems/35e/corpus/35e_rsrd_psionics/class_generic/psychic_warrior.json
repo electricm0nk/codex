@@ -1,0 +1,462 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:30:22Z",
+  "data": {
+    "key": "Psychic Warrior",
+    "name": "Psychic Warrior",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "HD",
+        "value": "8"
+      },
+      {
+        "key": "TYPE",
+        "value": "Base.Psionic.PC"
+      },
+      {
+        "key": "MAXLEVEL",
+        "value": "20"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "PsionicClasses"
+      },
+      {
+        "key": "BONUS",
+        "value": "COMBAT|BASEAB|classlevel(\"APPLIEDAS=NONEPIC\")*3/4|TYPE=Base.REPLACE|PREVAREQ:UseFractionalBAB,0"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|BASE.Fortitude|classlevel(\"APPLIEDAS=NONEPIC\")/2+2"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|BASE.Reflex,BASE.Will|classlevel(\"APPLIEDAS=NONEPIC\")/3"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|ClassBABModerate|classlevel(\"APPLIEDAS=NONEPIC\")|PREVAREQ:UseFractionalBAB,1"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|PsiCrystalLVL|CL|PREABILITY:1,CATEGORY=FEAT,Psicrystal Affinity"
+      },
+      {
+        "key": "FACT",
+        "value": "ClassType|PC"
+      },
+      {
+        "key": "FACT",
+        "value": "SpellType|Psionic"
+      }
+    ],
+    "class_lines": [
+      {
+        "line": 74,
+        "head": "CLASS:Psychic Warrior",
+        "raw_tokens": [
+          {
+            "key": "STARTSKILLPTS",
+            "value": "2"
+          },
+          {
+            "key": "CSKILL",
+            "value": "Autohypnosis|Climb|Concentration|TYPE=Craft|Jump|Knowledge (Psionics)|TYPE=Profession|Ride|Search|Swim"
+          }
+        ]
+      },
+      {
+        "line": 76,
+        "head": "CLASS:Psychic Warrior",
+        "raw_tokens": [
+          {
+            "key": "SPELLSTAT",
+            "value": "WIS"
+          },
+          {
+            "key": "MEMORIZE",
+            "value": "NO"
+          },
+          {
+            "key": "BONUS",
+            "value": "CASTERLEVEL|Psychic Warrior|CL"
+          }
+        ]
+      },
+      {
+        "line": 78,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Internal|AUTOMATIC|TYPE=ArmorProfHeavy|TYPE=ShieldProf|TYPE=WeaponProfMartial"
+          }
+        ]
+      },
+      {
+        "line": 80,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "VAR|PsychicWarriorML|CL"
+          },
+          {
+            "key": "BONUS",
+            "value": "VAR|PsychicWarriorML|var(\"BL=Psychic Warrior\")"
+          },
+          {
+            "key": "DEFINE",
+            "value": "PsychicWarriorML|0"
+          },
+          {
+            "key": "TEMPLATE",
+            "value": "Psionic"
+          }
+        ]
+      },
+      {
+        "line": 81,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "VAR|BasePowerPoints|0"
+          },
+          {
+            "key": "BONUS",
+            "value": "VAR|BasePowerPoints|1|PREVARGTEQ:PsychicWarriorML,2"
+          },
+          {
+            "key": "BONUS",
+            "value": "VAR|BasePowerPoints|2|PREVARGTEQ:PsychicWarriorML,3"
+          },
+          {
+            "key": "BONUS",
+            "value": "VAR|BasePowerPoints|2|PREVARGTEQ:PsychicWarriorML,4"
+          }
+        ]
+      },
+      {
+        "line": 82,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "VAR|BasePowerPoints|2|PREVARGTEQ:PsychicWarriorML,5"
+          },
+          {
+            "key": "BONUS",
+            "value": "VAR|BasePowerPoints|4|PREVARGTEQ:PsychicWarriorML,6"
+          },
+          {
+            "key": "BONUS",
+            "value": "VAR|BasePowerPoints|4|PREVARGTEQ:PsychicWarriorML,7"
+          },
+          {
+            "key": "BONUS",
+            "value": "VAR|BasePowerPoints|4|PREVARGTEQ:PsychicWarriorML,8"
+          }
+        ]
+      },
+      {
+        "line": 83,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "VAR|BasePowerPoints|4|PREVARGTEQ:PsychicWarriorML,9"
+          },
+          {
+            "key": "BONUS",
+            "value": "VAR|BasePowerPoints|4|PREVARGTEQ:PsychicWarriorML,10"
+          },
+          {
+            "key": "BONUS",
+            "value": "VAR|BasePowerPoints|8|PREVARGTEQ:PsychicWarriorML,11"
+          },
+          {
+            "key": "BONUS",
+            "value": "VAR|BasePowerPoints|8|PREVARGTEQ:PsychicWarriorML,12"
+          }
+        ]
+      },
+      {
+        "line": 84,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "VAR|BasePowerPoints|8|PREVARGTEQ:PsychicWarriorML,13"
+          },
+          {
+            "key": "BONUS",
+            "value": "VAR|BasePowerPoints|8|PREVARGTEQ:PsychicWarriorML,14"
+          },
+          {
+            "key": "BONUS",
+            "value": "VAR|BasePowerPoints|8|PREVARGTEQ:PsychicWarriorML,15"
+          },
+          {
+            "key": "BONUS",
+            "value": "VAR|BasePowerPoints|12|PREVARGTEQ:PsychicWarriorML,16"
+          }
+        ]
+      },
+      {
+        "line": 85,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "VAR|BasePowerPoints|12|PREVARGTEQ:PsychicWarriorML,17"
+          },
+          {
+            "key": "BONUS",
+            "value": "VAR|BasePowerPoints|12|PREVARGTEQ:PsychicWarriorML,18"
+          },
+          {
+            "key": "BONUS",
+            "value": "VAR|BasePowerPoints|12|PREVARGTEQ:PsychicWarriorML,19"
+          },
+          {
+            "key": "BONUS",
+            "value": "VAR|BasePowerPoints|12|PREVARGTEQ:PsychicWarriorML,20"
+          }
+        ]
+      },
+      {
+        "line": 86,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "VAR|BonusPowerPoints|(WIS*PsychicWarriorML)/2|TYPE=PsychicWarriorBonusPP"
+          }
+        ]
+      },
+      {
+        "line": 88,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "KNOWN",
+            "value": "0,1"
+          },
+          {
+            "key": "BONUS",
+            "value": "ABILITYPOOL|Psychic Warrior Feat|((CL+1)/3)+1"
+          }
+        ]
+      },
+      {
+        "line": 89,
+        "head": "2",
+        "raw_tokens": [
+          {
+            "key": "KNOWN",
+            "value": "0,2"
+          }
+        ]
+      },
+      {
+        "line": 90,
+        "head": "3",
+        "raw_tokens": [
+          {
+            "key": "KNOWN",
+            "value": "0,3"
+          }
+        ]
+      },
+      {
+        "line": 91,
+        "head": "4",
+        "raw_tokens": [
+          {
+            "key": "KNOWN",
+            "value": "0,3,1"
+          }
+        ]
+      },
+      {
+        "line": 92,
+        "head": "5",
+        "raw_tokens": [
+          {
+            "key": "KNOWN",
+            "value": "0,3,2"
+          }
+        ]
+      },
+      {
+        "line": 93,
+        "head": "6",
+        "raw_tokens": [
+          {
+            "key": "KNOWN",
+            "value": "0,3,3"
+          }
+        ]
+      },
+      {
+        "line": 94,
+        "head": "7",
+        "raw_tokens": [
+          {
+            "key": "KNOWN",
+            "value": "0,3,3,1"
+          }
+        ]
+      },
+      {
+        "line": 95,
+        "head": "8",
+        "raw_tokens": [
+          {
+            "key": "KNOWN",
+            "value": "0,3,3,2"
+          }
+        ]
+      },
+      {
+        "line": 96,
+        "head": "9",
+        "raw_tokens": [
+          {
+            "key": "KNOWN",
+            "value": "0,3,3,3"
+          }
+        ]
+      },
+      {
+        "line": 97,
+        "head": "10",
+        "raw_tokens": [
+          {
+            "key": "KNOWN",
+            "value": "0,3,3,3,1"
+          }
+        ]
+      },
+      {
+        "line": 98,
+        "head": "11",
+        "raw_tokens": [
+          {
+            "key": "KNOWN",
+            "value": "0,3,3,3,2"
+          }
+        ]
+      },
+      {
+        "line": 99,
+        "head": "12",
+        "raw_tokens": [
+          {
+            "key": "KNOWN",
+            "value": "0,3,3,3,3"
+          }
+        ]
+      },
+      {
+        "line": 100,
+        "head": "13",
+        "raw_tokens": [
+          {
+            "key": "KNOWN",
+            "value": "0,3,3,3,3,1"
+          }
+        ]
+      },
+      {
+        "line": 101,
+        "head": "14",
+        "raw_tokens": [
+          {
+            "key": "KNOWN",
+            "value": "0,3,3,3,3,2"
+          }
+        ]
+      },
+      {
+        "line": 102,
+        "head": "15",
+        "raw_tokens": [
+          {
+            "key": "KNOWN",
+            "value": "0,3,3,3,3,3"
+          }
+        ]
+      },
+      {
+        "line": 103,
+        "head": "16",
+        "raw_tokens": [
+          {
+            "key": "KNOWN",
+            "value": "0,3,3,3,3,3,1"
+          }
+        ]
+      },
+      {
+        "line": 104,
+        "head": "17",
+        "raw_tokens": [
+          {
+            "key": "KNOWN",
+            "value": "0,3,3,3,3,3,2"
+          }
+        ]
+      },
+      {
+        "line": 105,
+        "head": "18",
+        "raw_tokens": [
+          {
+            "key": "KNOWN",
+            "value": "0,3,3,3,3,3,3"
+          }
+        ]
+      },
+      {
+        "line": 106,
+        "head": "19",
+        "raw_tokens": [
+          {
+            "key": "KNOWN",
+            "value": "0,3,3,3,3,3,4"
+          }
+        ]
+      },
+      {
+        "line": 107,
+        "head": "20",
+        "raw_tokens": [
+          {
+            "key": "KNOWN",
+            "value": "0,3,3,3,3,3,5"
+          }
+        ]
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/wizards_of_the_coast/rsrd/psionics/rsrd_classes.lst",
+    "sha256": "7da6d09a20227d1d2e340e81b60351f41346d2b10a43e3ae03fccd2f8f1dd083",
+    "line": 72,
+    "record_key": "Psychic Warrior"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

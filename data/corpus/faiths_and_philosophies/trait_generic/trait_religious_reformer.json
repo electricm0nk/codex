@@ -1,0 +1,52 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T01:07:14Z",
+  "data": {
+    "key": "Trait ~ Religious Reformer",
+    "name": "Religious Reformer",
+    "description": "You gain a +2 trait bonus on Knowledge (religion) checks that pertain to your own religion or spiritual practice, and you gain a +2 trait bonus on saving throws against spells cast by others who worship your god or adhere to your philosophy.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Trait ~ Religious Reformer"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Trait.BasicTrait.FaithTrait"
+      },
+      {
+        "key": "PREMULT",
+        "value": "1,[PREVAREQ:BypassTraitRestriction,1],[!PREABILITY:1,CATEGORY=Special Ability,TYPE.FaithTrait],[PREABILITY:1,CATEGORY=Special Ability,Trait ~ Religious Reformer]"
+      },
+      {
+        "key": "DESC",
+        "value": "You gain a +2 trait bonus on Knowledge (religion) checks that pertain to your own religion or spiritual practice, and you gain a +2 trait bonus on saving throws against spells cast by others who worship your god or adhere to your philosophy."
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.33"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/faiths_and_philosophies/fap_abilities.lst",
+    "sha256": "1ac61601dc753354aa5cad06f38baeba3437024b98d0629c36ac17fcd4011850",
+    "line": 34,
+    "record_key": "Trait ~ Religious Reformer"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

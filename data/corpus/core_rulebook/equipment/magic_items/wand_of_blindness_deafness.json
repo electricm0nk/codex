@@ -5,7 +5,7 @@
     "cost_gp": 4500.0,
     "description": "You call upon the powers of unlife to render the subject blinded or deafened, as you choose.",
     "key": "Wand of Blindness/Deafness",
-    "name": "Wand",
+    "name": "Wand of Blindness/Deafness",
     "raw_bonus_chains": [],
     "raw_tokens": [
       {

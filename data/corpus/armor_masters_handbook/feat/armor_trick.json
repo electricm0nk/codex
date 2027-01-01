@@ -1,0 +1,28 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-23T16:39:31Z",
+  "data": {
+    "key": "Armor Trick",
+    "category": "Combat",
+    "name": "Armor Trick",
+    "description": "Choose one armor trick option (light, medium, heavy, or shield). You can perform armor tricks in combat when wearing the appropriate armor option. You can use any armor tricks related to the chosen armor option if you meet the trick's prerequisites and are proficient with any armor that you use as part of the trick. [Special] You can gain Armor Trick multiple times. Each time you take the feat, it applies to a new armor trick option.",
+    "prerequisites": [
+      "PRETOTALAB:1"
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/armor_masters_handbook/amh_feats.lst",
+    "sha256": "059276051c6d9bd195147d96710e0c4a8a10cff3aa0c096b7f05e27609fad817",
+    "line": 9,
+    "record_key": "Armor Trick"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

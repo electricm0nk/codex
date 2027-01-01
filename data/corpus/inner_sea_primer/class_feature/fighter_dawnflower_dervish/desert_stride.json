@@ -1,0 +1,48 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T06:47:31Z",
+  "data": {
+    "key": "Fighter Dawnflower Dervish ~ Desert Stride",
+    "name": "Desert Stride",
+    "class": "Fighter",
+    "description": "You can move through 10 feet of difficult terrain each round as if it were normal terrain. This benefit stacks with the benefits provided by the Acrobatic Steps and Nimble Moves feats.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Fighter Dawnflower Dervish ~ Desert Stride"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "SpecialQuality.Extraordinary.FighterArmorTraining2"
+      },
+      {
+        "key": "DESC",
+        "value": "You can move through 10 feet of difficult terrain each round as if it were normal terrain. This benefit stacks with the benefits provided by the Acrobatic Steps and Nimble Moves feats."
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.25"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/inner_sea_primer/isp_abilities_class.lst",
+    "sha256": "d840269a0cd0095b9236107379233d0cbdb88862dd9d0229e80768f9a77a2e83",
+    "line": 22,
+    "record_key": "Fighter Dawnflower Dervish ~ Desert Stride"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

@@ -1,0 +1,76 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:23:07Z",
+  "data": {
+    "key": "Arboreal Archer",
+    "name": "Arboreal Archer",
+    "description": "On your command, the tree pulls back its branches and fires a volley of acorns, branches, or other debris at any target that you designate",
+    "raw_tokens": [
+      {
+        "key": "TYPE",
+        "value": "Divine"
+      },
+      {
+        "key": "CLASSES",
+        "value": "Druid,Ranger=2"
+      },
+      {
+        "key": "SCHOOL",
+        "value": "Transmutation"
+      },
+      {
+        "key": "COMPS",
+        "value": "V, S, DF"
+      },
+      {
+        "key": "CASTTIME",
+        "value": "1 action"
+      },
+      {
+        "key": "RANGE",
+        "value": "Medium"
+      },
+      {
+        "key": "TARGETAREA",
+        "value": "One living tree or shrub (see below)"
+      },
+      {
+        "key": "DURATION",
+        "value": "Concentration, up to (CASTERLEVEL) minutes [D]"
+      },
+      {
+        "key": "SAVEINFO",
+        "value": "None"
+      },
+      {
+        "key": "SPELLRES",
+        "value": "No"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.87"
+      },
+      {
+        "key": "DESC",
+        "value": "On your command, the tree pulls back its branches and fires a volley of acorns, branches, or other debris at any target that you designate"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/dragonwing_games/bastion_press/into_the_green/35e/intothegreen_35e_spells.lst",
+    "sha256": "bf725a05cc3cb79a0b37e5884abaf2d027c7fd036d499ad62bf70b9cf100fbc7",
+    "line": 9,
+    "record_key": "Arboreal Archer"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

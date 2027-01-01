@@ -1,0 +1,48 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:21:11Z",
+  "data": {
+    "key": "Honorable Spell",
+    "name": "Honorable Spell",
+    "description": "You are able to imbue your spells with honor.",
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "FEAT"
+      },
+      {
+        "key": "TYPE",
+        "value": "Metamagic"
+      },
+      {
+        "key": "PREALIGN",
+        "value": "LG,LN,LE"
+      },
+      {
+        "key": "DESC",
+        "value": "You are able to imbue your spells with honor."
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.28"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/alea_publishing_group/honor_and_corruption/honorcorruption_feats.lst",
+    "sha256": "8927132dfe51f251963f5ab73784508f68b9a4c899668a9e9b4dac0022ce0d83",
+    "line": 15,
+    "record_key": "Honorable Spell"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

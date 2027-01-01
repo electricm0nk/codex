@@ -1,0 +1,51 @@
+{
+  "codex_generated_name": false,
+  "completeness": "full",
+  "data": {
+    "category": "General",
+    "cost_gp": 15.0,
+    "description": "The arrowhead of this arrow is coated with potent substances that react to blood and sweat, releasing strong aromas that most predators recognize as tasty injured prey and other creatures perceive as merely unpleasant. Any creature with the scent ability gains a +2 bonus on attack and damage rolls made against a target marked with a pheromone arrow. This effect lasts for 1 hour or until the target spends 1 minute washing.",
+    "key": "Pheromone Arrow",
+    "name": "Pheromone Arrow",
+    "raw_bonus_chains": [],
+    "raw_tokens": [
+      {
+        "key": "TYPE",
+        "value": "Arrow.Resizable.Ammunition.Magic"
+      },
+      {
+        "key": "COST",
+        "value": "15"
+      },
+      {
+        "key": "WT",
+        "value": "0.15"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.22"
+      },
+      {
+        "key": "SPROP",
+        "value": "The arrowhead of this arrow is coated with potent substances that react to blood and sweat, releasing strong aromas that most predators recognize as tasty injured prey and other creatures perceive as merely unpleasant. Any creature with the scent ability gains a +2 bonus on attack and damage rolls made against a target marked with a pheromone arrow. This effect lasts for 1 hour or until the target spends 1 minute washing."
+      }
+    ],
+    "weight_lbs": 0.15
+  },
+  "ingested_at": "2026-12-24T03:03:29Z",
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "population": "in_scope",
+  "source": {
+    "kind": "lst_token",
+    "line": 9,
+    "path": "pathfinder/paizo/player_companion/elves_of_golarion/eog_equip.lst",
+    "record_key": "Pheromone Arrow",
+    "sha256": "6c38ab16c1ec9188f3d0e71aefb58264d0fc4a7f5153a962855ee6f65a67ba08"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:literal_magnitudes_only"
+  ]
+}

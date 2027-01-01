@@ -1,0 +1,60 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:22:14Z",
+  "data": {
+    "key": "Metamagic ~ Compact",
+    "name": "Metamagic / Compact",
+    "description": "You have learned to reduce the level of spells by adding special requirements and components to their casting. (6 CP). In general, no matter how many conditions are added, spells cannot have their base level reduced by more than 3. Another 3 levels' worth of conditions can be used to compensate for other metamagics, however. Unfortunately, what conditions may be applied to any given spell or in any given world must be left to the discretion of the Game Master. The following list should cover most possibilities. &nl; (-1 SL) Taking 10 times the usual casting time. Assume that this modifier has already been applied to any spell with a casting time of one minute or more. Using the Easy/Temporal metamagic on such a spell requires buying off this bonus first. &nl; (-1 SL) Using expensive components or foci. Spells that already require such things have this modifier applied already. &nl; (-1 SL) Calling on a friendly extraplanar patron with powers similar to the spell (and owing them a minor favor). Most major divine magic already includes this modifier. &nl; (-1 SL) Spending 10-200 XP. Spells which already cost XP already include this modifier. &nl; (-1 SL) Taking 1d4 points of attribute damage from the casting. &nl; (-1 SL) Taking 1d6 damage per level of the spell in casting it (use the base level of the spell). &nl; (-1 SL) Becoming exhausted when you cast it. &nl; (-1 SL) Drastically reducing the range, duration, and/or area of effect.  &nl; (-1 SL) Working at an appropriate time or place of power for the type of magic you're invoking.! (-2 SL) Taking days or weeks to cast. This supersedes the -1 SL time modifier. Only -1 SL for spells which normally take a minute or more to cast. &nl; (-2 SL) Using outrageously elaborate or expensive spell components, such as a large temple. This supersedes expensive components, above. &nl; (-2 SL) Spending 201-1000 XP. See above. &nl; (-2 SL) Undertaking a quest for an extraplanar patron with similar powers in exchange for their help (only -1 level for divine spellcasters). &nl; (-3 SL) Spending 1001-5000 XP. See above. &nl; (-4 SL) Dying to cast it. (Raise Dead still works.) &nl; (-5 SL) Being crippled or horribly, and nearly irrevocably, cursed to cast it. &nl; (-6 SL) Dying irreversibly to cast it.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Metamagic ~ Compact"
+      },
+      {
+        "key": "SORTKEY",
+        "value": "Metamagic_1_Compact"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "EclipseAbilityOutput.Metamagical.Corruptable"
+      },
+      {
+        "key": "DESC",
+        "value": "You have learned to reduce the level of spells by adding special requirements and components to their casting."
+      },
+      {
+        "key": "DESC",
+        "value": "(6 CP). In general, no matter how many conditions are added, spells cannot have their base level reduced by more than 3. Another 3 levels' worth of conditions can be used to compensate for other metamagics, however. Unfortunately, what conditions may be applied to any given spell or in any given world must be left to the discretion of the Game Master. The following list should cover most possibilities. &nl; (-1 SL) Taking 10 times the usual casting time. Assume that this modifier has already been applied to any spell with a casting time of one minute or more. Using the Easy/Temporal metamagic on such a spell requires buying off this bonus first. &nl; (-1 SL) Using expensive components or foci. Spells that already require such things have this modifier applied already. &nl; (-1 SL) Calling on a friendly extraplanar patron with powers similar to the spell (and owing them a minor favor). Most major divine magic already includes this modifier. &nl; (-1 SL) Spending 10-200 XP. Spells which already cost XP already include this modifier. &nl; (-1 SL) Taking 1d4 points of attribute damage from the casting. &nl; (-1 SL) Taking 1d6 damage per level of the spell in casting it (use the base level of the spell). &nl; (-1 SL) Becoming exhausted when you cast it. &nl; (-1 SL) Drastically reducing the range, duration, and/or area of effect.  &nl; (-1 SL) Working at an appropriate time or place of power for the type of magic you're invoking.! (-2 SL) Taking days or weeks to cast. This supersedes the -1 SL time modifier. Only -1 SL for spells which normally take a minute or more to cast. &nl; (-2 SL) Using outrageously elaborate or expensive spell components, such as a large temple. This supersedes expensive components, above. &nl; (-2 SL) Spending 201-1000 XP. See above. &nl; (-2 SL) Undertaking a quest for an extraplanar patron with similar powers in exchange for their help (only -1 level for divine spellcasters). &nl; (-3 SL) Spending 1001-5000 XP. See above. &nl; (-4 SL) Dying to cast it. (Raise Dead still works.) &nl; (-5 SL) Being crippled or horribly, and nearly irrevocably, cursed to cast it. &nl; (-6 SL) Dying irreversibly to cast it."
+      },
+      {
+        "key": "COST",
+        "value": "6"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.57"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/distant_horizons_games/eclipse_d20_classless/eclipse_abilities_metamagic.lst",
+    "sha256": "8781b6cfb57834890f609cb39e3c135338aaf6845abd93e335acd35b23d80a17",
+    "line": 22,
+    "record_key": "Metamagic ~ Compact"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

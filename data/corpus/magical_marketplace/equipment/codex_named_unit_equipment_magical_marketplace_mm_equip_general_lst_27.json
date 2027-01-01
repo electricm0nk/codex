@@ -1,0 +1,32 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T03:03:29Z",
+  "data": {
+    "key": "Codex-Named Unit (equipment_magical_marketplace_mm_equip_general_lst_27)",
+    "category": "General",
+    "name": "Codex-Named Unit (equipment_magical_marketplace_mm_equip_general_lst_27)",
+    "cost_gp": 35000.0,
+    "weight_lbs": null,
+    "description": "Luckstone, neutral good, INT 10, WIS 16, CHA 14, EGO 10, Senses 120 ft, Language speech (common, halfling), good hope 1/day, +2 saves vs. emotion and fear effects"
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/magical_marketplace/mm_equip_general.lst",
+    "sha256": "4d51a5ffc84efb63564cb3f350312a955b655667ff463c1c7d52561b3f67d9ba",
+    "line": 27,
+    "record_key": "Codex-Named Unit (equipment_magical_marketplace_mm_equip_general_lst_27)"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:literal_magnitudes_only"
+  ],
+  "license": "PI-REDACTED",
+  "pi_field": "name",
+  "pi_marker": "redacted",
+  "codex_generated_name": true,
+  "rename": {
+    "reason": "name_pi_blocked",
+    "coordinate": "magical_marketplace:mm_equip_general.lst:27"
+  }
+}

@@ -1,0 +1,100 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T06:47:31Z",
+  "data": {
+    "key": "Wizard Archetype ~ Spirit Binder",
+    "name": "Spirit Binder",
+    "class": "Wizard Archetype",
+    "description": "While most wizards learn their arts through gradual study, spirit binders have made a sudden arcane breakthrough due to the traumatic experience of losing a loved one.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Wizard Archetype ~ Spirit Binder"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Archetype"
+      },
+      {
+        "key": "TYPE",
+        "value": "Archetype.WizardArchetype"
+      },
+      {
+        "key": "PRECLASS",
+        "value": "1,Wizard=1"
+      },
+      {
+        "key": "PREMULT",
+        "value": "1,[PREABILITY:1,CATEGORY=Archetype,Wizard Archetype ~ Spirit Binder],[!PREFACT:1,ABILITIES,Wizard_Archetype_ArcaneBond=True,Wizard_Archetype_ArcaneSchool=True,Wizard_Archetype_ScribeScroll=True,Wizard_Archetype_BonusFeats=True]"
+      },
+      {
+        "key": "DESC",
+        "value": "While most wizards learn their arts through gradual study, spirit binders have made a sudden arcane breakthrough due to the traumatic experience of losing a loved one."
+      },
+      {
+        "key": "ABILITY",
+        "value": "Wizard Class Feature|AUTOMATIC|Spirit Binder ~ Soulbound Familiar|PRECLASS:1,Wizard=1"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Wizard Class Feature|AUTOMATIC|Spirit Binder ~ Lost Talents|PRECLASS:1,Wizard=1"
+      },
+      {
+        "key": "COST",
+        "value": "0"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.9"
+      },
+      {
+        "key": "FACT",
+        "value": "Wizard_Archetype_ArcaneBond|true"
+      },
+      {
+        "key": "FACT",
+        "value": "Wizard_Archetype_ArcaneSchool|true"
+      },
+      {
+        "key": "FACT",
+        "value": "Wizard_Archetype_ScribeScroll|true"
+      },
+      {
+        "key": "FACT",
+        "value": "Wizard_Archetype_BonusFeats|true"
+      },
+      {
+        "key": "FACT",
+        "value": "Wizard_CF_BondedObject|true"
+      },
+      {
+        "key": "FACT",
+        "value": "Wizard_CF_NecromancyOppositionSchool|true"
+      },
+      {
+        "key": "FACT",
+        "value": "Wizard_CF_ScribeScroll|true"
+      },
+      {
+        "key": "FACT",
+        "value": "Wizard_CF_BonusFeats|true"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/familiar_folio/ff_abilities_class.lst",
+    "sha256": "2ca66fb2933ae4d8456a8b77cf7491593ab129ba4f661d94c47af640855b8ed3",
+    "line": 148,
+    "record_key": "Wizard Archetype ~ Spirit Binder"
+  },
+  "wiring_class": "computed",
+  "wiring_class_signals": [
+    "computed:pre_guard"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

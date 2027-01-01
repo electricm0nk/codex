@@ -1,0 +1,120 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:47:47Z",
+  "data": {
+    "key": "Zombie (Undead Squid (Giant))",
+    "name": "Zombie (Undead Squid (Giant))",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "SIZE",
+        "value": "H"
+      },
+      {
+        "key": "MOVE",
+        "value": "Swim,60"
+      },
+      {
+        "key": "REACH",
+        "value": "10"
+      },
+      {
+        "key": "VISION",
+        "value": "Low-Light Vision"
+      },
+      {
+        "key": "BONUS",
+        "value": "COMBAT|AC|6|TYPE=NaturalArmor"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|STR|18"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|DEX|7"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|INT|-9"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|WIS|1"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|CHA|-9"
+      },
+      {
+        "key": "NATURALATTACKS",
+        "value": "Tentacle,Weapon.Natural.Melee.Piercing.Slashing,*10,1d6|Bite,Weapon.Natural.Melee.Bludgeoning.Piercing.Slashing,1,2d8"
+      },
+      {
+        "key": "SAB",
+        "value": "Improved Grab(Ex)"
+      },
+      {
+        "key": "SAB",
+        "value": "Ink Cloud(Ex)"
+      },
+      {
+        "key": "SAB",
+        "value": "Jet 320'(Ex)"
+      },
+      {
+        "key": "SAB",
+        "value": "Constrict(Ex)"
+      },
+      {
+        "key": "SAB",
+        "value": "Undead(Su)"
+      },
+      {
+        "key": "DEFINESTAT",
+        "value": "NONSTAT|CON"
+      },
+      {
+        "key": "RACETYPE",
+        "value": "Undead"
+      },
+      {
+        "key": "TEMPLATE",
+        "value": "Undead"
+      },
+      {
+        "key": "HITDICEADVANCEMENT",
+        "value": "18,36"
+      },
+      {
+        "key": "CR",
+        "value": "10"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.126"
+      },
+      {
+        "key": "KIT",
+        "value": "1|CE"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "deadlands/pinnacle_entertainment/deadlands/horrors_o_the_weird_west/hotwwzombieanimals.lst",
+    "sha256": "7498f68ef11ce9d3cf296bb503a32cc269ab8fb587943c1f2cda5d7d0ae9e615",
+    "line": 55,
+    "record_key": "Zombie (Undead Squid (Giant))"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

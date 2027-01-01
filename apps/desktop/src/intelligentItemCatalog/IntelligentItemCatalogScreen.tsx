@@ -3,6 +3,7 @@ import type {
   IntelligentItemComponentDto,
   IntelligentItemMechanicDto,
 } from '../boundary/loadIntelligentItemCatalog';
+import { BOOK_ID_LABELS } from '../bookLabels';
 import { loadIntelligentItemCatalogRuntime } from './intelligentItemCatalogRuntime';
 
 const panel: CSSProperties = {
@@ -15,7 +16,8 @@ const MAX_RENDERED_ROWS = 200;
 
 /** Corpus book directory -> the name a player reads. */
 export const BOOK_LABELS: Record<string, string> = {
-  core_rulebook: 'Core Rulebook',
+  ...BOOK_ID_LABELS,
+  // The book's own title is the Mythic Adventures; this catalog lists its legendary items.
   mythic_adventures: 'Mythic Adventures (Legendary Item)',
 };
 

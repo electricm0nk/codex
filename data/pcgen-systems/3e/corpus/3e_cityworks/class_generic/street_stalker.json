@@ -1,0 +1,190 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:52:57Z",
+  "data": {
+    "key": "Street Stalker",
+    "name": "Street Stalker",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "HD",
+        "value": "10"
+      },
+      {
+        "key": "TYPE",
+        "value": "PC.Prestige"
+      },
+      {
+        "key": "MAXLEVEL",
+        "value": "10"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.30"
+      },
+      {
+        "key": "BONUS",
+        "value": "COMBAT|BASEAB|classlevel(\"APPLIEDAS=NONEPIC\")|TYPE=Base.REPLACE"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|BASE.Fortitude,BASE.Reflex|(classlevel(\"APPLIEDAS=NONEPIC\")/2)+2"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|BASE.Will|classlevel(\"APPLIEDAS=NONEPIC\")/3"
+      },
+      {
+        "key": "FACT",
+        "value": "Abb|StS"
+      }
+    ],
+    "class_lines": [
+      {
+        "line": 47,
+        "head": "CLASS:Street Stalker",
+        "raw_tokens": [
+          {
+            "key": "PREABILITY",
+            "value": "2,CATEGORY=FEAT,Blind-Fight,Power Attack"
+          },
+          {
+            "key": "PREMULT",
+            "value": "2,[PRESKILL:1,Hide=4,Sense Motive=4],[PRESKILL:1,Intimidate=8]"
+          },
+          {
+            "key": "PRETOTALAB",
+            "value": "5"
+          }
+        ]
+      },
+      {
+        "line": 49,
+        "head": "CLASS:Street Stalker",
+        "raw_tokens": [
+          {
+            "key": "STARTSKILLPTS",
+            "value": "8"
+          },
+          {
+            "key": "CSKILL",
+            "value": "Balance|Climb|Disable Device|Disguise|Escape Artist|Gather Information|Hide|Intimidate|Jump|Listen|Move Silently|Open Lock|Read Lips|Search|Sense Motive|Spot|Tumble|Use Rope"
+          }
+        ]
+      },
+      {
+        "line": 50,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|All Martial Weapon Proficiencies"
+          },
+          {
+            "key": "ABILITY",
+            "value": "FEAT|AUTOMATIC|Armor Proficiency (Light)|Shield Proficiency|Simple Weapon Proficiency"
+          },
+          {
+            "key": "AUTO",
+            "value": "WEAPONPROF|TYPE=Simple|TYPE=Martial"
+          }
+        ]
+      },
+      {
+        "line": 52,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "VAR|SneakAttackDice|(CL+1)/2"
+          },
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Sneak Attack"
+          }
+        ]
+      },
+      {
+        "line": 54,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "SAB",
+            "value": "Urban Predetor (Stealth)"
+          },
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Street Stalker in an urban setting"
+          }
+        ]
+      },
+      {
+        "line": 55,
+        "head": "2",
+        "raw_tokens": [
+          {
+            "key": "SAB",
+            "value": "Urban Predetor (Show of Strength)"
+          }
+        ]
+      },
+      {
+        "line": 56,
+        "head": "4",
+        "raw_tokens": [
+          {
+            "key": "SAB",
+            "value": "Urban Predetor (Stunt Attack)"
+          }
+        ]
+      },
+      {
+        "line": 57,
+        "head": "6",
+        "raw_tokens": [
+          {
+            "key": "SAB",
+            "value": "Urban Predetor (Urban Disguise)"
+          }
+        ]
+      },
+      {
+        "line": 58,
+        "head": "8",
+        "raw_tokens": [
+          {
+            "key": "SAB",
+            "value": "Urban Predetor (Target assessment)"
+          }
+        ]
+      },
+      {
+        "line": 59,
+        "head": "10",
+        "raw_tokens": [
+          {
+            "key": "SAB",
+            "value": "Urban Predetor (Sudden Strike)"
+          }
+        ]
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/fantasy_flight_games/legends_and_lairs/cityworks/cityworks_classes_prestige.lst",
+    "sha256": "54b05c42742e4ef28014263f370774043b0561752a565f3ca17168683a94410b",
+    "line": 45,
+    "record_key": "Street Stalker"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

@@ -1,0 +1,136 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T18:02:11Z",
+  "data": {
+    "key": "Big Cat",
+    "name": "Big Cat",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "FACT",
+        "value": "BaseSize|M"
+      },
+      {
+        "key": "SIZE",
+        "value": "M"
+      },
+      {
+        "key": "MOVE",
+        "value": "Walk,40,Climb,20"
+      },
+      {
+        "key": "FACE",
+        "value": "5,5"
+      },
+      {
+        "key": "REACH",
+        "value": "5"
+      },
+      {
+        "key": "VISION",
+        "value": "Low-Light Vision"
+      },
+      {
+        "key": "BONUS",
+        "value": "COMBAT|AC|1|TYPE=NaturalArmor"
+      },
+      {
+        "key": "BONUS",
+        "value": "SKILL|Balance|8|TYPE=Species"
+      },
+      {
+        "key": "BONUS",
+        "value": "SKILL|Hide,Jump,Move Silently|4|TYPE=Species"
+      },
+      {
+        "key": "BONUS",
+        "value": "SKILLPOOL|CLASS=Animal;LEVEL=1|2"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|STR|6"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|DEX|8"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|CON|4"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|INT|-8"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|WIS|2"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|CHA|-4"
+      },
+      {
+        "key": "MONCSKILL",
+        "value": "Balance|Climb|Hide|Jump|Listen|Move Silently|Spot"
+      },
+      {
+        "key": "ABILITY",
+        "value": "FEAT|AUTOMATIC|Weapon Finesse(Bite)|Weapon Finesse(Claw)"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Improved Grab|Pounce|Rake|Scent"
+      },
+      {
+        "key": "NATURALATTACKS",
+        "value": "Bite,Weapon.Natural.Melee.Piercing,*1,1d6|Claw,Weapon.Natural.Melee.Slashing,*2,1d3"
+      },
+      {
+        "key": "SKILLMULT",
+        "value": "1"
+      },
+      {
+        "key": "MONSTERCLASS",
+        "value": "Animal:3"
+      },
+      {
+        "key": "RACETYPE",
+        "value": "Animal"
+      },
+      {
+        "key": "TYPE",
+        "value": "Animal"
+      },
+      {
+        "key": "TEMPLATE",
+        "value": "Animal"
+      },
+      {
+        "key": "CR",
+        "value": "2"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "ArcanaCreatures"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "modern/wizards_of_the_coast/msrd/arcana/creatures/arcanacreatures_races.lst",
+    "sha256": "41a5fed10e6ad7e0e0a709cc6cf42a747368a8a244b1da638e068ce0e60d0eae",
+    "line": 12,
+    "record_key": "Big Cat"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

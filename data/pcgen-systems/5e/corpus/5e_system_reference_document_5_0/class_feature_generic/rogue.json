@@ -1,0 +1,120 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-27T01:05:02Z",
+  "data": {
+    "key": "Rogue",
+    "name": "Rogue",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "CLASS"
+      },
+      {
+        "key": "DEFINE",
+        "value": "POOL_Rogue_Skill|0"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Internal|AUTOMATIC|Tool Proficiency ~ Thieves' Tools|TYPE=ArmorProfLight"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|POOL_Rogue_Skill|1"
+      }
+    ],
+    "mods": [
+      {
+        "path": "5e/wizards_of_the_coast/srd5/srd5_abilities_class.lst",
+        "line": 770,
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "SPELLCAST|CLASS=Rogue;LEVEL=1|-1|PREABILITY:1,CATEGORY=Special Ability,TYPE.Roguish Archetype|PREVARGTEQ:RogueLVL,3"
+          }
+        ]
+      },
+      {
+        "path": "5e/wizards_of_the_coast/srd5/srd5_abilities_class.lst",
+        "line": 771,
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "SPELLCAST|CLASS=Rogue;LEVEL=2|-1|PREABILITY:1,CATEGORY=Special Ability,TYPE.Roguish Archetype|PREVARGTEQ:RogueLVL,7"
+          }
+        ]
+      },
+      {
+        "path": "5e/wizards_of_the_coast/srd5/srd5_abilities_class.lst",
+        "line": 772,
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "SPELLCAST|CLASS=Rogue;LEVEL=3|-1|PREABILITY:1,CATEGORY=Special Ability,TYPE.Roguish Archetype|PREVARGTEQ:RogueLVL,13"
+          }
+        ]
+      },
+      {
+        "path": "5e/wizards_of_the_coast/srd5/srd5_abilities_class.lst",
+        "line": 773,
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "SPELLCAST|CLASS=Rogue;LEVEL=4|-1|PREABILITY:1,CATEGORY=Special Ability,TYPE.Roguish Archetype|PREVARGTEQ:RogueLVL,19"
+          }
+        ]
+      }
+    ],
+    "effective_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "CLASS"
+      },
+      {
+        "key": "DEFINE",
+        "value": "POOL_Rogue_Skill|0"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Internal|AUTOMATIC|Tool Proficiency ~ Thieves' Tools|TYPE=ArmorProfLight"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|POOL_Rogue_Skill|1"
+      },
+      {
+        "key": "BONUS",
+        "value": "SPELLCAST|CLASS=Rogue;LEVEL=1|-1|PREABILITY:1,CATEGORY=Special Ability,TYPE.Roguish Archetype|PREVARGTEQ:RogueLVL,3"
+      },
+      {
+        "key": "BONUS",
+        "value": "SPELLCAST|CLASS=Rogue;LEVEL=2|-1|PREABILITY:1,CATEGORY=Special Ability,TYPE.Roguish Archetype|PREVARGTEQ:RogueLVL,7"
+      },
+      {
+        "key": "BONUS",
+        "value": "SPELLCAST|CLASS=Rogue;LEVEL=3|-1|PREABILITY:1,CATEGORY=Special Ability,TYPE.Roguish Archetype|PREVARGTEQ:RogueLVL,13"
+      },
+      {
+        "key": "BONUS",
+        "value": "SPELLCAST|CLASS=Rogue;LEVEL=4|-1|PREABILITY:1,CATEGORY=Special Ability,TYPE.Roguish Archetype|PREVARGTEQ:RogueLVL,19"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "5e/wizards_of_the_coast/srd5/srd5_abilities_class.lst",
+    "sha256": "615449ff06930c4c5adb0c0600296050aff7bb25b56d0a2e6c59674d7e603876",
+    "line": 45,
+    "record_key": "Rogue"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

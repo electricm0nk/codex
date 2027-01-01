@@ -1,0 +1,40 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:23:52Z",
+  "data": {
+    "key": "Camouflage ~ Vampiric Bloom",
+    "name": "Camouflage",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Camouflage ~ Vampiric Bloom"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "SpecialQuality"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/goodman_games/dungeon_crawl_classics/025_the_dread_crypt_of_srihoz/dcc25_abilities.lst",
+    "sha256": "14a1df2699c6caf404c02b8becb9f924be565f2c5830d7c70f698ed44b23fcb9",
+    "line": 5,
+    "record_key": "Camouflage ~ Vampiric Bloom"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

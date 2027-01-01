@@ -1,0 +1,15 @@
+{
+  "card": "E0.4", "stage": "refute-criterion", "run": "A4",
+  "read": {"origin/tranche-47": "a21e6ea721b27435a43fbee2e37518cc0106a395", "fold_commit": "28f422dfaa", "receipt_commit": "f23a6aac18dae026ea60b0462419e5a8bada7fd3"},
+  "refuted": false,
+  "points": [],
+  "checked": [
+    {"claim": "acceptance awk clause prints 0 at origin/tranche-47", "evidence": "0", "command": "git show origin/tranche-47:<each of the two readers> into scratch; awk 'FNR<=40 && /parameterised feat|prepared caster.s class list|proficiency part of a Starfinder/' both | awk 'END{print NR}'"},
+    {"claim": "f23a6aac18 is on origin/tranche-47", "evidence": "exit 0", "command": "git merge-base --is-ancestor f23a6aac18 origin/tranche-47"},
+    {"claim": "count 10993 >= 10735 and equals the list rows", "evidence": "difference-count.txt 10993; differences-sheet.tsv 9449 lines, differences-import.tsv 1546 lines, each with 1 header: 9448+1545=10993. Before (28f422dfaa^): 9353+1384 lines -> 10735 rows = count 10735. Delta: +96 sheet rows and +162 import rows = 258, matching added-rows.tsv (sheet 96, import 162)", "command": "git show <rev>:tests/fixtures/pcg_characters/<f> | awk 'END{print NR}'; awk -F'\\t' 'NR>1{c[$1]++}' added-rows.tsv"},
+    {"claim": "test record (D-29, D-31b): root 6 passed, desktop 12 passed with 0 ignored", "evidence": "fold-verify.log: 'test result: ok. 6 passed; 0 failed' and 'test result: ok. 12 passed; 0 failed; 0 ignored', EXIT=0 both; committed fold-verify.log.gz is byte-identical to the A2 handoff log", "command": "tail fold-verify.log; git show origin/tranche-47:<pkg>/artifacts/epic_0/e0.4/fold-verify.log.gz | zcat | cmp - $A2/logs/fold-verify.log"},
+    {"claim": "no drift in the gate files since the fold", "evidence": "empty", "command": "git diff --name-only 28f422dfaa..origin/tranche-47 -- crates/codex-ingest apps/desktop/src-tauri/src/pcg_import_parity_desktop.rs tests/fixtures/pcg_characters"},
+    {"claim": "dependency C0; E0.3 depends on this card and is todo", "evidence": "kanban row E0.4 status todo (close stage sets it)", "command": "git show origin/tranche-47:docs/stc/stc-47-pcgen-import/kanban.md | awk '/\\| E0.4 \\|/'"}
+  ],
+  "does_not_cover": "No cargo run (read-only stage): test passes are taken from fold-verify.log, run at a tree whose gate files are identical to origin/tranche-47. The per-shape mutation REDs were checked by the A2 refuters and are not repeated here. The fold-verify log does not record its SHA in its header; provenance rests on the no-drift diff."
+}

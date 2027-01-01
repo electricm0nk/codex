@@ -1,0 +1,60 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:22:14Z",
+  "data": {
+    "key": "The Path of Water ~ Sympathetic Link",
+    "name": "Path of Water / Sympathetic Link",
+    "description": "A master of this discipline may ignore the range limitations of Witchcraft ~ and possibly of other spells as long as he or she possesses anappropriate material link to the target or is working through a familiar within range of the target. Hair, nail clippings, dried bloodstains, or family heirlooms are all common links, though for inanimate targets a small piece of their structure will do. Poor links, such as mere scrapings of blood or an old, forgotten piece of clothing grant the target a +5 bonus on their saving throw. A link may only be used 1d4+1 times before the sympathy is exhausted. Exceptionally good links, such as a piece of a child's placenta or fresh blood, are good for 2d4+2 uses and increase the DC of resisting by 3.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "The Path of Water ~ Sympathetic Link"
+      },
+      {
+        "key": "SORTKEY",
+        "value": "Witchcraft_5h"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Paths.WitchcraftOutput.WitchcraftAdvancedAbilities"
+      },
+      {
+        "key": "PREABILITY",
+        "value": "2,CATEGORY=Special Ability,Witchcraft"
+      },
+      {
+        "key": "DESC",
+        "value": "A master of this discipline may ignore the range limitations of Witchcraft ~ and possibly of other spells as long as he or she possesses anappropriate material link to the target or is working through a familiar within range of the target. Hair, nail clippings, dried bloodstains, or family heirlooms are all common links, though for inanimate targets a small piece of their structure will do. Poor links, such as mere scrapings of blood or an old, forgotten piece of clothing grant the target a +5 bonus on their saving throw. A link may only be used 1d4+1 times before the sympathy is exhausted. Exceptionally good links, such as a piece of a child's placenta or fresh blood, are good for 2d4+2 uses and increase the DC of resisting by 3."
+      },
+      {
+        "key": "COST",
+        "value": "6"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.118"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/distant_horizons_games/eclipse_d20_classless/eclipse_abilities_paths.lst",
+    "sha256": "3f67f3883b6c75ba41ab60f4619ac522fd536197d3783e68a97c1a082beb50d5",
+    "line": 687,
+    "record_key": "The Path of Water ~ Sympathetic Link"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

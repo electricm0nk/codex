@@ -1,0 +1,156 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:22:14Z",
+  "data": {
+    "key": "Imbuement ~ DISPLAY",
+    "name": "Imbuement Bonus",
+    "description": "+%1 Attack and Damage Bonus",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Imbuement ~ DISPLAY"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "SpecialAttack"
+      }
+    ],
+    "mods": [
+      {
+        "path": "35e/distant_horizons_games/eclipse_d20_classless/eclipse_abilities_combat_enhancements.lst",
+        "line": 134,
+        "raw_tokens": [
+          {
+            "key": "DESC",
+            "value": "+%1 Attack and Damage Bonus|WeaponImbuementBonus"
+          }
+        ]
+      },
+      {
+        "path": "35e/distant_horizons_games/eclipse_d20_classless/eclipse_abilities_combat_enhancements.lst",
+        "line": 135,
+        "raw_tokens": [
+          {
+            "key": "DESC",
+            "value": "+1d6 Fire Damage|PREVAREQ:WeaponFireDamage,1"
+          },
+          {
+            "key": "DESC",
+            "value": "+1d6 Fire Damage, xd10|PREVARGTEQ:WeaponFireDamage,2"
+          }
+        ]
+      },
+      {
+        "path": "35e/distant_horizons_games/eclipse_d20_classless/eclipse_abilities_combat_enhancements.lst",
+        "line": 136,
+        "raw_tokens": [
+          {
+            "key": "DESC",
+            "value": "+1d6 Electricity Damage|PREVAREQ:WeaponElectrictyDamage,1"
+          },
+          {
+            "key": "DESC",
+            "value": "+1d6 Electricity Damage, xd10|PREVARGTEQ:WeaponElectrictyDamage,2"
+          }
+        ]
+      },
+      {
+        "path": "35e/distant_horizons_games/eclipse_d20_classless/eclipse_abilities_combat_enhancements.lst",
+        "line": 137,
+        "raw_tokens": [
+          {
+            "key": "DESC",
+            "value": "+1d6 Cold Damage|PREVAREQ:WeaponColdDamage,1"
+          }
+        ]
+      },
+      {
+        "path": "35e/distant_horizons_games/eclipse_d20_classless/eclipse_abilities_combat_enhancements.lst",
+        "line": 138,
+        "raw_tokens": [
+          {
+            "key": "DESC",
+            "value": "+1d6 Sonic Damage|PREVAREQ:WeaponSonicDamage,1"
+          }
+        ]
+      },
+      {
+        "path": "35e/distant_horizons_games/eclipse_d20_classless/eclipse_abilities_combat_enhancements.lst",
+        "line": 139,
+        "raw_tokens": [
+          {
+            "key": "DESC",
+            "value": "+1d6 Acid Damage|PREVAREQ:WeaponAcidDamage,1"
+          }
+        ]
+      }
+    ],
+    "effective_tokens": [
+      {
+        "key": "KEY",
+        "value": "Imbuement ~ DISPLAY"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "SpecialAttack"
+      },
+      {
+        "key": "DESC",
+        "value": "+%1 Attack and Damage Bonus|WeaponImbuementBonus"
+      },
+      {
+        "key": "DESC",
+        "value": "+1d6 Fire Damage|PREVAREQ:WeaponFireDamage,1"
+      },
+      {
+        "key": "DESC",
+        "value": "+1d6 Fire Damage, xd10|PREVARGTEQ:WeaponFireDamage,2"
+      },
+      {
+        "key": "DESC",
+        "value": "+1d6 Electricity Damage|PREVAREQ:WeaponElectrictyDamage,1"
+      },
+      {
+        "key": "DESC",
+        "value": "+1d6 Electricity Damage, xd10|PREVARGTEQ:WeaponElectrictyDamage,2"
+      },
+      {
+        "key": "DESC",
+        "value": "+1d6 Cold Damage|PREVAREQ:WeaponColdDamage,1"
+      },
+      {
+        "key": "DESC",
+        "value": "+1d6 Sonic Damage|PREVAREQ:WeaponSonicDamage,1"
+      },
+      {
+        "key": "DESC",
+        "value": "+1d6 Acid Damage|PREVAREQ:WeaponAcidDamage,1"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/distant_horizons_games/eclipse_d20_classless/eclipse_abilities_combat_enhancements.lst",
+    "sha256": "636b07f45ec6835e97baf5c1063d1ac7733d6aa5b3f024f0afd82d4ef3a66644",
+    "line": 133,
+    "record_key": "Imbuement ~ DISPLAY"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

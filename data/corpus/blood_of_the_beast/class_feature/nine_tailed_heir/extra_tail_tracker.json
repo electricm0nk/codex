@@ -1,0 +1,114 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-16T00:51:41Z",
+  "data": {
+    "key": "Nine-Tailed Heir ~ Extra Tail Tracker",
+    "name": "Extra Tail Tracker",
+    "class": "Nine-Tailed Heir",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Nine-Tailed Heir ~ Extra Tail Tracker"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Internal"
+      },
+      {
+        "key": "SPELLS",
+        "value": "Nine-Tailed Heir Bonus|CASTERLEVEL=TL|Disguise Self,11+CHA|PREVARGTEQ:NineTailHeirExtraTailCount,1"
+      },
+      {
+        "key": "SPELLS",
+        "value": "Nine-Tailed Heir Bonus|CASTERLEVEL=TL|Charm Person,11+CHA|PREVARGTEQ:NineTailHeirExtraTailCount,2"
+      },
+      {
+        "key": "SPELLS",
+        "value": "Nine-Tailed Heir Bonus|CASTERLEVEL=TL|Misdirection,12+CHA|PREVARGTEQ:NineTailHeirExtraTailCount,3"
+      },
+      {
+        "key": "SPELLS",
+        "value": "Nine-Tailed Heir Bonus|CASTERLEVEL=TL|Invisibility,12+CHA|PREVARGTEQ:NineTailHeirExtraTailCount,4"
+      },
+      {
+        "key": "SPELLS",
+        "value": "Nine-Tailed Heir Bonus|CASTERLEVEL=TL|Suggestion,13+CHA|PREVARGTEQ:NineTailHeirExtraTailCount,5"
+      },
+      {
+        "key": "SPELLS",
+        "value": "Nine-Tailed Heir Bonus|CASTERLEVEL=TL|Displacement,13+CHA|PREVARGTEQ:NineTailHeirExtraTailCount,6"
+      },
+      {
+        "key": "SPELLS",
+        "value": "Nine-Tailed Heir Bonus|CASTERLEVEL=TL|Confusion,14+CHA|PREVARGTEQ:NineTailHeirExtraTailCount,7"
+      },
+      {
+        "key": "SPELLS",
+        "value": "Nine-Tailed Heir Bonus|CASTERLEVEL=TL|Dominate Person,15+CHA|PREVARGTEQ:NineTailHeirExtraTailCount,8"
+      },
+      {
+        "key": "SPELLS",
+        "value": "Nine-Tailed Heir Bonus|CASTERLEVEL=TL|Disguise Self,11+CHA|PREVARGTEQ:NineTailHeirExtraTailCount,9"
+      },
+      {
+        "key": "SPELLS",
+        "value": "Nine-Tailed Heir Bonus|CASTERLEVEL=TL|Charm Person,11+CHA|PREVARGTEQ:NineTailHeirExtraTailCount,10"
+      },
+      {
+        "key": "SPELLS",
+        "value": "Nine-Tailed Heir Bonus|CASTERLEVEL=TL|Misdirection,12+CHA|PREVARGTEQ:NineTailHeirExtraTailCount,11"
+      },
+      {
+        "key": "SPELLS",
+        "value": "Nine-Tailed Heir Bonus|CASTERLEVEL=TL|Invisibility,12+CHA|PREVARGTEQ:NineTailHeirExtraTailCount,12"
+      },
+      {
+        "key": "SPELLS",
+        "value": "Nine-Tailed Heir Bonus|CASTERLEVEL=TL|Suggestion,13+CHA|PREVARGTEQ:NineTailHeirExtraTailCount,13"
+      },
+      {
+        "key": "SPELLS",
+        "value": "Nine-Tailed Heir Bonus|CASTERLEVEL=TL|Displacement,13+CHA|PREVARGTEQ:NineTailHeirExtraTailCount,14"
+      },
+      {
+        "key": "SPELLS",
+        "value": "Nine-Tailed Heir Bonus|CASTERLEVEL=TL|Confusion,14+CHA|PREVARGTEQ:NineTailHeirExtraTailCount,15"
+      },
+      {
+        "key": "SPELLS",
+        "value": "Nine-Tailed Heir Bonus|CASTERLEVEL=TL|Dominate Person,15+CHA|PREVARGTEQ:NineTailHeirExtraTailCount,16"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|NineTailHeirExtraTailCount|MAX(0,KitsuneTails-8)"
+      },
+      {
+        "key": "TYPE",
+        "value": "PFSLegal"
+      },
+      {
+        "key": "PRETYPE",
+        "value": "1,PFSLegal"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/blood_of_the_beast/botb_abilities_class.lst",
+    "sha256": "d2d24209b4a19a9f3fa7171cd3f015de0fe07c16a9dfeb9ebfa9a54b44707cc6",
+    "line": 800,
+    "record_key": "Nine-Tailed Heir ~ Extra Tail Tracker"
+  },
+  "wiring_class": "computed",
+  "wiring_class_signals": [
+    "computed:pre_guard",
+    "derived:bonus",
+    "derived:spells"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

@@ -1,0 +1,46 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:30:33Z",
+  "data": {
+    "key": "Desert Elf ~ Weapon Proficiency",
+    "name": "Weapon Proficiency",
+    "description": "Desert elves receive the Martial Weapon Proficiency feats for the scimitar, rapier, and shortbow (including composite shortbow) as bonus feats. Desert elves prefer the scimitar to the longsword and the shortbow to the longbow, because they can use shortbows while mounted.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Desert Elf ~ Weapon Proficiency"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "ElfRaceTrait.RaceTrait.SpecialQuality"
+      },
+      {
+        "key": "DESC",
+        "value": "Desert elves receive the Martial Weapon Proficiency feats for the scimitar, rapier, and shortbow (including composite shortbow) as bonus feats. Desert elves prefer the scimitar to the longsword and the shortbow to the longbow, because they can use shortbows while mounted."
+      },
+      {
+        "key": "ABILITY",
+        "value": "FEAT|AUTOMATIC|Martial Weapon Proficiency (Rapier)|Martial Weapon Proficiency (scimitar)|Martial Weapon Proficiency (Shortbow)"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/wizards_of_the_coast/unearthed_arcana/ua_abilities_race.lst",
+    "sha256": "2ac4b4d1a684faf5d0e0d939acfe9f6de6323ef5bc418cb59e698ca0641c9c12",
+    "line": 97,
+    "record_key": "Desert Elf ~ Weapon Proficiency"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

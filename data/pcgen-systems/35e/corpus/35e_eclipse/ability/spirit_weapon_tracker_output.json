@@ -1,0 +1,40 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:22:14Z",
+  "data": {
+    "key": "Spirit Weapon Tracker Output",
+    "name": "Spirit Weapon Tracker Output",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "Internal"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|SpiritWeaponMeleeDieSize|2*count(\"ABILITIES\",\"CATEGORY=Special Ability\",\"NAME=Spirit Weapon / Damage Upgrade / Melee\")|TYPE=SpiritDamage"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|SpiritWeaponRangedDieSize|2*count(\"ABILITIES\",\"CATEGORY=Special Ability\",\"NAME=Spirit Weapon / Damage Upgrade / Ranged\")|TYPE=SpiritDamage"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/distant_horizons_games/eclipse_d20_classless/eclipse_abilities_mods.lst",
+    "sha256": "87ad8a75111719eb809cdf291cea91f050fc6909ffd47f59d77216aecf89c266",
+    "line": 96,
+    "record_key": "Spirit Weapon Tracker Output"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

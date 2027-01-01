@@ -1,0 +1,278 @@
+{
+  "campaign": "Qadira, Gateway to the East",
+  "generated_by": "scripts/book_lane.py",
+  "id": "qadira_gateway_to_the_east",
+  "kinds": {
+    "ability": {
+      "excluded": {},
+      "files": [
+        "qgtte_abilities.lst"
+      ],
+      "held": 3,
+      "pcgen": 3
+    },
+    "class": {
+      "excluded": {
+        "join: made by the whole-tree generators at the batch join (workflow-instruction.md 4.1)": [
+          "qadira_gateway_to_the_east:class:daivrat",
+          "qadira_gateway_to_the_east:class:outsider_zhyen"
+        ]
+      },
+      "files": [
+        "qgtte_classes.lst",
+        "qgtte_classes_race.lst"
+      ],
+      "held": 0,
+      "pcgen": 2
+    },
+    "class_feature": {
+      "excluded": {},
+      "files": [
+        "qgtte_abilities_class.lst"
+      ],
+      "held": 41,
+      "pcgen": 41
+    },
+    "deity": {
+      "excluded": {},
+      "files": [
+        "qgtte_deities.lst"
+      ],
+      "held": 5,
+      "pcgen": 5
+    },
+    "equipment": {
+      "excluded": {},
+      "files": [
+        "qgtte_equip_magic_items.lst"
+      ],
+      "held": 2,
+      "pcgen": 2
+    },
+    "equipment_modifier": {
+      "excluded": {
+        "join: made by the whole-tree generators at the batch join (workflow-instruction.md 4.1)": [
+          "qadira_gateway_to_the_east:equipment_modifier:material_silversheen",
+          "qadira_gateway_to_the_east:equipment_modifier:ssheen_weap"
+        ]
+      },
+      "files": [
+        "qgtte_equipmods.lst"
+      ],
+      "held": 0,
+      "pcgen": 2
+    },
+    "feat": {
+      "excluded": {},
+      "files": [
+        "qgtte_feats.lst"
+      ],
+      "held": 2,
+      "pcgen": 2
+    },
+    "language": {
+      "excluded": {},
+      "files": [
+        "qgtte_languages.lst"
+      ],
+      "held": 1,
+      "pcgen": 1
+    },
+    "monster": {
+      "excluded": {},
+      "files": [
+        "qgtte_races.lst"
+      ],
+      "held": 8,
+      "pcgen": 8
+    },
+    "monster_ability": {
+      "excluded": {},
+      "files": [
+        "qgtte_abilities_race.lst"
+      ],
+      "held": 1,
+      "pcgen": 1
+    },
+    "race_trait": {
+      "excluded": {},
+      "files": [
+        "qgtte_abilities_race.lst"
+      ],
+      "held": 1,
+      "pcgen": 1
+    },
+    "template": {
+      "excluded": {},
+      "files": [
+        "qgtte_templates.lst"
+      ],
+      "held": 4,
+      "pcgen": 4
+    },
+    "trait": {
+      "excluded": {},
+      "files": [
+        "qgtte_abilities.lst"
+      ],
+      "held": 12,
+      "pcgen": 12
+    }
+  },
+  "license": {
+    "copyright_lines": 4,
+    "isogl": true,
+    "records_processed": 80,
+    "records_redacted": 22,
+    "third_party_copyright_lines": []
+  },
+  "needs": [
+    {
+      "campaign": "Advanced Player's Guide",
+      "path": "pathfinder/paizo/roleplaying_game/advanced_players_guide",
+      "status": "held:advanced_players_guide"
+    }
+  ],
+  "oracle_sha": "7f818006e371188e5717fd18d74d18a420747fc6",
+  "pcgen_path": "pathfinder/paizo/player_companion/qadira_gateway_to_the_east",
+  "registry": {
+    "book_dirs": [
+      {}
+    ],
+    "book_source_dates": [
+      {
+        "at": 138,
+        "date": "2009-08"
+      }
+    ],
+    "class_family_books": [
+      {
+        "at": 31
+      }
+    ],
+    "class_feature_primary_files": [
+      {
+        "at": 75,
+        "file": "qgtte_abilities_class.lst"
+      }
+    ],
+    "equipment_catalog_book": [
+      {
+        "at": 101,
+        "code": "QGTTE"
+      }
+    ],
+    "equipment_gap_chain": [
+      {
+        "at": 111
+      }
+    ],
+    "equipment_gap_package": [
+      {
+        "at": 111
+      }
+    ],
+    "equipment_gap_replaced": [
+      {
+        "at": 111
+      }
+    ],
+    "equipment_gap_routing": [
+      {
+        "at": 111,
+        "code": "QGTTE"
+      }
+    ],
+    "equipment_gap_static": [
+      {
+        "at": 111
+      }
+    ],
+    "equipment_raw_token_books": [
+      {
+        "at": 107
+      }
+    ],
+    "feat_gap_arm": [
+      {
+        "at": 88,
+        "variant": "Qgtte"
+      }
+    ],
+    "feat_gap_package": [
+      {
+        "at": 88
+      }
+    ],
+    "feat_gap_replaced": [
+      {
+        "at": 88
+      }
+    ],
+    "feat_gap_static": [
+      {
+        "at": 88
+      }
+    ],
+    "monster_data_package": [
+      {
+        "at": 24
+      }
+    ],
+    "monster_data_replaced": [
+      {
+        "at": 24
+      }
+    ],
+    "monster_display_name": [
+      {
+        "at": 46,
+        "monster_name": "QGTTE"
+      }
+    ],
+    "monster_screen_label": [
+      {
+        "at": 46,
+        "code": "QGTTE",
+        "label": "QGTTE"
+      }
+    ],
+    "monster_wire_code": [
+      {
+        "at": 46,
+        "code": "QGTTE"
+      }
+    ],
+    "rule_set_book_content_dump": [
+      {
+        "at": 105,
+        "variant": "Qgtte"
+      }
+    ],
+    "rule_set_book_feat_catalog": [
+      {
+        "at": 105,
+        "variant": "Qgtte"
+      }
+    ],
+    "rule_set_variant": [
+      {
+        "at": 105,
+        "variant": "Qgtte"
+      }
+    ]
+  },
+  "schema_version": 1,
+  "todo": [
+    {
+      "command": "python3 scripts/book_lane.py run --id qadira_gateway_to_the_east --pcgen-path pathfinder/paizo/player_companion/qadira_gateway_to_the_east (after the join's generators), then check",
+      "what": "class: 2 unit(s) not made in the lane",
+      "where": "data/corpus/qadira_gateway_to_the_east/class/"
+    },
+    {
+      "command": "python3 scripts/book_lane.py run --id qadira_gateway_to_the_east --pcgen-path pathfinder/paizo/player_companion/qadira_gateway_to_the_east (after the join's generators), then check",
+      "what": "equipment_modifier: 2 unit(s) not made in the lane",
+      "where": "data/corpus/qadira_gateway_to_the_east/equipment_modifier/"
+    }
+  ]
+}

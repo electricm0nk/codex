@@ -1,0 +1,48 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:21:18Z",
+  "data": {
+    "key": "Giant Killer",
+    "name": "Giant Killer",
+    "description": "You have mastered the techniques of fighting large creatures and slipping through their defenses.",
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "FEAT"
+      },
+      {
+        "key": "TYPE",
+        "value": "General.Fighter"
+      },
+      {
+        "key": "PREABILITY",
+        "value": "1,CATEGORY=FEAT,Combat Reflexes"
+      },
+      {
+        "key": "DESC",
+        "value": "You have mastered the techniques of fighting large creatures and slipping through their defenses."
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.4"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/badaxe_games/heroes_of_high_favor/dwarves/heroes_dwarves_feats.lst",
+    "sha256": "19b47ea401777e0e25d875bd9369aa063e37f0dbb7e7a2759eedfdbff4f6c94c",
+    "line": 12,
+    "record_key": "Giant Killer"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

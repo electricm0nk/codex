@@ -1,0 +1,63 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T01:09:50Z",
+  "data": {
+    "key": "Codex-Named Unit (trait_healers_handbook_hhb_abilities_lst_12)",
+    "name": "Codex-Named Unit (trait_healers_handbook_hhb_abilities_lst_12)",
+    "description": "Whenever you are exposed to a disease while you are trying to treat an afflicted creature, you gain a +4 trait bonus on your Fortitude saving throw to resist contracting the disease yourself.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "[redacted PI]"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Trait.RegionalTrait"
+      },
+      {
+        "key": "PREMULT",
+        "value": "[redacted PI]"
+      },
+      {
+        "key": "PREREGION",
+        "value": "Iobaria"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.3"
+      },
+      {
+        "key": "DESC",
+        "value": "Whenever you are exposed to a disease while you are trying to treat an afflicted creature, you gain a +4 trait bonus on your Fortitude saving throw to resist contracting the disease yourself."
+      },
+      {
+        "key": "NAMEISPI",
+        "value": "YES"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/healers_handbook/hhb_abilities.lst",
+    "sha256": "70481eacad4a195420c32b6c8192ae004f02a0907b4161e4fe5b63b45c61ee89",
+    "line": 12,
+    "record_key": "Codex-Named Unit (trait_healers_handbook_hhb_abilities_lst_12)"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "PI-REDACTED",
+  "pi_field": "name,raw_tokens",
+  "pi_marker": "redacted",
+  "codex_generated_name": true,
+  "rename": {
+    "reason": "name_pi_blocked",
+    "coordinate": "healers_handbook:hhb_abilities.lst:12"
+  }
+}

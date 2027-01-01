@@ -1,0 +1,60 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:20:49Z",
+  "data": {
+    "key": "Increased Movement",
+    "name": "Increased Movement",
+    "description": "You are faster than normal.",
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "FEAT"
+      },
+      {
+        "key": "TYPE",
+        "value": "Infernal"
+      },
+      {
+        "key": "PREABILITY",
+        "value": "1,CATEGORY=FEAT,Infernal Pact"
+      },
+      {
+        "key": "DESC",
+        "value": "You are faster than normal."
+      },
+      {
+        "key": "ABILITY",
+        "value": "FEAT|VIRTUAL|IncreasedMovementAdditional|IncreasedMovementBase"
+      },
+      {
+        "key": "BONUS",
+        "value": "MOVEADD|TYPE.Walk|IncreasedMovementBase+IncreasedMovementAdditional"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|IncreasedMovementAdditional|10"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.93"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/alderac_entertainment_group/feats/35e/aeg_feats_35e_feats_infernal.lst",
+    "sha256": "1f09050db50bc2d7dc1bac3749324263bdf2b6d8d0bb39389bd64da3baeaf949",
+    "line": 20,
+    "record_key": "Increased Movement"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

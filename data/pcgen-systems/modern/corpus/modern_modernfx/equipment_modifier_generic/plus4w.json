@@ -1,0 +1,64 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T18:02:38Z",
+  "data": {
+    "key": "PLUS4W",
+    "name": "+4 (Enhancement to Weapon)",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "PLUS4W"
+      },
+      {
+        "key": "NAMEOPT",
+        "value": "TEXT=+4"
+      },
+      {
+        "key": "TYPE",
+        "value": "Weapon"
+      },
+      {
+        "key": "VISIBLE",
+        "value": "NO"
+      },
+      {
+        "key": "ITYPE",
+        "value": "Masterwork.Enhancement.Magic.Plus4"
+      },
+      {
+        "key": "REPLACES",
+        "value": "PLUS1W,PLUS2W,PLUS3W,PLUS5W"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "msrdfxitems"
+      },
+      {
+        "key": "BONUS",
+        "value": "WEAPON|DAMAGE,TOHIT|4|TYPE=Enhancement"
+      },
+      {
+        "key": "ASSIGNTOALL",
+        "value": "NO"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "modern/wizards_of_the_coast/msrd/basics/modern_fx/modernfx_equipmods.lst",
+    "sha256": "a46a62da580014720dcd38320cc7c13f353485fe8be0dcd581046d7342a18ac1",
+    "line": 27,
+    "record_key": "PLUS4W"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

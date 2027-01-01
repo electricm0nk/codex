@@ -1,0 +1,48 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:20:49Z",
+  "data": {
+    "key": "Arcane Sensitivity",
+    "name": "Arcane Sensitivity",
+    "description": "Your skill at activating magic items comes not only from training and study but also from your innate ability to detect magical auras. when you grasp an item and concentrate, you can feel arcane energies flow through it.",
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "FEAT"
+      },
+      {
+        "key": "TYPE",
+        "value": "General"
+      },
+      {
+        "key": "PRESKILL",
+        "value": "1,Use Magic Device=4"
+      },
+      {
+        "key": "DESC",
+        "value": "Your skill at activating magic items comes not only from training and study but also from your innate ability to detect magical auras. when you grasp an item and concentrate, you can feel arcane energies flow through it."
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.100"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/alderac_entertainment_group/feats/35e/aeg_feats_35e_feats_magic.lst",
+    "sha256": "11193149dcd201d574a1813b3dd5b4f38df2c6bcf86296554e5bedaac49c74f3",
+    "line": 26,
+    "record_key": "Arcane Sensitivity"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

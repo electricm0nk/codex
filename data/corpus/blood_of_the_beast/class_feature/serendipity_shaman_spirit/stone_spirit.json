@@ -1,0 +1,88 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-16T00:51:41Z",
+  "data": {
+    "key": "Serendipity Shaman Spirit ~ Stone",
+    "name": "Stone (Spirit)",
+    "class": "Shaman",
+    "description": "Spirit Magic Spells: true strike (1st), aid (2nd), protection from energy (3rd), freedom of movement (4th), break enchantment (5th), mislead (6th), spell turning (7th), moment of prescience (8th), miracle (9th) Spirit Magic Spells: magic stone (1st), stone call (2nd), meld into stone (3rd), wall of stone (4th), stoneskin (5th), stone tell (6th), statue (7th), repel metal and stone (8th), clashing rocks (9th)|PREABILITY:1,CATEGORY=Special Ability,Serendipity Shaman Luck Hex ~ Spirit Magic",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Serendipity Shaman Spirit ~ Stone"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "SerendipityShamanSpirit.SpecialQuality"
+      },
+      {
+        "key": "DEFINE",
+        "value": "ShamanStoneSpirit|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "ShamanStoneSpiritAnimal|0"
+      },
+      {
+        "key": "DESC",
+        "value": "Spirit Magic Spells: true strike (1st), aid (2nd), protection from energy (3rd), freedom of movement (4th), break enchantment (5th), mislead (6th), spell turning (7th), moment of prescience (8th), miracle (9th)"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Stone Spirit ~ Touch of Acid"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Stone Spirit ~ Body of Earth|PREVARGTEQ:ShamanSpiritGreater,1"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Stone Spirit ~ Elemental Form|PREVARGTEQ:ShamanSpiritTrue,1"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Stone Spirit ~ Manifestation|PREVARGTEQ:Shaman Manifestation,1"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|ShamanStoneSpirit|1"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|ShamanStoneSpiritAnimal|FamiliarIsSpiritAnimal"
+      },
+      {
+        "key": "TYPE",
+        "value": "PFSNotLegal"
+      },
+      {
+        "key": "PRETYPE",
+        "value": "1,PFSLegal"
+      },
+      {
+        "key": "DESC",
+        "value": "Spirit Magic Spells: magic stone (1st), stone call (2nd), meld into stone (3rd), wall of stone (4th), stoneskin (5th), stone tell (6th), statue (7th), repel metal and stone (8th), clashing rocks (9th)|PREABILITY:1,CATEGORY=Special Ability,Serendipity Shaman Luck Hex ~ Spirit Magic"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/blood_of_the_beast/botb_abilities_class.lst",
+    "sha256": "d2d24209b4a19a9f3fa7171cd3f015de0fe07c16a9dfeb9ebfa9a54b44707cc6",
+    "line": 735,
+    "record_key": "Serendipity Shaman Spirit ~ Stone"
+  },
+  "wiring_class": "computed",
+  "wiring_class_signals": [
+    "computed:pre_guard"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

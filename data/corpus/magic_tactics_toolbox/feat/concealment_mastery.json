@@ -1,0 +1,29 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T03:04:07Z",
+  "data": {
+    "key": "Concealment Mastery",
+    "category": "Item Mastery",
+    "name": "Concealment Mastery",
+    "description": "You can use illusion magic items to conceal your presence, or possibly even your true nature. You can cause an item that has an illusion spell of 1st level or higher listed in its construction requirements to cast vanish (APG). If you have 7 ranks in both Stealth and Use Magic Device, you can instead cause an item that has an illusion spell of 2nd level or higher listed in its construction requirements to cast either invisibility or undetectable alignment. You can use this feat once per day, plus an additional time per day when your base Fortitude save bonus reaches +9 and +12.",
+    "prerequisites": [
+      "PRESKILL:2,Stealth=3,Use Magic Device=3",
+      "PRECHECKBASE:1,Fortitude=3"
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/magic_tactics_toolbox/magtt_feats.lst",
+    "sha256": "f67788b5f4340cc66bd71a7f097386a4fd9dc96caf80741690918a5d05c6db7a",
+    "line": 20,
+    "record_key": "Concealment Mastery"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

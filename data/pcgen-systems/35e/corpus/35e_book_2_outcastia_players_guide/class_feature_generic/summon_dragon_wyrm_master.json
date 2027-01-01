@@ -1,0 +1,76 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:41:07Z",
+  "data": {
+    "key": "Summon Dragon ~ Wyrm Master",
+    "name": "Summon Dragon",
+    "description": "Summon Dragon, [%1/day]",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Summon Dragon ~ Wyrm Master"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "SpecialQuality.SpellLike"
+      },
+      {
+        "key": "DEFINE",
+        "value": "WyrmMasterSummonDragonLvl|0"
+      },
+      {
+        "key": "DESC",
+        "value": "Summon"
+      },
+      {
+        "key": "DESC",
+        "value": " Young|PREVAREQ:WyrmMasterSummonDragonLvl,1"
+      },
+      {
+        "key": "DESC",
+        "value": " Juvenile|PREVAREQ:WyrmMasterSummonDragonLvl,2"
+      },
+      {
+        "key": "DESC",
+        "value": " Young Adult|PREVAREQ:WyrmMasterSummonDragonLvl,3"
+      },
+      {
+        "key": "DESC",
+        "value": " Adult|PREVAREQ:WyrmMasterSummonDragonLvl,4"
+      },
+      {
+        "key": "DESC",
+        "value": " Mature Adult|PREVARGTEQ:WyrmMasterSummonDragonLvl,5"
+      },
+      {
+        "key": "DESC",
+        "value": "Dragon, [%1/day]|MAX((CHA/2),1)"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.146"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/nitehawk_interactive/outcastia_campaign_setting/players_guidebook/ocs_book_2_abilities_class_prestige.lst",
+    "sha256": "dddff8fa7364f47afa665a64e26cdd6698a520298fcac8e41d31b40491968a7a",
+    "line": 377,
+    "record_key": "Summon Dragon ~ Wyrm Master"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

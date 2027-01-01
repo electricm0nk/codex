@@ -1,0 +1,50 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-23T09:39:56Z",
+  "data": {
+    "key": "Emotional Focus / Desperation ~ Aura of Desperation",
+    "name": "Aura of Desperation",
+    "description": "The phantom can emit a 10-foot-radius aura that fills its foes with the sensation of drowning, suffocation, or another terrible impending death. It can activate this aura as a swift action. Enemies attempting to cast a spell with a verbal component within the aura must succeed at a concentration check (DC = 10 + half the phantom's Hit Dice + the level of the spell being cast) or lose the spell. This is a mind-affecting effect. Deactivating the aura is a free action.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Emotional Focus / Desperation ~ Aura of Desperation"
+      },
+      {
+        "key": "SORTKEY",
+        "value": "Emotional Focus 2e"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Emotional Focus / Desperation.SpecialQuality.Supernatural"
+      },
+      {
+        "key": "DESC",
+        "value": "The phantom can emit a 10-foot-radius aura that fills its foes with the sensation of drowning, suffocation, or another terrible impending death. It can activate this aura as a swift action. Enemies attempting to cast a spell with a verbal component within the aura must succeed at a concentration check (DC = 10 + half the phantom's Hit Dice + the level of the spell being cast) or lose the spell. This is a mind-affecting effect. Deactivating the aura is a free action."
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.13"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/elemental_masters_handbook/emh_abilities_race.lst",
+    "sha256": "274f3c80397c041c2b15e899d296eb3fa2dfa6656abf52bdf029632682b0ab47",
+    "line": 16,
+    "record_key": "Emotional Focus / Desperation ~ Aura of Desperation"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

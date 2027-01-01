@@ -1,0 +1,1 @@
+{"var":"v54326ea82e23e93c","label":"Druid Badlands Allowed","declared_by":["faiths_and_philosophies:class_feature:default"],"contributions":[{"rule_id":"core_rulebook:class_feature:druid_domain_base","expr":{"Const":1},"when":"Always"}],"provenance":{"outside_corpus_rows":["pathfinder/paizo/player_companion/faiths_and_philosophies/fap_abilities_class.lst:40"]}}

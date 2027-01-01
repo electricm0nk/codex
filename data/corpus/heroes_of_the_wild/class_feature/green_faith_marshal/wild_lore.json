@@ -1,0 +1,52 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T06:47:31Z",
+  "data": {
+    "key": "Green Faith Marshal ~ Wild Lore",
+    "name": "Wild Lore",
+    "class": "Inquisitor",
+    "description": "The Green Faith marshal adds her Wisdom modifier on Knowledge (nature) skill checks, in addition to her Intelligence modifier.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Green Faith Marshal ~ Wild Lore"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "ClassFeatures.Inquisitor Class Feature.SpecialQuality.Extraordinary"
+      },
+      {
+        "key": "DESC",
+        "value": "The Green Faith marshal adds her Wisdom modifier on Knowledge (nature) skill checks, in addition to her Intelligence modifier."
+      },
+      {
+        "key": "BONUS",
+        "value": "SKILL|Knowledge (Nature)|WIS"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.141"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/heroes_of_the_wild/hotw_abilities_class.lst",
+    "sha256": "303ab8e203e396f23ff43a38e8c341fc97df07e0518204570c6c5025aa13b165",
+    "line": 51,
+    "record_key": "Green Faith Marshal ~ Wild Lore"
+  },
+  "wiring_class": "derived",
+  "wiring_class_signals": [
+    "derived:bonus"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

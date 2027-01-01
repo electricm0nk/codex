@@ -1,0 +1,150 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:30:22Z",
+  "data": {
+    "key": "Mindlink",
+    "name": "Mindlink",
+    "description": "You forge a limited mental bond with another creature.",
+    "raw_tokens": [
+      {
+        "key": "TYPE",
+        "value": "Psionic"
+      },
+      {
+        "key": "CLASSES",
+        "value": "Psion=1[PREVARGTEQ:PsionicTelepath,1]"
+      },
+      {
+        "key": "SCHOOL",
+        "value": "Telepathy"
+      },
+      {
+        "key": "DESCRIPTOR",
+        "value": "Mind-Affecting"
+      },
+      {
+        "key": "COMPS",
+        "value": "Me"
+      },
+      {
+        "key": "CASTTIME",
+        "value": "1 standard action"
+      },
+      {
+        "key": "RANGE",
+        "value": "Close; see text"
+      },
+      {
+        "key": "TARGETAREA",
+        "value": "You and one other willing creature within range that has an Intelligence score of 3 or higher"
+      },
+      {
+        "key": "DURATION",
+        "value": "(CASTERLEVEL*10) min."
+      },
+      {
+        "key": "SAVEINFO",
+        "value": "None"
+      },
+      {
+        "key": "SPELLRES",
+        "value": "Yes (harmless)"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "PsionicPowersG-P"
+      },
+      {
+        "key": "DESC",
+        "value": "You forge a limited mental bond with another creature.|!PRERULE:1,DisplayFullSpell"
+      }
+    ],
+    "mods": [
+      {
+        "path": "35e/wizards_of_the_coast/rsrd/psionics/rsrd_spells.lst",
+        "line": 522,
+        "raw_tokens": [
+          {
+            "key": "DESC",
+            "value": "You forge a telepathic bond with your target. You can communicate telepathically through the bond even if you do not share a common language. No special power or influence is established as a result of the bond. Once the bond is formed, it works over any distance (although not from one plane to another). Augment: You can augment this power in one or both of the following ways. 1. If you spend 4 additional power points, you can attempt to create a telepathic bond with a creature that is not willing (Will save negates). 2. For every additional power point you spend, this power can affect an additional target. Any additional target cannot be more than 15 feet from another target of the power.|PRERULE:1,DisplayFullSpell"
+          }
+        ]
+      }
+    ],
+    "effective_tokens": [
+      {
+        "key": "TYPE",
+        "value": "Psionic"
+      },
+      {
+        "key": "CLASSES",
+        "value": "Psion=1[PREVARGTEQ:PsionicTelepath,1]"
+      },
+      {
+        "key": "SCHOOL",
+        "value": "Telepathy"
+      },
+      {
+        "key": "DESCRIPTOR",
+        "value": "Mind-Affecting"
+      },
+      {
+        "key": "COMPS",
+        "value": "Me"
+      },
+      {
+        "key": "CASTTIME",
+        "value": "1 standard action"
+      },
+      {
+        "key": "RANGE",
+        "value": "Close; see text"
+      },
+      {
+        "key": "TARGETAREA",
+        "value": "You and one other willing creature within range that has an Intelligence score of 3 or higher"
+      },
+      {
+        "key": "DURATION",
+        "value": "(CASTERLEVEL*10) min."
+      },
+      {
+        "key": "SAVEINFO",
+        "value": "None"
+      },
+      {
+        "key": "SPELLRES",
+        "value": "Yes (harmless)"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "PsionicPowersG-P"
+      },
+      {
+        "key": "DESC",
+        "value": "You forge a limited mental bond with another creature.|!PRERULE:1,DisplayFullSpell"
+      },
+      {
+        "key": "DESC",
+        "value": "You forge a telepathic bond with your target. You can communicate telepathically through the bond even if you do not share a common language. No special power or influence is established as a result of the bond. Once the bond is formed, it works over any distance (although not from one plane to another). Augment: You can augment this power in one or both of the following ways. 1. If you spend 4 additional power points, you can attempt to create a telepathic bond with a creature that is not willing (Will save negates). 2. For every additional power point you spend, this power can affect an additional target. Any additional target cannot be more than 15 feet from another target of the power.|PRERULE:1,DisplayFullSpell"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/wizards_of_the_coast/rsrd/psionics/rsrd_spells.lst",
+    "sha256": "4adc47befb3a134768f74fac4dc093badb8dd11c1c9bfea8eada7d68db53131e",
+    "line": 209,
+    "record_key": "Mindlink"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

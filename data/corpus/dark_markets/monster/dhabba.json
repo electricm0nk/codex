@@ -1,0 +1,73 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-24T06:53:03Z",
+  "data": {
+    "ability_keys": [
+      "dark_markets:monster_ability:dhabba_poison"
+    ],
+    "challenge_rating": "1",
+    "corpus_key": "Dhabba",
+    "external_ability_refs": [],
+    "has_spell_like_abilities": false,
+    "key": "dark_markets:monster:dhabba",
+    "monster_class": "Animal:2",
+    "name": "Dhabba",
+    "natural_attacks": [
+      {
+        "damage_dice": "1d6",
+        "name": "Bite"
+      }
+    ],
+    "race_subtype": null,
+    "race_type": "Animal",
+    "size": "M",
+    "source_page": "p.60",
+    "speeds": [
+      {
+        "feet": 40,
+        "mode": "Walk"
+      }
+    ],
+    "stat_adjustments": [
+      {
+        "ability": "STR",
+        "amount": 3
+      },
+      {
+        "ability": "DEX",
+        "amount": 6
+      },
+      {
+        "ability": "CON",
+        "amount": 2
+      },
+      {
+        "ability": "INT",
+        "amount": -8
+      },
+      {
+        "ability": "WIS",
+        "amount": 1
+      },
+      {
+        "ability": "CHA",
+        "amount": -5
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/campaign_setting/dark_markets/dm_races.lst",
+    "sha256": "5569bcb88fa7d1c7ed80ed3b18e64e21cfae0c9a86d60045a34a4fd97df2c17a",
+    "line": 8,
+    "record_key": "Dhabba"
+  },
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "wiring_class": "derived",
+  "wiring_class_signals": [
+    "derived:bonus"
+  ]
+}

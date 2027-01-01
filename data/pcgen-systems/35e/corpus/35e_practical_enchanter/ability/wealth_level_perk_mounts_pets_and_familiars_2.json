@@ -1,0 +1,48 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:22:50Z",
+  "data": {
+    "key": "Wealth Template ~ Common Companions",
+    "name": "Wealth Level Perk / Mounts, Pets, and Familiars",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Wealth Template ~ Common Companions"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "SpecialQuality.WTCommon"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.186"
+      },
+      {
+        "key": "BENEFIT",
+        "value": "You can obtain common animals, a light riding horse (likely a bit long in the tooth, but serviceable) and a healthy mutt to act as a guard dog. \"Noble\" animals, including hawks, purebred hounds, hunting cats, warhorses and exotic imports, are still out of reach."
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/distant_horizons_games/the_practical_enchanter/practical_enchanter_abilities.lst",
+    "sha256": "1eef29cb1bff86fa4f870bd157adc605646ad9202fb589604366903eb5849226",
+    "line": 106,
+    "record_key": "Wealth Template ~ Common Companions"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

@@ -1,0 +1,66 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T18:05:33Z",
+  "data": {
+    "key": "Regenerative Capability",
+    "name": "Regenerative Capability",
+    "description": "Your healing is at %1x the normal rate (also regrow limbs in 1d4+%2 weeks).",
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "Mutation"
+      },
+      {
+        "key": "TYPE",
+        "value": "MutantAbility.Mutation"
+      },
+      {
+        "key": "VISIBLE",
+        "value": "YES"
+      },
+      {
+        "key": "DEFINE",
+        "value": "healLvl|0"
+      },
+      {
+        "key": "DESC",
+        "value": "Your healing is at %1x the normal rate (also regrow limbs in 1d4+%2 weeks).|healLvl|(4-healLvl)"
+      },
+      {
+        "key": "STACK",
+        "value": "YES"
+      },
+      {
+        "key": "MULT",
+        "value": "YES"
+      },
+      {
+        "key": "CHOOSE",
+        "value": "NOCHOICE"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|healLvl|1+count(\"ABILITIES\",\"CATEGORY=Mutation\",\"NAME=Regenerative Capability\")"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.84"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "darwins_world_2/rpg_objects/darwins_world_2/survivors_guide/dw2sg_abilities_race.lst",
+    "sha256": "77bfc16bf65e67f33b50c7fed8d7613866864d32c4f5049e14313739984b328b",
+    "line": 421,
+    "record_key": "Regenerative Capability"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

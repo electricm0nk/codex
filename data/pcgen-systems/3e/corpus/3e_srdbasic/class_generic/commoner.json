@@ -1,0 +1,86 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:57:12Z",
+  "data": {
+    "key": "Commoner",
+    "name": "Commoner",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "HD",
+        "value": "4"
+      },
+      {
+        "key": "TYPE",
+        "value": "NPC"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "srdbasiccharacterclassesiii"
+      },
+      {
+        "key": "WEAPONBONUS",
+        "value": "TYPE=Simple"
+      },
+      {
+        "key": "BONUS",
+        "value": "COMBAT|BASEAB|classlevel(\"APPLIEDAS=NONEPIC\")/2|TYPE=Base.REPLACE"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|BASE.Fortitude,BASE.Reflex,BASE.Will|classlevel(\"APPLIEDAS=NONEPIC\")/3"
+      },
+      {
+        "key": "FACT",
+        "value": "ClassType|NPC"
+      },
+      {
+        "key": "FACT",
+        "value": "Abb|Com"
+      }
+    ],
+    "class_lines": [
+      {
+        "line": 523,
+        "head": "CLASS:Commoner",
+        "raw_tokens": [
+          {
+            "key": "STARTSKILLPTS",
+            "value": "2"
+          },
+          {
+            "key": "CSKILL",
+            "value": "Climb|TYPE=Craft|Handle Animal|Jump|Listen|TYPE=Profession|Ride|Spot|Swim|Use Rope"
+          }
+        ]
+      },
+      {
+        "line": 524,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|All Automatic Proficiencies"
+          }
+        ]
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/wizards_of_the_coast/srd/basics/srd_classes_base.lst",
+    "sha256": "c852dc7e44f33ef64d28236233f68c89ad73c7239d58d6ac3acbd6d6e6e6ce2f",
+    "line": 521,
+    "record_key": "Commoner"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

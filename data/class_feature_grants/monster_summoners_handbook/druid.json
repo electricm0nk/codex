@@ -1,0 +1,62 @@
+[
+  {
+    "key": "Elemental Ally ~ Elemental Eidolons",
+    "class": "Druid",
+    "level": 1,
+    "level_explicit": true,
+    "gate": "preclass",
+    "granted_via_archetype": true,
+    "corpus_record_exists": true,
+    "source": {
+      "kind": "class_feature_grant",
+      "path": "pathfinder/paizo/player_companion/monster_summoners_handbook/msh_abilities_class.lst",
+      "sha256": "959629307456ac22e77fc56193849fd2fd89e480c6b67a2c0bf6d09489d47b7c",
+      "line": 38
+    }
+  },
+  {
+    "key": "Elemental Ally ~ Elemental Empathy",
+    "class": "Druid",
+    "level": 1,
+    "level_explicit": true,
+    "gate": "preclass",
+    "granted_via_archetype": true,
+    "corpus_record_exists": true,
+    "source": {
+      "kind": "class_feature_grant",
+      "path": "pathfinder/paizo/player_companion/monster_summoners_handbook/msh_abilities_class.lst",
+      "sha256": "959629307456ac22e77fc56193849fd2fd89e480c6b67a2c0bf6d09489d47b7c",
+      "line": 38
+    }
+  },
+  {
+    "key": "Elemental Ally ~ Elemental Magic",
+    "class": "Druid",
+    "level": 1,
+    "level_explicit": true,
+    "gate": "preclass",
+    "granted_via_archetype": true,
+    "corpus_record_exists": true,
+    "source": {
+      "kind": "class_feature_grant",
+      "path": "pathfinder/paizo/player_companion/monster_summoners_handbook/msh_abilities_class.lst",
+      "sha256": "959629307456ac22e77fc56193849fd2fd89e480c6b67a2c0bf6d09489d47b7c",
+      "line": 38
+    }
+  },
+  {
+    "key": "Elemental Ally ~ Elemental Resistance",
+    "class": "Druid",
+    "level": 4,
+    "level_explicit": true,
+    "gate": "preclass",
+    "granted_via_archetype": true,
+    "corpus_record_exists": true,
+    "source": {
+      "kind": "class_feature_grant",
+      "path": "pathfinder/paizo/player_companion/monster_summoners_handbook/msh_abilities_class.lst",
+      "sha256": "959629307456ac22e77fc56193849fd2fd89e480c6b67a2c0bf6d09489d47b7c",
+      "line": 38
+    }
+  }
+]

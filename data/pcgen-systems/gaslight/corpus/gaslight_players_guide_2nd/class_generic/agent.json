@@ -1,0 +1,188 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T18:11:23Z",
+  "data": {
+    "key": "Agent",
+    "name": "Agent",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "HD",
+        "value": "6"
+      },
+      {
+        "key": "TYPE",
+        "value": "PC.Advanced"
+      },
+      {
+        "key": "MAXLEVEL",
+        "value": "10"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.121"
+      },
+      {
+        "key": "DEFINE",
+        "value": "AgentLVL|0"
+      },
+      {
+        "key": "BONUS",
+        "value": "COMBAT|BASEAB|classlevel()*3/4|TYPE=Base.REPLACE|PREVAREQ:UseAlternateBABProgression,0"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|BASE.Fortitude|classlevel()/3"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|BASE.Reflex|classlevel()/2+2"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|BASE.Will|classlevel()/3"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|AgentLVL|CL"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|ClassDefense|1+(AgentLCL>=2)+(AgentLCL>=4)+(AgentLCL>=5)+(AgentLCL>=7)+(AgentLCL>=8)+(AgentLCL>=9)"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|Reputation|(AgentLVL>4)+(AgentLCL>8)"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|ClassBABModerate|classlevel()|PREVAREQ:UseFractionalBAB,1"
+      }
+    ],
+    "class_lines": [
+      {
+        "line": 401,
+        "head": "CLASS:Agent",
+        "raw_tokens": [
+          {
+            "key": "PRESKILL",
+            "value": "2,Speak Language=1,Research=1"
+          },
+          {
+            "key": "PRESTAT",
+            "value": "2,INT=13,CHA=11"
+          },
+          {
+            "key": "PRETEXT",
+            "value": "Ability Score: Int 13 or higher, Cha 11 or higher Base Attack Bonus: +2 Allegiance: Must have at least one allegiance to a specific organization Skills: Speak Language 1 rank, Research 1 rank"
+          },
+          {
+            "key": "PRETOTALAB",
+            "value": "2"
+          }
+        ]
+      },
+      {
+        "line": 403,
+        "head": "CLASS:Agent",
+        "raw_tokens": [
+          {
+            "key": "STARTSKILLPTS",
+            "value": "4"
+          },
+          {
+            "key": "CSKILL",
+            "value": "Athletics|Concentration|Decipher Script|Demolitions|Disable Device|Deception|Forgery|Gather Information|Investigate|Knowledge (Civics)|Notice|TYPE=Operate Vehicle|Persuasion|Profession|Read/Write Language|Repair|Research|Search|Sense Motive|Stealth|Speak Language|Treat Injury"
+          }
+        ]
+      },
+      {
+        "line": 405,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Agent ~ Jurisdiction"
+          }
+        ]
+      },
+      {
+        "line": 406,
+        "head": "2",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Agent ~ Big Brother"
+          }
+        ]
+      },
+      {
+        "line": 407,
+        "head": "3",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Agent ~ Bonus Feats"
+          }
+        ]
+      },
+      {
+        "line": 408,
+        "head": "4",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Agent ~ Only the Best"
+          }
+        ]
+      },
+      {
+        "line": 409,
+        "head": "5",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Agent ~ Signature Kit"
+          }
+        ]
+      },
+      {
+        "line": 410,
+        "head": "7",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Agent ~ Team Effort"
+          }
+        ]
+      },
+      {
+        "line": 411,
+        "head": "9",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Agent ~ Safe House"
+          }
+        ]
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "gaslight/battlefield_press/gaslight/gaslight_players_guide_2nd/gaslight_class.lst",
+    "sha256": "afe3e60fb3bb0c399f75675108bdd75103f3a81a8acd2430baf62798999fb777",
+    "line": 399,
+    "record_key": "Agent"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

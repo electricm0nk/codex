@@ -1,0 +1,128 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-15T11:51:14Z",
+  "data": {
+    "key": "Codex-Named Unit (class_feature_advanced_class_origins_aco_abilities_class_lst_306)",
+    "name": "Codex-Named Unit (class_feature_advanced_class_origins_aco_abilities_class_lst_306)",
+    "class": null,
+    "description": "While the twisted power of the demon-worshiping Bekyar's skalds is great, it comes at a terrible price.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Codex-Named Unit (class_feature_advanced_class_origins_aco_abilities_class_lst_306)"
+      },
+      {
+        "key": "NAMEISPI",
+        "value": "YES"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Archetype"
+      },
+      {
+        "key": "TYPE",
+        "value": "Archetype.SkaldArchetype"
+      },
+      {
+        "key": "PRECLASS",
+        "value": "1,Skald=1"
+      },
+      {
+        "key": "PREMULT",
+        "value": "1,[PREABILITY:1,CATEGORY=Archetype,Codex-Named Unit (class_feature_advanced_class_origins_aco_abilities_class_lst_306)],[!PREFACT:1,ABILITIES,Codex-Named Unit (class_feature_advanced_class_origins_aco_abilities_class_lst_306)_ClassSkills=True,Codex-Named Unit (class_feature_advanced_class_origins_aco_abilities_class_lst_306)_VersatilePerformance=True,Codex-Named Unit (class_feature_advanced_class_origins_aco_abilities_class_lst_306)_RagePower3=True,Codex-Named Unit (class_feature_advanced_class_origins_aco_abilities_class_lst_306)_RagePower6=True,Codex-Named Unit (class_feature_advanced_class_origins_aco_abilities_class_lst_306)_RagePower9=True]"
+      },
+      {
+        "key": "DESC",
+        "value": "While the twisted power of the demon-worshiping Bekyar's skalds is great, it comes at a terrible price."
+      },
+      {
+        "key": "ABILITY",
+        "value": "Internal|AUTOMATIC|Codex-Named Unit (class_feature_advanced_class_origins_aco_abilities_class_lst_306) ~ Skills|PRECLASS:1,Skald=1"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Codex-Named Unit (class_feature_advanced_class_origins_aco_abilities_class_lst_306) ~ Versatile Performance|PRECLASS:1,Skald=1"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Codex-Named Unit (class_feature_advanced_class_origins_aco_abilities_class_lst_306) ~ Fiendish Maw|PRECLASS:1,Skald=3"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Codex-Named Unit (class_feature_advanced_class_origins_aco_abilities_class_lst_306) ~ Abyssal Wrath|PRECLASS:1,Skald=6"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Codex-Named Unit (class_feature_advanced_class_origins_aco_abilities_class_lst_306) ~ Demonic Conquest|PRECLASS:1,Skald=7"
+      },
+      {
+        "key": "COST",
+        "value": "0"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.18"
+      },
+      {
+        "key": "FACT",
+        "value": "Skald_Archetype_ClassSkills|true"
+      },
+      {
+        "key": "FACT",
+        "value": "Skald_Archetype_VersatilePerformance|true"
+      },
+      {
+        "key": "FACT",
+        "value": "Skald_Archetype_RagePower3|true"
+      },
+      {
+        "key": "FACT",
+        "value": "Skald_Archetype_RagePower6|true"
+      },
+      {
+        "key": "FACT",
+        "value": "Skald_Archetype_RagePower9|true"
+      },
+      {
+        "key": "FACT",
+        "value": "Skald_CF_RagePower3|true"
+      },
+      {
+        "key": "FACT",
+        "value": "Skald_CF_RagePower6|true"
+      },
+      {
+        "key": "FACT",
+        "value": "Skald_CF_RagePower9|true"
+      },
+      {
+        "key": "TYPE",
+        "value": "PFSNotLegal"
+      },
+      {
+        "key": "!PRECHARACTERTYPE",
+        "value": "1,PC"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/advanced_class_origins/aco_abilities_class.lst",
+    "sha256": "774655ff930b470196459b838950bf0e7ec0a32ba615056e9608d2a13abd3f5a",
+    "line": 306,
+    "record_key": "Codex-Named Unit (class_feature_advanced_class_origins_aco_abilities_class_lst_306)"
+  },
+  "wiring_class": "computed",
+  "wiring_class_signals": [
+    "computed:pre_guard"
+  ],
+  "license": "PI-REDACTED",
+  "pi_field": "name,raw_tokens",
+  "pi_marker": "redacted",
+  "codex_generated_name": true,
+  "rename": {
+    "reason": "name_pi_blocked",
+    "coordinate": "advanced_class_origins:aco_abilities_class.lst:306"
+  }
+}

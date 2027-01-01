@@ -1,0 +1,50 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:57:12Z",
+  "data": {
+    "key": "Half-Elf Resistance",
+    "name": "+2 racial saving throw bonus against enchantment spells or effects",
+    "description": "+2 racial saving throw bonus against enchantment spells or effects",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Half-Elf Resistance"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "HalfElfRacialTrait.SpecialQuality"
+      },
+      {
+        "key": "VISIBLE",
+        "value": "DISPLAY"
+      },
+      {
+        "key": "DESC",
+        "value": "+2 racial saving throw bonus against enchantment spells or effects"
+      },
+      {
+        "key": "ASPECT",
+        "value": "SaveBonus|+2 racial saving throw bonus against enchantment spells or effects"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/wizards_of_the_coast/srd/basics/srd_abilities_racial.lst",
+    "sha256": "fa5fcdf1a0b86012798192eca7bdfef22f2218ae0ec97dadf792ba86ea840aa5",
+    "line": 208,
+    "record_key": "Half-Elf Resistance"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

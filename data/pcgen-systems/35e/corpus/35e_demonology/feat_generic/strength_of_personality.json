@@ -1,0 +1,48 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:25:00Z",
+  "data": {
+    "key": "Strength of Personality",
+    "name": "Strength of Personality",
+    "description": "You have an incredibly strong will and are able to dominate many demons with your words.",
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "FEAT"
+      },
+      {
+        "key": "TYPE",
+        "value": "Special"
+      },
+      {
+        "key": "PREABILITY",
+        "value": "1,CATEGORY=FEAT,Iron Will"
+      },
+      {
+        "key": "DESC",
+        "value": "You have an incredibly strong will and are able to dominate many demons with your words."
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.41"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/mongoose_publishing/encyclopaedia_arcane/demonology/demonology_feats.lst",
+    "sha256": "b270eddeb8507a4d40375bc0188934652b1bd1a7ddaf27d3c96451bc71cee0a7",
+    "line": 10,
+    "record_key": "Strength of Personality"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

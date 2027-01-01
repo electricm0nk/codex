@@ -55,7 +55,8 @@
 //! `Pool(<category>)`); an editable pool has no count budget (no rule grants it; the player or GM sets it), so
 //! it serves no rows and refuses no pick for room. Picks are `ability_selections` rows
 //! (`background|<pool>|<record>|<level>|`), held when pools are read, so a pick that grants a pool grants it
-//! (Horror Adventures: the corruption optional rule grants a corruption).
+//! (Horror Adventures: the corruption optional rule grants a corruption). A GM award that takes a target (`+1 Skill
+//! Rank` a skill, `Add Language` a language; [`award_target`]) is offered with that choice, and its pick saves it.
 
 use std::collections::{BTreeMap, HashMap};
 use std::sync::OnceLock;
@@ -460,7 +461,8 @@ fn pool_grants_in(
         let Some(rule) = package.rule(id) else { continue };
         let (Some(pool), SheetValue::Number(amount)) = (granted_pool(package, rule), &rule.value) else { continue };
         let grants = match subtab {
-            SubTab::ClassFeatures => is_class_feature_grant(rule) || pool == DOMAIN_POOL,
+            // The favored class record (`Paladin`, held by the favored class choice) grants the Favored Class sub-tab's pool.
+            SubTab::ClassFeatures => (is_class_feature_grant(rule) || pool == DOMAIN_POOL) && pool != FAVORED_BONUS_POOL,
             _ => rule.subject == Subject::Character && ability_category(pool).is_some_and(|category| category.subtab == subtab.id()),
         };
         if !grants {
@@ -605,7 +607,61 @@ pub fn parameter_pool(rule: &SheetRule) -> String {
 /// for (a weapon class, `QUALIFIED`, a spellcaster, an untagged base category), a school, an item and free text list no
 /// value: the player writes it in.
 pub fn parameter_choice(package: &SheetRulePackage, rule: &SheetRule) -> Option<ParameterChoice> {
-    let offer = parameter_offer(rule)?;
+    parameter_offer(rule).map(|offer| offered_values(package, &offer))
+}
+
+/// The target a GM award asks for (PCGen's `CHOOSE:` on the award, its own offer): a skill or a language, with the values
+/// it lists. The skill list the award carries is PCGen's filter `RANKS=MAXRANK|TYPE=Base`: the skills tagged `Base`, by
+/// their printed names; the max-rank rule is the rank fold's (`skill_allocation::misc_pick_skill_ranks`).
+fn award_choice(package: &SheetRulePackage, rule: &SheetRule) -> Option<ParameterChoice> {
+    let offer = rule.offers.as_ref().filter(|offer| offer.id == rule.id && rule.tags.iter().any(|tag| tag == "GM_Award"))?;
+    match &offer.from {
+        OptionSet::Skills(_) => {
+            let mut values: Vec<String> = base_skills(package).map(|(_, label)| label).collect();
+            values.sort();
+            values.dedup();
+            Some(ParameterChoice { words: "a skill".to_owned(), values })
+        }
+        OptionSet::Languages(_) => Some(offered_values(package, offer)),
+        _ => None,
+    }
+}
+
+/// The skills a skill rank is bought in (tagged `Base`), as `(slug, printed name)`.
+fn base_skills(package: &SheetRulePackage) -> impl Iterator<Item = (&str, String)> {
+    package.rules_of_kind("skill").filter(|skill| !skill.id.contains('#') && skill.tags.iter().any(|tag| tag == "Base")).filter_map(|skill| {
+        let slug = split_rule_id(&skill.id).2;
+        crate::rules_core::level_up_option_filter::skill_label(package, slug).map(|label| (slug, label))
+    })
+}
+
+/// The saved `target` of a GM award pick whose chosen value is `value` (one of [`award_choice`]'s values): a skill as its
+/// skill id (`skill:bluff`, the form the import saves and the rank fold reads), a language as its name. `None` when the
+/// record takes no target or `value` is not one of its values.
+pub fn award_target(package: &SheetRulePackage, record_key: &str, value: &str) -> Option<String> {
+    let rule = package.rule(record_key)?;
+    let choice = award_choice(package, rule)?;
+    if !choice.values.iter().any(|offered| offered == value) {
+        return None;
+    }
+    match rule.offers.as_ref().map(|offer| &offer.from) {
+        Some(OptionSet::Skills(_)) => base_skills(package).find(|(_, label)| label == value).map(|(slug, _)| format!("skill:{slug}")),
+        _ => Some(value.to_owned()),
+    }
+}
+
+/// The printed words of a held pick's saved `target` (the inverse of [`award_target`]): a skill id (`skill:bluff`) as
+/// its skill's name, any other target (a language, a class feature's parameter) as saved. `None` when it names a skill
+/// the package does not hold.
+pub fn target_label(package: &SheetRulePackage, target: &str) -> Option<String> {
+    match target.strip_prefix("skill:") {
+        Some(slug) => crate::rules_core::level_up_option_filter::skill_label(package, slug),
+        None => Some(target.to_owned()),
+    }
+}
+
+/// The values an offer lists ([`parameter_choice`]).
+fn offered_values(package: &SheetRulePackage, offer: &Choice) -> ParameterChoice {
     let named = |kind: &str, names: &[String], all: bool| -> Vec<String> {
         package
             .rules_of_kind(kind)
@@ -641,13 +697,13 @@ pub fn parameter_choice(package: &SheetRulePackage, rule: &SheetRule) -> Option<
             .map(display_label)
             .collect(),
         OptionSet::Rules { pool, tags, .. } if !(tags.is_empty() && BASE_CATEGORY_POOLS.contains(&pool.as_str())) => {
-            package.rules.values().filter(|member| offer_selects(&offer, member) && !member.label.is_empty()).map(display_label).collect()
+            package.rules.values().filter(|member| offer_selects(offer, member) && !member.label.is_empty()).map(display_label).collect()
         }
         _ => Vec::new(),
     };
     values.sort();
     values.dedup();
-    Some(ParameterChoice { words: crate::rules_core::sheet_rule_catalog::option_set_words(package, &offer.from), values })
+    ParameterChoice { words: crate::rules_core::sheet_rule_catalog::option_set_words(package, &offer.from), values }
 }
 
 /// The option id a saved Class Features, Background or Misc pick is held under: `<pool>:<record>`, then
@@ -896,7 +952,7 @@ fn category_options(package: &SheetRulePackage, input: &CharacterInput, base: &P
                 category: Some(category.name.clone()),
                 qualified: unmet.is_empty(),
                 unmet,
-                parameter: None,
+                parameter: award_choice(package, rule),
                 description: (!prose.trim().is_empty()).then_some(prose),
             });
         }
@@ -1150,7 +1206,7 @@ pub fn ability_options(
         SubTab::Traits => trait_options(package, input, base),
         SubTab::ClassFeatures => unrefused(class_feature_options(GameSystem::Pathfinder1e, package, input, Some(base))),
         SubTab::Archetype => archetype_options(package, input, base),
-        SubTab::FavoredClass => favored_class_options(package, input),
+        SubTab::FavoredClass => favored_class_options(package, input, base),
         SubTab::Background | SubTab::Misc => category_options(package, input, base, subtab),
     }
 }
@@ -1359,7 +1415,7 @@ pub(crate) fn pool_members(pool: &str) -> Option<&'static PoolMembers> {
 }
 
 /// [`pool_members`] of `system`'s package: each converted package ships its own `_pool_members.json`.
-fn pool_members_in(system: GameSystem, pool: &str) -> Option<&'static PoolMembers> {
+pub(crate) fn pool_members_in(system: GameSystem, pool: &str) -> Option<&'static PoolMembers> {
     static MEMBERS: [OnceLock<BTreeMap<String, PoolMembers>>; 2] = [const { OnceLock::new() }; 2];
     let (slot, text) = match system {
         GameSystem::Pathfinder1e => (0, include_str!("../../data/sheet_rules/_pool_members.json")),
@@ -1558,11 +1614,17 @@ pub const FAVORED_HIT_POINT: &str = "core_rulebook:class_feature:favored_class_b
 pub const FAVORED_SKILL_RANK: &str = "core_rulebook:class_feature:favored_class_bonus_skill_rank";
 /// A held bonus's option id is its pool and record, then `@` and the character level it was taken at.
 const PICK_LEVEL_SEPARATOR: char = '@';
-/// The race alternates the corpus lacks (`artifacts/epic_3/E3.8/figures.py`: the oracle types 703
-/// favored class bonus options, the package converts the 2 core ones).
-const RACE_ALTERNATES_GAP: &str = "The corpus holds none of the race alternate favored class options (PCGen's Advanced Player's \
-     Guide / Advanced Race Guide lists name 703 favored class bonus options; the converted books carry only the Core Rulebook's \
-     +1 hit point and +1 skill rank), so only those two can be taken.";
+/// The tag every race alternate favored class bonus record carries (PCGen `TYPE:...FavoredClassBonus...`),
+/// beside `FavoredClass<Class>` naming the class it is for.
+const FAVORED_BONUS_TAG: &str = "FavoredClassBonus";
+
+/// Whether `rule` is a race alternate favored class bonus for the class `class_id` (`class:paladin` and
+/// the tag `FavoredClassPaladin`; words and case folded, so `class:unchained_rogue` is not `Rogue`'s).
+fn race_alternate_for(rule: &SheetRule, class_id: &str) -> bool {
+    let class = class_id.strip_prefix("class:").unwrap_or(class_id).replace('_', "");
+    rule.tags.iter().any(|tag| tag == FAVORED_BONUS_TAG)
+        && rule.tags.iter().any(|tag| tag.strip_prefix("FavoredClass").is_some_and(|named| !named.is_empty() && named.eq_ignore_ascii_case(&class)))
+}
 
 /// The class id `input` saves as its favored class (Core Rulebook p.31: one, chosen at 1st level).
 pub fn favored_class(input: &CharacterInput) -> Option<&str> {
@@ -1659,8 +1721,9 @@ pub fn favored_pick_of(option_id: &str) -> Option<(&str, u8)> {
 }
 
 /// The favored class choices: each held class, the two core bonuses, each held bonus (its own id, so
-/// the Selected list names it with its level), and the race alternates the corpus lacks, as a sentence.
-fn favored_class_options(package: &SheetRulePackage, input: &CharacterInput) -> Vec<AbilityOption> {
+/// the Selected list names it with its level), and the race alternates of the favored class, each
+/// qualified when its gate (race, class) is met.
+fn favored_class_options(package: &SheetRulePackage, input: &CharacterInput, base: &PilotBaseChassisComputation) -> Vec<AbilityOption> {
     let favored = favored_class(input);
     let mut options: Vec<AbilityOption> = input
         .chosen
@@ -1714,16 +1777,35 @@ fn favored_class_options(package: &SheetRulePackage, input: &CharacterInput) -> 
             description: None,
         });
     }
-    options.push(AbilityOption {
-        id: format!("{FAVORED_BONUS_POOL}:race_alternates"),
-        label: "Race alternate options".to_owned(),
-        pool: FAVORED_BONUS_POOL.to_owned(),
-        category: Some("not in the corpus".to_owned()),
-        qualified: false,
-        unmet: vec![RACE_ALTERNATES_GAP.to_owned()],
-        parameter: None,
-        description: Some(RACE_ALTERNATES_GAP.to_owned()),
-    });
+    if let Some(class) = favored {
+        let facts = CharacterFacts::from_character(input, base);
+        let held = held_set(package, &HeldSeed::from_character(input, base), &facts);
+        let mut alternates: Vec<AbilityOption> = package
+            .rules
+            .values()
+            .filter(|rule| !rule.id.contains('#') && race_alternate_for(rule, class))
+            // A name two books print is one option, the printing `find` takes.
+            .filter(|rule| {
+                let (_, kind, slug) = split_rule_id(&rule.id);
+                package.find(kind, slug).is_some_and(|id| *id == rule.id)
+            })
+            .map(|rule| {
+                let unmet = ability_prereqs::unmet(package, &held, &facts, &rule.applies);
+                AbilityOption {
+                    id: format!("{FAVORED_BONUS_POOL}:{}", rule.id),
+                    label: display_label(rule),
+                    pool: FAVORED_BONUS_POOL.to_owned(),
+                    category: Some("race alternate".to_owned()),
+                    qualified: unmet.is_empty(),
+                    unmet,
+                    parameter: None,
+                    description: None,
+                }
+            })
+            .collect();
+        alternates.sort_by(|a, b| (!a.qualified, &a.label, &a.id).cmp(&(!b.qualified, &b.label, &b.id)));
+        options.extend(alternates);
+    }
     options
 }
 
@@ -1757,7 +1839,7 @@ mod tests {
     }
 
     /// A Wizard 1 / Fighter 2 favoring Fighter: its bonuses open at character levels 2 and 3; a bonus
-    /// saved at level 1 (a Wizard level) counts for nothing, and the race alternates are a sentence.
+    /// saved at level 1 (a Wizard level) counts for nothing; no gap sentence stands for the race alternates.
     #[test]
     fn ability_budget_favored_class_counts_only_levels_of_the_favored_class() {
         use crate::rules_core::character_input::{AbilitySelection, SelectedChoice};
@@ -1775,11 +1857,54 @@ mod tests {
         assert_eq!(row(&budget, "abilities.budget.favored_class.favored_class_bonus.granted"), 2);
         assert_eq!(favored_next_level(&input, 0), None);
         assert_eq!(favored_pick_of("favored_class_bonus:core_rulebook:class_feature:favored_class_bonus_hit_point@2"), Some((FAVORED_HIT_POINT, 2)));
-        let options = favored_class_options(package(), &input);
-        let gap = options.iter().find(|o| o.id == "favored_class_bonus:race_alternates").expect("the gap sentence");
-        assert!(!gap.qualified && gap.unmet[0].contains("703"), "{:?}", gap.unmet);
+        let options = favored_class_options(package(), &input, &compute_pilot_base_chassis(&input));
+        assert!(!options.iter().any(|o| o.id == "favored_class_bonus:race_alternates"), "the race alternates are records now");
         let wizard = options.iter().find(|o| o.id == "favored_class:class:wizard").expect("wizard offered");
         assert!(!wizard.qualified && wizard.unmet[0].contains("Fighter"), "{:?}", wizard.unmet);
+    }
+
+    /// A Human Paladin 6 favoring Paladin is offered the paladin's race alternate bonuses (the Human one, the
+    /// Advanced Player's Guide's +1 energy resistance, among them), each gated as its record is: the favored
+    /// class is held (PCGen's `Paladin` favored class ability, so no "requires Paladin"), another race's
+    /// alternate is not qualified; no other class's alternate is offered, none before a favored class is
+    /// chosen, and the Class Features sub-tab gains no favored class pool.
+    /// **Does not cover:** the race gate (`requires IsHuman`): no race's identity template (`Race ~ Human` ->
+    /// `IsHuman`) is held, because the race's `Racial Traits ~ <race>` record converts from its `.MOD` row
+    /// only (`human_abilities_globalvar.lst:10`) and drops its plain row's `TEMPLATE:` -- found card CODEX-190.
+    #[test]
+    fn ability_budget_favored_class_offers_the_favored_class_race_alternates() {
+        use crate::rules_core::character_input::SelectedChoice;
+        const HUMAN_PALADIN: &str = "favored_class_bonus:advanced_players_guide:race_trait:favored_class_bonus_energy_resistance_paladin";
+        const AASIMAR_PALADIN: &str = "favored_class_bonus:advanced_race_guide:race_trait:favored_class_bonus_paladin_aasimar";
+        let mut input = input_for(&load_sweep_fixture().expect("census fixture"), "paladin", 6);
+        input.chosen.race_id = "race:human".to_owned();
+        let offered = |input: &CharacterInput| favored_class_options(package(), input, &compute_pilot_base_chassis(input));
+        assert!(!offered(&input).iter().any(|o| o.id == HUMAN_PALADIN), "no favored class chosen yet");
+        input.chosen.selected_choices.push(SelectedChoice { choice_set_id: FAVORED_CLASS_CHOICE_ID.to_owned(), selection_id: "class:paladin".to_owned() });
+        let options = offered(&input);
+        let human = options.iter().find(|o| o.id == HUMAN_PALADIN).expect("the Human paladin alternate");
+        assert!(!human.unmet.iter().any(|why| why == "requires Paladin"), "the favored class is held: {:?}", human.unmet);
+        assert!(human.qualified, "a human holds the human identity template the alternate is gated on: {:?}", human.unmet);
+        let class_features = ability_options(package(), &input, &compute_pilot_base_chassis(&input), SubTab::ClassFeatures);
+        assert!(!class_features.iter().any(|o| o.pool == FAVORED_BONUS_POOL), "the favored class bonus is the Favored Class sub-tab's pool only");
+        assert_eq!((human.label.as_str(), human.pool.as_str()), ("Bonus Energy Resistance", FAVORED_BONUS_POOL));
+        let aasimar = options.iter().find(|o| o.id == AASIMAR_PALADIN).expect("another race's paladin alternate");
+        assert!(!aasimar.qualified && !aasimar.unmet.is_empty(), "{:?}", aasimar.unmet);
+        let other_class = |o: &&AbilityOption| o.id.contains(":race_trait:") && !package().rule(&o.id[FAVORED_BONUS_POOL.len() + 1..]).is_some_and(|r| r.tags.iter().any(|t| t == "FavoredClassPaladin"));
+        assert!(!options.iter().any(|o| other_class(&o)), "only the paladin's alternates are offered");
+    }
+
+    /// An alternate two books print under one name is offered once, as the printing that states its bonus as a
+    /// number: the druid's energy resistance (the Advanced Player's Guide's printing states words only, the
+    /// Advanced Race Guide's a `druid_energy_resistance` pool bonus).
+    #[test]
+    fn ability_budget_favored_class_offers_one_printing_of_a_race_alternate() {
+        use crate::rules_core::character_input::SelectedChoice;
+        let mut input = input_for(&load_sweep_fixture().expect("census fixture"), "druid", 4);
+        input.chosen.selected_choices.push(SelectedChoice { choice_set_id: FAVORED_CLASS_CHOICE_ID.to_owned(), selection_id: "class:druid".to_owned() });
+        let options = favored_class_options(package(), &input, &compute_pilot_base_chassis(&input));
+        let printings: Vec<&str> = options.iter().map(|o| o.id.as_str()).filter(|id| id.ends_with(":race_trait:favored_class_bonus_energy_resistance_druid")).collect();
+        assert_eq!(printings, ["favored_class_bonus:advanced_race_guide:race_trait:favored_class_bonus_energy_resistance_druid"]);
     }
 
     /// E0.1's mapping (`artifacts/epic_0/abilities-census.json` `subtabs.<tab>.pcgen_categories_player_editable`):
@@ -1848,6 +1973,36 @@ mod tests {
         assert!(refusal.contains("region_of_origin pool"), "{refusal}");
         let monastery = options.iter().find(|o| o.pool == "monastery_reward").expect("a monastery reward");
         assert_eq!(budget.refusal(package(), &monastery.id), None, "an editable pool has no count to refuse on");
+    }
+
+    /// A GM award that takes a target (PCGen's `CHOOSE:` on the award) offers it on the Misc sub-tab: `+1 Skill Rank`
+    /// the skills, `Add Language` the spoken languages; an award that takes none offers no parameter. A skill's
+    /// value saves as its skill id (`skill:bluff`), the form the import saves and the rank fold reads.
+    #[test]
+    fn ability_budget_misc_a_gm_award_that_takes_a_target_offers_its_values() {
+        let input = level_one_with(&[]);
+        let base = crate::rules_core::pilot_compute::compute_pilot_base_chassis(&input);
+        let options = ability_options(package(), &input, &base, SubTab::Misc);
+        let award = |id: &str| options.iter().find(|o| o.id == format!("gm_awards:core_rulebook:ability:{id}")).unwrap_or_else(|| panic!("no {id}"));
+        let rank = award("1_skill_rank__40f367562f28f03e").parameter.as_ref().expect("+1 Skill Rank takes a skill");
+        assert!(rank.values.iter().any(|v| v == "Bluff") && rank.values.iter().any(|v| v == "Knowledge (Planes)"), "{:?}", rank.values);
+        let language = award("add_language").parameter.as_ref().expect("Add Language takes a language");
+        assert!(language.values.iter().any(|v| v == "Elven"), "{:?}", language.values);
+        assert_eq!(award("1_con_score_bonus__6aa4ec4db6fe0d14").parameter, None, "an ability score award takes no target");
+        assert_eq!(award_target(package(), "core_rulebook:ability:1_skill_rank__40f367562f28f03e", "Bluff"), Some("skill:bluff".to_owned()));
+        assert_eq!(award_target(package(), "core_rulebook:ability:add_language", "Elven"), Some("Elven".to_owned()));
+        assert_eq!(award_target(package(), "core_rulebook:ability:1_skill_rank__40f367562f28f03e", "Not A Skill"), None);
+    }
+
+    /// A held pick's saved target reads by its printed name: a skill id by its skill's name (the inverse of
+    /// [`award_target`]), any other target as saved; a skill the package does not hold reads as unknown (`None`).
+    #[test]
+    fn ability_budget_a_held_target_reads_by_its_printed_name() {
+        assert_eq!(target_label(package(), "skill:bluff"), Some("Bluff".to_owned()));
+        let planes = award_target(package(), "core_rulebook:ability:1_skill_rank__40f367562f28f03e", "Knowledge (Planes)").expect("a skill");
+        assert_eq!(target_label(package(), &planes), Some("Knowledge (Planes)".to_owned()));
+        assert_eq!(target_label(package(), "Elven"), Some("Elven".to_owned()));
+        assert_eq!(target_label(package(), "skill:not_a_skill"), None);
     }
 
     /// Horror Adventures: corruption is an optional rule (Misc, Optional Rules Systems, an editable pool);
@@ -2032,6 +2187,17 @@ mod tests {
                     .max_by_key(|class| class.len())
                     .map(|class| (*class).to_owned())
             })
+            // A class whose name is product identity ships under a neutral slug (`_id_aliases.json`), but its
+            // features keep the old class name as their slug prefix: the longest prefix the renamed table maps to a class.
+            .or_else(|| {
+                slug.match_indices('_')
+                    .map(|(at, _)| &slug[..at])
+                    .chain(std::iter::once(slug))
+                    .filter_map(|old| package().renamed_slug("class", old))
+                    .filter(|new| classes.contains(new))
+                    .last()
+                    .map(str::to_owned)
+            })
     }
 
     /// The rules declaring a variable a grant line's own gate reads (a kineticist's `Element Tracker Air`
@@ -2100,6 +2266,7 @@ mod tests {
         };
         let mut rows = 0;
         let mut feat_pools = 0;
+        let mut favored_pools = 0;
         let mut listed = 0;
         let mut through_a_choice: Vec<(String, String, Vec<String>)> = Vec::new();
         let mut unexplained: Vec<String> = Vec::new();
@@ -2113,6 +2280,9 @@ mod tests {
                 rows += 1;
             } else if slug == FEAT_POOL_ID || rules.iter().any(|rule| feat_pool_of(rule).is_some()) {
                 feat_pools += 1;
+            } else if slug == FAVORED_BONUS_POOL {
+                // CODEX-170: the favored class bonus is the Favored Class sub-tab's pool, not a Class Features grant.
+                favored_pools += 1;
             } else if gaps.contains(&name.as_str()) {
                 listed += 1;
             } else {
@@ -2133,7 +2303,7 @@ mod tests {
         });
         let not_proved: Vec<String> = proved.iter().filter(|(_, ok)| !ok).map(|(slug, _)| slug.clone()).collect();
         eprintln!(
-            "census: {} classes; class-owned pools: grant row on a class seed {rows}, grant row through a choice {}, Feats sub-tab {feat_pools}, data gap {listed}; not proved {not_proved:?}; unexplained {unexplained:?}",
+            "census: {} classes; class-owned pools: grant row on a class seed {rows}, grant row through a choice {}, Feats sub-tab {feat_pools}, Favored Class sub-tab {favored_pools}, data gap {listed}; not proved {not_proved:?}; unexplained {unexplained:?}",
             classes.len(),
             proved.len() - not_proved.len(),
         );
@@ -2285,14 +2455,17 @@ mod tests {
         let census = census();
         let all = census["data_gap_list"].as_array().expect("gap list");
         assert_eq!(all.len(), 4, "E0.1 lists three class-feature pool gaps and the Favored Class race alternates");
-        let favored = all.iter().find(|g| g["subtab"] == "Favored Class").expect("the Favored Class gap");
-        assert_eq!(favored["sentence"].as_str(), Some(RACE_ALTERNATES_GAP), "the Favored Class notice is E0.1's sentence");
+        // The Favored Class gap of E0.1's list is closed: the race alternates are converted records
+        // (`ability_budget_favored_class_offers_the_favored_class_race_alternates`).
+        assert!(all.iter().any(|g| g["subtab"] == "Favored Class"), "E0.1's census still names the Favored Class gap");
         let gaps: Vec<(&str, &str)> = all
             .iter()
             .filter(|g| g["subtab"] == "Class Features")
             .map(|g| (g["pool"].as_str().expect("pool"), g["sentence"].as_str().expect("sentence")))
             .collect();
-        let holders = [("Canny Foe", "bard_archetype_daredevil"), ("Swift Powder Choice", "cavalier_archetype_musketeer"), ("Viking Bonus Feat", "fighter_archetype_viking")];
+        let holders = [("Canny Foe", "bard_archetype_daredevil"), ("Swift Powder Choice", "cavalier_archetype_musketeer"), ("Viking Bonus Feat", "ultimate_wilderness:class_feature:fighter_archetype_viking")];
+        // The Viking by its full id: people_of_the_north reprints it (an older printing, and its record grants no
+        // `viking_bonus_feat` pool), and a bare slug finds that one first.
         for (pool, sentence) in gaps {
             let (_, holder) = holders.iter().find(|(name, _)| *name == pool).expect("a holder for the gap");
             let (selection, rule) = archetype_records(package(), &archetype_keys()).into_iter().find(|(_, rule)| rule.id.ends_with(holder)).expect("archetype record");
@@ -2923,6 +3096,19 @@ mod tests {
         // A left-out site's proof still holds: no converted record grants or offers its record, and a superseded
         // printing's newest printing is granted and is a site of the population.
         for left in &left_out {
+            // A pool line only an organized-play `_pfs/` `.MOD` row adds is not shipped (E7.2: the converter takes
+            // those tokens back out): no converted line of the record grants the pool.
+            if let Some(pool) = left["organized_play_pool"].as_str() {
+                let bases: BTreeSet<&str> =
+                    left["site"]["rules"].as_array().expect("left-out rules").iter().filter_map(|id| id.as_str()?.split('#').next()).collect();
+                let lines: Vec<&SheetRule> =
+                    package().rules.values().filter(|rule| bases.contains(rule.id.split('#').next().unwrap_or(&rule.id))).collect();
+                assert!(!lines.is_empty(), "left-out record {bases:?} is converted");
+                for rule in lines {
+                    assert_ne!(granted_pool(package(), rule), Some(pool), "{} grants {pool} now: return the site to the population", rule.id);
+                }
+                continue;
+            }
             for id in left["site"]["rules"].as_array().expect("left-out rules").iter().filter_map(|id| id.as_str()) {
                 let rule = package().rule(id).unwrap_or_else(|| panic!("left-out record {id} is converted"));
                 assert!(rule.granted_by.is_empty() && !offered_by().contains_key(id), "{id} is granted or offered now: return it to the population");
@@ -3042,7 +3228,14 @@ mod tests {
                     .map(|(_, rule)| archetype_class(rule).to_owned())
                     .filter(|class| classes.contains(&class.as_str()))
                     .or_else(|| rules.iter().find_map(|rule| class_of(rule, &classes)))
-                    .or_else(|| classes.contains(&owner.as_str()).then_some(owner.clone()));
+                    .or_else(|| classes.contains(&owner.as_str()).then_some(owner.clone()))
+                    // A record renamed for product identity keeps its class only in its corpus folder
+                    // (`class_feature/<class>/`), the class itself perhaps renamed too (`_id_aliases.json`).
+                    .or_else(|| {
+                        let folder = site["path"].as_str()?.rsplit('/').nth(1)?;
+                        let class = package().renamed_slug("class", folder).unwrap_or(folder);
+                        classes.contains(&class).then(|| class.to_owned())
+                    });
                 type Seed<'a> = (String, Option<&'a (String, &'a SheetRule)>, Vec<String>);
                 let mut seeds: Vec<Seed> = Vec::new();
                 if let Some(class) = class {

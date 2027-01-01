@@ -1,0 +1,52 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:52:20Z",
+  "data": {
+    "key": "Regenerating Creature",
+    "name": "Regenerating Creature",
+    "raw_tokens": [
+      {
+        "key": "VISIBLE",
+        "value": "YES"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.36"
+      },
+      {
+        "key": "PRELEVEL",
+        "value": "MIN=10"
+      },
+      {
+        "key": "PRETEMPLATE",
+        "value": "1,Photosynthesizing Creature"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|RegenerationRate|2"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Regeneration"
+      }
+    ],
+    "description": null
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/dragonwing_games/bastion_press/faeries/faeries_templates_focus.lst",
+    "sha256": "099987e605b63a314afd6fcf1b8a6f1f87e36647afd52712ebe6251a5aa4cbb9",
+    "line": 32,
+    "record_key": "Regenerating Creature"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:simple_filename_kind_ingest"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

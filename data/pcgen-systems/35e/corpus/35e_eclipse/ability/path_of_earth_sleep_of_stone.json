@@ -1,0 +1,60 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:22:14Z",
+  "data": {
+    "key": "The Path of Earth ~ Sleep of Stone",
+    "name": "Path of Earth / Sleep of Stone",
+    "description": "The Sleep of Stone allows the Witch to enter total metabolic and physical stasis, during which he or she lacks any need for food, water, or air and doesn't age. Diseases, poisons, and parasites all fail to affect him or her during this period. The user can survive wounds up to and including total dismemberment, so long as someone puts him or her back together eventually and uses some healing magic to seal over the wounds. This costs 3 Power to induce. Alternatively, the Witch may use a healing trance to gain a full day's healing in one hour, and purge any poisons, parasites, or diseases from his or her body. Thiscosts 2 Power.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "The Path of Earth ~ Sleep of Stone"
+      },
+      {
+        "key": "SORTKEY",
+        "value": "Witchcraft_5o"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Paths.WitchcraftOutput.WitchcraftAdvancedAbilities"
+      },
+      {
+        "key": "PREABILITY",
+        "value": "2,CATEGORY=Special Ability,Witchcraft"
+      },
+      {
+        "key": "DESC",
+        "value": "The Sleep of Stone allows the Witch to enter total metabolic and physical stasis, during which he or she lacks any need for food, water, or air and doesn't age. Diseases, poisons, and parasites all fail to affect him or her during this period. The user can survive wounds up to and including total dismemberment, so long as someone puts him or her back together eventually and uses some healing magic to seal over the wounds. This costs 3 Power to induce. Alternatively, the Witch may use a healing trance to gain a full day's healing in one hour, and purge any poisons, parasites, or diseases from his or her body. Thiscosts 2 Power."
+      },
+      {
+        "key": "COST",
+        "value": "6"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.119"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/distant_horizons_games/eclipse_d20_classless/eclipse_abilities_paths.lst",
+    "sha256": "3f67f3883b6c75ba41ab60f4619ac522fd536197d3783e68a97c1a082beb50d5",
+    "line": 697,
+    "record_key": "The Path of Earth ~ Sleep of Stone"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

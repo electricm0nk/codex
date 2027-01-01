@@ -1,0 +1,52 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:22:34Z",
+  "data": {
+    "key": "Innate Enchantment ~ L2 ~ Greater Blade",
+    "name": "Innate Enchantment / Greater Blade",
+    "description": "[At Will] (Variant of Enlarge, a normal weapon becomes one size category larger for purposes of Damage, 8400 GP).",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Innate Enchantment ~ L2 ~ Greater Blade"
+      },
+      {
+        "key": "SORTKEY",
+        "value": "Innate Enchantment_Level_02_Greater Blade"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "InnateEnchantmentChoice.EclipseAbilityOutput"
+      },
+      {
+        "key": "DESC",
+        "value": "[At Will] (Variant of Enlarge, a normal weapon becomes one size category larger for purposes of Damage, 8400 GP)."
+      },
+      {
+        "key": "COST",
+        "value": "8400"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/distant_horizons_games/eclipse_d20_classless/rsrd_support/eclipse_rsrd_abilities.lst",
+    "sha256": "09ccac10be0baf88a7a0b369685871a52cc91669c77b2c11374b8948e2004599",
+    "line": 448,
+    "record_key": "Innate Enchantment ~ L2 ~ Greater Blade"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

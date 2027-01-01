@@ -1,0 +1,230 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:52:01Z",
+  "data": {
+    "key": "Black Alchemist",
+    "name": "Black Alchemist",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "HD",
+        "value": "6"
+      },
+      {
+        "key": "TYPE",
+        "value": "PC.Prestige"
+      },
+      {
+        "key": "MAXLEVEL",
+        "value": "10"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.16"
+      },
+      {
+        "key": "BONUS",
+        "value": "COMBAT|BASEAB|classlevel(\"APPLIEDAS=NONEPIC\")/2|TYPE=Base.REPLACE"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|BASE.Fortitude|classlevel(\"APPLIEDAS=NONEPIC\")/5+1+((classlevel(\"APPLIEDAS=NONEPIC\")+3)/5)"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|BASE.Reflex|classlevel(\"APPLIEDAS=NONEPIC\")/5+1+((classlevel(\"APPLIEDAS=NONEPIC\")+3)/5)"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|BASE.Will|classlevel(\"APPLIEDAS=NONEPIC\")/2+2"
+      }
+    ],
+    "class_lines": [
+      {
+        "line": 8,
+        "head": "CLASS:Black Alchemist",
+        "raw_tokens": [
+          {
+            "key": "PREABILITY",
+            "value": "1,CATEGORY=FEAT,Skill Focus (Alchemy)"
+          },
+          {
+            "key": "PRECHECK",
+            "value": "1,Fortitude=3"
+          },
+          {
+            "key": "PRECLASS",
+            "value": "1,Spellcaster=3"
+          },
+          {
+            "key": "PRESKILL",
+            "value": "1,Alchemy=8"
+          },
+          {
+            "key": "PRESKILL",
+            "value": "1,TYPE.Craft=4"
+          }
+        ]
+      },
+      {
+        "line": 10,
+        "head": "CLASS:Black Alchemist",
+        "raw_tokens": [
+          {
+            "key": "STARTSKILLPTS",
+            "value": "4"
+          },
+          {
+            "key": "CSKILL",
+            "value": "Alchemy|Appraise|Concentration|TYPE=Craft|Knowledge (Geography)|Knowledge (Nature)|TYPE=Profession|Spellcraft"
+          }
+        ]
+      },
+      {
+        "line": 11,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "SAB",
+            "value": "Enhanced Illusions"
+          },
+          {
+            "key": "ADD",
+            "value": "SPELLCASTER|ANY"
+          }
+        ]
+      },
+      {
+        "line": 12,
+        "head": "2",
+        "raw_tokens": [
+          {
+            "key": "ADD",
+            "value": "SPELLCASTER|ANY"
+          },
+          {
+            "key": "ABILITY",
+            "value": "FEAT|AUTOMATIC|Craft Chymicals"
+          }
+        ]
+      },
+      {
+        "line": 13,
+        "head": "3",
+        "raw_tokens": [
+          {
+            "key": "SAB",
+            "value": "Enhanced Transmutations"
+          },
+          {
+            "key": "ADD",
+            "value": "SPELLCASTER|ANY"
+          }
+        ]
+      },
+      {
+        "line": 14,
+        "head": "4",
+        "raw_tokens": [
+          {
+            "key": "ADD",
+            "value": "SPELLCASTER|ANY"
+          },
+          {
+            "key": "ABILITY",
+            "value": "FEAT|AUTOMATIC|Create Alchana"
+          }
+        ]
+      },
+      {
+        "line": 15,
+        "head": "5",
+        "raw_tokens": [
+          {
+            "key": "ADD",
+            "value": "SPELLCASTER|ANY"
+          }
+        ]
+      },
+      {
+        "line": 16,
+        "head": "6",
+        "raw_tokens": [
+          {
+            "key": "ADD",
+            "value": "SPELLCASTER|ANY"
+          },
+          {
+            "key": "ABILITY",
+            "value": "FEAT|AUTOMATIC|Perfect Materials"
+          }
+        ]
+      },
+      {
+        "line": 17,
+        "head": "7",
+        "raw_tokens": [
+          {
+            "key": "ADD",
+            "value": "SPELLCASTER|ANY"
+          }
+        ]
+      },
+      {
+        "line": 18,
+        "head": "8",
+        "raw_tokens": [
+          {
+            "key": "ADD",
+            "value": "SPELLCASTER|ANY"
+          },
+          {
+            "key": "ABILITY",
+            "value": "FEAT|AUTOMATIC|Create Greater Alchana"
+          }
+        ]
+      },
+      {
+        "line": 19,
+        "head": "9",
+        "raw_tokens": [
+          {
+            "key": "ADD",
+            "value": "SPELLCASTER|ANY"
+          }
+        ]
+      },
+      {
+        "line": 20,
+        "head": "10",
+        "raw_tokens": [
+          {
+            "key": "ADD",
+            "value": "SPELLCASTER|ANY"
+          },
+          {
+            "key": "ABILITY",
+            "value": "FEAT|AUTOMATIC|Craft Magic Arms and Armor"
+          }
+        ]
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/dragonwing_games/bastion_press/alchemy_and_herbalists/alchemyherbalistclasses.lst",
+    "sha256": "aaf4a302e0b1362f0aaf1442b919f4880dce2c728a186ef5a46e76d5c141a0b3",
+    "line": 6,
+    "record_key": "Black Alchemist"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

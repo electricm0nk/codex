@@ -1,0 +1,36 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:22:50Z",
+  "data": {
+    "key": "Purchase Feat Counter",
+    "name": "Purchase Feat Counter",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "BONUS",
+        "value": "ABILITYPOOL|FEAT|count(\"ABILITIES\",\"CATEGORY=Special Ability\",\"NAME=Purchase Feat\")"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/distant_horizons_games/the_practical_enchanter/practical_enchanter_abilities_talents.lst",
+    "sha256": "2bbedce86ca3f5f74a5c028ca088faba1e53db399343dc58d35dc8f2441dbda0",
+    "line": 21,
+    "record_key": "Purchase Feat Counter"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

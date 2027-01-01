@@ -1,0 +1,30 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T03:04:07Z",
+  "data": {
+    "key": "Ancient Draconic",
+    "category": "General",
+    "name": "Ancient Draconic",
+    "description": "You empower spells using the ancient language of dragons. You gain a +1 bonus on caster level checks to overcome spell resistance when casting arcane spells that have a verbal component. If you speak Draconic when casting an arcane language- dependent spell, all intelligent creatures with a language can understand your words.",
+    "prerequisites": [
+      "PRECLASS:1,SPELLCASTER.Arcane=5",
+      "PRELANG:1,Draconic",
+      "PRETEXT:Arcane caster level 5th, speaks Draconic."
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/kobolds_of_golarion/kog_feats.lst",
+    "sha256": "afe76b184a08ba8386e58a7b0d7b959eeea86d7bb9e387c8a0cf2d54a6041e3d",
+    "line": 13,
+    "record_key": "Ancient Draconic"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

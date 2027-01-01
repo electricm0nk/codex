@@ -1,0 +1,48 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-23T09:39:30Z",
+  "data": {
+    "key": "Masterpiece ~ Hymn of Restorative Harmonics",
+    "name": "Hymn of Restorative Harmonics",
+    "description": "You perform a song of such beauty that it touches the soul of any who hear it, allowing them to recover from any adverse conditions. At the end of the round on which you complete this song, all allies within 30 feet who observed your performance gain a new saving throw to end the ongoing effects of certain debilitating conditions. An ally who is exhausted, fatigued, nauseated, sickened, staggered, or stunned as the result of a previously failed saving throw can attempt a new saving throw to immediately end one of the above effects. Characters under multiple effects must choose which effect they wish to attempt to end prematurely. Effects that did not grant a save to resist (such as the stun effect of power word stun) can't be ended by this masterpiece. In addition, anyone who observed this performance gains the effects of delay poison at a caster level equal to your bard level. [Use] 3 bardic performance rounds. [Action] 1 full round.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Masterpiece ~ Hymn of Restorative Harmonics"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "SpecialAttack.Supernatural.Masterpiece"
+      },
+      {
+        "key": "DESC",
+        "value": "You perform a song of such beauty that it touches the soul of any who hear it, allowing them to recover from any adverse conditions. At the end of the round on which you complete this song, all allies within 30 feet who observed your performance gain a new saving throw to end the ongoing effects of certain debilitating conditions. An ally who is exhausted, fatigued, nauseated, sickened, staggered, or stunned as the result of a previously failed saving throw can attempt a new saving throw to immediately end one of the above effects. Characters under multiple effects must choose which effect they wish to attempt to end prematurely. Effects that did not grant a save to resist (such as the stun effect of power word stun) can't be ended by this masterpiece. In addition, anyone who observed this performance gains the effects of delay poison at a caster level equal to your bard level. [Use] 3 bardic performance rounds. [Action] 1 full round."
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.8"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/divine_anthology/da_abilities.lst",
+    "sha256": "db33b6dcf7b49a80984bfb5e7351274f23544dab2ca230ceaf4685a4e64f85b0",
+    "line": 10,
+    "record_key": "Masterpiece ~ Hymn of Restorative Harmonics"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

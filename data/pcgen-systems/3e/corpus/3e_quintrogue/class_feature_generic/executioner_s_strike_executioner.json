@@ -1,0 +1,56 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:54:33Z",
+  "data": {
+    "key": "Executioner's Strike ~ Executioner",
+    "name": "Executioner's Strike",
+    "description": "+%1d%2",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Executioner's Strike ~ Executioner"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "SpecialQuality"
+      },
+      {
+        "key": "DEFINE",
+        "value": "ExecutionersStrikeDie|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "ExecutionersStrike|0"
+      },
+      {
+        "key": "DESC",
+        "value": "+%1d%2|ExecutionersStrike|ExecutionersStrikeDie"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|ExecutionersStrikeDie|6"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/mongoose_publishing/collectors_series/quintessential_rogue/quintrogue_abilities_class.lst",
+    "sha256": "3d3cace0d825d395b02a642eba22423aa0c682dda35a674a28c90440af4b0631",
+    "line": 38,
+    "record_key": "Executioner's Strike ~ Executioner"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

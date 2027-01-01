@@ -1,0 +1,60 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-23T09:46:46Z",
+  "data": {
+    "key": "Mythic Path Ability ~ Wanderer's Touch",
+    "name": "Wanderer's Touch",
+    "description": "As a swift action, you can expend one use of mythic power to imbue a weapon in your hand with the throwing and returning weapon special abilities. These weapon special abilities apply only to you, and this effect lasts for %1 minutes. By expending one use of mythic power as part of a full attack, you can will the thrown weapon to slice through multiple foes in 1 round, allowing you to make up to your full number of attacks that round against multiple opponents. The weapon strikes the first foe, then bounces to the next, and so on, before returning to you at the beginning of your next turn.|MythicLevel",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Mythic Path Ability ~ Wanderer's Touch"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Mythic Path Ability.SpecialQuality.Supernatural"
+      },
+      {
+        "key": "PREDEITY",
+        "value": "[redacted PI]"
+      },
+      {
+        "key": "PREVARGTEQ",
+        "value": "MythicTierLevel,1"
+      },
+      {
+        "key": "DESC",
+        "value": "As a swift action, you can expend one use of mythic power to imbue a weapon in your hand with the throwing and returning weapon special abilities. These weapon special abilities apply only to you, and this effect lasts for %1 minutes. By expending one use of mythic power as part of a full attack, you can will the thrown weapon to slice through multiple foes in 1 round, allowing you to make up to your full number of attacks that round against multiple opponents. The weapon strikes the first foe, then bounces to the next, and so on, before returning to you at the beginning of your next turn.|MythicLevel"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.6"
+      },
+      {
+        "key": "ASPECT",
+        "value": "ChildAbility|Mythic Power"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/mythic_origins/mo_abilities.lst",
+    "sha256": "60695fc871f5050f8804a61d3ffd1bb6259bc0706546199b8c0b8e51b06354eb",
+    "line": 7,
+    "record_key": "Mythic Path Ability ~ Wanderer's Touch"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "PI-REDACTED",
+  "pi_field": "raw_tokens",
+  "pi_marker": "redacted",
+  "codex_generated_name": false,
+  "rename": null
+}

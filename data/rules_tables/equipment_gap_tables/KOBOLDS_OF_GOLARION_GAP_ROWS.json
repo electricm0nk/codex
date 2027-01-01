@@ -1,0 +1,262 @@
+{
+  "format": "codex.rules_tables/1",
+  "table": "equipment_gap_tables/KOBOLDS_OF_GOLARION_GAP_ROWS",
+  "licence": {
+    "license": "OGL",
+    "book": "equipment_gap_tables",
+    "screen": "pi_screening::classify_field",
+    "pi_hits": [],
+    "redacted": []
+  },
+  "rows": [
+    {
+      "book": "KOG",
+      "key": "Dwindling Bullet",
+      "name": "Dwindling Bullet",
+      "category": "ArmsArmor",
+      "cost_gp": 126.0,
+      "weight_lbs": 5.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "KOG",
+      "key": "Bloatstrike Tail",
+      "name": "Bloatstrike Tail",
+      "category": "ArmsArmor",
+      "cost_gp": 1.0,
+      "weight_lbs": 4.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "KOG",
+      "key": "Irradiating Tail",
+      "name": "Irradiating Tail",
+      "category": "ArmsArmor",
+      "cost_gp": 15.0,
+      "weight_lbs": 1.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "KOG",
+      "key": "Blightburn Paste",
+      "name": "Blightburn Paste",
+      "category": "General",
+      "cost_gp": 5000.0,
+      "weight_lbs": 45.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "KOG",
+      "key": "Codex-Named Unit (equipment_kobolds_of_pi_kog_equip_general_lst_13)",
+      "name": "Codex-Named Unit (equipment_kobolds_of_pi_kog_equip_general_lst_13)",
+      "category": "General",
+      "cost_gp": 25.0,
+      "weight_lbs": 0.5,
+      "description": null,
+      "name_pi_citation": [
+        "kog_equip_general",
+        13
+      ]
+    },
+    {
+      "book": "KOG",
+      "key": "Codex-Named Unit (equipment_kobolds_of_pi_kog_equip_general_lst_14)",
+      "name": "Codex-Named Unit (equipment_kobolds_of_pi_kog_equip_general_lst_14)",
+      "category": "General",
+      "cost_gp": 75.0,
+      "weight_lbs": 0.5,
+      "description": null,
+      "name_pi_citation": [
+        "kog_equip_general",
+        14
+      ]
+    },
+    {
+      "book": "KOG",
+      "key": "Decoy Pressure Switch",
+      "name": "Decoy Pressure Switch",
+      "category": "General",
+      "cost_gp": 60.0,
+      "weight_lbs": 0.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "KOG",
+      "key": "Decoy Trap Door",
+      "name": "Decoy Trap Door",
+      "category": "General",
+      "cost_gp": 120.0,
+      "weight_lbs": 0.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "KOG",
+      "key": "Decoy Tripwire",
+      "name": "Decoy Tripwire",
+      "category": "General",
+      "cost_gp": 25.0,
+      "weight_lbs": 0.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "KOG",
+      "key": "Fake Area Map",
+      "name": "Fake Area Map",
+      "category": "General",
+      "cost_gp": 20.0,
+      "weight_lbs": 0.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "KOG",
+      "key": "Fake Coins",
+      "name": "Fake Coins",
+      "category": "General",
+      "cost_gp": 5.0,
+      "weight_lbs": 0.5,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "KOG",
+      "key": "Paper Wall Paste",
+      "name": "Paper Wall Paste",
+      "category": "General",
+      "cost_gp": 10.0,
+      "weight_lbs": 2.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "KOG",
+      "key": "Trapped Disguise Kit",
+      "name": "Trapped Disguise Kit",
+      "category": "General",
+      "cost_gp": 50.0,
+      "weight_lbs": 8.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "KOG",
+      "key": "Trapped Scroll Case",
+      "name": "Trapped Scroll Case",
+      "category": "General",
+      "cost_gp": 40.0,
+      "weight_lbs": 1.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "KOG",
+      "key": "Displacing Stone",
+      "name": "Displacing Stone",
+      "category": "General",
+      "cost_gp": 430.0,
+      "weight_lbs": 0.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "KOG",
+      "key": "Dragon Herald Vestments",
+      "name": "Dragon Herald Vestments",
+      "category": "General",
+      "cost_gp": 30000.0,
+      "weight_lbs": 1.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "KOG",
+      "key": "Codex-Named Unit (equipment_kobolds_of_pi_kog_equip_general_lst_30)",
+      "name": "Codex-Named Unit (equipment_kobolds_of_pi_kog_equip_general_lst_30)",
+      "category": "General",
+      "cost_gp": 8000.0,
+      "weight_lbs": 2.0,
+      "description": null,
+      "name_pi_citation": [
+        "kog_equip_general",
+        30
+      ]
+    },
+    {
+      "book": "KOG",
+      "key": "Imploding Stone",
+      "name": "Imploding Stone",
+      "category": "General",
+      "cost_gp": 3300.0,
+      "weight_lbs": 0.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "KOG",
+      "key": "Levitating Land Mine",
+      "name": "Levitating Land Mine",
+      "category": "General",
+      "cost_gp": 750.0,
+      "weight_lbs": 3.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "KOG",
+      "key": "Paralyzing Snare",
+      "name": "Paralyzing Snare",
+      "category": "General",
+      "cost_gp": 2250.0,
+      "weight_lbs": 2.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "KOG",
+      "key": "Scarecrow Lure",
+      "name": "Scarecrow Lure",
+      "category": "General",
+      "cost_gp": 850.0,
+      "weight_lbs": 40.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "KOG",
+      "key": "Trapped Beverage",
+      "name": "Trapped Beverage",
+      "category": "General",
+      "cost_gp": 300.0,
+      "weight_lbs": 2.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "KOG",
+      "key": "Trapped Puzzle Box",
+      "name": "Trapped Puzzle Box",
+      "category": "General",
+      "cost_gp": 750.0,
+      "weight_lbs": 0.5,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "KOG",
+      "key": "Trapped Sword",
+      "name": "Trapped Sword",
+      "category": "General",
+      "cost_gp": 850.0,
+      "weight_lbs": 4.0,
+      "description": null,
+      "name_pi_citation": null
+    }
+  ]
+}

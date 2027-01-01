@@ -1,0 +1,597 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:42:38Z",
+  "data": {
+    "key": "Dragon Disciple",
+    "name": "Dragon Disciple",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "HD",
+        "value": "12"
+      },
+      {
+        "key": "TYPE",
+        "value": "PC.Prestige"
+      },
+      {
+        "key": "MAXLEVEL",
+        "value": "10"
+      },
+      {
+        "key": "ALLOWBASECLASS",
+        "value": "NO"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "PrestigeClasses"
+      },
+      {
+        "key": "DEFINE",
+        "value": "DragonDiscipleLVL|0"
+      },
+      {
+        "key": "BONUS",
+        "value": "COMBAT|BASEAB|classlevel(\"APPLIEDAS=NONEPIC\")*3/4|TYPE=Base.REPLACE|PREVAREQ:UseFractionalBAB,0"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|BASE.Fortitude,BASE.Will|classlevel(\"APPLIEDAS=NONEPIC\")/2+2"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|BASE.Reflex|classlevel(\"APPLIEDAS=NONEPIC\")/3"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|DragonDiscipleLVL|CL"
+      },
+      {
+        "key": "FACT",
+        "value": "ClassType|Prestige"
+      },
+      {
+        "key": "FACT",
+        "value": "Abb|DrD"
+      }
+    ],
+    "mods": [
+      {
+        "path": "35e/wizards_of_the_coast/rsrd/basics/rsrd_classes.lst",
+        "line": 900,
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "COMBAT|BASEAB|ClassBABModerate*3/4|TYPE=ClassBABModerate|PREVAREQ:UseFractionalBAB,1"
+          },
+          {
+            "key": "BONUS",
+            "value": "VAR|ClassBABModerate|classlevel(\"APPLIEDAS=NONEPIC\")|PREVAREQ:UseFractionalBAB,1"
+          }
+        ],
+        "class_lines": []
+      }
+    ],
+    "effective_tokens": [
+      {
+        "key": "HD",
+        "value": "12"
+      },
+      {
+        "key": "TYPE",
+        "value": "PC.Prestige"
+      },
+      {
+        "key": "MAXLEVEL",
+        "value": "10"
+      },
+      {
+        "key": "ALLOWBASECLASS",
+        "value": "NO"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "PrestigeClasses"
+      },
+      {
+        "key": "DEFINE",
+        "value": "DragonDiscipleLVL|0"
+      },
+      {
+        "key": "BONUS",
+        "value": "COMBAT|BASEAB|classlevel(\"APPLIEDAS=NONEPIC\")*3/4|TYPE=Base.REPLACE|PREVAREQ:UseFractionalBAB,0"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|BASE.Fortitude,BASE.Will|classlevel(\"APPLIEDAS=NONEPIC\")/2+2"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|BASE.Reflex|classlevel(\"APPLIEDAS=NONEPIC\")/3"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|DragonDiscipleLVL|CL"
+      },
+      {
+        "key": "FACT",
+        "value": "ClassType|Prestige"
+      },
+      {
+        "key": "FACT",
+        "value": "Abb|DrD"
+      },
+      {
+        "key": "BONUS",
+        "value": "COMBAT|BASEAB|ClassBABModerate*3/4|TYPE=ClassBABModerate|PREVAREQ:UseFractionalBAB,1"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|ClassBABModerate|classlevel(\"APPLIEDAS=NONEPIC\")|PREVAREQ:UseFractionalBAB,1"
+      }
+    ],
+    "class_lines": [
+      {
+        "line": 628,
+        "head": "CLASS:Dragon Disciple",
+        "raw_tokens": [
+          {
+            "key": "PRELANG",
+            "value": "1,Draconic"
+          },
+          {
+            "key": "!PRERACE",
+            "value": "1,TYPE=Dragon"
+          },
+          {
+            "key": "PRESKILL",
+            "value": "1,Knowledge (Arcana)=8"
+          },
+          {
+            "key": "PRESPELLCAST",
+            "value": "MEMORIZE=N"
+          },
+          {
+            "key": "PRESPELLCAST",
+            "value": "TYPE=Arcane"
+          },
+          {
+            "key": "!PRETEMPLATE",
+            "value": "1,Half Dragon"
+          }
+        ]
+      },
+      {
+        "line": 630,
+        "head": "CLASS:Dragon Disciple",
+        "raw_tokens": [
+          {
+            "key": "STARTSKILLPTS",
+            "value": "2"
+          },
+          {
+            "key": "CSKILL",
+            "value": "Concentration|TYPE=Craft|Diplomacy|Escape Artist|Gather Information|TYPE=Knowledge|Listen|TYPE=Profession|Search|Speak Language|Spellcraft|Spot"
+          }
+        ]
+      },
+      {
+        "line": 633,
+        "head": "SUBCLASS:Black Dragon Disciple",
+        "raw_tokens": [
+          {
+            "key": "COST",
+            "value": "0"
+          }
+        ]
+      },
+      {
+        "line": 634,
+        "head": "SUBCLASSLEVEL:3",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Dragon Disciple Breath Weapon ~ Line of Acid"
+          }
+        ]
+      },
+      {
+        "line": 635,
+        "head": "SUBCLASSLEVEL:10",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Immunity To Acid"
+          }
+        ]
+      },
+      {
+        "line": 637,
+        "head": "SUBCLASS:Blue Dragon Disciple",
+        "raw_tokens": [
+          {
+            "key": "COST",
+            "value": "0"
+          }
+        ]
+      },
+      {
+        "line": 638,
+        "head": "SUBCLASSLEVEL:3",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Dragon Disciple Breath Weapon ~ Line of Lightning"
+          }
+        ]
+      },
+      {
+        "line": 639,
+        "head": "SUBCLASSLEVEL:10",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Immunity To Electricity"
+          }
+        ]
+      },
+      {
+        "line": 641,
+        "head": "SUBCLASS:Green Dragon Disciple",
+        "raw_tokens": [
+          {
+            "key": "COST",
+            "value": "0"
+          }
+        ]
+      },
+      {
+        "line": 642,
+        "head": "SUBCLASSLEVEL:3",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Dragon Disciple Breath Weapon ~ Cone of Gas"
+          }
+        ]
+      },
+      {
+        "line": 643,
+        "head": "SUBCLASSLEVEL:10",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Immunity To Acid"
+          }
+        ]
+      },
+      {
+        "line": 645,
+        "head": "SUBCLASS:Red Dragon Disciple",
+        "raw_tokens": [
+          {
+            "key": "COST",
+            "value": "0"
+          }
+        ]
+      },
+      {
+        "line": 646,
+        "head": "SUBCLASSLEVEL:3",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Dragon Disciple Breath Weapon ~ Cone of Fire"
+          }
+        ]
+      },
+      {
+        "line": 647,
+        "head": "SUBCLASSLEVEL:10",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Immunity To Fire"
+          }
+        ]
+      },
+      {
+        "line": 649,
+        "head": "SUBCLASS:White Dragon Disciple",
+        "raw_tokens": [
+          {
+            "key": "COST",
+            "value": "0"
+          }
+        ]
+      },
+      {
+        "line": 650,
+        "head": "SUBCLASSLEVEL:3",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Dragon Disciple Breath Weapon ~ Cone of Cold"
+          }
+        ]
+      },
+      {
+        "line": 651,
+        "head": "SUBCLASSLEVEL:10",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Immunity To Cold"
+          }
+        ]
+      },
+      {
+        "line": 653,
+        "head": "SUBCLASS:Brass Dragon Disciple",
+        "raw_tokens": [
+          {
+            "key": "COST",
+            "value": "0"
+          }
+        ]
+      },
+      {
+        "line": 654,
+        "head": "SUBCLASSLEVEL:3",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Dragon Disciple Breath Weapon ~ Line of Fire"
+          }
+        ]
+      },
+      {
+        "line": 655,
+        "head": "SUBCLASSLEVEL:10",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Immunity To Fire"
+          }
+        ]
+      },
+      {
+        "line": 657,
+        "head": "SUBCLASS:Bronze Dragon Disciple",
+        "raw_tokens": [
+          {
+            "key": "COST",
+            "value": "0"
+          }
+        ]
+      },
+      {
+        "line": 658,
+        "head": "SUBCLASSLEVEL:3",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Dragon Disciple Breath Weapon ~ Line of Lightning"
+          }
+        ]
+      },
+      {
+        "line": 659,
+        "head": "SUBCLASSLEVEL:10",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Immunity To Electricity"
+          }
+        ]
+      },
+      {
+        "line": 661,
+        "head": "SUBCLASS:Copper Dragon Disciple",
+        "raw_tokens": [
+          {
+            "key": "COST",
+            "value": "0"
+          }
+        ]
+      },
+      {
+        "line": 662,
+        "head": "SUBCLASSLEVEL:3",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Dragon Disciple Breath Weapon ~ Line of Acid"
+          }
+        ]
+      },
+      {
+        "line": 663,
+        "head": "SUBCLASSLEVEL:10",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Immunity To Acid"
+          }
+        ]
+      },
+      {
+        "line": 665,
+        "head": "SUBCLASS:Gold Dragon Disciple",
+        "raw_tokens": [
+          {
+            "key": "COST",
+            "value": "0"
+          }
+        ]
+      },
+      {
+        "line": 666,
+        "head": "SUBCLASSLEVEL:3",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Dragon Disciple Breath Weapon ~ Cone of Fire"
+          }
+        ]
+      },
+      {
+        "line": 667,
+        "head": "SUBCLASSLEVEL:10",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Immunity To Fire"
+          }
+        ]
+      },
+      {
+        "line": 669,
+        "head": "SUBCLASS:Silver Dragon Disciple",
+        "raw_tokens": [
+          {
+            "key": "COST",
+            "value": "0"
+          }
+        ]
+      },
+      {
+        "line": 670,
+        "head": "SUBCLASSLEVEL:3",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Dragon Disciple Breath Weapon ~ Cone of Cold"
+          }
+        ]
+      },
+      {
+        "line": 671,
+        "head": "SUBCLASSLEVEL:10",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Immunity To Cold"
+          }
+        ]
+      },
+      {
+        "line": 673,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Dragon Disciple Class Feature|AUTOMATIC|Dragon Disciple ~ Weapon and Armor Proficiency"
+          }
+        ]
+      },
+      {
+        "line": 674,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Dragon Disciple Class Feature|AUTOMATIC|Dragon Disciple ~ Bonus Spells"
+          }
+        ]
+      },
+      {
+        "line": 675,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Dragon Disciple Class Feature|AUTOMATIC|Dragon Disciple ~ Natural Armor Increase"
+          }
+        ]
+      },
+      {
+        "line": 676,
+        "head": "2",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Dragon Disciple Class Feature|AUTOMATIC|Dragon Disciple ~ Claws and Bite"
+          }
+        ]
+      },
+      {
+        "line": 677,
+        "head": "2",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Dragon Disciple Class Feature|AUTOMATIC|Dragon Disciple ~ Ability Boost"
+          }
+        ]
+      },
+      {
+        "line": 678,
+        "head": "3",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Dragon Disciple Class Feature|AUTOMATIC|Dragon Disciple ~ Breath Weapon"
+          }
+        ]
+      },
+      {
+        "line": 679,
+        "head": "5",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Dragon Disciple Class Feature|AUTOMATIC|Dragon Disciple ~ Blindsense"
+          }
+        ]
+      },
+      {
+        "line": 680,
+        "head": "9",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Dragon Disciple Class Feature|AUTOMATIC|Dragon Disciple ~ Wings"
+          }
+        ]
+      },
+      {
+        "line": 681,
+        "head": "10",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Dragon Disciple Class Feature|AUTOMATIC|Dragon Disciple ~ Dragon Apotheosis"
+          }
+        ]
+      },
+      {
+        "line": 683,
+        "head": "11",
+        "raw_tokens": [
+          {
+            "key": "PREPCLEVEL",
+            "value": "MIN=20"
+          }
+        ]
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/wizards_of_the_coast/rsrd/basics/rsrd_classes.lst",
+    "sha256": "8080038038100f7326f4b23b2dfb30082e436a7a079f6be3e936a98b2306a6ca",
+    "line": 626,
+    "record_key": "Dragon Disciple"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

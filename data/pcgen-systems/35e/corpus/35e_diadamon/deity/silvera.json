@@ -1,0 +1,64 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:23:29Z",
+  "data": {
+    "key": "Silvera",
+    "name": "Silvera",
+    "raw_tokens": [
+      {
+        "key": "DOMAINS",
+        "value": "Good,Protection,War|PREALIGN:LG,NG,CG"
+      },
+      {
+        "key": "DESC",
+        "value": "Intermediate Deity"
+      },
+      {
+        "key": "FACT",
+        "value": "Symbol|Porcupine or portcullis"
+      },
+      {
+        "key": "FACT",
+        "value": "Title|Eternal Guardian, Golden Bear, Queen of the Lake, Sharing Hand, Watchful One"
+      },
+      {
+        "key": "FACT",
+        "value": "Worshippers|Knights, guards, scouts, refugees, stone masons, and unfortunates"
+      },
+      {
+        "key": "FACTSET",
+        "value": "Pantheon|Diadamon"
+      },
+      {
+        "key": "DEITYWEAP",
+        "value": "Mace (Light)|Mace (Heavy)"
+      },
+      {
+        "key": "ALIGN",
+        "value": "NG"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.22"
+      }
+    ],
+    "description": "Intermediate Deity"
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/fantasy_community_council/diadamon_pantheon/diadamon_deity.lst",
+    "sha256": "31ccb183d8bed36ea4186e6295e447568396e1bcf6c8241e29f0aaff2eb97522",
+    "line": 11,
+    "record_key": "Silvera"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:simple_filename_kind_ingest"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

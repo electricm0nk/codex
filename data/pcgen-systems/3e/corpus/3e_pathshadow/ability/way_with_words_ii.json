@@ -1,0 +1,60 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T19:24:50Z",
+  "data": {
+    "key": "Way with Words II",
+    "name": "Way with Words II",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "LAWayWords.SilverDevilLAPL2"
+      },
+      {
+        "key": "VISIBLE",
+        "value": "NO"
+      },
+      {
+        "key": "!PREABILITY",
+        "value": "1,CATEGORY=Special Ability,TYPE.LAWayWords"
+      },
+      {
+        "key": "PRECLASS",
+        "value": "1,Silver-Tongued Devil=2"
+      },
+      {
+        "key": "SAB",
+        "value": "Way with Words II (Ex)"
+      },
+      {
+        "key": "BONUS",
+        "value": "SKILL|Bluff,Diplomacy,Sense Motive|2|TYPE=Legendary"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.110"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/fantasy_flight_games/legends_and_lairs/path_of_shadow/pathshadow_feats_hidden_legendary.lst",
+    "sha256": "d78151eb96d7bb186339983037d335cb1d3b73204c0c1887f0850abb17bba1e4",
+    "line": 535,
+    "record_key": "Way with Words II"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

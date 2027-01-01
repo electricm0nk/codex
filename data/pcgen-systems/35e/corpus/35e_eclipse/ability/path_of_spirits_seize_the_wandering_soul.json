@@ -1,0 +1,60 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:22:14Z",
+  "data": {
+    "key": "The Path of Spirits ~ Seize the Wandering Soul",
+    "name": "Path of Spirits / Seize the Wandering Soul",
+    "description": "This vicious ability allows the user to kidnap a wandering spirit for 3 Power, plus 1 per 3 hours it is held. While primarily useful against the very recently dead, it is an effective attack against incorporeal undead, very sick individuals, dreamers having out-of-body experiences, and non-physical astraltravelers. A living character with fewer than 1/5th of his or her total hit points is vulnerable, and if so trapped must make an additional Fort saving throw or die. If they succeed, their body remains comatose for the duration, or until it starves. Spells to protect corpses preserve it undamaged, as does expert medical care. Astral travelers, spirits and dreamers don't need to make saving throws to survive - they're already disconnected. Unless they possess a special technique usable while without a body ~ usually including Test of Wills, Witchcraft, and Thaumaturgy a spirit so trapped is helpless. The Witch may telepathically communicate with it at will, and enjoys a +6 bonus on any Intimidate checks.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "The Path of Spirits ~ Seize the Wandering Soul"
+      },
+      {
+        "key": "SORTKEY",
+        "value": "Witchcraft_4h"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Paths.WitchcraftOutput.WitchcraftAdvancedAbilities"
+      },
+      {
+        "key": "PREABILITY",
+        "value": "2,CATEGORY=Special Ability,Witchcraft"
+      },
+      {
+        "key": "DESC",
+        "value": "This vicious ability allows the user to kidnap a wandering spirit for 3 Power, plus 1 per 3 hours it is held. While primarily useful against the very recently dead, it is an effective attack against incorporeal undead, very sick individuals, dreamers having out-of-body experiences, and non-physical astraltravelers. A living character with fewer than 1/5th of his or her total hit points is vulnerable, and if so trapped must make an additional Fort saving throw or die. If they succeed, their body remains comatose for the duration, or until it starves. Spells to protect corpses preserve it undamaged, as does expert medical care. Astral travelers, spirits and dreamers don't need to make saving throws to survive - they're already disconnected. Unless they possess a special technique usable while without a body ~ usually including Test of Wills, Witchcraft, and Thaumaturgy a spirit so trapped is helpless. The Witch may telepathically communicate with it at will, and enjoys a +6 bonus on any Intimidate checks."
+      },
+      {
+        "key": "COST",
+        "value": "6"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.116"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/distant_horizons_games/eclipse_d20_classless/eclipse_abilities_paths.lst",
+    "sha256": "3f67f3883b6c75ba41ab60f4619ac522fd536197d3783e68a97c1a082beb50d5",
+    "line": 661,
+    "record_key": "The Path of Spirits ~ Seize the Wandering Soul"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

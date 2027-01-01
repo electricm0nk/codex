@@ -1,0 +1,84 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:22:14Z",
+  "data": {
+    "key": "Augment Attack ~ Skirmish Attack d6",
+    "name": "Augment Attack / Skirmish Attack d6",
+    "description": "Skirmish attack +%1d%2",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Augment Attack ~ Skirmish Attack d6"
+      },
+      {
+        "key": "SORTKEY",
+        "value": "Augment Attack_2f"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "SpecialAttack.CombatEnhancements.Corruptable"
+      },
+      {
+        "key": "DEFINE",
+        "value": "SkirmishDiceSix|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "SkirmishSizeSix|0"
+      },
+      {
+        "key": "DESC",
+        "value": "Skirmish attack +%1d%2|SkirmishDiceSix|SkirmishSizeSix"
+      },
+      {
+        "key": "STACK",
+        "value": "YES"
+      },
+      {
+        "key": "MULT",
+        "value": "YES"
+      },
+      {
+        "key": "CHOOSE",
+        "value": "NOCHOICE"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|SkirmishSizeSix|6|TYPE=Base"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|SkirmishDiceSix|1"
+      },
+      {
+        "key": "COST",
+        "value": "3"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.50"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/distant_horizons_games/eclipse_d20_classless/eclipse_abilities_combat_enhancements.lst",
+    "sha256": "636b07f45ec6835e97baf5c1063d1ac7733d6aa5b3f024f0afd82d4ef3a66644",
+    "line": 20,
+    "record_key": "Augment Attack ~ Skirmish Attack d6"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

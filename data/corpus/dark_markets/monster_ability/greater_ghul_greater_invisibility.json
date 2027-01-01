@@ -1,0 +1,33 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T06:53:03Z",
+  "data": {
+    "codex_generated_name": false,
+    "corpus_key": "Greater Ghul ~ Greater Invisibility",
+    "delivery": "SpellLike",
+    "description": null,
+    "description_variables": [],
+    "facet": "SpecialQuality",
+    "key": "dark_markets:monster_ability:greater_ghul_greater_invisibility",
+    "name": "Greater Invisibility",
+    "owners": [],
+    "rename": null,
+    "source_page": null,
+    "traits": []
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/campaign_setting/dark_markets/dm_abilities_race.lst",
+    "sha256": "4d1cdb46b0d62bb0fbd1800ae2820c13ca23e23cc5393d7adb6737393da3c548",
+    "line": 38,
+    "record_key": "Greater Ghul ~ Greater Invisibility"
+  },
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:literal_magnitudes_only"
+  ]
+}

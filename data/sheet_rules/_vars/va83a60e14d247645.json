@@ -1,0 +1,1 @@
+{"var":"va83a60e14d247645","label":"Feat Granted Familiar","declared_by":["familiar_folio:feat:familiar_bond"],"contributions":[{"rule_id":"familiar_folio:feat:improved_familiar_bond","expr":{"Const":-1},"when":"Always"}],"provenance":{"outside_corpus_rows":["pathfinder/paizo/player_companion/familiar_folio/ff_abilities_companion.lst:144"]}}

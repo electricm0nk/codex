@@ -1,0 +1,64 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:22:14Z",
+  "data": {
+    "key": "Tides of Light and Darkness ~ Warding",
+    "name": "Tides of Light and Darkness / Warding",
+    "description": "(6 CP). You may expend a Channeling attempt to counter or command a spell. This requires an Intensity of (2x Spell Level + the caster's relevant attribute modifier) and a Magnitude equal to the Caster Level to counter, deflect, or neutralize an incoming spell and twice that to control, retarget, or redirect it.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Tides of Light and Darkness ~ Warding"
+      },
+      {
+        "key": "SORTKEY",
+        "value": "Channel_Path_9g_5"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Paths.Channeling.ChannelingOutput.TidesOfLightAndDark"
+      },
+      {
+        "key": "PREABILITY",
+        "value": "1,CATEGORY=Special Ability,TYPE.ChannelingBase"
+      },
+      {
+        "key": "PREABILITY",
+        "value": "1,CATEGORY=Special Ability,Tides of Light and Darkness ~ Armor of Light"
+      },
+      {
+        "key": "DESC",
+        "value": "(6 CP). You may expend a Channeling attempt to counter or command a spell. This requires an Intensity of (2x Spell Level + the caster's relevant attribute modifier) and a Magnitude equal to the Caster Level to counter, deflect, or neutralize an incoming spell and twice that to control, retarget, or redirect it."
+      },
+      {
+        "key": "COST",
+        "value": "6"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.71"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/distant_horizons_games/eclipse_d20_classless/eclipse_abilities_paths.lst",
+    "sha256": "3f67f3883b6c75ba41ab60f4619ac522fd536197d3783e68a97c1a082beb50d5",
+    "line": 178,
+    "record_key": "Tides of Light and Darkness ~ Warding"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

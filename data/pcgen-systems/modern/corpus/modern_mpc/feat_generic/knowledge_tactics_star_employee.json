@@ -1,0 +1,52 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T18:01:32Z",
+  "data": {
+    "key": "Knowledge (Tactics - Star employee)",
+    "name": "Knowledge (Tactics - Star employee)",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "FEAT"
+      },
+      {
+        "key": "TYPE",
+        "value": "StarSkill"
+      },
+      {
+        "key": "VISIBLE",
+        "value": "NO"
+      },
+      {
+        "key": "PREABILITY",
+        "value": "1,CATEGORY=Starting Occupation,Occupation (Academic),Second Occupation (Academic),Occupation (Adventurer),Second Occupation (Adventurer),Occupation (Law Enforcement),Second Occupation (Law Enforcement),Occupation (Military),Second Occupation (Military),Occupation (Shadow Scholar),Second Occupation (Shadow Scholar),Occupation (Educator),Second Occupation (Educator)"
+      },
+      {
+        "key": "!PREABILITY",
+        "value": "1,CATEGORY=Starting Occupation,Knowledge (Tactics - class skill)"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Starting Occupation|AUTOMATIC|Knowledge (Tactics - class skill)"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "modern/the_game_mechanics/modern_players_companion/mpc_feats_hidden.lst",
+    "sha256": "d4feb183d90caa26d60de509e3c75426d7e7904083b65c6f55630fec7a7d585d",
+    "line": 329,
+    "record_key": "Knowledge (Tactics - Star employee)"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

@@ -1,0 +1,266 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:41:07Z",
+  "data": {
+    "key": "Horok Guardian",
+    "name": "Horok Guardian",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "HD",
+        "value": "8"
+      },
+      {
+        "key": "TYPE",
+        "value": "Prestige.PC"
+      },
+      {
+        "key": "MAXLEVEL",
+        "value": "10"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.110"
+      },
+      {
+        "key": "DEFINE",
+        "value": "HorokGuardianLVL|0"
+      },
+      {
+        "key": "BONUS",
+        "value": "COMBAT|BASEAB|classlevel(\"APPLIEDAS=NONEPIC\")|TYPE=Base.REPLACE"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|BASE.Fortitude|(classlevel(\"APPLIEDAS=NONEPIC\")/2)+2"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|BASE.Reflex|(classlevel(\"APPLIEDAS=NONEPIC\")/2)+2"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|BASE.Will|classlevel(\"APPLIEDAS=NONEPIC\")/3"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|HorokGuardianLVL|CL"
+      }
+    ],
+    "class_lines": [
+      {
+        "line": 329,
+        "head": "CLASS:Horok Guardian",
+        "raw_tokens": [
+          {
+            "key": "PREABILITY",
+            "value": "3,CATEGORY=FEAT,Alertness,Dodge,Endurance"
+          },
+          {
+            "key": "PRERACE",
+            "value": "1,Horok"
+          },
+          {
+            "key": "PRESKILL",
+            "value": "3,Listen=4,Sense Motive=2,Spot=6"
+          },
+          {
+            "key": "PRETOTALAB",
+            "value": "5"
+          }
+        ]
+      },
+      {
+        "line": 331,
+        "head": "CLASS:Horok Guardian",
+        "raw_tokens": [
+          {
+            "key": "STARTSKILLPTS",
+            "value": "6"
+          },
+          {
+            "key": "CSKILL",
+            "value": "Climb|Concentration|TYPE=Craft|Intimidate|Listen|TYPE=Profession|Search|Sense Motive|Spellcraft|Spot|Survival"
+          }
+        ]
+      },
+      {
+        "line": 334,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "AUTO",
+            "value": "WEAPONPROF|TYPE=Simple|TYPE=Martial"
+          }
+        ]
+      },
+      {
+        "line": 335,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "AUTO",
+            "value": "ARMORPROF|ARMORTYPE=Heavy|ARMORTYPE=Light|ARMORTYPE=Medium"
+          }
+        ]
+      },
+      {
+        "line": 336,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "AUTO",
+            "value": "SHIELDPROF|Buckler|Shield (Heavy)|Shield (Light)"
+          }
+        ]
+      },
+      {
+        "line": 338,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Overreaction ~ Horok Guardian|Spot Danger ~ Horok Guardian|Thrown Weapon ~ Horok Guardian"
+          }
+        ]
+      },
+      {
+        "line": 339,
+        "head": "2",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Defensiveness Awareness ~ Horok Guardian"
+          }
+        ]
+      },
+      {
+        "line": 340,
+        "head": "3",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Improved Alertness ~ Horok Guardian"
+          }
+        ]
+      },
+      {
+        "line": 341,
+        "head": "4",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Resist Charm ~ Horok Guardian"
+          }
+        ]
+      },
+      {
+        "line": 342,
+        "head": "6",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Wise Ways ~ Horok Guardian"
+          }
+        ]
+      },
+      {
+        "line": 343,
+        "head": "7",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Clairaudience/Clairvoyance ~ Horok Guardian"
+          }
+        ]
+      },
+      {
+        "line": 344,
+        "head": "10",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Detect Poison ~ Horok Guardian"
+          }
+        ]
+      },
+      {
+        "line": 346,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "VAR|HorokGuardianThrownWeaponLvl|1"
+          }
+        ]
+      },
+      {
+        "line": 347,
+        "head": "2",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "VAR|HorokGuardianDefensiveAwarenessLvl|11"
+          }
+        ]
+      },
+      {
+        "line": 348,
+        "head": "5",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "VAR|HorokGuardianThrownWeaponLvl|1"
+          }
+        ]
+      },
+      {
+        "line": 349,
+        "head": "8",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "VAR|HorokGuardianDefensiveAwarenessLvl|11"
+          }
+        ]
+      },
+      {
+        "line": 350,
+        "head": "9",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "VAR|HorokGuardianThrownWeaponLvl|1"
+          }
+        ]
+      },
+      {
+        "line": 351,
+        "head": "10",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "VAR|HorokGuardianDefensiveAwarenessLvl|11"
+          }
+        ]
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/nitehawk_interactive/outcastia_campaign_setting/players_guidebook/ocs_book_2_classes_prestige.lst",
+    "sha256": "f801d7a59fddf30598a19b4aa7d19fc478b2380b9a59c34366547d30b9fa5d8b",
+    "line": 327,
+    "record_key": "Horok Guardian"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

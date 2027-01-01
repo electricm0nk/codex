@@ -1,0 +1,80 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:43:29Z",
+  "data": {
+    "key": "Infiltrator Specialist Training ~ Concealment",
+    "name": "Concealment Specialist",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Infiltrator Specialist Training ~ Concealment"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "SpecialistTraining"
+      },
+      {
+        "key": "VISIBLE",
+        "value": "YES"
+      },
+      {
+        "key": "PRECLASS",
+        "value": "1,Epic Infiltrator=2"
+      },
+      {
+        "key": "DEFINE",
+        "value": "EIConcealment|0"
+      },
+      {
+        "key": "DESC",
+        "value": "+%1|EIConcealment"
+      },
+      {
+        "key": "STACK",
+        "value": "YES"
+      },
+      {
+        "key": "MULT",
+        "value": "YES"
+      },
+      {
+        "key": "CHOOSE",
+        "value": "NOCHOICE"
+      },
+      {
+        "key": "BONUS",
+        "value": "SKILL|Bluff,Disguise,Forgery|EIConcealment"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|EIConcealment|3"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "epicprestigeclasses"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/wizards_of_the_coast/rsrd/epic/rsrd_abilities_class_epic.lst",
+    "sha256": "6bd479d06a6adc88c04ddefdacb1abbb2a71f25303ea105be935654c556a9506",
+    "line": 67,
+    "record_key": "Infiltrator Specialist Training ~ Concealment"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

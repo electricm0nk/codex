@@ -1,0 +1,48 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T18:02:23Z",
+  "data": {
+    "key": "Entangled",
+    "name": "Entangled",
+    "raw_tokens": [
+      {
+        "key": "VISIBLE",
+        "value": "NO"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "msrdconditionsummary"
+      },
+      {
+        "key": "TEMPDESC",
+        "value": "You are ensnared"
+      },
+      {
+        "key": "TEMPBONUS",
+        "value": "ANYPC|COMBAT|TOHIT|-2"
+      },
+      {
+        "key": "TEMPBONUS",
+        "value": "ANYPC|STAT|DEX|-4"
+      }
+    ],
+    "description": null
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "modern/wizards_of_the_coast/msrd/basics/modern_basics/modernbasics_templates.lst",
+    "sha256": "dc4975c0b7b632b59f0fca508a4fe7df51bb5c053103132ffd7e24034b1e02d8",
+    "line": 36,
+    "record_key": "Entangled"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:simple_filename_kind_ingest"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

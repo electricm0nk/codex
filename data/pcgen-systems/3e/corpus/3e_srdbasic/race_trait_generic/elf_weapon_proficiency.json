@@ -1,0 +1,50 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:57:12Z",
+  "data": {
+    "key": "Elf Weapon Proficiency",
+    "name": "Proficient with either longsword or rapier; proficient with shortbow, longbow, composite longbow, and composite shortbow.",
+    "description": "Proficient with either longsword or rapier; proficient with shortbow, longbow, composite longbow, and composite shortbow.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Elf Weapon Proficiency"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "ElfRacialTrait.SpecialQuality"
+      },
+      {
+        "key": "DESC",
+        "value": "Proficient with either longsword or rapier; proficient with shortbow, longbow, composite longbow, and composite shortbow."
+      },
+      {
+        "key": "AUTO",
+        "value": "WEAPONPROF|Longbow|Shortbow|Longbow (Composite)|Shortbow (Composite)"
+      },
+      {
+        "key": "BONUS",
+        "value": "ABILITYPOOL|Elf Proficiency Choice|1"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/wizards_of_the_coast/srd/basics/srd_abilities_racial.lst",
+    "sha256": "fa5fcdf1a0b86012798192eca7bdfef22f2218ae0ec97dadf792ba86ea840aa5",
+    "line": 170,
+    "record_key": "Elf Weapon Proficiency"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

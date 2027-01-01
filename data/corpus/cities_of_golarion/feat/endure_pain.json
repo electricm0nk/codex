@@ -1,0 +1,28 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-23T10:32:29Z",
+  "data": {
+    "key": "Endure Pain",
+    "category": "General",
+    "name": "Endure Pain",
+    "description": "Through violent and torturous conditioning, you have built up a resistance to pain. If you take nonlethal damage, you may attempt a Fortitude saving throw (DC equal to 10 + the nonlethal damage dealt) to reduce that damage by half. The Endurance feat grants a +4 bonus on this saving throw.",
+    "prerequisites": [
+      "PRETEXT:Survived being tortured 10 or more times."
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/campaign_setting/cities_of_golarion/cog_feats.lst",
+    "sha256": "a7dd91467ce352b77f795fc20bcfab9f9430b016682065c3561608b2d53dbdfe",
+    "line": 13,
+    "record_key": "Endure Pain"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

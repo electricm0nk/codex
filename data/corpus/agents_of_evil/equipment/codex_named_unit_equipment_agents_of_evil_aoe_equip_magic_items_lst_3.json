@@ -1,0 +1,32 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-23T12:44:40Z",
+  "data": {
+    "key": "Codex-Named Unit (equipment_agents_of_evil_aoe_equip_magic_items_lst_3)",
+    "category": "MagicItems",
+    "name": "Codex-Named Unit (equipment_agents_of_evil_aoe_equip_magic_items_lst_3)",
+    "cost_gp": 16000.0,
+    "weight_lbs": 1.0,
+    "description": "[redacted PI]"
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/agents_of_evil/aoe_equip_magic_items.lst",
+    "sha256": "383281662e1e2faf7758e48cf2cd025f1ab5e75589ed760a4a8d95dae502036d",
+    "line": 3,
+    "record_key": "Codex-Named Unit (equipment_agents_of_evil_aoe_equip_magic_items_lst_3)"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:literal_magnitudes_only"
+  ],
+  "license": "PI-REDACTED",
+  "pi_field": "description,name",
+  "pi_marker": "redacted",
+  "codex_generated_name": true,
+  "rename": {
+    "reason": "name_pi_blocked",
+    "coordinate": "agents_of_evil:aoe_equip_magic_items.lst:3"
+  }
+}

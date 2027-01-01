@@ -5,7 +5,7 @@
     "cost_gp": 25.0,
     "description": "Puts 4 HD of creatures into magical slumber.",
     "key": "Scroll of Sleep",
-    "name": "Scroll",
+    "name": "Scroll of Sleep",
     "raw_bonus_chains": [],
     "raw_tokens": [
       {

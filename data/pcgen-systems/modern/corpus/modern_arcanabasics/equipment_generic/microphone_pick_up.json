@@ -1,0 +1,48 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T18:02:03Z",
+  "data": {
+    "key": "Microphone (Pick Up)",
+    "name": "Microphone (Pick Up)",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "TYPE",
+        "value": "Goods.Tools.Surveillance"
+      },
+      {
+        "key": "COST",
+        "value": "12"
+      },
+      {
+        "key": "WT",
+        "value": "0.5"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "ArcanaEquipment"
+      },
+      {
+        "key": "SPROP",
+        "value": "Range 10 ft."
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "modern/wizards_of_the_coast/msrd/arcana/basics/arcanabasics_equip.lst",
+    "sha256": "7e909c409f4fabe7f6ee6497c9a1c2369d76c25a847d77a2294a56b5160be706",
+    "line": 18,
+    "record_key": "Microphone (Pick Up)"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

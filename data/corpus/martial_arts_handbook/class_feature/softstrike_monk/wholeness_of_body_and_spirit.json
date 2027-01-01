@@ -1,0 +1,49 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-15T10:06:43Z",
+  "data": {
+    "key": "Softstrike Monk ~ Wholeness of Body and Spirit",
+    "name": "Wholeness of Body and Spirit",
+    "class": "Monk",
+    "description": "A softstrike monk can use wholeness of body on both himself and other creatures, though it heals only nonlethal damage. If he uses this ability on an unconscious foe, he can spend 1 additional ki point to force the creature to accept a pact of life. The creature must succeed at a Will saving throw (DC %1) or the pact renders it unable to directly attack the monk and any allies within 60 feet, as per Sanctuary, for %2 days. This alters wholeness of body.|10+(MonkLVL/2)+WIS|MonkLVL ",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Softstrike Monk ~ Wholeness of Body and Spirit"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "MonkClassFeatures.SoftstrikeMonkClassFeatures.SpecialQuality.Supernatural"
+      },
+      {
+        "key": "DESC",
+        "value": "A softstrike monk can use wholeness of body on both himself and other creatures, though it heals only nonlethal damage. If he uses this ability on an unconscious foe, he can spend 1 additional ki point to force the creature to accept a pact of life. The creature must succeed at a Will saving throw (DC %1) or the pact renders it unable to directly attack the monk and any allies within 60 feet, as per Sanctuary, for %2 days. This alters wholeness of body.|10+(MonkLVL/2)+WIS|MonkLVL "
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.6"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/martial_arts_handbook/mah_abilities_class.lst",
+    "sha256": "e49667178a3dca3680cdb8e95392216fb7eecfe1311aca4a24cde568ed69f925",
+    "line": 56,
+    "record_key": "Softstrike Monk ~ Wholeness of Body and Spirit"
+  },
+  "wiring_class": "derived",
+  "wiring_class_signals": [
+    "derived:prose_formula_segment",
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

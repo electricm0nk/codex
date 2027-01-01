@@ -1,0 +1,48 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:20:49Z",
+  "data": {
+    "key": "Elemental Independence",
+    "name": "Elemental Independence",
+    "description": "You can strip away the elemental aspects of magical spells you cast.",
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "FEAT"
+      },
+      {
+        "key": "TYPE",
+        "value": "Metamagic"
+      },
+      {
+        "key": "PRESKILL",
+        "value": "1,Spellcraft=9,Knowledge (Arcana)=8"
+      },
+      {
+        "key": "DESC",
+        "value": "You can strip away the elemental aspects of magical spells you cast."
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.110"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/alderac_entertainment_group/feats/35e/aeg_feats_35e_feats_magic.lst",
+    "sha256": "11193149dcd201d574a1813b3dd5b4f38df2c6bcf86296554e5bedaac49c74f3",
+    "line": 111,
+    "record_key": "Elemental Independence"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

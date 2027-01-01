@@ -1,0 +1,52 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:56:07Z",
+  "data": {
+    "key": "Linguist",
+    "name": "Linguist",
+    "description": "You are very good with languages",
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "FEAT"
+      },
+      {
+        "key": "TYPE",
+        "value": "General"
+      },
+      {
+        "key": "DESC",
+        "value": "You are very good with languages"
+      },
+      {
+        "key": "BONUS",
+        "value": "SKILLRANK|Speak Language,Decipher Script,Innuendo|2|TYPE=Insight"
+      },
+      {
+        "key": "CSKILL",
+        "value": "Speak Language"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.164"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/paradigm_concepts/arcanis/codex_arcanis/codexarcanis_feats.lst",
+    "sha256": "928d815f825cf216f810e0d9ba4095eab98e9bc1e3da069a485d75cba637145e",
+    "line": 31,
+    "record_key": "Linguist"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

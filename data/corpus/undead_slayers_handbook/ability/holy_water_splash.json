@@ -1,0 +1,48 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-23T09:49:31Z",
+  "data": {
+    "key": "Holy Water Assault ~ Holy Water Splash",
+    "name": "Holy Water Splash",
+    "description": "When you throw a flask of holy water, creatures in the area of the holy water's splash radius take 1 additional point of damage as long as they are within 30 feet of you. This ability does not stack with other effects that increase the damage dealt to creatures within the splash radius of holy water, such as the concentrate holy water ability of this feat or the empower holy water spell on page 26.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Holy Water Assault ~ Holy Water Splash"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "SpecialQuality.Extraordinary"
+      },
+      {
+        "key": "DESC",
+        "value": "When you throw a flask of holy water, creatures in the area of the holy water's splash radius take 1 additional point of damage as long as they are within 30 feet of you. This ability does not stack with other effects that increase the damage dealt to creatures within the splash radius of holy water, such as the concentrate holy water ability of this feat or the empower holy water spell on page 26."
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "23"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/undead_slayers_handbook/ush_abilities.lst",
+    "sha256": "7b5f33309c787bbcc115431ddf22600ed80e34cda5762323ddacfbc540490054",
+    "line": 19,
+    "record_key": "Holy Water Assault ~ Holy Water Splash"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

@@ -123,7 +123,7 @@ def scan_corpus_for_provisional_defaults(corpus_root: str, books: set[str] | Non
         if not os.path.isdir(root):
             continue
         for path in glob.glob(os.path.join(root, "**", "*.json"), recursive=True):
-            if os.path.basename(path) == "LICENSE.json":
+            if os.path.basename(path) in ("LICENSE.json", "book.json"):
                 continue
             try:
                 with open(path, "r", encoding="utf-8") as fh:

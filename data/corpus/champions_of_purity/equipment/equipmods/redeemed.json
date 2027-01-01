@@ -1,0 +1,63 @@
+{
+  "codex_generated_name": false,
+  "completeness": "full",
+  "data": {
+    "category": "Equipmods",
+    "cost_gp": null,
+    "description": "A redeemed weapon was once a corrupt unholy weapon. The taint of evil has been purged from it, however, and the weapon is now in all ways a holy weapon, dealing an additional 2d6 points of damage against all creatures of evil alignment. In addition, the wielder gains a sacred bonus on saving throws equal to the weapon's enhancement bonus against the spells and abilities of evil outsiders and a +5 competence bonus on Knowledge (planes) checks to identify evil outsiders and their special powers or vulnerabilities. When there deemed weapon special ability is added to an unholy weapon,the weapon loses the unholy property and gains the redeemed property, and the crafter must pay the price of adding a +1 enhancement bonus to the weapon.",
+    "key": "Redeemed",
+    "name": "Redeemed",
+    "raw_bonus_chains": [],
+    "raw_tokens": [
+      {
+        "key": "VISIBLE",
+        "value": "NO"
+      },
+      {
+        "key": "KEY",
+        "value": "Special Ability ~ Redeemed ~ Weapon"
+      },
+      {
+        "key": "TYPE",
+        "value": "Weapon"
+      },
+      {
+        "key": "PLUS",
+        "value": "3"
+      },
+      {
+        "key": "VISIBLE",
+        "value": "QUALIFY"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.30"
+      },
+      {
+        "key": "PRETYPE",
+        "value": "2,Weapon,WeaponEnhancement"
+      },
+      {
+        "key": "SPROP",
+        "value": "A redeemed weapon was once a corrupt unholy weapon. The taint of evil has been purged from it, however, and the weapon is now in all ways a holy weapon, dealing an additional 2d6 points of damage against all creatures of evil alignment. In addition, the wielder gains a sacred bonus on saving throws equal to the weapon's enhancement bonus against the spells and abilities of evil outsiders and a +5 competence bonus on Knowledge (planes) checks to identify evil outsiders and their special powers or vulnerabilities. When there deemed weapon special ability is added to an unholy weapon,the weapon loses the unholy property and gains the redeemed property, and the crafter must pay the price of adding a +1 enhancement bonus to the weapon."
+      }
+    ],
+    "weight_lbs": null
+  },
+  "ingested_at": "2026-12-23T19:29:26Z",
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "population": "in_scope",
+  "source": {
+    "kind": "lst_token",
+    "line": 14,
+    "path": "pathfinder/paizo/player_companion/champions_of_purity/cop_equipmods.lst",
+    "record_key": "Redeemed",
+    "sha256": "ebf51236f342fa29bceedbb5d5619a6b0de60dbb7d13fb1a5faa4bfbb06af645"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ]
+}

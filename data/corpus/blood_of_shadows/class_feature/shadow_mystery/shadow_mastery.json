@@ -1,0 +1,60 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T06:47:31Z",
+  "data": {
+    "key": "Shadow Mystery ~ Shadow Mastery",
+    "name": "Shadow Mastery",
+    "class": "Oracle",
+    "description": "Whenever you cast an illusion spell from the shadow subschool, increase the strength of such spells by %1 percent.|ShadowMasteryPower",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Shadow Mystery ~ Shadow Mastery"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "OracleClassFeatures.SpecialQuality.OracleRevelation.ShadowRevelation.Supernatural"
+      },
+      {
+        "key": "PRECLASS",
+        "value": "1,Oracle=7"
+      },
+      {
+        "key": "DEFINE",
+        "value": "ShadowMasteryPower|0"
+      },
+      {
+        "key": "DESC",
+        "value": "Whenever you cast an illusion spell from the shadow subschool, increase the strength of such spells by %1 percent.|ShadowMasteryPower"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|ShadowMasteryPower|OracleLVL"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.13"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/blood_of_shadows/bos_abilities_class.lst",
+    "sha256": "a846e197354d69bf7db81301e338435452b13d912f33f5f93deabcc6c49bc7c9",
+    "line": 96,
+    "record_key": "Shadow Mystery ~ Shadow Mastery"
+  },
+  "wiring_class": "computed",
+  "wiring_class_signals": [
+    "computed:pre_guard"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

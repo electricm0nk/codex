@@ -1,0 +1,52 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T18:13:41Z",
+  "data": {
+    "key": "Barbarian ~ Fast Movement",
+    "name": "Fast Movement",
+    "description": "A barbarian adds 10' to their base movement speed.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Barbarian ~ Fast Movement"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "SpecialQuality.Class Feature.Barbarian Class Feature"
+      },
+      {
+        "key": "DESC",
+        "value": "A barbarian adds 10' to their base movement speed."
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|RaceBaseSpeed_Walk|10"
+      },
+      {
+        "key": "ASPECT",
+        "value": "NAME|Fast Movement (10')"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "sagaborn_rpg/lone_wanderer_entertainment/campaign/srs_abilities.lst",
+    "sha256": "edfacba0170dc0aeadd1a20817bf3b4326e6be6df34cdd43e4c7adfb56925be1",
+    "line": 156,
+    "record_key": "Barbarian ~ Fast Movement"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

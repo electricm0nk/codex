@@ -1,0 +1,29 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T03:04:07Z",
+  "data": {
+    "key": "Dog Killer Horse Hunter",
+    "category": "General",
+    "name": "Dog Killer Horse Hunter",
+    "description": "Embracing fear and hatred of your ancestral foes allows you to make particularly telling blows. You gain a +2 morale bonus on all attack and damage rolls made against dogs and horses (including dog-like and horse-like targets such a nightmares or worgs). Additionally, you gain a +2 bonus on rolls to confirm critical hits against these foes.",
+    "prerequisites": [
+      "PREFACT:1,TEMPLATES,IsGoblin=true",
+      "PRESKILL:1,Handle Animal=1"
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/goblins_of_golarion/goog_feats.lst",
+    "sha256": "ef4b8f54744e29d5425a73f32464d508940ae6d8e09668c6a31a551a78514f10",
+    "line": 11,
+    "record_key": "Dog Killer Horse Hunter"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

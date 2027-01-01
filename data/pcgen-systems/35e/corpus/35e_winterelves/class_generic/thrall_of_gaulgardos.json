@@ -1,0 +1,188 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:28:05Z",
+  "data": {
+    "key": "Thrall of Gaulgardos",
+    "name": "Thrall of Gaulgardos",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "HD",
+        "value": "6"
+      },
+      {
+        "key": "TYPE",
+        "value": "PC.Prestige"
+      },
+      {
+        "key": "MAXLEVEL",
+        "value": "10"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.25"
+      },
+      {
+        "key": "BONUS",
+        "value": "COMBAT|BASEAB|classlevel(\"APPLIEDAS=NONEPIC\")*1/2|TYPE=Base.REPLACE|PREVAREQ:UseFractionalBAB,0"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|BASE.Fortitude|classlevel(\"APPLIEDAS=NONEPIC\")/2+2"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|BASE.Reflex,BASE.Will|classlevel(\"APPLIEDAS=NONEPIC\")/3"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|ClassBABPoor|classlevel(\"APPLIEDAS=NONEPIC\")|PREVAREQ:UseFractionalBAB,1"
+      }
+    ],
+    "class_lines": [
+      {
+        "line": 61,
+        "head": "CLASS:Thrall of Gaulgardos",
+        "raw_tokens": [
+          {
+            "key": "PREALIGN",
+            "value": "LE,NE,CE"
+          },
+          {
+            "key": "PRERACE",
+            "value": "1,Elf (Winter)"
+          },
+          {
+            "key": "PRESKILL",
+            "value": "2,Knowledge (Arcana)=10,Knowledge (The Planes)=10"
+          },
+          {
+            "key": "PRESPELL",
+            "value": "1,Summon Monster IV"
+          },
+          {
+            "key": "PRESPELLSCHOOL",
+            "value": "2,Conjuration=3"
+          },
+          {
+            "key": "PRESPELLSCHOOL",
+            "value": "3,Conjuration=2"
+          }
+        ]
+      },
+      {
+        "line": 63,
+        "head": "CLASS:Thrall of Gaulgardos",
+        "raw_tokens": [
+          {
+            "key": "STARTSKILLPTS",
+            "value": "2"
+          },
+          {
+            "key": "CSKILL",
+            "value": "Bluff|Concentration|TYPE=Craft|Decipher Script|TYPE=Knowledge|TYPE=Profession|Search|Spellcraft"
+          }
+        ]
+      },
+      {
+        "line": 64,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Bloodbond|Demon Ally I"
+          }
+        ]
+      },
+      {
+        "line": 65,
+        "head": "2",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "VAR|FiendishCall|floor((CL+3)/5)*2"
+          },
+          {
+            "key": "ADD",
+            "value": "SPELLCASTER|Divine"
+          },
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Fiendish Call"
+          }
+        ]
+      },
+      {
+        "line": 66,
+        "head": "3",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "VAR|ThrallGaul|CL"
+          },
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Strength of the Chosen"
+          }
+        ]
+      },
+      {
+        "line": 67,
+        "head": "4",
+        "raw_tokens": [
+          {
+            "key": "ADD",
+            "value": "SPELLCASTER|Divine"
+          }
+        ]
+      },
+      {
+        "line": 68,
+        "head": "6",
+        "raw_tokens": [
+          {
+            "key": "ADD",
+            "value": "SPELLCASTER|Divine"
+          }
+        ]
+      },
+      {
+        "line": 69,
+        "head": "8",
+        "raw_tokens": [
+          {
+            "key": "ADD",
+            "value": "SPELLCASTER|Divine"
+          }
+        ]
+      },
+      {
+        "line": 70,
+        "head": "10",
+        "raw_tokens": [
+          {
+            "key": "ADD",
+            "value": "SPELLCASTER|Divine"
+          }
+        ]
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/secular_games/lines_of_legend/winter_elves/winterelves_classes.lst",
+    "sha256": "07945588de18d0bca1a6e9ac97d078806f9d0de324eff8e4493b4b8e33ee640e",
+    "line": 59,
+    "record_key": "Thrall of Gaulgardos"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

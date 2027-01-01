@@ -1,0 +1,46 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:30:33Z",
+  "data": {
+    "key": "Fire Hobgoblin ~ Low-Light Vision",
+    "name": "Low-Light Vision",
+    "description": "A fire hobgoblin can see twice as far as a human in starlight, moonlight, torchlight (the preferred lighting condition among fire hobgoblins), and similar conditions of poor illumination. He retains the ability to distinguish color and detail under these conditions.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Fire Hobgoblin ~ Low-Light Vision"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "HobgoblinRaceTrait.SpecialQuality"
+      },
+      {
+        "key": "DESC",
+        "value": "A fire hobgoblin can see twice as far as a human in starlight, moonlight, torchlight (the preferred lighting condition among fire hobgoblins), and similar conditions of poor illumination. He retains the ability to distinguish color and detail under these conditions."
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|HasLowlightVision|1"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/wizards_of_the_coast/unearthed_arcana/ua_abilities_race.lst",
+    "sha256": "2ac4b4d1a684faf5d0e0d939acfe9f6de6323ef5bc418cb59e698ca0641c9c12",
+    "line": 129,
+    "record_key": "Fire Hobgoblin ~ Low-Light Vision"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

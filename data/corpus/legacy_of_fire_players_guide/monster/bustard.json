@@ -1,0 +1,77 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-24T03:04:46Z",
+  "data": {
+    "ability_keys": [],
+    "challenge_rating": "1/6",
+    "corpus_key": "Bustard",
+    "external_ability_refs": [
+      "Flight Maneuverability"
+    ],
+    "has_spell_like_abilities": false,
+    "key": "legacy_of_fire_players_guide:monster:bustard",
+    "monster_class": "Animal:1",
+    "name": "Bustard",
+    "natural_attacks": [
+      {
+        "damage_dice": null,
+        "name": "Bite"
+      }
+    ],
+    "race_subtype": null,
+    "race_type": "Animal",
+    "size": "T",
+    "source_page": "p.5",
+    "speeds": [
+      {
+        "feet": 10,
+        "mode": "Walk"
+      },
+      {
+        "feet": 40,
+        "mode": "Fly"
+      }
+    ],
+    "stat_adjustments": [
+      {
+        "ability": "STR",
+        "amount": -8
+      },
+      {
+        "ability": "DEX",
+        "amount": 5
+      },
+      {
+        "ability": "CON",
+        "amount": -2
+      },
+      {
+        "ability": "INT",
+        "amount": -8
+      },
+      {
+        "ability": "WIS",
+        "amount": 5
+      },
+      {
+        "ability": "CHA",
+        "amount": -3
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/adventure_path/legacy_of_fire/players_guide/lofpg_races.lst",
+    "sha256": "546c5fb3bd0881d86d7562d01f628ca751d5afeef214729c9616ac79a3272bc0",
+    "line": 14,
+    "record_key": "Bustard"
+  },
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "wiring_class": "derived",
+  "wiring_class_signals": [
+    "derived:bonus"
+  ]
+}

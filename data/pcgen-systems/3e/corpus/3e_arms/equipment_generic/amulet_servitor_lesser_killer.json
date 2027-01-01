@@ -1,0 +1,52 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:52:07Z",
+  "data": {
+    "key": "Amulet Servitor (Lesser Killer)",
+    "name": "Amulet Servitor (Lesser Killer)",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "OUTPUTNAME",
+        "value": "Amulet Servitor, Lesser Killer"
+      },
+      {
+        "key": "TYPE",
+        "value": "Amulet.Magic"
+      },
+      {
+        "key": "COST",
+        "value": "50000"
+      },
+      {
+        "key": "WT",
+        "value": "2"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.88"
+      },
+      {
+        "key": "SPROP",
+        "value": "As a standard action the wearer can change this item into a Lesser Killer Amulet Servitor construct."
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/dragonwing_games/bastion_press/arms_and_armor/arms_equip.lst",
+    "sha256": "f6e117ceb7c859e1af5188effaeb5a632f4651d3e943075e9abb11fea7c4bfec",
+    "line": 11,
+    "record_key": "Amulet Servitor (Lesser Killer)"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

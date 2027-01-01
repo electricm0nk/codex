@@ -31,6 +31,29 @@ NEW_FOLDERS = [
     "apps/desktop/src/packs",
     "docs/packs",
 ]
+# SHA-256 of the exact path of each file whose added lines are not scanned: one rules record of a licensed
+# equipment book whose own title word is a guarded word (the path holds the word, so only its hash is kept).
+# The same word anywhere else still fails.
+_ALLOWED_BUILTIN = {"282f904d5bea61e1c6976efdf42c62402a8ef947bac2addef2933230a3c9dd54"}
+# More exact files, one SHA-256 of an exact repo-relative path per line (no folder rule, no pattern): the files of
+# the parked system data that an operator ruling allows (the ruling and its date are the file's comment line).
+ALLOWED_PATHS_FILE = REPO_ROOT / "scripts/name_term_allowed_path_hashes.txt"
+
+
+def load_allowed_paths(path):
+    """The path hashes of an allow file; a missing file is none; a line that is not SHA-256 hex is an error."""
+    try:
+        lines = Path(path).read_text().splitlines()
+    except FileNotFoundError:
+        return set()
+    hashes = {l.strip().lower() for l in lines if l.strip() and not l.lstrip().startswith("#")}
+    bad = [h for h in hashes if not re.fullmatch(r"[0-9a-f]{64}", h)]
+    if bad:
+        raise ValueError(f"{path}: {len(bad)} lines not SHA-256 hex")
+    return hashes
+
+
+ALLOWED_PATH_HASHES = _ALLOWED_BUILTIN | load_allowed_paths(ALLOWED_PATHS_FILE)
 SKIP_DIRS = {"node_modules", "target", ".git"}
 
 LETTER_RUN = re.compile(r"[A-Za-z]+")
@@ -65,8 +88,17 @@ def scan_text(text, hashes):
 
 def diff_lines_to_scan(text):
     """Added lines and (outside hunks) indented commit-message lines; not context, removals or headers."""
-    out, in_hunk = [], False
+    out, in_hunk, allowed = [], False, False
     for n, line in enumerate(text.splitlines(), 1):
+        if line.startswith("diff --git "):
+            allowed = hashlib.sha256(line.rsplit(" b/", 1)[-1].encode()).hexdigest() in ALLOWED_PATH_HASHES
+            in_hunk = False
+            continue
+        if allowed and (in_hunk or HUNK.match(line)):
+            if HUNK.match(line) or line[:1] in (" ", "+", "-", "\\"):
+                in_hunk = True
+                continue
+            allowed = in_hunk = False  # a commit header of a log stream ends the allowed file's own hunk
         if HUNK.match(line):
             in_hunk = True
             continue

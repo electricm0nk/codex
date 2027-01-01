@@ -1,0 +1,44 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T20:46:42Z",
+  "data": {
+    "key": "Animal Companion",
+    "name": "Animal Companion",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "SORTKEY",
+        "value": "z_companion"
+      },
+      {
+        "key": "MOVE",
+        "value": "Walk,0"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Internal|AUTOMATIC|Race Traits ~ Animal Companion"
+      },
+      {
+        "key": "MONSTERCLASS",
+        "value": "Animal Companion:2"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "sagaborn_rpg/lone_wanderer_entertainment/campaign/srs_races.lst",
+    "sha256": "7943b3f0b253590b2d506eb34ad6fa3283edd40cfd87336c1eb1e65b3aea561a",
+    "line": 13,
+    "record_key": "Animal Companion"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

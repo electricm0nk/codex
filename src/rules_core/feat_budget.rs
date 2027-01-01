@@ -352,11 +352,20 @@ fn admitted_sets(tags: &[String]) -> Vec<Vec<String>> {
 }
 
 /// Whether `rule` says again what `earlier`, a line of the same record, already said. The converter
-/// writes a source `.MOD` row twice, so `hunter_teamwork_feats#bonus6..11` repeat `#bonus0..5`, and a
+/// writes a source `.MOD` row twice for some records, and a
 /// `-1` line of `fighter_bonus_feats` repeats too. The offer's own id names the line, not the grant.
 pub(crate) fn repeats_the_line(rule: &SheetRule, earlier: &SheetRule) -> bool {
     let offered = |r: &SheetRule| r.offers.as_ref().map(|offer| (offer.count.clone(), offer.from.clone()));
-    split_rule_id(&rule.id) == split_rule_id(&earlier.id)
+    let (book, kind, slug) = split_rule_id(&rule.id);
+    let (earlier_book, earlier_kind, earlier_slug) = split_rule_id(&earlier.id);
+    // A record every character holds is one PCGen object (`Default`) that each book `.MOD`s: the book does not name it.
+    // Its `.MOD` in a class abilities file is filed as a class feature by the file's name: still that object.
+    let same_record = if rule.always_held && earlier.always_held {
+        slug == earlier_slug
+    } else {
+        (book, kind, slug) == (earlier_book, earlier_kind, earlier_slug)
+    };
+    same_record
         && rule.target == earlier.target
         && rule.value == earlier.value
         && rule.applies == earlier.applies
@@ -544,9 +553,18 @@ mod tests {
         PACKAGE.get_or_init(|| load_sheet_rules(&std::path::Path::new(env!("CARGO_MANIFEST_DIR")).join("data/sheet_rules")).package)
     }
 
+    /// A dwarf when no racial trait is named: a human's race grants its bonus feat (`Human ~ Bonus Feat`,
+    /// through `Racial Traits ~ Human`) whatever the trait list says, and a dwarf's grants none.
+    fn without_a_racial_feat(input: &mut crate::rules_core::character_input::CharacterInput) {
+        input.chosen.race_id = "race:dwarf".to_owned();
+    }
+
     fn budget_of(class: &str, level: u8, race_traits: &[&str], feats: &[&str]) -> FeatBudget {
         let fixture = load_sweep_fixture().expect("census fixture");
         let mut input = input_for(&fixture, class, level);
+        if race_traits.is_empty() {
+            without_a_racial_feat(&mut input);
+        }
         input.chosen.selected_feats = feats.iter().map(|f| (*f).to_owned()).collect();
         let base = compute_pilot_base_chassis(&input);
         let traits: Vec<String> = race_traits.iter().map(|t| (*t).to_owned()).collect();
@@ -587,6 +605,15 @@ mod tests {
         let saved = ["feat:weapon_focus", "feat:toughness", "feat:endurance"];
         assert_eq!(slot_levels("rogue", 3, &[], &saved), [Some(1), Some(1), Some(3)]);
         assert_eq!(feat_slot_levels(&["feat:toughness".to_owned()], &[]), [None], "a character with no level has no slot");
+    }
+
+    /// CRB p.21: a human's race grants its bonus feat through its racial traits record, with no trait list named.
+    #[test]
+    fn feat_budget_a_humans_race_grants_its_bonus_feat() {
+        let input = input_for(&load_sweep_fixture().expect("census fixture"), "rogue", 1);
+        assert_eq!(input.chosen.race_id, "race:human");
+        let budget = feat_budget(package(), &input, &compute_pilot_base_chassis(&input), &[]);
+        assert_eq!(budget.pool("racial").map(|p| p.granted), Some(1), "{:?}", budget.pools());
     }
 
     /// CRB p.55 (Fighter), p.21 (Human), p.112 (a feat at every odd level).
@@ -775,6 +802,7 @@ mod tests {
     fn budget_holding(class: &str, level: u8, rule_ids: &[&str]) -> FeatBudget {
         let fixture = load_sweep_fixture().expect("census fixture");
         let mut input = input_for(&fixture, class, level);
+        without_a_racial_feat(&mut input);
         input.chosen.selected_feats = Vec::new();
         let base = compute_pilot_base_chassis(&input);
         let mut seed = HeldSeed::from_character(&input, &base);
@@ -838,6 +866,7 @@ mod tests {
                 "advanced_class_guide:class_feature:daring_infiltrator_bonus_feats",
                 "advanced_class_guide:class_feature:swashbuckler_bonus_feats",
                 "occult_adventures:class_feature:battle_host_bonus_feats",
+                "technology_guide:class_feature:techslinger_bonus_feats",
                 "ultimate_combat:class_feature:gunslinger_bonus_feats",
             ]
         );
@@ -849,14 +878,34 @@ mod tests {
     #[test]
     fn feat_budget_a_line_repeats_only_with_the_same_target_value_gate_and_offer() {
         let line = |n: u8| package().rule(&format!("advanced_class_guide:class_feature:hunter_teamwork_feats#bonus{n}")).unwrap();
-        assert!(repeats_the_line(line(6), line(0)));
-        assert!(repeats_the_line(line(11), line(5)));
+        // The record holds each line once (bonus0..5), so a repeat is made here: line 0 said again.
+        let mut again = line(0).clone();
+        again.id = "advanced_class_guide:class_feature:hunter_teamwork_feats#bonus6".to_owned();
+        assert!(repeats_the_line(&again, line(0)));
         assert!(!repeats_the_line(line(1), line(0)), "another level's gate");
+        assert!(!repeats_the_line(line(5), line(0)), "another level's gate");
         let principal = package().rule("advanced_class_guide:class_feature:hunter_teamwork_feats").unwrap();
         assert!(!repeats_the_line(line(0), principal));
         let other_record = package().rule("core_rulebook:class_feature:fighter_bonus_feats#bonus1").unwrap();
         assert!(!repeats_the_line(other_record, line(0)));
-        assert!(repeats_the_line(package().rule("core_rulebook:class_feature:fighter_bonus_feats#bonus12").unwrap(), other_record));
+        // A line of another record, with another gate, is not a repeat either.
+        let fighter = |n: u8| package().rule(&format!("core_rulebook:class_feature:fighter_bonus_feats#bonus{n}")).unwrap();
+        assert!(!repeats_the_line(fighter(11), other_record), "another level's gate");
+    }
+
+    /// Two books `.MOD` the one PCGen object `Default` with the same line (`iswg_abilities.lst:6`,
+    /// `gttrk_abilities.lst:6`: `BONUS:ABILITYPOOL|Region of Origin|1|TYPE=Background`): one region of origin, not two.
+    #[test]
+    fn feat_budget_an_always_held_line_two_books_modify_repeats_and_counts_once() {
+        let world = package().rule("inner_sea_world_guide:ability:default").unwrap();
+        let river = package().rule("guide_to_the_river_kingdoms:ability:default").unwrap();
+        assert!(repeats_the_line(river, world));
+        assert!(repeats_the_line(world, river));
+        // The same `Default.MOD` in a class abilities file (`isp_abilities_class.lst:33`) is filed as a
+        // class feature by its file's name; it is still the one object, and its line counts once.
+        let primer = package().rule("inner_sea_primer:class_feature:default").unwrap();
+        assert!(repeats_the_line(primer, world));
+        assert!(repeats_the_line(world, primer));
     }
 
     #[test]

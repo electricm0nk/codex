@@ -1,0 +1,60 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:22:14Z",
+  "data": {
+    "key": "The Path of Coven Mastery ~ Summoning",
+    "name": "Path of Coven Mastery / Summoning",
+    "description": "Summoning allows Witches to channel their powers into other planes. While this is commonly used with Glamour and The Inner Eye to contact patrons and potential patrons, with Infliction to assault troublesome entities, or with Spirit Binding to try and control spirits, many other abilities can be used in conjunction with it. Opening a link over which to use you powers costs 3 power, opening the way for a spirit to come through costs 7 or more. A Witch can attempt to reach any being he or she knows the name of ~ or, in some settings, the true name of, including the deceased. This can bring a spirit of the dead or an extra-planar creature into the world. While Witches can't bring forth bodies ~ and must procure a \"vacant\" one or bind a construct with Spirit Binding, below, if the entity wants or needs one they can still summon a spirit for 7 Power. Note that this ability grants no power to control or compel the spirit in question, but merely brings it forth. If a Witch wants to control a spirit he or she will have to use other means. As a side benefit, various entities may be willing to lend the Witch some extra magic, usually ~ Witch's Cha Mod +3 spell levels worth of any spells or spell-like abilities they possess of up to spell level 3. The bargains the user needs to make obtain this are entirely up to the GM and the type of creature she's contacting. Patrons are more forgiving. They'll provide those spell levels up to ~ Cha Mod times before requiring payment, assuming the character uses them to advance the Patron's interests. Entities may either imbue the Witch with specific spells at the cost of 7 Power at the time of imbuement or have the user contact them when they need the magic at the cost of 3 Power and two Standard Actions; one to make the contact and request an effect, and one to activate it. While this is far more flexible, it's also far more difficult to use in a fight. No, characters do not get retroactive spell levels if they later increase their Charisma and item, equipment, magical, or psionically-based bonuses do not count. You cannot repeatedly put on and remove a Charisma boosting item to get infinite magic this way.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "The Path of Coven Mastery ~ Summoning"
+      },
+      {
+        "key": "SORTKEY",
+        "value": "Witchcraft_4g"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Paths.WitchcraftOutput.WitchcraftAdvancedAbilities"
+      },
+      {
+        "key": "PREABILITY",
+        "value": "2,CATEGORY=Special Ability,Witchcraft"
+      },
+      {
+        "key": "DESC",
+        "value": "Summoning allows Witches to channel their powers into other planes. While this is commonly used with Glamour and The Inner Eye to contact patrons and potential patrons, with Infliction to assault troublesome entities, or with Spirit Binding to try and control spirits, many other abilities can be used in conjunction with it. Opening a link over which to use you powers costs 3 power, opening the way for a spirit to come through costs 7 or more. A Witch can attempt to reach any being he or she knows the name of ~ or, in some settings, the true name of, including the deceased. This can bring a spirit of the dead or an extra-planar creature into the world. While Witches can't bring forth bodies ~ and must procure a \"vacant\" one or bind a construct with Spirit Binding, below, if the entity wants or needs one they can still summon a spirit for 7 Power. Note that this ability grants no power to control or compel the spirit in question, but merely brings it forth. If a Witch wants to control a spirit he or she will have to use other means. As a side benefit, various entities may be willing to lend the Witch some extra magic, usually ~ Witch's Cha Mod +3 spell levels worth of any spells or spell-like abilities they possess of up to spell level 3. The bargains the user needs to make obtain this are entirely up to the GM and the type of creature she's contacting. Patrons are more forgiving. They'll provide those spell levels up to ~ Cha Mod times before requiring payment, assuming the character uses them to advance the Patron's interests. Entities may either imbue the Witch with specific spells at the cost of 7 Power at the time of imbuement or have the user contact them when they need the magic at the cost of 3 Power and two Standard Actions; one to make the contact and request an effect, and one to activate it. While this is far more flexible, it's also far more difficult to use in a fight. No, characters do not get retroactive spell levels if they later increase their Charisma and item, equipment, magical, or psionically-based bonuses do not count. You cannot repeatedly put on and remove a Charisma boosting item to get infinite magic this way."
+      },
+      {
+        "key": "COST",
+        "value": "6"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.115"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/distant_horizons_games/eclipse_d20_classless/eclipse_abilities_paths.lst",
+    "sha256": "3f67f3883b6c75ba41ab60f4619ac522fd536197d3783e68a97c1a082beb50d5",
+    "line": 658,
+    "record_key": "The Path of Coven Mastery ~ Summoning"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

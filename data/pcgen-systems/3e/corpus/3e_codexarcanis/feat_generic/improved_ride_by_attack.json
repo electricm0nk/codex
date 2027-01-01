@@ -1,0 +1,52 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:56:07Z",
+  "data": {
+    "key": "Improved Ride-By Attack",
+    "name": "Improved Ride-By Attack",
+    "description": "You have learned to maximize the offensive capability of a ride-by attack",
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "FEAT"
+      },
+      {
+        "key": "TYPE",
+        "value": "General.Fighter"
+      },
+      {
+        "key": "PREABILITY",
+        "value": "2,CATEGORY=FEAT,Mounted Combat,Ride-By Attack"
+      },
+      {
+        "key": "PRESKILL",
+        "value": "1,Ride=1"
+      },
+      {
+        "key": "DESC",
+        "value": "You have learned to maximize the offensive capability of a ride-by attack"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.164"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/paradigm_concepts/arcanis/codex_arcanis/codexarcanis_feats.lst",
+    "sha256": "928d815f825cf216f810e0d9ba4095eab98e9bc1e3da069a485d75cba637145e",
+    "line": 25,
+    "record_key": "Improved Ride-By Attack"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

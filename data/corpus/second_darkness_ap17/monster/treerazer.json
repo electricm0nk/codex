@@ -1,0 +1,98 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-24T03:04:55Z",
+  "data": {
+    "ability_keys": [
+      "second_darkness_ap17:monster_ability:aura_of_corruption",
+      "second_darkness_ap17:monster_ability:freedom_of_movement_treerazer",
+      "second_darkness_ap17:monster_ability:summon_demon_treerazer",
+      "second_darkness_ap17:monster_ability:unholy_aura"
+    ],
+    "challenge_rating": "25",
+    "corpus_key": "Treerazer",
+    "external_ability_refs": [
+      "Immunity To Disease",
+      "Immunity To Electricity",
+      "Immunity To Poison",
+      "Regeneration",
+      "Resistance To Acid",
+      "Resistance To Cold",
+      "Resistance To Fire",
+      "Telepathy",
+      "True Seeing ~ Constant"
+    ],
+    "has_spell_like_abilities": true,
+    "key": "second_darkness_ap17:monster:treerazer",
+    "monster_class": "Outsider (Fort/Ref):31",
+    "name": "Treerazer",
+    "natural_attacks": [
+      {
+        "damage_dice": "1d8",
+        "name": "Claw"
+      },
+      {
+        "damage_dice": "2d6",
+        "name": "Bite"
+      },
+      {
+        "damage_dice": "1d8",
+        "name": "Wing"
+      }
+    ],
+    "race_subtype": "Demon|Native",
+    "race_type": "Outsider",
+    "size": "H",
+    "source_page": "p.88",
+    "speeds": [
+      {
+        "feet": 60,
+        "mode": "Walk"
+      },
+      {
+        "feet": 40,
+        "mode": "Fly"
+      }
+    ],
+    "stat_adjustments": [
+      {
+        "ability": "STR",
+        "amount": 26
+      },
+      {
+        "ability": "DEX",
+        "amount": 20
+      },
+      {
+        "ability": "CON",
+        "amount": 28
+      },
+      {
+        "ability": "INT",
+        "amount": 10
+      },
+      {
+        "ability": "WIS",
+        "amount": 14
+      },
+      {
+        "ability": "CHA",
+        "amount": 14
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/adventure_path/second_darkness/ap17/ap17_races.lst",
+    "sha256": "06e6d7a4a3cacb9b635d9fbfd5e7a43d6e550215eef624ba2706ab412cd197b5",
+    "line": 11,
+    "record_key": "Treerazer"
+  },
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "wiring_class": "derived",
+  "wiring_class_signals": [
+    "derived:spells"
+  ]
+}

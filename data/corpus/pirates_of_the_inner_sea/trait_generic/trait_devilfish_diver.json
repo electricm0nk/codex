@@ -1,0 +1,60 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T01:08:17Z",
+  "data": {
+    "key": "Trait ~ Devilfish Diver",
+    "name": "Devilfish Diver",
+    "description": "You've swum with the devilfish along the Mediogaltian coast. You gain a +2 trait bonus on saving throws versus poison.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Trait ~ Devilfish Diver"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Trait.RegionalTrait"
+      },
+      {
+        "key": "PREMULT",
+        "value": "1,[PREABILITY:1,CATEGORY=Special Ability,Devilfish Diver],[PREVAREQ:BypassTraitRestriction,1],[!PREABILITY:1,CATEGORY=Special Ability,TYPE.RegionalTrait]"
+      },
+      {
+        "key": "PREREGION",
+        "value": "Mediogalti"
+      },
+      {
+        "key": "DESC",
+        "value": "You've swum with the devilfish along the Mediogaltian coast. You gain a +2 trait bonus on saving throws versus poison."
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.7"
+      },
+      {
+        "key": "ASPECT",
+        "value": "SaveBonus|+2 trait bonus vs. posion"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/pirates_of_the_inner_sea/potis_abilities.lst",
+    "sha256": "453a4ea799ab1f2d3cfa7a1ad2f8f24c284b11e9c96b099b7ddad29af0bfd577",
+    "line": 14,
+    "record_key": "Trait ~ Devilfish Diver"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

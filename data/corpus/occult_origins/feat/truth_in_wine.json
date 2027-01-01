@@ -1,0 +1,26 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-15T15:21:01Z",
+  "data": {
+    "key": "Truth in Wine",
+    "category": "General",
+    "name": "Truth in Wine",
+    "description": "In refining your palate and experiencing the food, drink, and meal rituals of myriad cultures, you have learned to divine truths about human behavior and use intoxication to break down psychological barriers. You can perform the psychometry occult skill unlock (OA) even if you can’t use psychic magic, though you must consume a drink of high-quality alcohol (costing at least 10 gp per drink) to do so. If you can cast psychic spells or have the Psychic Sensitivity (OA) feat, you can use psychometry one additional time per day. If you consume a drink of high-quality alcohol, you gain a +2 circumstance bonus on Appraise and Sense Motive checks for 1 minute and can increase the caster level of the next divination spell you cast within 1 minute by 1. If you are addicted to alcohol, as described on page 236 of the Pathfinder RPG GameMastery Guide, these bonuses increase by 1, but so too does the save DC for your addiction.",
+    "prerequisites": null
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/occult_origins/oo_feats.lst",
+    "sha256": "0f31b1bb30f4a5518dcf274eed23207e9370f9e961669a47363a9d7ee025e92d",
+    "line": 14,
+    "record_key": "Truth in Wine"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

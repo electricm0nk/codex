@@ -1,0 +1,48 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T06:47:31Z",
+  "data": {
+    "key": "Wasteland Blightbreaker ~ Healing Infusion",
+    "name": "Healing Infusion",
+    "class": "Alchemist",
+    "description": "At 6th level, the blightbreaker can absorb an infusion of the healing subschool as if with touch injection as a standard action an unlimited number of times per day. While he has a healing extract absorbed in this fashion, he can deliver it as a swift action.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Wasteland Blightbreaker ~ Healing Infusion"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Alchemist Class Features.Wasteland BlightbreakerClassFeatures.SpecialQuality.Supernatural"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.10"
+      },
+      {
+        "key": "DESC",
+        "value": "At 6th level, the blightbreaker can absorb an infusion of the healing subschool as if with touch injection as a standard action an unlimited number of times per day. While he has a healing extract absorbed in this fashion, he can deliver it as a swift action."
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/healers_handbook/hhb_abilities_class.lst",
+    "sha256": "c2cd39ed2ebcd5e9cf9e78e8c5e9f8cd8d4d1f395ccc992cb6d5bccee2c20801",
+    "line": 145,
+    "record_key": "Wasteland Blightbreaker ~ Healing Infusion"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

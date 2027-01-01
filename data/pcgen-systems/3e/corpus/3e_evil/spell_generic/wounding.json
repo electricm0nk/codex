@@ -1,0 +1,84 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-26T22:39:00Z",
+  "data": {
+    "key": "Wounding",
+    "name": "Wounding",
+    "description": "This dangerous spell stops the targets wounds from closing as per the weapon property of the same name.",
+    "raw_tokens": [
+      {
+        "key": "TYPE",
+        "value": "Divine"
+      },
+      {
+        "key": "CLASSES",
+        "value": "Cleric=4"
+      },
+      {
+        "key": "DOMAINS",
+        "value": "Death,Pain=4"
+      },
+      {
+        "key": "SCHOOL",
+        "value": "Transmutation"
+      },
+      {
+        "key": "COMPS",
+        "value": "V S DF"
+      },
+      {
+        "key": "CASTTIME",
+        "value": "1 action"
+      },
+      {
+        "key": "RANGE",
+        "value": "Close"
+      },
+      {
+        "key": "ITEM",
+        "value": "Potion"
+      },
+      {
+        "key": "TARGETAREA",
+        "value": "1 Living target or creature"
+      },
+      {
+        "key": "DURATION",
+        "value": "1 round/level"
+      },
+      {
+        "key": "SAVEINFO",
+        "value": "Fort Negates"
+      },
+      {
+        "key": "SPELLRES",
+        "value": "Yes"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.68"
+      },
+      {
+        "key": "DESC",
+        "value": "This dangerous spell stops the targets wounds from closing as per the weapon property of the same name."
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/alderac_entertainment_group/evil/evil_spells.lst",
+    "sha256": "7631b556f51ea22cd1bf7c4c2a3ca3cc40fb85a76ed403e90d9e421ee1a35c25",
+    "line": 28,
+    "record_key": "Wounding"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

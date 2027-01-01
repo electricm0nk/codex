@@ -1,0 +1,56 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-27T01:05:03Z",
+  "data": {
+    "key": "Amulet Of The Planes",
+    "name": "Amulet Of The Planes",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "TYPE",
+        "value": "Wondrous Item.Very Rare.Attunement"
+      },
+      {
+        "key": "DEFINE",
+        "value": "Attunement_Amulet_Of_The_Planes|0"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "srd5"
+      },
+      {
+        "key": "SOURCELINK",
+        "value": "http://www.5esrd.com/gamemastering/magic-items/"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|Attunement_Amulet_Of_The_Planes|1"
+      },
+      {
+        "key": "SPROP",
+        "value": "Not attuned to Item|!PREABILITY:1,CATEGORY=Attunement,Amulet Of The Planes"
+      },
+      {
+        "key": "SPROP",
+        "value": "While wearing this amulet, you can use an action to name a location that you are familiar with on another plane of existence. Then make a DC 15 Intelligence check. On a successful check, you cast the plane shift spell. On a failure, you and each creature and object within 15 feet of you travel to a random destination. Roll a d100. On a 1-60, you travel to a random location on the plane you named. On a 61-100, you travel to a randomly determined plane of existence.|PREABILITY:1,CATEGORY=Attunement,Amulet Of The Planes"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "5e/wizards_of_the_coast/srd5/srd5_equip_magic.lst",
+    "sha256": "818fb7ba08a116e02c191b61c97b24340cd5776c8f4562dde6a7a4b9c25a1fd2",
+    "line": 250,
+    "record_key": "Amulet Of The Planes"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

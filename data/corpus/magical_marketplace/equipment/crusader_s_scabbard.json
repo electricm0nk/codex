@@ -1,0 +1,55 @@
+{
+  "codex_generated_name": false,
+  "completeness": "full",
+  "data": {
+    "category": "General",
+    "cost_gp": 8500.0,
+    "description": "Scabbard of Vigor, lawful good, INT 10, WIS 12, CHA 14, EGO 6, Senses 60 ft, Language speech (common), bless weapon 3/day, demoralize enemies (Intimidate +7)",
+    "key": "Crusader's Scabbard",
+    "name": "Crusader's Scabbard",
+    "raw_bonus_chains": [],
+    "raw_tokens": [
+      {
+        "key": "TYPE",
+        "value": "Magic.Wondrous.Belt.Intelligent.Container"
+      },
+      {
+        "key": "CONTAINS",
+        "value": "UNLIM|Weapon=1"
+      },
+      {
+        "key": "COST",
+        "value": "8500"
+      },
+      {
+        "key": "WT",
+        "value": "3"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.16"
+      },
+      {
+        "key": "SPROP",
+        "value": "Scabbard of Vigor, lawful good, INT 10, WIS 12, CHA 14, EGO 6, Senses 60 ft, Language speech (common), bless weapon 3/day, demoralize enemies (Intimidate +7)"
+      }
+    ],
+    "weight_lbs": 3.0
+  },
+  "ingested_at": "2026-12-24T03:03:29Z",
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "population": "in_scope",
+  "source": {
+    "kind": "lst_token",
+    "line": 19,
+    "path": "pathfinder/paizo/player_companion/magical_marketplace/mm_equip_general.lst",
+    "record_key": "Crusader's Scabbard",
+    "sha256": "4d51a5ffc84efb63564cb3f350312a955b655667ff463c1c7d52561b3f67d9ba"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:literal_magnitudes_only"
+  ]
+}

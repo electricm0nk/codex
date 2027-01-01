@@ -1,0 +1,51 @@
+{
+  "codex_generated_name": false,
+  "completeness": "full",
+  "data": {
+    "category": "General",
+    "cost_gp": 11600.0,
+    "description": "Glitterdust (1 charge), Daylight (2 charges), Searing light (2 charges)",
+    "key": "Staff of Radiance",
+    "name": "Staff of Radiance",
+    "raw_bonus_chains": [],
+    "raw_tokens": [
+      {
+        "key": "TYPE",
+        "value": "Magic.Wondrous"
+      },
+      {
+        "key": "COST",
+        "value": "11600"
+      },
+      {
+        "key": "WT",
+        "value": "5"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.54"
+      },
+      {
+        "key": "SPROP",
+        "value": "Glitterdust (1 charge), Daylight (2 charges), Searing light (2 charges)"
+      }
+    ],
+    "weight_lbs": 5.0
+  },
+  "ingested_at": "2026-12-22T23:40:48Z",
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "population": "in_scope",
+  "source": {
+    "kind": "lst_token",
+    "line": 68,
+    "path": "pathfinder/paizo/campaign_setting/pathfinder_society_field_guide/pfsfg_equip.lst",
+    "record_key": "Staff of Radiance",
+    "sha256": "06bf5211ee4cdc736a025c59384118134eb144b80b3b2770c5d4c7fd264f098b"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:literal_magnitudes_only"
+  ]
+}

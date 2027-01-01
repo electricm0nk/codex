@@ -1,0 +1,47 @@
+{
+  "codex_generated_name": false,
+  "completeness": "full",
+  "data": {
+    "category": "General",
+    "cost_gp": 1000.0,
+    "description": "Contact; Fort DC 14; Freq 1 rd (6); Effect 1 Cha, Int, and Wis, 2d6 fire dmg, see text; Cure 1 save",
+    "key": "Poison (Bloodpyre)",
+    "name": "Poison (Bloodpyre)",
+    "raw_bonus_chains": [],
+    "raw_tokens": [
+      {
+        "key": "TYPE",
+        "value": "Goods.Poison.Consumable"
+      },
+      {
+        "key": "COST",
+        "value": "1000"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.22"
+      },
+      {
+        "key": "SPROP",
+        "value": "Contact; Fort DC 14; Freq 1 rd (6); Effect 1 Cha, Int, and Wis, 2d6 fire dmg, see text; Cure 1 save"
+      }
+    ],
+    "weight_lbs": null
+  },
+  "ingested_at": "2026-12-23T12:44:40Z",
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "population": "in_scope",
+  "source": {
+    "kind": "lst_token",
+    "line": 7,
+    "path": "pathfinder/paizo/player_companion/agents_of_evil/aoe_equip_general.lst",
+    "record_key": "Poison (Bloodpyre)",
+    "sha256": "5d19deabc1c7f110200f8c7413729cb3874a8034a31ffc5b4c7fa0224c0ac7ca"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:literal_magnitudes_only"
+  ]
+}

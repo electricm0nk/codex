@@ -1,0 +1,40 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:22:14Z",
+  "data": {
+    "key": "Immunity ~ Natural Law (The restriction of Innate Enchantments to 12 CP in total)",
+    "name": "Immunity ~ Natural Law (The restriction of Innate Enchantments to 12 CP in total)",
+    "description": "(Common / Major / Minor [may exceed the normal limits on Innate Enchantment by up to 12 CP], 6 CP).",
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "EclipseAbilityOutput"
+      },
+      {
+        "key": "DESC",
+        "value": "(Common / Major / Minor [may exceed the normal limits on Innate Enchantment by up to 12 CP], 6 CP)."
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/distant_horizons_games/eclipse_d20_classless/eclipse_abilities_misc.lst",
+    "sha256": "150c30fea0b5abc3eb8e5d9d6e0fb71f4ebe4c7019691b81b8e265d015b554d8",
+    "line": 230,
+    "record_key": "Immunity ~ Natural Law (The restriction of Innate Enchantments to 12 CP in total)"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

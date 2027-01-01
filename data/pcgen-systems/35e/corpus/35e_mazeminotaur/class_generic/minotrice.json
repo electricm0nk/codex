@@ -1,0 +1,296 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:21:39Z",
+  "data": {
+    "key": "Minotrice",
+    "name": "Minotrice",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "HD",
+        "value": "8"
+      },
+      {
+        "key": "TYPE",
+        "value": "Monster"
+      },
+      {
+        "key": "MAXLEVEL",
+        "value": "6"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.20"
+      }
+    ],
+    "class_lines": [
+      {
+        "line": 93,
+        "head": "CLASS:Minotrice",
+        "raw_tokens": [
+          {
+            "key": "PRERACE",
+            "value": "1,Minotrice"
+          }
+        ]
+      },
+      {
+        "line": 95,
+        "head": "CLASS:Minotrice",
+        "raw_tokens": [
+          {
+            "key": "STARTSKILLPTS",
+            "value": "2"
+          }
+        ]
+      },
+      {
+        "line": 98,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Internal|AUTOMATIC|TYPE=WeaponProfMartial"
+          },
+          {
+            "key": "ABILITY",
+            "value": "FEAT|AUTOMATIC|Armor Proficiency (Light)|Simple Weapon Proficiency"
+          }
+        ]
+      },
+      {
+        "line": 100,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "VAR|ScentRange|((CL+1)/2)*10"
+          }
+        ]
+      },
+      {
+        "line": 101,
+        "head": "2",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "STAT|STR|2"
+          },
+          {
+            "key": "BONUS",
+            "value": "STAT|DEX|2"
+          }
+        ]
+      },
+      {
+        "line": 102,
+        "head": "3",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "STAT|CON|2"
+          },
+          {
+            "key": "BONUS",
+            "value": "STAT|WIS|2"
+          }
+        ]
+      },
+      {
+        "line": 103,
+        "head": "4",
+        "raw_tokens": [
+          {
+            "key": "TEMPLATE",
+            "value": "Natural Cunning"
+          }
+        ]
+      },
+      {
+        "line": 104,
+        "head": "5",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Pack Tactics"
+          }
+        ]
+      },
+      {
+        "line": 105,
+        "head": "6",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "STAT|STR|2"
+          },
+          {
+            "key": "BONUS",
+            "value": "STAT|DEX|2"
+          },
+          {
+            "key": "TEMPLATE",
+            "value": "Minotrice Favored Class"
+          }
+        ]
+      },
+      {
+        "line": 107,
+        "head": "2",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "COMBAT|AC|1|TYPE=NaturalArmor.STACK"
+          }
+        ]
+      },
+      {
+        "line": 108,
+        "head": "4",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "COMBAT|AC|1|TYPE=NaturalArmor.STACK"
+          }
+        ]
+      },
+      {
+        "line": 109,
+        "head": "5",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "COMBAT|AC|1|TYPE=NaturalArmor.STACK"
+          }
+        ]
+      },
+      {
+        "line": 110,
+        "head": "6",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "COMBAT|AC|1|TYPE=NaturalArmor.STACK"
+          }
+        ]
+      },
+      {
+        "line": 113,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "SAVE|BASE.Reflex,BASE.Will|2"
+          }
+        ]
+      },
+      {
+        "line": 114,
+        "head": "3",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "SAVE|BASE.Reflex,BASE.Will|1"
+          }
+        ]
+      },
+      {
+        "line": 115,
+        "head": "5",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "SAVE|BASE.Fortitude|1"
+          }
+        ]
+      },
+      {
+        "line": 116,
+        "head": "6",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "SAVE|BASE.Reflex,BASE.Will|1"
+          }
+        ]
+      },
+      {
+        "line": 119,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "COMBAT|BASEAB|1|TYPE=Base.REPLACE"
+          }
+        ]
+      },
+      {
+        "line": 120,
+        "head": "3",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "COMBAT|BASEAB|1|TYPE=Base.REPLACE"
+          }
+        ]
+      },
+      {
+        "line": 121,
+        "head": "5",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "COMBAT|BASEAB|1|TYPE=Base.REPLACE"
+          }
+        ]
+      },
+      {
+        "line": 122,
+        "head": "6",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "COMBAT|BASEAB|1|TYPE=Base.REPLACE"
+          }
+        ]
+      },
+      {
+        "line": 127,
+        "head": "2",
+        "raw_tokens": [
+          {
+            "key": "DONOTADD",
+            "value": "HITDIE|SKILLPOINTS"
+          }
+        ]
+      },
+      {
+        "line": 128,
+        "head": "4",
+        "raw_tokens": [
+          {
+            "key": "DONOTADD",
+            "value": "HITDIE|SKILLPOINTS"
+          }
+        ]
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/behemoth3/masters_and_minions/maze_of_the_minotaur/mazeminotaur_classes.lst",
+    "sha256": "b5de922c5ad74937160633cbbfeb0fd130910b1c1f27a20efdf23d06175bd813",
+    "line": 91,
+    "record_key": "Minotrice"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

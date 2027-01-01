@@ -1,0 +1,173 @@
+{
+  "format": "codex.rules_tables/1",
+  "table": "equipment_gap_tables/PEOPLE_OF_THE_SANDS_GAP_ROWS",
+  "licence": {
+    "license": "OGL",
+    "book": "equipment_gap_tables",
+    "screen": "pi_screening::classify_field",
+    "pi_hits": [],
+    "redacted": []
+  },
+  "rows": [
+    {
+      "book": "PSand",
+      "key": "Burner",
+      "name": "Burner",
+      "category": "General",
+      "cost_gp": 3.0,
+      "weight_lbs": 1.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "PSand",
+      "key": "Fuel Pellet (10)",
+      "name": "Fuel Pellet (10)",
+      "category": "General",
+      "cost_gp": 0.3,
+      "weight_lbs": null,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "PSand",
+      "key": "Purification Pellet",
+      "name": "Purification Pellet",
+      "category": "General",
+      "cost_gp": 10.0,
+      "weight_lbs": null,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "PSand",
+      "key": "Salt Tablets (10)",
+      "name": "Salt Tablets (10)",
+      "category": "General",
+      "cost_gp": 1.0,
+      "weight_lbs": null,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "PSand",
+      "key": "Serpent Line",
+      "name": "Serpent Line",
+      "category": "General",
+      "cost_gp": 12.0,
+      "weight_lbs": 5.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "PSand",
+      "key": "Smoke Signal",
+      "name": "Smoke Signal",
+      "category": "General",
+      "cost_gp": 5.0,
+      "weight_lbs": 1.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "PSand",
+      "key": "Sun Cream",
+      "name": "Sun Cream",
+      "category": "General",
+      "cost_gp": 10.0,
+      "weight_lbs": 0.5,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "PSand",
+      "key": "Veil",
+      "name": "Veil",
+      "category": "General",
+      "cost_gp": 0.1,
+      "weight_lbs": null,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "PSand",
+      "key": "Burrower's Bridle",
+      "name": "Burrower's Bridle",
+      "category": "General",
+      "cost_gp": 6000.0,
+      "weight_lbs": 2.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "PSand",
+      "key": "Carpet of Comfort",
+      "name": "Carpet of Comfort",
+      "category": "General",
+      "cost_gp": 90000.0,
+      "weight_lbs": 15.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "PSand",
+      "key": "Inviolate Marker",
+      "name": "Inviolate Marker",
+      "category": "General",
+      "cost_gp": 10000.0,
+      "weight_lbs": 5.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "PSand",
+      "key": "Ring of the Godless +1",
+      "name": "Ring of the Godless +1",
+      "category": "General",
+      "cost_gp": 8000.0,
+      "weight_lbs": null,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "PSand",
+      "key": "Ring of the Godless +2",
+      "name": "Ring of the Godless +2",
+      "category": "General",
+      "cost_gp": 17000.0,
+      "weight_lbs": null,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "PSand",
+      "key": "Ring of the Godless +3",
+      "name": "Ring of the Godless +3",
+      "category": "General",
+      "cost_gp": 27000.0,
+      "weight_lbs": null,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "PSand",
+      "key": "Ring of the Godless +4",
+      "name": "Ring of the Godless +4",
+      "category": "General",
+      "cost_gp": 38000.0,
+      "weight_lbs": null,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "PSand",
+      "key": "Ring of the Godless +5",
+      "name": "Ring of the Godless +5",
+      "category": "General",
+      "cost_gp": 50000.0,
+      "weight_lbs": null,
+      "description": null,
+      "name_pi_citation": null
+    }
+  ]
+}

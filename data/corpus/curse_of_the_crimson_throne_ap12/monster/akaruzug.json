@@ -1,0 +1,78 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-24T03:04:42Z",
+  "data": {
+    "ability_keys": [
+      "curse_of_the_crimson_throne_ap12:monster_ability:soul_engine",
+      "curse_of_the_crimson_throne_ap12:monster_ability:soul_slave",
+      "curse_of_the_crimson_throne_ap12:monster_ability:soul_steal",
+      "curse_of_the_crimson_throne_ap12:monster_ability:unhallow"
+    ],
+    "challenge_rating": "14",
+    "corpus_key": "Akaruzug",
+    "external_ability_refs": [
+      "Flight Maneuverability"
+    ],
+    "has_spell_like_abilities": false,
+    "key": "curse_of_the_crimson_throne_ap12:monster:akaruzug",
+    "monster_class": "Construct:32",
+    "name": "Akaruzug",
+    "natural_attacks": [
+      {
+        "damage_dice": "1d8",
+        "name": "Claw"
+      },
+      {
+        "damage_dice": "1d8",
+        "name": "Wing Slam"
+      },
+      {
+        "damage_dice": "2d8",
+        "name": "Body Slam"
+      }
+    ],
+    "race_subtype": null,
+    "race_type": "Construct",
+    "size": "L",
+    "source_page": "p.82",
+    "speeds": [
+      {
+        "feet": 40,
+        "mode": "Fly"
+      }
+    ],
+    "stat_adjustments": [
+      {
+        "ability": "STR",
+        "amount": 20
+      },
+      {
+        "ability": "DEX",
+        "amount": 4
+      },
+      {
+        "ability": "WIS",
+        "amount": 2
+      },
+      {
+        "ability": "CHA",
+        "amount": -10
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/adventure_path/curse_of_the_crimson_throne/ap12/ap12_races.lst",
+    "sha256": "cb7d87be9c2398f3cf2853f70b4e9c0938c2b410170c73f5374278afdbc82500",
+    "line": 11,
+    "record_key": "Akaruzug"
+  },
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:literal_magnitudes_only"
+  ]
+}

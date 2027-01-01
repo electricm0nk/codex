@@ -1,0 +1,70 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-27T01:05:03Z",
+  "data": {
+    "key": "Sword Of Answering",
+    "name": "Sword Of Answering",
+    "description": null,
+    "raw_tokens": [],
+    "copy_of": {
+      "key": "Longsword",
+      "path": "5e/wizards_of_the_coast/srd5/srd5_equip_arms_armor.lst",
+      "line": 67
+    },
+    "effective_tokens": [
+      {
+        "key": "KEY",
+        "value": "Longsword"
+      },
+      {
+        "key": "PROFICIENCY",
+        "value": "WEAPON|Longsword"
+      },
+      {
+        "key": "TYPE",
+        "value": "Weapon.Resizable.Melee.Manufactured.Weapon_Melee.Slashing.Martial"
+      },
+      {
+        "key": "COST",
+        "value": "15"
+      },
+      {
+        "key": "WT",
+        "value": "3"
+      },
+      {
+        "key": "CRITRANGE",
+        "value": "1"
+      },
+      {
+        "key": "DAMAGE",
+        "value": "1d8"
+      },
+      {
+        "key": "WIELD",
+        "value": "OneHanded"
+      },
+      {
+        "key": "SIZE",
+        "value": "M"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "5e/wizards_of_the_coast/srd5/srd5_equip_magic.lst",
+    "sha256": "818fb7ba08a116e02c191b61c97b24340cd5776c8f4562dde6a7a4b9c25a1fd2",
+    "line": 29,
+    "record_key": "Sword Of Answering"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

@@ -814,9 +814,9 @@
         "reason": null
       },
       "casterLevel": {
-        "status": "notACaster",
-        "value": null,
-        "source": "`rogue` at level 1 declares no SpellType and holds no rule naming a caster level"
+        "status": "caster",
+        "value": 1,
+        "source": "core_rulebook:class:rogue#bonus4"
       },
       "classSkills": {
         "status": "known",
@@ -873,9 +873,9 @@
         "reason": null
       },
       "casterLevel": {
-        "status": "notACaster",
-        "value": null,
-        "source": "`rogue` at level 7 declares no SpellType and holds no rule naming a caster level"
+        "status": "caster",
+        "value": 7,
+        "source": "core_rulebook:class:rogue#bonus4"
       },
       "classSkills": {
         "status": "known",
@@ -1667,12 +1667,22 @@
         "source": "advanced_class_guide:class:arcanist#bonus4"
       },
       "classSkills": {
-        "status": "unknown",
-        "skills": [],
-        "groups": [],
+        "status": "known",
+        "skills": [
+          "appraise",
+          "fly",
+          "linguistics",
+          "spellcraft",
+          "use_magic_device"
+        ],
+        "groups": [
+          "Craft",
+          "Knowledge",
+          "Profession"
+        ],
         "defaultPicks": [],
         "defaultPickGroups": [],
-        "reason": "the converted closure of `arcanist` at level 1 reaches no class-skill grant (every PF1 class has class skills, so an empty walk is an incomplete closure, not an empty list)"
+        "reason": null
       },
       "hitDie": 6
     },
@@ -1697,12 +1707,22 @@
         "source": "advanced_class_guide:class:arcanist#bonus4"
       },
       "classSkills": {
-        "status": "unknown",
-        "skills": [],
-        "groups": [],
+        "status": "known",
+        "skills": [
+          "appraise",
+          "fly",
+          "linguistics",
+          "spellcraft",
+          "use_magic_device"
+        ],
+        "groups": [
+          "Craft",
+          "Knowledge",
+          "Profession"
+        ],
         "defaultPicks": [],
         "defaultPickGroups": [],
-        "reason": "the converted closure of `arcanist` at level 7 reaches no class-skill grant (every PF1 class has class skills, so an empty walk is an incomplete closure, not an empty list)"
+        "reason": null
       },
       "hitDie": 6
     },
@@ -1820,12 +1840,27 @@
         "source": "`brawler` at level 1 declares no SpellType and holds no rule naming a caster level"
       },
       "classSkills": {
-        "status": "unknown",
-        "skills": [],
-        "groups": [],
+        "status": "known",
+        "skills": [
+          "acrobatics",
+          "climb",
+          "escape_artist",
+          "handle_animal",
+          "intimidate",
+          "knowledge_dungeoneering",
+          "knowledge_local",
+          "perception",
+          "ride",
+          "sense_motive",
+          "swim"
+        ],
+        "groups": [
+          "Craft",
+          "Profession"
+        ],
         "defaultPicks": [],
         "defaultPickGroups": [],
-        "reason": "the converted closure of `brawler` at level 1 reaches no class-skill grant (every PF1 class has class skills, so an empty walk is an incomplete closure, not an empty list)"
+        "reason": null
       },
       "hitDie": 10
     },
@@ -1855,12 +1890,27 @@
         "source": "`brawler` at level 7 declares no SpellType and holds no rule naming a caster level"
       },
       "classSkills": {
-        "status": "unknown",
-        "skills": [],
-        "groups": [],
+        "status": "known",
+        "skills": [
+          "acrobatics",
+          "climb",
+          "escape_artist",
+          "handle_animal",
+          "intimidate",
+          "knowledge_dungeoneering",
+          "knowledge_local",
+          "perception",
+          "ride",
+          "sense_motive",
+          "swim"
+        ],
+        "groups": [
+          "Craft",
+          "Profession"
+        ],
         "defaultPicks": [],
         "defaultPickGroups": [],
-        "reason": "the converted closure of `brawler` at level 7 reaches no class-skill grant (every PF1 class has class skills, so an empty walk is an incomplete closure, not an empty list)"
+        "reason": null
       },
       "hitDie": 10
     },
@@ -1886,12 +1936,29 @@
         "source": "advanced_class_guide:class:hunter#bonus4"
       },
       "classSkills": {
-        "status": "unknown",
-        "skills": [],
-        "groups": [],
+        "status": "known",
+        "skills": [
+          "climb",
+          "handle_animal",
+          "heal",
+          "intimidate",
+          "knowledge_dungeoneering",
+          "knowledge_geography",
+          "knowledge_nature",
+          "perception",
+          "ride",
+          "spellcraft",
+          "stealth",
+          "survival",
+          "swim"
+        ],
+        "groups": [
+          "Craft",
+          "Profession"
+        ],
         "defaultPicks": [],
         "defaultPickGroups": [],
-        "reason": "the converted closure of `hunter` at level 1 reaches no class-skill grant (every PF1 class has class skills, so an empty walk is an incomplete closure, not an empty list)"
+        "reason": null
       },
       "hitDie": 8
     },
@@ -1917,12 +1984,29 @@
         "source": "advanced_class_guide:class:hunter#bonus4"
       },
       "classSkills": {
-        "status": "unknown",
-        "skills": [],
-        "groups": [],
+        "status": "known",
+        "skills": [
+          "climb",
+          "handle_animal",
+          "heal",
+          "intimidate",
+          "knowledge_dungeoneering",
+          "knowledge_geography",
+          "knowledge_nature",
+          "perception",
+          "ride",
+          "spellcraft",
+          "stealth",
+          "survival",
+          "swim"
+        ],
+        "groups": [
+          "Craft",
+          "Profession"
+        ],
         "defaultPicks": [],
         "defaultPickGroups": [],
-        "reason": "the converted closure of `hunter` at level 7 reaches no class-skill grant (every PF1 class has class skills, so an empty walk is an incomplete closure, not an empty list)"
+        "reason": null
       },
       "hitDie": 8
     },
@@ -1954,12 +2038,35 @@
         "source": "advanced_class_guide:class:investigator#bonus4"
       },
       "classSkills": {
-        "status": "unknown",
-        "skills": [],
-        "groups": [],
+        "status": "known",
+        "skills": [
+          "acrobatics",
+          "appraise",
+          "bluff",
+          "climb",
+          "diplomacy",
+          "disable_device",
+          "disguise",
+          "escape_artist",
+          "heal",
+          "intimidate",
+          "linguistics",
+          "perception",
+          "sense_motive",
+          "sleight_of_hand",
+          "spellcraft",
+          "stealth",
+          "use_magic_device"
+        ],
+        "groups": [
+          "Craft",
+          "Knowledge",
+          "Perform",
+          "Profession"
+        ],
         "defaultPicks": [],
         "defaultPickGroups": [],
-        "reason": "the converted closure of `investigator` at level 1 reaches no class-skill grant (every PF1 class has class skills, so an empty walk is an incomplete closure, not an empty list)"
+        "reason": null
       },
       "hitDie": 8
     },
@@ -1991,12 +2098,35 @@
         "source": "advanced_class_guide:class:investigator#bonus4"
       },
       "classSkills": {
-        "status": "unknown",
-        "skills": [],
-        "groups": [],
+        "status": "known",
+        "skills": [
+          "acrobatics",
+          "appraise",
+          "bluff",
+          "climb",
+          "diplomacy",
+          "disable_device",
+          "disguise",
+          "escape_artist",
+          "heal",
+          "intimidate",
+          "linguistics",
+          "perception",
+          "sense_motive",
+          "sleight_of_hand",
+          "spellcraft",
+          "stealth",
+          "use_magic_device"
+        ],
+        "groups": [
+          "Craft",
+          "Knowledge",
+          "Perform",
+          "Profession"
+        ],
         "defaultPicks": [],
         "defaultPickGroups": [],
-        "reason": "the converted closure of `investigator` at level 7 reaches no class-skill grant (every PF1 class has class skills, so an empty walk is an incomplete closure, not an empty list)"
+        "reason": null
       },
       "hitDie": 8
     },
@@ -2021,12 +2151,26 @@
         "source": "advanced_class_guide:class:shaman#bonus5"
       },
       "classSkills": {
-        "status": "unknown",
-        "skills": [],
-        "groups": [],
+        "status": "known",
+        "skills": [
+          "diplomacy",
+          "fly",
+          "handle_animal",
+          "heal",
+          "knowledge_nature",
+          "knowledge_planes",
+          "knowledge_religion",
+          "ride",
+          "spellcraft",
+          "survival"
+        ],
+        "groups": [
+          "Craft",
+          "Profession"
+        ],
         "defaultPicks": [],
         "defaultPickGroups": [],
-        "reason": "the converted closure of `shaman` at level 1 reaches no class-skill grant (every PF1 class has class skills, so an empty walk is an incomplete closure, not an empty list)"
+        "reason": null
       },
       "hitDie": 8
     },
@@ -2051,12 +2195,26 @@
         "source": "advanced_class_guide:class:shaman#bonus5"
       },
       "classSkills": {
-        "status": "unknown",
-        "skills": [],
-        "groups": [],
+        "status": "known",
+        "skills": [
+          "diplomacy",
+          "fly",
+          "handle_animal",
+          "heal",
+          "knowledge_nature",
+          "knowledge_planes",
+          "knowledge_religion",
+          "ride",
+          "spellcraft",
+          "survival"
+        ],
+        "groups": [
+          "Craft",
+          "Profession"
+        ],
         "defaultPicks": [],
         "defaultPickGroups": [],
-        "reason": "the converted closure of `shaman` at level 7 reaches no class-skill grant (every PF1 class has class skills, so an empty walk is an incomplete closure, not an empty list)"
+        "reason": null
       },
       "hitDie": 8
     },
@@ -2082,12 +2240,37 @@
         "source": "advanced_class_guide:class:skald#bonus4"
       },
       "classSkills": {
-        "status": "unknown",
-        "skills": [],
-        "groups": [],
+        "status": "known",
+        "skills": [
+          "acrobatics",
+          "appraise",
+          "bluff",
+          "climb",
+          "diplomacy",
+          "escape_artist",
+          "handle_animal",
+          "intimidate",
+          "linguistics",
+          "perception",
+          "perform_oratory",
+          "perform_percussion_instruments",
+          "perform_sing",
+          "perform_string_instruments",
+          "perform_wind_instruments",
+          "ride",
+          "sense_motive",
+          "spellcraft",
+          "swim",
+          "use_magic_device"
+        ],
+        "groups": [
+          "Craft",
+          "Knowledge",
+          "Profession"
+        ],
         "defaultPicks": [],
         "defaultPickGroups": [],
-        "reason": "the converted closure of `skald` at level 1 reaches no class-skill grant (every PF1 class has class skills, so an empty walk is an incomplete closure, not an empty list)"
+        "reason": null
       },
       "hitDie": 8
     },
@@ -2113,12 +2296,37 @@
         "source": "advanced_class_guide:class:skald#bonus4"
       },
       "classSkills": {
-        "status": "unknown",
-        "skills": [],
-        "groups": [],
+        "status": "known",
+        "skills": [
+          "acrobatics",
+          "appraise",
+          "bluff",
+          "climb",
+          "diplomacy",
+          "escape_artist",
+          "handle_animal",
+          "intimidate",
+          "linguistics",
+          "perception",
+          "perform_oratory",
+          "perform_percussion_instruments",
+          "perform_sing",
+          "perform_string_instruments",
+          "perform_wind_instruments",
+          "ride",
+          "sense_motive",
+          "spellcraft",
+          "swim",
+          "use_magic_device"
+        ],
+        "groups": [
+          "Craft",
+          "Knowledge",
+          "Profession"
+        ],
         "defaultPicks": [],
         "defaultPickGroups": [],
-        "reason": "the converted closure of `skald` at level 7 reaches no class-skill grant (every PF1 class has class skills, so an empty walk is an incomplete closure, not an empty list)"
+        "reason": null
       },
       "hitDie": 8
     },
@@ -2144,12 +2352,31 @@
         "source": "`slayer` at level 1 declares no SpellType and holds no rule naming a caster level"
       },
       "classSkills": {
-        "status": "unknown",
-        "skills": [],
-        "groups": [],
+        "status": "known",
+        "skills": [
+          "acrobatics",
+          "bluff",
+          "climb",
+          "disguise",
+          "heal",
+          "intimidate",
+          "knowledge_dungeoneering",
+          "knowledge_geography",
+          "knowledge_local",
+          "perception",
+          "ride",
+          "sense_motive",
+          "stealth",
+          "survival",
+          "swim"
+        ],
+        "groups": [
+          "Craft",
+          "Profession"
+        ],
         "defaultPicks": [],
         "defaultPickGroups": [],
-        "reason": "the converted closure of `slayer` at level 1 reaches no class-skill grant (every PF1 class has class skills, so an empty walk is an incomplete closure, not an empty list)"
+        "reason": null
       },
       "hitDie": 10
     },
@@ -2175,12 +2402,31 @@
         "source": "`slayer` at level 7 declares no SpellType and holds no rule naming a caster level"
       },
       "classSkills": {
-        "status": "unknown",
-        "skills": [],
-        "groups": [],
+        "status": "known",
+        "skills": [
+          "acrobatics",
+          "bluff",
+          "climb",
+          "disguise",
+          "heal",
+          "intimidate",
+          "knowledge_dungeoneering",
+          "knowledge_geography",
+          "knowledge_local",
+          "perception",
+          "ride",
+          "sense_motive",
+          "stealth",
+          "survival",
+          "swim"
+        ],
+        "groups": [
+          "Craft",
+          "Profession"
+        ],
         "defaultPicks": [],
         "defaultPickGroups": [],
-        "reason": "the converted closure of `slayer` at level 7 reaches no class-skill grant (every PF1 class has class skills, so an empty walk is an incomplete closure, not an empty list)"
+        "reason": null
       },
       "hitDie": 10
     },
@@ -2206,12 +2452,30 @@
         "source": "`swashbuckler` at level 1 declares no SpellType and holds no rule naming a caster level"
       },
       "classSkills": {
-        "status": "unknown",
-        "skills": [],
-        "groups": [],
+        "status": "known",
+        "skills": [
+          "acrobatics",
+          "bluff",
+          "climb",
+          "diplomacy",
+          "escape_artist",
+          "intimidate",
+          "knowledge_local",
+          "knowledge_nobility",
+          "perception",
+          "ride",
+          "sense_motive",
+          "sleight_of_hand",
+          "swim"
+        ],
+        "groups": [
+          "Craft",
+          "Perform",
+          "Profession"
+        ],
         "defaultPicks": [],
         "defaultPickGroups": [],
-        "reason": "the converted closure of `swashbuckler` at level 1 reaches no class-skill grant (every PF1 class has class skills, so an empty walk is an incomplete closure, not an empty list)"
+        "reason": null
       },
       "hitDie": 10
     },
@@ -2237,12 +2501,30 @@
         "source": "`swashbuckler` at level 7 declares no SpellType and holds no rule naming a caster level"
       },
       "classSkills": {
-        "status": "unknown",
-        "skills": [],
-        "groups": [],
+        "status": "known",
+        "skills": [
+          "acrobatics",
+          "bluff",
+          "climb",
+          "diplomacy",
+          "escape_artist",
+          "intimidate",
+          "knowledge_local",
+          "knowledge_nobility",
+          "perception",
+          "ride",
+          "sense_motive",
+          "sleight_of_hand",
+          "swim"
+        ],
+        "groups": [
+          "Craft",
+          "Perform",
+          "Profession"
+        ],
         "defaultPicks": [],
         "defaultPickGroups": [],
-        "reason": "the converted closure of `swashbuckler` at level 7 reaches no class-skill grant (every PF1 class has class skills, so an empty walk is an incomplete closure, not an empty list)"
+        "reason": null
       },
       "hitDie": 10
     },
@@ -2268,12 +2550,28 @@
         "source": "advanced_class_guide:class:warpriest#bonus4"
       },
       "classSkills": {
-        "status": "unknown",
-        "skills": [],
-        "groups": [],
+        "status": "known",
+        "skills": [
+          "climb",
+          "diplomacy",
+          "handle_animal",
+          "heal",
+          "intimidate",
+          "knowledge_engineering",
+          "knowledge_religion",
+          "ride",
+          "sense_motive",
+          "spellcraft",
+          "survival",
+          "swim"
+        ],
+        "groups": [
+          "Craft",
+          "Profession"
+        ],
         "defaultPicks": [],
         "defaultPickGroups": [],
-        "reason": "the converted closure of `warpriest` at level 1 reaches no class-skill grant (every PF1 class has class skills, so an empty walk is an incomplete closure, not an empty list)"
+        "reason": null
       },
       "hitDie": 8
     },
@@ -2299,12 +2597,28 @@
         "source": "advanced_class_guide:class:warpriest#bonus4"
       },
       "classSkills": {
-        "status": "unknown",
-        "skills": [],
-        "groups": [],
+        "status": "known",
+        "skills": [
+          "climb",
+          "diplomacy",
+          "handle_animal",
+          "heal",
+          "intimidate",
+          "knowledge_engineering",
+          "knowledge_religion",
+          "ride",
+          "sense_motive",
+          "spellcraft",
+          "survival",
+          "swim"
+        ],
+        "groups": [
+          "Craft",
+          "Profession"
+        ],
         "defaultPicks": [],
         "defaultPickGroups": [],
-        "reason": "the converted closure of `warpriest` at level 7 reaches no class-skill grant (every PF1 class has class skills, so an empty walk is an incomplete closure, not an empty list)"
+        "reason": null
       },
       "hitDie": 8
     },
@@ -2540,9 +2854,9 @@
         "reason": null
       },
       "casterLevel": {
-        "status": "notACaster",
-        "value": null,
-        "source": "`unchained_rogue` at level 1 declares no SpellType and holds no rule naming a caster level"
+        "status": "caster",
+        "value": 1,
+        "source": "core_rulebook:class:rogue#bonus4"
       },
       "classSkills": {
         "status": "known",
@@ -2599,9 +2913,9 @@
         "reason": null
       },
       "casterLevel": {
-        "status": "notACaster",
-        "value": null,
-        "source": "`unchained_rogue` at level 7 declares no SpellType and holds no rule naming a caster level"
+        "status": "caster",
+        "value": 7,
+        "source": "core_rulebook:class:rogue#bonus4"
       },
       "classSkills": {
         "status": "known",
@@ -2962,7 +3276,9 @@
             ]
           }
         ],
-        "printed": [],
+        "printed": [
+          "the weapon chosen for core rulebook:feat:exotic weapon proficiency -- chosen by the player"
+        ],
         "reason": null
       },
       "casterLevel": {
@@ -3014,7 +3330,9 @@
             ]
           }
         ],
-        "printed": [],
+        "printed": [
+          "the weapon chosen for core rulebook:feat:exotic weapon proficiency -- chosen by the player"
+        ],
         "reason": null
       },
       "casterLevel": {
@@ -3611,8 +3929,10 @@
           {
             "label": "Light.Martial",
             "members": [
+              "Axe (Boarding)",
               "Axe (Throwing)",
               "Butterfly Sword",
+              "Cat-O'-Nine-Tails",
               "Dogslicer",
               "Gladius",
               "Hammer (Light)",
@@ -3622,6 +3942,7 @@
               "Kerambit",
               "Kukri",
               "Lungchuan Tamo",
+              "Machete",
               "Pick (Light)",
               "Sap",
               "Sea-Knife",
@@ -3643,11 +3964,13 @@
               "Chakram",
               "Hammer (Light)",
               "Hunga Munga",
+              "Hurlbat",
               "Iron Brush",
               "Lungchuan Tamo",
               "Poisoned Sand Tube",
               "Sibat",
               "Starknife",
+              "Throwing Arrow Cord",
               "Trident",
               "Wushu Dart"
             ]
@@ -3706,8 +4029,10 @@
           {
             "label": "Light.Martial",
             "members": [
+              "Axe (Boarding)",
               "Axe (Throwing)",
               "Butterfly Sword",
+              "Cat-O'-Nine-Tails",
               "Dogslicer",
               "Gladius",
               "Hammer (Light)",
@@ -3717,6 +4042,7 @@
               "Kerambit",
               "Kukri",
               "Lungchuan Tamo",
+              "Machete",
               "Pick (Light)",
               "Sap",
               "Sea-Knife",
@@ -3738,11 +4064,13 @@
               "Chakram",
               "Hammer (Light)",
               "Hunga Munga",
+              "Hurlbat",
               "Iron Brush",
               "Lungchuan Tamo",
               "Poisoned Sand Tube",
               "Sibat",
               "Starknife",
+              "Throwing Arrow Cord",
               "Trident",
               "Wushu Dart"
             ]
@@ -5255,7 +5583,7 @@
         "groups": [],
         "sets": [],
         "printed": [
-          "Weapon and Armor Proficiency: one weapon of the player's choice (39 options)"
+          "Weapon and Armor Proficiency: one weapon of the player's choice (51 options)"
         ],
         "reason": null
       },
@@ -5294,7 +5622,7 @@
         "groups": [],
         "sets": [],
         "printed": [
-          "Weapon and Armor Proficiency: one weapon of the player's choice (39 options)"
+          "Weapon and Armor Proficiency: one weapon of the player's choice (51 options)"
         ],
         "reason": null
       },

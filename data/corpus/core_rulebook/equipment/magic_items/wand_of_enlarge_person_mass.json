@@ -5,7 +5,7 @@
     "cost_gp": 21000.0,
     "description": "1 humanoid creature/level doubles in size.",
     "key": "Wand of Enlarge Person (Mass)",
-    "name": "Wand",
+    "name": "Wand of Mass Enlarge Person",
     "raw_bonus_chains": [],
     "raw_tokens": [
       {

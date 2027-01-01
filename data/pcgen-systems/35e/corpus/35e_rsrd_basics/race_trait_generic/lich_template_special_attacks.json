@@ -1,0 +1,46 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:42:35Z",
+  "data": {
+    "key": "LICH TEMPLATE ~ Special Attacks",
+    "name": "Special Attacks",
+    "description": "A lich retains all the base creature's special attacks and gains those described below. Save DCs are equal to 10 + 1/2 lich's HD + lich's Cha modifier unless otherwise noted.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "LICH TEMPLATE ~ Special Attacks"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Lich TemplateRaceTrait.SpecialAttack"
+      },
+      {
+        "key": "VISIBLE",
+        "value": "YES"
+      },
+      {
+        "key": "DESC",
+        "value": "A lich retains all the base creature's special attacks and gains those described below. Save DCs are equal to 10 + 1/2 lich's HD + lich's Cha modifier unless otherwise noted."
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/wizards_of_the_coast/rsrd/basics/rsrd_abilities_race.lst",
+    "sha256": "7de9eb26fecc48989a24b8ae1815a34795fa4bdd638078a45da02a3f654a8023",
+    "line": 2006,
+    "record_key": "LICH TEMPLATE ~ Special Attacks"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

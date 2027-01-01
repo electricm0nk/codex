@@ -1,0 +1,246 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:53:09Z",
+  "data": {
+    "key": "Ring Sage",
+    "name": "Ring Sage",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "HD",
+        "value": "6"
+      },
+      {
+        "key": "TYPE",
+        "value": "PC.Prestige"
+      },
+      {
+        "key": "MAXLEVEL",
+        "value": "10"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.26"
+      },
+      {
+        "key": "BONUS",
+        "value": "COMBAT|BASEAB|classlevel(\"APPLIEDAS=NONEPIC\")*3/4|TYPE=Base.REPLACE"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|BASE.Fortitude,BASE.Reflex|classlevel(\"APPLIEDAS=NONEPIC\")/3"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|BASE.Will|classlevel(\"APPLIEDAS=NONEPIC\")/2+2"
+      },
+      {
+        "key": "FACT",
+        "value": "Abb|RiS"
+      }
+    ],
+    "class_lines": [
+      {
+        "line": 113,
+        "head": "CLASS:Ring Sage",
+        "raw_tokens": [
+          {
+            "key": "PRESKILL",
+            "value": "2,Knowledge (Arcana)=10,Spellcraft=10"
+          },
+          {
+            "key": "PRESPELLTYPE",
+            "value": "1,Arcane=5"
+          },
+          {
+            "key": "PRETEXT",
+            "value": "A character must study a magic ring, experiment with it, and attempt to understand its power."
+          }
+        ]
+      },
+      {
+        "line": 115,
+        "head": "CLASS:Ring Sage",
+        "raw_tokens": [
+          {
+            "key": "STARTSKILLPTS",
+            "value": "2"
+          },
+          {
+            "key": "CSKILL",
+            "value": "Appraise|Concentration|TYPE=Craft|TYPE=Knowledge|TYPE=Profession|Scry|Spellcraft"
+          }
+        ]
+      },
+      {
+        "line": 116,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "SAB",
+            "value": "Extra Ring"
+          },
+          {
+            "key": "BONUS",
+            "value": "SLOTS|RING|1"
+          },
+          {
+            "key": "ADD",
+            "value": "SPELLCASTER|ANY"
+          }
+        ]
+      },
+      {
+        "line": 117,
+        "head": "2",
+        "raw_tokens": [
+          {
+            "key": "SAB",
+            "value": "Discern Ring"
+          },
+          {
+            "key": "ADD",
+            "value": "SPELLCASTER|ANY"
+          }
+        ]
+      },
+      {
+        "line": 118,
+        "head": "3",
+        "raw_tokens": [
+          {
+            "key": "SAB",
+            "value": "Imbue Ring I"
+          },
+          {
+            "key": "ADD",
+            "value": "SPELLCASTER|ANY"
+          },
+          {
+            "key": "ABILITY",
+            "value": "FEAT|AUTOMATIC|Forge Ring"
+          }
+        ]
+      },
+      {
+        "line": 119,
+        "head": "4",
+        "raw_tokens": [
+          {
+            "key": "SAB",
+            "value": "Skilled Creator"
+          },
+          {
+            "key": "ADD",
+            "value": "SPELLCASTER|ANY"
+          }
+        ]
+      },
+      {
+        "line": 120,
+        "head": "5",
+        "raw_tokens": [
+          {
+            "key": "SAB",
+            "value": "Imbue Ring II"
+          },
+          {
+            "key": "BONUS",
+            "value": "SLOTS|RING|1"
+          },
+          {
+            "key": "ADD",
+            "value": "SPELLCASTER|ANY"
+          }
+        ]
+      },
+      {
+        "line": 121,
+        "head": "6",
+        "raw_tokens": [
+          {
+            "key": "SAB",
+            "value": "Augment Ring Power"
+          },
+          {
+            "key": "ADD",
+            "value": "SPELLCASTER|ANY"
+          }
+        ]
+      },
+      {
+        "line": 122,
+        "head": "7",
+        "raw_tokens": [
+          {
+            "key": "SAB",
+            "value": "Imbue Ring III"
+          },
+          {
+            "key": "ADD",
+            "value": "SPELLCASTER|ANY"
+          }
+        ]
+      },
+      {
+        "line": 123,
+        "head": "8",
+        "raw_tokens": [
+          {
+            "key": "SAB",
+            "value": "Absorb Power"
+          },
+          {
+            "key": "ADD",
+            "value": "SPELLCASTER|ANY"
+          }
+        ]
+      },
+      {
+        "line": 124,
+        "head": "9",
+        "raw_tokens": [
+          {
+            "key": "SAB",
+            "value": "Imbue Ring IV"
+          },
+          {
+            "key": "ADD",
+            "value": "SPELLCASTER|ANY"
+          }
+        ]
+      },
+      {
+        "line": 125,
+        "head": "10",
+        "raw_tokens": [
+          {
+            "key": "SAB",
+            "value": "Ring Master"
+          },
+          {
+            "key": "ADD",
+            "value": "SPELLCASTER|ANY"
+          }
+        ]
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/fantasy_flight_games/legends_and_lairs/path_of_magic/pathmagic_classes_prestige.lst",
+    "sha256": "3241192c50fe639bd3f208285ac3f25c89428601aba0ef1c0f007c0e2300c886",
+    "line": 111,
+    "record_key": "Ring Sage"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

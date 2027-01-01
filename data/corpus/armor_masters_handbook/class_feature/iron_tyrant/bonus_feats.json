@@ -1,0 +1,52 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T06:47:31Z",
+  "data": {
+    "key": "Iron Tyrant ~ Bonus Feats",
+    "name": "Bonus Feats",
+    "class": "Antipaladin",
+    "description": "At 3rd level and every 3 antipaladin levels thereafter, an iron tyrant gains a bonus feat in addition to those gained from normal advancement. This feat must be a combat feat that relates to the iron tyrant's armor or shield, such as Shield Focus, or one of the armor mastery feats on page 16.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Iron Tyrant ~ Bonus Feats"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Antipaladin Class Features.IronTyrantClassFeatures.SpecialQuality"
+      },
+      {
+        "key": "DESC",
+        "value": "At 3rd level and every 3 antipaladin levels thereafter, an iron tyrant gains a bonus feat in addition to those gained from normal advancement. This feat must be a combat feat that relates to the iron tyrant's armor or shield, such as Shield Focus, or one of the armor mastery feats on page 16."
+      },
+      {
+        "key": "BONUS",
+        "value": "ABILITYPOOL|Iron Tyrant Bonus Feat|AntipaladinLVL/3"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.5"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/armor_masters_handbook/amh_abilities_class.lst",
+    "sha256": "e26ad0a26ee1ba8ad4370a9218b67d850a87ecdebac9028c64842a8c9d976caa",
+    "line": 12,
+    "record_key": "Iron Tyrant ~ Bonus Feats"
+  },
+  "wiring_class": "derived",
+  "wiring_class_signals": [
+    "derived:bonus"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

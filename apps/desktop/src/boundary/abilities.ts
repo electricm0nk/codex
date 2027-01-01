@@ -46,6 +46,8 @@ export interface AbilityOptionsDto {
   options: AbilityOptionDto[];
   /** The option ids the character holds, in saved order. */
   selected: string[];
+  /** The words each held id reads by, the engine's (`+1 Skill Rank (Bluff)`): the Selected row and the printed sheet read them. */
+  heldLabels: Record<string, string>;
 }
 
 export interface AbilitySelectionRequest {

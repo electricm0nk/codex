@@ -1,0 +1,104 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T06:47:31Z",
+  "data": {
+    "key": "Sorcerer Archetype ~ Stone Warder",
+    "name": "Stone Warder",
+    "class": "Sorcerer Archetype",
+    "description": "Stone warders have an innate ability to create runes that allow them to ward areas with magic traps built from their spells. These sorcerers are most common among dwarves, but have been known to appear among other races who have strong ties to earth, rock, stone, mountains, and the Darklands.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Sorcerer Archetype ~ Stone Warder"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Archetype"
+      },
+      {
+        "key": "TYPE",
+        "value": "Archetype.Sorcerer Archetype.SorcererEschewMaterials.BloodlineSpellLvl3.BloodlineFeatLvl7"
+      },
+      {
+        "key": "PRECLASS",
+        "value": "1,Sorcerer=1"
+      },
+      {
+        "key": "PREMULT",
+        "value": "1,[PREABILITY:1,CATEGORY=Archetype,Sorcerer Archetype ~ Stone Warder],[!PREABILITY:1,CATEGORY=Archetype,TYPE.SorcererEschewMaterials,TYPE.BloodlineSpellLvl3,TYPE.BloodlineFeatLvl7]"
+      },
+      {
+        "key": "DESC",
+        "value": "Stone warders have an innate ability to create runes that allow them to ward areas with magic traps built from their spells. These sorcerers are most common among dwarves, but have been known to appear among other races who have strong ties to earth, rock, stone, mountains, and the Darklands."
+      },
+      {
+        "key": "ABILITY",
+        "value": "Sorcerer Class Feature|AUTOMATIC|Stone Warder ~ Blood of the Earth|PRECLASS:1,Sorcerer=1"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Sorcerer Class Feature|AUTOMATIC|Stone Warder ~ Power of Stone|PRECLASS:1,Sorcerer=1"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Sorcerer Class Feature|AUTOMATIC|Stone Warder ~ Rune of Warding|PRECLASS:1,Sorcerer=1"
+      },
+      {
+        "key": "COST",
+        "value": "0"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.29"
+      },
+      {
+        "key": "ASPECT",
+        "value": "Archetype Base Class|Sorcerer"
+      },
+      {
+        "key": "PREMULT",
+        "value": "1,[PREABILITY:1,CATEGORY=Archetype,Sorcerer Archetype ~ Stone Warder],[!PREFACT:1,ABILITIES,Sorcerer_Archetype_EschewMaterials=True,Sorcerer_Archetype_BloodlineSpell3=True,Sorcerer_Archetype_BloodlineBonusFeat7=True]"
+      },
+      {
+        "key": "FACT",
+        "value": "Sorcerer_CF_EschewMaterials|True"
+      },
+      {
+        "key": "FACT",
+        "value": "Sorcerer_CF_BloodlineSpell3|True"
+      },
+      {
+        "key": "FACT",
+        "value": "Sorcerer_CF_BloodlineBonusFeat7|True"
+      },
+      {
+        "key": "FACT",
+        "value": "Sorcerer_Archetype_EschewMaterials|True"
+      },
+      {
+        "key": "FACT",
+        "value": "Sorcerer_Archetype_BloodlineSpell3|True"
+      },
+      {
+        "key": "FACT",
+        "value": "Sorcerer_Archetype_BloodlineBonusFeat7|True"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/arcane_anthology/arca_abilities_class.lst",
+    "sha256": "88a20b18985fc8d38bfc04decd2d23343b430f4a588e1232d9c87589153062db",
+    "line": 17,
+    "record_key": "Sorcerer Archetype ~ Stone Warder"
+  },
+  "wiring_class": "computed",
+  "wiring_class_signals": [
+    "computed:pre_guard"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

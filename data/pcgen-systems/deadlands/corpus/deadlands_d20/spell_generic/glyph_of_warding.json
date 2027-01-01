@@ -1,0 +1,150 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:47:34Z",
+  "data": {
+    "key": "Glyph of Warding",
+    "name": "Glyph of Warding",
+    "description": "Inscription harms those who pass it.",
+    "raw_tokens": [
+      {
+        "key": "TYPE",
+        "value": "Divine"
+      },
+      {
+        "key": "SCHOOL",
+        "value": "Abjuration"
+      },
+      {
+        "key": "VARIANTS",
+        "value": "Blast|Spell"
+      },
+      {
+        "key": "COMPS",
+        "value": "V, S, M"
+      },
+      {
+        "key": "CASTTIME",
+        "value": "10 minutes"
+      },
+      {
+        "key": "RANGE",
+        "value": "Touch"
+      },
+      {
+        "key": "TARGETAREA",
+        "value": "Object touched or up to (CASTERLEVEL*5) sq. ft."
+      },
+      {
+        "key": "DURATION",
+        "value": "Permanent until discharged"
+      },
+      {
+        "key": "SAVEINFO",
+        "value": "Special"
+      },
+      {
+        "key": "SPELLRES",
+        "value": "Yes (object)"
+      },
+      {
+        "key": "COST",
+        "value": "200"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "srdspellsg"
+      },
+      {
+        "key": "DESC",
+        "value": "Inscription harms those who pass it."
+      }
+    ],
+    "mods": [
+      {
+        "path": "deadlands/pinnacle_entertainment/deadlands/deadlands_d20/deadlands_spells.lst",
+        "line": 796,
+        "raw_tokens": [
+          {
+            "key": "CLASSES",
+            "value": "Blessed=3"
+          }
+        ]
+      }
+    ],
+    "effective_tokens": [
+      {
+        "key": "TYPE",
+        "value": "Divine"
+      },
+      {
+        "key": "SCHOOL",
+        "value": "Abjuration"
+      },
+      {
+        "key": "VARIANTS",
+        "value": "Blast|Spell"
+      },
+      {
+        "key": "COMPS",
+        "value": "V, S, M"
+      },
+      {
+        "key": "CASTTIME",
+        "value": "10 minutes"
+      },
+      {
+        "key": "RANGE",
+        "value": "Touch"
+      },
+      {
+        "key": "TARGETAREA",
+        "value": "Object touched or up to (CASTERLEVEL*5) sq. ft."
+      },
+      {
+        "key": "DURATION",
+        "value": "Permanent until discharged"
+      },
+      {
+        "key": "SAVEINFO",
+        "value": "Special"
+      },
+      {
+        "key": "SPELLRES",
+        "value": "Yes (object)"
+      },
+      {
+        "key": "COST",
+        "value": "200"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "srdspellsg"
+      },
+      {
+        "key": "DESC",
+        "value": "Inscription harms those who pass it."
+      },
+      {
+        "key": "CLASSES",
+        "value": "Blessed=3"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "deadlands/pinnacle_entertainment/deadlands/deadlands_d20/deadlands_spells.lst",
+    "sha256": "e52ad4fd51595fd62da4bc103fce5bc15ac9654242e14ab78dc3092edcd9f5ff",
+    "line": 242,
+    "record_key": "Glyph of Warding"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

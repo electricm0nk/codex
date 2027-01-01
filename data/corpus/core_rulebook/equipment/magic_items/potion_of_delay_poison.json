@@ -5,7 +5,7 @@
     "cost_gp": 300.0,
     "description": "Become immune to poison for 3 hours",
     "key": "Potion of Delay Poison",
-    "name": "Potion",
+    "name": "Potion of Delay Poison",
     "raw_bonus_chains": [],
     "raw_tokens": [
       {

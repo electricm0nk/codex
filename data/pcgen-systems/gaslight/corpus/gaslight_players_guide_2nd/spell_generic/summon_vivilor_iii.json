@@ -1,0 +1,138 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T18:11:24Z",
+  "data": {
+    "key": "Summon Vivilor III",
+    "name": "Summon Vivilor III",
+    "description": "Summons a 3rd-level vivilor, 1d3 2nd-level vivilors, or 1d4+1 1st-level vivilors to fight for you.",
+    "raw_tokens": [
+      {
+        "key": "CLASSES",
+        "value": "Acolyte,Apprentice=3"
+      },
+      {
+        "key": "SCHOOL",
+        "value": "Conjuration"
+      },
+      {
+        "key": "SUBSCHOOL",
+        "value": "Summoning"
+      },
+      {
+        "key": "COMPS",
+        "value": "V, S"
+      },
+      {
+        "key": "CASTTIME",
+        "value": "Full-round action"
+      },
+      {
+        "key": "RANGE",
+        "value": "Close"
+      },
+      {
+        "key": "TARGETAREA",
+        "value": "One or more summoned creatures, no two of which can be more than 30 ft. apart"
+      },
+      {
+        "key": "DURATION",
+        "value": "1 round/level"
+      },
+      {
+        "key": "SAVEINFO",
+        "value": "None"
+      },
+      {
+        "key": "SPELLRES",
+        "value": "No"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.310"
+      }
+    ],
+    "mods": [
+      {
+        "path": "gaslight/battlefield_press/gaslight/gaslight_players_guide_2nd/gaslight_spells.lst",
+        "line": 359,
+        "raw_tokens": [
+          {
+            "key": "DESC",
+            "value": ".CLEAR"
+          },
+          {
+            "key": "DESC",
+            "value": "Summons a 3rd-level vivilor, 1d3 2nd-level vivilors, or 1d4+1 1st-level vivilors to fight for you."
+          }
+        ]
+      }
+    ],
+    "effective_tokens": [
+      {
+        "key": "CLASSES",
+        "value": "Acolyte,Apprentice=3"
+      },
+      {
+        "key": "SCHOOL",
+        "value": "Conjuration"
+      },
+      {
+        "key": "SUBSCHOOL",
+        "value": "Summoning"
+      },
+      {
+        "key": "COMPS",
+        "value": "V, S"
+      },
+      {
+        "key": "CASTTIME",
+        "value": "Full-round action"
+      },
+      {
+        "key": "RANGE",
+        "value": "Close"
+      },
+      {
+        "key": "TARGETAREA",
+        "value": "One or more summoned creatures, no two of which can be more than 30 ft. apart"
+      },
+      {
+        "key": "DURATION",
+        "value": "1 round/level"
+      },
+      {
+        "key": "SAVEINFO",
+        "value": "None"
+      },
+      {
+        "key": "SPELLRES",
+        "value": "No"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.310"
+      },
+      {
+        "key": "DESC",
+        "value": "Summons a 3rd-level vivilor, 1d3 2nd-level vivilors, or 1d4+1 1st-level vivilors to fight for you."
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "gaslight/battlefield_press/gaslight/gaslight_players_guide_2nd/gaslight_spells.lst",
+    "sha256": "c0af58c4f12871cd301b63a03f5b8af815477c9c60e278deacd031d0c50f399f",
+    "line": 172,
+    "record_key": "Summon Vivilor III"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

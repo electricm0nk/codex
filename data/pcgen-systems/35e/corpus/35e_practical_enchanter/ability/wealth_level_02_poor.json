@@ -1,0 +1,48 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:22:50Z",
+  "data": {
+    "key": "Wealth Template ~ Poor",
+    "name": "Wealth Level / 02 Poor",
+    "description": "It's no feast - but you usually get enough to eat, sleep relatively warm, and can feed the kids. There isn't much to spare, and sadly enough, the vast majority of humanity has subsisted at this level throughout history. Almost any kind of job, or acting as casual labor, supports this level of wealth, as will minor criminal activities",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Wealth Template ~ Poor"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "SpecialQuality.WTPoor"
+      },
+      {
+        "key": "DESC",
+        "value": "It's no feast - but you usually get enough to eat, sleep relatively warm, and can feed the kids. There isn't much to spare, and sadly enough, the vast majority of humanity has subsisted at this level throughout history. Almost any kind of job, or acting as casual labor, supports this level of wealth, as will minor criminal activities"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.185"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/distant_horizons_games/the_practical_enchanter/practical_enchanter_abilities.lst",
+    "sha256": "1eef29cb1bff86fa4f870bd157adc605646ad9202fb589604366903eb5849226",
+    "line": 95,
+    "record_key": "Wealth Template ~ Poor"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

@@ -1,0 +1,339 @@
+{
+  "campaign": "Legacy of the First World",
+  "generated_by": "scripts/book_lane.py",
+  "id": "legacy_of_the_first_world",
+  "kinds": {
+    "ability": {
+      "excluded": {},
+      "files": [
+        "lotfw_abilities.lst"
+      ],
+      "held": 4,
+      "pcgen": 4
+    },
+    "class_feature": {
+      "excluded": {},
+      "files": [
+        "lotfw_abilities_class.lst",
+        "support/lotfw_abilities_class_oa.lst",
+        "support/lotfw_abilities_class_ui.lst"
+      ],
+      "held": 161,
+      "pcgen": 161
+    },
+    "companion": {
+      "excluded": {
+        "join: made by the whole-tree generators at the batch join (workflow-instruction.md 4.1)": [
+          "legacy_of_the_first_world:companion:eidolon_subtype_twinned",
+          "legacy_of_the_first_world:companion:twinned_base_form_biped",
+          "legacy_of_the_first_world:companion:twinned_unchained_eidolon_lvl01",
+          "legacy_of_the_first_world:companion:twinned_unchained_eidolon_lvl04",
+          "legacy_of_the_first_world:companion:twinned_unchained_eidolon_lvl08",
+          "legacy_of_the_first_world:companion:twinned_unchained_eidolon_lvl12",
+          "legacy_of_the_first_world:companion:twinned_unchained_eidolon_lvl16",
+          "legacy_of_the_first_world:companion:twinned_unchained_eidolon_lvl20",
+          "legacy_of_the_first_world:companion:unchained_evolution_extra_feat",
+          "legacy_of_the_first_world:companion:unchained_evolution_shared_evolution",
+          "legacy_of_the_first_world:companion:unchained_evolution_shared_slot",
+          "legacy_of_the_first_world:companion:unchained_evolution_skilled"
+        ]
+      },
+      "files": [
+        "lotfw_abilities_companion.lst"
+      ],
+      "held": 0,
+      "pcgen": 12
+    },
+    "equipment": {
+      "excluded": {},
+      "files": [
+        "lotfw_equip_general.lst",
+        "lotfw_equip_magic_items.lst"
+      ],
+      "held": 10,
+      "pcgen": 10
+    },
+    "feat": {
+      "excluded": {
+        "join: made by the whole-tree generators at the batch join (workflow-instruction.md 4.1)": [
+          "legacy_of_the_first_world:feat:masterpiece_ragadahn_s_raqs_beledi",
+          "legacy_of_the_first_world:feat:masterpiece_ragadahn_s_spiraling_ascent"
+        ]
+      },
+      "files": [
+        "lotfw_feats.lst"
+      ],
+      "held": 17,
+      "pcgen": 19
+    },
+    "race_trait": {
+      "excluded": {},
+      "files": [
+        "lotfw_abilities_race.lst",
+        "support/lotfw_abilities_race_uw.lst"
+      ],
+      "held": 19,
+      "pcgen": 19
+    },
+    "spell": {
+      "excluded": {},
+      "files": [
+        "lotfw_spells.lst"
+      ],
+      "held": 15,
+      "pcgen": 15
+    },
+    "template": {
+      "excluded": {},
+      "files": [
+        "lotfw_templates.lst"
+      ],
+      "held": 7,
+      "pcgen": 7
+    },
+    "trait": {
+      "excluded": {},
+      "files": [
+        "lotfw_abilities.lst"
+      ],
+      "held": 5,
+      "pcgen": 5
+    }
+  },
+  "license": {
+    "copyright_lines": 5,
+    "isogl": true,
+    "records_processed": 238,
+    "records_redacted": 16,
+    "third_party_copyright_lines": [
+      3
+    ]
+  },
+  "needs": [
+    {
+      "campaign": "Advanced Class Guide",
+      "path": "pathfinder/paizo/roleplaying_game/advanced_class_guide",
+      "status": "held:advanced_class_guide"
+    },
+    {
+      "campaign": "Heroes of the Wild",
+      "path": "pathfinder/paizo/player_companion/heroes_of_the_wild",
+      "status": "held:heroes_of_the_wild"
+    },
+    {
+      "campaign": "Occult Adventures",
+      "path": "pathfinder/paizo/roleplaying_game/occult_adventures",
+      "status": "held:occult_adventures"
+    },
+    {
+      "campaign": "Ultimate Intrigue",
+      "path": "pathfinder/paizo/roleplaying_game/ultimate_intrigue",
+      "status": "held:ultimate_intrigue"
+    },
+    {
+      "campaign": "Ultimate Magic",
+      "path": "pathfinder/paizo/roleplaying_game/ultimate_magic",
+      "status": "held:ultimate_magic"
+    },
+    {
+      "campaign": "Ultimate Wilderness",
+      "path": "pathfinder/paizo/roleplaying_game/ultimate_wilderness",
+      "status": "held:ultimate_wilderness"
+    },
+    {
+      "campaign": "Pathfinder Unchained",
+      "path": "pathfinder/paizo/roleplaying_game/pathfinder_unchained",
+      "status": "held:pathfinder_unchained"
+    }
+  ],
+  "oracle_sha": "7f818006e371188e5717fd18d74d18a420747fc6",
+  "pcgen_path": "pathfinder/paizo/player_companion/legacy_of_the_first_world",
+  "registry": {
+    "book_dirs": [
+      {}
+    ],
+    "book_source_dates": [
+      {
+        "at": 126,
+        "date": "2015-06"
+      }
+    ],
+    "catalog_module": [
+      {
+        "at": 82,
+        "module": "legacy_of_the_first_world"
+      }
+    ],
+    "class_feature_primary_files": [
+      {
+        "at": 64,
+        "file": "lotfw_abilities_class.lst"
+      }
+    ],
+    "equipment_catalog_book": [
+      {
+        "at": 90,
+        "code": "LOTFW"
+      }
+    ],
+    "equipment_gap_chain": [
+      {
+        "at": 100
+      }
+    ],
+    "equipment_gap_package": [
+      {
+        "at": 100
+      }
+    ],
+    "equipment_gap_replaced": [
+      {
+        "at": 100
+      }
+    ],
+    "equipment_gap_routing": [
+      {
+        "at": 100,
+        "code": "LOTFW"
+      }
+    ],
+    "equipment_gap_static": [
+      {
+        "at": 100
+      }
+    ],
+    "equipment_raw_token_books": [
+      {
+        "at": 96
+      }
+    ],
+    "feat_gap_arm": [
+      {
+        "at": 78,
+        "variant": "LegacyOfTheFirstWorld"
+      }
+    ],
+    "feat_gap_package": [
+      {
+        "at": 78
+      }
+    ],
+    "feat_gap_replaced": [
+      {
+        "at": 78
+      }
+    ],
+    "feat_gap_static": [
+      {
+        "at": 78
+      }
+    ],
+    "ingest_diagnostic_book": [
+      {
+        "at": 37
+      }
+    ],
+    "ingest_diagnostic_order": [
+      {
+        "at": 37
+      }
+    ],
+    "rule_set_book_content_dump": [
+      {
+        "at": 95,
+        "variant": "LegacyOfTheFirstWorld"
+      }
+    ],
+    "rule_set_book_feat_catalog": [
+      {
+        "at": 95,
+        "variant": "LegacyOfTheFirstWorld"
+      }
+    ],
+    "rule_set_variant": [
+      {
+        "at": 95,
+        "variant": "LegacyOfTheFirstWorld"
+      }
+    ],
+    "spell_catalog_book": [
+      {
+        "at": 73,
+        "code": "LOTFW"
+      }
+    ],
+    "spell_catalog_expected": [
+      {
+        "at": 37,
+        "code": "LOTFW"
+      }
+    ],
+    "spell_catalog_known_book": [
+      {
+        "at": 37,
+        "code": "LOTFW"
+      }
+    ],
+    "spell_ingest_books": [
+      {
+        "already_ingested": "None",
+        "at": 67,
+        "copy_variants": "false",
+        "dedup_within_book": "false",
+        "display_name": "Legacy of the First World",
+        "lst_rel": "pathfinder/paizo/player_companion/legacy_of_the_first_world/lotfw_spells.lst",
+        "spell_id": "legacy_of_the_first_world",
+        "table_id": "legacy_of_the_first_world/spell_list/SPELL_LIST"
+      }
+    ],
+    "spell_ingest_ids": [
+      {
+        "at": 37,
+        "spell_id": "legacy_of_the_first_world"
+      }
+    ],
+    "spell_lane_books": [
+      {
+        "at": 37,
+        "spell_file": "lotfw_spells.lst"
+      }
+    ],
+    "spell_list_package": [
+      {
+        "at": 37
+      }
+    ],
+    "spell_list_replaced": [
+      {
+        "at": 37
+      }
+    ],
+    "spell_module": [
+      {}
+    ],
+    "spell_resolver_rows": [
+      {
+        "at": 37,
+        "code": "LOTFW"
+      }
+    ]
+  },
+  "schema_version": 1,
+  "todo": [
+    {
+      "command": "python3 scripts/book_lane.py run --id legacy_of_the_first_world --pcgen-path pathfinder/paizo/player_companion/legacy_of_the_first_world (after the join's generators), then check",
+      "what": "companion: 12 unit(s) not made in the lane",
+      "where": "data/corpus/legacy_of_the_first_world/companion/"
+    },
+    {
+      "command": "python3 scripts/book_lane.py run --id legacy_of_the_first_world --pcgen-path pathfinder/paizo/player_companion/legacy_of_the_first_world (after the join's generators), then check",
+      "what": "feat: 2 unit(s) not made in the lane",
+      "where": "data/corpus/legacy_of_the_first_world/feat/"
+    },
+    {
+      "command": "grep -h '^COPYRIGHT:' \"$PCGEN_CORPUS_ROOT/pathfinder/paizo/player_companion/legacy_of_the_first_world\"/*.pcc",
+      "what": "third-party COPYRIGHT line(s) [3] (1-based, among the COPYRIGHT: lines): review the units they name before records ship",
+      "where": "pathfinder/paizo/player_companion/legacy_of_the_first_world/*.pcc"
+    }
+  ]
+}

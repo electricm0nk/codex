@@ -1,0 +1,79 @@
+{
+  "codex_generated_name": false,
+  "completeness": "chassis_only",
+  "data": {
+    "category": "ArmsArmor",
+    "cost_gp": 6.0,
+    "description": null,
+    "key": "Axe (Boarding)",
+    "name": "Axe (Boarding)",
+    "raw_bonus_chains": [],
+    "raw_tokens": [
+      {
+        "key": "OUTPUTNAME",
+        "value": "Axe, Boarding"
+      },
+      {
+        "key": "PROFICIENCY",
+        "value": "WEAPON|Axe (Boarding)"
+      },
+      {
+        "key": "TYPE",
+        "value": "Weapon.Resizable.Melee.Light.Finesseable.Martial.Standard.Piercing.Slashing.Axe"
+      },
+      {
+        "key": "COST",
+        "value": "6"
+      },
+      {
+        "key": "WT",
+        "value": "3"
+      },
+      {
+        "key": "CRITMULT",
+        "value": "x3"
+      },
+      {
+        "key": "CRITRANGE",
+        "value": "1"
+      },
+      {
+        "key": "DAMAGE",
+        "value": "1d6"
+      },
+      {
+        "key": "EQMOD",
+        "value": "Material ~ Steel"
+      },
+      {
+        "key": "WIELD",
+        "value": "Light"
+      },
+      {
+        "key": "SIZE",
+        "value": "M"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.18"
+      }
+    ],
+    "weight_lbs": 3.0
+  },
+  "ingested_at": "2026-12-24T03:03:29Z",
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "population": "in_scope",
+  "source": {
+    "kind": "lst_token",
+    "line": 12,
+    "path": "pathfinder/paizo/player_companion/pirates_of_the_inner_sea/potis_equip_arms_armor.lst",
+    "record_key": "Axe (Boarding)",
+    "sha256": "c04087f5f449602f15d298cc1e0d23267631614a0d5aeddd92da665c211265f9"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:literal_magnitudes_only"
+  ]
+}

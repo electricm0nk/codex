@@ -65,7 +65,29 @@ pub fn neutral_coordinate_id(kind: &str, book: &str, source_file: &str, source_l
         .file_name()
         .and_then(|n| n.to_str())
         .unwrap_or(source_file);
-    format!("{}_{}_{}_{}", slug(kind), slug(book), slug(basename), source_line)
+    without_terms(&format!("{}_{}_{}_{}", slug(kind), slug(book), slug(basename), source_line))
+}
+
+/// `coord_id` with each blacklisted term in it replaced by `pi`: a book id can hold one
+/// (`<x>_of_<term>`). A term of 6 or more letters is replaced wherever it stands, a shorter one only
+/// as a whole `_`-bounded word, the two ways the blacklist screen finds a term. Mirrors
+/// `scripts/codex_neutral_name.py::_without_terms`.
+pub fn without_terms(coord_id: &str) -> String {
+    let mut terms: Vec<String> = crate::rules_core::pi_screening::PI_BLACKLIST_TERMS.iter().map(|t| slug(t)).collect();
+    terms.sort_by(|a, b| b.len().cmp(&a.len()).then_with(|| a.cmp(b))); // longest first, then by text
+    terms.dedup();
+    let mut out = format!("_{coord_id}_");
+    for term in terms {
+        if term.replace('_', "").len() >= 6 {
+            out = out.replace(&term, "pi");
+        } else {
+            let word = format!("_{term}_");
+            while out.contains(&word) {
+                out = out.replace(&word, "_pi_");
+            }
+        }
+    }
+    out[1..out.len() - 1].to_string()
 }
 
 /// The Codex-generated display name a renamed record's `data.name` carries.
@@ -148,6 +170,22 @@ mod tests {
         let a = neutral_coordinate_id("deity", "book", "file.lst", 7);
         let b = neutral_coordinate_id("deity", "book", "file.lst", 8);
         assert_ne!(a, b);
+    }
+
+    /// A book id can hold a blacklisted term (`<x>_of_<term>`); the neutral name is built from it, so the
+    /// term is replaced by `pi` there, the same as `scripts/codex_neutral_name.py`. An id with no term keeps
+    /// its name byte for byte (`coordinate_id_is_pure_composition_of_kind_book_basename_line`).
+    #[test]
+    fn no_blacklisted_term_survives_in_the_neutral_name() {
+        use crate::rules_core::pi_screening::blacklist_term_hit_including_concatenated;
+        for book in ["dungeons_of_golarion", "bastards_of_golarion", "cheliax_empire_of_devils"] {
+            let name = neutral_name("language", book, "x_languages.lst", 3);
+            assert_eq!(blacklist_term_hit_including_concatenated(&name), None, "{name}");
+        }
+        assert_eq!(
+            neutral_name("template", "cheliax_empire_of_devils", "ceod_templates.lst", 12),
+            "Codex-Named Unit (template_pi_empire_of_devils_ceod_templates_lst_12)"
+        );
     }
 
     #[test]

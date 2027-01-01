@@ -1,0 +1,44 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:57:34Z",
+  "data": {
+    "key": "Shard +4",
+    "name": "Shard +4",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "TYPE",
+        "value": "Psionic.Universal.Shard.Shard4"
+      },
+      {
+        "key": "COST",
+        "value": "60"
+      },
+      {
+        "key": "MODS",
+        "value": "YES"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "srdpsionicitems"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/wizards_of_the_coast/srd/psionics/srd_equip_psionic.lst",
+    "sha256": "a1692d7497f66fd72991145d002c9cfcd604e826a1a58edf4953e1bfb7cf79ea",
+    "line": 64,
+    "record_key": "Shard +4"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

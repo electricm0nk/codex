@@ -1,0 +1,77 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-23T09:33:02Z",
+  "data": {
+    "key": "Ioun Stone / Crimson Sphere - Cracked",
+    "name": "Crimson Sphere - Cracked",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Ioun Stone / Crimson Sphere - Cracked"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Ioun Stone.Equipment.Crimson Sphere.Ioun.Crimson Sphere Cracked"
+      },
+      {
+        "key": "DEFINE",
+        "value": "CrimsonStoneStack|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "CrimsonStoneCStack|0"
+      },
+      {
+        "key": "STACK",
+        "value": "YES"
+      },
+      {
+        "key": "MULT",
+        "value": "YES"
+      },
+      {
+        "key": "CHOOSE",
+        "value": "NOCHOICE"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|INT|min(6,2*CrimsonStoneStack)|TYPE=Enhancement"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|CrimsonStoneCStack|1"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|CrimsonStoneStack|(CrimsonStoneCStack/2)"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.46"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/campaign_setting/seekers_of_secrets/sos_abilities.lst",
+    "sha256": "21338f2b486b931ebd0dedb895a673792152feac04ccf000a6d5ed3d9e4178d1",
+    "line": 102,
+    "record_key": "Ioun Stone / Crimson Sphere - Cracked"
+  },
+  "wiring_class": "computed",
+  "wiring_class_signals": [
+    "computed:choice",
+    "derived:bonus"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

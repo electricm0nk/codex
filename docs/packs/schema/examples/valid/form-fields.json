@@ -1,0 +1,10 @@
+{
+  "schema": "form.schema.json",
+  "instance": {
+    "fields": {
+      "Box 1": { "row": "Grit" },
+      "Box 2": { "track": { "kind": "track", "name": "Oil" } },
+      "Box 3": { "kinds": ["item", "ability"] }
+    }
+  }
+}

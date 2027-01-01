@@ -123,3 +123,35 @@ EQUIPNAME:Glass Lantern of Dawn|OUTPUTORDER:1|COST:40|WT:2.0|QUANTITY:1.0|CUSTOM
     assert!(file.bio.notes.contains("- Glass Lantern of Dawn: EQMOD MWORKW.BANE kept as text"), "{}", file.bio.notes);
     assert!(file.bio.notes.contains("- Glass Lantern of Dawn: SPROP Glows at dawn kept as text"), "{}", file.bio.notes);
 }
+
+/// E4.9: an own armour no record maps keeps its `+N` as a custom `ac` bonus of type `Armor` the engine
+/// reads (`character_custom.rs` `apply_to_sheet`), and its Notes line says it is the player's own item.
+/// `fixtures/pcg_own_item.pcg`: one invented armour, `EQMOD=PLUS3A`, worn in the Armor place.
+#[test]
+fn own_armor_keeps_its_bonus_as_a_custom_bonus() {
+    let catalog = Catalog::load(&repo_root()).expect("the checkout holds converted rules");
+    let text = std::fs::read_to_string(Path::new(env!("CARGO_MANIFEST_DIR")).join("tests/fixtures/pcg_own_item.pcg")).expect("fixture");
+    let file = convert(&text, "pcg_own_item.pcg", &catalog).expect("converts");
+    let item = file.custom.equipment.iter().find(|record| record.name == "Invented Test Hauberk").expect("a Create item");
+    let bonuses: Vec<(&str, &str, i32)> = item.bonuses.iter().map(|bonus| (bonus.target.as_str(), bonus.bonus_type.as_str(), bonus.value)).collect();
+    assert_eq!(bonuses, [("ac", "Armor", 3)]);
+    assert!(file.bio.notes.contains("- Invented Test Hauberk: not in our books: kept as your own item"), "{}", file.bio.notes);
+}
+
+/// E4.9: a weapon's `+N` stays text (a custom `attack` bonus would reach every weapon), and a record
+/// written before `bonuses` existed reads with none and writes none back.
+#[test]
+fn own_weapon_bonus_stays_text_and_old_records_read() {
+    let text = "PCGVERSION:2.0\nGAMEMODE:Pathfinder_RPG\nCHARACTERNAME:Own Weapon Tester\nSTAT:STR|SCORE:14\nSTAT:DEX|SCORE:12\n\
+STAT:CON|SCORE:14\nSTAT:INT|SCORE:10\nSTAT:WIS|SCORE:10\nSTAT:CHA|SCORE:10\nRACE:Human\nCLASS:Paladin|LEVEL:1\n\
+EQUIPNAME:Invented Test Blade|OUTPUTORDER:1|COST:2315|WT:4.0|QUANTITY:1.0|CUSTOMIZATION:[BASEITEM:Invented Test Blade|DATA:NAME=Invented Test Blade$EQMOD=PLUS1W]\n";
+    let catalog = Catalog::load(&repo_root()).expect("the checkout holds converted rules");
+    let file = convert(text, "own_weapon.pcg", &catalog).expect("converts");
+    let item = file.custom.equipment.iter().find(|record| record.name == "Invented Test Blade").expect("a Create item");
+    assert!(item.bonuses.is_empty(), "{:?}", item.bonuses);
+    assert!(file.bio.notes.contains("- Invented Test Blade: EQMOD PLUS1W kept as text"), "{}", file.bio.notes);
+
+    let old: CustomRecord = serde_json::from_str(r#"{"id":"pcg-equipment-1","name":"Old","description":"","stats":[]}"#).expect("an old record reads");
+    assert!(old.bonuses.is_empty());
+    assert!(!serde_json::to_string(&old).unwrap().contains("bonuses"), "an empty list is not written");
+}

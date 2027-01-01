@@ -1,0 +1,48 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:23:14Z",
+  "data": {
+    "key": "Armored Casting",
+    "name": "Armored Casting",
+    "description": "You have no spell failure chance because of armor.",
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "FEAT"
+      },
+      {
+        "key": "TYPE",
+        "value": "Mage"
+      },
+      {
+        "key": "PREMULT",
+        "value": "1,[PREPROFWITHARMOR:1,TYPE.Light],[PREABILITY:1,CATEGORY=FEAT,Armor Proficiency (Light)]"
+      },
+      {
+        "key": "DESC",
+        "value": "You have no spell failure chance because of armor."
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.13"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/en_publishing/elements_of_magic_revised/eomr_feats.lst",
+    "sha256": "52959a5109ae97998299524bb1acb733abf0001739f4db677b9b1805b00dc63b",
+    "line": 18,
+    "record_key": "Armored Casting"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

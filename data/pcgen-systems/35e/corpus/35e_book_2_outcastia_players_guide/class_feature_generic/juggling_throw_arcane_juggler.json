@@ -1,0 +1,52 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:41:07Z",
+  "data": {
+    "key": "Juggling Throw ~ Arcane Juggler",
+    "name": "Juggling Throw",
+    "description": "Using this ability, the arcane juggler can throw a number of items per round equal to his number of attacks per round as long as they are being used in a juggle. Throwing items from a juggle is considered a standard action, but the arcane juggler is able to do it without incurring the normal -4 penalty for throwing objects that are normally not meant to be thrown, for example a pot. At higher levels the arcane juggler gains a bonus to his attack rolls when throwing items from the arcane juggle only. The bonus is as indicated in the column and it is not cumulative. Doing so does not provoke an attack of opportunity, and no strength bonuses apply to thrown items from a juggle.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Juggling Throw ~ Arcane Juggler"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "SpecialQuality.Extraordinary"
+      },
+      {
+        "key": "DEFINE",
+        "value": "JugglingThrowBonus|0"
+      },
+      {
+        "key": "DESC",
+        "value": "Using this ability, the arcane juggler can throw a number of items per round equal to his number of attacks per round as long as they are being used in a juggle. Throwing items from a juggle is considered a standard action, but the arcane juggler is able to do it without incurring the normal -4 penalty for throwing objects that are normally not meant to be thrown, for example a pot. At higher levels the arcane juggler gains a bonus to his attack rolls when throwing items from the arcane juggle only. The bonus is as indicated in the column and it is not cumulative. Doing so does not provoke an attack of opportunity, and no strength bonuses apply to thrown items from a juggle."
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.83"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/nitehawk_interactive/outcastia_campaign_setting/players_guidebook/ocs_book_2_abilities_class_prestige.lst",
+    "sha256": "dddff8fa7364f47afa665a64e26cdd6698a520298fcac8e41d31b40491968a7a",
+    "line": 21,
+    "record_key": "Juggling Throw ~ Arcane Juggler"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

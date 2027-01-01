@@ -1,0 +1,446 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:53:09Z",
+  "data": {
+    "key": "Mind Weaver",
+    "name": "Mind Weaver",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "HD",
+        "value": "6"
+      },
+      {
+        "key": "TYPE",
+        "value": "Base.PC"
+      },
+      {
+        "key": "MAXLEVEL",
+        "value": "20"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.68"
+      },
+      {
+        "key": "BONUS",
+        "value": "COMBAT|BASEAB|classlevel(\"APPLIEDAS=NONEPIC\")/2|TYPE=Base.REPLACE"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|BASE.Will|classlevel(\"APPLIEDAS=NONEPIC\")/2+2"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|BASE.Fortitude,BASE.Reflex|classlevel(\"APPLIEDAS=NONEPIC\")/3"
+      },
+      {
+        "key": "FACT",
+        "value": "Abb|MiW"
+      },
+      {
+        "key": "FACT",
+        "value": "SpellType|Arcane"
+      }
+    ],
+    "class_lines": [
+      {
+        "line": 76,
+        "head": "CLASS:Mind Weaver",
+        "raw_tokens": [
+          {
+            "key": "STARTSKILLPTS",
+            "value": "2"
+          },
+          {
+            "key": "CSKILL",
+            "value": "Alchemy|Bluff|Concentration|TYPE=Craft|Diplomacy|Gather Information|Intimidate|TYPE=Knowledge|TYPE=Profession|Scry|Search|Sense Motive|Spellcraft"
+          }
+        ]
+      },
+      {
+        "line": 78,
+        "head": "CLASS:Mind Weaver",
+        "raw_tokens": [
+          {
+            "key": "SPELLSTAT",
+            "value": "INT"
+          },
+          {
+            "key": "MEMORIZE",
+            "value": "NO"
+          },
+          {
+            "key": "BONUS",
+            "value": "CASTERLEVEL|Mind Weaver|CL"
+          }
+        ]
+      },
+      {
+        "line": 79,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "FEAT|AUTOMATIC|Simple Weapon Proficiency"
+          }
+        ]
+      },
+      {
+        "line": 80,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "FEAT|AUTOMATIC|Armor Proficiency (Light)"
+          }
+        ]
+      },
+      {
+        "line": 82,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "5,3"
+          },
+          {
+            "key": "KNOWN",
+            "value": "4,2"
+          },
+          {
+            "key": "SAB",
+            "value": "Spell Powers"
+          },
+          {
+            "key": "BONUS",
+            "value": "ABILITYPOOL|Mind Weaver Feat|1"
+          }
+        ]
+      },
+      {
+        "line": 83,
+        "head": "2",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "6,4"
+          },
+          {
+            "key": "KNOWN",
+            "value": "5,2"
+          },
+          {
+            "key": "BONUS",
+            "value": "VAR|FamiliarLVL|CL"
+          },
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Summon Familiar"
+          }
+        ]
+      },
+      {
+        "line": 84,
+        "head": "3",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "6,5"
+          },
+          {
+            "key": "KNOWN",
+            "value": "5,3"
+          }
+        ]
+      },
+      {
+        "line": 85,
+        "head": "4",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "6,6,3"
+          },
+          {
+            "key": "KNOWN",
+            "value": "6,3,1"
+          },
+          {
+            "key": "SAB",
+            "value": "Armor Adaptation"
+          },
+          {
+            "key": "BONUS",
+            "value": "MISC|SPELLFAILURE|-5"
+          }
+        ]
+      },
+      {
+        "line": 86,
+        "head": "5",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "6,6,4"
+          },
+          {
+            "key": "KNOWN",
+            "value": "6,4,2"
+          }
+        ]
+      },
+      {
+        "line": 87,
+        "head": "6",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "6,6,5,3"
+          },
+          {
+            "key": "KNOWN",
+            "value": "7,4,2,1"
+          },
+          {
+            "key": "SAB",
+            "value": "Spell Power Mastery"
+          }
+        ]
+      },
+      {
+        "line": 88,
+        "head": "7",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "6,6,6,4"
+          },
+          {
+            "key": "KNOWN",
+            "value": "7,5,3,2"
+          }
+        ]
+      },
+      {
+        "line": 89,
+        "head": "8",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "6,6,6,5,3"
+          },
+          {
+            "key": "KNOWN",
+            "value": "8,5,3,2,1"
+          },
+          {
+            "key": "SAB",
+            "value": "Watching the Threads"
+          }
+        ]
+      },
+      {
+        "line": 90,
+        "head": "9",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "6,6,6,6,4"
+          },
+          {
+            "key": "KNOWN",
+            "value": "8,5,4,3,2"
+          }
+        ]
+      },
+      {
+        "line": 91,
+        "head": "10",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "6,6,6,6,5,3"
+          },
+          {
+            "key": "KNOWN",
+            "value": "9,5,4,3,2,1"
+          },
+          {
+            "key": "BONUS",
+            "value": "ABILITYPOOL|Mind Weaver Feat|1"
+          }
+        ]
+      },
+      {
+        "line": 92,
+        "head": "11",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "6,6,6,6,6,4"
+          },
+          {
+            "key": "KNOWN",
+            "value": "9,5,5,4,3,2"
+          }
+        ]
+      },
+      {
+        "line": 93,
+        "head": "12",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "6,6,6,6,6,4,3"
+          },
+          {
+            "key": "KNOWN",
+            "value": "9,5,5,4,3,2,1"
+          }
+        ]
+      },
+      {
+        "line": 94,
+        "head": "13",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "6,6,6,6,6,6,4"
+          },
+          {
+            "key": "KNOWN",
+            "value": "9,5,5,4,4,3,2"
+          },
+          {
+            "key": "SAB",
+            "value": "Counterspell Savant"
+          }
+        ]
+      },
+      {
+        "line": 95,
+        "head": "14",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "6,6,6,6,6,6,5,3"
+          },
+          {
+            "key": "KNOWN",
+            "value": "9,5,5,4,4,3,2,1"
+          }
+        ]
+      },
+      {
+        "line": 96,
+        "head": "15",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "6,6,6,6,6,6,6,4"
+          },
+          {
+            "key": "KNOWN",
+            "value": "9,5,5,4,4,4,3,2"
+          }
+        ]
+      },
+      {
+        "line": 97,
+        "head": "16",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "6,6,6,6,6,6,6,5,3"
+          },
+          {
+            "key": "KNOWN",
+            "value": "9,5,5,4,4,4,3,2,1"
+          },
+          {
+            "key": "BONUS",
+            "value": "MISC|SPELLFAILURE|-5"
+          }
+        ]
+      },
+      {
+        "line": 98,
+        "head": "17",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "6,6,6,6,6,6,6,6,4"
+          },
+          {
+            "key": "KNOWN",
+            "value": "9,5,5,4,4,4,3,3,2"
+          }
+        ]
+      },
+      {
+        "line": 99,
+        "head": "18",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "6,6,6,6,6,6,6,6,5,3"
+          },
+          {
+            "key": "KNOWN",
+            "value": "9,5,5,4,4,4,3,3,2,1"
+          }
+        ]
+      },
+      {
+        "line": 100,
+        "head": "19",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "6,6,6,6,6,6,6,6,6,4"
+          },
+          {
+            "key": "KNOWN",
+            "value": "9,5,5,4,4,4,3,3,3,2"
+          }
+        ]
+      },
+      {
+        "line": 101,
+        "head": "20",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "6,6,6,6,6,6,6,6,6,6"
+          },
+          {
+            "key": "KNOWN",
+            "value": "9,5,5,4,4,4,3,3,3,3"
+          },
+          {
+            "key": "BONUS",
+            "value": "ABILITYPOOL|Mind Weaver Feat|1"
+          }
+        ]
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/fantasy_flight_games/legends_and_lairs/path_of_magic/pathmagic_classes_variant.lst",
+    "sha256": "5dd784f8d7aa26d3ab75b9eeba3b2901888e40774b6c1c1fa1a613ff9001bb29",
+    "line": 74,
+    "record_key": "Mind Weaver"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

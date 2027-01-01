@@ -1,0 +1,158 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:42:39Z",
+  "data": {
+    "key": "Fire Trap",
+    "name": "Fire Trap",
+    "description": "Opened object deals 1d4+(min(CASTERLEVEL,20)) fire damage.",
+    "raw_tokens": [
+      {
+        "key": "TYPE",
+        "value": "Arcane.Divine"
+      },
+      {
+        "key": "CLASSES",
+        "value": "Druid=2|Sorcerer,Wizard=4"
+      },
+      {
+        "key": "SCHOOL",
+        "value": "Abjuration"
+      },
+      {
+        "key": "DESCRIPTOR",
+        "value": "Fire"
+      },
+      {
+        "key": "COMPS",
+        "value": "V, S, M"
+      },
+      {
+        "key": "CASTTIME",
+        "value": "10 minutes"
+      },
+      {
+        "key": "RANGE",
+        "value": "Touch"
+      },
+      {
+        "key": "TARGETAREA",
+        "value": "Object touched"
+      },
+      {
+        "key": "DURATION",
+        "value": "Permanent until discharged [D]"
+      },
+      {
+        "key": "SAVEINFO",
+        "value": "Reflex half; see text"
+      },
+      {
+        "key": "SPELLRES",
+        "value": "Yes"
+      },
+      {
+        "key": "COST",
+        "value": "25"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "SpellsF-G"
+      },
+      {
+        "key": "DESC",
+        "value": "Opened object deals 1d4+(min(CASTERLEVEL,20)) fire damage.|!PRERULE:1,DisplayFullSpell"
+      }
+    ],
+    "mods": [
+      {
+        "path": "35e/wizards_of_the_coast/rsrd/basics/rsrd_spells.lst",
+        "line": 958,
+        "raw_tokens": [
+          {
+            "key": "DESC",
+            "value": "Fire trap creates a fiery explosion when an intruder opens the item that the trap protects. A fire trap can ward any object that can be opened and closed. When casting fire trap, you select a point on the object as the spell's center. When someone other than you opens the object, a fiery explosion fills the area within a 5-foot radius around the spell's center. The flames deal 1d4 points of fire damage +1 point per caster level [maximum +20]. The item protected by the trap is not harmed by this explosion. A fire trapped item cannot have a second closure or warding spell placed on it. A knock spell does not bypass a fire trap.  An unsuccessful dispel magic spell does not detonate the spell. Underwater, this ward deals half damage and creates a large cloud of steam. You can use the fire trapped object without discharging it, as can any individual to whom the object was specifically attuned when cast. Attuning a fire trapped object to an individual usually involves setting a password that you can share with friends. Note: Magic traps such as fire trap are hard to detect and disable. A rogue [only] can use the Search skill to find a fire trap and Disable Device to thwart it. The DC in each case is 25 + spell level [DC 27 for a druid's fire trap or DC 29 for the arcane version]. Material Component: A half-pound of gold dust [cost 25 gp] sprinkled on the warded object.|PRERULE:1,DisplayFullSpell"
+          }
+        ]
+      }
+    ],
+    "effective_tokens": [
+      {
+        "key": "TYPE",
+        "value": "Arcane.Divine"
+      },
+      {
+        "key": "CLASSES",
+        "value": "Druid=2|Sorcerer,Wizard=4"
+      },
+      {
+        "key": "SCHOOL",
+        "value": "Abjuration"
+      },
+      {
+        "key": "DESCRIPTOR",
+        "value": "Fire"
+      },
+      {
+        "key": "COMPS",
+        "value": "V, S, M"
+      },
+      {
+        "key": "CASTTIME",
+        "value": "10 minutes"
+      },
+      {
+        "key": "RANGE",
+        "value": "Touch"
+      },
+      {
+        "key": "TARGETAREA",
+        "value": "Object touched"
+      },
+      {
+        "key": "DURATION",
+        "value": "Permanent until discharged [D]"
+      },
+      {
+        "key": "SAVEINFO",
+        "value": "Reflex half; see text"
+      },
+      {
+        "key": "SPELLRES",
+        "value": "Yes"
+      },
+      {
+        "key": "COST",
+        "value": "25"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "SpellsF-G"
+      },
+      {
+        "key": "DESC",
+        "value": "Opened object deals 1d4+(min(CASTERLEVEL,20)) fire damage.|!PRERULE:1,DisplayFullSpell"
+      },
+      {
+        "key": "DESC",
+        "value": "Fire trap creates a fiery explosion when an intruder opens the item that the trap protects. A fire trap can ward any object that can be opened and closed. When casting fire trap, you select a point on the object as the spell's center. When someone other than you opens the object, a fiery explosion fills the area within a 5-foot radius around the spell's center. The flames deal 1d4 points of fire damage +1 point per caster level [maximum +20]. The item protected by the trap is not harmed by this explosion. A fire trapped item cannot have a second closure or warding spell placed on it. A knock spell does not bypass a fire trap.  An unsuccessful dispel magic spell does not detonate the spell. Underwater, this ward deals half damage and creates a large cloud of steam. You can use the fire trapped object without discharging it, as can any individual to whom the object was specifically attuned when cast. Attuning a fire trapped object to an individual usually involves setting a password that you can share with friends. Note: Magic traps such as fire trap are hard to detect and disable. A rogue [only] can use the Search skill to find a fire trap and Disable Device to thwart it. The DC in each case is 25 + spell level [DC 27 for a druid's fire trap or DC 29 for the arcane version]. Material Component: A half-pound of gold dust [cost 25 gp] sprinkled on the warded object.|PRERULE:1,DisplayFullSpell"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/wizards_of_the_coast/rsrd/basics/rsrd_spells.lst",
+    "sha256": "3abaea061bdf4de70b8b2bfc4b6578f1ac5e34cc32d4abe31a891d87a0cd7b4e",
+    "line": 212,
+    "record_key": "Fire Trap"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

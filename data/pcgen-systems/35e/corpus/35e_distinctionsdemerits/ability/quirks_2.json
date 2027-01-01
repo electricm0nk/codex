@@ -1,0 +1,64 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:22:05Z",
+  "data": {
+    "key": "Dist_Quirks_2",
+    "name": "Quirks / 2",
+    "description": "are psychological problems. These range from things like the old \"Snakes... Why did it have to be snakes?\" on through phobias, weird compulsions, and even various \"virtues\" which limit the characters freedom of action. Being hot-tempered, honorable, excessively helpful, gullible, greedy, chivalrous, an anti-slavery activist (seriously strange throughout almost all of history), compulsively honest, absentminded, having weird beliefs (I must always wear this helm to keep the brain-eaters out!), leaving a \"signature\" (E.G.; the \"mark of Zorro\") behind, being lecherous, irreverent (priests normally hate this), fanaticism, over- or under- confidence, vanity, obsessions, sadism, impatience, being easy to bribe, cowardice, being disrespectful - or overly respectful - of authority, wealth and power, being a spendthrift or a practical joker, and many more. In general, it takes a difficult self-control check with game-master assigned modifiers to resist a quirk. While there are no inherently \"good\" quirks, they can have positive aspects in many situations; excessive loyalty may be a nuisance most of the time, but it will help you resist magical or psychic compulsions to betray your friends.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Dist_Quirks_2"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Distinctions"
+      },
+      {
+        "key": "DESC",
+        "value": "are psychological problems. These range from things like the old \"Snakes... Why did it have to be snakes?\" on through phobias, weird compulsions, and even various \"virtues\" which limit the characters freedom of action. Being hot-tempered, honorable, excessively helpful, gullible, greedy, chivalrous, an anti-slavery activist (seriously strange throughout almost all of history), compulsively honest, absentminded, having weird beliefs (I must always wear this helm to keep the brain-eaters out!), leaving a \"signature\" (E.G.; the \"mark of Zorro\") behind, being lecherous, irreverent (priests normally hate this), fanaticism, over- or under- confidence, vanity, obsessions, sadism, impatience, being easy to bribe, cowardice, being disrespectful - or overly respectful - of authority, wealth and power, being a spendthrift or a practical joker, and many more. In general, it takes a difficult self-control check with game-master assigned modifiers to resist a quirk. While there are no inherently \"good\" quirks, they can have positive aspects in many situations; excessive loyalty may be a nuisance most of the time, but it will help you resist magical or psychic compulsions to betray your friends."
+      },
+      {
+        "key": "MULT",
+        "value": "YES"
+      },
+      {
+        "key": "CHOOSE",
+        "value": "USERINPUT|TITLE=Write-in your Selection"
+      },
+      {
+        "key": "COST",
+        "value": "2"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.8"
+      },
+      {
+        "key": "BENEFIT",
+        "value": "See Text."
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/distant_horizons_games/distinctions_and_demerits/distinctionsdemerits_abilities.lst",
+    "sha256": "2b2281d1a89ef593915f82fd044eb1af804ab9cc7aff7dbe84cf692cb3b98b4a",
+    "line": 143,
+    "record_key": "Dist_Quirks_2"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

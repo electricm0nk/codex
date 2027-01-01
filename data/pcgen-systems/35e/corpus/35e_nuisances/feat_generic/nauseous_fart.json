@@ -1,0 +1,48 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:28:22Z",
+  "data": {
+    "key": "Nauseous Fart",
+    "name": "Nauseous Fart",
+    "description": "A character with this feat is adept at unleashing truly horrific flatulence at will.",
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "FEAT"
+      },
+      {
+        "key": "TYPE",
+        "value": "General"
+      },
+      {
+        "key": "PREMULT",
+        "value": "1,[PREALIGN:LN,TN,CN,LE,NE,CE],[PREABILITY:1,CATEGORY=FEAT,Bowels of Steel]"
+      },
+      {
+        "key": "DESC",
+        "value": "A character with this feat is adept at unleashing truly horrific flatulence at will."
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.53"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/skirmisher_publishing/nuisances/nuisances_feats.lst",
+    "sha256": "5cebda546e0f991a79004dc88671fb1c1b4834dbfd76288cce54d20e7e73cadb",
+    "line": 39,
+    "record_key": "Nauseous Fart"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

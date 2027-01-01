@@ -1,0 +1,44 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-26T22:39:05Z",
+  "data": {
+    "key": "Ambition",
+    "name": "Ambition",
+    "raw_tokens": [
+      {
+        "key": "CSKILL",
+        "value": "Intimidate"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.24"
+      },
+      {
+        "key": "DESC",
+        "value": "You gain Intimidate as a class skill."
+      },
+      {
+        "key": "SPELLLEVEL",
+        "value": "DOMAIN|Ambition=1|True Strike|Ambition=2|Obscure Object|Ambition=3|Tongues|Ambition=4|Scrying|Ambition=5|Greater Command|Ambition=6|Planar Ally|Ambition=7|Repulsion|Ambition=8|Demand|Ambition=9|Wish"
+      }
+    ],
+    "description": "You gain Intimidate as a class skill."
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/alderac_entertainment_group/gods/aeg_gods_domains.lst",
+    "sha256": "77d232cf27b7f554100ee088905d49fee7b27cebfd3d55afc16b29c07605788f",
+    "line": 10,
+    "record_key": "Ambition"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:simple_filename_kind_ingest"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

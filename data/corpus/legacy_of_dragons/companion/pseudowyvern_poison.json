@@ -1,0 +1,43 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T03:05:11Z",
+  "data": {
+    "corpus_key": "Pseudowyvern ~ Poison",
+    "delivery": "Extraordinary",
+    "description": "Sting-injury; save DC %1; frequency 1/round for 2 rounds; effect 1 Constitution damage; cure 1 save.",
+    "description_variables": [
+      "CON+11"
+    ],
+    "description_variants": [],
+    "facet": "SpecialAttack",
+    "key": "legacy_of_dragons:companion:pseudowyvern_poison",
+    "name": "Poison",
+    "owners": [
+      "legacy_of_dragons:companion:familiar_pseudowyvern",
+      "legacy_of_dragons:companion:pseudowyvern"
+    ],
+    "record_type": "ability",
+    "source_page": "p.27",
+    "stat_adjustments": [],
+    "type_segments": [
+      "SpecialAttack",
+      "Extraordinary"
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/legacy_of_dragons/lod_abilities_companion.lst",
+    "sha256": "96568643f02b9f109e3b4e85e3eeb9b5630a3e0b085dea88325dfbcfcfb6c7fc",
+    "line": 57,
+    "record_key": "Pseudowyvern ~ Poison"
+  },
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "wiring_class": "derived",
+  "wiring_class_signals": [
+    "derived:prose_formula_segment",
+    "display:no_magnitude_token"
+  ]
+}

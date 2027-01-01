@@ -1,0 +1,72 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T06:47:31Z",
+  "data": {
+    "key": "Dual-Oracle ~ Pranked",
+    "name": "Pranked",
+    "class": "Dual-Oracle",
+    "description": "Capricious fey constantly bedevil you, playing pranks on you such as tying your shoelaces together, hiding your gear, making inappropriate noises or smells at formal events, and mimicking your voice to tell embarrassing lies. In addition to any social consequences of such mischief, you take a -4 penalty on initiative checks. Furthermore, whenever you attempt to retrieve a stored item from your gear, there's a 25%% chance that you fail to find it with that action. Add faerie fire and ghost sound to your list of spells known.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Dual-Oracle ~ Pranked"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "OracleClassFeatures.SpecialQuality.OracleSecondCurse"
+      },
+      {
+        "key": "!PREABILITY",
+        "value": "1,CATEGORY=Special Ability,Oracle ~ Pranked"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.10"
+      },
+      {
+        "key": "DESC",
+        "value": "Capricious fey constantly bedevil you, playing pranks on you such as tying your shoelaces together, hiding your gear, making inappropriate noises or smells at formal events, and mimicking your voice to tell embarrassing lies. In addition to any social consequences of such mischief, you take a -4 penalty on initiative checks. Furthermore, whenever you attempt to retrieve a stored item from your gear, there's a 25%% chance that you fail to find it with that action. Add faerie fire and ghost sound to your list of spells known."
+      },
+      {
+        "key": "BONUS",
+        "value": "COMBAT|INITIATIVE|-4"
+      },
+      {
+        "key": "SPELLKNOWN",
+        "value": "CLASS|Oracle=1|Ghost Sound"
+      },
+      {
+        "key": "SPELLKNOWN",
+        "value": "CLASS|Oracle=1|Faerie Fire"
+      },
+      {
+        "key": "SPELLLEVEL",
+        "value": "CLASS|Cleric=0|Ghost Sound"
+      },
+      {
+        "key": "SPELLLEVEL",
+        "value": "CLASS|Cleric=1|Faerie Fire"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/legacy_of_the_first_world/lotfw_abilities_class.lst",
+    "sha256": "d2e269a039a461a6d3751aac19a275cd41fe8c4ed63d0f63d4e8bf972cabb05b",
+    "line": 200,
+    "record_key": "Dual-Oracle ~ Pranked"
+  },
+  "wiring_class": "computed",
+  "wiring_class_signals": [
+    "computed:pre_guard"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

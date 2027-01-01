@@ -1,0 +1,56 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:22:34Z",
+  "data": {
+    "key": "Innate Enchantment ~ L1 ~ Serpents Strike",
+    "name": "Innate Enchantment / Serpents Strike",
+    "description": "Gain one additional attack at your full BAB which may be taken off-action.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Innate Enchantment ~ L1 ~ Serpents Strike"
+      },
+      {
+        "key": "SORTKEY",
+        "value": "Innate Enchantment_Level_01_Serpents Strike"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "InnateEnchantmentChoice.EclipseAbilityOutput"
+      },
+      {
+        "key": "DESC",
+        "value": "Gain one additional attack at your full BAB which may be taken off-action."
+      },
+      {
+        "key": "BONUS",
+        "value": "COMBAT|ATTACKS|1"
+      },
+      {
+        "key": "COST",
+        "value": "1400"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/distant_horizons_games/eclipse_d20_classless/rsrd_support/eclipse_rsrd_abilities.lst",
+    "sha256": "09ccac10be0baf88a7a0b369685871a52cc91669c77b2c11374b8948e2004599",
+    "line": 410,
+    "record_key": "Innate Enchantment ~ L1 ~ Serpents Strike"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

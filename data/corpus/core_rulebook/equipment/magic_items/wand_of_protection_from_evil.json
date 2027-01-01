@@ -5,7 +5,7 @@
     "cost_gp": 750.0,
     "description": "This spell wards a creature from attacks by evil creatures, from mental control, and from summoned creatures.",
     "key": "Wand of Protection from Evil",
-    "name": "Wand",
+    "name": "Wand of Protection from Evil",
     "raw_bonus_chains": [],
     "raw_tokens": [
       {

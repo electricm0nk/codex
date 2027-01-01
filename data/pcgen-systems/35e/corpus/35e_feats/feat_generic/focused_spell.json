@@ -1,0 +1,76 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:20:49Z",
+  "data": {
+    "key": "Focused Spell",
+    "name": "Focused Spell",
+    "description": "You can eliminate all extraneous effects from your spells, leaving only pure arcane power",
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "FEAT"
+      },
+      {
+        "key": "TYPE",
+        "value": "Metamagic"
+      },
+      {
+        "key": "PREABILITY",
+        "value": "5,CATEGORY=FEAT,TYPE.Metamagic"
+      },
+      {
+        "key": "DEFINE",
+        "value": "FocusedSpellWizardTimes|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "FocusedSpellSorcererTimes|0"
+      },
+      {
+        "key": "SPELLS",
+        "value": "Innate|TIMES=max(INT,CHA)|CASTERLEVEL=max(classlevel(\"Wizard\"),classlevel(\"Sorcerer\"))|Arcane Power I,11+max(INT,CHA)|Arcane Power II,12+max(INT,CHA)|Arcane Power III,13+max(INT,CHA)|Arcane Power IV,14+max(INT,CHA)|Arcane Power IX,19+max(INT,CHA)|Arcane Power V,15+max(INT,CHA)|Arcane Power VI,16+max(INT,CHA)|Arcane Power VII,17+max(INT,CHA)|Arcane Power VIII,18+max(INT,CHA)|Arcane Power,10+max(INT,CHA)"
+      },
+      {
+        "key": "DESC",
+        "value": "You can eliminate all extraneous effects from your spells, leaving only pure arcane power"
+      },
+      {
+        "key": "DESC",
+        "value": "Wizard usable %1/day|FocusedSpellWizardTimes|PRECLASS:1,Wizard=1"
+      },
+      {
+        "key": "DESC",
+        "value": "Sorcerer usable %1/day|FocusedSpellSorcererTimes|PRECLASS:1,Sorcerer=1"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|FocusedSpellWizardTimes|INT"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|FocusedSpellSorcererTimes|CHA"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.113"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/alderac_entertainment_group/feats/35e/aeg_feats_35e_feats_magic.lst",
+    "sha256": "11193149dcd201d574a1813b3dd5b4f38df2c6bcf86296554e5bedaac49c74f3",
+    "line": 141,
+    "record_key": "Focused Spell"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

@@ -1,0 +1,52 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:30:33Z",
+  "data": {
+    "key": "Stench of the Dead",
+    "name": "Stench of the Dead",
+    "description": "[Not Implemented] The odor of decay hangs heavy on you, causing others to gasp and retch.",
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "FEAT"
+      },
+      {
+        "key": "TYPE",
+        "value": "Spelltouched"
+      },
+      {
+        "key": "PRETEXT",
+        "value": "Prerequisite: Exposure to ghoul touch or vampiric touch spell."
+      },
+      {
+        "key": "DESC",
+        "value": "[Not Implemented] The odor of decay hangs heavy on you, causing others to gasp and retch."
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.94"
+      },
+      {
+        "key": "BENEFIT",
+        "value": "You exude a carrion stench that causes any creature adjacent to you to make a Fortitude save (DC 12 + your Cha modifier) or become sickened as long as it remains adjacent to you and for 1d4 rounds thereafter. You can't suppress the stench voluntarily."
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/wizards_of_the_coast/unearthed_arcana/ua_feats.lst",
+    "sha256": "a603b20ecd9b1ce419b2face7d8632614347c904d30818fefb2acb25cbc37aba",
+    "line": 37,
+    "record_key": "Stench of the Dead"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

@@ -64,7 +64,7 @@ def _valid_release_notes() -> str:
 
 VALID_MANIFEST = {
     "schema_version": "v1",
-    "tranche_id": "tranche-2.5",
+    "tranche_id": "codex-desktop",
     # Any <folder>/release-notes.md the branch holds; no folder is pinned in code (decisions.md section 20).
     "release_notes_path": "notes/example/release-notes.md",
     "channel": "alpha",
@@ -235,9 +235,9 @@ class TmpRepo(unittest.TestCase):
         )
     
 
-    def test_tranche_id_must_start_with_tranche(self):
+    def test_an_empty_release_line_id_is_refused(self):
         manifest_payload = dict(VALID_MANIFEST)
-        manifest_payload["tranche_id"] = "2.5"
+        manifest_payload["tranche_id"] = ""
         manifest = self.workdir / "release-manifest.json"
         _write(manifest, json.dumps(manifest_payload))
         self._commit(manifest)
@@ -246,7 +246,7 @@ class TmpRepo(unittest.TestCase):
         self.assertEqual(res.returncode, 2)
         # schema rejects via regex (pattern) — that's the canonical path
         self.assertTrue(
-            "tranche-" in res.stderr or "schema validation failed" in res.stderr,
+            "tranche_id" in res.stderr or "schema validation failed" in res.stderr,
             msg=res.stderr,
         )
 

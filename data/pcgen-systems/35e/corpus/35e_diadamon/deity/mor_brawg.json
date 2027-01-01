@@ -1,0 +1,64 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:23:29Z",
+  "data": {
+    "key": "Mor Brawg",
+    "name": "Mor Brawg",
+    "raw_tokens": [
+      {
+        "key": "DOMAINS",
+        "value": "Destruction,Evil,Terror|PREALIGN:LE,NE,CE"
+      },
+      {
+        "key": "DESC",
+        "value": "Intermediate Deity"
+      },
+      {
+        "key": "FACT",
+        "value": "Symbol|Hangman's noose and a spiked ball."
+      },
+      {
+        "key": "FACT",
+        "value": "Title|Flayed One, Tormenter of Dreams."
+      },
+      {
+        "key": "FACT",
+        "value": "Worshippers|Kidnappers, marauders, sadists, torturers, invokers, interrogators, pyromaniacs, violent mercenaries, sappers, and assassins."
+      },
+      {
+        "key": "FACTSET",
+        "value": "Pantheon|Diadamon"
+      },
+      {
+        "key": "DEITYWEAP",
+        "value": "Morningstar"
+      },
+      {
+        "key": "ALIGN",
+        "value": "NE"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.51"
+      }
+    ],
+    "description": "Intermediate Deity"
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/fantasy_community_council/diadamon_pantheon/diadamon_deity.lst",
+    "sha256": "31ccb183d8bed36ea4186e6295e447568396e1bcf6c8241e29f0aaff2eb97522",
+    "line": 31,
+    "record_key": "Mor Brawg"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:simple_filename_kind_ingest"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

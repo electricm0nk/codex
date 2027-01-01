@@ -300,21 +300,10 @@ fn the_record_cites_its_corpus_source_and_disclaims_the_spell_math_it_does_not_c
     }
 }
 
-/// A multiclass mix grounds NO caster level, matching the convention every
-/// other per-class slice in this engine already follows.
-///
-/// This is the opposite of what the first draft of this slice did, and the
-/// change was forced by evidence rather than taste: emitting a per-class caster
-/// level into a mix broke 71 pre-existing
-/// `multiclass_<class>_level<N>_is_not_promoted_by_this_slice` controls across
-/// the Bard/Cleric/Druid/Sorcerer/Wizard families, each of which asserts that a
-/// mix surfaces no `class_chassis.<class>.*` id at all.
-/// `compute_multiclass_base_chassis` discards its per-class sub-computations'
-/// explanations for the same reason. A multiclass caster level is a real thing
-/// a player wants; it belongs to whichever slice promotes the multiclass
-/// class-chassis surface as a whole.
+/// A multiclass mix grounds a caster level for each casting class it holds, at that
+/// class's own level (every held casting class has its own casting block).
 #[test]
-fn a_multiclass_mix_grounds_no_caster_level_at_all() {
+fn a_multiclass_mix_grounds_each_casting_class_its_own_caster_level() {
     let mut input = fixture();
     input.chosen.class_levels = vec![
         CharacterClassLevel {
@@ -328,12 +317,14 @@ fn a_multiclass_mix_grounds_no_caster_level_at_all() {
     ];
     let computation = compute_pilot_base_chassis(&input);
 
-    for class_name in ["wizard", "cleric", "fighter"] {
-        assert!(
-            !has(&computation, &caster_level_id(class_name)),
-            "a multiclass mix must surface no class_chassis.{class_name}.caster_level"
-        );
-    }
+    // Each casting class in the mix grounds its own caster level (its own class level);
+    // a non-casting class in the mix grounds none.
+    assert_eq!(value_of(&computation, &caster_level_id("wizard")), 6);
+    assert_eq!(value_of(&computation, &caster_level_id("cleric")), 3);
+    assert!(
+        !has(&computation, &caster_level_id("fighter")),
+        "a class that does not cast must surface no class_chassis.fighter.caster_level"
+    );
 }
 
 /// PF1 has no 21st character level, and every class record in the corpus

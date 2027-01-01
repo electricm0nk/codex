@@ -1,0 +1,60 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T06:47:31Z",
+  "data": {
+    "key": "Elemental Monk ~ Elemental Strike",
+    "name": "Elemental Strike",
+    "class": "Monk",
+    "description": "An elemental monk gains Elemental Fist as a bonus feat, even if she doesn't meet the prerequisites. She does not have to select an element; instead, each time she hits with an Elemental Fist attack, she can choose acid, cold, electricity, or fire for the type of the additional damage granted by that feat.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Elemental Monk ~ Elemental Strike"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "MonkClassFeatures.ElementalMonkClassFeatures.SpecialAttack.Extraordinary"
+      },
+      {
+        "key": "DEFINE",
+        "value": "ElementalFistGranted|0"
+      },
+      {
+        "key": "DESC",
+        "value": "An elemental monk gains Elemental Fist as a bonus feat, even if she doesn't meet the prerequisites. She does not have to select an element; instead, each time she hits with an Elemental Fist attack, she can choose acid, cold, electricity, or fire for the type of the additional damage granted by that feat."
+      },
+      {
+        "key": "ABILITY",
+        "value": "FEAT|VIRTUAL|Elemental Fist"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|ElementalFistGranted|1"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.5"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/disciples_doctrine/dd_abilities_class.lst",
+    "sha256": "e78d5da087d6d6c954c72a2f70acdfe74aa9a94d9d04a4e40a1495feb6f29ab1",
+    "line": 13,
+    "record_key": "Elemental Monk ~ Elemental Strike"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:literal_magnitudes_only"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

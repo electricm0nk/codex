@@ -1,0 +1,48 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:57:12Z",
+  "data": {
+    "key": "Animal",
+    "name": "Animal",
+    "raw_tokens": [
+      {
+        "key": "CSKILL",
+        "value": "Knowledge (Nature)"
+      },
+      {
+        "key": "SPELLS",
+        "value": "Class|TIMES=1|CASTERLEVEL=max(TL,1)|Animal Friendship,11+WIS"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "srdspelli"
+      },
+      {
+        "key": "DESC",
+        "value": "You cast Animal Friendship once per day. Knowledge(nature) is a class skill."
+      },
+      {
+        "key": "SPELLLEVEL",
+        "value": "DOMAIN|Animal=1|Calm Animals|Animal=2|Hold Animal|Animal=3|Dominate Animal|Animal=4|Repel Vermin|Animal=5|Commune with Nature|Animal=6|Antilife Shell|Animal=7|Animal Shapes|Animal=8|Creeping Doom|Animal=9|Shapechange"
+      }
+    ],
+    "description": "You cast Animal Friendship once per day. Knowledge(nature) is a class skill."
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/wizards_of_the_coast/srd/basics/srd_domains.lst",
+    "sha256": "91b4d8842bac5893b818a9afdae982ab8da93f509f2d9d1af2a15e0f4185f767",
+    "line": 7,
+    "record_key": "Animal"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:simple_filename_kind_ingest"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

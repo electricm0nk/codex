@@ -1,0 +1,27 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-15T01:31:41Z",
+  "data": {
+    "key": "Solidify Earth",
+    "school": "Transmutation",
+    "level": 2,
+    "description": "Stone, dirt, and other types of earth within the area become more tightly packed. Burrowing creature (including those using earth glide) treat the area as difficult terrain. Any creature that begins its turn burrowing in the affected area becomes entangled for 1 round (Reflex negates). Tremorsense and similar senses are ineffective within the affected area. Creatures with the earth mastery special ability (such as earth elementals) double their bonus on attack and damage rolls so long as both they and their targets are touching the area affected by this spell."
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/monster_hunters_handbook/mhh_spells.lst",
+    "sha256": "86f7bcc7c44625f0fe5a978c1a453e71c52d5bfd8b11564dbe42c292d75d4d67",
+    "line": 10,
+    "record_key": "Solidify Earth"
+  },
+  "wiring_class": "derived",
+  "wiring_class_signals": [
+    "derived:prose_expr",
+    "derived:range_keyword"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

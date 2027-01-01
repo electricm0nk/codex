@@ -1,0 +1,48 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-26T22:39:15Z",
+  "data": {
+    "key": "Blind Spot ~ Telepath",
+    "name": "Blind Spot",
+    "description": "(%1/session)",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Blind Spot ~ Telepath"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "SpecialQuality"
+      },
+      {
+        "key": "DEFINE",
+        "value": "BlindSpot|0"
+      },
+      {
+        "key": "DESC",
+        "value": " (%1/session)|BlindSpot"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "spycraft/crafty_games/spycraft/shadowforce_archer/shadowforce_archer_abilities_class.lst",
+    "sha256": "97cd63b3471684c2b6c738ef8f147bbe0ad3c6cf0aabb73cef8b4a6fbeefe76f",
+    "line": 66,
+    "record_key": "Blind Spot ~ Telepath"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

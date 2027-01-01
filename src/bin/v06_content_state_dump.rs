@@ -790,11 +790,12 @@ fn main() {
     let tables = all_feat_tables();
     for (i, table) in tables.iter().enumerate() {
         let book_id = match table.rule_set {
+            // BEGIN GENERATED book_registry rule_set_book_content_dump (scripts/book_registry.py --write; rows from data/corpus/*/book.json)
             RuleSetId::Crb => "core_rulebook",
             RuleSetId::Apg => "advanced_players_guide",
             RuleSetId::Acg => "advanced_class_guide",
             RuleSetId::Bestiary1 => "bestiary_1",
-            // SD-27: `all_feat_tables()` now yields ARG and PU tables too.
+            // `all_feat_tables()` now yields ARG and PU tables too.
             RuleSetId::Arg => "advanced_race_guide",
             RuleSetId::Pu => "pathfinder_unchained",
             RuleSetId::Uca => "ultimate_campaign",
@@ -819,13 +820,13 @@ fn main() {
             RuleSetId::Iswg => "inner_sea_world_guide",
             RuleSetId::Botd1 => "book_of_the_damned_volume_1",
             RuleSetId::Botd2 => "book_of_the_damned_volume_2",
-            // SD-29 Epic 7 (companion lane). Neither book has a feats file this
+            // Epic 7 (companion lane). Neither book has a feats file this
             // repo compiles; both arms exist for exhaustiveness, exactly as
             // `Ha`'s, `Isr`'s and `Ue`'s above do. This match going red is the
             // enum doing its designed job -- `decisions.md §45.2` records the
             // same thing happening when `Isr` was added.
             //
-            // **They were missing on `origin/tranche/9` at `bac2f569`**, which
+            // **They were missing on an older branch at `bac2f569`**, which
             // is a compile error in this bin and therefore `0 passed across 0
             // suites` for the whole `root-full` stage -- the failure mode
             // `AGENTS.md` records as "one broken bin meant 0 of 502 suites
@@ -833,7 +834,7 @@ fn main() {
             // keeps one copy and both reasons (`§46.6` rule 1).
             RuleSetId::Isc => "inner_sea_combat",
             RuleSetId::Isi => "inner_sea_intrigue",
-            // SD-29 Epic 7 round 2. Same disposition as `Isc`/`Isi` above: no
+            // Epic 7 round 2. Same disposition as `Isc`/`Isi` above: no
             // feats file this repo compiles, so these three arms exist for
             // exhaustiveness only. Written in the same commit that adds the
             // variants, because a missing arm here is a compile error in this
@@ -844,27 +845,27 @@ fn main() {
             RuleSetId::B2 => "bestiary_2",
             RuleSetId::B3 => "bestiary_3",
             RuleSetId::B4 => "bestiary_4",
-            // SD-29 Epic 5 extend, round 7. No feats file this repo compiles;
+            // Epic 5 extend, round 7. No feats file this repo compiles;
             // the arm exists for exhaustiveness, as `B4`'s above does.
             RuleSetId::Isb => "inner_sea_bestiary",
             RuleSetId::Isg => "inner_sea_gods",
-            // SD31-E6-F2-003. Occult Adventures has no feats file this repo
+            // Occult Adventures has no feats file this repo
             // compiles either; the arm exists for exhaustiveness, exactly as
             // `Isg`'s and `Isb`'s above do -- `all_feat_tables()` never
             // yields an `Oa` table.
             RuleSetId::Oa => "occult_adventures",
-            // SD31-E6-F2-007 -- this book's first compiled rule set of any
+            // this book's first compiled rule set of any
             // kind. Unlike `Oa` above, `all_feat_tables()` DOES yield a
             // `Mythic` table (358 gap rows from `ma_feats.lst`), so this arm
             // is real, not exhaustiveness-only.
             RuleSetId::Mythic => "mythic_adventures",
-            // SD-31 wave-29 (`lane5-book-onboard` lane). Adventurer's Guide
+            // wave-29 (`lane5-book-onboard` lane). Adventurer's Guide
             // has no feats file this repo compiles yet (its first record
             // family is `spell_list`, not a feat table); the arm exists
             // for exhaustiveness only, exactly as `Oa`'s above does --
             // `all_feat_tables()` never yields an `AdventurersGuide` table.
             RuleSetId::AdventurersGuide => "adventurers_guide",
-            // SD-32 Gate 0 book-onboarding precondition (`gate-0-book-
+            // Gate 0 book-onboarding precondition (`gate-0-book-
             // onboarding-precondition`, AT-32-G0-003). Inner Sea Faiths,
             // Inner Sea Magic and Inner Sea Temples have no feats file this
             // repo compiles (their first record family is `spell_list`,
@@ -878,6 +879,109 @@ fn main() {
             RuleSetId::InnerSeaMagic => "inner_sea_magic",
             RuleSetId::InnerSeaTaverns => "inner_sea_taverns",
             RuleSetId::InnerSeaTemples => "inner_sea_temples",
+            RuleSetId::AdventurersArmory2 => "adventurers_armory_2",
+            RuleSetId::MeleeTacticsToolbox => "melee_tactics_toolbox",
+            RuleSetId::AdventurersArmory => "adventurers_armory",
+            RuleSetId::TechnologyGuide => "technology_guide",
+            RuleSetId::MonsterHuntersHandbook => "monster_hunters_handbook",
+            RuleSetId::AnimalArchive => "animal_archive",
+            RuleSetId::MartialArtsHandbook => "martial_arts_handbook",
+            RuleSetId::AdvancedClassOrigins => "advanced_class_origins",
+            RuleSetId::OccultOrigins => "occult_origins",
+            RuleSetId::HauntedHeroesHandbook => "haunted_heroes_handbook",
+            RuleSetId::Heog => "heroes_of_golarion",
+            RuleSetId::BloodOfTheBeast => "blood_of_the_beast",
+            RuleSetId::Abof => "andoran_birthplace_of_freedom",
+            RuleSetId::AquaticAdventures => "aquatic_adventures",
+            RuleSetId::ArtifactsAndLegends => "artifacts_and_legends",
+            RuleSetId::ChronicleOfTheRighteous => "chronicle_of_the_righteous",
+            RuleSetId::Cog => "cities_of_golarion",
+            RuleSetId::CityOfStrangers => "city_of_strangers",
+            RuleSetId::ClassicTreasuresRevisited => "classic_treasures_revisited",
+            RuleSetId::DarkMarkets => "dark_markets",
+            RuleSetId::PathfinderSocietyFieldGuide => "pathfinder_society_field_guide",
+            RuleSetId::Asol => "andoran_spirit_of_liberty",
+            RuleSetId::FactionGuide => "faction_guide",
+            RuleSetId::Bog => "bastards_of_golarion",
+            RuleSetId::GuideToTheRiverKingdoms => "guide_to_the_river_kingdoms",
+            RuleSetId::Ceod => "cheliax_empire_of_devils",
+            RuleSetId::RivalGuide => "rival_guide",
+            RuleSetId::CurseOfTheCrimsonThronePlayersGuide => "curse_of_the_crimson_throne_players_guide",
+            RuleSetId::SeekersOfSecrets => "seekers_of_secrets",
+            RuleSetId::AgentsOfEvil => "agents_of_evil",
+            RuleSetId::HellsRebelsPlayersGuide => "hells_rebels_players_guide",
+            RuleSetId::AlchemyManual => "alchemy_manual",
+            RuleSetId::IronGodsPlayersGuide => "iron_gods_players_guide",
+            RuleSetId::ArcaneAnthology => "arcane_anthology",
+            RuleSetId::LegacyOfFirePlayersGuide => "legacy_of_fire_players_guide",
+            RuleSetId::ArmorMastersHandbook => "armor_masters_handbook",
+            RuleSetId::RiseOfTheRunelordsRiseOfTheRunelordsAe => "rise_of_the_runelords_rise_of_the_runelords_ae",
+            RuleSetId::SecondDarknessAp15 => "second_darkness_ap15",
+            RuleSetId::BlackMarkets => "black_markets",
+            RuleSetId::SecondDarknessAp16 => "second_darkness_ap16",
+            RuleSetId::BloodOfAngels => "blood_of_angels",
+            RuleSetId::SecondDarknessAp17 => "second_darkness_ap17",
+            RuleSetId::BloodOfFiends => "blood_of_fiends",
+            RuleSetId::SecondDarknessPlayersGuide => "second_darkness_players_guide",
+            RuleSetId::BloodOfShadows => "blood_of_shadows",
+            RuleSetId::IronfangInvasionAp115 => "ironfang_invasion_ap115",
+            RuleSetId::BloodOfTheElements => "blood_of_the_elements",
+            RuleSetId::IronfangInvasionAp116 => "ironfang_invasion_ap116",
+            RuleSetId::BloodOfTheMoon => "blood_of_the_moon",
+            RuleSetId::DragonEmpiresPrimer => "dragon_empires_primer",
+            RuleSetId::BloodOfTheNight => "blood_of_the_night",
+            RuleSetId::DragonslayersHandbook => "dragonslayers_handbook",
+            RuleSetId::ChampionsOfBalance => "champions_of_balance",
+            RuleSetId::DungeoneersHandbook => "dungeoneers_handbook",
+            RuleSetId::ChampionsOfCorruption => "champions_of_corruption",
+            RuleSetId::Dog => "dwarves_of_golarion",
+            RuleSetId::ChampionsOfPurity => "champions_of_purity",
+            RuleSetId::ElementalMastersHandbook => "elemental_masters_handbook",
+            RuleSetId::CohortsAndCompanions => "cohorts_and_companions",
+            RuleSetId::Eog => "elves_of_golarion",
+            RuleSetId::DemonHuntersHandbook => "demon_hunters_handbook",
+            RuleSetId::FaithsAndPhilosophies => "faiths_and_philosophies",
+            RuleSetId::DirtyTacticsToolbox => "dirty_tactics_toolbox",
+            RuleSetId::FaithsOfBalance => "faiths_of_balance",
+            RuleSetId::DisciplesDoctrine => "disciples_doctrine",
+            RuleSetId::FaithsOfCorruption => "faiths_of_corruption",
+            RuleSetId::DivineAnthology => "divine_anthology",
+            RuleSetId::FaithsOfPurity => "faiths_of_purity",
+            RuleSetId::FamiliarFolio => "familiar_folio",
+            RuleSetId::GiantHuntersHandbook => "giant_hunters_handbook",
+            RuleSetId::Gnog => "gnomes_of_golarion",
+            RuleSetId::Goog => "goblins_of_golarion",
+            RuleSetId::Haog => "halflings_of_golarion",
+            RuleSetId::HarrowHandbook => "harrow_handbook",
+            RuleSetId::HealersHandbook => "healers_handbook",
+            RuleSetId::HeroesOfTheHighCourt => "heroes_of_the_high_court",
+            RuleSetId::HeroesOfTheStreet => "heroes_of_the_street",
+            RuleSetId::HeroesOfTheWild => "heroes_of_the_wild",
+            RuleSetId::KnightsOfTheInnerSea => "knights_of_the_inner_sea",
+            RuleSetId::Kog => "kobolds_of_golarion",
+            RuleSetId::LegacyOfDragons => "legacy_of_dragons",
+            RuleSetId::LegacyOfTheFirstWorld => "legacy_of_the_first_world",
+            RuleSetId::MagicTacticsToolbox => "magic_tactics_toolbox",
+            RuleSetId::MagicalMarketplace => "magical_marketplace",
+            RuleSetId::MerchantsManifest => "merchants_manifest",
+            RuleSetId::MonsterSummonersHandbook => "monster_summoners_handbook",
+            RuleSetId::Oog => "orcs_of_golarion",
+            RuleSetId::PathfinderSocietyPrimer => "pathfinder_society_primer",
+            RuleSetId::PathsOfTheRighteous => "paths_of_the_righteous",
+            RuleSetId::PeopleOfTheNorth => "people_of_the_north",
+            RuleSetId::PeopleOfTheStars => "people_of_the_stars",
+            RuleSetId::Qgtte => "qadira_gateway_to_the_east",
+            RuleSetId::QuestsAndCampaigns => "quests_and_campaigns",
+            RuleSetId::RangedTacticsToolbox => "ranged_tactics_toolbox",
+            RuleSetId::PeopleOfTheRiver => "people_of_the_river",
+            RuleSetId::PeopleOfTheSands => "people_of_the_sands",
+            RuleSetId::SargavaTheLostColony => "sargava_the_lost_colony",
+            RuleSetId::SpymastersHandbook => "spymasters_handbook",
+            RuleSetId::Teog => "taldor_echoes_of_glory",
+            RuleSetId::UndeadSlayersHandbook => "undead_slayers_handbook",
+            RuleSetId::Vbol => "varisia_birthplace_of_legends",
+            RuleSetId::WeaponMastersHandbook => "weapon_masters_handbook",
+            // END GENERATED book_registry rule_set_book_content_dump
         };
         let records = table.entries.len();
         let wired_here = table

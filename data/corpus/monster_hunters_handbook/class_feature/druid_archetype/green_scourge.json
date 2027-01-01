@@ -1,0 +1,104 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-15T01:31:58Z",
+  "data": {
+    "key": "Druid Archetype ~ Green Scourge",
+    "name": "Green Scourge",
+    "class": "Druid Archetype",
+    "description": "Green scourges are militant druids sworn to restore natural order. They're less concerned with nurturing the natural world than most druids, instead focusing their efforts on slaying corrupted creatures.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Druid Archetype ~ Green Scourge"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Archetype"
+      },
+      {
+        "key": "TYPE",
+        "value": "Archetype.DruidArchetype"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.7"
+      },
+      {
+        "key": "DESC",
+        "value": "Green scourges are militant druids sworn to restore natural order. They're less concerned with nurturing the natural world than most druids, instead focusing their efforts on slaying corrupted creatures."
+      },
+      {
+        "key": "PRECLASS",
+        "value": "1,Druid=1"
+      },
+      {
+        "key": "PREMULT",
+        "value": "1,[PREABILITY:1,CATEGORY=Archetype,Druid Archetype ~ Green Scourge],[!PREFACT:1,ABILITIES,Druid_Archetype_SpontaneousCasting=True,Druid_Archetype_NatureSense=True,Druid_Archetype_TracklessStep=True,Druid_Archetype_ResistNaturesLure=True]"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Green Scourge ~ Nature's Armaments|PRECLASS:1,Druid=1"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Green Scourge ~ Aberration Sense|PRECLASS:1,Druid=1"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Green Scourge ~ Scentless|PRECLASS:1,Druid=3"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Green Scourge ~ Resist Unnatural Influence|PRECLASS:1,Druid=4"
+      },
+      {
+        "key": "FACT",
+        "value": "Druid_Archetype_SpontaneousCasting|true"
+      },
+      {
+        "key": "FACT",
+        "value": "Druid_Archetype_NatureSense|true"
+      },
+      {
+        "key": "FACT",
+        "value": "Druid_Archetype_TracklessStep|true"
+      },
+      {
+        "key": "FACT",
+        "value": "Druid_Archetype_ResistNaturesLure|true"
+      },
+      {
+        "key": "FACT",
+        "value": "Druid_CF_NatureSense|true"
+      },
+      {
+        "key": "FACT",
+        "value": "Druid_CF_TracklessStep|true"
+      },
+      {
+        "key": "FACT",
+        "value": "Druid_CF_ResistNaturesLure|true"
+      },
+      {
+        "key": "COST",
+        "value": "0"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/monster_hunters_handbook/mhh_abilities_class.lst",
+    "sha256": "0f8e541b370c0b4256fc77239bf1ab3d771c48dd5777316bb5df10b9de1f1354",
+    "line": 69,
+    "record_key": "Druid Archetype ~ Green Scourge"
+  },
+  "wiring_class": "computed",
+  "wiring_class_signals": [
+    "computed:pre_guard"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

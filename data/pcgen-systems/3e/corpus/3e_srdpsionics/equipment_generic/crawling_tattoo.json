@@ -1,0 +1,48 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:57:34Z",
+  "data": {
+    "key": "Crawling Tattoo",
+    "name": "Crawling Tattoo",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "TYPE",
+        "value": "PsionicTattoo.Crawling"
+      },
+      {
+        "key": "COST",
+        "value": "0"
+      },
+      {
+        "key": "WT",
+        "value": "0"
+      },
+      {
+        "key": "MODS",
+        "value": "REQUIRED"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "srdpsionicitems"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/wizards_of_the_coast/srd/psionics/srd_equip_basetypes_psionic.lst",
+    "sha256": "37aa8333932a4f7cb66ae4415fe4b83286a01891dd7e330c6fe5ba2de128300c",
+    "line": 6,
+    "record_key": "Crawling Tattoo"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

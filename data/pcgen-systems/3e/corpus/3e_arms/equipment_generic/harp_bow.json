@@ -1,0 +1,88 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:52:07Z",
+  "data": {
+    "key": "Harp Bow",
+    "name": "Harp Bow",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "PROFICIENCY",
+        "value": "WEAPON|Shortbow (Composite)"
+      },
+      {
+        "key": "TYPE",
+        "value": "Magic.Weapon.Martial.Ranged.Piercing.Specific.Container"
+      },
+      {
+        "key": "CONTAINS",
+        "value": "1|Arrow=1"
+      },
+      {
+        "key": "COST",
+        "value": "10325"
+      },
+      {
+        "key": "WT",
+        "value": "2"
+      },
+      {
+        "key": "CRITMULT",
+        "value": "x3"
+      },
+      {
+        "key": "CRITRANGE",
+        "value": "1"
+      },
+      {
+        "key": "DAMAGE",
+        "value": "1d6"
+      },
+      {
+        "key": "EQMOD",
+        "value": "WOOD"
+      },
+      {
+        "key": "RANGE",
+        "value": "70"
+      },
+      {
+        "key": "SIZE",
+        "value": "M"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.38"
+      },
+      {
+        "key": "BONUS",
+        "value": "WEAPON|DAMAGE|min(STR,2)"
+      },
+      {
+        "key": "BONUS",
+        "value": "WEAPON|DAMAGE,TOHIT|3|TYPE=Enhancement"
+      },
+      {
+        "key": "SPROP",
+        "value": "A successful Performance skill check (DC 10) allows the wielder to play the harp and fire arrows from it simultaneously."
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/dragonwing_games/bastion_press/arms_and_armor/arms_equip_weap_ranged_specific.lst",
+    "sha256": "47247c655a0614ca2a4c464a4dae573886792f6bf7d96461ace5c6b4f9f7f27f",
+    "line": 5,
+    "record_key": "Harp Bow"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

@@ -1,0 +1,56 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:20:49Z",
+  "data": {
+    "key": "Instill Faith",
+    "name": "Instill Faith",
+    "description": "You have religious zeal that cannot be easily sedated. People follow your word asif the heavens were talking directly through you.",
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "FEAT"
+      },
+      {
+        "key": "TYPE",
+        "value": "General"
+      },
+      {
+        "key": "PRECLASS",
+        "value": "1,SPELLCASTER.Divine=3"
+      },
+      {
+        "key": "PRESKILL",
+        "value": "1,Knowledge (Religion)=4"
+      },
+      {
+        "key": "PRESTAT",
+        "value": "1,WIS=13,CHA=15"
+      },
+      {
+        "key": "DESC",
+        "value": "You have religious zeal that cannot be easily sedated. People follow your word asif the heavens were talking directly through you."
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.117"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/alderac_entertainment_group/feats/35e/aeg_feats_35e_feats_magic.lst",
+    "sha256": "11193149dcd201d574a1813b3dd5b4f38df2c6bcf86296554e5bedaac49c74f3",
+    "line": 167,
+    "record_key": "Instill Faith"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

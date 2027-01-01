@@ -1,0 +1,29 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T03:04:07Z",
+  "data": {
+    "key": "Weathered Warrior",
+    "category": "Combat",
+    "name": "Weathered Warrior",
+    "description": "You have a steady hand in any weather. In areas of strong or severe wind (CRB p.439) or when affected by wind effects or spells that penalize ranged attacks, you take only half the ranged attack penalty. You can make ranged attacks in windstorm-level winds at a -4 penalty.",
+    "prerequisites": [
+      "PREABILITY:1,CATEGORY=FEAT,Endurance",
+      "PRETEXT:Endurance."
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/ranged_tactics_toolbox/rtt_feats.lst",
+    "sha256": "1a928e2bb49f1720fb7a60c5615dde5f2e822d82959ab1d882026e0b6f6b9b6d",
+    "line": 33,
+    "record_key": "Weathered Warrior"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

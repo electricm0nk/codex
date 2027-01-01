@@ -1,0 +1,44 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "data": {
+    "key": "Min Skill",
+    "name": "Min Skill",
+    "description": null,
+    "mod_of": {
+      "kind": "ability",
+      "key": "Min Skill",
+      "category": "Internal"
+    },
+    "raw_tokens": [
+      {
+        "key": "DEFINE",
+        "value": "CharacterSkillPts|0"
+      },
+      {
+        "key": "BONUS",
+        "value": "ABILITYPOOL|Character Skills|CharacterSkillPts"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|CharacterSkillPts|TL+3|TYPE=Human|PREABILITY:1,CATEGORY=Special Ability,Human Skill Bonus"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|CharacterSkillPts|(INT*3)+(EclipseClassLvl*INT)|PRESTAT:1,INT=12"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/distant_horizons_games/eclipse_d20_classless/rsrd_support/eclipse_rsrd_abilities.lst",
+    "sha256": "09ccac10be0baf88a7a0b369685871a52cc91669c77b2c11374b8948e2004599",
+    "line": 7,
+    "record_key": "CATEGORY=Internal|Min Skill.MOD"
+  },
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

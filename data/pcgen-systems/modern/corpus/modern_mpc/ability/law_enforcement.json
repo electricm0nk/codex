@@ -1,0 +1,60 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T18:01:32Z",
+  "data": {
+    "key": "Law Enforcement",
+    "name": "Law Enforcement",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "Second Occupation"
+      },
+      {
+        "key": "TYPE",
+        "value": "SecondOccupation"
+      },
+      {
+        "key": "VISIBLE",
+        "value": "DISPLAY"
+      },
+      {
+        "key": "PREABILITY",
+        "value": "1,CATEGORY=FEAT,TYPE.Law_Enforcement"
+      },
+      {
+        "key": "!PREABILITY",
+        "value": "1,CATEGORY=Starting Occupation,Law Enforcement"
+      },
+      {
+        "key": "BONUS",
+        "value": "ABILITYPOOL|Law Enforcement Occupation Skills|2"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|WealthBonus|1"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "Occupations"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "modern/the_game_mechanics/modern_players_companion/mpc_abilities_2ndoccupations_msrd.lst",
+    "sha256": "8161144c6b677133a2710f767f4a6b46fb801f10a037b7da1341b544de3a4bb2",
+    "line": 20,
+    "record_key": "Law Enforcement"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

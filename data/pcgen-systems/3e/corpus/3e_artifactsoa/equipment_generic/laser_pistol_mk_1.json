@@ -1,0 +1,76 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:56:26Z",
+  "data": {
+    "key": "Laser Pistol Mk 1",
+    "name": "Laser Pistol Mk 1",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "PROFICIENCY",
+        "value": "WEAPON|Laser Pistol Mk 1"
+      },
+      {
+        "key": "TYPE",
+        "value": "Weapon.Exotic.Ranged.Energy.Special.Container.Metal"
+      },
+      {
+        "key": "CONTAINS",
+        "value": "UNLIM"
+      },
+      {
+        "key": "COST",
+        "value": "8500"
+      },
+      {
+        "key": "WT",
+        "value": "2"
+      },
+      {
+        "key": "CRITMULT",
+        "value": "x2"
+      },
+      {
+        "key": "CRITRANGE",
+        "value": "1"
+      },
+      {
+        "key": "DAMAGE",
+        "value": "2d8"
+      },
+      {
+        "key": "RANGE",
+        "value": "100"
+      },
+      {
+        "key": "SIZE",
+        "value": "S"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "pp.73,74,76"
+      },
+      {
+        "key": "SPROP",
+        "value": "Power=Clip|Backpack|Beltpack, Rate=Normal, Reload="
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/rpg_objects/darwins_world/artifacts/artifactsoaequipweapranged.lst",
+    "sha256": "9ec5824aaacaa89348eebee4c02620ffce685069f09c8f56f3e41140ddabf4f8",
+    "line": 51,
+    "record_key": "Laser Pistol Mk 1"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

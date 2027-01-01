@@ -1,0 +1,150 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:42:39Z",
+  "data": {
+    "key": "Obscure Object",
+    "name": "Obscure Object",
+    "description": "Masks object against scrying.",
+    "raw_tokens": [
+      {
+        "key": "TYPE",
+        "value": "Arcane.Divine"
+      },
+      {
+        "key": "CLASSES",
+        "value": "Bard=1|Sorcerer,Wizard=2|Cleric=3"
+      },
+      {
+        "key": "SCHOOL",
+        "value": "Abjuration"
+      },
+      {
+        "key": "COMPS",
+        "value": "V, S, M/DF"
+      },
+      {
+        "key": "CASTTIME",
+        "value": "1 standard action"
+      },
+      {
+        "key": "RANGE",
+        "value": "Touch"
+      },
+      {
+        "key": "ITEM",
+        "value": "Potion"
+      },
+      {
+        "key": "TARGETAREA",
+        "value": "One object touched of up to (CASTERLEVEL*100) lbs"
+      },
+      {
+        "key": "DURATION",
+        "value": "8 hours [D]"
+      },
+      {
+        "key": "SAVEINFO",
+        "value": "Will negates (object)"
+      },
+      {
+        "key": "SPELLRES",
+        "value": "Yes  (object)"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "SpellsM-O"
+      },
+      {
+        "key": "DESC",
+        "value": "Masks object against scrying.|!PRERULE:1,DisplayFullSpell"
+      }
+    ],
+    "mods": [
+      {
+        "path": "35e/wizards_of_the_coast/rsrd/basics/rsrd_spells.lst",
+        "line": 1121,
+        "raw_tokens": [
+          {
+            "key": "DESC",
+            "value": "This spell hides an object from location by divination [scrying] effects, such as the scrying spell or a crystal ball. Such an attempt automatically fails [if the divination is targeted on the object] or fails to perceive the object [if the divination is targeted on a nearby location, object, or person]. Arcane Material Component: A piece of chameleon skin.|PRERULE:1,DisplayFullSpell"
+          }
+        ]
+      }
+    ],
+    "effective_tokens": [
+      {
+        "key": "TYPE",
+        "value": "Arcane.Divine"
+      },
+      {
+        "key": "CLASSES",
+        "value": "Bard=1|Sorcerer,Wizard=2|Cleric=3"
+      },
+      {
+        "key": "SCHOOL",
+        "value": "Abjuration"
+      },
+      {
+        "key": "COMPS",
+        "value": "V, S, M/DF"
+      },
+      {
+        "key": "CASTTIME",
+        "value": "1 standard action"
+      },
+      {
+        "key": "RANGE",
+        "value": "Touch"
+      },
+      {
+        "key": "ITEM",
+        "value": "Potion"
+      },
+      {
+        "key": "TARGETAREA",
+        "value": "One object touched of up to (CASTERLEVEL*100) lbs"
+      },
+      {
+        "key": "DURATION",
+        "value": "8 hours [D]"
+      },
+      {
+        "key": "SAVEINFO",
+        "value": "Will negates (object)"
+      },
+      {
+        "key": "SPELLRES",
+        "value": "Yes  (object)"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "SpellsM-O"
+      },
+      {
+        "key": "DESC",
+        "value": "Masks object against scrying.|!PRERULE:1,DisplayFullSpell"
+      },
+      {
+        "key": "DESC",
+        "value": "This spell hides an object from location by divination [scrying] effects, such as the scrying spell or a crystal ball. Such an attempt automatically fails [if the divination is targeted on the object] or fails to perceive the object [if the divination is targeted on a nearby location, object, or person]. Arcane Material Component: A piece of chameleon skin.|PRERULE:1,DisplayFullSpell"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/wizards_of_the_coast/rsrd/basics/rsrd_spells.lst",
+    "sha256": "3abaea061bdf4de70b8b2bfc4b6578f1ac5e34cc32d4abe31a891d87a0cd7b4e",
+    "line": 378,
+    "record_key": "Obscure Object"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

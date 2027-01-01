@@ -1,0 +1,46 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-26T22:38:44Z",
+  "data": {
+    "key": "+2 racial bonus on Appraise and Craft checks that are related to stone or metal items",
+    "name": "+2 racial bonus on Appraise and Craft checks that are related to stone or metal items",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Internal"
+      },
+      {
+        "key": "VISIBLE",
+        "value": "NO"
+      },
+      {
+        "key": "BONUS",
+        "value": "SITUATION|Appraise=Stone or Metal,TYPE.Craft=Stone or Metal|2|TYPE=Racial"
+      },
+      {
+        "key": "ASPECT",
+        "value": "SkillBonus|+2 racial bonus on Appraise and Craft checks that are related to stone or metal items"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/fantasy_flight_games/midnight_campaign/campaign_setting/midnight_abilities_racial.lst",
+    "sha256": "cf0da9581433b980a620340c0c7921089030f5e3d2542d45b6c8dd043f05fbf0",
+    "line": 44,
+    "record_key": "+2 racial bonus on Appraise and Craft checks that are related to stone or metal items"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

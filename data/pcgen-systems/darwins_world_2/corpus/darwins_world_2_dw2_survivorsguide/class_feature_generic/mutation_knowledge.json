@@ -1,0 +1,52 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T18:05:33Z",
+  "data": {
+    "key": "Mutation Knowledge",
+    "name": "Mutation Knowledge",
+    "description": "Mutation Knowledge",
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "Talent"
+      },
+      {
+        "key": "TYPE",
+        "value": "Talent.PAHeroTalent.Mutant"
+      },
+      {
+        "key": "VISIBLE",
+        "value": "YES"
+      },
+      {
+        "key": "PRESKILL",
+        "value": "1,Knowledge (Mutant Lore)=1"
+      },
+      {
+        "key": "DESC",
+        "value": "Mutation Knowledge"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.14"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "darwins_world_2/rpg_objects/darwins_world_2/survivors_guide/dw2sg_abilities_class.lst",
+    "sha256": "61759de7c7f3b1621ae1e8241cf187d918f3e3bf7547ba2aea58499cc5efce71",
+    "line": 17,
+    "record_key": "Mutation Knowledge"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

@@ -1,0 +1,124 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T19:34:46Z",
+  "data": {
+    "key": "Razor Boar",
+    "name": "Razor Boar",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "STARTFEATS",
+        "value": "1"
+      },
+      {
+        "key": "SIZE",
+        "value": "L"
+      },
+      {
+        "key": "MOVE",
+        "value": "Walk,50"
+      },
+      {
+        "key": "FACE",
+        "value": "5,10"
+      },
+      {
+        "key": "REACH",
+        "value": "5"
+      },
+      {
+        "key": "BONUS",
+        "value": "COMBAT|AC|17|TYPE=NaturalArmor"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|STR|16"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|DEX|2"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|CON|6"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|INT|-8"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|WIS|4"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|CHA|-2"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|FastHealingBonus|10"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Internal|AUTOMATIC|Race Traits ~ Razor Boar"
+      },
+      {
+        "key": "NATURALATTACKS",
+        "value": "Gore,Weapon.Natural.Melee.Piercing,*1,1d8|Hooves,Weapon.Natural.Melee.Bludgeoning,*2,1d4|Bite,Weapon.Natural.Melee.Piercing,*1,1d8"
+      },
+      {
+        "key": "SR",
+        "value": "21"
+      },
+      {
+        "key": "DR",
+        "value": "20/+3"
+      },
+      {
+        "key": "MONSTERCLASS",
+        "value": "Magical Beast:15"
+      },
+      {
+        "key": "RACETYPE",
+        "value": "Magical Beast"
+      },
+      {
+        "key": "HITDICEADVANCEMENT",
+        "value": "30,45"
+      },
+      {
+        "key": "CR",
+        "value": "10"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.220"
+      },
+      {
+        "key": "KIT",
+        "value": "1|TN"
+      },
+      {
+        "key": "KIT",
+        "value": "1|Default Razor Boar"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/wizards_of_the_coast/monster_manual_2/mm2_races.lst",
+    "sha256": "ad5c5f64ac18e455f508a7718f71622a11eafe9b9f024a8dcdb94fcfbf13595b",
+    "line": 5,
+    "record_key": "Razor Boar"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

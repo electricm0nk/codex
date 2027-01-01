@@ -1,0 +1,48 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:22:14Z",
+  "data": {
+    "key": "Occult Ritual",
+    "name": "Occult Ritual",
+    "description": "Occult Ritual (6 CP) is the art of causing singular mystic events through Spellcraft and ceremony. Describe the effect you want to produce; the Game Master then assigns a base DC. You may then consult with the Game Master and describe the ritual and up to seven components thereof. Each of the eight ritual elements (the description and the components) is worth a bonus of up to +5 (as assigned by the Game Master) on the ritual's Spellcraft roll. Unfortunately, rituals are much less cut-and-dried than spells. They can succeed and fail in varying degrees, and often produce unfortunate side effects. As a rough guide to the DC of any given ritual, figure it at DC (10 + twice the level of the character who would be required to do it normally). The Description may contain spells to cast, entities to call upon, a specific time and/or place of power where the ritual must take place, and various mundane requirements (assistants, props, expenses, ornaments, clothing, languages to chant in, mystic diagrams, XP costs, and so on). The value of the ritual Components depends on their relevance to the rite, innate power, and scarcity. For example, the legendary Staff of the Wind Lords provides a +5 bonus when used in a ritual to raise a hurricane to devastate an enemy fleet, but aids little in attempting to awaken a volcano.",
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Paths.EclipseAbilityOutput.Ritual Magic"
+      },
+      {
+        "key": "DESC",
+        "value": "Occult Ritual (6 CP) is the art of causing singular mystic events through Spellcraft and ceremony. Describe the effect you want to produce; the Game Master then assigns a base DC. You may then consult with the Game Master and describe the ritual and up to seven components thereof. Each of the eight ritual elements (the description and the components) is worth a bonus of up to +5 (as assigned by the Game Master) on the ritual's Spellcraft roll. Unfortunately, rituals are much less cut-and-dried than spells. They can succeed and fail in varying degrees, and often produce unfortunate side effects. As a rough guide to the DC of any given ritual, figure it at DC (10 + twice the level of the character who would be required to do it normally). The Description may contain spells to cast, entities to call upon, a specific time and/or place of power where the ritual must take place, and various mundane requirements (assistants, props, expenses, ornaments, clothing, languages to chant in, mystic diagrams, XP costs, and so on). The value of the ritual Components depends on their relevance to the rite, innate power, and scarcity. For example, the legendary Staff of the Wind Lords provides a +5 bonus when used in a ritual to raise a hurricane to devastate an enemy fleet, but aids little in attempting to awaken a volcano."
+      },
+      {
+        "key": "COST",
+        "value": "6"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.96"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/distant_horizons_games/eclipse_d20_classless/eclipse_abilities_paths.lst",
+    "sha256": "3f67f3883b6c75ba41ab60f4619ac522fd536197d3783e68a97c1a082beb50d5",
+    "line": 500,
+    "record_key": "Occult Ritual"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

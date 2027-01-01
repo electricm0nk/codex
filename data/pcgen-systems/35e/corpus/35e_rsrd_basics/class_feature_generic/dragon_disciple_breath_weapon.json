@@ -1,0 +1,100 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:42:38Z",
+  "data": {
+    "key": "Dragon Disciple ~ Breath Weapon",
+    "name": "Breath Weapon",
+    "description": "%1d8 ~ DC %2 At 3rd level, a dragon disciple gains a minor breath weapon. The type and shape depend on the dragon variety whose heritage he enjoys (see below). Regardless of the ancestor, the breath weapon deals 2d8 points of damage of the appropriate energy type. At 7th level, the damage increases to 4d8, and when a disciple attains dragon apotheosis at 10th level it reaches its full power at 6d8. Regardless of its strength, the breath weapon can be used only once per day. Use all the rules for dragon breath weapons except as specified here. The DC of the breath weapon is 10 + class level + Con modifier.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Dragon Disciple ~ Breath Weapon"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "ClassFeatures.Dragon DiscipleClassFeatures.SpecialAttack.Supernatural"
+      },
+      {
+        "key": "VISIBLE",
+        "value": "YES"
+      },
+      {
+        "key": "DEFINE",
+        "value": "BreathWeaponDice|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "BreathWeaponDC|0"
+      },
+      {
+        "key": "DESC",
+        "value": "%1d8 ~ DC %2|BreathWeaponDice|BreathWeaponDC"
+      },
+      {
+        "key": "DESC",
+        "value": "At 3rd level, a dragon disciple gains a minor breath weapon. The type and shape depend on the dragon variety whose heritage he enjoys (see below). Regardless of the ancestor, the breath weapon deals 2d8 points of damage of the appropriate energy type. At 7th level, the damage increases to 4d8, and when a disciple attains dragon apotheosis at 10th level it reaches its full power at 6d8. Regardless of its strength, the breath weapon can be used only once per day. Use all the rules for dragon breath weapons except as specified here. The DC of the breath weapon is 10 + class level + Con modifier."
+      },
+      {
+        "key": "DESC",
+        "value": " A line-shaped breath weapon is 5 feet high, 5 feet wide, and 60 feet long.|PREABILITY:1,CATEGORY=Special Ability,TYPE.DragonDiscipleBWLine"
+      },
+      {
+        "key": "DESC",
+        "value": " A cone-shaped breath weapon is 30 feet long.|PREABILITY:1,CATEGORY=Special Ability,TYPE.DragonDiscipleBWCone"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|BreathWeaponDice|2+(2*((DragonDiscipleLVL-4)/3))"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|BreathWeaponDC|10+DragonDiscipleLVL+CON"
+      },
+      {
+        "key": "ASPECT",
+        "value": "NAME|Breath Weapon (Line of Acid)|PREABILITY:1,CATEGORY=Special Ability,Dragon Disciple Breath Weapon ~ Line of Acid"
+      },
+      {
+        "key": "ASPECT",
+        "value": "NAME|Breath Weapon (Line of Lightning)|PREABILITY:1,CATEGORY=Special Ability,Dragon Disciple Breath Weapon ~ Line of Lightning"
+      },
+      {
+        "key": "ASPECT",
+        "value": "NAME|Breath Weapon (Line of Fire)|PREABILITY:1,CATEGORY=Special Ability,Dragon Disciple Breath Weapon ~ Line of Fire"
+      },
+      {
+        "key": "ASPECT",
+        "value": "NAME|Breath Weapon (Cone of Gas)|PREABILITY:1,CATEGORY=Special Ability,Dragon Disciple Breath Weapon ~ Cone of Gas"
+      },
+      {
+        "key": "ASPECT",
+        "value": "NAME|Breath Weapon (Cone of Fire)|PREABILITY:1,CATEGORY=Special Ability,Dragon Disciple Breath Weapon ~ Cone of Fire"
+      },
+      {
+        "key": "ASPECT",
+        "value": "NAME|Breath Weapon (Cone of Cold)|PREABILITY:1,CATEGORY=Special Ability,Dragon Disciple Breath Weapon ~ Cone of Cold"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/wizards_of_the_coast/rsrd/basics/rsrd_abilities_class.lst",
+    "sha256": "ca0bef1fcc6708cfcef9840bf114c26eae5b37fb0d5bf5c81e6b4e1cb7b31677",
+    "line": 710,
+    "record_key": "Dragon Disciple ~ Breath Weapon"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

@@ -1,0 +1,87 @@
+{
+  "format": "codex.rules_tables/1",
+  "table": "curse_of_the_crimson_throne_ap12/monster_data/MONSTER_ABILITIES",
+  "licence": {
+    "license": "OGL",
+    "book": "curse_of_the_crimson_throne_ap12",
+    "screen": "pi_screening::classify_field",
+    "pi_hits": [],
+    "redacted": []
+  },
+  "rows": [
+    {
+      "key": "Soul Engine",
+      "name": "Soul Engine",
+      "facet": "SpecialQuality",
+      "delivery": "Supernatural",
+      "traits": [],
+      "description": "An akaruzug draws the energy it requires to function from a living creature crucified upon its frame.",
+      "description_variables": [],
+      "source_page": "p.82",
+      "owners": [
+        "Akaruzug"
+      ],
+      "source_file": "ap12_abilities_race",
+      "source_line": 6,
+      "codex_generated_name": false,
+      "rename_reason": null,
+      "rename_coordinate": null
+    },
+    {
+      "key": "Soul Slave",
+      "name": "Soul Slave",
+      "facet": "SpecialAttack",
+      "delivery": "Supernatural",
+      "traits": [],
+      "description": "Using the soul trapped within its frame, an akaruzug can manifest ghostly representations of its victim to attack its enemies as a standard action.",
+      "description_variables": [],
+      "source_page": "p.82",
+      "owners": [
+        "Akaruzug"
+      ],
+      "source_file": "ap12_abilities_race",
+      "source_line": 7,
+      "codex_generated_name": false,
+      "rename_reason": null,
+      "rename_coordinate": null
+    },
+    {
+      "key": "Soul Steal",
+      "name": "Soul Steal",
+      "facet": "SpecialAttack",
+      "delivery": "Supernatural",
+      "traits": [],
+      "description": "An akaruzug can attempt to draw additional soul energy into it. DC 26 Fortitude save or gain 1d4 negative levels.",
+      "description_variables": [],
+      "source_page": "p.83",
+      "owners": [
+        "Akaruzug"
+      ],
+      "source_file": "ap12_abilities_race",
+      "source_line": 8,
+      "codex_generated_name": false,
+      "rename_reason": null,
+      "rename_coordinate": null
+    },
+    {
+      "key": "Unhallow",
+      "name": "Unhallow",
+      "facet": "SpecialQuality",
+      "delivery": "SpellLike",
+      "traits": [
+        "Aura"
+      ],
+      "description": "An akaruzug emanates a 40-foot aura of unholy energy, as per the spell unhallow.",
+      "description_variables": [],
+      "source_page": "p.83",
+      "owners": [
+        "Akaruzug"
+      ],
+      "source_file": "ap12_abilities_race",
+      "source_line": 9,
+      "codex_generated_name": false,
+      "rename_reason": null,
+      "rename_coordinate": null
+    }
+  ]
+}

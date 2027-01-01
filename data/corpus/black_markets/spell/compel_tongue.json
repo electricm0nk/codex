@@ -1,0 +1,26 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T06:45:11Z",
+  "data": {
+    "key": "Compel Tongue",
+    "school": "Enchantment",
+    "level": 1,
+    "description": "This spell functions as share language (Advanced Player’s Guide 243), granting a creature the ability to read, understand, and communicate to the best of its ability in any one language you know. For the spell’s entire duration, the target can speak and write only in the language imparted, but its ability to understand other languages is unaffected. [Material Components] a wooden block carved with a letter"
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/black_markets/bm_spells.lst",
+    "sha256": "f64b6da4775990e66288b992be600e8483e295e872843661a9ca0e635a5af9df",
+    "line": 8,
+    "record_key": "Compel Tongue"
+  },
+  "wiring_class": "derived",
+  "wiring_class_signals": [
+    "derived:prose_expr"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

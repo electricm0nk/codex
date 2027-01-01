@@ -1,0 +1,68 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:22:14Z",
+  "data": {
+    "key": "Warcraft ~ Weapon Focus Greater",
+    "name": "Warcraft / Weapon Focus, Greater",
+    "description": "Increase selected weapon to hit by +1",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Warcraft ~ Weapon Focus Greater"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Combat.Base Attack Bonus.SpecialAttack"
+      },
+      {
+        "key": "DESC",
+        "value": "Increase selected weapon to hit by +1"
+      },
+      {
+        "key": "STACK",
+        "value": "NO"
+      },
+      {
+        "key": "MULT",
+        "value": "YES"
+      },
+      {
+        "key": "CHOOSE",
+        "value": "WEAPONPROFICIENCY|PC"
+      },
+      {
+        "key": "BONUS",
+        "value": "WEAPONPROF=%LIST|TOHIT|2|TYPE=WeaponFocus"
+      },
+      {
+        "key": "COST",
+        "value": "2"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.10"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/distant_horizons_games/eclipse_d20_classless/eclipse_abilities_mods.lst",
+    "sha256": "87ad8a75111719eb809cdf291cea91f050fc6909ffd47f59d77216aecf89c266",
+    "line": 180,
+    "record_key": "Warcraft ~ Weapon Focus Greater"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

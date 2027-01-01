@@ -1,0 +1,48 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-23T09:33:18Z",
+  "data": {
+    "key": "Medium Armor Trick ~ Roll into the Blow",
+    "name": "Roll into the Blow",
+    "description": "You keep your wits about you when attacked and can turn the situation to your advantage. Once per day when you are hit by an attack of opportunity, you can lunge toward your attacker, throwing it off-balance. The attacker takes a -4 penalty on all melee attack rolls until the beginning of its next turn. You can use this ability a second time each day when your base attack bonus reaches +4, and an additional time per day for every 4 points of bonus you accrue thereafter.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Medium Armor Trick ~ Roll into the Blow"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "SpecialQuality.Extraordinary"
+      },
+      {
+        "key": "DESC",
+        "value": "You keep your wits about you when attacked and can turn the situation to your advantage. Once per day when you are hit by an attack of opportunity, you can lunge toward your attacker, throwing it off-balance. The attacker takes a -4 penalty on all melee attack rolls until the beginning of its next turn. You can use this ability a second time each day when your base attack bonus reaches +4, and an additional time per day for every 4 points of bonus you accrue thereafter."
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.9"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/armor_masters_handbook/amh_abilities.lst",
+    "sha256": "8ed30bdbad1d9b2b374650c2ae65d45e182ddd201827e0a6ea8f9b5dbc9f1bde",
+    "line": 64,
+    "record_key": "Medium Armor Trick ~ Roll into the Blow"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

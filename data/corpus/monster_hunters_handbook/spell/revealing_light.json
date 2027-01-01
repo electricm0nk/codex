@@ -1,0 +1,26 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-15T01:31:41Z",
+  "data": {
+    "key": "Revealing Light",
+    "school": "Evocation",
+    "level": 1,
+    "description": "The touched object emits a shimmering light (as per light) that causes shadows to shift constantly in a 20-foot radius. Creatures lose any racial bonus on Stealth checks while in the area, and the light suppresses any bonuses on Stealth checks granted by visual camouflage (such as from camouflage netting or the camouflage rogue talent). The unpredictable light patterns also interfere with spells and effects of the pattern subschool, granting all creatures in the area a +2 bonus on saves against such effects. [Material Components] piece of a mirror"
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/monster_hunters_handbook/mhh_spells.lst",
+    "sha256": "86f7bcc7c44625f0fe5a978c1a453e71c52d5bfd8b11564dbe42c292d75d4d67",
+    "line": 8,
+    "record_key": "Revealing Light"
+  },
+  "wiring_class": "derived",
+  "wiring_class_signals": [
+    "derived:prose_expr"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

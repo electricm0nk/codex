@@ -1,0 +1,62 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T06:47:31Z",
+  "data": {
+    "key": "Domain Power ~ Void Form",
+    "name": "Void Form",
+    "class": "Domain Power",
+    "classes": [
+      "Cleric",
+      "Inquisitor",
+      "Paladin"
+    ],
+    "description": "You can become semi-tangible as a standard action. While in this form, you are immune to critical hits and gain a +%1 deflection bonus to AC. You can use this power %2 rounds per day. These rounds need not be consecutive.|max(1,floor(DomainKnowledgeLVL/4))|DomainKnowledgeLVL",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Domain Power ~ Void Form"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "SpecialQuality.Supernatural.DomainPower"
+      },
+      {
+        "key": "DESC",
+        "value": "You can become semi-tangible as a standard action. While in this form, you are immune to critical hits and gain a +%1 deflection bonus to AC. You can use this power %2 rounds per day. These rounds need not be consecutive.|max(1,floor(DomainKnowledgeLVL/4))|DomainKnowledgeLVL"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.16"
+      },
+      {
+        "key": "ASPECT",
+        "value": "CheckCount|%1|DomainKnowledgeLVL"
+      },
+      {
+        "key": "ASPECT",
+        "value": "CheckType|Rounds per Day"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/champions_of_balance/cob_abilities_class.lst",
+    "sha256": "d0cbc6ef935740867c2adce8e959d99f7e3592b480a0c16c3f34a88b06c69e09",
+    "line": 33,
+    "record_key": "Domain Power ~ Void Form"
+  },
+  "wiring_class": "derived",
+  "wiring_class_signals": [
+    "derived:prose_formula_segment",
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

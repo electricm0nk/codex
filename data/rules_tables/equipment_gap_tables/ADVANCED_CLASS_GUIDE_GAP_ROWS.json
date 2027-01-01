@@ -488,26 +488,6 @@
       "weight_lbs": null,
       "description": "+2 enhancement, +2d6 damage against foe with mystery or spirit",
       "name_pi_citation": null
-    },
-    {
-      "book": "ACG",
-      "key": "Dust Knuckles.FORGET",
-      "name": "Dust Knuckles.FORGET",
-      "category": "General",
-      "cost_gp": null,
-      "weight_lbs": null,
-      "description": null,
-      "name_pi_citation": null
-    },
-    {
-      "book": "ACG",
-      "key": "False Face.FORGET",
-      "name": "False Face.FORGET",
-      "category": "General",
-      "cost_gp": null,
-      "weight_lbs": null,
-      "description": null,
-      "name_pi_citation": null
     }
   ]
 }

@@ -1,0 +1,32 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T03:04:07Z",
+  "data": {
+    "key": "Wyvern Wing",
+    "category": "General",
+    "name": "Wyvern Wing",
+    "description": "Like a wyvern on the wing, you command a fluid style that enables you to make attacks while moving. While using the Wyvern Style feat, if you use flurry of blows or brawler's flurry and take a 5-foot step, you can take an additional 5-foot step. You can take this extra 5-foot step only between two attacks in your flurry, but you can take both your 5-foot steps consecutively without making an attack between them. [Normal] When you take a 5-foot step, you are allowed to move only once.",
+    "prerequisites": [
+      "PREABILITY:1,CATEGORY=Special Ability,TYPE.Flurry of Blows,Brawler ~ Brawler's Flurry",
+      "PREABILITY:2,CATEGORY=FEAT,Wyvern Fury Style,Wyvern Sting",
+      "PRESKILL:1,Acrobatics=10",
+      "PRETEXT:Exotic Weapon Proficiency (whip), Wyvern Fury Style, Wyvern Sting, Acrobatics 10 ranks, brawler's flurry class feature or flurry of blows class feature.",
+      "PREWEAPONPROF:1,Whip"
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/legacy_of_dragons/lod_feats.lst",
+    "sha256": "fa75872701a7bce55e74407b9bca5440cf8e426e07a22ae35b20a1f86f690a30",
+    "line": 27,
+    "record_key": "Wyvern Wing"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

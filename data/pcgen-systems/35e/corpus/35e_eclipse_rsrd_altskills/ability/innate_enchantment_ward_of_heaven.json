@@ -1,0 +1,60 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:22:34Z",
+  "data": {
+    "key": "Innate Enchantment ~ L1 ~ Ward of Heaven",
+    "name": "Innate Enchantment / Ward of Heaven",
+    "description": "+1 Luck Bonus on Armor Class and Saving Throws.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Innate Enchantment ~ L1 ~ Ward of Heaven"
+      },
+      {
+        "key": "SORTKEY",
+        "value": "Innate Enchantment_Level_01_Ward of Heaven"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "InnateEnchantmentChoice.EclipseAbilityOutput"
+      },
+      {
+        "key": "DESC",
+        "value": "+1 Luck Bonus on Armor Class and Saving Throws."
+      },
+      {
+        "key": "BONUS",
+        "value": "COMBAT|AC|1|TYPE=Luck"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|ALL|1|TYPE=Luck"
+      },
+      {
+        "key": "COST",
+        "value": "1400"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/distant_horizons_games/eclipse_d20_classless/rsrd_support/eclipse_rsrd_abilities.lst",
+    "sha256": "09ccac10be0baf88a7a0b369685871a52cc91669c77b2c11374b8948e2004599",
+    "line": 430,
+    "record_key": "Innate Enchantment ~ L1 ~ Ward of Heaven"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

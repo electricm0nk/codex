@@ -1,0 +1,226 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:53:03Z",
+  "data": {
+    "key": "Siege Grunt",
+    "name": "Siege Grunt",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "HD",
+        "value": "12"
+      },
+      {
+        "key": "TYPE",
+        "value": "PC.Prestige"
+      },
+      {
+        "key": "MAXLEVEL",
+        "value": "10"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.150"
+      },
+      {
+        "key": "BONUS",
+        "value": "COMBAT|BASEAB|classlevel(\"APPLIEDAS=NONEPIC\")|TYPE=Base.REPLACE"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|BASE.Fortitude|(classlevel(\"APPLIEDAS=NONEPIC\")+3)/2"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|BASE.Reflex|classlevel(\"APPLIEDAS=NONEPIC\")/3"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|BASE.Will|(classlevel(\"APPLIEDAS=NONEPIC\")+1)/2"
+      }
+    ],
+    "class_lines": [
+      {
+        "line": 427,
+        "head": "CLASS:Siege Grunt",
+        "raw_tokens": [
+          {
+            "key": "PREABILITY",
+            "value": "3,CATEGORY=FEAT,Great Cleave,Endurance,Improved Bull Rush"
+          },
+          {
+            "key": "PREALIGN",
+            "value": "LG,LN,LE,NG,CG"
+          },
+          {
+            "key": "PRERACE",
+            "value": "1,Stonegrunt"
+          },
+          {
+            "key": "PRESKILL",
+            "value": "1,Profession (Siege Engineer)=3"
+          },
+          {
+            "key": "PRETOTALAB",
+            "value": "7"
+          }
+        ]
+      },
+      {
+        "line": 429,
+        "head": "CLASS:Siege Grunt",
+        "raw_tokens": [
+          {
+            "key": "STARTSKILLPTS",
+            "value": "2"
+          },
+          {
+            "key": "CSKILL",
+            "value": "Climb|Intimidate|Jump|Spot"
+          }
+        ]
+      },
+      {
+        "line": 431,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|All Martial Weapon Proficiencies"
+          },
+          {
+            "key": "ABILITY",
+            "value": "FEAT|AUTOMATIC|Simple Weapon Proficiency"
+          }
+        ]
+      },
+      {
+        "line": 432,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "FEAT|AUTOMATIC|Armor Proficiency (Heavy)|Armor Proficiency (Light)|Armor Proficiency (Medium)"
+          }
+        ]
+      },
+      {
+        "line": 433,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "FEAT|AUTOMATIC|Shield Proficiency"
+          }
+        ]
+      },
+      {
+        "line": 435,
+        "head": "2",
+        "raw_tokens": [
+          {
+            "key": "SAB",
+            "value": "Fire Resistance (%)|FireRes"
+          },
+          {
+            "key": "BONUS",
+            "value": "VAR|FireRes|5"
+          },
+          {
+            "key": "DEFINE",
+            "value": "FireRes|0"
+          }
+        ]
+      },
+      {
+        "line": 436,
+        "head": "3",
+        "raw_tokens": [
+          {
+            "key": "DR",
+            "value": "15/+3"
+          },
+          {
+            "key": "SAB",
+            "value": "Reinforced Skin"
+          }
+        ]
+      },
+      {
+        "line": 437,
+        "head": "4",
+        "raw_tokens": [
+          {
+            "key": "SAB",
+            "value": "Ram (%d6 damage)|Ram"
+          },
+          {
+            "key": "BONUS",
+            "value": "VAR|Ram|CL/3+2"
+          },
+          {
+            "key": "DEFINE",
+            "value": "Ram|0"
+          }
+        ]
+      },
+      {
+        "line": 438,
+        "head": "5",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "VAR|FireRes|5"
+          }
+        ]
+      },
+      {
+        "line": 439,
+        "head": "7",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "VAR|FireRes|5"
+          }
+        ]
+      },
+      {
+        "line": 440,
+        "head": "8",
+        "raw_tokens": [
+          {
+            "key": "DR",
+            "value": "20/+4"
+          }
+        ]
+      },
+      {
+        "line": 441,
+        "head": "10",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "VAR|FireRes|5"
+          }
+        ]
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/fantasy_flight_games/legends_and_lairs/mythic_races/mythicracesclasses.lst",
+    "sha256": "7b85d17b79357639ace9a6669a9942c746ed5cdf83c8091f3e3287c78fcd8363",
+    "line": 425,
+    "record_key": "Siege Grunt"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

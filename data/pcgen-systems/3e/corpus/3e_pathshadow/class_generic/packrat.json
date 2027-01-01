@@ -1,0 +1,158 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:53:16Z",
+  "data": {
+    "key": "Packrat",
+    "name": "Packrat",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "HD",
+        "value": "6"
+      },
+      {
+        "key": "TYPE",
+        "value": "PC.Prestige"
+      },
+      {
+        "key": "MAXLEVEL",
+        "value": "5"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "Chap.1, Packrat"
+      },
+      {
+        "key": "BONUS",
+        "value": "COMBAT|BASEAB|classlevel(\"APPLIEDAS=NONEPIC\")*3/4"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|BASE.Reflex|classlevel(\"APPLIEDAS=NONEPIC\")/2+2"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|BASE.Will,BASE.Fortitude|classlevel(\"APPLIEDAS=NONEPIC\")/3"
+      },
+      {
+        "key": "FACT",
+        "value": "Abb|Rat"
+      }
+    ],
+    "class_lines": [
+      {
+        "line": 213,
+        "head": "CLASS:Packrat",
+        "raw_tokens": [
+          {
+            "key": "PREABILITY",
+            "value": "1,CATEGORY=FEAT,Lightning Reflexes"
+          },
+          {
+            "key": "PRESKILL",
+            "value": "3,Bluff=5,Escape Artist=8,Pick Pocket=8"
+          }
+        ]
+      },
+      {
+        "line": 215,
+        "head": "CLASS:Packrat",
+        "raw_tokens": [
+          {
+            "key": "STARTSKILLPTS",
+            "value": "8"
+          },
+          {
+            "key": "CSKILL",
+            "value": "Appraise|Balance|Bluff|Climb|TYPE=Craft|Decipher Script|Diplomacy|Disable Device|Disguise|Escape Artist|Forgery|Gather Information|Hide|Innuendo|Intimidate|Intuit Direction|Jump|Listen|Move Silently|Open Lock|Pick Pocket|Read Lips|Search|Sense Motive|Spot|Swim|Tumble|Use Magic Device|Use Rope"
+          }
+        ]
+      },
+      {
+        "line": 217,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "VAR|SneakAttackDice|((var(\"CL=Rogue\")+1+COUNT[FEATNAME=PackratRogueIncrease.ALL])/2-floor((var(\"CL=Rogue\")+1)/2))"
+          }
+        ]
+      },
+      {
+        "line": 218,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "SAB",
+            "value": "Packrat (Ex)"
+          },
+          {
+            "key": "BONUS",
+            "value": "ABILITYPOOL|Packrat Increase|1"
+          }
+        ]
+      },
+      {
+        "line": 219,
+        "head": "2",
+        "raw_tokens": [
+          {
+            "key": "SAB",
+            "value": "Right Tool for the Job (Ex)"
+          }
+        ]
+      },
+      {
+        "line": 220,
+        "head": "3",
+        "raw_tokens": [
+          {
+            "key": "SAB",
+            "value": "Quicker than the Eye (Ex)"
+          },
+          {
+            "key": "BONUS",
+            "value": "ABILITYPOOL|Packrat Increase|1"
+          }
+        ]
+      },
+      {
+        "line": 221,
+        "head": "4",
+        "raw_tokens": [
+          {
+            "key": "SAB",
+            "value": "Hard to Hold (Ex)"
+          }
+        ]
+      },
+      {
+        "line": 222,
+        "head": "5",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "ABILITYPOOL|Packrat Increase|1"
+          }
+        ]
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/fantasy_flight_games/legends_and_lairs/path_of_shadow/pathshadow_classes_prestige.lst",
+    "sha256": "686bf9693e4f2913e34312e310e7fd81b1d9bff674b18be15022510bdf50f76a",
+    "line": 211,
+    "record_key": "Packrat"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

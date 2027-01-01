@@ -1,0 +1,48 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:22:14Z",
+  "data": {
+    "key": "Furious Defense ~ TFS",
+    "name": "Furious Defense",
+    "description": "&nl;A Faithful Steed becomes berserk when its master is gravely wounded. When the master is dealt a lethal blow or falls below 10%% of his or her hit points, the steed gains +4 Strength, +4 Con, +2 on Will saves and -2 on it's AC for the next 10 combat rounds.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Furious Defense ~ TFS"
+      },
+      {
+        "key": "SORTKEY",
+        "value": "Template_TFS_B"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "SpecialQuality"
+      },
+      {
+        "key": "DESC",
+        "value": " &nl;A Faithful Steed becomes berserk when its master is gravely wounded. When the master is dealt a lethal blow or falls below 10%% of his or her hit points, the steed gains +4 Strength, +4 Con, +2 on Will saves and -2 on it's AC for the next 10 combat rounds."
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/distant_horizons_games/eclipse_d20_classless/eclipse_abilities_misc.lst",
+    "sha256": "150c30fea0b5abc3eb8e5d9d6e0fb71f4ebe4c7019691b81b8e265d015b554d8",
+    "line": 314,
+    "record_key": "Furious Defense ~ TFS"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

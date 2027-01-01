@@ -155,7 +155,7 @@ pub(crate) mod test_support {
             "channel": "alpha",
             "version": "0.22.159",
             "tag": TAG,
-            "tranche_id": "STC-CODEX-SD-16",
+            "tranche_id": "codex-desktop",
             "source_commit": "a".repeat(40),
             "promotion_lineage": {
                 "source_branch": "develop",

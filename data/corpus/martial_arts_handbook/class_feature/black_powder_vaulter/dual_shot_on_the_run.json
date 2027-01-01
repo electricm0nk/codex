@@ -1,0 +1,48 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-15T10:06:43Z",
+  "data": {
+    "key": "Black Powder Vaulter ~ Dual Shot on the Run",
+    "name": "Dual Shot on the Run",
+    "class": "Gunslinger",
+    "description": "At 11th level, the black powder vaulter can make two attacks with firearms while using the shot on the run deed. ",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Black Powder Vaulter ~ Dual Shot on the Run"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "GunslingerClassFeatures.BlackPowderVaulterClassFeatures.DeedsLVL11.SpecialQuality.Extraordinary"
+      },
+      {
+        "key": "DESC",
+        "value": "At 11th level, the black powder vaulter can make two attacks with firearms while using the shot on the run deed. "
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.6"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/martial_arts_handbook/mah_abilities_class.lst",
+    "sha256": "e49667178a3dca3680cdb8e95392216fb7eecfe1311aca4a24cde568ed69f925",
+    "line": 72,
+    "record_key": "Black Powder Vaulter ~ Dual Shot on the Run"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

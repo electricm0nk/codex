@@ -1,0 +1,43 @@
+{
+  "format": "codex.rules_tables/1",
+  "table": "equipment_gap_tables/SECOND_DARKNESS_AP14_GAP_ROWS",
+  "licence": {
+    "license": "OGL",
+    "book": "equipment_gap_tables",
+    "screen": "pi_screening::classify_field",
+    "pi_hits": [],
+    "redacted": []
+  },
+  "rows": [
+    {
+      "book": "AP14",
+      "key": "Tyranny's Foil",
+      "name": "Tyranny's Foil",
+      "category": "ArmsArmor",
+      "cost_gp": 10.0,
+      "weight_lbs": 12.0,
+      "description": "Opens all nonmagical locked doors and bindings, breaks all non-magical chains and shackles within 30 ft.",
+      "name_pi_citation": null
+    },
+    {
+      "book": "AP14",
+      "key": "Pickaxe",
+      "name": "Pickaxe",
+      "category": "ArmsArmor",
+      "cost_gp": 14.0,
+      "weight_lbs": 12.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "AP14",
+      "key": "Noqual Ore (Per Lb.)",
+      "name": "Noqual Ore (Per Lb.)",
+      "category": "General",
+      "cost_gp": 50.0,
+      "weight_lbs": 1.0,
+      "description": null,
+      "name_pi_citation": null
+    }
+  ]
+}

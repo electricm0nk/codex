@@ -1,0 +1,48 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:20:17Z",
+  "data": {
+    "key": "Scribe Generic Spellbook",
+    "name": "Scribe Generic Spellbook",
+    "description": "Spells you copy into a spellbook are far easier to comprehend.",
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "FEAT"
+      },
+      {
+        "key": "TYPE",
+        "value": "General"
+      },
+      {
+        "key": "PRESPELLBOOK",
+        "value": "YES"
+      },
+      {
+        "key": "DESC",
+        "value": "Spells you copy into a spellbook are far easier to comprehend."
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.41"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/12_to_midnight/50_new_ways_to_blow_things_up/50newwaystoblowthingsup_feats.lst",
+    "sha256": "a739472a0ce4956acd5f3077e4ce59b9322bfa42a63bbe7b4852c2d90d2fe16b",
+    "line": 7,
+    "record_key": "Scribe Generic Spellbook"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

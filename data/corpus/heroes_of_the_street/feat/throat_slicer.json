@@ -1,0 +1,29 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T03:04:07Z",
+  "data": {
+    "key": "Throat Slicer",
+    "category": "Combat",
+    "name": "Throat Slicer",
+    "description": "Sometimes the only way to deal with those who see your illicit activities is to get rid of them. When using a 1-handed, light, or natural weapon, you can deliver a coup de grace to an unconscious, bound, or pinned target (though not other kinds of helpless targets) as a standard action.",
+    "prerequisites": [
+      "PRETEXT:Base attack bonus +1.",
+      "PRETOTALAB:1"
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/heroes_of_the_street/hots_feats.lst",
+    "sha256": "e1fbc8ce6aaa79a49a0e60a4929e9326c6d1591f68371653399d2f6275b1539b",
+    "line": 19,
+    "record_key": "Throat Slicer"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

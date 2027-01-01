@@ -1,0 +1,222 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:56:33Z",
+  "data": {
+    "key": "Foundationist Paladin",
+    "name": "Foundationist Paladin",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "HD",
+        "value": "10"
+      },
+      {
+        "key": "TYPE",
+        "value": "PC.Prestige"
+      },
+      {
+        "key": "MAXLEVEL",
+        "value": "10"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.27"
+      },
+      {
+        "key": "BONUS",
+        "value": "COMBAT|BASEAB|classlevel(\"APPLIEDAS=NONEPIC\")|TYPE=Base.REPLACE"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|BASE.Fortitude|classlevel(\"APPLIEDAS=NONEPIC\")/2+2"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|BASE.Reflex,BASE.Will|classlevel(\"APPLIEDAS=NONEPIC\")/3"
+      },
+      {
+        "key": "FACT",
+        "value": "Abb|FPa"
+      }
+    ],
+    "class_lines": [
+      {
+        "line": 95,
+        "head": "CLASS:Foundationist Paladin",
+        "raw_tokens": [
+          {
+            "key": "PREALIGN",
+            "value": "LG,LN,LE"
+          },
+          {
+            "key": "PRESKILL",
+            "value": "1,Knowledge (Ancient Lore)=8"
+          },
+          {
+            "key": "PRESTAT",
+            "value": "1,INT=15"
+          },
+          {
+            "key": "PRETEMPLATE",
+            "value": "1,[redacted PI],Guardian,[redacted PI],[redacted PI],[redacted PI]"
+          },
+          {
+            "key": "PRETOTALAB",
+            "value": "5"
+          }
+        ]
+      },
+      {
+        "line": 97,
+        "head": "CLASS:Foundationist Paladin",
+        "raw_tokens": [
+          {
+            "key": "STARTSKILLPTS",
+            "value": "2"
+          },
+          {
+            "key": "CSKILL",
+            "value": "Handle Animal|Heal|Intimidate|Knowledge (Ancient Lore)|Knowledge (Vehicle Operations)|Ride"
+          }
+        ]
+      },
+      {
+        "line": 98,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Internal|AUTOMATIC|TYPE=WeaponProfExotic"
+          }
+        ]
+      },
+      {
+        "line": 99,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "FEAT|AUTOMATIC|Armor Proficiency (Heavy)|Armor Proficiency (Light)|Armor Proficiency (Medium)"
+          }
+        ]
+      },
+      {
+        "line": 101,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "SAB",
+            "value": "Ancient Lore"
+          },
+          {
+            "key": "BONUS",
+            "value": "ABILITYPOOL|Foundationist Paladin Feat|1"
+          }
+        ]
+      },
+      {
+        "line": 102,
+        "head": "3",
+        "raw_tokens": [
+          {
+            "key": "SAB",
+            "value": "Command %|Command"
+          },
+          {
+            "key": "BONUS",
+            "value": "VAR|Command|3"
+          },
+          {
+            "key": "DEFINE",
+            "value": "Command|0"
+          }
+        ]
+      },
+      {
+        "line": 103,
+        "head": "4",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "ABILITYPOOL|Foundationist Paladin Feat|1"
+          }
+        ]
+      },
+      {
+        "line": 104,
+        "head": "5",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "VAR|Command|2"
+          }
+        ]
+      },
+      {
+        "line": 105,
+        "head": "6",
+        "raw_tokens": [
+          {
+            "key": "SAB",
+            "value": "Heroic Direction"
+          }
+        ]
+      },
+      {
+        "line": 106,
+        "head": "7",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "ABILITYPOOL|Foundationist Paladin Feat|1"
+          },
+          {
+            "key": "BONUS",
+            "value": "VAR|Command|2"
+          }
+        ]
+      },
+      {
+        "line": 107,
+        "head": "9",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "VAR|Command|2"
+          }
+        ]
+      },
+      {
+        "line": 108,
+        "head": "10",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "ABILITYPOOL|Foundationist Paladin Feat|1"
+          },
+          {
+            "key": "BONUS",
+            "value": "VAR|Command|1"
+          }
+        ]
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/rpg_objects/darwins_world/denizens/denizensteclasses.lst",
+    "sha256": "20af3820f6365181de7d75028140bfa293a3fa2c26badfbf7f45f62d357ae60b",
+    "line": 93,
+    "record_key": "Foundationist Paladin"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "PI-REDACTED",
+  "pi_field": "class_lines",
+  "pi_marker": "redacted",
+  "codex_generated_name": false,
+  "rename": null
+}

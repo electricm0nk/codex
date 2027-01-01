@@ -1,0 +1,64 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:22:14Z",
+  "data": {
+    "key": "Power Words ~ Spellform",
+    "name": "Power Words / Spellform",
+    "description": "(+6 CP) allows a character to invest 2 HP per spell level to make a Power Word quasi-sentient. It activates as desired without taking part of the character's action. Most are purely mental constructs, but some spellforms have material bodies and can fly about near their owner. Unfortunately, \"killing\" them does nothing aside from dissipating them for 1d4 minutes.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Power Words ~ Spellform"
+      },
+      {
+        "key": "SORTKEY",
+        "value": "Power Words_1e"
+      },
+      {
+        "key": "OUTPUTNAME",
+        "value": "Power Words / Spellform"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "General.EclipseAbilityOutput.Abilities.Corruptable"
+      },
+      {
+        "key": "PREABILITY",
+        "value": "1,CATEGORY=Special Ability,Power Words"
+      },
+      {
+        "key": "DESC",
+        "value": "(+6 CP) allows a character to invest 2 HP per spell level to make a Power Word quasi-sentient. It activates as desired without taking part of the character's action. Most are purely mental constructs, but some spellforms have material bodies and can fly about near their owner. Unfortunately, \"killing\" them does nothing aside from dissipating them for 1d4 minutes."
+      },
+      {
+        "key": "COST",
+        "value": "6"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.39"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/distant_horizons_games/eclipse_d20_classless/eclipse_abilities.lst",
+    "sha256": "21e88645f8d6f1ba5d17efb01ba03ddfb8704cd56abbc8052133373690a6652c",
+    "line": 636,
+    "record_key": "Power Words ~ Spellform"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

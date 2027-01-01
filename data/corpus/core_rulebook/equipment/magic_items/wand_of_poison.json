@@ -5,7 +5,7 @@
     "cost_gp": 21000.0,
     "description": "Touch deals 1d3 Con damage 1/round for 6 rounds.",
     "key": "Wand of Poison",
-    "name": "Wand",
+    "name": "Wand of Poison",
     "raw_bonus_chains": [],
     "raw_tokens": [
       {

@@ -1,0 +1,88 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T06:47:31Z",
+  "data": {
+    "key": "Witch Hex ~ Disrupt Connection",
+    "name": "Disrupt Connection",
+    "class": "Witch",
+    "description": "DC %1 |WitchHexDC_DisruptConnection",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Witch Hex ~ Disrupt Connection"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "WitchClassFeatures.SpecialQuality.Supernatural.WitchHex.MinorHex"
+      },
+      {
+        "key": "PREMULT",
+        "value": "1,[PREVARGTEQ:WitchMinorHexQualify,1],[PREVARGTEQ:WitchHexAbilityLVL,1]"
+      },
+      {
+        "key": "DEFINE",
+        "value": "WitchHexDC_DisruptConnection|0"
+      },
+      {
+        "key": "DESC",
+        "value": "DC %1 |WitchHexDC_DisruptConnection"
+      },
+      {
+        "key": "DESC",
+        "value": "The hexer disrupts the connection between a summoned creature within 30 feet and its master. The summoned creature must succeed at a Will save or be confused for 1d4 rounds. While it's confused in this way, during any round in which the percentile die roll to determine the creature's confusion result is"
+      },
+      {
+        "key": "DESC",
+        "value": " 76-100,|PREVARLT:WitchHexAbilityLVL,8"
+      },
+      {
+        "key": "DESC",
+        "value": " 51-100,|PREVARGTEQ:WitchHexAbilityLVL,8|PREVARLT:WitchHexAbilityLVL,16"
+      },
+      {
+        "key": "DESC",
+        "value": " 26-100,|PREVARGTEQ:WitchHexAbilityLVL,16"
+      },
+      {
+        "key": "DESC",
+        "value": " the affected creature instead acts as if the hexer had summoned it (attacking the hexer's enemies or performing such other tasks that the hexer can communicate to it). The cackle hex extends the duration of this hex by 1 round. Once a creature has been the target of this hex, that creature is immune to this hex for 24 hours."
+      },
+      {
+        "key": "ABILITY",
+        "value": "Ability Focus|AUTOMATIC|Witch Hex ~ Disrupt Connection"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|WitchHexDC_DisruptConnection|WitchHexDC"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|WitchHexDC_DisruptConnection|2|PREABILITY:1,CATEGORY=FEAT,Ability Focus(Witch Hex ~ Disrupt Connection)"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.9"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/monster_summoners_handbook/msh_abilities_class.lst",
+    "sha256": "959629307456ac22e77fc56193849fd2fd89e480c6b67a2c0bf6d09489d47b7c",
+    "line": 110,
+    "record_key": "Witch Hex ~ Disrupt Connection"
+  },
+  "wiring_class": "computed",
+  "wiring_class_signals": [
+    "computed:pre_guard"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

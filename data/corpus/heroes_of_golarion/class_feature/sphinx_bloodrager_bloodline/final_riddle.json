@@ -1,0 +1,72 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-15T20:51:08Z",
+  "data": {
+    "key": "Sphinx Bloodrager Bloodline ~ Final Riddle",
+    "name": "Final Riddle",
+    "class": "Bloodrager",
+    "description": "At 20th level, you gain immunity to fire and electricity and ignore environmental penalties due to temperature. Your competence bonus on saving throws against arcane spells increases to +6. You have these benefits constantly, even while not raging.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Sphinx Bloodrager Bloodline ~ Final Riddle"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.23"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Class Feature.Bloodrager Class Feature.Sphinx Bloodrager Bloodline ~ Power LVL 20.Bloodrager Bloodline Power.SpecialQuality.Supernatural"
+      },
+      {
+        "key": "PREABILITY",
+        "value": "1,CATEGORY=Special Ability,Bloodrager Bloodline ~ Sphinx"
+      },
+      {
+        "key": "PREVARGTEQ",
+        "value": "Bloodrager_Sphinx_BloodlineProgressionLVL,20"
+      },
+      {
+        "key": "DEFINE",
+        "value": "Bloodrager_Sphinx_BloodlinePower20LVL|0"
+      },
+      {
+        "key": "DESC",
+        "value": "At 20th level, you gain immunity to fire and electricity and ignore environmental penalties due to temperature. Your competence bonus on saving throws against arcane spells increases to +6. You have these benefits constantly, even while not raging."
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Immunity to Fire|Immunity to Electricity"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|Bloodrager_Sphinx_DFortSaveArcane|4"
+      },
+      {
+        "key": "ASPECT",
+        "value": "ChildAbility|SphinxBloodragerBloodlinePowers"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/heroes_of_golarion/heog_abilities_class.lst",
+    "sha256": "dd1cf1089516e3f51a57c06da70954c3cf2a4c255ab95ce00245c90d81d0aeac",
+    "line": 140,
+    "record_key": "Sphinx Bloodrager Bloodline ~ Final Riddle"
+  },
+  "wiring_class": "computed",
+  "wiring_class_signals": [
+    "computed:pre_guard"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

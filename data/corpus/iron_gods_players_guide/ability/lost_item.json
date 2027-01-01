@@ -1,0 +1,44 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-24T01:03:23Z",
+  "data": {
+    "key": "Skymetal Smith ~ Lost Item",
+    "name": "Lost Item",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Skymetal Smith ~ Lost Item"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Skymetal Smith"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|Will|1|TYPE=Trait"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/adventure_path/iron_gods/players_guide/ig_abilities.lst",
+    "sha256": "c6d8f03d3ef857826d0127c88cbf1010af7b92874f92957f6bae7570a7863238",
+    "line": 18,
+    "record_key": "Skymetal Smith ~ Lost Item"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:literal_magnitudes_only"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

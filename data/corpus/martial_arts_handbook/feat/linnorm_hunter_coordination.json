@@ -1,0 +1,33 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-15T10:00:48Z",
+  "data": {
+    "key": "Linnorm Hunter Coordination",
+    "category": "Combat",
+    "name": "Linnorm Hunter Coordination",
+    "description": "You are adept at working with your animal companion to strike the same location and deal increased damage. When you and an ally with this feat are using Linnorm Hunter Style and threatening the same target, you can make a single melee attack at your highest base attack bonus against that target as a full-round action. If your attack is successful, you deal extra damage with this feat equal to the damage of one of your ally's natural attacks. This extra damage is not multiplied on a critical hit.",
+    "prerequisites": [
+      "PREMULT:1,[PREABILITY:1,CATEGORY=Internal,Companion ~ Animal Companion],[PRECLASS:1,Companion=1]",
+      "PREABILITY:3,CATEGORY=FEAT,Linnorm Hunter Style,Linnorm Hunter Retreat,Dodge",
+      "PRETEXT:Dex 13, Cha 13",
+      "PREVARGTEQ:PreStatScore_CHA,13",
+      "PREVARGTEQ:PreStatScore_DEX,13",
+      "PRETOTALAB:6"
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/martial_arts_handbook/mah_feats.lst",
+    "sha256": "327d88e8a1264556afc8f72d08d8a4ee8b243c1897b46752abc9d77ca765f51d",
+    "line": 24,
+    "record_key": "Linnorm Hunter Coordination"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

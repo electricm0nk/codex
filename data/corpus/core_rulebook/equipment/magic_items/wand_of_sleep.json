@@ -5,7 +5,7 @@
     "cost_gp": 750.0,
     "description": "A sleep spell causes a magical slumber to come upon 4 HD of creatures.",
     "key": "Wand of Sleep",
-    "name": "Wand",
+    "name": "Wand of Sleep",
     "raw_bonus_chains": [],
     "raw_tokens": [
       {

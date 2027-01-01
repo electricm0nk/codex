@@ -1,0 +1,84 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-26T22:38:44Z",
+  "data": {
+    "key": "Elf (Snow)",
+    "name": "Elf (Snow)",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "OUTPUTNAME",
+        "value": "Snow Elf"
+      },
+      {
+        "key": "FAVCLASS",
+        "value": "Wildlander"
+      },
+      {
+        "key": "STARTFEATS",
+        "value": "1"
+      },
+      {
+        "key": "SIZE",
+        "value": "M"
+      },
+      {
+        "key": "MOVE",
+        "value": "Walk,30"
+      },
+      {
+        "key": "REACH",
+        "value": "5"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|DEX|2|TYPE=Racial"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|CON|-2|TYPE=Racial"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|TYPE=ElfRacialAbilities|TYPE=SnowElfRacialAbilities"
+      },
+      {
+        "key": "RACETYPE",
+        "value": "Humanoid"
+      },
+      {
+        "key": "RACESUBTYPE",
+        "value": "Elf"
+      },
+      {
+        "key": "TYPE",
+        "value": "Humanoid"
+      },
+      {
+        "key": "TEMPLATE",
+        "value": "Language Synergy Bonus|Snow Elf Automatic Languages|Snow Elf Bonus Languages"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.43"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/fantasy_flight_games/midnight_campaign/campaign_setting/midnight_races.lst",
+    "sha256": "7ebc143d62fee11991fa8350dbf1a04309f332c7c7353a35555ee359d7a7365e",
+    "line": 7,
+    "record_key": "Elf (Snow)"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

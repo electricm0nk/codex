@@ -1,0 +1,56 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-15T17:53:56Z",
+  "data": {
+    "key": "Discovery ~ Ectoplasmic Servant",
+    "name": "Ectoplasmic Servant",
+    "class": "Alchemist",
+    "description": "An ectoplasm master who selects this discovery adds all summon monster spells of 6th level or lower to his alchemist formula list as ectoplasmic extracts. Whenever he summons a creature using an ectoplasmic extract, the creature must appear in a square adjacent to his own, and it gains the ectoplasmic creature template (Pathfinder RPG Bestiary 4 82). Creatures summoned using ectoplasmic extracts cannot have templates other than the ectoplasmic creature template.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Discovery ~ Ectoplasmic Servant"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "AlchemistClassFeatures.SpecialQuality.AlchemistDiscovery"
+      },
+      {
+        "key": "PREABILITY",
+        "value": "1,CATEGORY=Archetype,Alchemist Archetype ~ Ectoplasm Master"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.14"
+      },
+      {
+        "key": "DESC",
+        "value": "An ectoplasm master who selects this discovery adds all summon monster spells of 6th level or lower to his alchemist formula list as ectoplasmic extracts. Whenever he summons a creature using an ectoplasmic extract, the creature must appear in a square adjacent to his own, and it gains the ectoplasmic creature template (Pathfinder RPG Bestiary 4 82). Creatures summoned using ectoplasmic extracts cannot have templates other than the ectoplasmic creature template."
+      },
+      {
+        "key": "SPELLKNOWN",
+        "value": "CLASS|Alchemist=1|Summon Monster I|Alchemist=2|Summon Monster II|Alchemist=3|Summon Monster III|Alchemist=4|Summon Monster IV|Alchemist=5|Summon Monster V|Alchemist=6|Summon Monster VI"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/haunted_heroes_handbook/hhh_abilities_class.lst",
+    "sha256": "702536dc1341f2a4f0c4f2640dcad73cbad4271d36f094dbb7a3097c2e7ee93e",
+    "line": 12,
+    "record_key": "Discovery ~ Ectoplasmic Servant"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

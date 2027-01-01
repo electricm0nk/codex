@@ -1,0 +1,68 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:57:13Z",
+  "data": {
+    "key": "LAW_M",
+    "name": "Lawful",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "LAW_M"
+      },
+      {
+        "key": "TYPE",
+        "value": "Weapon.Melee.Thrown"
+      },
+      {
+        "key": "PLUS",
+        "value": "2"
+      },
+      {
+        "key": "VISIBLE",
+        "value": "QUALIFY"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "srdmagicitemsweapons"
+      },
+      {
+        "key": "PRETYPE",
+        "value": "2,Enhancement,Weapon"
+      },
+      {
+        "key": "PRETYPE",
+        "value": "1,Melee,Thrown"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|NegLevels|1|PREALIGN:CG,CN,CE"
+      },
+      {
+        "key": "SPROP",
+        "value": "law-aligned,+2d6 lawful damage vs. chaos,1 negative level bestowed to chaotic wielder"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Negative Levels"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/wizards_of_the_coast/srd/basics/srd_equipmods_magic.lst",
+    "sha256": "b1a72cafe1c52d61f1568f91d39f7f6fe1aa079f95a133241ef565795cd624d2",
+    "line": 104,
+    "record_key": "LAW_M"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

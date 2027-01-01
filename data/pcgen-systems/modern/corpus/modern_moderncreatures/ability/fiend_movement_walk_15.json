@@ -1,0 +1,48 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T18:02:32Z",
+  "data": {
+    "key": "Fiend Movement (Walk 15)",
+    "name": "Fiend Movement (Walk 15)",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "CreatureMoveLand"
+      },
+      {
+        "key": "VISIBLE",
+        "value": "DISPLAY"
+      },
+      {
+        "key": "BONUS",
+        "value": "MOVEADD|TYPE.Walk|15"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "msrdcreatures"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "modern/wizards_of_the_coast/msrd/basics/modern_creatures/moderncreatures_abilities_monster.lst",
+    "sha256": "3fc5d75cbbf72af4078f974762f700dda86afb75cbfb126c6aa90569b0a04a2d",
+    "line": 83,
+    "record_key": "Fiend Movement (Walk 15)"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

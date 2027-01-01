@@ -1,0 +1,32 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "data": {
+    "key": "Jack Of All Trades",
+    "name": "Jack Of All Trades",
+    "description": null,
+    "mod_of": {
+      "kind": "feat",
+      "key": "Jack Of All Trades",
+      "category": "FEAT"
+    },
+    "raw_tokens": [
+      {
+        "key": "BONUS",
+        "value": "VAR|UseUntrainedSkill_Autohypnosis|1|TYPE=Boolean"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/wizards_of_the_coast/rsrd/psionics/rsrd_feats.lst",
+    "sha256": "bdc6c04de56c86c24c8fa24d2c445186d161ef1815fc280026cdaa45204d0ea7",
+    "line": 109,
+    "record_key": "CATEGORY=FEAT|Jack Of All Trades.MOD"
+  },
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

@@ -1,0 +1,52 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:51:50Z",
+  "data": {
+    "key": "Gunnery",
+    "name": "Gunnery",
+    "description": "The character is trained in the use of field cannon for sieges.",
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "FEAT"
+      },
+      {
+        "key": "TYPE",
+        "value": "General"
+      },
+      {
+        "key": "DESC",
+        "value": "The character is trained in the use of field cannon for sieges."
+      },
+      {
+        "key": "AUTO",
+        "value": "WEAPONPROF|TYPE=Cannon"
+      },
+      {
+        "key": "BONUS",
+        "value": "WEAPONPROF=Cannon|TOHIT|0|TYPE=GunneryPenalty"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.33"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/avalanche_press/vlad_the_impaler/vlad_feats.lst",
+    "sha256": "277c40c9b494df8ec7802fd6ac94af228ffc66a345613ed95762dcfbaaff4c07",
+    "line": 10,
+    "record_key": "Gunnery"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

@@ -1,0 +1,30 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-23T09:36:44Z",
+  "data": {
+    "key": "Moroi-Born ~ Ability Scores",
+    "name": "Moroi-Born ~ Ability Scores",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.20"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/blood_of_the_night/botn_abilities_race.lst",
+    "sha256": "4a113c2fe17b802fcf518258c562afd0fe2e204a014e3602d30a09cae2c3ad77",
+    "line": 59,
+    "record_key": "Moroi-Born ~ Ability Scores"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

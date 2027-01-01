@@ -1,0 +1,60 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:22:14Z",
+  "data": {
+    "key": "The Path of Spirits ~ Spirit Binding ~ Advanced",
+    "name": "Path of Spirits / Spirit Binding, Advanced",
+    "description": "For +6 CP the user may attempt to simply command a creature to undertake some simple, and relatively safe, action. If the target fails to save it continues to follow directions for up to ten minutes per level of the user. Typical commands include leaving the area, surrendering, renouncing possession of someone else's body, paying no attention to the user, answering some questions, or returning home. It costs 3 Power to target a normal creature, but 5 for spirits, outsiders, and magical beings such as dragons ~ they're virtually certain to successfully resist anyway. In some worlds inanimate objects have their own spirits, even if they don't usually pay any attention to mortals. If this is true in your world, Witches with this ability may attempt to command inanimate objects ~ as per Animate Object for 7 Power.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "The Path of Spirits ~ Spirit Binding ~ Advanced"
+      },
+      {
+        "key": "SORTKEY",
+        "value": "Witchcraft_4k"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Paths.WitchcraftOutput.WitchcraftAdvancedAbilities"
+      },
+      {
+        "key": "PREABILITY",
+        "value": "1,CATEGORY=Special Ability,The Path of Spirits ~ Spirit Binding"
+      },
+      {
+        "key": "DESC",
+        "value": "For +6 CP the user may attempt to simply command a creature to undertake some simple, and relatively safe, action. If the target fails to save it continues to follow directions for up to ten minutes per level of the user. Typical commands include leaving the area, surrendering, renouncing possession of someone else's body, paying no attention to the user, answering some questions, or returning home. It costs 3 Power to target a normal creature, but 5 for spirits, outsiders, and magical beings such as dragons ~ they're virtually certain to successfully resist anyway. In some worlds inanimate objects have their own spirits, even if they don't usually pay any attention to mortals. If this is true in your world, Witches with this ability may attempt to command inanimate objects ~ as per Animate Object for 7 Power."
+      },
+      {
+        "key": "COST",
+        "value": "6"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.116"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/distant_horizons_games/eclipse_d20_classless/eclipse_abilities_paths.lst",
+    "sha256": "3f67f3883b6c75ba41ab60f4619ac522fd536197d3783e68a97c1a082beb50d5",
+    "line": 664,
+    "record_key": "The Path of Spirits ~ Spirit Binding ~ Advanced"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

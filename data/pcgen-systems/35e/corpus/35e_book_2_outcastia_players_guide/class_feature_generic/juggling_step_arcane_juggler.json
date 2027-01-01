@@ -1,0 +1,48 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:41:07Z",
+  "data": {
+    "key": "Juggling Step ~ Arcane Juggler",
+    "name": "Juggling Step",
+    "description": "Upon reaching 3rd level the arcane juggler is now able to move at up to 3/4 his speed during an arcane juggle and up to 1/2 his speed during a normal juggle no matter how many items are juggled. Moving while juggling only two items is still at 3/4 speed.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Juggling Step ~ Arcane Juggler"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "SpecialQuality.Extraordinary"
+      },
+      {
+        "key": "DESC",
+        "value": "Upon reaching 3rd level the arcane juggler is now able to move at up to 3/4 his speed during an arcane juggle and up to 1/2 his speed during a normal juggle no matter how many items are juggled. Moving while juggling only two items is still at 3/4 speed."
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.83"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/nitehawk_interactive/outcastia_campaign_setting/players_guidebook/ocs_book_2_abilities_class_prestige.lst",
+    "sha256": "dddff8fa7364f47afa665a64e26cdd6698a520298fcac8e41d31b40491968a7a",
+    "line": 22,
+    "record_key": "Juggling Step ~ Arcane Juggler"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

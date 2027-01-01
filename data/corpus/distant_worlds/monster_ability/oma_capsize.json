@@ -1,0 +1,37 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T06:53:04Z",
+  "data": {
+    "codex_generated_name": false,
+    "corpus_key": "Oma ~ Capsize",
+    "delivery": "Extraordinary",
+    "description": "An oma can attempt to capsize a spacecraft or airship by ramming it as a charge attack and making a combat maneuver check. The DC of this check is 25, or the result of the captain's Profession (sailor) check, whichever is higher. For each size category the ship is larger than the oma's size, the oma takes a cumulative -10 penalty on this combat maneuver check.",
+    "description_variables": [],
+    "facet": "SpecialQuality",
+    "key": "distant_worlds:monster_ability:oma_capsize",
+    "name": "Capsize",
+    "owners": [
+      "distant_worlds:monster:oma"
+    ],
+    "rename": null,
+    "source_page": "p.62",
+    "traits": [
+      "Oma Racial Trait"
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/campaign_setting/distant_worlds/dw_abilities_race.lst",
+    "sha256": "79ecf39c67a4e0e006ea125b2d7f02153ccb6bdf1fcac7282bcdf26cae8d752a",
+    "line": 35,
+    "record_key": "Oma ~ Capsize"
+  },
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ]
+}

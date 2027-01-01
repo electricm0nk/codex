@@ -1,0 +1,64 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T18:02:03Z",
+  "data": {
+    "key": "Shadow Heritage",
+    "name": "Shadow Heritage",
+    "description": "You have a creature of Shadow in your distant ancestry. The exact nature of that shadowblood is immaterial (though it may be a source of adventure), as the overpowering human genetic tide has reduced its special abilities to a few salient features",
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "FEAT"
+      },
+      {
+        "key": "TYPE",
+        "value": "Initial"
+      },
+      {
+        "key": "PREPCLEVEL",
+        "value": "MAX=1"
+      },
+      {
+        "key": "DESC",
+        "value": "You have a creature of Shadow in your distant ancestry. The exact nature of that shadowblood is immaterial (though it may be a source of adventure), as the overpowering human genetic tide has reduced its special abilities to a few salient features"
+      },
+      {
+        "key": "MULT",
+        "value": "YES"
+      },
+      {
+        "key": "CHOOSE",
+        "value": "NUMCHOICES=1|STRING|Fortitude|Reflex|Will"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|%LIST|1"
+      },
+      {
+        "key": "VISION",
+        "value": "Low-Light Vision"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "ArcanaOccupationsandFeats"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "modern/wizards_of_the_coast/msrd/arcana/basics/arcanabasics_feats.lst",
+    "sha256": "e0219a55752497a559811f96e45a44a60eaf66089135dbbfec304b7523232490",
+    "line": 63,
+    "record_key": "Shadow Heritage"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

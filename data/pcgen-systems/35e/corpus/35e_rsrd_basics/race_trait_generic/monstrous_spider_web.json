@@ -1,0 +1,66 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:42:35Z",
+  "data": {
+    "key": "Monstrous Spider ~ Web",
+    "name": "Web",
+    "description": "8/day maximum range 50' (Escape DC %1 Break DC %2 Web Hp %3)",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Monstrous Spider ~ Web"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Monstrous SpiderRaceTrait.SpecialQuality.Extraordinary"
+      },
+      {
+        "key": "VISIBLE",
+        "value": "YES"
+      },
+      {
+        "key": "DEFINE",
+        "value": "MonstrousSpiderWebEscapeDC|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "MonstrousSpiderWebBreakDC|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "MonstrousSpiderWebHp|0"
+      },
+      {
+        "key": "DESC",
+        "value": "8/day maximum range 50' (Escape DC %1 Break DC %2 Web Hp %3)|MonstrousSpiderWebEscapeDC|MonstrousSpiderWebBreakDC|MonstrousSpiderWebHp"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|MonstrousSpiderWebEscapeDC|10+CON"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|MonstrousSpiderWebBreakDC|10+CON"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/wizards_of_the_coast/rsrd/basics/rsrd_abilities_race.lst",
+    "sha256": "7de9eb26fecc48989a24b8ae1815a34795fa4bdd638078a45da02a3f654a8023",
+    "line": 2702,
+    "record_key": "Monstrous Spider ~ Web"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

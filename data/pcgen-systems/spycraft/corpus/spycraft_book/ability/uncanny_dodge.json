@@ -1,0 +1,60 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-26T20:03:45Z",
+  "data": {
+    "key": "Uncanny Dodge",
+    "name": "Uncanny Dodge",
+    "description": "Uncanny Dodge (Dex bonus to Defense)",
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "SpecialQuality.Special"
+      },
+      {
+        "key": "DEFINE",
+        "value": "UncannyDodge|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "UncannyTraps|0"
+      },
+      {
+        "key": "DESC",
+        "value": "Uncanny Dodge (Dex bonus to Defense)|PREVAREQ:UncannyDodge,1"
+      },
+      {
+        "key": "DESC",
+        "value": "Uncanny Dodge (can't be flanked)|PREVAREQ:UncannyDodge,2"
+      },
+      {
+        "key": "DESC",
+        "value": "Uncanny Dodge (can't be flanked, +%1 against traps)|UncannyTraps|PREVARGTEQ:UncannyDodge,3"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|UncannyTraps|max((UncannyDodge-2),0)"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "spycraft/crafty_games/spycraft/spycraft/spycraft_abilities.lst",
+    "sha256": "f9ccea73b63fa9f9ea8f0fd1e05d004d59ca191810dd3ea00f42dfa743a961ea",
+    "line": 301,
+    "record_key": "Uncanny Dodge"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

@@ -1,0 +1,48 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-14T11:56:35Z",
+  "data": {
+    "key": "Technomancer ~ Study Technology",
+    "name": "Study Technology",
+    "class": "Technomancer",
+    "description": "At 3rd level, a technomancer can study a robot, technological object, or technological trap within 30 feet as a move action and attempt a Knowledge (engineering) check to identify it. Ifhe succeeds, he gains a competence bonus equal to 1/2 his level on attack rolls, combat maneuver checks, saving throws, and skill checks involving the studied creature, object, or trap, as well as a dodge bonus of the same amount against attacks from the subject of his study. This bonus lasts a number of rounds equal to his Intelligence modifier (minimum 1). If he studies a new subject, he loses his bonus against the previous subject.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Technomancer ~ Study Technology"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Technomancer Class Feature.SpecialQuality.Extraordinary"
+      },
+      {
+        "key": "DESC",
+        "value": "At 3rd level, a technomancer can study a robot, technological object, or technological trap within 30 feet as a move action and attempt a Knowledge (engineering) check to identify it. Ifhe succeeds, he gains a competence bonus equal to 1/2 his level on attack rolls, combat maneuver checks, saving throws, and skill checks involving the studied creature, object, or trap, as well as a dodge bonus of the same amount against attacks from the subject of his study. This bonus lasts a number of rounds equal to his Intelligence modifier (minimum 1). If he studies a new subject, he loses his bonus against the previous subject."
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.15"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/campaign_setting/technology_guide/tg_abilities_class.lst",
+    "sha256": "414daeeeee839581a275cc8a1a3a68e0f2230dfc3a7bcc1273bba1f97ba844a2",
+    "line": 73,
+    "record_key": "Technomancer ~ Study Technology"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

@@ -1,0 +1,198 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:43:29Z",
+  "data": {
+    "member_types": [
+      "EpicBarbarian",
+      "EpicRanger",
+      "EpicAssassin",
+      "AgentRetriever"
+    ],
+    "key": "Legendary Tracker",
+    "name": "Legendary Tracker",
+    "description": "You can track creatures across water, under-water, or through the air.",
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "FEAT"
+      },
+      {
+        "key": "TYPE",
+        "value": "Epic"
+      },
+      {
+        "key": "PREABILITY",
+        "value": "1,CATEGORY=FEAT,Track"
+      },
+      {
+        "key": "PRELEVEL",
+        "value": "MIN=21"
+      },
+      {
+        "key": "PRESKILL",
+        "value": "2,Knowledge (Nature)=30,Survival=30"
+      },
+      {
+        "key": "PRESTAT",
+        "value": "1,WIS=25"
+      },
+      {
+        "key": "DESC",
+        "value": "You can track creatures across water, under-water, or through the air."
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "EpicFeats"
+      }
+    ],
+    "mods": [
+      {
+        "path": "35e/wizards_of_the_coast/rsrd/epic/rsrd_feats_epic.lst",
+        "line": 242,
+        "raw_tokens": [
+          {
+            "key": "TYPE",
+            "value": "EpicBarbarian"
+          }
+        ]
+      },
+      {
+        "path": "35e/wizards_of_the_coast/rsrd/epic/rsrd_feats_epic.lst",
+        "line": 455,
+        "raw_tokens": [
+          {
+            "key": "TYPE",
+            "value": "EpicRanger"
+          }
+        ]
+      },
+      {
+        "path": "35e/wizards_of_the_coast/rsrd/epic/rsrd_feats_epic.lst",
+        "line": 589,
+        "raw_tokens": [
+          {
+            "key": "TYPE",
+            "value": "EpicAssassin"
+          }
+        ]
+      },
+      {
+        "path": "35e/wizards_of_the_coast/rsrd/epic/rsrd_feats_epic.lst",
+        "line": 832,
+        "raw_tokens": [
+          {
+            "key": "TYPE",
+            "value": "AgentRetriever"
+          }
+        ]
+      },
+      {
+        "path": "35e/wizards_of_the_coast/rsrd/epic/rsrd_feats_epic_mods.lst",
+        "line": 24,
+        "raw_tokens": [
+          {
+            "key": "TYPE",
+            "value": "EpicBarbarian"
+          }
+        ]
+      },
+      {
+        "path": "35e/wizards_of_the_coast/rsrd/epic/rsrd_feats_epic_mods.lst",
+        "line": 237,
+        "raw_tokens": [
+          {
+            "key": "TYPE",
+            "value": "EpicRanger"
+          }
+        ]
+      },
+      {
+        "path": "35e/wizards_of_the_coast/rsrd/epic/rsrd_feats_epic_mods.lst",
+        "line": 371,
+        "raw_tokens": [
+          {
+            "key": "TYPE",
+            "value": "EpicAssassin"
+          }
+        ]
+      },
+      {
+        "path": "35e/wizards_of_the_coast/rsrd/epic/rsrd_feats_epic_mods.lst",
+        "line": 614,
+        "raw_tokens": [
+          {
+            "key": "TYPE",
+            "value": "AgentRetriever"
+          }
+        ]
+      }
+    ],
+    "effective_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "FEAT"
+      },
+      {
+        "key": "TYPE",
+        "value": "Epic"
+      },
+      {
+        "key": "PREABILITY",
+        "value": "1,CATEGORY=FEAT,Track"
+      },
+      {
+        "key": "PRELEVEL",
+        "value": "MIN=21"
+      },
+      {
+        "key": "PRESKILL",
+        "value": "2,Knowledge (Nature)=30,Survival=30"
+      },
+      {
+        "key": "PRESTAT",
+        "value": "1,WIS=25"
+      },
+      {
+        "key": "DESC",
+        "value": "You can track creatures across water, under-water, or through the air."
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "EpicFeats"
+      },
+      {
+        "key": "TYPE",
+        "value": "EpicBarbarian"
+      },
+      {
+        "key": "TYPE",
+        "value": "EpicRanger"
+      },
+      {
+        "key": "TYPE",
+        "value": "EpicAssassin"
+      },
+      {
+        "key": "TYPE",
+        "value": "AgentRetriever"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/wizards_of_the_coast/rsrd/epic/rsrd_feats_epic.lst",
+    "sha256": "5febdae919faab2195fc419745764a599f15655c1a89c5d702450e6adb28fab7",
+    "line": 107,
+    "record_key": "Legendary Tracker"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

@@ -1,0 +1,60 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T18:02:03Z",
+  "data": {
+    "key": "Cirque Acrobate",
+    "name": "Cirque Acrobate",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "FEAT"
+      },
+      {
+        "key": "TYPE",
+        "value": "General"
+      },
+      {
+        "key": "PREABILITY",
+        "value": "2,CATEGORY=FEAT,Acrobatic,Cirque Controleur"
+      },
+      {
+        "key": "PRESKILL",
+        "value": "2,Balance=6,Tumble=9"
+      },
+      {
+        "key": "PRESTAT",
+        "value": "1,DEX=16"
+      },
+      {
+        "key": "PRETEMPLATE",
+        "value": "1,Member of Cirque des Moitie"
+      },
+      {
+        "key": "BONUS",
+        "value": "SKILL|Disguise,Perform (Dance),Sleight of Hand|2|TYPE=Competence"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "ArcanaOrganizations"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "modern/wizards_of_the_coast/msrd/arcana/basics/arcanabasics_feats.lst",
+    "sha256": "e0219a55752497a559811f96e45a44a60eaf66089135dbbfec304b7523232490",
+    "line": 11,
+    "record_key": "Cirque Acrobate"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

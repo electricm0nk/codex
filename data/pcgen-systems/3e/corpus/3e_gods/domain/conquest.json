@@ -1,0 +1,40 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-26T22:39:05Z",
+  "data": {
+    "key": "Conquest",
+    "name": "Conquest",
+    "raw_tokens": [
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.64"
+      },
+      {
+        "key": "DESC",
+        "value": "You may cast Conquest domain spells on any intelligent being, bypassing normal immunities. This includes powerful undead, magic items, and the like."
+      },
+      {
+        "key": "SPELLLEVEL",
+        "value": "DOMAIN|Conquest=1|Command|Conquest=2|Enthrall|Conquest=3|Suggestion|Conquest=4|Lesser Geas|Conquest=5|Greater Command|Conquest=6|Geas/Quest|Conquest=7|Dictum|Conquest=8|Symbol|Conquest=9|Dominion"
+      }
+    ],
+    "description": "You may cast Conquest domain spells on any intelligent being, bypassing normal immunities. This includes powerful undead, magic items, and the like."
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/alderac_entertainment_group/gods/aeg_gods_domains.lst",
+    "sha256": "77d232cf27b7f554100ee088905d49fee7b27cebfd3d55afc16b29c07605788f",
+    "line": 15,
+    "record_key": "Conquest"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:simple_filename_kind_ingest"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

@@ -1,0 +1,28 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T02:23:27Z",
+  "data": {
+    "key": "Frost Mammoth",
+    "school": "Conjuration",
+    "level": 6,
+    "description": "A blast of snow suddenly fills an area with a space of 15 feet-this snow immediately forms the shape of a woolly mammoth that seems to be made of snow, with tusks of solid ice. The mammoth has statistics identical to those of a mastodon, save that it also has the cold subtype. The frost mammoth obeys your telepathic commands. It is treated as if combat trained."
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/people_of_the_north/potn_spells.lst",
+    "sha256": "da2bfc340b70f67ebaf7aa32abe99182d2fa79563d12b2beba22fe5fbdfbba7f",
+    "line": 13,
+    "record_key": "Frost Mammoth"
+  },
+  "wiring_class": "computed",
+  "wiring_class_signals": [
+    "computed:pre_guard",
+    "derived:prose_expr",
+    "derived:range_keyword"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

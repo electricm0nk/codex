@@ -1,0 +1,68 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:54:57Z",
+  "data": {
+    "key": "Harrowing Mind",
+    "name": "Harrowing Mind",
+    "description": "Your will is particularly strong and can have a damaging effect on the minds of others when you cast your enchantment on them.",
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "FEAT"
+      },
+      {
+        "key": "TYPE",
+        "value": "Enchantment"
+      },
+      {
+        "key": "PREABILITY",
+        "value": "1,CATEGORY=FEAT,Iron Will,Spell Penetration"
+      },
+      {
+        "key": "PRESPELL",
+        "value": "1,Feeblemind"
+      },
+      {
+        "key": "DESC",
+        "value": "Your will is particularly strong and can have a damaging effect on the minds of others when you cast your enchantment on them."
+      },
+      {
+        "key": "STACK",
+        "value": "NO"
+      },
+      {
+        "key": "MULT",
+        "value": "YES"
+      },
+      {
+        "key": "CHOOSE",
+        "value": "STRING|+1|+2|+3"
+      },
+      {
+        "key": "COST",
+        "value": "1"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.44"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/mongoose_publishing/encyclopaedia_arcane/enchantment/enchantment_feats.lst",
+    "sha256": "425d88c6879632521c1fe9b413cba034406586ba24b5c4e024f1350f9b649fec",
+    "line": 11,
+    "record_key": "Harrowing Mind"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

@@ -1,0 +1,60 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:22:14Z",
+  "data": {
+    "key": "Way of Omnipresence ~ Seal of Silence",
+    "name": "Way of Omnipresence / Seal of Silence",
+    "description": "(+6 CP, requires Multitasking). This impressive ability allows you to enforce silence on a location, topic, or person, so that none within your realm may speak on that subject and divinations fail. While expensive, it effectively controls public discourse by denying opponents the ability to communicate ideas. 2 DP per month wards an area the size of a city block, which also protects it from scrying or sensing magic. 3 DP per month wards a group of people up to 100 members from such scrying and prevents anyone from talking about the group. You may specify whether the group members may talk about it. For 1 Godfire point, you may enforce silence on an entire idea or topic. This lasts for 6 months in all cases.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Way of Omnipresence ~ Seal of Silence"
+      },
+      {
+        "key": "SORTKEY",
+        "value": "Dominion_2c"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Paths.Dominion.WayOfOmnipresence"
+      },
+      {
+        "key": "PREABILITY",
+        "value": "1,CATEGORY=Special Ability,Way of Omnipresence ~ Multitasking"
+      },
+      {
+        "key": "DESC",
+        "value": "(+6 CP, requires Multitasking). This impressive ability allows you to enforce silence on a location, topic, or person, so that none within your realm may speak on that subject and divinations fail. While expensive, it effectively controls public discourse by denying opponents the ability to communicate ideas. 2 DP per month wards an area the size of a city block, which also protects it from scrying or sensing magic. 3 DP per month wards a group of people up to 100 members from such scrying and prevents anyone from talking about the group. You may specify whether the group members may talk about it. For 1 Godfire point, you may enforce silence on an entire idea or topic. This lasts for 6 months in all cases."
+      },
+      {
+        "key": "COST",
+        "value": "6"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.73"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/distant_horizons_games/eclipse_d20_classless/eclipse_abilities_paths.lst",
+    "sha256": "3f67f3883b6c75ba41ab60f4619ac522fd536197d3783e68a97c1a082beb50d5",
+    "line": 215,
+    "record_key": "Way of Omnipresence ~ Seal of Silence"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

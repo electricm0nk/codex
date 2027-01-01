@@ -1,0 +1,48 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:42:39Z",
+  "data": {
+    "key": "Bestow Curse Option1",
+    "name": "Bestow Curse (-4 penalty on attack rolls, saves, skill checks)",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "SORTKEY",
+        "value": "Bestow Curse1"
+      },
+      {
+        "key": "KEY",
+        "value": "Bestow Curse Option1"
+      },
+      {
+        "key": "TEMPBONUS",
+        "value": "ANYPC|SAVE|ALL|-4|TYPE=Temporary"
+      },
+      {
+        "key": "TEMPBONUS",
+        "value": "ANYPC|COMBAT|TOHIT|-4|TYPE=Temporary"
+      },
+      {
+        "key": "TEMPBONUS",
+        "value": "ANYPC|SKILL|TYPE.Standard|-4|TYPE=Temporary"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/wizards_of_the_coast/rsrd/basics/rsrd_spells.lst",
+    "sha256": "3abaea061bdf4de70b8b2bfc4b6578f1ac5e34cc32d4abe31a891d87a0cd7b4e",
+    "line": 648,
+    "record_key": "Bestow Curse Option1"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

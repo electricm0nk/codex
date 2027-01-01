@@ -1,0 +1,52 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:52:07Z",
+  "data": {
+    "key": "Heightened Senses",
+    "name": "Heightened Senses",
+    "description": "Provides the wearer with a +10 circumstance bonus to Listen and Spot checks, as well as darkvision 60 feet",
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "SpecialQuality.Extraordinary"
+      },
+      {
+        "key": "VISIBLE",
+        "value": "YES"
+      },
+      {
+        "key": "DESC",
+        "value": "Provides the wearer with a +10 circumstance bonus to Listen and Spot checks, as well as darkvision 60 feet"
+      },
+      {
+        "key": "TEMPBONUS",
+        "value": "ANYPC|SKILL|Listen,Spot|10"
+      },
+      {
+        "key": "TEMPBONUS",
+        "value": "ANYPC|VISION|Darkvision|60"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/dragonwing_games/bastion_press/arms_and_armor/arms_ability_race.lst",
+    "sha256": "0264974e9be7109cb6e1c4b26296626cc8be448c98e7b47e1aeba6c0b8dd3bbd",
+    "line": 15,
+    "record_key": "Heightened Senses"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

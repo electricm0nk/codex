@@ -1,0 +1,48 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-23T09:30:20Z",
+  "data": {
+    "key": "Celestial Boon ~ Damerrich ~ Severe Strike",
+    "name": "Severe Strike",
+    "description": "If you have performed your daily obedience, you ignore the first 5 points of creatures's damage reduction when making melee weapon attacks, regardless of the type and composition of your weapon. For example, a creature with DR 10/silver would be treated as having DR 5/silver against your attacks.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Celestial Boon ~ Damerrich ~ Severe Strike"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Faith Based Boon.SpecialQuality.Supernatural"
+      },
+      {
+        "key": "DESC",
+        "value": "If you have performed your daily obedience, you ignore the first 5 points of creatures's damage reduction when making melee weapon attacks, regardless of the type and composition of your weapon. For example, a creature with DR 10/silver would be treated as having DR 5/silver against your attacks."
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.11"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/campaign_setting/chronicle_of_the_righteous/cotr_abilities_faith.lst",
+    "sha256": "f967b6a5176362a17b09f65462059957cc4dacd80c7abe188bfaf644f50b7d0d",
+    "line": 85,
+    "record_key": "Celestial Boon ~ Damerrich ~ Severe Strike"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

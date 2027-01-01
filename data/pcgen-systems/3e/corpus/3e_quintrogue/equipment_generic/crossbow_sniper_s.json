@@ -1,0 +1,72 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:54:33Z",
+  "data": {
+    "key": "Crossbow (Sniper's)",
+    "name": "Crossbow (Sniper's)",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "PROFICIENCY",
+        "value": "WEAPON|Crossbow (Light)"
+      },
+      {
+        "key": "TYPE",
+        "value": "Weapon.Exotic.Ranged.Piercing.Metal.Container"
+      },
+      {
+        "key": "CONTAINS",
+        "value": "UNLIM|Bolt=1"
+      },
+      {
+        "key": "COST",
+        "value": "250"
+      },
+      {
+        "key": "WT",
+        "value": "7"
+      },
+      {
+        "key": "CRITRANGE",
+        "value": "2"
+      },
+      {
+        "key": "DAMAGE",
+        "value": "1d8"
+      },
+      {
+        "key": "RANGE",
+        "value": "80"
+      },
+      {
+        "key": "SIZE",
+        "value": "M"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.53"
+      },
+      {
+        "key": "SPROP",
+        "value": "Proficient user can sneak attack at 120'. (See text)"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/mongoose_publishing/collectors_series/quintessential_rogue/quintrogueequipweapranged.lst",
+    "sha256": "793523efa2c3efa1e8aea9ca8c5a1c3cc746cff2d9b6749cd34332b5b0253cd9",
+    "line": 5,
+    "record_key": "Crossbow (Sniper's)"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

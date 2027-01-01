@@ -1,0 +1,76 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T06:47:31Z",
+  "data": {
+    "key": "Paladin Archetype ~ Combat Healer Squire",
+    "name": "Combat Healer Squire",
+    "class": "Paladin Archetype",
+    "description": "Always ready with bandages and potions, the combat healer squire keeps her knight on his feet against all odds, and always has just the right remedy on hand.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Paladin Archetype ~ Combat Healer Squire"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Archetype"
+      },
+      {
+        "key": "TYPE",
+        "value": "Archetype.PaladinArchetype.PaladinDetectEvil.PaladinDivineGrace.PaladinDivineHealth"
+      },
+      {
+        "key": "PRECLASS",
+        "value": "1,Paladin=1"
+      },
+      {
+        "key": "PREMULT",
+        "value": "1,[PREABILITY:1,CATEGORY=Archetype,Paladin Archetype ~ Combat Healer Squire],[!PREABILITY:1,CATEGORY=Archetype,TYPE.PaladinDetectEvil,TYPE.PaladinDivineGrace,TYPE.PaladinDivineHealth]"
+      },
+      {
+        "key": "DESC",
+        "value": "Always ready with bandages and potions, the combat healer squire keeps her knight on his feet against all odds, and always has just the right remedy on hand."
+      },
+      {
+        "key": "ABILITY",
+        "value": "Paladin Class Feature|AUTOMATIC|Combat Healer Squire ~ Careful Healer|PRECLASS:1,Paladin=1"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Paladin Class Feature|AUTOMATIC|Combat Healer Squire ~ Dress Wounds|PRECLASS:1,Paladin=2"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Paladin Class Feature|AUTOMATIC|Combat Healer Squire ~ Swift Healer|PRECLASS:1,Paladin=3"
+      },
+      {
+        "key": "COST",
+        "value": "0"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.20"
+      },
+      {
+        "key": "ASPECT",
+        "value": "Archetype Base Class|Paladin"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/knights_of_the_inner_sea/kotis_abilities_class.lst",
+    "sha256": "2850b88ac63d14f9de097e498ea8fa2566cb615cf867a5a4bd568ff9a01f7b03",
+    "line": 38,
+    "record_key": "Paladin Archetype ~ Combat Healer Squire"
+  },
+  "wiring_class": "computed",
+  "wiring_class_signals": [
+    "computed:pre_guard"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

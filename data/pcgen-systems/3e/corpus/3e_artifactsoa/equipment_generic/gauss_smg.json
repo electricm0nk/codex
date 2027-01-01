@@ -1,0 +1,76 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:56:26Z",
+  "data": {
+    "key": "Gauss SMG",
+    "name": "Gauss SMG",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "PROFICIENCY",
+        "value": "WEAPON|Gauss SMG"
+      },
+      {
+        "key": "TYPE",
+        "value": "Weapon.Exotic.Ranged.Mass.Piercing.Container.Metal"
+      },
+      {
+        "key": "CONTAINS",
+        "value": "UNLIM"
+      },
+      {
+        "key": "COST",
+        "value": "32900"
+      },
+      {
+        "key": "WT",
+        "value": "4"
+      },
+      {
+        "key": "CRITMULT",
+        "value": "x2"
+      },
+      {
+        "key": "CRITRANGE",
+        "value": "1"
+      },
+      {
+        "key": "DAMAGE",
+        "value": "1d6"
+      },
+      {
+        "key": "RANGE",
+        "value": "100"
+      },
+      {
+        "key": "SIZE",
+        "value": "S"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "pp.77,78"
+      },
+      {
+        "key": "SPROP",
+        "value": "Rounds=10, Power=Clip|Beltpack|Backpack, Rate=Automatic, Reload="
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/rpg_objects/darwins_world/artifacts/artifactsoaequipweapranged.lst",
+    "sha256": "9ec5824aaacaa89348eebee4c02620ffce685069f09c8f56f3e41140ddabf4f8",
+    "line": 49,
+    "record_key": "Gauss SMG"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

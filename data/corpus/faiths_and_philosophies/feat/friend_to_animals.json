@@ -1,0 +1,32 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T03:04:07Z",
+  "data": {
+    "key": "Friend to Animals",
+    "category": "General",
+    "name": "Friend to Animals",
+    "description": "You show great respect for all living things, and they sense and return the gesture. As a standard action you can require all animals within 30 feet to make a Will saving throw (DC ). Animals who fail the save cannot attack you unless you attack them or one of their allies first.",
+    "prerequisites": [
+      "PREABILITY:1,CATEGORY=FEAT,Nature Soul",
+      "PRESKILL:1,Handle Animal=3",
+      "PRETEXT:Nature Soul, Handle Animal 3 ranks."
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/faiths_and_philosophies/fap_feats.lst",
+    "sha256": "b961fea1c827f2c38ab1b1820b746b0d8f54d1676503e9d0f11e812c1fde1a4c",
+    "line": 22,
+    "record_key": "Friend to Animals"
+  },
+  "wiring_class": "derived",
+  "wiring_class_signals": [
+    "derived:prose_expr",
+    "derived:prose_formula_segment",
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

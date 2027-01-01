@@ -5,7 +5,7 @@
     "cost_gp": 12.5,
     "description": "Detects poison in one creature or object.",
     "key": "Scroll of Detect Poison (Divine)",
-    "name": "Scroll",
+    "name": "Scroll of Detect Poison (Divine)",
     "raw_bonus_chains": [],
     "raw_tokens": [
       {

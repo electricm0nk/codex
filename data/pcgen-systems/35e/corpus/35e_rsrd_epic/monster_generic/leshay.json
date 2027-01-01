@@ -1,0 +1,148 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:43:29Z",
+  "data": {
+    "key": "Leshay",
+    "name": "Leshay",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "STARTFEATS",
+        "value": "1"
+      },
+      {
+        "key": "SIZE",
+        "value": "M"
+      },
+      {
+        "key": "MOVE",
+        "value": "Walk,40"
+      },
+      {
+        "key": "FACE",
+        "value": "5"
+      },
+      {
+        "key": "REACH",
+        "value": "5"
+      },
+      {
+        "key": "BONUS",
+        "value": "COMBAT|AC|5|TYPE=NaturalArmor"
+      },
+      {
+        "key": "BONUS",
+        "value": "COMBAT|AC|20|TYPE=Insight"
+      },
+      {
+        "key": "BONUS",
+        "value": "SKILL|Listen,Search,Spot|2|TYPE=Racial"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|STR|10"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|DEX|34"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|CON|26"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|INT|22"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|WIS|12"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|CHA|36"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|HasLowLightVision|1"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|FastHealing|10"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|HasLowLightVision|1|TYPE=Base"
+      },
+      {
+        "key": "MONCSKILL",
+        "value": "Bluff|Concentration|Diplomacy|Disguise|Escape Artist|Gather Information|Hide|Intimidate|Jump|Knowledge (Local)|Knowledge (Nature)|Listen|Move Silently|Search|Speak Language|Spot"
+      },
+      {
+        "key": "AUTO",
+        "value": "WEAPONPROF|Sword (Bastard)|Leshay Weapon|TYPE=Simple"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Fast Healing|Gaze|Immunity To Disease|Immunity To Poison|Leshay Weapons|Superior Two-Weapon Fighting"
+      },
+      {
+        "key": "LEGS",
+        "value": "2"
+      },
+      {
+        "key": "SR",
+        "value": "42"
+      },
+      {
+        "key": "DR",
+        "value": "15/Epic and Cold Iron"
+      },
+      {
+        "key": "MONSTERCLASS",
+        "value": "Fey:50"
+      },
+      {
+        "key": "RACETYPE",
+        "value": "Fey"
+      },
+      {
+        "key": "TYPE",
+        "value": "Fey"
+      },
+      {
+        "key": "TEMPLATE",
+        "value": "Fey"
+      },
+      {
+        "key": "CR",
+        "value": "28"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": " EpicMonsters(G-W)"
+      },
+      {
+        "key": "SPELLS",
+        "value": "Innate|TIMES=ATWILL|CASTERLEVEL=28|Alter Self,12+CHA|Detect Thoughts,12+CHA|Dispel Magic (Greater),16+CHA|Displacement,13+CHA|Freedom,19+CHA|Heal,16+CHA|Invisibility (Greater),14+CHA|Knock,12+CHA|Speak with Plants,13+CHA|Spell Turning,17+CHA|Teleport (Greater),17+CHA|Water Breathing,13+CHA"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/wizards_of_the_coast/rsrd/epic/rsrd_races_epic.lst",
+    "sha256": "a190592b33d3a882cecb9ad3c78924a5a67f628fdd8dd13198144717b5d0dd3c",
+    "line": 75,
+    "record_key": "Leshay"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

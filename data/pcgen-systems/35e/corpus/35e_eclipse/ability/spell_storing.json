@@ -1,0 +1,60 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:22:14Z",
+  "data": {
+    "key": "Spell Storing ~ Eclipse",
+    "name": "Spell Storing",
+    "description": "(6 CP). You may store one-use spells activated by spell completion in some type of inanimate object chosen when this ability is gained. Common types include powders, scrolls, gems, bones, wands, staves, and knots. Doing so costs (Spell Level x Caster Level) x (12.5 GP and 1 XP) plus any special costs of the spell in question. L0 Spells count as level '=' for this calculation. The minimum Caster Level is whatever allows the user to cast the spell. On the market, such items have a base sale price equal to the base cost plus 5 GP per XP invested plus any special costs of the spell. Classically, scrolls are the most common form in which spells are stored. Especially awkward and bulkymedia reduce the cost by one-third. Immobile media, such as stone circles, reduce the base cost by one-half - although few characters specialize in such media to start with. Upgrades cost +3 CP each and must be taken in sequence. Sadly many of them make spells more expensive to store. Unlike most multipliers, cost multipliers for spell storing upgrades are directly cumulative. Using a x2 and a x5 multiplier on a single item results in 10x the base cost, not 6x. Similarly, if more than one upgrade that limits the level of spell which can be stored is applied, the most restrictive limit takes precedence. Characters may freely mix and match all their upgrades.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Spell Storing ~ Eclipse"
+      },
+      {
+        "key": "SORTKEY",
+        "value": "Spell Storing_1a"
+      },
+      {
+        "key": "OUTPUTNAME",
+        "value": "Spell Storing"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Paths.EclipseAbilityOutput.SpellStoring.ItemCreation"
+      },
+      {
+        "key": "DESC",
+        "value": "(6 CP). You may store one-use spells activated by spell completion in some type of inanimate object chosen when this ability is gained. Common types include powders, scrolls, gems, bones, wands, staves, and knots. Doing so costs (Spell Level x Caster Level) x (12.5 GP and 1 XP) plus any special costs of the spell in question. L0 Spells count as level '=' for this calculation. The minimum Caster Level is whatever allows the user to cast the spell. On the market, such items have a base sale price equal to the base cost plus 5 GP per XP invested plus any special costs of the spell. Classically, scrolls are the most common form in which spells are stored. Especially awkward and bulkymedia reduce the cost by one-third. Immobile media, such as stone circles, reduce the base cost by one-half - although few characters specialize in such media to start with. Upgrades cost +3 CP each and must be taken in sequence. Sadly many of them make spells more expensive to store. Unlike most multipliers, cost multipliers for spell storing upgrades are directly cumulative. Using a x2 and a x5 multiplier on a single item results in 10x the base cost, not 6x. Similarly, if more than one upgrade that limits the level of spell which can be stored is applied, the most restrictive limit takes precedence. Characters may freely mix and match all their upgrades."
+      },
+      {
+        "key": "COST",
+        "value": "6"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.98"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/distant_horizons_games/eclipse_d20_classless/eclipse_abilities_paths.lst",
+    "sha256": "3f67f3883b6c75ba41ab60f4619ac522fd536197d3783e68a97c1a082beb50d5",
+    "line": 510,
+    "record_key": "Spell Storing ~ Eclipse"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

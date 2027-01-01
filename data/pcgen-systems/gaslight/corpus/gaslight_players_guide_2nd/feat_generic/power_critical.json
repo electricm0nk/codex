@@ -1,0 +1,110 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T18:11:24Z",
+  "data": {
+    "key": "Power Critical",
+    "name": "Power Critical",
+    "description": "You may threaten a critical hit if you succeed in hitting an opponent",
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "FEAT"
+      },
+      {
+        "key": "TYPE",
+        "value": "General"
+      },
+      {
+        "key": "PRETOTALAB",
+        "value": "10"
+      },
+      {
+        "key": "SAB",
+        "value": "Power Critical (%CHOICE)(SU)"
+      },
+      {
+        "key": "DESC",
+        "value": "You may threaten a critical hit if you succeed in hitting an opponent"
+      },
+      {
+        "key": "STACK",
+        "value": "NO"
+      },
+      {
+        "key": "MULT",
+        "value": "YES"
+      },
+      {
+        "key": "CHOOSE",
+        "value": "WEAPONPROFICIENCY|PC"
+      }
+    ],
+    "mods": [
+      {
+        "path": "gaslight/battlefield_press/gaslight/gaslight_players_guide_2nd/gaslight_feats_mods.lst",
+        "line": 161,
+        "raw_tokens": [
+          {
+            "key": "SOURCEPAGE",
+            "value": "p.183"
+          }
+        ]
+      }
+    ],
+    "effective_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "FEAT"
+      },
+      {
+        "key": "TYPE",
+        "value": "General"
+      },
+      {
+        "key": "PRETOTALAB",
+        "value": "10"
+      },
+      {
+        "key": "SAB",
+        "value": "Power Critical (%CHOICE)(SU)"
+      },
+      {
+        "key": "DESC",
+        "value": "You may threaten a critical hit if you succeed in hitting an opponent"
+      },
+      {
+        "key": "STACK",
+        "value": "NO"
+      },
+      {
+        "key": "MULT",
+        "value": "YES"
+      },
+      {
+        "key": "CHOOSE",
+        "value": "WEAPONPROFICIENCY|PC"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.183"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "gaslight/battlefield_press/gaslight/gaslight_players_guide_2nd/gaslight_feats.lst",
+    "sha256": "9345f80152d109e6bd503baabf732ade0601fc26d53d52cb90e5ed6771a9d375",
+    "line": 198,
+    "record_key": "Power Critical"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

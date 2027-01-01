@@ -1,0 +1,156 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:42:38Z",
+  "data": {
+    "key": "Druid ~ Wild Shape",
+    "name": "Wild Shape",
+    "description": "At 5th level, a druid gains the ability to turn herself into any Small or Medium animal and back again once per day. Her options for new forms include all creatures with the animal type. This ability functions like the polymorph spell, except as noted here. The effect lasts for 1 hour per druid level, or until she changes back. Changing form (to animal or back) is a standard action and doesn't provoke an attack of opportunity. The form chosen must be that of an animal the druid is familiar with.  A druid loses her ability to speak while in animal form because she is limited to the sounds that a normal, untrained animal can make, but she can communicate normally with other animals of the same general grouping as her new form. (The normal sound a wild parrot makes is a squawk, so changing to this form does not permit speech.) A druid can use this ability more times per day at 6th, 7th, 10th, 14th, and 18th level, as noted on Table: The Druid. In addition, she gains the ability to take the shape of a Large animal at 8th level, a Tiny animal at 11th level, and a Huge animal at 15th level. The new form's Hit Dice can't exceed the character's druid level. At 12th level, a druid becomes able to use wild shape to change into a plant creature with the same size restrictions as for animal forms. (A druid can't use this ability to take the form of a plant that isn't a creature.) At 16th level, a druid becomes able to use wild shape to change into a Small, Medium, or Large elemental (air, earth, fire, or water) once per day. These elemental forms are in addition to her normal wild shape usage. In addition to the normal effects of wild shape, the druid gains all the elemental's extraordinary, supernatural, and spell-like abilities. She also gains the elemental's feats for as long as she maintains the wild shape, but she retains her own creature type. At 18th level, a druid becomes able to assume elemental form twice per day, and at 20th level she can do so three times per day. At 20th level, a druid may use this wild shape ability to change into a Huge elemental.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Druid ~ Wild Shape"
+      },
+      {
+        "key": "SORTKEY",
+        "value": "Class_Druid"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Supernatural.ClassFeatures.DruidClassFeatures.SpecialQuality"
+      },
+      {
+        "key": "DEFINE",
+        "value": "DruidWildShapeLVL|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "WildShapeTimes|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "WildShapeElementalTimes|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "WildShapeDuration|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "WildShapeProgression|0"
+      },
+      {
+        "key": "DESC",
+        "value": "At 5th level, a druid gains the ability to turn herself into any Small or Medium animal and back again once per day. Her options for new forms include all creatures with the animal type. This ability functions like the polymorph spell, except as noted here. The effect lasts for 1 hour per druid level, or until she changes back. Changing form (to animal or back) is a standard action and doesn't provoke an attack of opportunity. The form chosen must be that of an animal the druid is familiar with.  A druid loses her ability to speak while in animal form because she is limited to the sounds that a normal, untrained animal can make, but she can communicate normally with other animals of the same general grouping as her new form. (The normal sound a wild parrot makes is a squawk, so changing to this form does not permit speech.) A druid can use this ability more times per day at 6th, 7th, 10th, 14th, and 18th level, as noted on Table: The Druid. In addition, she gains the ability to take the shape of a Large animal at 8th level, a Tiny animal at 11th level, and a Huge animal at 15th level. The new form's Hit Dice can't exceed the character's druid level. At 12th level, a druid becomes able to use wild shape to change into a plant creature with the same size restrictions as for animal forms. (A druid can't use this ability to take the form of a plant that isn't a creature.) At 16th level, a druid becomes able to use wild shape to change into a Small, Medium, or Large elemental (air, earth, fire, or water) once per day. These elemental forms are in addition to her normal wild shape usage. In addition to the normal effects of wild shape, the druid gains all the elemental's extraordinary, supernatural, and spell-like abilities. She also gains the elemental's feats for as long as she maintains the wild shape, but she retains her own creature type. At 18th level, a druid becomes able to assume elemental form twice per day, and at 20th level she can do so three times per day. At 20th level, a druid may use this wild shape ability to change into a Huge elemental."
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|WildShapeDuration|DruidWildShapeLVL"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|DruidWildShapeLVL|DruidLVL"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|WildShapeTimes|1|PREVARGTEQ:DruidWildShapeLVL,5"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|WildShapeTimes|1|PREVARGTEQ:DruidWildShapeLVL,6"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|WildShapeTimes|1|PREVARGTEQ:DruidWildShapeLVL,7"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|WildShapeTimes|1|PREVARGTEQ:DruidWildShapeLVL,10"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|WildShapeTimes|1|PREVARGTEQ:DruidWildShapeLVL,14"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|WildShapeTimes|1|PREVARGTEQ:DruidWildShapeLVL,18"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|WildShapeElementalTimes|1|PREVARGTEQ:DruidWildShapeLVL,16"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|WildShapeElementalTimes|1|PREVARGTEQ:DruidWildShapeLVL,18"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|WildShapeElementalTimes|1|PREVARGTEQ:DruidWildShapeLVL,20"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|WildShapeProgression|1|PREVARGTEQ:DruidWildShapeLVL,5"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|WildShapeProgression|1|PREVARGTEQ:DruidWildShapeLVL,8"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|WildShapeProgression|1|PREVARGTEQ:DruidWildShapeLVL,11"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|WildShapeProgression|1|PREVARGTEQ:DruidWildShapeLVL,12"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|WildShapeProgression|1|PREVARGTEQ:DruidWildShapeLVL,15"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|WildShapeProgression|1|PREVARGTEQ:DruidWildShapeLVL,16"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|WildShapeProgression|1|PREVARGTEQ:DruidWildShapeLVL,20"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|WildShapeTimes|(DruidLVL-18)/4|PREVARGTEQ:DruidLVL,22"
+      },
+      {
+        "key": "SOURCELONG",
+        "value": "Revised (v.3.5) System Reference Document"
+      },
+      {
+        "key": "SOURCESHORT",
+        "value": "RSRD"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "classesI"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/wizards_of_the_coast/rsrd/basics/rsrd_abilities_class.lst",
+    "sha256": "ca0bef1fcc6708cfcef9840bf114c26eae5b37fb0d5bf5c81e6b4e1cb7b31677",
+    "line": 205,
+    "record_key": "Druid ~ Wild Shape"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

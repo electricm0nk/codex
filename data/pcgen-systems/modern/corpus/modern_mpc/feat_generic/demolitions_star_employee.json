@@ -1,0 +1,52 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T18:01:32Z",
+  "data": {
+    "key": "Demolitions(Star employee)",
+    "name": "Demolitions(Star employee)",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "FEAT"
+      },
+      {
+        "key": "TYPE",
+        "value": "StarSkill"
+      },
+      {
+        "key": "VISIBLE",
+        "value": "NO"
+      },
+      {
+        "key": "PREABILITY",
+        "value": "1,CATEGORY=Starting Occupation,Occupation (Adventurer),Second Occupation (Adventurer),Occupation (Military),Second Occupation (Military)"
+      },
+      {
+        "key": "!PREABILITY",
+        "value": "1,CATEGORY=Starting Occupation,Demolitions (class skill)"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Starting Occupation|AUTOMATIC|Demolitions(class skill)"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "modern/the_game_mechanics/modern_players_companion/mpc_feats_hidden.lst",
+    "sha256": "d4feb183d90caa26d60de509e3c75426d7e7904083b65c6f55630fec7a7d585d",
+    "line": 307,
+    "record_key": "Demolitions(Star employee)"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

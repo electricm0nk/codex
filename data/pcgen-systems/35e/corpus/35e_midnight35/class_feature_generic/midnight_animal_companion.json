@@ -1,0 +1,80 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-26T22:38:44Z",
+  "data": {
+    "key": "Midnight ~ Animal Companion",
+    "name": "Animal Companion",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Midnight ~ Animal Companion"
+      },
+      {
+        "key": "SORTKEY",
+        "value": "Class_Wildlander"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "AnimalCompanionAbilities"
+      },
+      {
+        "key": "VISIBLE",
+        "value": "YES"
+      },
+      {
+        "key": "!PRERACE",
+        "value": "1,Halfling%"
+      },
+      {
+        "key": "DEFINE",
+        "value": "AnimalCompanionTier1Rank|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "AnimalCompanionTier1Qty|0"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|AnimalCompanionTier1Rank|1"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|AnimalCompanionTier1Qty|1"
+      },
+      {
+        "key": "FOLLOWERS",
+        "value": "Animal Companion (Tier 1)|AnimalCompanionTier1Qty"
+      },
+      {
+        "key": "COMPANIONLIST",
+        "value": "Animal Companion (Tier 1)|Companion ~ Badger,Companion ~ Dire Animal (Dire Rat),Companion ~ Dog,Companion ~ Dog (Riding),Companion ~ Eagle,Companion ~ Hawk,Companion ~ Horse (Heavy),Companion ~ Horse (Light),Companion ~ Owl,Companion ~ Pony,Companion ~ Snake (Viper/Medium),Companion ~ Snake (Viper/Small),Companion ~ Wolf"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "89"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/fantasy_flight_games/midnight_campaign/campaign_setting/midnight_abilities_class.lst",
+    "sha256": "c647c965f5b1a455f5b6677679df56d30ac5d6481eb054406ec24391e2cdac9d",
+    "line": 182,
+    "record_key": "Midnight ~ Animal Companion"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

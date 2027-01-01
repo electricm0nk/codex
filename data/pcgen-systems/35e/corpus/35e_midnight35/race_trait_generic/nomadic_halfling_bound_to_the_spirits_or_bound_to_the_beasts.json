@@ -1,0 +1,58 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-26T22:38:44Z",
+  "data": {
+    "key": "Nomadic Halfling ~ Bound to the Spirits or Bound to the Beasts",
+    "name": "Bound to the Spirits or Bound to the Beasts",
+    "description": "Nomadic halflings may begin play with an adult wogren mount (at one-quarter normal cost).",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Nomadic Halfling ~ Bound to the Spirits or Bound to the Beasts"
+      },
+      {
+        "key": "SORTKEY",
+        "value": "Racial_NomadicHalfling"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "RacialTraits.SpecialQuality.NomadicHalflingRacialAbilities"
+      },
+      {
+        "key": "VISIBLE",
+        "value": "EXPORT"
+      },
+      {
+        "key": "DESC",
+        "value": "Nomadic halflings may begin play with an adult wogren mount (at one-quarter normal cost)."
+      },
+      {
+        "key": "BONUS",
+        "value": "ABILITYPOOL|Nomadic Halfling Bonus Feat|1"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "46"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/fantasy_flight_games/midnight_campaign/campaign_setting/midnight_abilities_racial.lst",
+    "sha256": "cf0da9581433b980a620340c0c7921089030f5e3d2542d45b6c8dd043f05fbf0",
+    "line": 189,
+    "record_key": "Nomadic Halfling ~ Bound to the Spirits or Bound to the Beasts"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

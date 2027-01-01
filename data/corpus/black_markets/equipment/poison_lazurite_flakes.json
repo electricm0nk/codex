@@ -1,0 +1,47 @@
+{
+  "codex_generated_name": false,
+  "completeness": "full",
+  "data": {
+    "category": "General",
+    "cost_gp": 5400.0,
+    "description": "Ingested; Fort DC 18; Onset 10 min; Freq 1 min (8); Effect 1d2 Con dmg, humanoid who dies while poisoned rises as an uncontrolled ghoul at the next midnight; Cure 2 consecutive saves",
+    "key": "Poison (Lazurite Flakes)",
+    "name": "Poison (Lazurite Flakes)",
+    "raw_bonus_chains": [],
+    "raw_tokens": [
+      {
+        "key": "TYPE",
+        "value": "Goods.Poison.Consumable"
+      },
+      {
+        "key": "COST",
+        "value": "5400"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.12"
+      },
+      {
+        "key": "SPROP",
+        "value": "Ingested; Fort DC 18; Onset 10 min; Freq 1 min (8); Effect 1d2 Con dmg, humanoid who dies while poisoned rises as an uncontrolled ghoul at the next midnight; Cure 2 consecutive saves"
+      }
+    ],
+    "weight_lbs": null
+  },
+  "ingested_at": "2026-12-23T16:39:11Z",
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "population": "in_scope",
+  "source": {
+    "kind": "lst_token",
+    "line": 22,
+    "path": "pathfinder/paizo/player_companion/black_markets/bm_equip_general.lst",
+    "record_key": "Poison (Lazurite Flakes)",
+    "sha256": "99d50986c49d581f0d1536ecf60d79d17887026ad84772af1c6e32ca514da3c7"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:literal_magnitudes_only"
+  ]
+}

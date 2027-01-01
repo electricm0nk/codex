@@ -5,7 +5,7 @@
     "cost_gp": 25.0,
     "description": "One subject obeys selected command for 1 round.",
     "key": "Scroll of Command",
-    "name": "Scroll",
+    "name": "Scroll of Command",
     "raw_bonus_chains": [],
     "raw_tokens": [
       {

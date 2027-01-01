@@ -1,0 +1,68 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-16T00:51:41Z",
+  "data": {
+    "key": "Ravener Hunter ~ Life Mystery ~ Spirit Boost",
+    "name": "Spirit Boost",
+    "class": "Inquisitor",
+    "description": "Whenever your healing spells heal a target up to its maximum hit points, any excess points persist for %1 round(s) as temporary hit points (up to a maximum of %2 temporary hit points).|RavenerHunterSpiritBoostDuration|RavenerHunterSpiritBoostHPMax",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Ravener Hunter ~ Life Mystery ~ Spirit Boost"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Inquisitor Class Feature.RavenerHunterRevelation.RavenerHunterLifeRevelation.SpecialQuality.Supernatural"
+      },
+      {
+        "key": "DEFINE",
+        "value": "RavenerHunterSpiritBoostDuration|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "RavenerHunterSpiritBoostHPMax|0"
+      },
+      {
+        "key": "DESC",
+        "value": "Whenever your healing spells heal a target up to its maximum hit points, any excess points persist for %1 round(s) as temporary hit points (up to a maximum of %2 temporary hit points).|RavenerHunterSpiritBoostDuration|RavenerHunterSpiritBoostHPMax"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|RavenerHunterSpiritBoostDuration|InquisitorLVL"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|RavenerHunterSpiritBoostHPMax|InquisitorLVL"
+      },
+      {
+        "key": "TYPE",
+        "value": "PFSLegal"
+      },
+      {
+        "key": "PRETYPE",
+        "value": "1,PFSLegal"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/blood_of_the_beast/botb_abilities_class.lst",
+    "sha256": "d2d24209b4a19a9f3fa7171cd3f015de0fe07c16a9dfeb9ebfa9a54b44707cc6",
+    "line": 480,
+    "record_key": "Ravener Hunter ~ Life Mystery ~ Spirit Boost"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:literal_magnitudes_only"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

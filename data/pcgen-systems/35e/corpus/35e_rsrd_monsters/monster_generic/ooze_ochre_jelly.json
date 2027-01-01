@@ -1,0 +1,120 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:30:12Z",
+  "data": {
+    "key": "Ooze (Ochre Jelly)",
+    "name": "Ooze (Ochre Jelly)",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "OUTPUTNAME",
+        "value": "[NAME]"
+      },
+      {
+        "key": "SIZE",
+        "value": "L"
+      },
+      {
+        "key": "MOVE",
+        "value": "Walk,10,Climb,10"
+      },
+      {
+        "key": "FACE",
+        "value": "10"
+      },
+      {
+        "key": "REACH",
+        "value": "5"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|STR|4"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|DEX,WIS,CHA|-9"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|CON|12"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|BlindsightRange|60"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|RaceSizeIsLong|1"
+      },
+      {
+        "key": "BONUS",
+        "value": "WEAPONPROF=Slam|DAMAGE|max(0,(STR/2))"
+      },
+      {
+        "key": "MONCSKILL",
+        "value": "Climb"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Internal|AUTOMATIC|Race Traits ~ Ooze (Ochre Jelly)"
+      },
+      {
+        "key": "LEGS",
+        "value": "0"
+      },
+      {
+        "key": "NATURALATTACKS",
+        "value": "Slam,Weapon.Natural.Melee.Finesseable.Bludgeoning.Acid,*1,2d4"
+      },
+      {
+        "key": "MONSTERCLASS",
+        "value": "Ooze:6"
+      },
+      {
+        "key": "RACETYPE",
+        "value": "Ooze"
+      },
+      {
+        "key": "RACESUBTYPE",
+        "value": "Mindless"
+      },
+      {
+        "key": "TYPE",
+        "value": "Ooze"
+      },
+      {
+        "key": "HITDICEADVANCEMENT",
+        "value": "9,18"
+      },
+      {
+        "key": "CR",
+        "value": "5"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "MonstersO-R"
+      },
+      {
+        "key": "KIT",
+        "value": "1|TN"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/wizards_of_the_coast/rsrd/monsters/rsrd_races.lst",
+    "sha256": "44bf16650025d90f31d7d606f40d4d855757e33b37e42ee5131ff00302fd1699",
+    "line": 321,
+    "record_key": "Ooze (Ochre Jelly)"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

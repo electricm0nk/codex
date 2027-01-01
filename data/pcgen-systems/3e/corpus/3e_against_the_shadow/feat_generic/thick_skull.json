@@ -1,0 +1,52 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:54:08Z",
+  "data": {
+    "key": "Thick Skull",
+    "name": "Thick Skull",
+    "description": "See text",
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "FEAT"
+      },
+      {
+        "key": "TYPE",
+        "value": "Dworg.Dwarf"
+      },
+      {
+        "key": "PRERACE",
+        "value": "1,Dwarf,Dworg"
+      },
+      {
+        "key": "PRESTAT",
+        "value": "1,CON=13"
+      },
+      {
+        "key": "DESC",
+        "value": "See text"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.76"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/fantasy_flight_games/midnight_campaign/against_the_shadow/ats_feats.lst",
+    "sha256": "b0a4f149691f7f3fedadfc1202a6980120906017de127d5ee35e07b8aae6ae21",
+    "line": 33,
+    "record_key": "Thick Skull"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

@@ -1,0 +1,80 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:57:12Z",
+  "data": {
+    "key": "Stunning Fist",
+    "name": "Stunning Fist",
+    "description": "Declare that the character is using the feat before making an attack roll. It forces a foe damaged by the character's unarmed attack to make a Fortitude saving throw in addition to dealing damage normally. If the defender fails his saving throw, he is stunned for 1 round. %1/day (DC %2)",
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "FEAT"
+      },
+      {
+        "key": "TYPE",
+        "value": "General.Fighter"
+      },
+      {
+        "key": "PREABILITY",
+        "value": "1,CATEGORY=FEAT,Improved Unarmed Strike"
+      },
+      {
+        "key": "PRESTAT",
+        "value": "1,DEX=13"
+      },
+      {
+        "key": "PRESTAT",
+        "value": "1,WIS=13"
+      },
+      {
+        "key": "PRETOTALAB",
+        "value": "8"
+      },
+      {
+        "key": "DEFINE",
+        "value": "StunningFistAttack|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "StunningFistDC|0"
+      },
+      {
+        "key": "DESC",
+        "value": "Declare that the character is using the feat before making an attack roll. It forces a foe damaged by the character's unarmed attack to make a Fortitude saving throw in addition to dealing damage normally. If the defender fails his saving throw, he is stunned for 1 round. %1/day (DC %2)|StunningFistAttack|StunningFistDC"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|StunningFistDC|10+WIS"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|StunningFistDC|TL/2|TYPE=NoStack"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|StunningFistAttack|TL/4|TYPE=NoStack"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "srdfeats"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/wizards_of_the_coast/srd/basics/srd_feats.lst",
+    "sha256": "236fed6fb90a6176d850bbb0463a0915ef6fa1ff77b9afe28a25d6647990cb49",
+    "line": 70,
+    "record_key": "Stunning Fist"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

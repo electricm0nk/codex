@@ -1,0 +1,68 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:42:42Z",
+  "data": {
+    "key": "INT_ITEM_MASS_INFLICT_LGT_WOUNDS",
+    "name": "Int. Item Dedicated Power - Mass Inflict Light Wounds",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "INT_ITEM_MASS_INFLICT_LGT_WOUNDS"
+      },
+      {
+        "key": "NAMEOPT",
+        "value": "NOTHING"
+      },
+      {
+        "key": "TYPE",
+        "value": "Purpose"
+      },
+      {
+        "key": "COST",
+        "value": "81000"
+      },
+      {
+        "key": "VISIBLE",
+        "value": "QUALIFY"
+      },
+      {
+        "key": "ITYPE",
+        "value": "DedicatedPower"
+      },
+      {
+        "key": "REPLACES",
+        "value": "INT_ITEM_CONTAGION,INT_ITEM_CRUSHING_DESPAIR,INT_ITEM_DIMENSION_DOOR,INT_ITEM_FIREBALL,INT_ITEM_GRTR_SHOUT,INT_ITEM_ICE_STORM,INT_ITEM_LGHTNG_BOLT,INT_ITEM_LUCK,INT_ITEM_CONFUSION,INT_ITEM_PHANTASMAL_KILLER,INT_ITEM_POISON,INT_ITEM_PRYING_EYES,INT_ITEM_RUSTING_GRASP,INT_ITEM_SONG_DISCORD,INT_ITEM_TRUE_RESURRECTION,INT_ITEM_WAVES_EXHAUSTION"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "RSRD MagicItemsVI"
+      },
+      {
+        "key": "!PRETYPE",
+        "value": "1,DedicatedPower"
+      },
+      {
+        "key": "SPROP",
+        "value": "Dedicated Power - Mass Inflict Light Wounds"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/wizards_of_the_coast/rsrd/basics/rsrd_equipmods.lst",
+    "sha256": "edf47287537460ced8cee63e0d2794266fb0644109ed7f56b61d2bc398890474",
+    "line": 850,
+    "record_key": "INT_ITEM_MASS_INFLICT_LGT_WOUNDS"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

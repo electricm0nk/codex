@@ -1,0 +1,48 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:52:20Z",
+  "data": {
+    "key": "Spell Resistance ~ Faerie Dragon",
+    "name": "Spell Resistance",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Spell Resistance ~ Faerie Dragon"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "SpecialQuality"
+      },
+      {
+        "key": "DEFINE",
+        "value": "FaerieDragonSR|0"
+      },
+      {
+        "key": "SR",
+        "value": "FaerieDragonSR"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/dragonwing_games/bastion_press/faeries/faeries_abilities_racial.lst",
+    "sha256": "2b6c0776bfc5f0a80e1998d649c6376d96085106e8e3d12b8a447abac034b876",
+    "line": 111,
+    "record_key": "Spell Resistance ~ Faerie Dragon"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

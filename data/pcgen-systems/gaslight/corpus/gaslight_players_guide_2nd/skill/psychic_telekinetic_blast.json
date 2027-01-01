@@ -1,0 +1,76 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T18:11:23Z",
+  "data": {
+    "key": "Psychic (Telekinetic Blast)",
+    "name": "Telekinetic Blast",
+    "raw_tokens": [
+      {
+        "key": "SORTKEY",
+        "value": "Psychic (Telekinetic Blast)"
+      },
+      {
+        "key": "KEY",
+        "value": "Psychic (Telekinetic Blast)"
+      },
+      {
+        "key": "KEYSTAT",
+        "value": "INT"
+      },
+      {
+        "key": "USEUNTRAINED",
+        "value": "NO"
+      },
+      {
+        "key": "EXCLUSIVE",
+        "value": "YES"
+      },
+      {
+        "key": "TYPE",
+        "value": "Intelligence.Psychokinesis.Psychic.PsychicWildTalent"
+      },
+      {
+        "key": "VISIBLE",
+        "value": "DISPLAY"
+      },
+      {
+        "key": "PREMULT",
+        "value": "1,[PREVARGTEQ:PsychokinesisBypass,1],[PREABILITY:1,CATEGORY=FEAT,Psychokinesis,Wild Talent Psychic (Psychic (Telekinetic Blast))]"
+      },
+      {
+        "key": "PREVARLT",
+        "value": "skillinfo(\"TOTALRANK\",\"Psychic (Telekinetic Blast)\"),Skill_Rank_Cap_Psychic (Telekinetic Blast)"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.353"
+      },
+      {
+        "key": "BONUS",
+        "value": "SKILL|Display ~ Psychic (Telekinetic Blast)|var(\"SKILL.Psychic (Telekinetic Blast).MISC\")"
+      },
+      {
+        "key": "BONUS",
+        "value": "SKILLRANK|Display ~ Psychic (Telekinetic Blast)|skillinfo(\"TOTALRANK\", \"Psychic (Telekinetic Blast)\")|TYPE=Base"
+      }
+    ],
+    "description": null
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "gaslight/battlefield_press/gaslight/gaslight_players_guide_2nd/gaslight_skills.lst",
+    "sha256": "4866bb9839dfe6f3863b030ca2c952f565ed69d75149696fa0cc967620f8aaa8",
+    "line": 114,
+    "record_key": "Psychic (Telekinetic Blast)"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:simple_filename_kind_ingest"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

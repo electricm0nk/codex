@@ -1,0 +1,101 @@
+{
+  "codex_generated_name": false,
+  "completeness": "full",
+  "data": {
+    "category": "ArmsArmor",
+    "cost_gp": 50.0,
+    "description": "If using the Two-Weapon Fighting feat and wielding two dwarven war-shields, increase the higher of the two shield bonuses by 1. Lose this benefit for 1 round after a shield bash (unless also using Improved Shield Bash feat or a similar benefit). A dwarven war-shield gains no benefit from shield spikes.",
+    "key": "War-Shield (Dwarven/as Shield)",
+    "name": "War-Shield, Dwarven",
+    "raw_bonus_chains": [
+      {
+        "qualifiers": [
+          "COMBAT",
+          "AC",
+          "1",
+          "TYPE=Shield",
+          "PREVAREQ:DisableShieldBonus,0"
+        ]
+      }
+    ],
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "War-Shield (Dwarven/as Shield)"
+      },
+      {
+        "key": "PROFICIENCY",
+        "value": "SHIELD|Shield (Light)"
+      },
+      {
+        "key": "TYPE",
+        "value": "Shield.Light.Standard.Close.Weapon.Resizable.Melee.ShieldBash.Dwarven"
+      },
+      {
+        "key": "COST",
+        "value": "50"
+      },
+      {
+        "key": "WT",
+        "value": "8"
+      },
+      {
+        "key": "ACCHECK",
+        "value": "-1"
+      },
+      {
+        "key": "CRITMULT",
+        "value": "x2"
+      },
+      {
+        "key": "CRITRANGE",
+        "value": "1"
+      },
+      {
+        "key": "DAMAGE",
+        "value": "1d3"
+      },
+      {
+        "key": "EQMOD",
+        "value": "Material ~ Steel"
+      },
+      {
+        "key": "WIELD",
+        "value": "Light"
+      },
+      {
+        "key": "SIZE",
+        "value": "M"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.6"
+      },
+      {
+        "key": "SPELLFAILURE",
+        "value": "20"
+      },
+      {
+        "key": "SPROP",
+        "value": "If using the Two-Weapon Fighting feat and wielding two dwarven war-shields, increase the higher of the two shield bonuses by 1. Lose this benefit for 1 round after a shield bash (unless also using Improved Shield Bash feat or a similar benefit). A dwarven war-shield gains no benefit from shield spikes."
+      }
+    ],
+    "weight_lbs": 8.0
+  },
+  "ingested_at": "2026-12-11T22:10:55Z",
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "population": "in_scope",
+  "source": {
+    "kind": "lst_token",
+    "line": 33,
+    "path": "pathfinder/paizo/player_companion/adventurers_armory_2/aa2_equip_arms_armor.lst",
+    "record_key": "War-Shield (Dwarven/as Shield)",
+    "sha256": "c2b0148a9dcde8433f1b42efe4b7f3022e56b7d811a638b7295de4099db55ec4"
+  },
+  "wiring_class": "computed",
+  "wiring_class_signals": [
+    "computed:pre_guard"
+  ]
+}

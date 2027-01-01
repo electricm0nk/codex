@@ -1,0 +1,29 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T03:04:07Z",
+  "data": {
+    "key": "Torchbearer",
+    "category": "General",
+    "name": "Torchbearer",
+    "description": "You acquire a professional torchbearer to accompany you into the dungeon.",
+    "prerequisites": [
+      "PRELEVEL:MIN=5"
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/dungeoneers_handbook/dh_feats.lst",
+    "sha256": "add9466074d26d1f4c2b6dfbf38d0f11a34ed10e78f9c351a6e83acefa5e351e",
+    "line": 16,
+    "record_key": "Torchbearer"
+  },
+  "wiring_class": "computed",
+  "wiring_class_signals": [
+    "computed:pre_guard",
+    "derived:bonus"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

@@ -1,0 +1,56 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T18:11:23Z",
+  "data": {
+    "key": "Sense Motive",
+    "name": "Sense Motive",
+    "raw_tokens": [
+      {
+        "key": "KEYSTAT",
+        "value": "WIS"
+      },
+      {
+        "key": "TYPE",
+        "value": "Wisdom.Base.Standard.LevelMod"
+      },
+      {
+        "key": "VISIBLE",
+        "value": "DISPLAY"
+      },
+      {
+        "key": "PREVARLT",
+        "value": "skillinfo(\"TOTALRANK\",\"Sense Motive\"),Skill_Rank_Cap_Sense_Motive"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.149"
+      },
+      {
+        "key": "BONUS",
+        "value": "SKILL|Display ~ Sense Motive|var(\"SKILL.Sense Motive.MISC\")"
+      },
+      {
+        "key": "BONUS",
+        "value": "SKILLRANK|Display ~ Sense Motive|skillinfo(\"TOTALRANK\", \"Sense Motive\")|TYPE=Base"
+      }
+    ],
+    "description": null
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "gaslight/battlefield_press/gaslight/gaslight_players_guide_2nd/gaslight_skills.lst",
+    "sha256": "4866bb9839dfe6f3863b030ca2c952f565ed69d75149696fa0cc967620f8aaa8",
+    "line": 74,
+    "record_key": "Sense Motive"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:simple_filename_kind_ingest"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

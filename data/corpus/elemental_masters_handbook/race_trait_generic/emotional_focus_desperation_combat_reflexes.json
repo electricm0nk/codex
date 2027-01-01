@@ -1,0 +1,54 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-23T09:39:56Z",
+  "data": {
+    "key": "Emotional Focus / Desperation ~ Combat Reflexes",
+    "name": "Combat Reflexes",
+    "description": "The phantom gains Combat Reflexes as a bonus feat. Furthermore, when the phantom is within its master's consciousness, it grants the benefits of Combat Reflexes to its master (if its master doesn't have that feat).",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Emotional Focus / Desperation ~ Combat Reflexes"
+      },
+      {
+        "key": "SORTKEY",
+        "value": "Emotional Focus 2c"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Emotional Focus / Desperation.SpecialQuality"
+      },
+      {
+        "key": "DESC",
+        "value": "The phantom gains Combat Reflexes as a bonus feat. Furthermore, when the phantom is within its master's consciousness, it grants the benefits of Combat Reflexes to its master (if its master doesn't have that feat)."
+      },
+      {
+        "key": "ABILITY",
+        "value": "FEAT|VIRTUAL|Combat Reflexes"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.13"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/elemental_masters_handbook/emh_abilities_race.lst",
+    "sha256": "274f3c80397c041c2b15e899d296eb3fa2dfa6656abf52bdf029632682b0ab47",
+    "line": 14,
+    "record_key": "Emotional Focus / Desperation ~ Combat Reflexes"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

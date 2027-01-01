@@ -1,0 +1,52 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:28:06Z",
+  "data": {
+    "key": "Power of Deception",
+    "name": "Power of Deception",
+    "description": "Power of Deception (Ex)",
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "SpecialQuality.ClassAbility.Extraordinary"
+      },
+      {
+        "key": "DEFINE",
+        "value": "HeirBalyk|0"
+      },
+      {
+        "key": "DESC",
+        "value": "Power of Deception (Ex)"
+      },
+      {
+        "key": "BONUS",
+        "value": "SKILL|Bluff,Disguise|HeirBalyk|TYPE=Competence"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.18"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/secular_games/lines_of_legend/winter_elves/winterelves_abilities_class.lst",
+    "sha256": "8f9ad074231e7512610c282630c535d1e918bdfb5628a42f3510b30cc8759de7",
+    "line": 8,
+    "record_key": "Power of Deception"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

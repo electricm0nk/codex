@@ -1,0 +1,36 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "data": {
+    "key": "Sickle",
+    "name": "Sickle",
+    "description": null,
+    "mod_of": {
+      "kind": "equipment",
+      "key": "Sickle",
+      "category": null
+    },
+    "raw_tokens": [
+      {
+        "key": "TYPE",
+        "value": ".CLEAR"
+      },
+      {
+        "key": "TYPE",
+        "value": "Weapon.Exotic.Melee.Slashing.Standard"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "modern/rpg_objects/blood_and_blades/bloodandblades_equip_weap_melee.lst",
+    "sha256": "bbd7caea60fcd9546ff3410206f5b2959236c36f63d24373ff63aab869e5ad08",
+    "line": 24,
+    "record_key": "Sickle.MOD"
+  },
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

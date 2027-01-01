@@ -1,0 +1,48 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:20:49Z",
+  "data": {
+    "key": "Surety Bond",
+    "name": "Surety Bond",
+    "description": "Others are willing to stake their reputation on your loyalty, despite you being a mercenary.",
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "FEAT"
+      },
+      {
+        "key": "TYPE",
+        "value": "Quest"
+      },
+      {
+        "key": "PRETEXT",
+        "value": "You must have signed on and completed three campaigns as a mercenary. Additionally, you must have performed functions key to the successof at least tWo of those campaigns, and garnered the attention of an NPC of at least double your level."
+      },
+      {
+        "key": "DESC",
+        "value": "Others are willing to stake their reputation on your loyalty, despite you being a mercenary."
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.141"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/alderac_entertainment_group/feats/35e/aeg_feats_35e_feats_quest.lst",
+    "sha256": "8086c14e21b3614ea27da4c0003a71a964fd5d3d1d63ab5c255c03a9fbc9ccd7",
+    "line": 41,
+    "record_key": "Surety Bond"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

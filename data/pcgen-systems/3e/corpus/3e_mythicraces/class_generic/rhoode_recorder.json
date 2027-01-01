@@ -1,0 +1,234 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:53:03Z",
+  "data": {
+    "key": "Rhoode Recorder",
+    "name": "Rhoode Recorder",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "HD",
+        "value": "6"
+      },
+      {
+        "key": "TYPE",
+        "value": "PC.Prestige"
+      },
+      {
+        "key": "MAXLEVEL",
+        "value": "10"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.119"
+      },
+      {
+        "key": "BONUS",
+        "value": "COMBAT|BASEAB|(classlevel(\"APPLIEDAS=NONEPIC\")-1)/2|TYPE=Base.REPLACE"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|BASE.Fortitude|(classlevel(\"APPLIEDAS=NONEPIC\")+1)/2"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|BASE.Reflex|floor((classlevel(\"APPLIEDAS=NONEPIC\")+4)/4)*2"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|BASE.Will|(classlevel(\"APPLIEDAS=NONEPIC\")+2)/3"
+      }
+    ],
+    "class_lines": [
+      {
+        "line": 309,
+        "head": "CLASS:Rhoode Recorder",
+        "raw_tokens": [
+          {
+            "key": "PREABILITY",
+            "value": "1,CATEGORY=FEAT,Ambidexterity"
+          },
+          {
+            "key": "PREALIGN",
+            "value": "NG,TN,NE"
+          },
+          {
+            "key": "PRERACE",
+            "value": "1,Rhoode"
+          },
+          {
+            "key": "PRESKILL",
+            "value": "2,Gather Information=8,Listen=8"
+          }
+        ]
+      },
+      {
+        "line": 311,
+        "head": "CLASS:Rhoode Recorder",
+        "raw_tokens": [
+          {
+            "key": "STARTSKILLPTS",
+            "value": "6"
+          },
+          {
+            "key": "CSKILL",
+            "value": "Appraise|Bluff|TYPE=Craft|Diplomacy|Disguise|Forgery|Gather Information|Hide|Innuendo|Intimidate|Listen|Move Silently|Sense Motive|Spot"
+          }
+        ]
+      },
+      {
+        "line": 312,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "SAB",
+            "value": "Innocuous +%|Innocuous"
+          },
+          {
+            "key": "SAB",
+            "value": "Master's Authority"
+          },
+          {
+            "key": "BONUS",
+            "value": "VAR|Innocuous|1"
+          },
+          {
+            "key": "DEFINE",
+            "value": "Innocuous|0"
+          }
+        ]
+      },
+      {
+        "line": 313,
+        "head": "2",
+        "raw_tokens": [
+          {
+            "key": "SAB",
+            "value": "Nose to the Wind %/day|NoseWind"
+          },
+          {
+            "key": "BONUS",
+            "value": "VAR|NoseWind|1"
+          },
+          {
+            "key": "DEFINE",
+            "value": "NoseWind|0"
+          }
+        ]
+      },
+      {
+        "line": 314,
+        "head": "3",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "VAR|Innocuous|1"
+          }
+        ]
+      },
+      {
+        "line": 315,
+        "head": "4",
+        "raw_tokens": [
+          {
+            "key": "SAB",
+            "value": "Preemptive Strike +%|PreempStrike"
+          },
+          {
+            "key": "BONUS",
+            "value": "VAR|PreempStrike|2"
+          },
+          {
+            "key": "DEFINE",
+            "value": "Preempstrike|0"
+          }
+        ]
+      },
+      {
+        "line": 316,
+        "head": "5",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "VAR|Innocuous|1"
+          }
+        ]
+      },
+      {
+        "line": 317,
+        "head": "6",
+        "raw_tokens": [
+          {
+            "key": "SAB",
+            "value": "Perfect Memory"
+          },
+          {
+            "key": "BONUS",
+            "value": "VAR|NoseWind|1"
+          }
+        ]
+      },
+      {
+        "line": 318,
+        "head": "7",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "VAR|Innocuous|1"
+          }
+        ]
+      },
+      {
+        "line": 319,
+        "head": "8",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "VAR|PreempStrike|2"
+          }
+        ]
+      },
+      {
+        "line": 320,
+        "head": "9",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "VAR|Innocuous|1"
+          }
+        ]
+      },
+      {
+        "line": 321,
+        "head": "10",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "VAR|Innocuous|3"
+          },
+          {
+            "key": "BONUS",
+            "value": "VAR|NoseWind|1"
+          }
+        ]
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/fantasy_flight_games/legends_and_lairs/mythic_races/mythicracesclasses.lst",
+    "sha256": "7b85d17b79357639ace9a6669a9942c746ed5cdf83c8091f3e3287c78fcd8363",
+    "line": 307,
+    "record_key": "Rhoode Recorder"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

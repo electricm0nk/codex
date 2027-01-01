@@ -1,0 +1,48 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T06:47:31Z",
+  "data": {
+    "key": "Blazing Torchbearer ~ Explosive Torch",
+    "name": "Explosive Torch",
+    "class": "Alchemist",
+    "description": "As a standard action, a Blazing Torchbearer can drop a special blend of explosive powders onto his torch before using it as a weapon. His next successful melee attack with the torch deals an additional 2d6 points of fire damage and sets the target on fire. This attack must be made within id4 rounds or the torch prematurely explodes at the end of the Blazing Torchbearer's turn, dealing damage to the Blazing Torchbearer and setting him on fire.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Blazing Torchbearer ~ Explosive Torch"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "ArchetypeAbility.SpecialQuality.Extraordinary"
+      },
+      {
+        "key": "DESC",
+        "value": "As a standard action, a Blazing Torchbearer can drop a special blend of explosive powders onto his torch before using it as a weapon. His next successful melee attack with the torch deals an additional 2d6 points of fire damage and sets the target on fire. This attack must be made within id4 rounds or the torch prematurely explodes at the end of the Blazing Torchbearer's turn, dealing damage to the Blazing Torchbearer and setting him on fire."
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.21"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/dungeoneers_handbook/dh_abilities_class.lst",
+    "sha256": "9a1163c48c3c793d5e274e7e7d7582b63f0b9d0fce8d41e90ccebd64693f4976",
+    "line": 51,
+    "record_key": "Blazing Torchbearer ~ Explosive Torch"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

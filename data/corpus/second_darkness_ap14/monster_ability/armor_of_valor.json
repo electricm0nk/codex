@@ -1,0 +1,37 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T03:04:52Z",
+  "data": {
+    "codex_generated_name": false,
+    "corpus_key": "Armor of Valor",
+    "delivery": "Supernatural",
+    "description": "A halo of righteous energy surrounds Thais, granting her a deflection bonus",
+    "description_variables": [],
+    "facet": "SpecialQuality",
+    "key": "second_darkness_ap14:monster_ability:armor_of_valor",
+    "name": "Armor of Valor",
+    "owners": [
+      "second_darkness_ap14:monster:thais"
+    ],
+    "rename": null,
+    "source_page": "p.86",
+    "traits": [
+      "ModifyAC"
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/adventure_path/second_darkness/ap14/ap14_abilities_race.lst",
+    "sha256": "49454ba945286503b2fdc808357e0d7634faeab31a067eb3a60e86b8068d164c",
+    "line": 27,
+    "record_key": "Armor of Valor"
+  },
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "wiring_class": "derived",
+  "wiring_class_signals": [
+    "derived:bonus"
+  ]
+}

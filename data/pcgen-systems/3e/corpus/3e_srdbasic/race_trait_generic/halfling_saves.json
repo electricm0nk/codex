@@ -1,0 +1,50 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:57:12Z",
+  "data": {
+    "key": "Halfling Saves",
+    "name": "+1 racial bonus on all saving throws.",
+    "description": "+1 racial bonus on all saving throws.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Halfling Saves"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "HalflingRacialTrait"
+      },
+      {
+        "key": "DEFINE",
+        "value": "HalflingSaveBonus|0"
+      },
+      {
+        "key": "DESC",
+        "value": "+1 racial bonus on all saving throws."
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|HalflingSaveBonus|1|TYPE=Racial"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/wizards_of_the_coast/srd/basics/srd_abilities_racial.lst",
+    "sha256": "fa5fcdf1a0b86012798192eca7bdfef22f2218ae0ec97dadf792ba86ea840aa5",
+    "line": 225,
+    "record_key": "Halfling Saves"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

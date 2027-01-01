@@ -1,0 +1,32 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-23T19:29:33Z",
+  "data": {
+    "member_types": [
+      "Teamwork"
+    ],
+    "key": "Punch Through",
+    "category": "Combat",
+    "name": "Punch Through",
+    "description": "You and your allies are adept at bypassing enemy defenses. As a full-round action, you may make a single attack against a target. If the attack hits and deals damage to the target, all of your allies with this feat ignore up to 5 points of damage reduction against the same target for 1 round. This feat does not apply to damage reduction without a type (such as DR 10/-).",
+    "prerequisites": [
+      "PRETEXT:Prerequisite: Base attack bonus +6.",
+      "PRETOTALAB:6"
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/demon_hunters_handbook/dhh_feats.lst",
+    "sha256": "282b6828a48bdc8af4535a2dfe5510c6263ee2c061dc58a38dbbc2a610162141",
+    "line": 13,
+    "record_key": "Punch Through"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

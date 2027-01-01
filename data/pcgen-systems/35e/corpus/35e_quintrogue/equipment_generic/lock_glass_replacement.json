@@ -1,0 +1,48 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:24:45Z",
+  "data": {
+    "key": "Lock Glass Replacement",
+    "name": "Lock Glass Replacement",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "TYPE",
+        "value": "Goods.General.Consumable.Alchemical"
+      },
+      {
+        "key": "COST",
+        "value": "5"
+      },
+      {
+        "key": "WT",
+        "value": "0"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.57"
+      },
+      {
+        "key": "SPROP",
+        "value": "another 10 charges of light for a lock glass"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/mongoose_publishing/collectors_series/quintessential_rogue/quintrogueequip.lst",
+    "sha256": "d681e8539ee764ffbfe75a8e162e1844773cfd922396e675e85c32ad84f3acc9",
+    "line": 9,
+    "record_key": "Lock Glass Replacement"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

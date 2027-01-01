@@ -1,0 +1,44 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:20:42Z",
+  "data": {
+    "key": "Keen Judge of Character",
+    "name": "Keen Judge of Character",
+    "description": "All your individual followers gain a +2 to their loyalty scores.",
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "FEAT"
+      },
+      {
+        "key": "TYPE",
+        "value": "Realmfeat"
+      },
+      {
+        "key": "PRESTAT",
+        "value": "1,WIS=13"
+      },
+      {
+        "key": "DESC",
+        "value": "All your individual followers gain a +2 to their loyalty scores."
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/alderac_entertainment_group/empire/empire_feats.lst",
+    "sha256": "355a2d15ef63e056cc0a4c425ced8e48f35a6d69f31d5defffe3083e599905a8",
+    "line": 12,
+    "record_key": "Keen Judge of Character"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

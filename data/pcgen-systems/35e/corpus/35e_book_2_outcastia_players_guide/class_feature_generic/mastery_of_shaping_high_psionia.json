@@ -1,0 +1,48 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:41:07Z",
+  "data": {
+    "key": "Mastery of Shaping ~ High Psionia",
+    "name": "Mastery of Shaping",
+    "description": "The mastermind can alter area and effect powers that use one of the following shapes: burst, cone, emanation, or spread. The alteration consists of creating spaces within the power's area or effect that are not subject to the power. The minimum dimension for these spaces is a 5-foot cube. Furthermore, any shapeable powers have a minimum dimension of 5 feet instead of 10 feet. This ability costs you a permanent 11 power points. For example, the mastermind could manifest Dismiss Ectoplasm and leave a hole where his ally's astral construct stands, preventing it from being affected.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Mastery of Shaping ~ High Psionia"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "SpecialQuality.HighPsionia.Supernatural"
+      },
+      {
+        "key": "DESC",
+        "value": "The mastermind can alter area and effect powers that use one of the following shapes: burst, cone, emanation, or spread. The alteration consists of creating spaces within the power's area or effect that are not subject to the power. The minimum dimension for these spaces is a 5-foot cube. Furthermore, any shapeable powers have a minimum dimension of 5 feet instead of 10 feet. This ability costs you a permanent 11 power points. For example, the mastermind could manifest Dismiss Ectoplasm and leave a hole where his ally's astral construct stands, preventing it from being affected."
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.120"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/nitehawk_interactive/outcastia_campaign_setting/players_guidebook/ocs_book_2_abilities_class_prestige.lst",
+    "sha256": "dddff8fa7364f47afa665a64e26cdd6698a520298fcac8e41d31b40491968a7a",
+    "line": 234,
+    "record_key": "Mastery of Shaping ~ High Psionia"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

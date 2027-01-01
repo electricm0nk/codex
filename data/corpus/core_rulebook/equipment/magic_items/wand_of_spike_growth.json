@@ -5,7 +5,7 @@
     "cost_gp": 11250.0,
     "description": "Creatures in area take 1d4 damage, may be slowed.",
     "key": "Wand of Spike Growth",
-    "name": "Wand",
+    "name": "Wand of Spike Growth",
     "raw_bonus_chains": [],
     "raw_tokens": [
       {

@@ -1,0 +1,210 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:58:56Z",
+  "data": {
+    "key": "Relic Hunter",
+    "name": "Relic Hunter",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "HD",
+        "value": "8"
+      },
+      {
+        "key": "TYPE",
+        "value": "Advanced.PC"
+      },
+      {
+        "key": "MAXLEVEL",
+        "value": "10"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.115"
+      },
+      {
+        "key": "BONUS",
+        "value": "COMBAT|BASEAB|classlevel(\"APPLIEDAS=NONEPIC\")*3/4"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|BASE.Fortitude|classlevel(\"APPLIEDAS=NONEPIC\")/3"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|BASE.Reflex|classlevel(\"APPLIEDAS=NONEPIC\")/2+2"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|BASE.Will|(classlevel(\"APPLIEDAS=NONEPIC\")+3)*2/5"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|ClassDefense|(CL+1)*2/3"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|Reputation|CL/3"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|Action|CL*6"
+      },
+      {
+        "key": "FACT",
+        "value": "Abb|Reli"
+      }
+    ],
+    "class_lines": [
+      {
+        "line": 228,
+        "head": "CLASS:Relic Hunter",
+        "raw_tokens": [
+          {
+            "key": "PREABILITY",
+            "value": "1,CATEGORY=FEAT,Studious"
+          },
+          {
+            "key": "PRESKILL",
+            "value": "3,Knowledge (Art)=6,Knowledge (Hidden Lore)=6,Knowledge (History)=6"
+          }
+        ]
+      },
+      {
+        "line": 230,
+        "head": "CLASS:Relic Hunter",
+        "raw_tokens": [
+          {
+            "key": "STARTSKILLPTS",
+            "value": "7"
+          },
+          {
+            "key": "CSKILL",
+            "value": "Balance|Climb|Decipher Script|Disable Device|Escape Artist|Hide|Jump|Knowledge (Hidden Lore)|Knowledge (History)|Listen|Move Silently|Navigate|Research|Ride|Search|Spot|Survival|Swim|Tumble"
+          }
+        ]
+      },
+      {
+        "line": 231,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Talent|AUTOMATIC|Evasion"
+          }
+        ]
+      },
+      {
+        "line": 232,
+        "head": "2",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Talent|AUTOMATIC|Improvised Tools"
+          }
+        ]
+      },
+      {
+        "line": 233,
+        "head": "3",
+        "raw_tokens": [
+          {
+            "key": "ADD",
+            "value": "ABILITY|Talent|NORMAL|Relic Hunter Bonus Feat,Uncanny Dodge I,Uncanny Dodge II,Uncanny Dodge III,Uncanny Dodge IV"
+          }
+        ]
+      },
+      {
+        "line": 234,
+        "head": "4",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "FEAT|AUTOMATIC|Improvised Weapons"
+          }
+        ]
+      },
+      {
+        "line": 235,
+        "head": "5",
+        "raw_tokens": [
+          {
+            "key": "ADD",
+            "value": "ABILITY|Talent|NORMAL|Relic Hunter Bonus Feat,Uncanny Dodge II,Uncanny Dodge III,Uncanny Dodge IV"
+          }
+        ]
+      },
+      {
+        "line": 236,
+        "head": "6",
+        "raw_tokens": [
+          {
+            "key": "ADD",
+            "value": "ABILITY|FEAT|NORMAL|TYPE=Relic_Hunter"
+          }
+        ]
+      },
+      {
+        "line": 237,
+        "head": "7",
+        "raw_tokens": [
+          {
+            "key": "ADD",
+            "value": "ABILITY|Talent|NORMAL|Relic Hunter Bonus Feat,Uncanny Dodge III,Uncanny Dodge IV"
+          }
+        ]
+      },
+      {
+        "line": 238,
+        "head": "8",
+        "raw_tokens": [
+          {
+            "key": "ADD",
+            "value": "ABILITY|FEAT|NORMAL|TYPE=Relic_Hunter"
+          }
+        ]
+      },
+      {
+        "line": 239,
+        "head": "9",
+        "raw_tokens": [
+          {
+            "key": "ADD",
+            "value": "ABILITY|Talent|NORMAL|Relic Hunter Bonus Feat,Uncanny Dodge IV"
+          },
+          {
+            "key": "ABILITY",
+            "value": "Talent|AUTOMATIC|Miraculous Escape"
+          }
+        ]
+      },
+      {
+        "line": 240,
+        "head": "10",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "FEAT|AUTOMATIC|Improved Evasion"
+          }
+        ]
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "modern/battlefield_press/pulp_fantasy/pulp_fantasy_rpg/pulpfantasy_classes_advanced.lst",
+    "sha256": "f8af54a93c910787b32fb901af297fe8cb912293dac3f16c960f68893846ebc1",
+    "line": 226,
+    "record_key": "Relic Hunter"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

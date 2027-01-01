@@ -1,0 +1,128 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:59:04Z",
+  "data": {
+    "key": "Slasher",
+    "name": "Slasher",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "SIZE",
+        "value": "L"
+      },
+      {
+        "key": "MOVE",
+        "value": "Walk,40"
+      },
+      {
+        "key": "FACE",
+        "value": "10,10"
+      },
+      {
+        "key": "REACH",
+        "value": "5"
+      },
+      {
+        "key": "BONUS",
+        "value": "COMBAT|AC|3|TYPE=NaturalArmor"
+      },
+      {
+        "key": "BONUS",
+        "value": "SKILL|Balance,Hide,Move Silently|4|TYPE=Racial"
+      },
+      {
+        "key": "BONUS",
+        "value": "SKILLPOOL|CLASS=Animal;LEVEL=1|5"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|STR|16"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|DEX|4"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|CON|6"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|INT|-8"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|WIS|2"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|CHA|-4"
+      },
+      {
+        "key": "MONCSKILL",
+        "value": "Balance|Hide|Listen|Move Silently|Spot|Swim"
+      },
+      {
+        "key": "NATURALATTACKS",
+        "value": "Claws,Weapon.Natural.Melee.Piercing.Slashing,*2,1d12|Bite,Weapon.Natural.Melee.Bludgeoning.Piercing.Slashing,*1,2d6"
+      },
+      {
+        "key": "SAB",
+        "value": "Pounce (Ex)"
+      },
+      {
+        "key": "SAB",
+        "value": "Improved Grab (Ex)"
+      },
+      {
+        "key": "SAB",
+        "value": "Rake (Ex)"
+      },
+      {
+        "key": "SKILLMULT",
+        "value": "1"
+      },
+      {
+        "key": "MONSTERCLASS",
+        "value": "Animal:7"
+      },
+      {
+        "key": "RACETYPE",
+        "value": "Animal"
+      },
+      {
+        "key": "TYPE",
+        "value": "Animal"
+      },
+      {
+        "key": "HITDICEADVANCEMENT",
+        "value": "12,18"
+      },
+      {
+        "key": "CR",
+        "value": "5"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.37"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "modern/battlefield_press/pulp_fantasy/rocket_rangers/rocketrangers_races.lst",
+    "sha256": "313427920fdf8099bf9f4d76b648a56fcbde5314af826fb96fc7379720858686",
+    "line": 15,
+    "record_key": "Slasher"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

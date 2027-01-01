@@ -1,0 +1,52 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:59:42Z",
+  "data": {
+    "key": "High G Assault Training",
+    "name": "High G Assault Training",
+    "description": "You have received advanced training in combat in high-G environments.",
+    "raw_tokens": [
+      {
+        "key": "OUTPUTNAME",
+        "value": "High-G Assault Training"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "FEAT"
+      },
+      {
+        "key": "TYPE",
+        "value": "AdvancedTraining"
+      },
+      {
+        "key": "PRESTAT",
+        "value": "1,STR=13"
+      },
+      {
+        "key": "DESC",
+        "value": "You have received advanced training in combat in high-G environments."
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.13"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "modern/rpg_objects/blood_and_space/high_flyers_and_ground_pounders/bns_hfngp_feats_advanced_training.lst",
+    "sha256": "ffbaf4867ddfecf2c283f4b6e4a6b48c1584a05365372528849804faf690619c",
+    "line": 7,
+    "record_key": "High G Assault Training"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

@@ -1,0 +1,81 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T06:47:31Z",
+  "data": {
+    "key": "Divine Scourge ~ Divine Hexes",
+    "name": "Divine Hexes",
+    "class": "Cleric",
+    "description": "At 3rd level and every 4 cleric levels thereafter, a divine scourge can select certain hexes from the witch class hex list, up to a maximum of five hexes at 19th level. The divine scourge uses her Wisdom modifier instead of her Intelligence modifier to determine the save DCs of her hexes. Any hex that refers to using her Intelligence modifier to determine its duration or effect instead uses her Charisma modifier for that purpose.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Divine Scourge ~ Divine Hexes"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Cleric Class Features.DivineScourgeClassFeatures.SpecialQuality"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.23"
+      },
+      {
+        "key": "DESC",
+        "value": "At 3rd level and every 4 cleric levels thereafter, a divine scourge can select certain hexes from the witch class hex list, up to a maximum of five hexes at 19th level. The divine scourge uses her Wisdom modifier instead of her Intelligence modifier to determine the save DCs of her hexes. Any hex that refers to using her Intelligence modifier to determine its duration or effect instead uses her Charisma modifier for that purpose."
+      },
+      {
+        "key": "DEFINE",
+        "value": "WitchHexStat|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "WitchHexAbilityLVL|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "WitchHexDC|0"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|WitchHexStat|CHA|TYPE=Base"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|WitchHexAbilityLVL|ClericLVL|TYPE=Base"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|WitchHexDC|10+WitchHexStat+(WitchHexAbilityLVL/2)|TYPE=Base"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|WitchHexDC|2|PREABILITY:1,CATEGORY=FEAT,Ability Focus (Witch Hex)"
+      },
+      {
+        "key": "BONUS",
+        "value": "ABILITYPOOL|Divine Scourge Hex|min(5,(ClericLVL+1)/4)"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/magic_tactics_toolbox/magtt_abilities_class.lst",
+    "sha256": "1cc1c26b977d3b376204ede93db93e2f8fdb1af3c4ed1c322fac4ead93544d3f",
+    "line": 50,
+    "record_key": "Divine Scourge ~ Divine Hexes"
+  },
+  "wiring_class": "computed",
+  "wiring_class_signals": [
+    "computed:pre_guard",
+    "derived:bonus"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

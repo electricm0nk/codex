@@ -1,0 +1,95 @@
+{
+  "codex_generated_name": false,
+  "completeness": "chassis_only",
+  "data": {
+    "category": "ArmsArmor",
+    "cost_gp": 20.0,
+    "description": null,
+    "key": "Trailblazer's Spade",
+    "name": "Trailblazer's Spade",
+    "raw_bonus_chains": [],
+    "raw_tokens": [
+      {
+        "key": "PROFICIENCY",
+        "value": "WEAPON|Monk's Spade"
+      },
+      {
+        "key": "TYPE",
+        "value": "Weapon.Magic.Resizable.EasternWeapon.Eastern.Melee.TwoHanded.Martial.Specific.Bludgeoning.Slashing.Double.Monk.Polearm"
+      },
+      {
+        "key": "ALTTYPE",
+        "value": "Weapon.Magic.Resizable.Melee.Specific.Martial.Piercing.Slashing"
+      },
+      {
+        "key": "COST",
+        "value": "20"
+      },
+      {
+        "key": "WT",
+        "value": "12"
+      },
+      {
+        "key": "CRITMULT",
+        "value": "x2"
+      },
+      {
+        "key": "CRITRANGE",
+        "value": "1"
+      },
+      {
+        "key": "ALTCRITMULT",
+        "value": "x2"
+      },
+      {
+        "key": "ALTCRITRANGE",
+        "value": "1"
+      },
+      {
+        "key": "DAMAGE",
+        "value": "1d6"
+      },
+      {
+        "key": "ALTDAMAGE",
+        "value": "1d6"
+      },
+      {
+        "key": "EQMOD",
+        "value": "Special Ability ~ Enhancement Cost|6780.Special Ability ~ +1 ~ Weapon.Material ~ Steel"
+      },
+      {
+        "key": "ALTEQMOD",
+        "value": "Special Ability ~ +1 ~ Weapon.Material ~ Steel"
+      },
+      {
+        "key": "WIELD",
+        "value": "TwoHanded"
+      },
+      {
+        "key": "SIZE",
+        "value": "M"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.5"
+      }
+    ],
+    "weight_lbs": 12.0
+  },
+  "ingested_at": "2026-12-24T03:03:29Z",
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "population": "in_scope",
+  "source": {
+    "kind": "lst_token",
+    "line": 28,
+    "path": "pathfinder/paizo/player_companion/magical_marketplace/mm_equip_arms_armor.lst",
+    "record_key": "Trailblazer's Spade",
+    "sha256": "68bfb2687b6fe7dbe2bc0a320bdc8208503df9884779016fd0a994f8616088be"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:literal_magnitudes_only"
+  ]
+}

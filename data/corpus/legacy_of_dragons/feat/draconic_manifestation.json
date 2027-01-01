@@ -1,0 +1,30 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T03:04:07Z",
+  "data": {
+    "key": "Draconic Manifestation",
+    "category": "General",
+    "name": "Draconic Manifestation",
+    "description": "You've unlocked more than just the ability to emulate the claws of your draconic forebear. You now invoke other traits of your bloodline. As a free action when manifesting claws (as per the sorcerer bloodline ability), you infuse yourself with other dormant powers of your draconic bloodline. If you're a bloodrager, you gain the benefits of this feat as a free action, but only while bloodraging; the ability lasts for rounds per day. These rounds need not be used consecutively.",
+    "prerequisites": [
+      "PREMULT:1,[PREABILITY:1,CATEGORY=Special Ability,TYPE.Draconic Bloodline Choice],[PREABILITY:1,CATEGORY=Special Ability,TYPE.Bloodrager Draconic Bloodline Choice]",
+      "PRETEXT:Access to natural claw attacks, bloodrager or sorcerer with the draconic bloodline."
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/legacy_of_dragons/lod_feats.lst",
+    "sha256": "fa75872701a7bce55e74407b9bca5440cf8e426e07a22ae35b20a1f86f690a30",
+    "line": 13,
+    "record_key": "Draconic Manifestation"
+  },
+  "wiring_class": "derived",
+  "wiring_class_signals": [
+    "derived:prose_formula_segment",
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

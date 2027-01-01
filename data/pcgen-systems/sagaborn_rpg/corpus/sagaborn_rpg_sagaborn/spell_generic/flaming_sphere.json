@@ -1,0 +1,60 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T18:13:41Z",
+  "data": {
+    "key": "Flaming Sphere",
+    "name": "Flaming Sphere",
+    "description": "A burning globe of fire rolls in whichever direction you point and burns those it strikes. It moves 30' per round. As part of this movement, it can ascend or jump up to 30' to strike a target. If it enters a space with a creature, it stops moving for the round and deals 2d6 points of fire damage to that creature, though a successful Reflex save negates that damage. A Flaming Sphere rolls over barriers less than 4' tall. It ignites flammable substances it touches and illuminates the same area as a torch would. The Flaming Sphere moves as long as you actively direct it (a move action for you); otherwise, it merely stays at rest and burns. It can be extinguished by any means that would put out a normal fire of its size. The surface of the Sphere has a spongy, yielding consistency and so does not cause damage except by its flame. It cannot push aside unwilling creatures or batter down large obstacles. A Flaming Sphere winks out if it exceeds the spell's range.",
+    "raw_tokens": [
+      {
+        "key": "CLASSES",
+        "value": "Mana=3"
+      },
+      {
+        "key": "CASTTIME",
+        "value": "1 standard action"
+      },
+      {
+        "key": "RANGE",
+        "value": "Medium (100')"
+      },
+      {
+        "key": "TARGETAREA",
+        "value": "5' diameter sphere"
+      },
+      {
+        "key": "DURATION",
+        "value": "1 round per level"
+      },
+      {
+        "key": "SAVEINFO",
+        "value": "Reflex negates"
+      },
+      {
+        "key": "DESC",
+        "value": "A burning globe of fire rolls in whichever direction you point and burns those it strikes. It moves 30' per round. As part of this movement, it can ascend or jump up to 30' to strike a target. If it enters a space with a creature, it stops moving for the round and deals 2d6 points of fire damage to that creature, though a successful Reflex save negates that damage. A Flaming Sphere rolls over barriers less than 4' tall. It ignites flammable substances it touches and illuminates the same area as a torch would. The Flaming Sphere moves as long as you actively direct it (a move action for you); otherwise, it merely stays at rest and burns. It can be extinguished by any means that would put out a normal fire of its size. The surface of the Sphere has a spongy, yielding consistency and so does not cause damage except by its flame. It cannot push aside unwilling creatures or batter down large obstacles. A Flaming Sphere winks out if it exceeds the spell's range."
+      },
+      {
+        "key": "FACT",
+        "value": "MANA|3"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "sagaborn_rpg/lone_wanderer_entertainment/campaign/srs_spells.lst",
+    "sha256": "930a4475adeca2e0da1245f1cb5f70b29a74ae6e76149e08134a73feff9f1a39",
+    "line": 75,
+    "record_key": "Flaming Sphere"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

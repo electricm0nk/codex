@@ -1,0 +1,76 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:57:13Z",
+  "data": {
+    "key": "Shield (Tower/Wood)",
+    "name": "Shield (Tower/Wood)",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "OUTPUTNAME",
+        "value": "Shield, Tower"
+      },
+      {
+        "key": "PROFICIENCY",
+        "value": "SHIELD|Tower Shield"
+      },
+      {
+        "key": "TYPE",
+        "value": "Shield.Standard.Nonmetal"
+      },
+      {
+        "key": "COST",
+        "value": "30"
+      },
+      {
+        "key": "WT",
+        "value": "45"
+      },
+      {
+        "key": "ACCHECK",
+        "value": "-10"
+      },
+      {
+        "key": "EQMOD",
+        "value": "WOOD"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "SRDEquipmentI"
+      },
+      {
+        "key": "SPELLFAILURE",
+        "value": "50"
+      },
+      {
+        "key": "BONUS",
+        "value": "COMBAT|TOHIT|-2|PREABILITY:1,CATEGORY=FEAT,Tower Shield Proficiency"
+      },
+      {
+        "key": "BONUS",
+        "value": "COMBAT|TOHIT|SHIELDACCHECK|!PREABILITY:1,CATEGORY=FEAT,Tower Shield Proficiency"
+      },
+      {
+        "key": "SPROP",
+        "value": "Tower shields grant cover"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/wizards_of_the_coast/srd/basics/srd_equip_armorshields.lst",
+    "sha256": "bf88d350be4920c518cdb28b1c5859b1c626874e8447cf7494014a5cdfa4f397",
+    "line": 30,
+    "record_key": "Shield (Tower/Wood)"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

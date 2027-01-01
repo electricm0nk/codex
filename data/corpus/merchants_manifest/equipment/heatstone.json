@@ -1,0 +1,51 @@
+{
+  "codex_generated_name": false,
+  "completeness": "full",
+  "data": {
+    "category": "General",
+    "cost_gp": 20.0,
+    "description": "Alchemically treated to enhance their natural heat-generating properties, these round or ovoid stones of volcanic glass provide enough heat to keep chambers warm in the coldest winter. One heatstone keeps a 20-foot-square area comfortably warm even in extreme cold (below –20° F), or a 40-foot-square area in severe cold (between 0° F and –20° F). A single heatstone is activated by striking it against any hard surface, after which point it continues to provide heat for 24 hours. An active heatstone does not give off enough heat to cook food or cause damage.",
+    "key": "Heatstone",
+    "name": "Heatstone",
+    "raw_bonus_chains": [],
+    "raw_tokens": [
+      {
+        "key": "TYPE",
+        "value": "Goods.Alchemical.Consumable"
+      },
+      {
+        "key": "COST",
+        "value": "20"
+      },
+      {
+        "key": "WT",
+        "value": "1"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.16"
+      },
+      {
+        "key": "DESC",
+        "value": "Alchemically treated to enhance their natural heat-generating properties, these round or ovoid stones of volcanic glass provide enough heat to keep chambers warm in the coldest winter. One heatstone keeps a 20-foot-square area comfortably warm even in extreme cold (below –20° F), or a 40-foot-square area in severe cold (between 0° F and –20° F). A single heatstone is activated by striking it against any hard surface, after which point it continues to provide heat for 24 hours. An active heatstone does not give off enough heat to cook food or cause damage."
+      }
+    ],
+    "weight_lbs": 1.0
+  },
+  "ingested_at": "2026-12-24T03:03:29Z",
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "population": "in_scope",
+  "source": {
+    "kind": "lst_token",
+    "line": 46,
+    "path": "pathfinder/paizo/player_companion/merchants_manifest/mmf_equip_general.lst",
+    "record_key": "Heatstone",
+    "sha256": "f3e90d75e53dc1b5667b24071dddef0bf0ff3b2f6504ddbcdd17900a8f3448aa"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:literal_magnitudes_only"
+  ]
+}

@@ -1,0 +1,84 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:57:03Z",
+  "data": {
+    "key": "Sunblade (Bastard)",
+    "name": "Sunblade (Bastard)",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "OUTPUTNAME",
+        "value": "Sunblade"
+      },
+      {
+        "key": "PROFICIENCY",
+        "value": "WEAPON|Sword (Bastard)"
+      },
+      {
+        "key": "TYPE",
+        "value": "Enhancement.Weapon.Martial.Exotic.Melee.Slashing.Specific.Sword"
+      },
+      {
+        "key": "COST",
+        "value": "50335"
+      },
+      {
+        "key": "WT",
+        "value": "3"
+      },
+      {
+        "key": "CRITMULT",
+        "value": "x2"
+      },
+      {
+        "key": "CRITRANGE",
+        "value": "2"
+      },
+      {
+        "key": "DAMAGE",
+        "value": "1d10"
+      },
+      {
+        "key": "EQMOD",
+        "value": "STEEL"
+      },
+      {
+        "key": "SIZE",
+        "value": "S"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "srdmagicitemsweapons"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Negative Levels"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|NegLevels|1|PREALIGN:LE,NE,CE"
+      },
+      {
+        "key": "BONUS",
+        "value": "WEAPON|DAMAGE,TOHIT|2|TYPE=Enhancement"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/wizards_of_the_coast/srd/advanced/srd_equip_weap_melee_specific.lst",
+    "sha256": "2da932d674a319190dbce77d40fc33968bcffcd34d526672d2fafeff7bb5aebf",
+    "line": 20,
+    "record_key": "Sunblade (Bastard)"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

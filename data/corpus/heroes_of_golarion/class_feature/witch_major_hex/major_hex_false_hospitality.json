@@ -1,0 +1,77 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-15T20:51:08Z",
+  "data": {
+    "key": "Witch Major Hex ~ False Hospitality",
+    "name": "Major Hex - False Hospitality",
+    "class": "Witch Major Hex",
+    "description": "DC %1 |WitchHexDC_FalseHospitality The witches of Iblydos are known for greeting travelers with warmth only to reveal their powers once their enemies have lowered their defenses. A witch can use this hex to gain the benefits of glibness with a caster level equal to the witchâ€™s level. This hex can be used once per day.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Witch Major Hex ~ False Hospitality"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.16"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "WitchClassFeatures.SpecialQuality.Supernatural.WitchHex.MajorHex"
+      },
+      {
+        "key": "PREMULT",
+        "value": "1,[PREVARGTEQ:WitchMajorHexQualify,1],[PREVARGTEQ:WitchHexAbilityLVL,10]"
+      },
+      {
+        "key": "DEFINE",
+        "value": "WitchHexDC_FalseHospitality|0"
+      },
+      {
+        "key": "SPELLS",
+        "value": "Witch|CASTERLEVEL=WitchHexAbilityLVL|Glibness"
+      },
+      {
+        "key": "DESC",
+        "value": "DC %1 |WitchHexDC_FalseHospitality"
+      },
+      {
+        "key": "DESC",
+        "value": "The witches of Iblydos are known for greeting travelers with warmth only to reveal their powers once their enemies have lowered their defenses. A witch can use this hex to gain the benefits of glibness with a caster level equal to the witchâ€™s level. This hex can be used once per day."
+      },
+      {
+        "key": "ABILITY",
+        "value": "Ability Focus|AUTOMATIC|Witch Hex ~ False Hospitality"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|WitchHexDC_FalseHospitality|WitchHexDC"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|WitchHexDC_FalseHospitality|2|PREABILITY:1,CATEGORY=FEAT|Ability Focus(Witch Hex ~ False Hospitality)"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/heroes_of_golarion/heog_abilities_class.lst",
+    "sha256": "dd1cf1089516e3f51a57c06da70954c3cf2a4c255ab95ce00245c90d81d0aeac",
+    "line": 456,
+    "record_key": "Witch Major Hex ~ False Hospitality"
+  },
+  "wiring_class": "computed",
+  "wiring_class_signals": [
+    "computed:pre_guard",
+    "derived:spells"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

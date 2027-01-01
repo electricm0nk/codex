@@ -1,0 +1,156 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T18:02:38Z",
+  "data": {
+    "key": "Dispel Magic",
+    "name": "Dispel Magic",
+    "description": "Cancels magical spells and effects.",
+    "raw_tokens": [
+      {
+        "key": "TYPE",
+        "value": "Arcane.Divine"
+      },
+      {
+        "key": "CLASSES",
+        "value": "Acolyte,Mage=3"
+      },
+      {
+        "key": "SCHOOL",
+        "value": "Abjuration"
+      },
+      {
+        "key": "COMPS",
+        "value": "V,S"
+      },
+      {
+        "key": "CASTTIME",
+        "value": "Attack action"
+      },
+      {
+        "key": "RANGE",
+        "value": "Medium"
+      },
+      {
+        "key": "TARGETAREA",
+        "value": "One spellcaster, creature, or object; or 30-ft.-radius burst"
+      },
+      {
+        "key": "DURATION",
+        "value": "Instantaneous"
+      },
+      {
+        "key": "SAVEINFO",
+        "value": "None"
+      },
+      {
+        "key": "SPELLRES",
+        "value": "No"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "msrdspells"
+      },
+      {
+        "key": "DESC",
+        "value": "Cancels magical spells and effects."
+      }
+    ],
+    "mods": [
+      {
+        "path": "modern/wizards_of_the_coast/msrd/basics/modern_fx/modernfx_spells.lst",
+        "line": 177,
+        "raw_tokens": [
+          {
+            "key": "DESC",
+            "value": "Cancels magical spells and effects.|!PRERULE:1,DisplayFullSpell"
+          }
+        ]
+      },
+      {
+        "path": "modern/wizards_of_the_coast/msrd/basics/modern_fx/modernfx_spells.lst",
+        "line": 297,
+        "raw_tokens": [
+          {
+            "key": "DESC",
+            "value": "A caster can use dispel magic to end ongoing spells that have been cast on a creature or object, to temporarily suppress the magical abilities of a magic item, to end ongoing spells (or at least their effects) within an area. A dispelled spell ends as if its duration had expired. Dispel magic can dispel (but not counter) the ongoing effects of supernatural abilities as well as spells. Dispel magic affects spell-like effects just as it affects spells. Note: The effects of spells with instantaneous duration can't be dispelled, because the magical effect is already over before the dispel magic can take effect. The caster chooses to use dispel magic in one of two ways: a targeted dispel or an area dispel: Targeted Dispel: One object, creature, or spell is the target of the spell. The caster makes a dispel check against the spell or against each ongoing spell currently in effect on the object or creature. A dispel check is 1d20 +1 per caster level (maximum +10) against a DC of 11 + the spell's caster level. If the spellcaster targets an object or creature that is the effect of an ongoing spell, he or she makes a dispel check to end the spell. If the object that is targeted is a magic item, the caster makes a dispel check against the item's caster level. If the caster succeeds, all the item's magical properties are suppressed for 1d4 rounds, after which the item recovers on its own. A suppressed item becomes nonmagical for the duration of the effect. The item's physical properties are unchanged:  A caster automatically succeeds on his or her dispel check against any spell that he or she cast. Area Dispel: The spell affects everything within a 30-foot radius. For each creature that is the target of one or more spells, the caster makes a dispel check against the spell with the highest caster level. If that fails, the caster makes dispel checks against progressively weaker spells until he or she dispels one spell (which discharges the dispel so far as that target is concerned) or fails all the checks. The creature's magic items are not affected. For each object that is the target of one or more spells, the caster make dispel checks as with creatures. Magic items are not affected by area dispels. For each ongoing area or effect spell centered within the dispel magic's area, the caster makes a dispel check to dispel the spell. For each ongoing spell whose area overlaps that of the dispel, the caster makes a dispel check to end the effect, but only within the area of the dispel magic. A caster may choose to automatically succeed on dispel checks against any spell that he or she has cast.|PRERULE:1,DisplayFullSpell"
+          }
+        ]
+      }
+    ],
+    "effective_tokens": [
+      {
+        "key": "TYPE",
+        "value": "Arcane.Divine"
+      },
+      {
+        "key": "CLASSES",
+        "value": "Acolyte,Mage=3"
+      },
+      {
+        "key": "SCHOOL",
+        "value": "Abjuration"
+      },
+      {
+        "key": "COMPS",
+        "value": "V,S"
+      },
+      {
+        "key": "CASTTIME",
+        "value": "Attack action"
+      },
+      {
+        "key": "RANGE",
+        "value": "Medium"
+      },
+      {
+        "key": "TARGETAREA",
+        "value": "One spellcaster, creature, or object; or 30-ft.-radius burst"
+      },
+      {
+        "key": "DURATION",
+        "value": "Instantaneous"
+      },
+      {
+        "key": "SAVEINFO",
+        "value": "None"
+      },
+      {
+        "key": "SPELLRES",
+        "value": "No"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "msrdspells"
+      },
+      {
+        "key": "DESC",
+        "value": "Cancels magical spells and effects."
+      },
+      {
+        "key": "DESC",
+        "value": "Cancels magical spells and effects.|!PRERULE:1,DisplayFullSpell"
+      },
+      {
+        "key": "DESC",
+        "value": "A caster can use dispel magic to end ongoing spells that have been cast on a creature or object, to temporarily suppress the magical abilities of a magic item, to end ongoing spells (or at least their effects) within an area. A dispelled spell ends as if its duration had expired. Dispel magic can dispel (but not counter) the ongoing effects of supernatural abilities as well as spells. Dispel magic affects spell-like effects just as it affects spells. Note: The effects of spells with instantaneous duration can't be dispelled, because the magical effect is already over before the dispel magic can take effect. The caster chooses to use dispel magic in one of two ways: a targeted dispel or an area dispel: Targeted Dispel: One object, creature, or spell is the target of the spell. The caster makes a dispel check against the spell or against each ongoing spell currently in effect on the object or creature. A dispel check is 1d20 +1 per caster level (maximum +10) against a DC of 11 + the spell's caster level. If the spellcaster targets an object or creature that is the effect of an ongoing spell, he or she makes a dispel check to end the spell. If the object that is targeted is a magic item, the caster makes a dispel check against the item's caster level. If the caster succeeds, all the item's magical properties are suppressed for 1d4 rounds, after which the item recovers on its own. A suppressed item becomes nonmagical for the duration of the effect. The item's physical properties are unchanged:  A caster automatically succeeds on his or her dispel check against any spell that he or she cast. Area Dispel: The spell affects everything within a 30-foot radius. For each creature that is the target of one or more spells, the caster makes a dispel check against the spell with the highest caster level. If that fails, the caster makes dispel checks against progressively weaker spells until he or she dispels one spell (which discharges the dispel so far as that target is concerned) or fails all the checks. The creature's magic items are not affected. For each object that is the target of one or more spells, the caster make dispel checks as with creatures. Magic items are not affected by area dispels. For each ongoing area or effect spell centered within the dispel magic's area, the caster makes a dispel check to dispel the spell. For each ongoing spell whose area overlaps that of the dispel, the caster makes a dispel check to end the effect, but only within the area of the dispel magic. A caster may choose to automatically succeed on dispel checks against any spell that he or she has cast.|PRERULE:1,DisplayFullSpell"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "modern/wizards_of_the_coast/msrd/basics/modern_fx/modernfx_spells.lst",
+    "sha256": "b81c9a53b4b18c2dfc26114f22ba4126a1bb9c43149af71761895d6b75640573",
+    "line": 45,
+    "record_key": "Dispel Magic"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

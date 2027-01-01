@@ -1,0 +1,48 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:26:27Z",
+  "data": {
+    "key": "Mechanical Log (Gnomish)",
+    "name": "Mechanical Log (Gnomish)",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "TYPE",
+        "value": "Goods.Tools"
+      },
+      {
+        "key": "COST",
+        "value": "750"
+      },
+      {
+        "key": "WT",
+        "value": "12"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p."
+      },
+      {
+        "key": "BONUS",
+        "value": "SKILL|Profession (Navigator)|1|TYPE=Circumstance"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/mongoose_publishing/travellers_tales/seas_of_blood/seabloodequip.lst",
+    "sha256": "f26171ec08b08df95512f6558124cc98ee633b26a4ce4114cb5bccd15fc56133",
+    "line": 8,
+    "record_key": "Mechanical Log (Gnomish)"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

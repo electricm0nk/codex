@@ -1,0 +1,51 @@
+{
+  "codex_generated_name": false,
+  "completeness": "full",
+  "data": {
+    "category": "MagicItems",
+    "cost_gp": 600.0,
+    "description": "When thrown on the floor, illuminates all footprints made in the last 24 hours",
+    "key": "Evidentiary Dust",
+    "name": "Evidentiary Dust",
+    "raw_bonus_chains": [],
+    "raw_tokens": [
+      {
+        "key": "TYPE",
+        "value": "Magic.Wondrous.Consumable"
+      },
+      {
+        "key": "COST",
+        "value": "600"
+      },
+      {
+        "key": "WT",
+        "value": "0"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.30"
+      },
+      {
+        "key": "SPROP",
+        "value": "When thrown on the floor, illuminates all footprints made in the last 24 hours"
+      }
+    ],
+    "weight_lbs": 0.0
+  },
+  "ingested_at": "2026-12-24T03:03:29Z",
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "population": "in_scope",
+  "source": {
+    "kind": "lst_token",
+    "line": 11,
+    "path": "pathfinder/paizo/player_companion/dungeoneers_handbook/dh_equip_magic_items.lst",
+    "record_key": "Evidentiary Dust",
+    "sha256": "45084b471fd250b935fb0cd728e76221a297faddca29ea6f1b397a15809e0bad"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:literal_magnitudes_only"
+  ]
+}

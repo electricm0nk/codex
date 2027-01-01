@@ -1,0 +1,52 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:42:38Z",
+  "data": {
+    "key": "Standard Selection ~ Familiar",
+    "name": "Familiar (Default)",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Standard Selection ~ Familiar"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Internal"
+      },
+      {
+        "key": "TYPE",
+        "value": "FamiliarBase.FamiliarSelection"
+      },
+      {
+        "key": "!PREABILITY",
+        "value": "1,CATEGORY=Internal,TYPE.FamiliarAlternate"
+      },
+      {
+        "key": "PREVAREQ",
+        "value": "StandardFamiliarAllowed,0"
+      },
+      {
+        "key": "COMPANIONLIST",
+        "value": "Familiar|Companion ~ Bat,Companion ~ Cat,Companion ~ Hawk,Companion ~ Lizard,Companion ~ Owl,Companion ~ Rat,Companion ~ Raven,Companion ~ Snake (Viper/Tiny),Companion ~ Toad,Companion ~ Weasel"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/wizards_of_the_coast/rsrd/basics/rsrd_abilities_class.lst",
+    "sha256": "ca0bef1fcc6708cfcef9840bf114c26eae5b37fb0d5bf5c81e6b4e1cb7b31677",
+    "line": 590,
+    "record_key": "Standard Selection ~ Familiar"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

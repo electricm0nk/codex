@@ -28,6 +28,7 @@ function describeSteps(row) {
     else if (step.op === 'key') parts.push(`key ${step.key}`);
     else if (step.op === 'scroll') parts.push(`scroll (${step.ticks ?? 5} ticks)`);
     else if (step.op === 'wait') parts.push(`wait ${step.ms ?? 500}ms`);
+    else if (step.op === 'resize') parts.push(`resize window ${step.w}x${step.h}`);
     else parts.push(step.op);
   }
   return parts.length ? parts.join('; ') : '_(none)_';
@@ -38,6 +39,8 @@ function describeMarkerExpected(row) {
   if (row.marker) bits.push(`marker: \`${row.marker}\``);
   if (row.expect?.length) bits.push(`expect: ${row.expect.map((s) => `\`${s}\``).join(', ')}`);
   if (row.selectsNonEmpty?.length) bits.push(`selects non-empty: ${row.selectsNonEmpty.map((s) => `\`${s}\``).join(', ')}`);
+  if (row.fullyVisible?.length) bits.push(`wholly on screen: ${row.fullyVisible.map((s) => `\`${s}\``).join(', ')}`);
+  if (row.noScroll?.length) bits.push(`does not scroll: ${row.noScroll.map((s) => `\`${s}\``).join(', ')}`);
   return bits.length ? bits.join('<br>') : '_(none — manual row)_';
 }
 
@@ -46,6 +49,8 @@ function describeRedCondition(row) {
   if (row.expect?.length) bits.push('any expect string missing');
   if (row.forbid?.length) bits.push(`row forbid string present (${row.forbid.map((s) => `\`${s}\``).join(', ')})`);
   if (row.selectsNonEmpty?.length) bits.push('a listed select has zero options');
+  if (row.fullyVisible?.length) bits.push('a listed box missing or cut off by the window or a box around it');
+  if (row.noScroll?.length) bits.push('a listed box scrolls');
   bits.push('a click target not found on screen (layout drift)');
   return bits.join('; ');
 }

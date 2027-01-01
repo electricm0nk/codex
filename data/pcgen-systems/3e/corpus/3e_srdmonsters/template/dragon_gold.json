@@ -1,0 +1,56 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:57:25Z",
+  "data": {
+    "key": "Dragon(Gold)",
+    "name": "Dragon(Gold)",
+    "raw_tokens": [
+      {
+        "key": "VISIBLE",
+        "value": "NO"
+      },
+      {
+        "key": "DR",
+        "value": "5/+1|PREHD:MIN=20,MAX=25"
+      },
+      {
+        "key": "DR",
+        "value": "10/+1|PREHD:MIN=26,MAX=31"
+      },
+      {
+        "key": "DR",
+        "value": "15/+2|PREHD:MIN=32,MAX=37"
+      },
+      {
+        "key": "DR",
+        "value": "20/+3|PREHD:MIN=38"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "srdmonstersdragons"
+      },
+      {
+        "key": "REMOVABLE",
+        "value": "YES"
+      }
+    ],
+    "description": null
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/wizards_of_the_coast/srd/monsters/srd_templates_creatures.lst",
+    "sha256": "fa3c99e894b6b24fdcf810372649786aedaf199d0303cd5ba60ea705f41d2f05",
+    "line": 15,
+    "record_key": "Dragon(Gold)"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:simple_filename_kind_ingest"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

@@ -1,0 +1,100 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-26T22:38:44Z",
+  "data": {
+    "key": "Magecraft (Spiritual)",
+    "name": "Magecraft (Spiritual)",
+    "description": "You have the blood of mages running through your veins.",
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "FEAT"
+      },
+      {
+        "key": "TYPE",
+        "value": "Channeling.Magecraft"
+      },
+      {
+        "key": "VISIBLE",
+        "value": "YES"
+      },
+      {
+        "key": "!PREABILITY",
+        "value": "1,CATEGORY=FEAT,Magecraft (Charismatic),Magecraft (Hermetic)"
+      },
+      {
+        "key": "!PRETEMPLATE",
+        "value": "1,Heroic Path (Spellsoul)"
+      },
+      {
+        "key": "DEFINE",
+        "value": "MageStat|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "SpellEnergy|0"
+      },
+      {
+        "key": "DESC",
+        "value": "You have the blood of mages running through your veins."
+      },
+      {
+        "key": "BONUS",
+        "value": "ABILITYPOOL|Spell Pool Lvl 0|3"
+      },
+      {
+        "key": "BONUS",
+        "value": "ABILITYPOOL|Spell Pool Lvl 1|1"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|BASESPELLSTAT|WIS"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|MageStat|WIS"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|SpellEnergy|MageStat"
+      },
+      {
+        "key": "CSKILL",
+        "value": "Spellcraft"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "123"
+      },
+      {
+        "key": "ASPECT",
+        "value": "Key Stat|Wisdom (%1)|MageStat"
+      },
+      {
+        "key": "ASPECT",
+        "value": "Spell Energy|%1|SpellEnergy"
+      },
+      {
+        "key": "ASPECT",
+        "value": "Times Per Day|%1 0 Level Spells|MageStat+3"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/fantasy_flight_games/midnight_campaign/campaign_setting/midnight_feats.lst",
+    "sha256": "b4ce41353951dfda2c6b7d81b5a67c63e946480c4dc242c4f2157e6969a1bbdf",
+    "line": 25,
+    "record_key": "Magecraft (Spiritual)"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

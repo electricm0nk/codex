@@ -1,0 +1,54 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-26T22:38:44Z",
+  "data": {
+    "key": "Elf Elfling ~ Herbalists",
+    "name": "Herbalists",
+    "description": "May begin play with up to 10 doses of orcbane poison (at one-quarter normal cost)",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Elf Elfling ~ Herbalists"
+      },
+      {
+        "key": "SORTKEY",
+        "value": "Racial_ElfElfling"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "RacialTraits.SpecialQuality.ElfElflingRacialAbilities"
+      },
+      {
+        "key": "VISIBLE",
+        "value": "EXPORT"
+      },
+      {
+        "key": "DESC",
+        "value": "May begin play with up to 10 doses of orcbane poison (at one-quarter normal cost)"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "43"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/fantasy_flight_games/midnight_campaign/campaign_setting/midnight_abilities_racial.lst",
+    "sha256": "cf0da9581433b980a620340c0c7921089030f5e3d2542d45b6c8dd043f05fbf0",
+    "line": 257,
+    "record_key": "Elf Elfling ~ Herbalists"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

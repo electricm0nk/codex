@@ -1,0 +1,56 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:51:50Z",
+  "data": {
+    "key": "Moderate Poultice",
+    "name": "Moderate Poultice",
+    "description": "%1/day",
+    "raw_tokens": [
+      {
+        "key": "OUTPUTNAME",
+        "value": "Brew Moderate Poultice"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "SpecialQuality.HerbalistMod"
+      },
+      {
+        "key": "VISIBLE",
+        "value": "YES"
+      },
+      {
+        "key": "DESC",
+        "value": "%1/day|HerbalistModeratePoultices"
+      },
+      {
+        "key": "MULT",
+        "value": "YES"
+      },
+      {
+        "key": "CHOOSE",
+        "value": "STRING|Cure Moderate Wounds|Love Potion|Protection From Evil|Remove Disease|Repel Minor Undead"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/avalanche_press/vlad_the_impaler/vlad_abilities_class.lst",
+    "sha256": "e21f99ac7530ad8b6cdf280e4e8864fcdbf2ff997a8259f79912178fdb5f4120",
+    "line": 23,
+    "record_key": "Moderate Poultice"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

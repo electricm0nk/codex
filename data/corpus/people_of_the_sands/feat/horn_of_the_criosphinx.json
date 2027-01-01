@@ -1,0 +1,30 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T03:04:07Z",
+  "data": {
+    "key": "Horn of the Criosphinx",
+    "category": "Combat",
+    "name": "Horn of the Criosphinx",
+    "description": "You end your charge in a devastating two-handed attack. Whenever you make a successful charge attack while wielding a two-handed weapon in both hands, add two times your Strength bonus to the damage roll. Special: A monk can use this feat as long as he is wielding a two-handed weapon or both his hands are empty.",
+    "prerequisites": [
+      "PREMULT:1,[PRETOTALAB:6],[PRECLASS:1,Monk=6]",
+      "PRETEXT:Base attack bonus +6 or monk level 6th."
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/people_of_the_sands/psand_feats.lst",
+    "sha256": "9e3b4d8c75a5fefb8969bc725b423742e9dcc6aed8ba1adc0c342edd2196d7db",
+    "line": 12,
+    "record_key": "Horn of the Criosphinx"
+  },
+  "wiring_class": "ambiguous",
+  "wiring_class_signals": [
+    "ambiguous:prose_ability_scaling",
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

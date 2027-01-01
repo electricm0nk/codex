@@ -1,0 +1,26 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-15T11:50:59Z",
+  "data": {
+    "key": "Elemental Aura (Cold)",
+    "school": "Evocation",
+    "level": null,
+    "description": "This spell forms an aura of energy around you, damaging all those that come near you. Creatures adjacent to you when this spell is cast and at the start of your turn take 2d6 points of cold damage. Creatures affected by your aura are fatigued. A creature that is already fatigued suffers no additional effect.  Creatures adjacent to you are allowed a Reflex save to halve the damage and negate the fatigue."
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/advanced_class_origins/aco_spells.lst",
+    "sha256": "86617d505019b007e8cb35b6111cc23e670da4d5e4be279c72114894c727c748",
+    "line": 19,
+    "record_key": "Elemental Aura (Cold)"
+  },
+  "wiring_class": "derived",
+  "wiring_class_signals": [
+    "derived:prose_expr"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

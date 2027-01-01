@@ -1,0 +1,53 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T06:47:31Z",
+  "data": {
+    "key": "Discovery ~ Phantom Limb",
+    "name": "Phantom Limb",
+    "class": "Alchemist",
+    "description": "The alchemist can manifest a ghostly, incorporeal arm that juts out from his torso. This phantom limb does not grant the alchemist any extra attacks or actions per round, and it cannot hold or grab anything (including incorporeal objects). The alchemist may use his phantom limb to make a touch attack against a foe as a standard action, scraping away at the very fibers of the victim's soul. This attack deals %1d4 points of damage (Fortitude half, DC %2). Creatures that are immune to incorporeal attacks are immune to this damage, but otherwise the damage bypasses all forms of damage reduction except DR/ epic. The alchemist may suppress or activate this ability as a free action, and can use his phantom limb for %3 rounds per day (these rounds need not be consecutive).|AlchemistDiscoveryLVL|10+floor(AlchemistDiscoveryLVL/2)+INT|3+INT",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Discovery ~ Phantom Limb"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "AlchemistClassFeatures.SpecialAttack.AlchemistDiscovery"
+      },
+      {
+        "key": "PREVARGTEQ",
+        "value": "DiscoveryQualifyLVL,8"
+      },
+      {
+        "key": "DESC",
+        "value": "The alchemist can manifest a ghostly, incorporeal arm that juts out from his torso. This phantom limb does not grant the alchemist any extra attacks or actions per round, and it cannot hold or grab anything (including incorporeal objects). The alchemist may use his phantom limb to make a touch attack against a foe as a standard action, scraping away at the very fibers of the victim's soul. This attack deals %1d4 points of damage (Fortitude half, DC %2). Creatures that are immune to incorporeal attacks are immune to this damage, but otherwise the damage bypasses all forms of damage reduction except DR/ epic. The alchemist may suppress or activate this ability as a free action, and can use his phantom limb for %3 rounds per day (these rounds need not be consecutive).|AlchemistDiscoveryLVL|10+floor(AlchemistDiscoveryLVL/2)+INT|3+INT"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.21"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/undead_slayers_handbook/ush_abilities_class.lst",
+    "sha256": "0bdb4a98e733797fc91d13c8149710951eb368f6b51661b4a83a925a99fdf412",
+    "line": 14,
+    "record_key": "Discovery ~ Phantom Limb"
+  },
+  "wiring_class": "derived",
+  "wiring_class_signals": [
+    "derived:prose_formula_segment",
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

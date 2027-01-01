@@ -1,0 +1,77 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T06:47:31Z",
+  "data": {
+    "key": "Winter Mystery ~ Wintry Touch",
+    "name": "Wintry Touch",
+    "class": "Oracle",
+    "description": " As a standard action, you can perform a melee touch attack that deals 1d6+%1 points of cold damage. You can use the wintry touch ability %2 times per day.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Winter Mystery ~ Wintry Touch"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "OracleClassFeatures.SpecialQuality.OracleRevelation.WinterRevelation.Supernatural"
+      },
+      {
+        "key": "DEFINE",
+        "value": "WintryTouchDamage|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "WintryTouchTimes|0"
+      },
+      {
+        "key": "DESC",
+        "value": " As a standard action, you can perform a melee touch attack that deals 1d6+%1 points of cold damage. You can use the wintry touch ability %2 times per day."
+      },
+      {
+        "key": "DESC",
+        "value": ",Medium, or Large|PREVARGTEQ:OracleLVL,9"
+      },
+      {
+        "key": "DESC",
+        "value": "air, earth, fire, or water elemental to serve you. It remains for %1 rounds. You can use this ability %2 times once per day. You must be at least 3rd level to select this revelation.|WintryTouchDamage|WintryTouchTimes"
+      },
+      {
+        "key": "DESC",
+        "value": " Any weapon that you wield is treated as a frost weapon.|PREVARGTEQ:OracleLVL,11"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|WintryTouchDamage|floor(OracleLVL/2)"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|WintryTouchTimes|3+CHA"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.27"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/people_of_the_north/potn_abilities_class.lst",
+    "sha256": "047d587c19d2ae9de6917e6f67cadc4e2ecce197dad2bb81a157d78bce93965d",
+    "line": 25,
+    "record_key": "Winter Mystery ~ Wintry Touch"
+  },
+  "wiring_class": "computed",
+  "wiring_class_signals": [
+    "computed:pre_guard",
+    "derived:bonus"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

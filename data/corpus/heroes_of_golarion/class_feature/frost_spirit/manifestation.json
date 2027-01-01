@@ -1,0 +1,52 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-15T20:51:08Z",
+  "data": {
+    "key": "Frost Spirit ~ Manifestation",
+    "name": "Manifestation",
+    "class": "Shaman",
+    "description": "Upon reaching 20th level, the shaman becomes a being of ice and snow. The shaman gains immunity to cold. She can also apply any one of the following feats to any spell with the cold descriptor that she casts without increasing the spellâ€™s level or casting time: Enlarge Spell, Extend Spell, Silent Spell, or Still Spell. She doesnâ€™t need to have these feats to use this ability.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Frost Spirit ~ Manifestation"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.11"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Shaman Class Feature.Supernatural.SpecialQuality"
+      },
+      {
+        "key": "DESC",
+        "value": "Upon reaching 20th level, the shaman becomes a being of ice and snow. The shaman gains immunity to cold. She can also apply any one of the following feats to any spell with the cold descriptor that she casts without increasing the spellâ€™s level or casting time: Enlarge Spell, Extend Spell, Silent Spell, or Still Spell. She doesnâ€™t need to have these feats to use this ability."
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Immunity to Cold"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/heroes_of_golarion/heog_abilities_class.lst",
+    "sha256": "dd1cf1089516e3f51a57c06da70954c3cf2a4c255ab95ce00245c90d81d0aeac",
+    "line": 293,
+    "record_key": "Frost Spirit ~ Manifestation"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

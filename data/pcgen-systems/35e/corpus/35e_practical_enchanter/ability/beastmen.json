@@ -1,0 +1,52 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:22:50Z",
+  "data": {
+    "key": "Shapeshift ~ Animalistic",
+    "name": "Beastmen",
+    "description": "Beastmen are a minor variant who are permanently shapeshifted into an animalistic humanoid form. (a personal L2 effect, with a normal cost of 12,000 GP).",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Shapeshift ~ Animalistic"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "TalentVirtualGoldChoice.EclipseAbilityOutput"
+      },
+      {
+        "key": "DESC",
+        "value": "Beastmen are a minor variant who are permanently shapeshifted into an animalistic humanoid form. (a personal L2 effect, with a normal cost of 12,000 GP)."
+      },
+      {
+        "key": "COST",
+        "value": "12000"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.182"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/distant_horizons_games/the_practical_enchanter/practical_enchanter_abilities_talents.lst",
+    "sha256": "2bbedce86ca3f5f74a5c028ca088faba1e53db399343dc58d35dc8f2441dbda0",
+    "line": 102,
+    "record_key": "Shapeshift ~ Animalistic"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

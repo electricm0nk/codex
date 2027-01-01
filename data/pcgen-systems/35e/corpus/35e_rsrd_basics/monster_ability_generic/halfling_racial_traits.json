@@ -1,0 +1,56 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:42:42Z",
+  "data": {
+    "key": "Halfling Racial Traits",
+    "name": "Halfling Racial Traits",
+    "description": "+2 racial bonus on Climb, Jump, and Move Silently checks: Halflings are agile, surefooted, and athletic.",
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "SpecialQuality.Extraordinary"
+      },
+      {
+        "key": "VISIBLE",
+        "value": "EXPORT"
+      },
+      {
+        "key": "DESC",
+        "value": "+2 racial bonus on Climb, Jump, and Move Silently checks: Halflings are agile, surefooted, and athletic.|PREABILITY:1,CATEGORY=Special Ability,Halfling ~ Racial Skill Bonus"
+      },
+      {
+        "key": "DESC",
+        "value": "&nl;+1 racial bonus on all saving throws: Halflings are surprisingly capable of avoiding mishaps.|PREABILITY:1,CATEGORY=Special Ability,Halfling ~ Racial +1 Save Bonus"
+      },
+      {
+        "key": "DESC",
+        "value": "&nl;+2 morale bonus on saving throws against fear. This bonus stacks with the halfling's +1 bonus on saving throws in general.|PREABILITY:1,CATEGORY=Special Ability,Halfling ~ Racial +2 Save Bonus"
+      },
+      {
+        "key": "DESC",
+        "value": "&nl;+1 racial bonus on attack rolls with a thrown weapon and slings: Throwing and slinging stones is a universal sport among halflings, and they develop especially good aim.|PREABILITY:1,CATEGORY=Special Ability,Halfling ~ Racial Attack Bonus"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/wizards_of_the_coast/rsrd/basics/rsrd_abilities_race.lst",
+    "sha256": "7de9eb26fecc48989a24b8ae1815a34795fa4bdd638078a45da02a3f654a8023",
+    "line": 542,
+    "record_key": "Halfling Racial Traits"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

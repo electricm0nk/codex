@@ -1,0 +1,125 @@
+{
+  "campaign": "Fort Griffin Echo Vol. 1 No. 1",
+  "files": {
+    "listed_but_absent": [],
+    "listed_from_other_books": [],
+    "not_enumerated": [
+      "fge-1-1_weaponprofs.lst"
+    ],
+    "not_ingested": {
+      "sidewinder/doghouse_rules/fort_griffin_echo/volume1number1/fge-1-1_weaponprofs.lst": {
+        "rows": 3,
+        "tag": "WEAPONPROF"
+      }
+    },
+    "options_on_files_of_other_books": [],
+    "own": [
+      "sidewinder/doghouse_rules/fort_griffin_echo/volume1number1/fge-1-1_classes_prestige.lst",
+      "sidewinder/doghouse_rules/fort_griffin_echo/volume1number1/fge-1-1_equip_weap_ammo.lst",
+      "sidewinder/doghouse_rules/fort_griffin_echo/volume1number1/fge-1-1_equip_weap_melee.lst",
+      "sidewinder/doghouse_rules/fort_griffin_echo/volume1number1/fge-1-1_equip_weap_ranged.lst",
+      "sidewinder/doghouse_rules/fort_griffin_echo/volume1number1/fge-1-1_equip.lst",
+      "sidewinder/doghouse_rules/fort_griffin_echo/volume1number1/fge-1-1_feats.lst",
+      "sidewinder/doghouse_rules/fort_griffin_echo/volume1number1/fge-1-1_weaponprofs.lst"
+    ],
+    "read_as_windows_1252": []
+  },
+  "game_mode": "Sidewinder",
+  "generated_by": "scripts/book_lane.py",
+  "id": "sidewinder_fge_1_1",
+  "kinds": {
+    "class": {
+      "excluded": {},
+      "held": 3,
+      "pcgen": 3
+    },
+    "equipment": {
+      "excluded": {},
+      "held": 8,
+      "pcgen": 8
+    },
+    "feat": {
+      "excluded": {},
+      "held": 7,
+      "pcgen": 7
+    }
+  },
+  "license": {
+    "copyright_lines": 7,
+    "islicensed": null,
+    "isogl": true,
+    "license_lines": 0,
+    "license_lines_claiming_names": [],
+    "pi_names": 0,
+    "pi_review": "not needed",
+    "records_processed": 18,
+    "records_redacted": 0,
+    "third_party_copyright_lines": [
+      3,
+      5,
+      6
+    ]
+  },
+  "needs": [
+    {
+      "campaign": "Sidewinder: Recoiled",
+      "path": "sidewinder/doghouse_rules/sidewinder_recoiled_rpg/sidewinder_recoiled.pcc",
+      "status": "held:sidewinder_recoiled"
+    }
+  ],
+  "oracle_sha": "7f818006e371188e5717fd18d74d18a420747fc6",
+  "pcgen_path": "sidewinder/doghouse_rules/fort_griffin_echo/volume1number1/fge-1-1.pcc",
+  "rows": {
+    "mod_rows_as_records": 0,
+    "mod_rows_merged": 0,
+    "mod_rows_not_merged": [],
+    "not_units": {
+      "class level or SUBCLASS line (in its class record: data.class_lines)": [
+        "fge-1-1_classes_prestige.lst:11",
+        "fge-1-1_classes_prestige.lst:12",
+        "fge-1-1_classes_prestige.lst:13",
+        "fge-1-1_classes_prestige.lst:14",
+        "fge-1-1_classes_prestige.lst:15",
+        "fge-1-1_classes_prestige.lst:23",
+        "fge-1-1_classes_prestige.lst:24",
+        "fge-1-1_classes_prestige.lst:25",
+        "fge-1-1_classes_prestige.lst:26",
+        "fge-1-1_classes_prestige.lst:27",
+        "fge-1-1_classes_prestige.lst:35",
+        "fge-1-1_classes_prestige.lst:36",
+        "fge-1-1_classes_prestige.lst:37",
+        "fge-1-1_classes_prestige.lst:38",
+        "fge-1-1_classes_prestige.lst:39",
+        "fge-1-1_classes_prestige.lst:40",
+        "fge-1-1_classes_prestige.lst:41",
+        "fge-1-1_classes_prestige.lst:42",
+        "fge-1-1_classes_prestige.lst:43",
+        "fge-1-1_classes_prestige.lst:44"
+      ],
+      "further CLASS: line of the class above (in its class record: data.class_lines)": [
+        "fge-1-1_classes_prestige.lst:10",
+        "fge-1-1_classes_prestige.lst:20",
+        "fge-1-1_classes_prestige.lst:22",
+        "fge-1-1_classes_prestige.lst:32",
+        "fge-1-1_classes_prestige.lst:34",
+        "fge-1-1_classes_prestige.lst:8"
+      ]
+    },
+    "pcc_rule_lines": [],
+    "source_rows": 44
+  },
+  "schema_version": 1,
+  "system": "sidewinder",
+  "todo": [
+    {
+      "command": "grep -h '^COPYRIGHT:' \"$PCGEN_CORPUS_ROOT/sidewinder/doghouse_rules/fort_griffin_echo/volume1number1/fge-1-1.pcc\"",
+      "what": "third-party COPYRIGHT line(s) [3, 5, 6] (1-based, among the COPYRIGHT: lines): review the units they name before records ship",
+      "where": "sidewinder/doghouse_rules/fort_griffin_echo/volume1number1/fge-1-1.pcc"
+    },
+    {
+      "command": "grep -c -v -E '^(#|[[:space:]]*$|SOURCE[A-Z]*:)' \"$PCGEN_CORPUS_ROOT/sidewinder/doghouse_rules/fort_griffin_echo/volume1number1/fge-1-1_weaponprofs.lst\"",
+      "what": "3 row(s) of 1 WEAPONPROF file(s) not ingested: no record shape for the kind (book.json files.not_ingested)",
+      "where": "sidewinder/doghouse_rules/fort_griffin_echo/volume1number1/fge-1-1_weaponprofs.lst"
+    }
+  ]
+}

@@ -1,0 +1,28 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-23T10:32:29Z",
+  "data": {
+    "key": "Expert Boarder",
+    "category": "General",
+    "name": "Expert Boarder",
+    "description": "You are as comfortable swinging from a rope or dangling from a ship's rigging as you are on stable land. Acrobatics and Climb are class skills for you. You gain a +2 bonus on Acrobatics and Climb checks to climb or swing on a rope or ship's rigging. You do not provoke attacks of opportunity from climbing or swinging on a rope or ship's rigging.",
+    "prerequisites": [
+      "PRETEXT:Member of the Gray Corsairs."
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/campaign_setting/andoran_birthplace_of_freedom/abof_feats.lst",
+    "sha256": "e3620f2161ce79aa06a6503e8550b5b240096292582dced7550c73f58ae5678a",
+    "line": 11,
+    "record_key": "Expert Boarder"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

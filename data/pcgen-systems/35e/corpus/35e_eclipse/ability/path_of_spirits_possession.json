@@ -1,0 +1,60 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:22:14Z",
+  "data": {
+    "key": "The Path of Spirits ~ Possession",
+    "name": "Path of Spirits / Possession",
+    "description": "The master of Possession may project him- or herself into another's person's body to seize control. The Witch's body remains in a deep trance for the duration. The initial attempt costs 3 Power, plus 1 Power per hour the effect is maintained. This Power only works on living creatures roughly like the Witch's own species. Another +6 CP eliminates the maintenance cost and +6 CP more allows the character to abandon his or her own body and eject the old character's soul ~ either simply sending it on to the afterlife or forcing it into their old body with Spirit Binding. Finally, for an additional +6 CP, the user may possess dead or alien bodies.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "The Path of Spirits ~ Possession"
+      },
+      {
+        "key": "SORTKEY",
+        "value": "Witchcraft_4o"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Paths.WitchcraftOutput.WitchcraftAdvancedAbilities"
+      },
+      {
+        "key": "PREABILITY",
+        "value": "2,CATEGORY=Special Ability,Witchcraft"
+      },
+      {
+        "key": "DESC",
+        "value": "The master of Possession may project him- or herself into another's person's body to seize control. The Witch's body remains in a deep trance for the duration. The initial attempt costs 3 Power, plus 1 Power per hour the effect is maintained. This Power only works on living creatures roughly like the Witch's own species. Another +6 CP eliminates the maintenance cost and +6 CP more allows the character to abandon his or her own body and eject the old character's soul ~ either simply sending it on to the afterlife or forcing it into their old body with Spirit Binding. Finally, for an additional +6 CP, the user may possess dead or alien bodies."
+      },
+      {
+        "key": "COST",
+        "value": "6"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.117"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/distant_horizons_games/eclipse_d20_classless/eclipse_abilities_paths.lst",
+    "sha256": "3f67f3883b6c75ba41ab60f4619ac522fd536197d3783e68a97c1a082beb50d5",
+    "line": 668,
+    "record_key": "The Path of Spirits ~ Possession"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

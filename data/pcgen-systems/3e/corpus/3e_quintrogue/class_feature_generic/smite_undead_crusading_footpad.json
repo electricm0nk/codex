@@ -1,0 +1,56 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:54:33Z",
+  "data": {
+    "key": "Smite Undead ~ Crusading Footpad",
+    "name": "Smite Undead",
+    "description": "+%1d%2",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Smite Undead ~ Crusading Footpad"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "SpecialQuality"
+      },
+      {
+        "key": "DEFINE",
+        "value": "SmiteUndeadDie|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "SmiteUndead|0"
+      },
+      {
+        "key": "DESC",
+        "value": " +%1d%2|SmiteUndead|SmiteUndeadDie"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|SmiteUndeadDie|6"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/mongoose_publishing/collectors_series/quintessential_rogue/quintrogue_abilities_class.lst",
+    "sha256": "3d3cace0d825d395b02a642eba22423aa0c682dda35a674a28c90440af4b0631",
+    "line": 22,
+    "record_key": "Smite Undead ~ Crusading Footpad"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

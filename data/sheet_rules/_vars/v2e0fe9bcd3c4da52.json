@@ -1,0 +1,1 @@
+{"var":"v2e0fe9bcd3c4da52","label":"Ravener Hunter Revelation DC","declared_by":["blood_of_the_beast:class_feature:ravener_hunter_charged_by_nature"],"contributions":[{"rule_id":"blood_of_the_beast:class_feature:ravener_hunter_charged_by_nature","expr":{"Sum":[{"Const":10},{"Div":[{"Var":"vc3124f12718cbc3c"},{"Const":2}]},{"AbilityMod":"Cha"}]},"when":"Always"}],"provenance":{}}

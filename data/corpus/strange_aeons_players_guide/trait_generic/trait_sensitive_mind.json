@@ -1,0 +1,56 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T01:04:36Z",
+  "data": {
+    "key": "Trait ~ Sensitive Mind",
+    "name": "Sensitive Mind",
+    "description": "You awake in the asylum horribly aware of dangers lurking nearby. While your memories are hazy and indistinct, everything around you looks vibrant and clear. You have an inkling that you have always been perceptive and can tell a lot about a person even in a quick meeting. This sensitivity can overwhelm you at times, especially in your current situation. You gain a +1 trait bonus on Appraise, Perception, and Sense Motive checks, and one of these (your choice) is a class skill for you. In addition, once per week you can use the psychometry occult skill unlock even if you are not capable of casting psychic spells or have the Psychic Sensitivity feat. See Pathfinder RPG Occult Adventures for more information on psychometry and other relevant occult skill unlocks.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Trait ~ Sensitive Mind"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Trait.CampaignTrait"
+      },
+      {
+        "key": "PREMULT",
+        "value": "1,[PREABILITY:1,CATEGORY=Special Ability,Sensitive Mind],[!PREABILITY:1,CATEGORY=Special Ability,TYPE.CampaignTrait]"
+      },
+      {
+        "key": "DESC",
+        "value": "You awake in the asylum horribly aware of dangers lurking nearby. While your memories are hazy and indistinct, everything around you looks vibrant and clear. You have an inkling that you have always been perceptive and can tell a lot about a person even in a quick meeting. This sensitivity can overwhelm you at times, especially in your current situation. You gain a +1 trait bonus on Appraise, Perception, and Sense Motive checks, and one of these (your choice) is a class skill for you. In addition, once per week you can use the psychometry occult skill unlock even if you are not capable of casting psychic spells or have the Psychic Sensitivity feat. See Pathfinder RPG Occult Adventures for more information on psychometry and other relevant occult skill unlocks."
+      },
+      {
+        "key": "BONUS",
+        "value": "SKILL|Appraise,Perception,Sense Motive|1|TYPE=Trait"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.9"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/adventure_path/strange_aeons/players_guide/sa_abilities.lst",
+    "sha256": "4410c54fbf55c9fd4b84ba55ab235f56f6bada9698f3b7ba2301dbc0e48f083c",
+    "line": 12,
+    "record_key": "Trait ~ Sensitive Mind"
+  },
+  "wiring_class": "computed",
+  "wiring_class_signals": [
+    "computed:pre_guard"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

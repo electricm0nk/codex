@@ -1,0 +1,48 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-23T09:44:44Z",
+  "data": {
+    "key": "Order of the Staff ~ Synchronized Smash",
+    "name": "Synchronized Smash",
+    "description": "The cavalier can utilize the power of his spellcasting allies to make devastating attacks against the allies' targets. If the cavalier is adjacent to an enemy affected by a targeted or area spell or spell-like ability cast by one of the cavalier's allies, he can make an immediate attack of opportunity against the affected creature. If the cavalier is also affected by the spell (such as by being caught in the area of the same fireball spell), during the rest of that round he automatically confirms any critical hits made against the affected creature while using this ability.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Order of the Staff ~ Synchronized Smash"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Extraordinary.CavalierOrderAbility.SpecialQuality"
+      },
+      {
+        "key": "DESC",
+        "value": "The cavalier can utilize the power of his spellcasting allies to make devastating attacks against the allies' targets. If the cavalier is adjacent to an enemy affected by a targeted or area spell or spell-like ability cast by one of the cavalier's allies, he can make an immediate attack of opportunity against the affected creature. If the cavalier is also affected by the spell (such as by being caught in the area of the same fireball spell), during the rest of that round he automatically confirms any critical hits made against the affected creature while using this ability."
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.24"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/knights_of_the_inner_sea/kotis_abilities.lst",
+    "sha256": "2b1f6abb7bd7deafff5503145acaa1c8ae1968f639a530a19376d1eb3e3c97f3",
+    "line": 76,
+    "record_key": "Order of the Staff ~ Synchronized Smash"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

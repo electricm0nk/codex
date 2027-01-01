@@ -449,7 +449,7 @@ def build_corpus_index(corpus_root: str, books: set[str] | None = None) -> dict:
             continue
         book = book_override if book_override is not None else os.path.relpath(root, corpus_root).split(os.sep)[0]
         for path in glob.glob(os.path.join(root, "**", "*.json"), recursive=True):
-            if os.path.basename(path) == "LICENSE.json":
+            if os.path.basename(path) in ("LICENSE.json", "book.json"):
                 continue
             try:
                 with open(path, "r", encoding="utf-8") as fh:
@@ -532,7 +532,7 @@ def build_corpus_key_index(corpus_root: str, books: set[str] | None = None) -> d
             continue
         book = book_override if book_override is not None else os.path.relpath(root, corpus_root).split(os.sep)[0]
         for path in glob.glob(os.path.join(root, "**", "*.json"), recursive=True):
-            if os.path.basename(path) == "LICENSE.json":
+            if os.path.basename(path) in ("LICENSE.json", "book.json"):
                 continue
             try:
                 with open(path, "r", encoding="utf-8") as fh:
@@ -629,7 +629,7 @@ def build_cross_book_key_index(corpus_root: str, books: set[str] | None = None) 
         if not os.path.isdir(root):
             continue
         for path in glob.glob(os.path.join(root, "**", "*.json"), recursive=True):
-            if os.path.basename(path) == "LICENSE.json":
+            if os.path.basename(path) in ("LICENSE.json", "book.json"):
                 continue
             try:
                 with open(path, "r", encoding="utf-8") as fh:

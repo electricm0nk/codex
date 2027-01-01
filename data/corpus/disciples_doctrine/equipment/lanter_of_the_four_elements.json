@@ -1,0 +1,71 @@
+{
+  "codex_generated_name": false,
+  "completeness": "full",
+  "data": {
+    "category": "General",
+    "cost_gp": 1500.0,
+    "description": "This bronze lantern has a square base and four glass panels, each of which represents one of the fundamental elements in the color, shape, and quality of the light that passes through it. The lantern shines light as per the light spell, and as long as the bearer carries it the lantern protects her from heat and cold as per endure elements. (The bearer can turn the lantern's light off or on as a standard action.) In addition, while carrying the lantern, the bearer gains a +2 competence bonus on Spellcraft checks to identify spells with the air, earth, fire, or water descriptor and a +2 competence bonus on Knowledge (planes) checks to identify creatures that are native to the Elemental Planes.",
+    "key": "Lanter of the Four Elements",
+    "name": "Lanter of the Four Elements",
+    "raw_bonus_chains": [],
+    "raw_tokens": [
+      {
+        "key": "TYPE",
+        "value": "Magic.Wondrous"
+      },
+      {
+        "key": "COST",
+        "value": "1500"
+      },
+      {
+        "key": "WT",
+        "value": "2"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.29"
+      },
+      {
+        "key": "DESC",
+        "value": "This bronze lantern has a square base and four glass panels, each of which represents one of the fundamental elements in the color, shape, and quality of the light that passes through it. The lantern shines light as per the light spell, and as long as the bearer carries it the lantern protects her from heat and cold as per endure elements. (The bearer can turn the lantern's light off or on as a standard action.) In addition, while carrying the lantern, the bearer gains a +2 competence bonus on Spellcraft checks to identify spells with the air, earth, fire, or water descriptor and a +2 competence bonus on Knowledge (planes) checks to identify creatures that are native to the Elemental Planes."
+      },
+      {
+        "key": "QUALITY",
+        "value": "Aura|faint transmutation"
+      },
+      {
+        "key": "QUALITY",
+        "value": "Caster Level|5th"
+      },
+      {
+        "key": "QUALITY",
+        "value": "Slot|none"
+      },
+      {
+        "key": "QUALITY",
+        "value": "Construction Cost|750 gp"
+      },
+      {
+        "key": "QUALITY",
+        "value": "Construction Requirements|Craft Wondrous Item, endure elements, light"
+      }
+    ],
+    "weight_lbs": 2.0
+  },
+  "ingested_at": "2026-12-23T19:29:26Z",
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "population": "in_scope",
+  "source": {
+    "kind": "lst_token",
+    "line": 22,
+    "path": "pathfinder/paizo/player_companion/disciples_doctrine/dd_equip_general.lst",
+    "record_key": "Lanter of the Four Elements",
+    "sha256": "c981284b0cfd4663b5be234f2af5d9e2c3a68bc7f723bad0211192062e311f0f"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:literal_magnitudes_only"
+  ]
+}

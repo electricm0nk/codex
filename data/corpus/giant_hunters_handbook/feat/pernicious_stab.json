@@ -1,0 +1,29 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T03:04:07Z",
+  "data": {
+    "key": "Pernicious Stab",
+    "category": "Combat",
+    "name": "Pernicious Stab",
+    "description": "Your deep strikes allow you to deliver poison efficiently when your opponent is off guard. When you hit an opponent with a poisoned weapon and would deal sneak attack damage, you can choose to forgo some or all of the sneak attack damage to increase the poison's chance of success. For every 2d6 points of sneak attack damage you forgo, add 1 to the saving throw DC of the poison delivered with your attack. This increase to the poison save DC does not apply to creatures that are immune to precision damage.",
+    "prerequisites": [
+      "PRETEXT:Sneak attack +2d6",
+      "PREVARGTEQ:SneakAttackDice,2"
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/giant_hunters_handbook/ghh_feats.lst",
+    "sha256": "f5137789cdccd1fdea8d4b55db8a50d38a8f5f9025516b6e9fe2f914b73690fd",
+    "line": 20,
+    "record_key": "Pernicious Stab"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

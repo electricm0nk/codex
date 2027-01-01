@@ -1,0 +1,56 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T18:02:45Z",
+  "data": {
+    "key": "Starship Dodge",
+    "name": "Starship Dodge",
+    "description": "You are adept at dodging attacks while piloting starships",
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "FEAT"
+      },
+      {
+        "key": "TYPE",
+        "value": "General.Dogfighter"
+      },
+      {
+        "key": "PREABILITY",
+        "value": "1,CATEGORY=FEAT,Starship Operation"
+      },
+      {
+        "key": "PRESKILL",
+        "value": "1,Pilot=6"
+      },
+      {
+        "key": "PRESTAT",
+        "value": "1,DEX=13"
+      },
+      {
+        "key": "DESC",
+        "value": "You are adept at dodging attacks while piloting starships"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "FutureOccupationsSkillsFeats"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "modern/wizards_of_the_coast/msrd/future/future_basics/futurebasics_feats.lst",
+    "sha256": "6dbc4beca326b409a09bc982d5ad421de599eebd6bcf61d044bf8f8851bae6bc",
+    "line": 30,
+    "record_key": "Starship Dodge"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

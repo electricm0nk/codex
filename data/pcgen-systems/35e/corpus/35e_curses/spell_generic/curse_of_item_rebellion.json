@@ -1,0 +1,80 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:20:29Z",
+  "data": {
+    "key": "Curse of Item Rebellion",
+    "name": "Curse of Item Rebellion",
+    "description": "You are able to impart a curse on an object. This causes the object to function exactly opposite how it was meant to work.",
+    "raw_tokens": [
+      {
+        "key": "CLASSES",
+        "value": "Sorcerer,Wizard=3|Cleric=4"
+      },
+      {
+        "key": "SCHOOL",
+        "value": "Enchantment"
+      },
+      {
+        "key": "SUBSCHOOL",
+        "value": "Compulsion"
+      },
+      {
+        "key": "DESCRIPTOR",
+        "value": "Curse|Mind Affecting"
+      },
+      {
+        "key": "COMPS",
+        "value": "V, S"
+      },
+      {
+        "key": "CASTTIME",
+        "value": "1 standard action"
+      },
+      {
+        "key": "RANGE",
+        "value": "Touch"
+      },
+      {
+        "key": "TARGETAREA",
+        "value": "One touched object of up to 2 cu ft./level"
+      },
+      {
+        "key": "DURATION",
+        "value": "1 day/level (D)"
+      },
+      {
+        "key": "SAVEINFO",
+        "value": "Will negates (object)"
+      },
+      {
+        "key": "SPELLRES",
+        "value": "Yes (object)"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.9"
+      },
+      {
+        "key": "DESC",
+        "value": "You are able to impart a curse on an object. This causes the object to function exactly opposite how it was meant to work."
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/12_to_midnight/curses/curses_spells.lst",
+    "sha256": "8dd0f61c29ae741a317628a1388d2d928966bf95e122353f34a2b7cdb665d7c7",
+    "line": 8,
+    "record_key": "Curse of Item Rebellion"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

@@ -1,0 +1,70 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-23T09:45:40Z",
+  "data": {
+    "key": "Gathlain ~ Photosynthetic Vision",
+    "name": "Photosynthetic Vision",
+    "description": "Occasionally the tendrils of a gathlain's symbiotic vines wrap around the gathlain's face like a leafy mask. The vines supplement the gathlain's vision with photosynthetic receptors. Gathlains with this racial trait gain a +2 racial bonus on Perception checks.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Gathlain ~ Photosynthetic Vision"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "RacialTraits.Gathlain Racial Trait.SpecialQuality.Special Quality"
+      },
+      {
+        "key": "PREMULT",
+        "value": "1,[PREABILITY:1,CATEGORY=Special Ability,Gathlain ~ Photosynthetic Vision],[!PREFACT:1,ABILITIES,Gathlain_ReplaceVision=True]"
+      },
+      {
+        "key": "DESC",
+        "value": "Occasionally the tendrils of a gathlain's symbiotic vines wrap around the gathlain's face like a leafy mask. The vines supplement the gathlain's vision with photosynthetic receptors. Gathlains with this racial trait gain a +2 racial bonus on Perception checks."
+      },
+      {
+        "key": "DESC",
+        "value": "Photosynthetic vision replaces low-light vision.|!PREABILITY:1,CATEGORY=Special Ability,Gathlain ~ Photosynthetic Vision"
+      },
+      {
+        "key": "BONUS",
+        "value": "SKILL|Perception|2|TYPE=Racial"
+      },
+      {
+        "key": "COST",
+        "value": "0"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.8"
+      },
+      {
+        "key": "ASPECT",
+        "value": "RacialSkillModifier|+2 Perception"
+      },
+      {
+        "key": "FACT",
+        "value": "Gathlain_ReplaceVision|True"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/legacy_of_the_first_world/support/lotfw_abilities_race_uw.lst",
+    "sha256": "24d6a275e739f011671c84510bbf32814fe9070d7e26fa6911890908a29b9fd5",
+    "line": 15,
+    "record_key": "Gathlain ~ Photosynthetic Vision"
+  },
+  "wiring_class": "computed",
+  "wiring_class_signals": [
+    "computed:pre_guard"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

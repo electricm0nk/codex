@@ -1,0 +1,37 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T03:04:53Z",
+  "data": {
+    "codex_generated_name": false,
+    "corpus_key": "Death Burst",
+    "delivery": "Supernatural",
+    "description": "When a blast shadow is reduced to 0 or fewer hit points, it explodes in a blast of flame. DC 18 Reflex save for half damage.",
+    "description_variables": [
+      "DeathBurstDC"
+    ],
+    "facet": "SpecialAttack",
+    "key": "second_darkness_ap15:monster_ability:death_burst",
+    "name": "Death Burst",
+    "owners": [
+      "second_darkness_ap15:monster:blast_shadow"
+    ],
+    "rename": null,
+    "source_page": "p.82",
+    "traits": []
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/adventure_path/second_darkness/ap15/ap15_abilities_race.lst",
+    "sha256": "dc3f7647931797c6a66d1584b0d45bc25a4a1eca44bbfe13ca7832120c31fb48",
+    "line": 8,
+    "record_key": "Death Burst"
+  },
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "wiring_class": "derived",
+  "wiring_class_signals": [
+    "derived:bonus"
+  ]
+}

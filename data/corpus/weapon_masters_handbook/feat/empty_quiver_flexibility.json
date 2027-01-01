@@ -1,0 +1,30 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T03:04:07Z",
+  "data": {
+    "key": "Empty Quiver Flexibility",
+    "category": "Combat",
+    "name": "Empty Quiver Flexibility",
+    "description": "You can apply your ranged fighting feats to melee attacks. While using Empty Quiver Style, you can apply any feats and class abilities you possess that modify your ranged attack rolls and damage rolls with the chosen weapon to melee attack rolls and damage rolls made with that weapon. Additionally, you are considered to be threatening the area around you as if you were wielding a melee weapon.",
+    "prerequisites": [
+      "PREABILITY:3,CATEGORY=FEAT,Empty Quiver Style,Rapid Shot,Stabbing Shot",
+      "PREABILITY:1,CATEGORY=FEAT,Weapon Focus",
+      "PRETEXT:Prerequisites: Empty Quiver Style, Rapid Shot, Stabbing ShotAPG, Weapon Focus with the chosen weapon."
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/weapon_masters_handbook/wmh_feats.lst",
+    "sha256": "09993336f753ecfa0092c4f4595d6959af673c5939f1f0dbc5679b16083189ce",
+    "line": 30,
+    "record_key": "Empty Quiver Flexibility"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

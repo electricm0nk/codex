@@ -1,0 +1,64 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-26T22:38:44Z",
+  "data": {
+    "key": "Dragonblooded ~ Spell Penetration",
+    "name": "Spell Penetration",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Dragonblooded ~ Spell Penetration"
+      },
+      {
+        "key": "SORTKEY",
+        "value": "HeroicPath_Dragonblooded"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Extraordinary.SpecialQuality.HeroicPathAbilities.DragonbloodedPathAbilities"
+      },
+      {
+        "key": "VISIBLE",
+        "value": "YES"
+      },
+      {
+        "key": "DEFINE",
+        "value": "SpellPenetrationBonus|0"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|SpellPenetrationBonus|1+(TL>=13)+(TL>=17)"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "55"
+      },
+      {
+        "key": "ASPECT",
+        "value": "Spell Penetration Bonus|%1|SpellPenetrationBonus"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/fantasy_flight_games/midnight_campaign/campaign_setting/midnight_abilities_heroic_path.lst",
+    "sha256": "328194ada675d2e3487a8e04aa536e4f149b6af0d3a6310e05e63cc064a606bd",
+    "line": 78,
+    "record_key": "Dragonblooded ~ Spell Penetration"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

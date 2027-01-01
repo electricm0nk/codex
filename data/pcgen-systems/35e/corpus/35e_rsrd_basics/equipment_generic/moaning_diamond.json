@@ -1,0 +1,52 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:42:40Z",
+  "data": {
+    "key": "Moaning Diamond",
+    "name": "Moaning Diamond",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "OUTPUTNAME",
+        "value": "The Moaning Diamond"
+      },
+      {
+        "key": "TYPE",
+        "value": "Magic.Artifact.Major"
+      },
+      {
+        "key": "COST",
+        "value": "0"
+      },
+      {
+        "key": "WT",
+        "value": "0"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "MagicItemsVI"
+      },
+      {
+        "key": "SPROP",
+        "value": "Can summon an elder earth elemental with max HP that serves the caster until it is slain. Only one such elemental can be summoned at a time; if it is slain, a new creature cannot be summoned for 24 hours."
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/wizards_of_the_coast/rsrd/basics/rsrd_equip_magic_items.lst",
+    "sha256": "96ba07aa564c1d358957a25c5324d4d3bdd0c06721fe6776eaf60c031d3d7eae",
+    "line": 1702,
+    "record_key": "Moaning Diamond"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

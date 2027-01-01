@@ -1,0 +1,38 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T06:52:51Z",
+  "data": {
+    "codex_generated_name": false,
+    "corpus_key": "Fellsig ~ Lava Ball",
+    "delivery": "Supernatural",
+    "description": "As a full-round action, a fellsig can regurgitate a ball of lava into its fist and hurl it with a range increment of 30 feet. Any creature struck must succeed at a DC %1 Reflex save or catch fire and take 1d6 points of fire damage at the start of its turn for an additional 1d4 rounds.",
+    "description_variables": [
+      "12+CHA"
+    ],
+    "facet": "SpecialAttack",
+    "key": "pi_birthplace_of_freedom:monster_ability:fellsig_lava_ball",
+    "name": "Lava Ball",
+    "owners": [
+      "pi_birthplace_of_freedom:monster:fellsig"
+    ],
+    "rename": null,
+    "source_page": null,
+    "traits": []
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/campaign_setting/andoran_birthplace_of_freedom/abof_abilities_race.lst",
+    "sha256": "84147d0e4807b2c5acf94ebcce76ce60164ba04c9aafa693ef90bec450257101",
+    "line": 32,
+    "record_key": "Fellsig ~ Lava Ball"
+  },
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "wiring_class": "derived",
+  "wiring_class_signals": [
+    "derived:prose_formula_segment",
+    "display:no_magnitude_token"
+  ]
+}

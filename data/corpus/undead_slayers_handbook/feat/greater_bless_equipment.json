@@ -1,0 +1,31 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T03:04:07Z",
+  "data": {
+    "key": "Greater Bless Equipment",
+    "category": "General",
+    "name": "Greater Bless Equipment",
+    "description": "Your blessings are longer lasting, and you can bless more than one item at a time. The duration of your equipment blessings doubles. In addition, as a standard action you may bless up to two pieces of equipment within range with a single blessing, expending uses of channeled energy as if you had only blessed one item.",
+    "prerequisites": [
+      "PREABILITY:1,CATEGORY=Special Ability,TYPE.Channel Positive Energy,TYPE.Channel Negative Energy",
+      "PREABILITY:2,CATEGORY=FEAT,Improved Bless Equipment,Bless Equipment",
+      "PRESPELLTYPE:1,ANY=12",
+      "PRETEXT:Bless Equipment, Improved Bless Equipment, caster level 12th, channel energy class feature."
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/undead_slayers_handbook/ush_feats.lst",
+    "sha256": "28cb3a5af5678fc96dc0de9d9b4a76baee7a5ac6427cbd92d97281c995a4ad71",
+    "line": 14,
+    "record_key": "Greater Bless Equipment"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

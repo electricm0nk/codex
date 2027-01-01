@@ -5,10 +5,16 @@
   "data": {
     "key": "Studded Leather",
     "category": "arms_armor",
-    "name": "Studded Leather (Base)",
+    "name": "Studded Leather Armor",
     "cost_gp": 25.0,
     "weight_lbs": null,
-    "description": "Similar to leather armor, this suit is reinforced with small metal studs."
+    "description": "Similar to leather armor, this suit is reinforced with small metal studs.",
+    "raw_tokens": [
+      {
+        "key": "BASEITEM",
+        "value": "Studded Leather (Base)"
+      }
+    ]
   },
   "source": {
     "kind": "lst_inherited_copy",

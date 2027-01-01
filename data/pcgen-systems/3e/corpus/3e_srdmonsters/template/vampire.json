@@ -1,0 +1,116 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:57:25Z",
+  "data": {
+    "key": "Vampire",
+    "name": "Vampire",
+    "raw_tokens": [
+      {
+        "key": "HITDIE",
+        "value": "12"
+      },
+      {
+        "key": "CR",
+        "value": "2"
+      },
+      {
+        "key": "DR",
+        "value": "15/+1"
+      },
+      {
+        "key": "TEMPLATE",
+        "value": "Undead"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "srdmonsterstemplates"
+      },
+      {
+        "key": "DEFINESTAT",
+        "value": "NONSTAT|CON"
+      },
+      {
+        "key": "PREALIGN",
+        "value": "CE"
+      },
+      {
+        "key": "BONUS",
+        "value": "COMBAT|AC|6|TYPE=NaturalArmor.STACK"
+      },
+      {
+        "key": "BONUS",
+        "value": "SKILL|Bluff,Hide,Listen,Move Silently,Search,Sense Motive,Spot|8|TYPE=Racial"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|STR|6"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|DEX|4"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|INT|2"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|WIS|2"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|CHA|4"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|FastHealingBonus|5"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|ElectricityResistanceBonus,ColdResistanceBonus|20"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|TurnResistanceBonus|4"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Alternate Form|Fast Healing|Gaseous Form|Resistance To Cold|Resistance To Electricity|Spider Climb|Turn Resistance"
+      },
+      {
+        "key": "ABILITY",
+        "value": "FEAT|AUTOMATIC|Dodge|PRESTAT:1,DEX=13"
+      },
+      {
+        "key": "ABILITY",
+        "value": "FEAT|AUTOMATIC|Alertness|Combat Reflexes|Improved Initiative|Lightning Reflexes"
+      },
+      {
+        "key": "REMOVABLE",
+        "value": "YES"
+      },
+      {
+        "key": "RACETYPE",
+        "value": "Undead"
+      }
+    ],
+    "description": null
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/wizards_of_the_coast/srd/monsters/srd_templates.lst",
+    "sha256": "74d4e10374dde365b42aee85da34d87880e2446fecc6b41b4da374eca0cfc4f9",
+    "line": 96,
+    "record_key": "Vampire"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:simple_filename_kind_ingest"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

@@ -1,0 +1,31 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-23T16:39:31Z",
+  "data": {
+    "key": "Drow Spirit",
+    "category": "General",
+    "name": "Drow Spirit",
+    "description": "Although you are of mixed heritage, the magic of your drow relatives flows freely through your veins. You gain the ability to cast dancing lights, darkness, and faerie fire each once per day as a spell-like ability. You use your character level as your caster level for these abilities. Alternatively, you can instead gain any one racial trait that elves can exchange for the elven magic racial trait.",
+    "prerequisites": [
+      "PREFACT:1,TEMPLATES,IsHalfElf=true",
+      "PRETEXT:Half-elf.",
+      "PREVAREQ:TL,1"
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/blood_of_shadows/bos_feats.lst",
+    "sha256": "83ca7c2a06fb0b54c4a6becca508de3fdb0bab555a21ed7fc89d5e0fd1b8cdb2",
+    "line": 30,
+    "record_key": "Drow Spirit"
+  },
+  "wiring_class": "computed",
+  "wiring_class_signals": [
+    "ambiguous:prose_scaling_phrase",
+    "computed:pre_guard"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

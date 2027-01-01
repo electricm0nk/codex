@@ -1,0 +1,150 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:57:34Z",
+  "data": {
+    "key": "Psychic Vampire",
+    "name": "Psychic Vampire",
+    "description": "Your touch attack drains (2*CASTERLEVEL) PPs from foe, which you gain",
+    "raw_tokens": [
+      {
+        "key": "TYPE",
+        "value": "Psionic"
+      },
+      {
+        "key": "CLASSES",
+        "value": "Psion,Psychic Warrior=5"
+      },
+      {
+        "key": "STAT",
+        "value": "CON"
+      },
+      {
+        "key": "SCHOOL",
+        "value": "Psychokinesis"
+      },
+      {
+        "key": "COMPS",
+        "value": "Vi (see text), Me"
+      },
+      {
+        "key": "CASTTIME",
+        "value": "1 action"
+      },
+      {
+        "key": "RANGE",
+        "value": "Touch"
+      },
+      {
+        "key": "TARGETAREA",
+        "value": "Creature touched"
+      },
+      {
+        "key": "DURATION",
+        "value": "(CASTERLEVEL) rounds"
+      },
+      {
+        "key": "SAVEINFO",
+        "value": "Fortitude negates"
+      },
+      {
+        "key": "SPELLRES",
+        "value": "Yes"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "srdpsionicpowersijklmnop"
+      },
+      {
+        "key": "DESC",
+        "value": "Your touch attack drains (2*CASTERLEVEL) PPs from foe, which you gain|!PRERULE:1,DisplayFullSpell"
+      }
+    ],
+    "mods": [
+      {
+        "path": "3e/wizards_of_the_coast/srd/psionics/srd_spells_psionic.lst",
+        "line": 544,
+        "raw_tokens": [
+          {
+            "key": "DESC",
+            "value": "The manifester's successful melee touch attack drains 2 power points/level from the foe and transfers them immediately to the manifester. The manifester can't gain more power points than he or she normally has available in a day. The stolen power points remain in the manifester's reserve until used normally. This touch attack, charged with a psionic power, is treated as an armed attack. Against psionic beings who have no power points, this touch instead deals 1 point of temporary Intelligence, Wisdom, or Charisma damage (manifester's choice). The manfiester gains 1 power point from this drain. The power has the same effect on nonpsionic opponents.|PRERULE:1,DisplayFullSpell"
+          }
+        ]
+      }
+    ],
+    "effective_tokens": [
+      {
+        "key": "TYPE",
+        "value": "Psionic"
+      },
+      {
+        "key": "CLASSES",
+        "value": "Psion,Psychic Warrior=5"
+      },
+      {
+        "key": "STAT",
+        "value": "CON"
+      },
+      {
+        "key": "SCHOOL",
+        "value": "Psychokinesis"
+      },
+      {
+        "key": "COMPS",
+        "value": "Vi (see text), Me"
+      },
+      {
+        "key": "CASTTIME",
+        "value": "1 action"
+      },
+      {
+        "key": "RANGE",
+        "value": "Touch"
+      },
+      {
+        "key": "TARGETAREA",
+        "value": "Creature touched"
+      },
+      {
+        "key": "DURATION",
+        "value": "(CASTERLEVEL) rounds"
+      },
+      {
+        "key": "SAVEINFO",
+        "value": "Fortitude negates"
+      },
+      {
+        "key": "SPELLRES",
+        "value": "Yes"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "srdpsionicpowersijklmnop"
+      },
+      {
+        "key": "DESC",
+        "value": "Your touch attack drains (2*CASTERLEVEL) PPs from foe, which you gain|!PRERULE:1,DisplayFullSpell"
+      },
+      {
+        "key": "DESC",
+        "value": "The manifester's successful melee touch attack drains 2 power points/level from the foe and transfers them immediately to the manifester. The manifester can't gain more power points than he or she normally has available in a day. The stolen power points remain in the manifester's reserve until used normally. This touch attack, charged with a psionic power, is treated as an armed attack. Against psionic beings who have no power points, this touch instead deals 1 point of temporary Intelligence, Wisdom, or Charisma damage (manifester's choice). The manfiester gains 1 power point from this drain. The power has the same effect on nonpsionic opponents.|PRERULE:1,DisplayFullSpell"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/wizards_of_the_coast/srd/psionics/srd_spells_psionic.lst",
+    "sha256": "ed72e3f02073614a34e6876366c9caf6a1d53798152b4cff66f823979b85a4b6",
+    "line": 237,
+    "record_key": "Psychic Vampire"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

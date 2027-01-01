@@ -1,0 +1,60 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T18:11:24Z",
+  "data": {
+    "key": "Animal Training ~ Hunting",
+    "name": "Trained for Hunting",
+    "description": "An animal trained for hunting knows the tricks attack, down, fetch, heel, seek, and track. Training an animal for hunting takes 6 weeks.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Animal Training ~ Hunting"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "AnimalTrick.AnimalTraining.General"
+      },
+      {
+        "key": "!PREABILITY",
+        "value": "1,CATEGORY=Special Ability,TYPE.AnimalTraining"
+      },
+      {
+        "key": "PRESTAT",
+        "value": "1,INT=2"
+      },
+      {
+        "key": "DESC",
+        "value": "An animal trained for hunting knows the tricks attack, down, fetch, heel, seek, and track. Training an animal for hunting takes 6 weeks."
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Animal Trick ~ Attack|Animal Trick ~ Down|Animal Trick ~ Fetch|Animal Trick ~ Heel|Animal Trick ~ Seek|Animal Trick ~ Track"
+      },
+      {
+        "key": "COST",
+        "value": "6"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "gaslight/battlefield_press/gaslight/gaslight_players_guide_2nd/gaslight_abilities_companion.lst",
+    "sha256": "275284718b0050d5a0d54f494301a5e0f39529ce3a5df934a8bca79aa832dad3",
+    "line": 103,
+    "record_key": "Animal Training ~ Hunting"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

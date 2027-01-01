@@ -77,6 +77,21 @@ class BookCensusTest(unittest.TestCase):
             self.assertEqual(acc, {"pcc_total": 4, "rows": 2, "extra_pcc_inside_books": 1,
                                    "pcc_outside_books": 1})
 
+    def test_a_copy_row_with_no_tab_is_an_equipment_unit_and_a_forget_row_is_not(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            pc, data = _fixture(tmp)
+            core = os.path.join(pc, "pathfinder/paizo/roleplaying_game/core_rulebook")
+            _touch(
+                os.path.join(core, "cr_equip.lst"),
+                "Longsword\tCOST:15\nDagger.MOD\tCOST:3\n"
+                "Longsword.COPY=Longsword (Red)\nLongsword.COPY=Longsword (Blue)\n"
+                "Longsword.FORGET\n",
+            )
+            rows, _acc = BC.build(pc, data, BOOK_DIRS)
+            core_row = _row(rows, "core_rulebook")
+            self.assertEqual(core_row["pcgen_equipment"], "3")
+            self.assertEqual(core_row["pcgen_mod_rows"], "1")
+
     @mock.patch.object(BC.FileFinder, "BOOK_DIRS", BOOK_DIRS)
     def test_check_passes_on_a_fresh_tsv_and_carries_the_last_column(self):
         with tempfile.TemporaryDirectory() as tmp:

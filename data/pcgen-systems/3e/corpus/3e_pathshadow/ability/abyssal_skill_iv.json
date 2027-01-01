@@ -1,0 +1,72 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T19:24:50Z",
+  "data": {
+    "key": "Abyssal Skill IV",
+    "name": "Abyssal Skill IV",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "LAAbyssalSkill.AbyssalInfiltratorLAPL4"
+      },
+      {
+        "key": "VISIBLE",
+        "value": "NO"
+      },
+      {
+        "key": "!PREABILITY",
+        "value": "1,CATEGORY=Special Ability,TYPE.LAAbyssalSkill"
+      },
+      {
+        "key": "PRECLASS",
+        "value": "1,Abyssal Infiltrator=4"
+      },
+      {
+        "key": "SAB",
+        "value": "Abyssal Skill IV"
+      },
+      {
+        "key": "MULT",
+        "value": "YES"
+      },
+      {
+        "key": "CHOOSE",
+        "value": "SKILL|CLASS"
+      },
+      {
+        "key": "SELECT",
+        "value": "4"
+      },
+      {
+        "key": "BONUS",
+        "value": "SKILL|LIST|12|TYPE=Legendary"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.83"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/fantasy_flight_games/legends_and_lairs/path_of_shadow/pathshadow_feats_hidden_legendary.lst",
+    "sha256": "d78151eb96d7bb186339983037d335cb1d3b73204c0c1887f0850abb17bba1e4",
+    "line": 52,
+    "record_key": "Abyssal Skill IV"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

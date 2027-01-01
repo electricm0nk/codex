@@ -1,0 +1,60 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T06:47:31Z",
+  "data": {
+    "key": "Nature Priest ~ Divine Servants",
+    "name": "Divine Servants",
+    "class": "Druid",
+    "description": "a nature priest adds the spells lesser planar ally, planar ally, and greater planar ally to her druid spell list at their cleric spell levels. When she casts these spells, the planar allies summoned require half the payment described in those spells.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Nature Priest ~ Divine Servants"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Druid Class Features.Nature PriestClassFeatures.SpecialQuality.Supernatural"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.23"
+      },
+      {
+        "key": "DESC",
+        "value": "a nature priest adds the spells lesser planar ally, planar ally, and greater planar ally to her druid spell list at their cleric spell levels. When she casts these spells, the planar allies summoned require half the payment described in those spells."
+      },
+      {
+        "key": "SPELLKNOWN",
+        "value": "CLASS|Druid=4|Planar Ally (Lesser)|PRECLASS:1,Druid=8"
+      },
+      {
+        "key": "SPELLKNOWN",
+        "value": "CLASS|Druid=6|Planar Ally|PRECLASS:1,Druid=12"
+      },
+      {
+        "key": "SPELLKNOWN",
+        "value": "CLASS|Druid=8|Planar Ally (Greater)|PRECLASS:1,Druid=16"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/healers_handbook/hhb_abilities_class.lst",
+    "sha256": "c2cd39ed2ebcd5e9cf9e78e8c5e9f8cd8d4d1f395ccc992cb6d5bccee2c20801",
+    "line": 227,
+    "record_key": "Nature Priest ~ Divine Servants"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

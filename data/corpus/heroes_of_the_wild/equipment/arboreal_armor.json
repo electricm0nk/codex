@@ -1,0 +1,76 @@
+{
+  "codex_generated_name": false,
+  "completeness": "chassis_only",
+  "data": {
+    "category": "ArmsArmor",
+    "cost_gp": 20.0,
+    "description": null,
+    "key": "Arboreal Armor",
+    "name": "Arboreal Armor",
+    "raw_bonus_chains": [
+      {
+        "qualifiers": [
+          "COMBAT",
+          "AC",
+          "3",
+          "TYPE=Armor"
+        ]
+      }
+    ],
+    "raw_tokens": [
+      {
+        "key": "PROFICIENCY",
+        "value": "ARMOR|Wooden"
+      },
+      {
+        "key": "TYPE",
+        "value": "Armor.Magic.Light.ArmorProfLight.Suit.Specific.Nonmetal"
+      },
+      {
+        "key": "COST",
+        "value": "20"
+      },
+      {
+        "key": "WT",
+        "value": "25"
+      },
+      {
+        "key": "ACCHECK",
+        "value": "-1"
+      },
+      {
+        "key": "EQMOD",
+        "value": "Special Ability ~ Enhancement Cost|2500.Special Ability ~ Wild ~ Armor.Material ~ Leather|Material ~ Wood.Special Ability ~ +1 ~ Armor"
+      },
+      {
+        "key": "MAXDEX",
+        "value": "3"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.28"
+      },
+      {
+        "key": "SPELLFAILURE",
+        "value": "15"
+      }
+    ],
+    "weight_lbs": 25.0
+  },
+  "ingested_at": "2026-12-24T03:03:29Z",
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "population": "in_scope",
+  "source": {
+    "kind": "lst_token",
+    "line": 12,
+    "path": "pathfinder/paizo/player_companion/heroes_of_the_wild/hotw_equip_arms_armor.lst",
+    "record_key": "Arboreal Armor",
+    "sha256": "1c0e9e8a260404841abb8a09b1dcfb44f336c7db32a39ccc840fbe55c7ce59c6"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:literal_magnitudes_only"
+  ]
+}

@@ -1,0 +1,32 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "data": {
+    "key": "Molotov cocktail",
+    "name": "Molotov cocktail",
+    "description": null,
+    "mod_of": {
+      "kind": "equipment",
+      "key": "Molotov cocktail",
+      "category": null
+    },
+    "raw_tokens": [
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.68"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "modern/battlefield_press/pulp_fantasy/pulp_fantasy_rpg/pulpfantasy_equip_weap.lst",
+    "sha256": "d48d70f7ea8947d7f0d4decc9bbbf28d52f2e759664af3907697d2099d4dc93d",
+    "line": 10,
+    "record_key": "Molotov cocktail.MOD"
+  },
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

@@ -1,0 +1,56 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:26:34Z",
+  "data": {
+    "key": "Seductive Magic",
+    "name": "Seductive Magic",
+    "description": "You use your charming ways to make your compulsion spells harder to resist",
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "FEAT"
+      },
+      {
+        "key": "TYPE",
+        "value": "General"
+      },
+      {
+        "key": "PREABILITY",
+        "value": "1,CATEGORY=FEAT,Spell Focus (Enchantment)"
+      },
+      {
+        "key": "PRESTAT",
+        "value": "1,CHA=15"
+      },
+      {
+        "key": "DESC",
+        "value": "You use your charming ways to make your compulsion spells harder to resist"
+      },
+      {
+        "key": "BONUS",
+        "value": "CASTERLEVEL|SUBSCHOOL.Compulsion|2"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.9"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/necromancer_games/eldritch_sorcery/eldritchsorcery_feats.lst",
+    "sha256": "604fd3169f4d07084b246656a629ea4f6757a1a2c2996246d362e6acf53751a4",
+    "line": 29,
+    "record_key": "Seductive Magic"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

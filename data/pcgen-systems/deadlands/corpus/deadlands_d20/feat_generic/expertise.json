@@ -1,0 +1,102 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:47:34Z",
+  "data": {
+    "key": "Expertise",
+    "name": "Expertise",
+    "description": "When the character uses the attack action or full attack action in melee, the character can take a penalty of as much as -%1 on the character's attack and add the same number to the character's Armor Class.",
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "FEAT"
+      },
+      {
+        "key": "TYPE",
+        "value": "General.Fighter"
+      },
+      {
+        "key": "PRESTAT",
+        "value": "1,INT=13"
+      },
+      {
+        "key": "DESC",
+        "value": "See Text"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "srdfeats"
+      }
+    ],
+    "mods": [
+      {
+        "path": "deadlands/pinnacle_entertainment/deadlands/deadlands_d20/deadlands_feats.lst",
+        "line": 108,
+        "raw_tokens": [
+          {
+            "key": "DEFINE",
+            "value": "CombatExpertiseMax|0"
+          },
+          {
+            "key": "DESC",
+            "value": ".CLEAR"
+          },
+          {
+            "key": "DESC",
+            "value": "When the character uses the attack action or full attack action in melee, the character can take a penalty of as much as -%1 on the character's attack and add the same number to the character's Armor Class.|CombatExpertiseMax"
+          },
+          {
+            "key": "BONUS",
+            "value": "VAR|CombatExpertiseMax|min(BAB,5)"
+          }
+        ]
+      }
+    ],
+    "effective_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "FEAT"
+      },
+      {
+        "key": "TYPE",
+        "value": "General.Fighter"
+      },
+      {
+        "key": "PRESTAT",
+        "value": "1,INT=13"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "srdfeats"
+      },
+      {
+        "key": "DEFINE",
+        "value": "CombatExpertiseMax|0"
+      },
+      {
+        "key": "DESC",
+        "value": "When the character uses the attack action or full attack action in melee, the character can take a penalty of as much as -%1 on the character's attack and add the same number to the character's Armor Class.|CombatExpertiseMax"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|CombatExpertiseMax|min(BAB,5)"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "deadlands/pinnacle_entertainment/deadlands/deadlands_d20/deadlands_feats.lst",
+    "sha256": "d76c055150ef67d196cde60cfc76ac48206b802eae5717603b86103cc0b6138d",
+    "line": 54,
+    "record_key": "Expertise"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

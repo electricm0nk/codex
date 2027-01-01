@@ -1,0 +1,44 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-15T15:21:15Z",
+  "data": {
+    "key": "Serpent-Fire Adept ~ Class Skills",
+    "name": "Class Skills",
+    "class": "Monk",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Serpent-Fire Adept ~ Class Skills"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Internal"
+      },
+      {
+        "key": "TYPE",
+        "value": "Monk Class Features.SerpentFireAdeptClassFeatures"
+      },
+      {
+        "key": "CSKILL",
+        "value": "Acrobatics|Appraise|TYPE=Craft|Diplomacy|Escape Artist|Fly|Heal|Knowledge (Arcana)|Knowledge (Religion)|Linguistics|Perception|TYPE=Profession|Sense Motive|Stealth|Survival"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/occult_origins/oo_abilities_class.lst",
+    "sha256": "3939510143ab2e494ca8048a7bc6a314a0c8f665271b64218ff5d6bf37f97a39",
+    "line": 238,
+    "record_key": "Serpent-Fire Adept ~ Class Skills"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

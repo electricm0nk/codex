@@ -1,0 +1,146 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T18:00:37Z",
+  "data": {
+    "key": "Nephilim",
+    "name": "Nephilim",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "HD",
+        "value": "6"
+      },
+      {
+        "key": "TYPE",
+        "value": "Advanced.PC"
+      },
+      {
+        "key": "MAXLEVEL",
+        "value": "5"
+      },
+      {
+        "key": "BONUS",
+        "value": "COMBAT|BASEAB|classlevel(\"APPLIEDAS=NONEPIC\")/2"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|BASE.Fortitude|(classlevel(\"APPLIEDAS=NONEPIC\")+1)*7/10"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|BASE.Reflex|(classlevel(\"APPLIEDAS=NONEPIC\")+3)*2/5"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|BASE.Will|classlevel(\"APPLIEDAS=NONEPIC\")/2+2"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|ClassDefense|(CL+1)/2"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|Reputation|(CL+3)/2"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|Action|6*CL"
+      }
+    ],
+    "class_lines": [
+      {
+        "line": 18,
+        "head": "CLASS:Nephilim",
+        "raw_tokens": [
+          {
+            "key": "PREABILITY",
+            "value": "3,CATEGORY=FEAT,Occupation (Celestial),Tongue of Angels,Aura"
+          },
+          {
+            "key": "PRECLASS",
+            "value": "1,The Watcher=3"
+          },
+          {
+            "key": "PRESKILL",
+            "value": "1,Knowledge (Theology and Philosophy)=8"
+          },
+          {
+            "key": "PRETEXT",
+            "value": "Allegiance to a higher power"
+          }
+        ]
+      },
+      {
+        "line": 20,
+        "head": "CLASS:Nephilim",
+        "raw_tokens": [
+          {
+            "key": "STARTSKILLPTS",
+            "value": "6"
+          },
+          {
+            "key": "CSKILL",
+            "value": "Bluff|Concentration|Diplomacy|Gather Information|Knowledge (Arcane Lore)|Knowledge (Art)|Knowledge (Behavioral Sciences)|Knowledge (Earth and Life Sciences)|Knowledge (Theology and Philosophy)|Listen|Navigate|Perform (Act)|Perform (Dance)|Perform (Sing)|Pilot|Profession|READ/WRITE LANGUAGE|Sense Motive|SPEAK LANGUAGE|Spot|Treat Injury"
+          }
+        ]
+      },
+      {
+        "line": 21,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "SAB",
+            "value": "Divine Presence"
+          }
+        ]
+      },
+      {
+        "line": 22,
+        "head": "2:REPEATLEVEL:2",
+        "raw_tokens": [
+          {
+            "key": "ADD",
+            "value": "ABILITY|FEAT|NORMAL|TYPE=Nephilim"
+          }
+        ]
+      },
+      {
+        "line": 23,
+        "head": "3",
+        "raw_tokens": [
+          {
+            "key": "ADD",
+            "value": "ABILITY|FEAT|NORMAL|TYPE=NephilimStatAdd"
+          }
+        ]
+      },
+      {
+        "line": 24,
+        "head": "5",
+        "raw_tokens": [
+          {
+            "key": "SAB",
+            "value": "Beguile"
+          }
+        ]
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "modern/rpg_objects/modern_dispatch/090_the_watchers/moderndispatch090_class.lst",
+    "sha256": "055a38dc6c2537c9c8b0b3413476620332df31ccfd8dbd7bf0de6266e39e36f8",
+    "line": 16,
+    "record_key": "Nephilim"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

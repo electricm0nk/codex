@@ -1,0 +1,84 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-26T22:38:37Z",
+  "data": {
+    "key": "Brotherhood of the Temple of Solomon",
+    "name": "Brotherhood of the Temple of Solomon",
+    "raw_tokens": [
+      {
+        "key": "LEVELADJUSTMENT",
+        "value": "1"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.8"
+      },
+      {
+        "key": "PREALIGN",
+        "value": "LG,LN,LE"
+      },
+      {
+        "key": "PRESKILL",
+        "value": "1,Diplomacy=2"
+      },
+      {
+        "key": "!PRETEMPLATE",
+        "value": "1,The Teutonic Knights,[redacted PI],Knight of St. John of the Hospital"
+      },
+      {
+        "key": "BONUS",
+        "value": "ABILITYPOOL|Secret Enlightenment|1|PREPCLEVEL:MIN=5"
+      },
+      {
+        "key": "BONUS",
+        "value": "ABILITYPOOL|Secret Enlightenment|1|PREPCLEVEL:MIN=5"
+      },
+      {
+        "key": "BONUS",
+        "value": "ABILITYPOOL|Secret Enlightenment|1|PREPCLEVEL:MIN=15"
+      },
+      {
+        "key": "BONUS",
+        "value": "ABILITYPOOL|Secret Enlightenment|1|PREPCLEVEL:MIN=20"
+      },
+      {
+        "key": "FAVOREDCLASS",
+        "value": "Monk"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|hiddensolomonbrotherhood-4|PREPCLEVEL:MIN=4"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|hiddensolomonbrotherhood-7|PREPCLEVEL:MIN=7"
+      },
+      {
+        "key": "ABILITY",
+        "value": "FEAT|AUTOMATIC|Solomon|PREPCLEVEL:MIN=1"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|hiddensolomonbrotherhood"
+      }
+    ],
+    "description": null
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/alea_publishing_group/question_of_loyalty/questionloyalty_templates.lst",
+    "sha256": "98fc0458e43384f83a455bd9dc0461f2dd139edf6b5732a839cc98ffa85f10f2",
+    "line": 7,
+    "record_key": "Brotherhood of the Temple of Solomon"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:simple_filename_kind_ingest"
+  ],
+  "license": "PI-REDACTED",
+  "pi_field": "raw_tokens",
+  "pi_marker": "redacted",
+  "codex_generated_name": false,
+  "rename": null
+}

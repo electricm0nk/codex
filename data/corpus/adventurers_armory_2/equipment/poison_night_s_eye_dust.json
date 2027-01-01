@@ -1,0 +1,47 @@
+{
+  "codex_generated_name": false,
+  "completeness": "full",
+  "data": {
+    "category": "General",
+    "cost_gp": 900.0,
+    "description": "Inhaled; Fort DC 14; Freq 1 rnd (6); Initial Effect shaken; Secondary Effect blinded for 6 rnds; Cure 2 consecutive saves. Creatures immune to fear are not shaken, get +4 on save against secondary effect.",
+    "key": "Poison (Night's-Eye Dust)",
+    "name": "Poison (Night's-Eye Dust)",
+    "raw_bonus_chains": [],
+    "raw_tokens": [
+      {
+        "key": "TYPE",
+        "value": "Goods.Poison.Consumable"
+      },
+      {
+        "key": "COST",
+        "value": "900"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.18"
+      },
+      {
+        "key": "SPROP",
+        "value": "Inhaled; Fort DC 14; Freq 1 rnd (6); Initial Effect shaken; Secondary Effect blinded for 6 rnds; Cure 2 consecutive saves. Creatures immune to fear are not shaken, get +4 on save against secondary effect."
+      }
+    ],
+    "weight_lbs": null
+  },
+  "ingested_at": "2026-12-11T22:10:55Z",
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "population": "in_scope",
+  "source": {
+    "kind": "lst_token",
+    "line": 129,
+    "path": "pathfinder/paizo/player_companion/adventurers_armory_2/aa2_equip_general.lst",
+    "record_key": "Poison (Night's-Eye Dust)",
+    "sha256": "4fb71f1e700573133154ba8c7b5d5c638f6601810aece51c5846733d5152bb5c"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:literal_magnitudes_only"
+  ]
+}

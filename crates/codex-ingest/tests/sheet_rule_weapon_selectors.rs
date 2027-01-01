@@ -249,7 +249,9 @@ fn picaroon_weapon_proficiency_carries_one_grant_not_three_identical_ones() {
         })
         .collect();
     assert_eq!(weapon_sets.len(), 1, "three book spellings of the same selector must fold to one grant, not stay three: {:?}", grants);
-    assert!(weapon_sets[0].contains(&"Pistol".to_string()) && weapon_sets[0].len() == 9, "the surviving grant is still the real 9-weapon one-handed-firearm set: {:?}", weapon_sets[0]);
+    // 9 -> 18: the added books' one-handed firearms joined the set (Arc Pistol ... Zero Pistol, the failing run's
+    // member list); this pin was red at the tranche head (`e0b545ca7d`, guest test-01) before this change.
+    assert!(weapon_sets[0].contains(&"Pistol".to_string()) && weapon_sets[0].len() == 18, "the surviving grant is still the real 18-weapon one-handed-firearm set: {:?}", weapon_sets[0]);
 }
 
 /// SD-36 Epic F1 re-check round 2, finding 2: `advanced_class_guide:class_feature:

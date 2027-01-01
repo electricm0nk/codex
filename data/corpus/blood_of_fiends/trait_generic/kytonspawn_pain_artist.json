@@ -1,0 +1,56 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T06:17:54Z",
+  "data": {
+    "key": "KytonSpawn ~ Pain Artist",
+    "name": "Pain Artist",
+    "description": "Some trace of your kyton heritage makes people realize you are capable of anything, especially when they are bound and at your mercy. You gain a +2 trait bonus on Intimidate checks made against helpless creatures.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "KytonSpawn ~ Pain Artist"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Trait.RaceTrait.Tiefling Race Trait"
+      },
+      {
+        "key": "PREMULT",
+        "value": "1,[PREABILITY:1,CATEGORY=Special Ability,KytonSpawn ~ Pain Artist],[!PREABILITY:1,CATEGORY=Special Ability,TYPE.RaceTrait]"
+      },
+      {
+        "key": "PREMULT",
+        "value": "1,[PRETEMPLATE:1,Tiefling ~ Kyton-Spawn],[PREABILITY:1,CATEGORY=Special Ability,Adopted Race ~ Tiefling]"
+      },
+      {
+        "key": "DESC",
+        "value": "Some trace of your kyton heritage makes people realize you are capable of anything, especially when they are bound and at your mercy. You gain a +2 trait bonus on Intimidate checks made against helpless creatures."
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.22"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/blood_of_fiends/bof_abilities.lst",
+    "sha256": "bc33b53641c499f4ba5215e8b20a6ff46cb7260a112fff3b8dc8604f000bc83a",
+    "line": 28,
+    "record_key": "KytonSpawn ~ Pain Artist"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

@@ -1,0 +1,152 @@
+{
+  "campaign": "Avalanche - Jade and Steel",
+  "files": {
+    "listed_but_absent": [],
+    "listed_from_other_books": [],
+    "not_enumerated": [],
+    "not_ingested": {},
+    "options_on_files_of_other_books": [],
+    "own": [
+      "3e/avalanche_press/jade_and_steel/jadesteelabilities.lst",
+      "3e/avalanche_press/jade_and_steel/jadesteelclasses.lst",
+      "3e/avalanche_press/jade_and_steel/jadesteelequipweapmelee.lst",
+      "3e/avalanche_press/jade_and_steel/jadesteelfeats.lst",
+      "3e/avalanche_press/jade_and_steel/jadesteelskills.lst"
+    ],
+    "read_as_windows_1252": []
+  },
+  "game_mode": "3e",
+  "generated_by": "scripts/book_lane.py",
+  "id": "3e_jadesteel",
+  "kinds": {
+    "ability": {
+      "excluded": {},
+      "held": 2,
+      "pcgen": 2
+    },
+    "class": {
+      "excluded": {},
+      "held": 7,
+      "pcgen": 7
+    },
+    "equipment": {
+      "excluded": {},
+      "held": 4,
+      "pcgen": 4
+    },
+    "feat": {
+      "excluded": {},
+      "held": 9,
+      "pcgen": 9
+    },
+    "skill": {
+      "excluded": {},
+      "held": 1,
+      "pcgen": 1
+    }
+  },
+  "license": {
+    "copyright_lines": 2,
+    "islicensed": null,
+    "isogl": true,
+    "license_lines": 0,
+    "license_lines_claiming_names": [],
+    "pi_names": 0,
+    "pi_review": "not needed",
+    "records_processed": 23,
+    "records_redacted": 0,
+    "third_party_copyright_lines": []
+  },
+  "needs": [],
+  "oracle_sha": "7f818006e371188e5717fd18d74d18a420747fc6",
+  "pcgen_path": "3e/avalanche_press/jade_and_steel/jadesteel.pcc",
+  "rows": {
+    "mod_rows_as_records": 0,
+    "mod_rows_merged": 0,
+    "mod_rows_not_merged": [],
+    "not_units": {
+      "class level or SUBCLASS line (in its class record: data.class_lines)": [
+        "jadesteelclasses.lst:10",
+        "jadesteelclasses.lst:100",
+        "jadesteelclasses.lst:101",
+        "jadesteelclasses.lst:102",
+        "jadesteelclasses.lst:103",
+        "jadesteelclasses.lst:104",
+        "jadesteelclasses.lst:105",
+        "jadesteelclasses.lst:106",
+        "jadesteelclasses.lst:107",
+        "jadesteelclasses.lst:108",
+        "jadesteelclasses.lst:109",
+        "jadesteelclasses.lst:11",
+        "jadesteelclasses.lst:12",
+        "jadesteelclasses.lst:13",
+        "jadesteelclasses.lst:14",
+        "jadesteelclasses.lst:15",
+        "jadesteelclasses.lst:16",
+        "jadesteelclasses.lst:17",
+        "jadesteelclasses.lst:18",
+        "jadesteelclasses.lst:19",
+        "jadesteelclasses.lst:27",
+        "jadesteelclasses.lst:28",
+        "jadesteelclasses.lst:29",
+        "jadesteelclasses.lst:30",
+        "jadesteelclasses.lst:31",
+        "jadesteelclasses.lst:32",
+        "jadesteelclasses.lst:33",
+        "jadesteelclasses.lst:34",
+        "jadesteelclasses.lst:35",
+        "jadesteelclasses.lst:36",
+        "jadesteelclasses.lst:47",
+        "jadesteelclasses.lst:48",
+        "jadesteelclasses.lst:49",
+        "jadesteelclasses.lst:50",
+        "jadesteelclasses.lst:51",
+        "jadesteelclasses.lst:52",
+        "jadesteelclasses.lst:53",
+        "jadesteelclasses.lst:54",
+        "jadesteelclasses.lst:55",
+        "jadesteelclasses.lst:56",
+        "jadesteelclasses.lst:66",
+        "jadesteelclasses.lst:67",
+        "jadesteelclasses.lst:68",
+        "jadesteelclasses.lst:69",
+        "jadesteelclasses.lst:70",
+        "jadesteelclasses.lst:71",
+        "jadesteelclasses.lst:72",
+        "jadesteelclasses.lst:73",
+        "jadesteelclasses.lst:74",
+        "jadesteelclasses.lst:75",
+        "jadesteelclasses.lst:83",
+        "jadesteelclasses.lst:84",
+        "jadesteelclasses.lst:85",
+        "jadesteelclasses.lst:86",
+        "jadesteelclasses.lst:87",
+        "jadesteelclasses.lst:88",
+        "jadesteelclasses.lst:89",
+        "jadesteelclasses.lst:90",
+        "jadesteelclasses.lst:91",
+        "jadesteelclasses.lst:92"
+      ],
+      "further CLASS: line of the class above (in its class record: data.class_lines)": [
+        "jadesteelclasses.lst:24",
+        "jadesteelclasses.lst:26",
+        "jadesteelclasses.lst:44",
+        "jadesteelclasses.lst:46",
+        "jadesteelclasses.lst:61",
+        "jadesteelclasses.lst:63",
+        "jadesteelclasses.lst:65",
+        "jadesteelclasses.lst:7",
+        "jadesteelclasses.lst:80",
+        "jadesteelclasses.lst:82",
+        "jadesteelclasses.lst:9",
+        "jadesteelclasses.lst:97",
+        "jadesteelclasses.lst:99"
+      ]
+    },
+    "pcc_rule_lines": [],
+    "source_rows": 96
+  },
+  "schema_version": 1,
+  "system": "3e",
+  "todo": []
+}

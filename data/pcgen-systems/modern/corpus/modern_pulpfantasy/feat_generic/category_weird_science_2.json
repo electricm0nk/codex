@@ -1,0 +1,52 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:58:56Z",
+  "data": {
+    "key": "Category(Weird Science)",
+    "name": "Category(Weird Science)",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "TYPE",
+        "value": "LogicalChoice"
+      },
+      {
+        "key": "VISIBLE",
+        "value": "NO"
+      },
+      {
+        "key": "PRESKILL",
+        "value": "1,Knowledge (Weird Science)=4"
+      },
+      {
+        "key": "SAB",
+        "value": "Logical (Weird Science)"
+      },
+      {
+        "key": "BONUS",
+        "value": "SKILL|Investigate|var(\"CL=Smart\")/2|TYPE=Synergy"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.22"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "modern/battlefield_press/pulp_fantasy/pulp_fantasy_rpg/pulpfantasy_feats_hidden.lst",
+    "sha256": "877a842c7ce8e56255ef3c6a6a23c5924130057557180919535345c85aceeae8",
+    "line": 39,
+    "record_key": "Category(Weird Science)"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

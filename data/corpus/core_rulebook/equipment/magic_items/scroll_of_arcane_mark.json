@@ -5,7 +5,7 @@
     "cost_gp": 12.5,
     "description": "Inscribes a personal rune on an object or creature (visible or invisible).",
     "key": "Scroll of Arcane Mark",
-    "name": "Scroll",
+    "name": "Scroll of Arcane Mark",
     "raw_bonus_chains": [],
     "raw_tokens": [
       {

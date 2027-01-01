@@ -1,0 +1,48 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T18:01:32Z",
+  "data": {
+    "key": "Collector",
+    "name": "Collector",
+    "description": "Select a single hobby or pastime (comic books, baseball cards, noir films, and so forth). You gain a +5 bonus on Wealth checks to see if you have an object related to your hobby on hand. (See On-Hand Objects in Chapter 4: Equipment of the d20 Modern Roleplaying Game.) You may attempt these checks for items with a purchase DC of 12 or lower.",
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "FEAT"
+      },
+      {
+        "key": "TYPE",
+        "value": "General.Adept.ArcaneScholar.Fixer.Hacker"
+      },
+      {
+        "key": "PRESKILL",
+        "value": "1,Knowledge (Popular Culture)=5"
+      },
+      {
+        "key": "DESC",
+        "value": "Select a single hobby or pastime (comic books, baseball cards, noir films, and so forth). You gain a +5 bonus on Wealth checks to see if you have an object related to your hobby on hand. (See On-Hand Objects in Chapter 4: Equipment of the d20 Modern Roleplaying Game.) You may attempt these checks for items with a purchase DC of 12 or lower."
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.55"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "modern/the_game_mechanics/modern_players_companion/mpc_feats.lst",
+    "sha256": "d0b6654e7f7876688f8ba6150d9f5c80fb420b8c08e8625c5d3dbb08dd536b08",
+    "line": 13,
+    "record_key": "Collector"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

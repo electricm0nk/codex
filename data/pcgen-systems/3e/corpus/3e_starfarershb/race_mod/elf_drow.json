@@ -1,0 +1,52 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "data": {
+    "key": "Elf (Drow)",
+    "name": "Elf (Drow)",
+    "description": null,
+    "mod_of": {
+      "kind": "race",
+      "key": "Elf (Drow)",
+      "category": null
+    },
+    "raw_tokens": [
+      {
+        "key": "SAB",
+        "value": ".CLEAR"
+      },
+      {
+        "key": "SAB",
+        "value": "Immunity to magic sleep spells and effects"
+      },
+      {
+        "key": "SAB",
+        "value": "+2 racial bonus to Will saves against spells and spell-like abilities"
+      },
+      {
+        "key": "SAB",
+        "value": "An elf who merely passes within 5 feet of a secret or concealed door is entitled to a Search check as though actively looking for it"
+      },
+      {
+        "key": "SAB",
+        "value": "Spell-Like Abilities(Sp)"
+      },
+      {
+        "key": "SAB",
+        "value": "Light Blindness(Ex)"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/fantasy_flight_games/dragonstar/starfarers_handbook/starfarershb_races.lst",
+    "sha256": "8fee75693e58a6c677744b8baea192cdf1a4983d781594a28a99ad570f5f2172",
+    "line": 17,
+    "record_key": "Elf (Drow).MOD"
+  },
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

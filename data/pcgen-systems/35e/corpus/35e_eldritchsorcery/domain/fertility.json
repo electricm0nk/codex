@@ -1,0 +1,40 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:26:34Z",
+  "data": {
+    "key": "Fertility",
+    "name": "Fertility",
+    "raw_tokens": [
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.17"
+      },
+      {
+        "key": "DESC",
+        "value": "You can create water once per day as the spell.  This is a spell-like ability."
+      },
+      {
+        "key": "SPELLLEVEL",
+        "value": "DOMAIN|Fertility=1|Bless Water|Fertility=2|Speak with Plants|Fertility=3|Plant Growth|Fertility=4|Repel Vermin|Fertility=5|Commune with Nature|Fertility=6|Heroes' Feast|Fertility=7|Control Weather|Fertility=8|Heal (Mass)|Fertility=9|Miracle"
+      }
+    ],
+    "description": "You can create water once per day as the spell.  This is a spell-like ability."
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/necromancer_games/eldritch_sorcery/eldritchsorcery_domains.lst",
+    "sha256": "6220ed6947010b6525073cf926ab11bccd9a41472dbcd19c5442a8f9b81c46e6",
+    "line": 21,
+    "record_key": "Fertility"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:simple_filename_kind_ingest"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

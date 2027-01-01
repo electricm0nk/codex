@@ -1,0 +1,56 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T18:05:33Z",
+  "data": {
+    "key": "Guardian ~ Defender",
+    "name": "Defender",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Guardian ~ Defender"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "SpecialQuality.Class Feature.Guardian Class Feature"
+      },
+      {
+        "key": "DEFINE",
+        "value": "defendLvl|0"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|defendLvl|2"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|defendLvl|2|PRECLASS:1,Guardian=7"
+      },
+      {
+        "key": "ASPECT",
+        "value": "NAME|Defender (+%1)|defendLvl"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "darwins_world_2/rpg_objects/darwins_world_2/survivors_guide/dw2sg_abilities_class.lst",
+    "sha256": "61759de7c7f3b1621ae1e8241cf187d918f3e3bf7547ba2aea58499cc5efce71",
+    "line": 114,
+    "record_key": "Guardian ~ Defender"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

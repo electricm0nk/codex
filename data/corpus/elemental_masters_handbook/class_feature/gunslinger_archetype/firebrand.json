@@ -1,0 +1,124 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T06:47:31Z",
+  "data": {
+    "key": "Gunslinger Archetype ~ Firebrand",
+    "name": "Firebrand",
+    "class": "Gunslinger Archetype",
+    "description": "Where other gunslingers rely on precision shooting, the firebrand instead masters explosive ordnance. Firebrands tend to be passionate, devil-may-care wanderers living each day to the fullest.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Gunslinger Archetype ~ Firebrand"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Archetype"
+      },
+      {
+        "key": "TYPE",
+        "value": "Archetype.GunslingerArchetype"
+      },
+      {
+        "key": "PRECLASS",
+        "value": "1,Gunslinger=1"
+      },
+      {
+        "key": "PREMULT",
+        "value": "1,[PREABILITY:1,CATEGORY=Archetype,Gunslinger Archetype ~ Firebrand],[!PREFACT:1,ABILITIES,Gunslinger_Archetype_Gunsmith=True,Gunslinger_Archetype_Grit=True,Gunslinger_Archetype_DeadeyeDeed=True,Gunslinger_Archetype_DeadShotDeed=True,Gunslinger_Archetype_BonusFeats=True,Gunslinger_Archetype_GunTraining=True]"
+      },
+      {
+        "key": "DESC",
+        "value": "Where other gunslingers rely on precision shooting, the firebrand instead masters explosive ordnance. Firebrands tend to be passionate, devil-may-care wanderers living each day to the fullest."
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Firebrand ~ Gunsmith|PRECLASS:1,Gunslinger=1"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Firebrand ~ Wild Card|PRECLASS:1,Gunslinger=1"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Firebrand ~ Dragon Fire|PRECLASS:1,Gunslinger=1"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Firebrand ~ Big Boom!|PRECLASS:1,Gunslinger=7"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Firebrand ~ Scorched Earth|PRECLASS:1,Gunslinger=4"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Firebrand ~ Bombs|PRECLASS:1,Gunslinger=5"
+      },
+      {
+        "key": "COST",
+        "value": "0"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.4"
+      },
+      {
+        "key": "FACT",
+        "value": "Gunslinger_Archetype_Gunsmith|true"
+      },
+      {
+        "key": "FACT",
+        "value": "Gunslinger_Archetype_Grit|true"
+      },
+      {
+        "key": "FACT",
+        "value": "Gunslinger_Archetype_DeadeyeDeed|true"
+      },
+      {
+        "key": "FACT",
+        "value": "Gunslinger_Archetype_DeadShotDeed|true"
+      },
+      {
+        "key": "FACT",
+        "value": "Gunslinger_Archetype_BonusFeats|true"
+      },
+      {
+        "key": "FACT",
+        "value": "Gunslinger_Archetype_GunTraining|true"
+      },
+      {
+        "key": "FACT",
+        "value": "Gunslinger_CF_DeadeyeDeed|true"
+      },
+      {
+        "key": "FACT",
+        "value": "Gunslinger_CF_DeadShotDeed|true"
+      },
+      {
+        "key": "FACT",
+        "value": "Gunslinger_CF_BonusFeats|true"
+      },
+      {
+        "key": "FACT",
+        "value": "Gunslinger_CF_GunTraining|true"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/elemental_masters_handbook/emh_abilities_class.lst",
+    "sha256": "ba9afb047cece05f5a5c4e31b6173fdd3593f563fd2f5d315fccde12f8a99b05",
+    "line": 112,
+    "record_key": "Gunslinger Archetype ~ Firebrand"
+  },
+  "wiring_class": "computed",
+  "wiring_class_signals": [
+    "computed:pre_guard"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

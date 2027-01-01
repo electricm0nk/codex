@@ -1,0 +1,51 @@
+{
+  "codex_generated_name": false,
+  "completeness": "full",
+  "data": {
+    "category": "General",
+    "cost_gp": 290.0,
+    "description": "This stained mahogany box contains a nonmagical spirit planchette set (see  Pathfinder Adventure Path  #43, or treat as a board game worth 25 gp), 10 candles, 10 candlesticks, one entertainer's outfit, one harrow deck, one magnet, 10 sticks of incense, one scroll of augury, and two scrolls of prestidigitation.",
+    "key": "Seance Kit",
+    "name": "Seance Kit",
+    "raw_bonus_chains": [],
+    "raw_tokens": [
+      {
+        "key": "TYPE",
+        "value": "Kit"
+      },
+      {
+        "key": "COST",
+        "value": "290"
+      },
+      {
+        "key": "WT",
+        "value": "12"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.13"
+      },
+      {
+        "key": "SPROP",
+        "value": "This stained mahogany box contains a nonmagical spirit planchette set (see  Pathfinder Adventure Path  #43, or treat as a board game worth 25 gp), 10 candles, 10 candlesticks, one entertainer's outfit, one harrow deck, one magnet, 10 sticks of incense, one scroll of augury, and two scrolls of prestidigitation."
+      }
+    ],
+    "weight_lbs": 12.0
+  },
+  "ingested_at": "2026-12-24T03:03:29Z",
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "population": "in_scope",
+  "source": {
+    "kind": "lst_token",
+    "line": 23,
+    "path": "pathfinder/paizo/player_companion/undead_slayers_handbook/ush_equip_general.lst",
+    "record_key": "Seance Kit",
+    "sha256": "d73384e8548168ceffd65276b5f594333cf4bb9970d45e16a158f7080f01c346"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:literal_magnitudes_only"
+  ]
+}

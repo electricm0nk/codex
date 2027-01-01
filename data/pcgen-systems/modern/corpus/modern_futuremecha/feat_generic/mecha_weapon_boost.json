@@ -1,0 +1,52 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T18:03:05Z",
+  "data": {
+    "key": "Mecha Weapon Boost",
+    "name": "Mecha Weapon Boost",
+    "description": "You can take a penalty of up to -5 on your attack roll. If you do, the mecha weapon of your choice deals +1d6 points of damage for each -1 penalty you took. The attack penalty persists until the beginning of your next turn, but the additional damage applies only to the next single attack you make",
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "FEAT"
+      },
+      {
+        "key": "TYPE",
+        "value": "General.Mecha"
+      },
+      {
+        "key": "PRESKILL",
+        "value": "1,Repair=6"
+      },
+      {
+        "key": "PRETOTALAB",
+        "value": "8"
+      },
+      {
+        "key": "DESC",
+        "value": "You can take a penalty of up to -5 on your attack roll. If you do, the mecha weapon of your choice deals +1d6 points of damage for each -1 penalty you took. The attack penalty persists until the beginning of your next turn, but the additional damage applies only to the next single attack you make"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "FutureMecha"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "modern/wizards_of_the_coast/msrd/future/future_mecha/futuremecha_feats.lst",
+    "sha256": "81622af6da839540cfea2c379a8100b18270fbc68eabe434c31d6bcee562c5eb",
+    "line": 22,
+    "record_key": "Mecha Weapon Boost"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

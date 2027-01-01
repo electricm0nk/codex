@@ -1,0 +1,204 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:42:38Z",
+  "data": {
+    "key": "Arcane Archer",
+    "name": "Arcane Archer",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "HD",
+        "value": "8"
+      },
+      {
+        "key": "TYPE",
+        "value": "PC.Prestige"
+      },
+      {
+        "key": "MAXLEVEL",
+        "value": "10"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "PrestigeClasses"
+      },
+      {
+        "key": "DEFINE",
+        "value": "ArchaneArcherLVL|0"
+      },
+      {
+        "key": "BONUS",
+        "value": "COMBAT|BASEAB|classlevel(\"APPLIEDAS=NONEPIC\")|TYPE=Base.REPLACE"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|BASE.Will|classlevel(\"APPLIEDAS=NONEPIC\")/3"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|BASE.Fortitude,BASE.Reflex|classlevel(\"APPLIEDAS=NONEPIC\")/2+2"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|ArchaneArcherLVL|CL"
+      },
+      {
+        "key": "FACT",
+        "value": "ClassType|Prestige"
+      },
+      {
+        "key": "FACT",
+        "value": "Abb|Arc"
+      }
+    ],
+    "class_lines": [
+      {
+        "line": 491,
+        "head": "CLASS:Arcane Archer",
+        "raw_tokens": [
+          {
+            "key": "PREABILITY",
+            "value": "2,CATEGORY=FEAT,Point Blank Shot,Precise Shot"
+          },
+          {
+            "key": "PREABILITY",
+            "value": "1,CATEGORY=FEAT,Weapon Focus (Longbow),Weapon Focus (Shortbow)"
+          },
+          {
+            "key": "PRERACE",
+            "value": "1,Elf%,Half-Elf"
+          },
+          {
+            "key": "PRESPELLTYPE",
+            "value": "1,Arcane=1"
+          },
+          {
+            "key": "PRETOTALAB",
+            "value": "6"
+          }
+        ]
+      },
+      {
+        "line": 493,
+        "head": "CLASS:Arcane Archer",
+        "raw_tokens": [
+          {
+            "key": "STARTSKILLPTS",
+            "value": "4"
+          },
+          {
+            "key": "CSKILL",
+            "value": "TYPE=Craft|Hide|Listen|Move Silently|Ride|Spot|Survival|Use Rope"
+          }
+        ]
+      },
+      {
+        "line": 495,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Arcane Archer Class Feature|AUTOMATIC|Arcane Archer ~ Weapon and Armor Proficiency"
+          }
+        ]
+      },
+      {
+        "line": 496,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Arcane Archer Class Feature|AUTOMATIC|Arcane Archer ~ Enhance Arrow"
+          }
+        ]
+      },
+      {
+        "line": 497,
+        "head": "2",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Arcane Archer Class Feature|AUTOMATIC|Arcane Archer ~ Imbue Arrow"
+          }
+        ]
+      },
+      {
+        "line": 498,
+        "head": "4",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Arcane Archer Class Feature|AUTOMATIC|Arcane Archer ~ Seeker Arrow"
+          }
+        ]
+      },
+      {
+        "line": 499,
+        "head": "6",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Arcane Archer Class Feature|AUTOMATIC|Arcane Archer ~ Phase Arrow"
+          }
+        ]
+      },
+      {
+        "line": 500,
+        "head": "8",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Arcane Archer Class Feature|AUTOMATIC|Arcane Archer ~ Hail of Arrows"
+          }
+        ]
+      },
+      {
+        "line": 501,
+        "head": "10",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Arcane Archer Class Feature|AUTOMATIC|Arcane Archer ~ Arrow of Death"
+          }
+        ]
+      },
+      {
+        "line": 503,
+        "head": "11",
+        "raw_tokens": [
+          {
+            "key": "PREPCLEVEL",
+            "value": "MIN=20"
+          }
+        ]
+      },
+      {
+        "line": 505,
+        "head": "14:REPEATLEVEL:4",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "ABILITYPOOL|Epic Arcane Archer Feat|1"
+          }
+        ]
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/wizards_of_the_coast/rsrd/basics/rsrd_classes.lst",
+    "sha256": "8080038038100f7326f4b23b2dfb30082e436a7a079f6be3e936a98b2306a6ca",
+    "line": 489,
+    "record_key": "Arcane Archer"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

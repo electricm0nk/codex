@@ -1,0 +1,26 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T03:04:07Z",
+  "data": {
+    "key": "Insidious Healing",
+    "category": "General",
+    "name": "Insidious Healing",
+    "description": "Your determination and enthusiasm help you shake off the most grievous wounds and soldier on against your enemies.Your healing spells give you an advantage when you choose to affect those targets with other spells. Any creature that chooses not to attempt a saving throw against any healing spell you cast takes a -4 penalty on saving throws against other targeted spells you cast for 24 hours.",
+    "prerequisites": null
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/healers_handbook/hhb_feats.lst",
+    "sha256": "d3fed3da033503d90e2afb6e1e732c322107a28df606678ef852e1229148b934",
+    "line": 21,
+    "record_key": "Insidious Healing"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

@@ -1,0 +1,52 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-16T00:51:41Z",
+  "data": {
+    "key": "Poison Darter Discovery ~ Concentrate Poison",
+    "name": "Concentrate Poison",
+    "class": "Alchemist",
+    "description": "The poison darter can combine two doses of the same poison to increase their effects. This requires two doses of the poison and 1 minute of concentration. When completed, the poison darter has one dose of poison. The poison's frequency is extended by 50%% and the save DC increases by +2. This poison must be used within 1 hour of its creation or it is ruined.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Poison Darter Discovery ~ Concentrate Poison"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "PoisonDarterClassFeatures.SpecialAttack.PoisonDarterDiscoveryChoice"
+      },
+      {
+        "key": "DESC",
+        "value": "The poison darter can combine two doses of the same poison to increase their effects. This requires two doses of the poison and 1 minute of concentration. When completed, the poison darter has one dose of poison. The poison's frequency is extended by 50%% and the save DC increases by +2. This poison must be used within 1 hour of its creation or it is ruined."
+      },
+      {
+        "key": "TYPE",
+        "value": "PFSLegal"
+      },
+      {
+        "key": "PRETYPE",
+        "value": "1,PFSLegal"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/blood_of_the_beast/botb_abilities_class.lst",
+    "sha256": "d2d24209b4a19a9f3fa7171cd3f015de0fe07c16a9dfeb9ebfa9a54b44707cc6",
+    "line": 712,
+    "record_key": "Poison Darter Discovery ~ Concentrate Poison"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

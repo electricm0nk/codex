@@ -1,0 +1,51 @@
+{
+  "codex_generated_name": false,
+  "completeness": "full",
+  "data": {
+    "category": "General",
+    "cost_gp": 0.0,
+    "description": "Provides details on an environment or a region. Price varies.",
+    "key": "Guidebook (Regional)",
+    "name": "Guidebook (Regional)",
+    "raw_bonus_chains": [],
+    "raw_tokens": [
+      {
+        "key": "OUTPUTNAME",
+        "value": "Guidebook, Regional"
+      },
+      {
+        "key": "TYPE",
+        "value": "Goods.Tools.Book"
+      },
+      {
+        "key": "COST",
+        "value": "0"
+      },
+      {
+        "key": "WT",
+        "value": "1"
+      },
+      {
+        "key": "SPROP",
+        "value": "Provides details on an environment or a region. Price varies."
+      }
+    ],
+    "weight_lbs": 1.0
+  },
+  "ingested_at": "2026-12-11T22:10:55Z",
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "population": "in_scope",
+  "source": {
+    "kind": "lst_token",
+    "line": 57,
+    "path": "pathfinder/paizo/player_companion/adventurers_armory_2/aa2_equip_general.lst",
+    "record_key": "Guidebook (Regional)",
+    "sha256": "4fb71f1e700573133154ba8c7b5d5c638f6601810aece51c5846733d5152bb5c"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:literal_magnitudes_only"
+  ]
+}

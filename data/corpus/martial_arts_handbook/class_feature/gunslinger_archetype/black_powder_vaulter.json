@@ -1,0 +1,116 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-15T10:06:43Z",
+  "data": {
+    "key": "Gunslinger Archetype ~ Black Powder Vaulter ",
+    "name": "Black Powder Vaulter",
+    "class": "Gunslinger Archetype",
+    "description": "[redacted PI]",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Gunslinger Archetype ~ Black Powder Vaulter "
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Archetype"
+      },
+      {
+        "key": "TYPE",
+        "value": "Archetype.GunslingerArchetype"
+      },
+      {
+        "key": "PRECLASS",
+        "value": "1,Gunslinger=1"
+      },
+      {
+        "key": "PREMULT",
+        "value": "1,[PREABILITY:1,CATEGORY=Archetype,Gunslinger Archetype ~ Black Powder Vaulter],[!PREFACT:1,ABILITIES,Gunslinger_Archetype_DeadeyeDeed=True,Gunslinger_Archetype_GunslingersDodgeDeed=True,Gunslinger_Archetype_GunslingerInitiativeDeed=True,Gunslinger_Archetype_StartlingShotDeed=True,Gunslinger_Archetype_ExpertLoadingDeed=True]"
+      },
+      {
+        "key": "DESC",
+        "value": "[redacted PI]"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Black Powder Vaulter ~ Mobile Reload|Black Powder Vaulter ~ Daring Vault|PRECLASS:1,Gunslinger=1"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Black Powder Vaulter ~ Shot on the Run|PRECLASS:1,Gunslinger=3"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Black Powder Vaulter ~ Art of the Gun|PRECLASS:1,Gunslinger=7"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Black Powder Vaulter ~ Dual Shot on the Run|PRECLASS:1,Gunslinger=11"
+      },
+      {
+        "key": "COST",
+        "value": "0"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.6"
+      },
+      {
+        "key": "FACT",
+        "value": "Gunslinger_Archetype_DeadeyeDeed|true"
+      },
+      {
+        "key": "FACT",
+        "value": "Gunslinger_Archetype_GunslingersDodgeDeed|true"
+      },
+      {
+        "key": "FACT",
+        "value": "Gunslinger_Archetype_GunslingerInitiativeDeed|true"
+      },
+      {
+        "key": "FACT",
+        "value": "Gunslinger_Archetype_StartlingShotDeed|true"
+      },
+      {
+        "key": "FACT",
+        "value": "Gunslinger_Archetype_ExpertLoadingDeed|true"
+      },
+      {
+        "key": "FACT",
+        "value": "Gunslinger_CF_DeadeyeDeed|true"
+      },
+      {
+        "key": "FACT",
+        "value": "Gunslinger_CF_GunslingersDodgeDeed|true"
+      },
+      {
+        "key": "FACT",
+        "value": "Gunslinger_CF_GunslingerInitiativeDeed|true"
+      },
+      {
+        "key": "FACT",
+        "value": "Gunslinger_CF_StartlingShotDeed|true"
+      },
+      {
+        "key": "FACT",
+        "value": "Gunslinger_CF_ExpertLoadingDeed|true"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/martial_arts_handbook/mah_abilities_class.lst",
+    "sha256": "e49667178a3dca3680cdb8e95392216fb7eecfe1311aca4a24cde568ed69f925",
+    "line": 66,
+    "record_key": "Gunslinger Archetype ~ Black Powder Vaulter "
+  },
+  "wiring_class": "computed",
+  "wiring_class_signals": [
+    "computed:pre_guard"
+  ],
+  "license": "PI-REDACTED",
+  "pi_field": "description",
+  "pi_marker": "redacted",
+  "codex_generated_name": false
+}

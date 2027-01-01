@@ -1,0 +1,58 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-24T06:47:31Z",
+  "data": {
+    "key": "Forest Magic ~ Fog Cloud",
+    "name": "Forest Magic Fog Cloud",
+    "class": "Forest Magic",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Forest Magic ~ Fog Cloud"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Chernasardo Warden Forest Magic"
+      },
+      {
+        "key": "PREVARGTEQ",
+        "value": "ChernasardoWardenLVL,3"
+      },
+      {
+        "key": "DEFINE",
+        "value": "ChernasardoFogCloudCount|0"
+      },
+      {
+        "key": "SPELLS",
+        "value": "Innate|TIMES=ChernasardoFogCloudCount|CASTERLEVEL=ChernasardoWardenLVL|Fog Cloud"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|ChernasardoFogCloudCount|1+(2*(ChernasardoWardenLVL>=5))+2*((ChernasardoWardenLVL>=7))"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/adventure_path/ironfang_invasion/ap116/ap116_abilities_class.lst",
+    "sha256": "500526a634f2f2a8c3a128e2810255131df17805dd598e1378516ecde5cba210",
+    "line": 43,
+    "record_key": "Forest Magic ~ Fog Cloud"
+  },
+  "wiring_class": "computed",
+  "wiring_class_signals": [
+    "computed:pre_guard",
+    "derived:bonus",
+    "derived:spells"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

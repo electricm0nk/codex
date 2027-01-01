@@ -1,0 +1,178 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T18:02:03Z",
+  "data": {
+    "key": "Vampiric Touch",
+    "name": "Vampiric Touch",
+    "description": "Touch deals 1d6 points of damage per two caster levels; caster gains damage as temporary hit points.",
+    "raw_tokens": [
+      {
+        "key": "TYPE",
+        "value": "Arcane.Divine"
+      },
+      {
+        "key": "CLASSES",
+        "value": "Acolyte,Holy Unholy Knight,Mage,Mystic,Techno Mage=3"
+      },
+      {
+        "key": "SCHOOL",
+        "value": "Necromancy"
+      },
+      {
+        "key": "COMPS",
+        "value": "V, S"
+      },
+      {
+        "key": "CASTTIME",
+        "value": "Attack action"
+      },
+      {
+        "key": "RANGE",
+        "value": "Touch"
+      },
+      {
+        "key": "ITEM",
+        "value": "Potion"
+      },
+      {
+        "key": "TARGETAREA",
+        "value": "Living creature touched"
+      },
+      {
+        "key": "DURATION",
+        "value": "Instantaneous and 1 hour (see text)"
+      },
+      {
+        "key": "SAVEINFO",
+        "value": "None"
+      },
+      {
+        "key": "SPELLRES",
+        "value": "Yes"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "ArcanaSpells"
+      },
+      {
+        "key": "TEMPVALUE",
+        "value": "MIN=1|MAX=30|TITLE=Choose temporary HP"
+      }
+    ],
+    "mods": [
+      {
+        "path": "modern/wizards_of_the_coast/msrd/arcana/basics/arcanabasics_spells.lst",
+        "line": 77,
+        "raw_tokens": [
+          {
+            "key": "TEMPBONUS",
+            "value": "PC|HP|CURRENTMAX|%CHOICE|TYPE=Temporary"
+          }
+        ]
+      },
+      {
+        "path": "modern/wizards_of_the_coast/msrd/arcana/basics/arcanabasics_spells.lst",
+        "line": 137,
+        "raw_tokens": [
+          {
+            "key": "DESC",
+            "value": "Touch deals 1d6 points of damage per two caster levels; caster gains damage as temporary hit points.|!PRERULE:1,DisplayFullSpell"
+          }
+        ]
+      },
+      {
+        "path": "modern/wizards_of_the_coast/msrd/arcana/basics/arcanabasics_spells.lst",
+        "line": 199,
+        "raw_tokens": [
+          {
+            "key": "DESC",
+            "value": "You must succeed at a melee touch attack. Your touch deals 1d6 points of damage per two caster levels (maximum 5d6). You gain temporary hit points equal to the damage you deal. However, you can't gain more than the target's current hit points +10, which is enough to kill the target. The temporary hit points disappear 1 hour later.|PRERULE:1,DisplayFullSpell"
+          }
+        ]
+      }
+    ],
+    "effective_tokens": [
+      {
+        "key": "TYPE",
+        "value": "Arcane.Divine"
+      },
+      {
+        "key": "CLASSES",
+        "value": "Acolyte,Holy Unholy Knight,Mage,Mystic,Techno Mage=3"
+      },
+      {
+        "key": "SCHOOL",
+        "value": "Necromancy"
+      },
+      {
+        "key": "COMPS",
+        "value": "V, S"
+      },
+      {
+        "key": "CASTTIME",
+        "value": "Attack action"
+      },
+      {
+        "key": "RANGE",
+        "value": "Touch"
+      },
+      {
+        "key": "ITEM",
+        "value": "Potion"
+      },
+      {
+        "key": "TARGETAREA",
+        "value": "Living creature touched"
+      },
+      {
+        "key": "DURATION",
+        "value": "Instantaneous and 1 hour (see text)"
+      },
+      {
+        "key": "SAVEINFO",
+        "value": "None"
+      },
+      {
+        "key": "SPELLRES",
+        "value": "Yes"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "ArcanaSpells"
+      },
+      {
+        "key": "TEMPVALUE",
+        "value": "MIN=1|MAX=30|TITLE=Choose temporary HP"
+      },
+      {
+        "key": "TEMPBONUS",
+        "value": "PC|HP|CURRENTMAX|%CHOICE|TYPE=Temporary"
+      },
+      {
+        "key": "DESC",
+        "value": "Touch deals 1d6 points of damage per two caster levels; caster gains damage as temporary hit points.|!PRERULE:1,DisplayFullSpell"
+      },
+      {
+        "key": "DESC",
+        "value": "You must succeed at a melee touch attack. Your touch deals 1d6 points of damage per two caster levels (maximum 5d6). You gain temporary hit points equal to the damage you deal. However, you can't gain more than the target's current hit points +10, which is enough to kill the target. The temporary hit points disappear 1 hour later.|PRERULE:1,DisplayFullSpell"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "modern/wizards_of_the_coast/msrd/arcana/basics/arcanabasics_spells.lst",
+    "sha256": "6da7840976d79a5d33ec3dc062ad67c46e55fa3861e685c59abe0f4cf5f22075",
+    "line": 59,
+    "record_key": "Vampiric Touch"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

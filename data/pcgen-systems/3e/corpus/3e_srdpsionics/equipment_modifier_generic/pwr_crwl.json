@@ -1,0 +1,64 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:57:34Z",
+  "data": {
+    "key": "PWR_CRWL",
+    "name": "|Power Effect (Single Use/Use Activated)",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "PWR_CRWL"
+      },
+      {
+        "key": "NAMEOPT",
+        "value": "SPELL"
+      },
+      {
+        "key": "TYPE",
+        "value": "PsionicTattoo.Crawling"
+      },
+      {
+        "key": "COST",
+        "value": "(50*(%SPELLLEVEL)*%CASTERLEVEL)"
+      },
+      {
+        "key": "VISIBLE",
+        "value": "QUALIFY"
+      },
+      {
+        "key": "ITYPE",
+        "value": "Psionic"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "PsionicItems"
+      },
+      {
+        "key": "PRETYPE",
+        "value": "2,PsionicTattoo,Crawling"
+      },
+      {
+        "key": "CHOOSE",
+        "value": "EQBUILDER.SPELL|Psionic|1|3"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/wizards_of_the_coast/srd/psionics/srd_equipmods_psionic.lst",
+    "sha256": "fe229099e4a2433adb770433f1e24e34b536845b9ab08fc179571b5e2cc978e4",
+    "line": 52,
+    "record_key": "PWR_CRWL"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

@@ -1,0 +1,68 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:52:20Z",
+  "data": {
+    "key": "Insight of the Fey",
+    "name": "Insight of the Fey",
+    "description": "You are a distant relative of the fey, and have tapped into the mental insight that allows fey creatures to resist illusion and make their own illusions more believable",
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "FEAT"
+      },
+      {
+        "key": "TYPE",
+        "value": "General"
+      },
+      {
+        "key": "!PREABILITY",
+        "value": "1,CATEGORY=FEAT,Blood of the Fey"
+      },
+      {
+        "key": "PRECHECKBASE",
+        "value": "1,Will=2"
+      },
+      {
+        "key": "PREPCLEVEL",
+        "value": "MAX=1"
+      },
+      {
+        "key": "!PRERACE",
+        "value": "1,RACETYPE=Fey"
+      },
+      {
+        "key": "DESC",
+        "value": "You are a distant relative of the fey, and have tapped into the mental insight that allows fey creatures to resist illusion and make their own illusions more believable"
+      },
+      {
+        "key": "BONUS",
+        "value": "DC|SCHOOL.Illusion|2"
+      },
+      {
+        "key": "COST",
+        "value": "1"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.19"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/dragonwing_games/bastion_press/faeries/faeries_feats.lst",
+    "sha256": "3597c3261a301053477265964cf4c10d8d6c956165a165b05a57882d04fd4a58",
+    "line": 15,
+    "record_key": "Insight of the Fey"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

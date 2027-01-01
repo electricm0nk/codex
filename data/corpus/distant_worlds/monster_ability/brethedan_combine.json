@@ -1,0 +1,37 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T06:53:04Z",
+  "data": {
+    "codex_generated_name": false,
+    "corpus_key": "Brethedan ~ Combine",
+    "delivery": "Extraordinary",
+    "description": "Thanks to their perfect communication, Brethedans can combine to work together as parts of a larger organism. As a swift action, a Brethedan adjacent to another can merge with it, becoming a single creature occupying both spaces. The merging Brethedan forfeits its actions to augment the other, and adds its hit points (though not its Hit Dice) to the new creature's collective total. At this time, it also chooses one adaptation-the combined creature gains this benefit, and it cannot be changed unless the combined creature uses its single adaptation action each round to do so. Any number of Brethedans can merge in this fashion, but each adaptation can be gained only once (though resistances to multiple energy types are allowed). The combined creature retains the ability to swap one adaptation each round (not once per component creature). Splitting into the component creatures again is a full-round action, in which all component creatures are released and the remaining hit points are divided evenly. For the purposes of Hit Dice-related effects, the Hit Dice of a combined Brethedan are equal to those of the component creature with the highest CR.",
+    "description_variables": [],
+    "facet": "SpecialQuality",
+    "key": "distant_worlds:monster_ability:brethedan_combine",
+    "name": "Combine",
+    "owners": [
+      "distant_worlds:monster:brethedan"
+    ],
+    "rename": null,
+    "source_page": "p.59",
+    "traits": [
+      "Brethedan Racial Trait"
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/campaign_setting/distant_worlds/dw_abilities_race.lst",
+    "sha256": "79ecf39c67a4e0e006ea125b2d7f02153ccb6bdf1fcac7282bcdf26cae8d752a",
+    "line": 24,
+    "record_key": "Brethedan ~ Combine"
+  },
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ]
+}

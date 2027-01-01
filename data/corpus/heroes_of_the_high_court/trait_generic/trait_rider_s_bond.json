@@ -1,0 +1,60 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T01:10:17Z",
+  "data": {
+    "key": "Trait ~ Rider's Bond",
+    "name": "Rider's Bond",
+    "description": "Your mount keenly understands your commands. If you gain a horse as an animal companion or mount as one of your class abilities, it gains two bonus tricks that don’t count against the normal limit of tricks known by the animal.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Trait ~ Rider's Bond"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Trait.CombatTrait"
+      },
+      {
+        "key": "PREMULT",
+        "value": "1,[!PREABILITY:1,CATEGORY=Special Ability,TYPE.CombatTrait],[PREVAREQ:BypassTraitRestriction,1],[PREABILITY:1,CATEGORY=Special Ability,Trait ~ Rider's Bond]"
+      },
+      {
+        "key": "DEFINE",
+        "value": "RidersBondTrait|0"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.3"
+      },
+      {
+        "key": "DESC",
+        "value": "Your mount keenly understands your commands. If you gain a horse as an animal companion or mount as one of your class abilities, it gains two bonus tricks that don’t count against the normal limit of tricks known by the animal."
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|RidersBondTrait|1"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/heroes_of_the_high_court/hothc_abilities.lst",
+    "sha256": "7d20364214bddca02f5ff2892d2db0520274339365b15fd465429aa205afb43b",
+    "line": 49,
+    "record_key": "Trait ~ Rider's Bond"
+  },
+  "wiring_class": "computed",
+  "wiring_class_signals": [
+    "computed:pre_guard"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

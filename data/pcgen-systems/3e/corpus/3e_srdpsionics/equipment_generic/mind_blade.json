@@ -1,0 +1,92 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:57:34Z",
+  "data": {
+    "key": "Mind Blade",
+    "name": "Mind Blade",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "OUTPUTNAME",
+        "value": "Mind-Blade"
+      },
+      {
+        "key": "PROFICIENCY",
+        "value": "WEAPON|Mind Blade"
+      },
+      {
+        "key": "TYPE",
+        "value": "Psionic.Weapon.Martial.Melee.Ranged.Standard.Slashing"
+      },
+      {
+        "key": "COST",
+        "value": "0"
+      },
+      {
+        "key": "WT",
+        "value": "0"
+      },
+      {
+        "key": "PREVARGTEQ",
+        "value": "MNDBLADEALLOWED,1"
+      },
+      {
+        "key": "CRITMULT",
+        "value": "x2"
+      },
+      {
+        "key": "CRITRANGE",
+        "value": "2"
+      },
+      {
+        "key": "DAMAGE",
+        "value": "1d6"
+      },
+      {
+        "key": "MODS",
+        "value": "NO"
+      },
+      {
+        "key": "RANGE",
+        "value": "0"
+      },
+      {
+        "key": "SIZE",
+        "value": "S"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "srdpsionicclasses"
+      },
+      {
+        "key": "BONUS",
+        "value": "EQMWEAPON|RANGEADD|MindBladeRANGE|TYPE=PsionicWeapon|PREVARGT:MindBladeEnchantment,0"
+      },
+      {
+        "key": "BONUS",
+        "value": "EQMWEAPON|DAMAGESIZE|MindBladeDAMAGESIZEADJ|TYPE=PsionicWeapon|PREVARGT:MindBladeEnchantment,0"
+      },
+      {
+        "key": "BONUS",
+        "value": "WEAPON|DAMAGE,TOHIT|MindBladeEnchantment|TYPE=PsionicWeapon|PREVARGT:MindBladeEnchantment,0"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/wizards_of_the_coast/srd/psionics/srd_equip_weap_melee_psionic.lst",
+    "sha256": "961ab98631c0c37ecf82d90f930fbae555cafcbd83acac5000242afbb440059e",
+    "line": 6,
+    "record_key": "Mind Blade"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

@@ -1,0 +1,87 @@
+{
+  "codex_generated_name": false,
+  "completeness": "full",
+  "data": {
+    "category": "ArmsArmor",
+    "cost_gp": 400.0,
+    "description": "May hold 5 bolts. Fires normally underwater, if in water, creates ice bolt.",
+    "key": "Frozen Crossbow",
+    "name": "Frozen Crossbow",
+    "raw_bonus_chains": [],
+    "raw_tokens": [
+      {
+        "key": "PROFICIENCY",
+        "value": "WEAPON|Crossbow (Repeating Heavy)"
+      },
+      {
+        "key": "TYPE",
+        "value": "Magic.Weapon.Resizable.Exotic.Ranged.Specific.Piercing.Container.Projectile.Crossbow"
+      },
+      {
+        "key": "CONTAINS",
+        "value": "UNLIM|Bolt"
+      },
+      {
+        "key": "COST",
+        "value": "400"
+      },
+      {
+        "key": "WT",
+        "value": "12"
+      },
+      {
+        "key": "CRITMULT",
+        "value": "x2"
+      },
+      {
+        "key": "CRITRANGE",
+        "value": "2"
+      },
+      {
+        "key": "DAMAGE",
+        "value": "1d10"
+      },
+      {
+        "key": "EQMOD",
+        "value": "Special Ability ~ Frost ~ Weapon.Special Ability ~ Enhancement Cost|7000.Special Ability ~ +2 ~ Weapon.Material ~ Wood"
+      },
+      {
+        "key": "WIELD",
+        "value": "TwoHandsOnly"
+      },
+      {
+        "key": "RANGE",
+        "value": "120"
+      },
+      {
+        "key": "SIZE",
+        "value": "M"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.22"
+      },
+      {
+        "key": "SPROP",
+        "value": "May hold 5 bolts. Fires normally underwater, if in water, creates ice bolt."
+      }
+    ],
+    "weight_lbs": 12.0
+  },
+  "ingested_at": "2026-12-24T03:03:29Z",
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "population": "in_scope",
+  "source": {
+    "kind": "lst_token",
+    "line": 56,
+    "path": "pathfinder/paizo/player_companion/ranged_tactics_toolbox/rtt_equip_arms_armor.lst",
+    "record_key": "Frozen Crossbow",
+    "sha256": "e46bbfb449a74e47ae5bae39dcbba31dda3bf904ac12127ed12f339a558711a7"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:literal_magnitudes_only"
+  ]
+}

@@ -1,0 +1,44 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T18:02:45Z",
+  "data": {
+    "key": "Spacer",
+    "name": "Spacer",
+    "description": "You have a special affinity for spacecraft and space travel",
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "FEAT"
+      },
+      {
+        "key": "TYPE",
+        "value": "General.Dogfighter.Explorer.SpaceMonkey.Transporter.Tracer"
+      },
+      {
+        "key": "DESC",
+        "value": "You have a special affinity for spacecraft and space travel"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "FutureOccupationsSkillsFeats"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "modern/wizards_of_the_coast/msrd/future/future_basics/futurebasics_feats.lst",
+    "sha256": "6dbc4beca326b409a09bc982d5ad421de599eebd6bcf61d044bf8f8851bae6bc",
+    "line": 28,
+    "record_key": "Spacer"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

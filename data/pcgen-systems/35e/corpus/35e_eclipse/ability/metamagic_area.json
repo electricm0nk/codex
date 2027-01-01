@@ -1,0 +1,64 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:22:14Z",
+  "data": {
+    "key": "Metamagic ~ Area",
+    "name": "Metamagic / Area",
+    "description": "You know how to increase the area of effect of your spells. (6 CP). Common applications include - Area (+1 SL) adds +50%% to the existing area or radius of a spell. &nl; Boost (+2 SL) improves the spell, changing Ray to Cone (same range) or Touch to a 10' radius. &nl; Hammer (+2 SL) doubles a spell's radius, the length of a cone, or any similar measurement. &nl; Ray Burst (+3 SL) causes a Ray to affect a 30' radius, with those within 10' receiving no save. &nl; Boundless (+8 SL) allows a spell to affect an entire battlefield. For example, a Magic Missile cast with the Boundless modifier would inflict 5d4+5 force damage to every enemy on an entire battlefield. &nl; Regional (+12 SL) allows a spell to affect an entire state, region, or small continent. &nl; Grandiose (+20 SL) allows a spell to affect an entire planet, pocket dimension, demiplane, or similarly-sized realm. We recommend against doing this with Fireball and similar spells. You usually live there, too. &nl;Area (+1 SL) adds +50%% to the existing area or radius of a spell. &nl; Boost (+2 SL) improves the spell, changing Ray to Cone (same range) or Touch to a 10' radius. &nl; Hammer (+2 SL) doubles a spell's radius, the length of a cone, or any similar measurement. &nl; Ray Burst (+3 SL) causes a Ray to affect a 30' radius, with those within 10' receiving no save. &nl; Boundless (+8 SL) allows a spell to affect an entire battlefield. For example, a Magic Missile cast with the Boundless modifier would inflict 5d4+5 force damage to every enemy on an entire battlefield. &nl; Regional (+12 SL) allows a spell to affect an entire state, region, or small continent. &nl; Grandiose (+20 SL) allows a spell to affect an entire planet, pocket dimension, demiplane, or similarly-sized realm. We recommend against doing this with Fireball and similar spells. You usually live there, too.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Metamagic ~ Area"
+      },
+      {
+        "key": "SORTKEY",
+        "value": "Metamagic_1_Area"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "EclipseAbilityOutput.Metamagical.Corruptable.Streamline"
+      },
+      {
+        "key": "DESC",
+        "value": "You know how to increase the area of effect of your spells."
+      },
+      {
+        "key": "DESC",
+        "value": "(6 CP). Common applications include - Area (+1 SL) adds +50%% to the existing area or radius of a spell. &nl; Boost (+2 SL) improves the spell, changing Ray to Cone (same range) or Touch to a 10' radius. &nl; Hammer (+2 SL) doubles a spell's radius, the length of a cone, or any similar measurement. &nl; Ray Burst (+3 SL) causes a Ray to affect a 30' radius, with those within 10' receiving no save. &nl; Boundless (+8 SL) allows a spell to affect an entire battlefield. For example, a Magic Missile cast with the Boundless modifier would inflict 5d4+5 force damage to every enemy on an entire battlefield. &nl; Regional (+12 SL) allows a spell to affect an entire state, region, or small continent. &nl; Grandiose (+20 SL) allows a spell to affect an entire planet, pocket dimension, demiplane, or similarly-sized realm. We recommend against doing this with Fireball and similar spells. You usually live there, too."
+      },
+      {
+        "key": "DESC",
+        "value": " &nl;Area (+1 SL) adds +50%% to the existing area or radius of a spell. &nl; Boost (+2 SL) improves the spell, changing Ray to Cone (same range) or Touch to a 10' radius. &nl; Hammer (+2 SL) doubles a spell's radius, the length of a cone, or any similar measurement. &nl; Ray Burst (+3 SL) causes a Ray to affect a 30' radius, with those within 10' receiving no save. &nl; Boundless (+8 SL) allows a spell to affect an entire battlefield. For example, a Magic Missile cast with the Boundless modifier would inflict 5d4+5 force damage to every enemy on an entire battlefield. &nl; Regional (+12 SL) allows a spell to affect an entire state, region, or small continent. &nl; Grandiose (+20 SL) allows a spell to affect an entire planet, pocket dimension, demiplane, or similarly-sized realm. We recommend against doing this with Fireball and similar spells. You usually live there, too."
+      },
+      {
+        "key": "COST",
+        "value": "6"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.56"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/distant_horizons_games/eclipse_d20_classless/eclipse_abilities_metamagic.lst",
+    "sha256": "8781b6cfb57834890f609cb39e3c135338aaf6845abd93e335acd35b23d80a17",
+    "line": 9,
+    "record_key": "Metamagic ~ Area"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

@@ -1,0 +1,28 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-23T16:39:31Z",
+  "data": {
+    "key": "Elemental Commixture",
+    "category": "Teamwork",
+    "name": "Elemental Commixture",
+    "description": "You can combine your elemental spells with those of your allies to produce entirely new and synergistic magical effects. You and an ally within 30 feet who shares this feat can cast your spells together to create a more powerful, hybrid effect.",
+    "prerequisites": [
+      "PRECLASS:1,SPELLCASTER=1"
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/blood_of_the_elements/bote_feats.lst",
+    "sha256": "cbb929fba388b2dd7bfafe57a31743dd13910d4b4fe26b4ae48a689db8fd0387",
+    "line": 8,
+    "record_key": "Elemental Commixture"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

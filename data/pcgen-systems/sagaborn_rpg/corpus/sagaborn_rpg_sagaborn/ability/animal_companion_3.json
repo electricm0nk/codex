@@ -1,0 +1,52 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T18:13:41Z",
+  "data": {
+    "key": "Talent ~ Animal Companion",
+    "name": "Animal Companion",
+    "description": "The character has an animal follower that is loyal and understands the character's commands. The animal is typical of its species but may improve as the character gains experience.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Talent ~ Animal Companion"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Talent"
+      },
+      {
+        "key": "TYPE",
+        "value": "Talent"
+      },
+      {
+        "key": "DESC",
+        "value": "The character has an animal follower that is loyal and understands the character's commands. The animal is typical of its species but may improve as the character gains experience."
+      },
+      {
+        "key": "ABILITY",
+        "value": "Internal|AUTOMATIC|Companion ~ Animal Companion"
+      },
+      {
+        "key": "COST",
+        "value": "1"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "sagaborn_rpg/lone_wanderer_entertainment/campaign/srs_abilities.lst",
+    "sha256": "edfacba0170dc0aeadd1a20817bf3b4326e6be6df34cdd43e4c7adfb56925be1",
+    "line": 263,
+    "record_key": "Talent ~ Animal Companion"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

@@ -1,0 +1,429 @@
+{
+  "format": "codex.rules_tables/1",
+  "table": "equipment_gap_tables/DRAGONSLAYERS_HANDBOOK_GAP_ROWS",
+  "licence": {
+    "license": "OGL",
+    "book": "equipment_gap_tables",
+    "screen": "pi_screening::classify_field",
+    "pi_hits": [],
+    "redacted": []
+  },
+  "rows": [
+    {
+      "book": "DSH",
+      "key": "Balloon Trap",
+      "name": "Balloon Trap",
+      "category": "General",
+      "cost_gp": 150.0,
+      "weight_lbs": 4.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "DSH",
+      "key": "Codex-Named Unit (equipment_dragonslayers_handbook_dsh_equip_lst_13)",
+      "name": "Codex-Named Unit (equipment_dragonslayers_handbook_dsh_equip_lst_13)",
+      "category": "General",
+      "cost_gp": 50.0,
+      "weight_lbs": 0.5,
+      "description": null,
+      "name_pi_citation": [
+        "dsh_equip",
+        13
+      ]
+    },
+    {
+      "book": "DSH",
+      "key": "Draconic Perfume (Rosewood and Myrrh)",
+      "name": "Draconic Perfume (Rosewood and Myrrh)",
+      "category": "General",
+      "cost_gp": 75.0,
+      "weight_lbs": 0.5,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "DSH",
+      "key": "Draconic Perfume (Sage with Bergamot and Cedar Ash)",
+      "name": "Draconic Perfume (Sage with Bergamot and Cedar Ash)",
+      "category": "General",
+      "cost_gp": 75.0,
+      "weight_lbs": 0.5,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "DSH",
+      "key": "Draconic Perfume (Sulfur and Honeycomb)",
+      "name": "Draconic Perfume (Sulfur and Honeycomb)",
+      "category": "General",
+      "cost_gp": 75.0,
+      "weight_lbs": 0.5,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "DSH",
+      "key": "Dragon Muzzle",
+      "name": "Dragon Muzzle",
+      "category": "General",
+      "cost_gp": 20.0,
+      "weight_lbs": 2.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "DSH",
+      "key": "Dragon's Blood",
+      "name": "Dragon's Blood",
+      "category": "General",
+      "cost_gp": 60.0,
+      "weight_lbs": 1.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "DSH",
+      "key": "Dragon's Gut",
+      "name": "Dragon's Gut",
+      "category": "General",
+      "cost_gp": 50.0,
+      "weight_lbs": 1.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "DSH",
+      "key": "Dragoncrafting Kit",
+      "name": "Dragoncrafting Kit",
+      "category": "General",
+      "cost_gp": 40.0,
+      "weight_lbs": 4.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "DSH",
+      "key": "Dragonskin Grip",
+      "name": "Dragonskin Grip",
+      "category": "General",
+      "cost_gp": 250.0,
+      "weight_lbs": 0.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "DSH",
+      "key": "Drug (Wyrm Pesh)",
+      "name": "Drug (Wyrm Pesh)",
+      "category": "General",
+      "cost_gp": 500.0,
+      "weight_lbs": 0.0,
+      "description": "Ingested or inhaled; Addiction severe, Fortitude DC 24; Effect 1 hr; 25 temporary hp;Effect  1 day; +2 alchemical bonus on saves against sleep and paralysis effects;Damage  1d2 Wis",
+      "name_pi_citation": null
+    },
+    {
+      "book": "DSH",
+      "key": "Elemental Proofing (Acid)",
+      "name": "Elemental Proofing (Acid)",
+      "category": "General",
+      "cost_gp": 100.0,
+      "weight_lbs": 1.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "DSH",
+      "key": "Elemental Proofing (Cold)",
+      "name": "Elemental Proofing (Cold)",
+      "category": "General",
+      "cost_gp": 100.0,
+      "weight_lbs": 1.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "DSH",
+      "key": "Elemental Proofing (Electricity)",
+      "name": "Elemental Proofing (Electricity)",
+      "category": "General",
+      "cost_gp": 100.0,
+      "weight_lbs": 1.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "DSH",
+      "key": "Elemental Proofing (Fire)",
+      "name": "Elemental Proofing (Fire)",
+      "category": "General",
+      "cost_gp": 100.0,
+      "weight_lbs": 1.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "DSH",
+      "key": "Smoke Cover",
+      "name": "Smoke Cover",
+      "category": "General",
+      "cost_gp": 75.0,
+      "weight_lbs": 10.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "DSH",
+      "key": "Spotlight",
+      "name": "Spotlight",
+      "category": "General",
+      "cost_gp": 75.0,
+      "weight_lbs": 18.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "DSH",
+      "key": "Wind Platform",
+      "name": "Wind Platform",
+      "category": "General",
+      "cost_gp": 5000.0,
+      "weight_lbs": 1600.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "DSH",
+      "key": "Wing Hobble",
+      "name": "Wing Hobble",
+      "category": "General",
+      "cost_gp": 75.0,
+      "weight_lbs": 20.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "DSH",
+      "key": "Knight's Kit (Fire)",
+      "name": "Knight's Kit (Fire)",
+      "category": "General",
+      "cost_gp": 751.0,
+      "weight_lbs": 17.0,
+      "description": "This kit includes 50 feet of chain, a crowbar, an everburning torch, an application of fire ward gel, fire-resistant boots, a potion of resist energy (fire), three sacks, a shield sconce, a simple lock, and a weapon cord.",
+      "name_pi_citation": null
+    },
+    {
+      "book": "DSH",
+      "key": "Knight's Kit (Cold)",
+      "name": "Knight's Kit (Cold)",
+      "category": "General",
+      "cost_gp": 751.0,
+      "weight_lbs": 17.0,
+      "description": "This kit includes 50 feet of chain, a crowbar, an everburning torch, an application of frost ward gel, fire-resistant boots, a potion of resist energy (cold), three sacks, a shield sconce, a simple lock, and a weapon cord.",
+      "name_pi_citation": null
+    },
+    {
+      "book": "DSH",
+      "key": "Tracker's Kit",
+      "name": "Tracker's Kit",
+      "category": "General",
+      "cost_gp": 563.0,
+      "weight_lbs": 33.0,
+      "description": "This kit includes an area map, a climber's kit, an elixir of swimming, an everburning torch, a footprint book, a grappling hook, a hammer, eight pitons, four sacks, and 100 feet of silk rope.",
+      "name_pi_citation": null
+    },
+    {
+      "book": "DSH",
+      "key": "Trickster's Kit",
+      "name": "Trickster's Kit",
+      "category": "General",
+      "cost_gp": 474.0,
+      "weight_lbs": 23.0,
+      "description": "This kit includes a pot of alchemical grease, a board game, five candles, a candle lamp, a common snorkel, fake footprint shoes, a grappling hook, a mirror, a periscope, a potion of eagle's splendor, two sacks, a scent cloak,  50 feet of silk rope, a smokestick, a dose of sneezing powder, five tindertwigs, and 50 feet of twine.",
+      "name_pi_citation": null
+    },
+    {
+      "book": "DSH",
+      "key": "Boots of the Vengeful Behir",
+      "name": "Boots of the Vengeful Behir",
+      "category": "General",
+      "cost_gp": 5400.0,
+      "weight_lbs": 1.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "DSH",
+      "key": "Elixir of Elemental Protection",
+      "name": "Elixir of Elemental Protection",
+      "category": "General",
+      "cost_gp": 1800.0,
+      "weight_lbs": 0.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "DSH",
+      "key": "Hexing Runes",
+      "name": "Hexing Runes",
+      "category": "General",
+      "cost_gp": 10000.0,
+      "weight_lbs": 0.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "DSH",
+      "key": "Incense of Dulled Senses",
+      "name": "Incense of Dulled Senses",
+      "category": "General",
+      "cost_gp": 1500.0,
+      "weight_lbs": 0.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "DSH",
+      "key": "Perilous Gloves",
+      "name": "Perilous Gloves",
+      "category": "General",
+      "cost_gp": 10000.0,
+      "weight_lbs": 1.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "DSH",
+      "key": "Ring of Fear Reflection",
+      "name": "Ring of Fear Reflection",
+      "category": "General",
+      "cost_gp": 48000.0,
+      "weight_lbs": 0.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "DSH",
+      "key": "Scaled Sash",
+      "name": "Scaled Sash",
+      "category": "General",
+      "cost_gp": 73000.0,
+      "weight_lbs": 1.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "DSH",
+      "key": "Staff of Hunting",
+      "name": "Staff of Hunting",
+      "category": "General",
+      "cost_gp": 51000.0,
+      "weight_lbs": 5.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "DSH",
+      "key": "Staff of Internal Assault",
+      "name": "Staff of Internal Assault",
+      "category": "General",
+      "cost_gp": 20800.0,
+      "weight_lbs": 5.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "DSH",
+      "key": "Codex-Named Unit (equipment_dragonslayers_handbook_dsh_equip_lst_59)",
+      "name": "Codex-Named Unit (equipment_dragonslayers_handbook_dsh_equip_lst_59)",
+      "category": "General",
+      "cost_gp": 0.0,
+      "weight_lbs": 0.0,
+      "description": null,
+      "name_pi_citation": [
+        "dsh_equip",
+        59
+      ]
+    },
+    {
+      "book": "DSH",
+      "key": "Siege Engine Ammunition (Ballista Net)",
+      "name": "Siege Engine Ammunition (Ballista Net)",
+      "category": "ArmsArmor",
+      "cost_gp": 75.0,
+      "weight_lbs": 15.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "DSH",
+      "key": "Siege Engine Ammunition (Flak)",
+      "name": "Siege Engine Ammunition (Flak)",
+      "category": "ArmsArmor",
+      "cost_gp": 500.0,
+      "weight_lbs": 30.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "DSH",
+      "key": "Siege Engine Ammunition (Flechette Bolt)",
+      "name": "Siege Engine Ammunition (Flechette Bolt)",
+      "category": "ArmsArmor",
+      "cost_gp": 30.0,
+      "weight_lbs": 20.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "DSH",
+      "key": "Siege Engine Ammunition (Weighted Bolt)",
+      "name": "Siege Engine Ammunition (Weighted Bolt)",
+      "category": "ArmsArmor",
+      "cost_gp": 50.0,
+      "weight_lbs": 40.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "DSH",
+      "key": "Death's Preservation Banded Mail",
+      "name": "Death's Preservation Banded Mail",
+      "category": "ArmsArmor",
+      "cost_gp": 250.0,
+      "weight_lbs": 35.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "DSH",
+      "key": "Dragonform Armor",
+      "name": "Dragonform Armor",
+      "category": "ArmsArmor",
+      "cost_gp": 10.0,
+      "weight_lbs": 15.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "DSH",
+      "key": "Dragon's Tail",
+      "name": "Dragon's Tail",
+      "category": "ArmsArmor",
+      "cost_gp": 9.0,
+      "weight_lbs": 12.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "DSH",
+      "key": "Net of Snaring",
+      "name": "Net of Snaring",
+      "category": "ArmsArmor",
+      "cost_gp": 20.0,
+      "weight_lbs": 6.0,
+      "description": null,
+      "name_pi_citation": null
+    }
+  ]
+}

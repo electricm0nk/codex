@@ -1,0 +1,37 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T06:52:57Z",
+  "data": {
+    "codex_generated_name": false,
+    "corpus_key": "Caulborn ~ Racial Memory",
+    "delivery": "Extraordinary",
+    "description": "As a full-round action, a caulborn within 300 feet of its hive's brain-sack may access the hive's racial memory to receive a +20 bonus on a single Knowledge check. In addition, the brain-sack instantly acquires any piece of information learned by one caulborn that comes within 300 feet of it. This information may then be shared by any other caulborn with 300 feet.",
+    "description_variables": [],
+    "facet": "SpecialQuality",
+    "key": "city_of_strangers:monster_ability:caulborn_racial_memory",
+    "name": "Racial Memory",
+    "owners": [
+      "city_of_strangers:monster:caulborn"
+    ],
+    "rename": null,
+    "source_page": "p.62",
+    "traits": [
+      "Caulborn Racial Trait"
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/campaign_setting/city_of_strangers/cos_abilities_race.lst",
+    "sha256": "49efa083524b5c1eb8c135acba6ff3f942963ea23bed0b4a0981d61b2efcd37d",
+    "line": 14,
+    "record_key": "Caulborn ~ Racial Memory"
+  },
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ]
+}

@@ -303,7 +303,7 @@ fn build_book_corpus_index(
     let mut index = BTreeMap::new();
     let book_dir = corpus_root.join(book);
     for path in walk_json(&book_dir) {
-        if path.file_name().and_then(|n| n.to_str()) == Some("LICENSE.json") {
+        if matches!(path.file_name().and_then(|n| n.to_str()), Some("LICENSE.json" | "book.json")) {
             continue;
         }
         let Ok(text) = std::fs::read_to_string(&path) else { continue };

@@ -1,0 +1,116 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:54:15Z",
+  "data": {
+    "key": "Astirax",
+    "name": "Astirax",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "SIZE",
+        "value": "S"
+      },
+      {
+        "key": "MOVE",
+        "value": "Walk,30,Fly,60"
+      },
+      {
+        "key": "REACH",
+        "value": "5"
+      },
+      {
+        "key": "BONUS",
+        "value": "COMBAT|AC|2|TYPE=Deflection"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|DEX|4|TYPE=Racial.STACK"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|CON|4|TYPE=Racial.STACK"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|INT|6|TYPE=Racial.STACK"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|WIS|2|TYPE=Racial.STACK"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|CHA|4|TYPE=Racial.STACK"
+      },
+      {
+        "key": "SAB",
+        "value": "Animal Possession (Su)"
+      },
+      {
+        "key": "SAB",
+        "value": "Drain Spell Energy (Su)"
+      },
+      {
+        "key": "SAB",
+        "value": "Horrid Visage (Su)"
+      },
+      {
+        "key": "SAB",
+        "value": "Natural Invisibiliy (Ex)"
+      },
+      {
+        "key": "SAB",
+        "value": "Sense Magic (Su)"
+      },
+      {
+        "key": "SAB",
+        "value": "Silver Vulnerability (Ex)"
+      },
+      {
+        "key": "MONSTERCLASS",
+        "value": "Magical Beast:3"
+      },
+      {
+        "key": "RACETYPE",
+        "value": "Magical Beast"
+      },
+      {
+        "key": "TEMPLATE",
+        "value": "Incorporeal"
+      },
+      {
+        "key": "HITDICEADVANCEMENT",
+        "value": "5,10"
+      },
+      {
+        "key": "CR",
+        "value": "4"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.229"
+      },
+      {
+        "key": "KIT",
+        "value": "1|CN"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/fantasy_flight_games/midnight_campaign/campaign_setting/midnight_races_monsters.lst",
+    "sha256": "f26e6aed01684114d7a570d7a96c5cec9b29ba0b8085514a145fa21514a640ed",
+    "line": 6,
+    "record_key": "Astirax"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

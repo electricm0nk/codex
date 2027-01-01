@@ -1,0 +1,31 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-23T10:32:29Z",
+  "data": {
+    "key": "Favor of the Empress of Torrents",
+    "category": "General",
+    "name": "Favor of the Empress of Torrents",
+    "description": "You can unleash powerful watery torrents to push back your foes underwater. times per day while underwater, you can use hydraulic torrent as a spell-like ability",
+    "prerequisites": [
+      "PRELEVEL:MIN=5",
+      "PREMULT:1,[PREDEITY:1,Lysianassa],[PREABILITY:1,CATEGORY=Archetype,Paladin Archetype ~ Pearl Seeker]"
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/campaign_setting/aquatic_adventures/aqua_feats.lst",
+    "sha256": "42912bf3d86bceab1f9b5d9306e8e8dceec4139732c98fd4815ae199ace586f2",
+    "line": 15,
+    "record_key": "Favor of the Empress of Torrents"
+  },
+  "wiring_class": "computed",
+  "wiring_class_signals": [
+    "computed:pre_guard",
+    "derived:bonus",
+    "derived:spells"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

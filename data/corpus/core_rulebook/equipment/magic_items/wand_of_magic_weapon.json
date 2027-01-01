@@ -5,7 +5,7 @@
     "cost_gp": 750.0,
     "description": "Magic weapon gives a weapon a +1 enhancement bonus on attack and damage rolls.",
     "key": "Wand of Magic Weapon",
-    "name": "Wand",
+    "name": "Wand of Magic Weapon",
     "raw_bonus_chains": [],
     "raw_tokens": [
       {

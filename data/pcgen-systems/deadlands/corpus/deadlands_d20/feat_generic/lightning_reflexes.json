@@ -1,0 +1,86 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:47:34Z",
+  "data": {
+    "key": "Lightning Reflexes",
+    "name": "Lightning Reflexes",
+    "description": "The character gets a +2 bonus to all Reflex saving throws.",
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "FEAT"
+      },
+      {
+        "key": "TYPE",
+        "value": "General"
+      },
+      {
+        "key": "DESC",
+        "value": "See Text"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|Reflex|2"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "srdfeats"
+      }
+    ],
+    "mods": [
+      {
+        "path": "deadlands/pinnacle_entertainment/deadlands/deadlands_d20/deadlands_feats.lst",
+        "line": 145,
+        "raw_tokens": [
+          {
+            "key": "DESC",
+            "value": ".CLEAR"
+          },
+          {
+            "key": "DESC",
+            "value": "The character gets a +2 bonus to all Reflex saving throws."
+          }
+        ]
+      }
+    ],
+    "effective_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "FEAT"
+      },
+      {
+        "key": "TYPE",
+        "value": "General"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|Reflex|2"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "srdfeats"
+      },
+      {
+        "key": "DESC",
+        "value": "The character gets a +2 bonus to all Reflex saving throws."
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "deadlands/pinnacle_entertainment/deadlands/deadlands_d20/deadlands_feats.lst",
+    "sha256": "d76c055150ef67d196cde60cfc76ac48206b802eae5717603b86103cc0b6138d",
+    "line": 69,
+    "record_key": "Lightning Reflexes"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

@@ -1,0 +1,48 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-26T22:38:44Z",
+  "data": {
+    "key": "Poison (Orcsbane)",
+    "name": "Poison (Orcsbane)",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "TYPE",
+        "value": "Goods.Poison.Consumable"
+      },
+      {
+        "key": "COST",
+        "value": "50"
+      },
+      {
+        "key": "WT",
+        "value": "1"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "147"
+      },
+      {
+        "key": "SPROP",
+        "value": "Injury, DC 18; against orcs: initial damage 1d4 Str, secondary damage 1d6 Con; against non-orcs: Initial damage 1 Str, secondary damage 1 Con."
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/fantasy_flight_games/midnight_campaign/campaign_setting/midnight_equip_general.lst",
+    "sha256": "a8f0cc24512748f244d07dcc5f1ce40f33f8defbc3f87c1b69228b38b00e9042",
+    "line": 17,
+    "record_key": "Poison (Orcsbane)"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

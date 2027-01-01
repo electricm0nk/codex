@@ -1,0 +1,64 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T01:07:25Z",
+  "data": {
+    "key": "Trait ~ Dwarf-Trained",
+    "name": "Dwarf-Trained",
+    "description": "You gain a +2 dodge bonus to AC against creatures with the giant subtype and a +1 trait bonus on attack rolls against creatures with the orc subtype.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Trait ~ Dwarf-Trained"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Trait.CampaignTrait"
+      },
+      {
+        "key": "PREMULT",
+        "value": "1,[!PREABILITY:1,CATEGORY=Special Ability,TYPE.CampaignTrait],[PREVAREQ:BypassTraitRestriction,1],[PREABILITY:1,CATEGORY=Special Ability,Trait ~ Dwarf-Trained]"
+      },
+      {
+        "key": "!PREFACT",
+        "value": "1,TEMPLATES,IsGnome=true,IsDwarf=true"
+      },
+      {
+        "key": "DESC",
+        "value": "You gain a +2 dodge bonus to AC against creatures with the giant subtype and a +1 trait bonus on attack rolls against creatures with the orc subtype."
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.30"
+      },
+      {
+        "key": "ASPECT",
+        "value": "CombatBonus|+2 dodge bonus to AC vs. creatures with the giant subtype"
+      },
+      {
+        "key": "ASPECT",
+        "value": "CombatBonus|+1 trait bonus on attack rolls against creatures with the orc subtype"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/giant_hunters_handbook/ghh_abilities.lst",
+    "sha256": "95b512980463304aaf193b66d05cb6936d4d263da7f9aeb5e184e334b679d734",
+    "line": 28,
+    "record_key": "Trait ~ Dwarf-Trained"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

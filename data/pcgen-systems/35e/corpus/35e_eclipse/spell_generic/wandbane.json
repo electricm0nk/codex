@@ -1,0 +1,68 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:22:16Z",
+  "data": {
+    "key": "Wandbane",
+    "name": "Wandbane",
+    "description": "Wandbane* - Blocks the release of stored spells within an area.",
+    "raw_tokens": [
+      {
+        "key": "CLASSES",
+        "value": "ALL=14"
+      },
+      {
+        "key": "SCHOOL",
+        "value": "Abjuration|Divination|Evocation"
+      },
+      {
+        "key": "COMPS",
+        "value": "V, S"
+      },
+      {
+        "key": "CASTTIME",
+        "value": "One Standard Action"
+      },
+      {
+        "key": "RANGE",
+        "value": "(CASTERLEVEL*10) ft. radius emanation from caster"
+      },
+      {
+        "key": "DURATION",
+        "value": "One hour [D]"
+      },
+      {
+        "key": "SAVEINFO",
+        "value": "None"
+      },
+      {
+        "key": "SPELLRES",
+        "value": "No"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.136"
+      },
+      {
+        "key": "DESC",
+        "value": "Wandbane* - Blocks the release of stored spells within an area."
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/distant_horizons_games/eclipse_d20_classless/eclipse_spells.lst",
+    "sha256": "79f3bd0704c08549253d31d85b813bc0a2bc556eaf5e5c4356b08867d33b22e5",
+    "line": 141,
+    "record_key": "Wandbane"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

@@ -1,0 +1,65 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T06:47:31Z",
+  "data": {
+    "key": "Domain Power ~ Moonfire",
+    "name": "Moonfire",
+    "class": "Domain Power",
+    "classes": [
+      "Cleric",
+      "Paladin"
+    ],
+    "description": "You can launch a blast of blazing moonlight from your eyes at a single target within 30 feet as a standard action. Moonfire deals %1d8 points of damage, and the target is dazzled for %2 rounds. This damage is the result of raw divine power, and cannot be blocked by energy resistance. A successful Reflex saving throw (DC %3) reduces the damage by half and negates the dazzle effect. You can use this ability %4 times per day.|DomainDarknessLVL/2|DomainDarknessLVL|DomainDarknessDC|DomainDarknessLVL/4-1",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Domain Power ~ Moonfire"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "SpecialAttack.Supernatural.DomainPower"
+      },
+      {
+        "key": "DESC",
+        "value": "You can launch a blast of blazing moonlight from your eyes at a single target within 30 feet as a standard action. Moonfire deals %1d8 points of damage, and the target is dazzled for %2 rounds. This damage is the result of raw divine power, and cannot be blocked by energy resistance. A successful Reflex saving throw (DC %3) reduces the damage by half and negates the dazzle effect. You can use this ability %4 times per day.|DomainDarknessLVL/2|DomainDarknessLVL|DomainDarknessDC|DomainDarknessLVL/4-1"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.27"
+      },
+      {
+        "key": "ASPECT",
+        "value": "Ability Benefit|(%1/day)|DomainDarknessLVL/4-1"
+      },
+      {
+        "key": "ASPECT",
+        "value": "CheckCount|%1|DomainDarknessLVL/4-1"
+      },
+      {
+        "key": "ASPECT",
+        "value": "CheckType|Uses per Day"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/dragon_empires_primer/dep_abilities_class.lst",
+    "sha256": "9332ba433bcfbd4843e5899a2112c7c5a0eb65bca2aafef4b37e94666aa2220a",
+    "line": 71,
+    "record_key": "Domain Power ~ Moonfire"
+  },
+  "wiring_class": "derived",
+  "wiring_class_signals": [
+    "derived:prose_formula_segment",
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

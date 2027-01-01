@@ -1,0 +1,67 @@
+{
+  "codex_generated_name": false,
+  "completeness": "full",
+  "data": {
+    "category": "Equipmods",
+    "cost_gp": null,
+    "description": "Deals an additional 2d6 of nonlethal damage, target becomes fatigued for 5 rounds on a confirmed critical hit.",
+    "key": "SAPPING",
+    "name": "SAPPING",
+    "raw_bonus_chains": [],
+    "raw_tokens": [
+      {
+        "key": "VISIBLE",
+        "value": "NO"
+      },
+      {
+        "key": "KEY",
+        "value": "Special Ability ~ Sapping ~ Weapon"
+      },
+      {
+        "key": "TYPE",
+        "value": "Weapon.Ammunition"
+      },
+      {
+        "key": "PLUS",
+        "value": "1"
+      },
+      {
+        "key": "VISIBLE",
+        "value": "QUALIFY"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "24"
+      },
+      {
+        "key": "PRETYPE",
+        "value": "2,WeaponEnhancement,Weapon"
+      },
+      {
+        "key": "PRETYPE",
+        "value": "1,EQMOD=Special Quality ~ Nonlethal"
+      },
+      {
+        "key": "SPROP",
+        "value": "Deals an additional 2d6 of nonlethal damage, target becomes fatigued for 5 rounds on a confirmed critical hit."
+      }
+    ],
+    "weight_lbs": null
+  },
+  "ingested_at": "2026-12-23T19:29:26Z",
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "population": "in_scope",
+  "source": {
+    "kind": "lst_token",
+    "line": 43,
+    "path": "pathfinder/paizo/player_companion/dirty_tactics_toolbox/dtt_equipmods.lst",
+    "record_key": "SAPPING",
+    "sha256": "90e65613897c029d1378d1a9c56fe950c3e3757787fe49116e9adf32e8dcf99b"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ]
+}

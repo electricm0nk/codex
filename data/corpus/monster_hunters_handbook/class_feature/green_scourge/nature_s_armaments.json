@@ -1,0 +1,48 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-15T01:31:58Z",
+  "data": {
+    "key": "Green Scourge ~ Nature's Armaments",
+    "name": "Nature's Armaments",
+    "class": "Druid",
+    "description": "A green scourge can lose a prepared 1st- or 2nd-level spell in order to cast shillelagh or flame blade, respectively. She can instead choose to lose a higher-level spell in order to increase the enhancement bonus of her shillelagh, or to add any of the following weapon special abilities to her shillelagh or flame blade: bane (aberrations only), frost, mighty cleaving, returning, shock, throwing, or vicious. If the target weapon is a quarterstaff, these bonuses apply to only one of its ends. If a flame blade gains the frost or shock special ability, the base damage of the spell changes to match the energy type; neither a flame blade nor shillelagh can gain both of these special abilities. A green scourge cannot add the throwing property to a flame blade unless she also adds the returning property. &nl; When adding weapon special abilities or increasing the enhancement bonus, the final level of the spell expended is 1 higher than the base spell level (2nd for shillelagh and 3rd for flame blade), increased by the additional special abilities' total base price modifier (see Table 15-9 on page 469 of the Core Rulebook). For example, creating an aberration-bane vicious flame blade requires spending a 5th-level spell slot, which also counts as a 5th-level spell for purposes of dispelling. This ability alters spontaneous casting.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Green Scourge ~ Nature's Armaments"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Druid Class Feature.GreenScourgeClassFeatures.SpecialQuality"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.7"
+      },
+      {
+        "key": "DESC",
+        "value": "A green scourge can lose a prepared 1st- or 2nd-level spell in order to cast shillelagh or flame blade, respectively. She can instead choose to lose a higher-level spell in order to increase the enhancement bonus of her shillelagh, or to add any of the following weapon special abilities to her shillelagh or flame blade: bane (aberrations only), frost, mighty cleaving, returning, shock, throwing, or vicious. If the target weapon is a quarterstaff, these bonuses apply to only one of its ends. If a flame blade gains the frost or shock special ability, the base damage of the spell changes to match the energy type; neither a flame blade nor shillelagh can gain both of these special abilities. A green scourge cannot add the throwing property to a flame blade unless she also adds the returning property. &nl; When adding weapon special abilities or increasing the enhancement bonus, the final level of the spell expended is 1 higher than the base spell level (2nd for shillelagh and 3rd for flame blade), increased by the additional special abilities' total base price modifier (see Table 15-9 on page 469 of the Core Rulebook). For example, creating an aberration-bane vicious flame blade requires spending a 5th-level spell slot, which also counts as a 5th-level spell for purposes of dispelling. This ability alters spontaneous casting."
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/monster_hunters_handbook/mhh_abilities_class.lst",
+    "sha256": "0f8e541b370c0b4256fc77239bf1ab3d771c48dd5777316bb5df10b9de1f1354",
+    "line": 82,
+    "record_key": "Green Scourge ~ Nature's Armaments"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

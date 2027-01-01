@@ -1,0 +1,68 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-26T22:38:44Z",
+  "data": {
+    "key": "Pureblood ~ Master Adventurer",
+    "name": "Master Adventurer",
+    "description": "The pureblood excels at several skills necessary for survival in the hard life of an adventurer.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Pureblood ~ Master Adventurer"
+      },
+      {
+        "key": "SORTKEY",
+        "value": "HeroicPath_Pureblood"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Extraordinary.SpecialQuality.HeroicPathAbilities.PurebloodAbilities"
+      },
+      {
+        "key": "VISIBLE",
+        "value": "YES"
+      },
+      {
+        "key": "DESC",
+        "value": "The pureblood excels at several skills necessary for survival in the hard life of an adventurer."
+      },
+      {
+        "key": "MULT",
+        "value": "YES"
+      },
+      {
+        "key": "CHOOSE",
+        "value": "NUMCHOICES=3|SKILL|ANY[TYPE=Dexterity,TYPE=Intelligence,TYPE=Strength,TYPE=Wisdom]"
+      },
+      {
+        "key": "BONUS",
+        "value": "SKILL|LIST|(((TL+4)/5)*2)"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "66"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/fantasy_flight_games/midnight_campaign/campaign_setting/midnight_abilities_heroic_path.lst",
+    "sha256": "328194ada675d2e3487a8e04aa536e4f149b6af0d3a6310e05e63cc064a606bd",
+    "line": 498,
+    "record_key": "Pureblood ~ Master Adventurer"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

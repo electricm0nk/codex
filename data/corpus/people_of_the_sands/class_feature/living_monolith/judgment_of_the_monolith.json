@@ -1,0 +1,44 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T06:47:31Z",
+  "data": {
+    "key": "Living Monolith ~ Judgment of the Monolith",
+    "name": "Judgment of the Monolith",
+    "class": "Living Monolith",
+    "description": "A living monolith gains the divine authority to demand truthful answers. Once per day, a living monolith can conduct a ritual ofinquisition. If performed on a dead body, this functions as speak with dead. Upon a living creature, it functions as a mark of justice that activates if the target lies to the living monolith. A living monolith can also use this power to entreat the spirits of the living and the dead to answer questions as if using contact other plane (treat as contacting a lesser deity).",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Living Monolith ~ Judgment of the Monolith"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Living Monolith Class Feature.ClassFeatures.SpecialQuality.SpellLike"
+      },
+      {
+        "key": "DESC",
+        "value": "A living monolith gains the divine authority to demand truthful answers. Once per day, a living monolith can conduct a ritual ofinquisition. If performed on a dead body, this functions as speak with dead. Upon a living creature, it functions as a mark of justice that activates if the target lies to the living monolith. A living monolith can also use this power to entreat the spirits of the living and the dead to answer questions as if using contact other plane (treat as contacting a lesser deity)."
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/people_of_the_sands/psand_abilities_class.lst",
+    "sha256": "4835b407a7c086c110c3e73b3b49050b3c18168afc70ff8bb32c902f4c5b431e",
+    "line": 45,
+    "record_key": "Living Monolith ~ Judgment of the Monolith"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

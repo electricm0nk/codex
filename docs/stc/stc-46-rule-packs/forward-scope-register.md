@@ -31,7 +31,7 @@ status: planning
 | ID | Item | Ruling | Revisit when |
 |---|---|---|---|
 | L-1 | Packs on packs (add-on packs; closed content parted out to private repos) | *"We will do packs on packs later"* | the next package after STC-46 closes |
-| L-2 | Pathfinder 1e and Starfinder 1e as bundled open packs; the folder move of existing data | build beside (`decisions.md §2.1`) | after L-1, or when STC-47 closes, whichever is later |
+| L-2 | Pathfinder 1e and Starfinder 1e as bundled open packs; the folder move of existing data | build beside (`decisions.md §2.1`) | after L-1, or when STC-47 closes, whichever is later. Closed 2026-12-13: STC-46 closed 2026-12-10 and STC-47 merged into develop 2026-12-13 (b11a3ce329) |
 | L-3 | The PCGen game modes as bundled packs | `decisions.md §2.6` | after L-2; first measure how much of the level-table engine is hard-coded for Pathfinder |
 | L-4 | Pack B on the pack path; the cleanup of game names in existing files | `decisions.md §1.2`, D-20 | after STC-46 closes |
 | L-5 | Pack-defined build screens | `decisions.md §4.1` | after Pack B is on the pack path |

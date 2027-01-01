@@ -1,0 +1,52 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:47:52Z",
+  "data": {
+    "key": "Fill Yer Hand",
+    "name": "Fill Yer Hand",
+    "description": "You can draw and fire a derringer or other small pistol with a single motion, catching a nearby target unawares.",
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "FEAT"
+      },
+      {
+        "key": "TYPE",
+        "value": "General"
+      },
+      {
+        "key": "PRESKILL",
+        "value": "1,Holdout=8"
+      },
+      {
+        "key": "PRESTAT",
+        "value": "1,DEX=16"
+      },
+      {
+        "key": "DESC",
+        "value": "You can draw and fire a derringer or other small pistol with a single motion, catching a nearby target unawares."
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.13"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "deadlands/pinnacle_entertainment/deadlands/the_way_of_the_gun/waygunfeats.lst",
+    "sha256": "eb499431cbf53aa9bc8620d43cb0287462d4a411564bf87adecb6297c70425ba",
+    "line": 6,
+    "record_key": "Fill Yer Hand"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

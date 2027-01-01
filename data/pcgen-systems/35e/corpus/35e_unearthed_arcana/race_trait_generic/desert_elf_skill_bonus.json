@@ -1,0 +1,46 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:30:33Z",
+  "data": {
+    "key": "Desert Elf ~ Skill Bonus",
+    "name": "Skill Bonus",
+    "description": "+2 racial bonus on Search, and Spot checks. An elf who merely passes within 5 feet of a secret or concealed door is entitled to a Search check to notice it as if she were actively looking for it. An elf's senses are so keen that she practically has a sixth sense about hidden portals.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Desert Elf ~ Skill Bonus"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "ElfRaceTrait.RaceTrait.SpecialQuality"
+      },
+      {
+        "key": "DESC",
+        "value": "+2 racial bonus on Search, and Spot checks. An elf who merely passes within 5 feet of a secret or concealed door is entitled to a Search check to notice it as if she were actively looking for it. An elf's senses are so keen that she practically has a sixth sense about hidden portals."
+      },
+      {
+        "key": "BONUS",
+        "value": "SKILL|Search,Spot|2|TYPE=Racial"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/wizards_of_the_coast/unearthed_arcana/ua_abilities_race.lst",
+    "sha256": "2ac4b4d1a684faf5d0e0d939acfe9f6de6323ef5bc418cb59e698ca0641c9c12",
+    "line": 96,
+    "record_key": "Desert Elf ~ Skill Bonus"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

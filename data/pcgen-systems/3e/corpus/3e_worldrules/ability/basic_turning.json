@@ -1,0 +1,80 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:56:39Z",
+  "data": {
+    "key": "Basic Turning",
+    "name": "Basic Turning",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Turning"
+      },
+      {
+        "key": "VISIBLE",
+        "value": "NO"
+      },
+      {
+        "key": "DEFINE",
+        "value": "TurnTimesBase|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "TurnLevelBase|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "TurnDiceBase|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "TurnDieSizeBase|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "TurnDamagePlusBase|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "TurnCheckBase|0"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|TurnDiceBase|2"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|TurnDieSizeBase|6"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|TurnDamagePlusBase|CHA"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "srdbasiccharacterclassesi"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/rpg_objects/darwins_world/world_rules/wr_abilities_srd.lst",
+    "sha256": "e373cd0b91c239f9fbd09dcacedff8fc7ba82ea2aa83b8a387e44fc502d730f4",
+    "line": 389,
+    "record_key": "Basic Turning"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

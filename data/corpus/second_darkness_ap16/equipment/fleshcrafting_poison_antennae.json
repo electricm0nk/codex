@@ -1,0 +1,51 @@
+{
+  "codex_generated_name": false,
+  "completeness": "chassis_only",
+  "data": {
+    "category": "General",
+    "cost_gp": 750.0,
+    "description": null,
+    "key": "Fleshcrafting Poison (Antennae)",
+    "name": "Fleshcrafting Poison (Antennae)",
+    "raw_bonus_chains": [],
+    "raw_tokens": [
+      {
+        "key": "OUTPUTNAME",
+        "value": "[NAME] Fleshcrafting Poison"
+      },
+      {
+        "key": "TYPE",
+        "value": "Magic.Potion.Consumable"
+      },
+      {
+        "key": "COST",
+        "value": "750"
+      },
+      {
+        "key": "WT",
+        "value": "0"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.63"
+      }
+    ],
+    "weight_lbs": 0.0
+  },
+  "ingested_at": "2026-12-24T03:03:29Z",
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "population": "in_scope",
+  "source": {
+    "kind": "lst_token",
+    "line": 5,
+    "path": "pathfinder/paizo/adventure_path/second_darkness/ap16/ap16_equip_general.lst",
+    "record_key": "Fleshcrafting Poison (Antennae)",
+    "sha256": "f746c35e7dcdc27eb92d0e589865a0db60eda2a43e152f315d7146b4732fbe1a"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:literal_magnitudes_only"
+  ]
+}

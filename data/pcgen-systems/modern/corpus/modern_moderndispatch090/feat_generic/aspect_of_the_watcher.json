@@ -1,0 +1,48 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T18:00:37Z",
+  "data": {
+    "key": "Aspect of the Watcher",
+    "name": "Aspect of the Watcher",
+    "description": "While holding still the character can go unnoticed even in plain sight--surrounding observers simply stop paying attention to the character. The PC doesn't actually become invisible, just ignored.",
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "FEAT"
+      },
+      {
+        "key": "TYPE",
+        "value": "Watcher.Nephilim.Celestial"
+      },
+      {
+        "key": "PRECLASS",
+        "value": "1,The Watcher=1"
+      },
+      {
+        "key": "DESC",
+        "value": "While holding still the character can go unnoticed even in plain sight--surrounding observers simply stop paying attention to the character. The PC doesn't actually become invisible, just ignored."
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.2"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "modern/rpg_objects/modern_dispatch/090_the_watchers/moderndispatch090_feats.lst",
+    "sha256": "9c08041d483dc1f74122a2d8ca620c1415aebeed90362abb40c17044798e780c",
+    "line": 8,
+    "record_key": "Aspect of the Watcher"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

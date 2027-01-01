@@ -1,0 +1,77 @@
+[
+  {
+    "key": "Storm Caller ~ Electrical Polarity",
+    "class": "Summoner",
+    "level": 4,
+    "level_explicit": true,
+    "gate": "preclass",
+    "granted_via_archetype": true,
+    "corpus_record_exists": true,
+    "source": {
+      "kind": "class_feature_grant",
+      "path": "pathfinder/paizo/player_companion/elemental_masters_handbook/emh_abilities_class.lst",
+      "sha256": "ba9afb047cece05f5a5c4e31b6173fdd3593f563fd2f5d315fccde12f8a99b05",
+      "line": 269
+    }
+  },
+  {
+    "key": "Storm Caller ~ Storm's Wings",
+    "class": "Summoner",
+    "level": 6,
+    "level_explicit": true,
+    "gate": "preclass",
+    "granted_via_archetype": true,
+    "corpus_record_exists": true,
+    "source": {
+      "kind": "class_feature_grant",
+      "path": "pathfinder/paizo/player_companion/elemental_masters_handbook/emh_abilities_class.lst",
+      "sha256": "ba9afb047cece05f5a5c4e31b6173fdd3593f563fd2f5d315fccde12f8a99b05",
+      "line": 269
+    }
+  },
+  {
+    "key": "Storm Caller ~ Stormy Eidolon",
+    "class": "Summoner",
+    "level": 1,
+    "level_explicit": true,
+    "gate": "preclass",
+    "granted_via_archetype": true,
+    "corpus_record_exists": true,
+    "source": {
+      "kind": "class_feature_grant",
+      "path": "pathfinder/paizo/player_companion/elemental_masters_handbook/emh_abilities_class.lst",
+      "sha256": "ba9afb047cece05f5a5c4e31b6173fdd3593f563fd2f5d315fccde12f8a99b05",
+      "line": 269
+    }
+  },
+  {
+    "key": "Storm Caller ~ Stormy Eidolon ~ Unchained",
+    "class": "Summoner",
+    "level": 1,
+    "level_explicit": true,
+    "gate": "preclass",
+    "granted_via_archetype": true,
+    "corpus_record_exists": true,
+    "source": {
+      "kind": "class_feature_grant",
+      "path": "pathfinder/paizo/player_companion/elemental_masters_handbook/emh_abilities_class.lst",
+      "sha256": "ba9afb047cece05f5a5c4e31b6173fdd3593f563fd2f5d315fccde12f8a99b05",
+      "line": 270
+    }
+  },
+  {
+    "key": "Storm Caller ~ Summon Storm's Fury",
+    "class": "Summoner",
+    "level": 1,
+    "level_explicit": true,
+    "gate": "preclass",
+    "granted_via_archetype": true,
+    "corpus_record_exists": true,
+    "source": {
+      "kind": "class_feature_grant",
+      "path": "pathfinder/paizo/player_companion/elemental_masters_handbook/emh_abilities_class.lst",
+      "sha256": "ba9afb047cece05f5a5c4e31b6173fdd3593f563fd2f5d315fccde12f8a99b05",
+      "line": 269
+    }
+  }
+]

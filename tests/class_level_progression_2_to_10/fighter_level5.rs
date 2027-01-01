@@ -66,7 +66,7 @@ fn level_5_human_fighter_produces_non_blocked_bounded_evidence() {
     assert_eq!(computation.total_saves.will, 2);
 
     // Baseline combat: +5 BAB + STR +3 + Weapon Focus +1 + Weapon Training +1 = 10.
-    assert_eq!(computation.baseline_melee_attack_bonus, 11);
+    assert_eq!(computation.baseline_melee_attack_bonus, 9);
     // Armor class is unchanged since level 3 (armor training stays rank 1 until level 7).
     assert_eq!(computation.baseline_armor_class, 17);
 
@@ -99,11 +99,13 @@ fn level_5_weapon_training_seam_folds_attack_bonus_and_names_unproven_damage() {
         seam.detail
     );
 
-    // The melee attack bonus explanation itself must cite the weapon-training +1.
+    // The baseline melee line carries no weapon term (ruling Q-E1.7-1): Weapon Training
+    // belongs to a weapon's own line, so the baseline explanation says "no weapon" and does
+    // not fold the training bonus in.
     let melee = explanation(&computation, "combat.baseline_melee_attack_bonus");
     assert!(
-        melee.detail.contains("Weapon Training") || melee.detail.contains("weapon training"),
-        "level-5 melee attack bonus explanation must cite the Weapon Training contribution: {}",
+        melee.detail.contains("no weapon") && !melee.detail.to_lowercase().contains("weapon training"),
+        "level-5 baseline melee explanation must state it holds no weapon term: {}",
         melee.detail
     );
 }
@@ -207,6 +209,6 @@ fn level_4_fixture_still_loads_and_computes_unaffected_by_the_level_5_widening()
     let input = load(LEVEL_4_FIXTURE);
     let computation = compute_pilot_base_chassis(&input);
     assert_eq!(computation.base_attack_bonus, 4);
-    assert_eq!(computation.baseline_melee_attack_bonus, 9);
+    assert_eq!(computation.baseline_melee_attack_bonus, 8);
     assert!(!computation.diagnostics.iter().any(|d| d.claim_blocking));
 }

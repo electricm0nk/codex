@@ -1,0 +1,64 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:50:51Z",
+  "data": {
+    "key": "Infernal Soul",
+    "name": "Infernal Soul",
+    "description": "You are tougher than normal.",
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "FEAT"
+      },
+      {
+        "key": "TYPE",
+        "value": "Infernal"
+      },
+      {
+        "key": "PREABILITY",
+        "value": "2,CATEGORY=FEAT,Immunity,Infernal Pact"
+      },
+      {
+        "key": "DEFINE",
+        "value": "InfernalSoul|0"
+      },
+      {
+        "key": "DESC",
+        "value": "You are tougher than normal."
+      },
+      {
+        "key": "BONUS",
+        "value": "HP|CURRENTMAX|InfernalSoul"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|InfernalSoul|TL|TYPE=InfernalSoul"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|InfernalSoul|10|TYPE=InfernalSoul"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.93"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/alderac_entertainment_group/feats/aeg_feats_feats_infernal.lst",
+    "sha256": "1f09050db50bc2d7dc1bac3749324263bdf2b6d8d0bb39389bd64da3baeaf949",
+    "line": 22,
+    "record_key": "Infernal Soul"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

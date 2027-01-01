@@ -1,0 +1,85 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-15T20:51:08Z",
+  "data": {
+    "key": "Shifter Aspect ~ Horse ~ Major",
+    "name": "Major Aspect of the Horse",
+    "class": "Shifter Aspect",
+    "description": "Your shape changes to that of a horse. While in this form, you gain a base speed of 50 feet, low-light vision, scent (30 feet), and the ability to move before and after an attack, as if you had the Ride-By Attack feat.",
+    "raw_tokens": [
+      {
+        "key": "SORTKEY",
+        "value": "Aspect_of_the_Horse_3"
+      },
+      {
+        "key": "KEY",
+        "value": "Shifter Aspect ~ Horse ~ Major"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "SpecialQuality.Supernatural"
+      },
+      {
+        "key": "DEFINE",
+        "value": "ShifterHorseMajor|0"
+      },
+      {
+        "key": "DESC",
+        "value": "Your shape changes to that of a horse. While in this form, you gain a base speed of 50 feet, low-light vision, scent (30 feet), and the ability to move before and after an attack, as if you had the Ride-By Attack feat."
+      },
+      {
+        "key": "DESC",
+        "value": "At 8th level, you can move through threatened squares without provoking attacks of opportunity, and you gain trample, as the universal monster rule, dealing your shifter claw damage.|PREVARGTEQ:ShifterHorseAspectLVL,8"
+      },
+      {
+        "key": "DESC",
+        "value": "At 15th level, you gain Improved Overrun as a bonus feat, even if you do not meet the prerequisite.|PREVARGTEQ:ShifterHorseAspectLVL,15"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Low-Light Vision|Scent|PREVAREQ:ShifterHorseMajor,1"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Trample|PREMULT:2,[PREVAREQ:ShifterHorseMajor,1],[PREVARGTEQ:ShifterHorseAspectLVL,8]"
+      },
+      {
+        "key": "ABILITY",
+        "value": "FEAT|AUTOMATIC|Improved Overrun|PREMULT:2,[PREVAREQ:ShifterHorseMajor,1],[PREVARGTEQ:ShifterHorseAspectLVL,15]"
+      },
+      {
+        "key": "TEMPBONUS",
+        "value": "PC|VAR|ShifterHorseMajor|1"
+      },
+      {
+        "key": "TEMPBONUS",
+        "value": "PC|MOVEADD|TYPE.Walk|50-MOVEBASE"
+      },
+      {
+        "key": "TEMPBONUS",
+        "value": "PC|VAR|TrampleDamageDieSize|ShifterClawDamage|PREVARGTEQ:ShifterHorseAspectLVL,8"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/heroes_of_golarion/heog_abilities_class.lst",
+    "sha256": "dd1cf1089516e3f51a57c06da70954c3cf2a4c255ab95ce00245c90d81d0aeac",
+    "line": 316,
+    "record_key": "Shifter Aspect ~ Horse ~ Major"
+  },
+  "wiring_class": "computed",
+  "wiring_class_signals": [
+    "computed:pre_guard",
+    "computed:tempbonus"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

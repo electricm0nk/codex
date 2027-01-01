@@ -1,0 +1,56 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T06:21:20Z",
+  "data": {
+    "key": "Trait ~ True Name Caller",
+    "name": "True Name Caller",
+    "description": "You are skilled at discovering the true names of outsiders. Choose a plane other than the Material Plane. When attempting to discover the true name of an outsider from the chosen plane, you halve the amount of research time required and gain a +4 trait bonus on the Knowledge (planes) check made to learn the outsider's name. For more information on binding outsiders using their true names, see page 101 of Pathfinder RPG Ultimate Ma.9ic.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Trait ~ True Name Caller"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Trait.BasicTrait.RegionalTrait"
+      },
+      {
+        "key": "PREMULT",
+        "value": "1,[PREVAREQ:BypassTraitRestriction,1],[!PREABILITY:1,CATEGORY=Special Ability,TYPE.CombatRegional],[PREABILITY:1,CATEGORY=Special Ability,Trait ~ True Name Caller]"
+      },
+      {
+        "key": "PRETEXT",
+        "value": "can be taken by characters that have intimate ties to the Abyss."
+      },
+      {
+        "key": "DESC",
+        "value": "You are skilled at discovering the true names of outsiders. Choose a plane other than the Material Plane. When attempting to discover the true name of an outsider from the chosen plane, you halve the amount of research time required and gain a +4 trait bonus on the Knowledge (planes) check made to learn the outsider's name. For more information on binding outsiders using their true names, see page 101 of Pathfinder RPG Ultimate Ma.9ic."
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.25"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/demon_hunters_handbook/dhh_abilities.lst",
+    "sha256": "02379ccdbdf4b0a8aa06e128e229bbfb242a6a021cf26714f2367a57d9947e12",
+    "line": 32,
+    "record_key": "Trait ~ True Name Caller"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

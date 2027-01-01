@@ -1,0 +1,28 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-22T23:40:53Z",
+  "data": {
+    "key": "Equipment Trick",
+    "category": "Combat",
+    "name": "Equipment Trick",
+    "description": "You understand how to use a certain item in combat. You may use any equipment tricks relating to the item if you meet the appropriate trick requirements. If the item would normally be considered an improvised weapon, you may treat it as a normal weapon or an improvised weapon, whichever is more beneficial for you. You can gain the Equipment Trick feat multiple times. Each time you take the feat, it applies to a new type of equipment.",
+    "prerequisites": [
+      "PRETOTALAB:1"
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/campaign_setting/pathfinder_society_field_guide/pfsfg_feats.lst",
+    "sha256": "e76740a4f273ea9e565e86d8885cd3de7973eb94d759dd23a471d800919c7642",
+    "line": 7,
+    "record_key": "Equipment Trick"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

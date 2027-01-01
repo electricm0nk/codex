@@ -1,0 +1,27 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T06:45:11Z",
+  "data": {
+    "key": "Darkvault",
+    "school": "Abjuration",
+    "level": 3,
+    "description": "You ward an area's shadows such that light cannot penetrate them. The illumination level in the affected area no longer changes when nonmagical light enters it. Any magical effect must succeed at a caster level check (DC (CASTERLEVEL+10)) in order to change the light level within the spell's radius. Darkvault has no effect on spells or effects that would make the spell's area darker. The spell must be cast on an area, such as a cave or room."
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/blood_of_shadows/bos_spells.lst",
+    "sha256": "b67055b690af7489af658dd3756377529b7311e3915432cfc3e856af6bfc85b3",
+    "line": 14,
+    "record_key": "Darkvault"
+  },
+  "wiring_class": "derived",
+  "wiring_class_signals": [
+    "derived:prose_expr",
+    "derived:range_keyword"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

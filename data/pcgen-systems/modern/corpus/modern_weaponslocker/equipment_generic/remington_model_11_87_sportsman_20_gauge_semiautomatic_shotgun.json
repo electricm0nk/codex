@@ -1,0 +1,80 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T18:01:40Z",
+  "data": {
+    "key": "Remington Model 11-87 Sportsman (20-Gauge Semiautomatic Shotgun)",
+    "name": "Remington Model 11-87 Sportsman (20-Gauge Semiautomatic Shotgun)",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "PROFICIENCY",
+        "value": "WEAPON|Remington Model 11-87"
+      },
+      {
+        "key": "TYPE",
+        "value": "Weapon.Ranged.Standard.Firearm.Shotgun.Container.Ballistic.Personal.Semiauto.Projectile.Longarm"
+      },
+      {
+        "key": "CONTAINS",
+        "value": "1|Bullet=5"
+      },
+      {
+        "key": "COST",
+        "value": "16"
+      },
+      {
+        "key": "WT",
+        "value": "7"
+      },
+      {
+        "key": "CRITMULT",
+        "value": "x2"
+      },
+      {
+        "key": "CRITRANGE",
+        "value": "1"
+      },
+      {
+        "key": "DAMAGE",
+        "value": "2d8"
+      },
+      {
+        "key": "RANGE",
+        "value": "40"
+      },
+      {
+        "key": "SIZE",
+        "value": "L"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.154"
+      },
+      {
+        "key": "SPROP",
+        "value": "Tube 5,Lic(+1)"
+      },
+      {
+        "key": "FACT",
+        "value": "RateOfFire|S"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "modern/wizards_of_the_coast/d20_modern_weapons_locker/weaponslocker_equip_weap_shotguns.lst",
+    "sha256": "7f8bb2635e68d6c43c3d989c88eaaa480b19b275083d5e98e04bc168a9cda9db",
+    "line": 114,
+    "record_key": "Remington Model 11-87 Sportsman (20-Gauge Semiautomatic Shotgun)"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

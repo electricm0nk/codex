@@ -1,0 +1,64 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T18:03:05Z",
+  "data": {
+    "key": "LK8 Armor-Piercing Pike - Gargantuan Mecha",
+    "name": "LK8 Armor-Piercing Pike - Gargantuan Mecha",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "PROFICIENCY",
+        "value": "WEAPON|LK8 Armor-Piercing Pike"
+      },
+      {
+        "key": "TYPE",
+        "value": "Weapon.Melee.Standard.Mecha.Piercing.PL6"
+      },
+      {
+        "key": "COST",
+        "value": "22"
+      },
+      {
+        "key": "CRITMULT",
+        "value": "x3"
+      },
+      {
+        "key": "CRITRANGE",
+        "value": "1"
+      },
+      {
+        "key": "DAMAGE",
+        "value": "6d10"
+      },
+      {
+        "key": "SIZE",
+        "value": "C"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "FutureMecha"
+      },
+      {
+        "key": "SPROP",
+        "value": "The pike has an extra 5 feet of reach"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "modern/wizards_of_the_coast/msrd/future/future_mecha/futuremecha_equip_weap.lst",
+    "sha256": "67614bc071e25c69fa11a587827c5da96ce6e2df37aa2573c9496f620889762b",
+    "line": 47,
+    "record_key": "LK8 Armor-Piercing Pike - Gargantuan Mecha"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

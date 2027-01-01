@@ -1,0 +1,72 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:22:14Z",
+  "data": {
+    "key": "Warcraft ~ SC ~ Choose Weapon Type",
+    "name": "Warcraft / Weapon Supremacy",
+    "description": "Immunity/Uncommon, Minor, Minor [+4 bonus on all checks to resist being disarmed]; Immunity/Uncommon, Minor, Trivial [You can use your weapon against a foe who grapples you without penalty and without first making a grapple check.];  Immunity/iterative attack penalty, Common, Minor, Minor, Corrupted/only usable on one attack per round [When you take a full attack action, you can apply a +5 bonus to any single attack after your first strike]; Mastery/attack checks, Corrupted/can only be applied to one check per round [Once per round before making an attack roll, you can instead choose to treat your d20 result as a 10.]; Defender [You gain a +1 bonus to AC].",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Warcraft ~ SC ~ Choose Weapon Type"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Combat.Base Attack Bonus.SpecialAttack"
+      },
+      {
+        "key": "DESC",
+        "value": "Immunity/Uncommon, Minor, Minor [+4 bonus on all checks to resist being disarmed]; Immunity/Uncommon, Minor, Trivial [You can use your weapon against a foe who grapples you without penalty and without first making a grapple check.];  Immunity/iterative attack penalty, Common, Minor, Minor, Corrupted/only usable on one attack per round [When you take a full attack action, you can apply a +5 bonus to any single attack after your first strike]; Mastery/attack checks, Corrupted/can only be applied to one check per round [Once per round before making an attack roll, you can instead choose to treat your d20 result as a 10.]; Defender [You gain a +1 bonus to AC]."
+      },
+      {
+        "key": "STACK",
+        "value": "YES"
+      },
+      {
+        "key": "MULT",
+        "value": "YES"
+      },
+      {
+        "key": "CHOOSE",
+        "value": "NUMCHOICES=1|STRING|MeleeBludgeoning|MeleePiercing|MeleeSlashing|RangedBludgeoning|RangedPiercing|RangedSlashing"
+      },
+      {
+        "key": "SELECT",
+        "value": "1"
+      },
+      {
+        "key": "BONUS",
+        "value": "COMBAT|AC|1"
+      },
+      {
+        "key": "COST",
+        "value": "8"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.10"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/distant_horizons_games/eclipse_d20_classless/eclipse_abilities_mods.lst",
+    "sha256": "87ad8a75111719eb809cdf291cea91f050fc6909ffd47f59d77216aecf89c266",
+    "line": 182,
+    "record_key": "Warcraft ~ SC ~ Choose Weapon Type"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

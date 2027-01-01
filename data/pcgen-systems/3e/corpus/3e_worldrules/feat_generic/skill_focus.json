@@ -1,0 +1,102 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:56:39Z",
+  "data": {
+    "key": "Skill Focus",
+    "name": "Skill Focus",
+    "description": "The character gets a +2 bonus on all skill checks with that skill.",
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "FEAT"
+      },
+      {
+        "key": "TYPE",
+        "value": "General"
+      },
+      {
+        "key": "DESC",
+        "value": "The character gets a +2 bonus on all skill checks with that skill."
+      },
+      {
+        "key": "MULT",
+        "value": "YES"
+      },
+      {
+        "key": "CHOOSE",
+        "value": "SKILL|TYPE=Charisma|TYPE=Constitution|TYPE=Dexterity|TYPE=Intelligence|TYPE=Strength|TYPE=Wisdom"
+      },
+      {
+        "key": "BONUS",
+        "value": "SKILL|LIST|2"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "srdfeats"
+      }
+    ],
+    "mods": [
+      {
+        "path": "3e/rpg_objects/darwins_world/world_rules/worldrulesfeats.lst",
+        "line": 48,
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "SKILL|LIST|0|TYPE=Competence"
+          }
+        ]
+      }
+    ],
+    "effective_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "FEAT"
+      },
+      {
+        "key": "TYPE",
+        "value": "General"
+      },
+      {
+        "key": "DESC",
+        "value": "The character gets a +2 bonus on all skill checks with that skill."
+      },
+      {
+        "key": "MULT",
+        "value": "YES"
+      },
+      {
+        "key": "CHOOSE",
+        "value": "SKILL|TYPE=Charisma|TYPE=Constitution|TYPE=Dexterity|TYPE=Intelligence|TYPE=Strength|TYPE=Wisdom"
+      },
+      {
+        "key": "BONUS",
+        "value": "SKILL|LIST|2"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "srdfeats"
+      },
+      {
+        "key": "BONUS",
+        "value": "SKILL|LIST|0|TYPE=Competence"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/rpg_objects/darwins_world/world_rules/wr_feats_srd.lst",
+    "sha256": "afbfc67a5d4634f2aaba82c5f1d8506847ec1d1f6a140ec27389a3da3e1f063a",
+    "line": 59,
+    "record_key": "Skill Focus"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

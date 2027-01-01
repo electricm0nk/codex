@@ -1,0 +1,101 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T06:47:31Z",
+  "data": {
+    "key": "Augur ~ Signs and Portents",
+    "name": "Signs and Portents",
+    "class": "Skald",
+    "description": "An augur can read signs and portents to attempt to ascertain how events in the near future will play out. This allows the augur to cast augury|!PRECLASS:1,Skald=7 divination|PRECLASS:1,Skald=7|!PRECLASS:1,Skald=12 commune|PRECLASS:1,Skald=12 as a spell-like ability. He can use signs and portents once|!PRECLASS:1,Skald=17 twice|PRECLASS:1,Skald=17 per day.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Augur ~ Signs and Portents"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "ClassFeatures.Skald Class Feature.SpecialQuality.Supernatural"
+      },
+      {
+        "key": "DEFINE",
+        "value": "AugurPortentsTimes|0"
+      },
+      {
+        "key": "SPELLS",
+        "value": "Innate|TIMES=AugurPortentsTimes|CASTERLEVEL=SkaldLVL|Augury|!PRECLASS:1,Skald=7"
+      },
+      {
+        "key": "SPELLS",
+        "value": "Innate|TIMES=AugurPortentsTimes|CASTERLEVEL=SkaldLVL|Divination|PRECLASS:1,Skald=7|!PRECLASS:1,Skald=12"
+      },
+      {
+        "key": "SPELLS",
+        "value": "Innate|TIMES=AugurPortentsTimes|CASTERLEVEL=SkaldLVL|Commune|PRECLASS:1,Skald=12"
+      },
+      {
+        "key": "DESC",
+        "value": "An augur can read signs and portents to attempt to ascertain how events in the near future will play out. This allows the augur to cast"
+      },
+      {
+        "key": "DESC",
+        "value": "augury|!PRECLASS:1,Skald=7"
+      },
+      {
+        "key": "DESC",
+        "value": "divination|PRECLASS:1,Skald=7|!PRECLASS:1,Skald=12"
+      },
+      {
+        "key": "DESC",
+        "value": "commune|PRECLASS:1,Skald=12"
+      },
+      {
+        "key": "DESC",
+        "value": "as a spell-like ability. He can use signs and portents"
+      },
+      {
+        "key": "DESC",
+        "value": "once|!PRECLASS:1,Skald=17"
+      },
+      {
+        "key": "DESC",
+        "value": "twice|PRECLASS:1,Skald=17"
+      },
+      {
+        "key": "DESC",
+        "value": "per day."
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|AugurPortentsTimes|1"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|AugurPortentsTimes|1|PRECLASS:1,Skald=17"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.25"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/arcane_anthology/arca_abilities_class.lst",
+    "sha256": "88a20b18985fc8d38bfc04decd2d23343b430f4a588e1232d9c87589153062db",
+    "line": 29,
+    "record_key": "Augur ~ Signs and Portents"
+  },
+  "wiring_class": "computed",
+  "wiring_class_signals": [
+    "computed:pre_guard",
+    "derived:spells"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

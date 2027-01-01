@@ -1,0 +1,68 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-26T22:38:44Z",
+  "data": {
+    "key": "Knife Thrower",
+    "name": "Knife Thrower",
+    "description": "You are quite skilled with the wide-bladed knives of your people and may even use them in ranged combat.",
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "FEAT"
+      },
+      {
+        "key": "TYPE",
+        "value": "General.Fighter"
+      },
+      {
+        "key": "VISIBLE",
+        "value": "YES"
+      },
+      {
+        "key": "PRERACE",
+        "value": "1,Elf (Snow),Elf (Jungle)"
+      },
+      {
+        "key": "DESC",
+        "value": "You are quite skilled with the wide-bladed knives of your people and may even use them in ranged combat."
+      },
+      {
+        "key": "BONUS",
+        "value": "WEAPONPROF=Sepi|TOHIT|1|PRERACE:1,Elf (Jungle)"
+      },
+      {
+        "key": "BONUS",
+        "value": "WEAPONPROF=Sepi|RANGE|20|PRERACE:1,Elf (Jungle)"
+      },
+      {
+        "key": "BONUS",
+        "value": "WEAPONPROF=Fighting Knife (Snow Elf)|TOHIT|1|PRERACE:1,Elf (Snow)"
+      },
+      {
+        "key": "BONUS",
+        "value": "WEAPONPROF=Fighting Knife (Snow Elf)|RANGE|20|PRERACE:1,Elf (Snow)"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "123"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/fantasy_flight_games/midnight_campaign/campaign_setting/midnight_feats.lst",
+    "sha256": "b4ce41353951dfda2c6b7d81b5a67c63e946480c4dc242c4f2157e6969a1bbdf",
+    "line": 21,
+    "record_key": "Knife Thrower"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

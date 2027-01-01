@@ -1,0 +1,48 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T18:02:38Z",
+  "data": {
+    "key": "Tattoo of Spider Climb",
+    "name": "Tattoo of Spider Climb",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "TYPE",
+        "value": "FX.Tattoo.Magic.Arcane.Consumable"
+      },
+      {
+        "key": "COST",
+        "value": "19"
+      },
+      {
+        "key": "WT",
+        "value": "0"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "msrdfxitems"
+      },
+      {
+        "key": "SPROP",
+        "value": "bearer can climb and travel on vertical surfaces and ceilings for 30 minutes. Climb speed 20 feet"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "modern/wizards_of_the_coast/msrd/basics/modern_fx/modernfx_equip.lst",
+    "sha256": "d488e31c8d8f1efd9cfa2467e38955d8b3881b410f66180e321ef993a5266b10",
+    "line": 89,
+    "record_key": "Tattoo of Spider Climb"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

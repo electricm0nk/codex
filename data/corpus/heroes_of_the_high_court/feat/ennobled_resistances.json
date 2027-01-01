@@ -1,0 +1,29 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T03:04:07Z",
+  "data": {
+    "key": "Ennobled Resistances",
+    "category": "General",
+    "name": "Ennobled Resistances",
+    "description": "The protection and resilience granted by your investiture is particularly strong. When you improve one of your saving throws with your investiture class feature as a swift action, select a second type of saving throw to gain the same bonus.",
+    "prerequisites": [
+      "PREABILITY:1,CATEGORY=Special Ability,Invested Regent ~ Investiture",
+      "PRELEVEL:MIN=4"
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/heroes_of_the_high_court/hothc_feats.lst",
+    "sha256": "8ad4ab0d1554e07986a342bed5e483b93a7f14dde3a6c9d95193b88b83bfd469",
+    "line": 10,
+    "record_key": "Ennobled Resistances"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

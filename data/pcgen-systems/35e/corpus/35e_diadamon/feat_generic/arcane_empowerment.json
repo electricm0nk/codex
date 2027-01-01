@@ -1,0 +1,60 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:23:29Z",
+  "data": {
+    "key": "Arcane Empowerment",
+    "name": "Arcane Empowerment",
+    "description": "You can pray for a limited number of arcane spells from the same school.",
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "FEAT"
+      },
+      {
+        "key": "TYPE",
+        "value": "Special"
+      },
+      {
+        "key": "PRECLASS",
+        "value": "1,Cleric=1"
+      },
+      {
+        "key": "PREDEITY",
+        "value": "1,Zykhiralamshad"
+      },
+      {
+        "key": "PREDOMAIN",
+        "value": "1,Magic"
+      },
+      {
+        "key": "PRESTAT",
+        "value": "1,INT=13"
+      },
+      {
+        "key": "DESC",
+        "value": "You can pray for a limited number of arcane spells from the same school."
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.45"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/fantasy_community_council/diadamon_pantheon/diadamon_feat.lst",
+    "sha256": "35458d4e99676dc398b07f87e9c0c8a534977a26de1670d389bd8916e4d93b46",
+    "line": 7,
+    "record_key": "Arcane Empowerment"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

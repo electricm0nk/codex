@@ -1,0 +1,56 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:24:45Z",
+  "data": {
+    "key": "QR_SWARMING",
+    "name": "Swarming",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "QR_SWARMING"
+      },
+      {
+        "key": "TYPE",
+        "value": "Weapon.Ammunition"
+      },
+      {
+        "key": "PLUS",
+        "value": "3"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.59"
+      },
+      {
+        "key": "PRETYPE",
+        "value": "1,EQMOD=MagicalEnhancement"
+      },
+      {
+        "key": "PRETYPE",
+        "value": "1,Thrown,Ammunition"
+      },
+      {
+        "key": "SPROP",
+        "value": "Splits into three missiles which each make a separate attack"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/mongoose_publishing/collectors_series/quintessential_rogue/quintrogueequipmods.lst",
+    "sha256": "8a26695a051d361b1c21ee685c1ae89f83028bb233d9c1d3ded3814fa38c0504",
+    "line": 16,
+    "record_key": "QR_SWARMING"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

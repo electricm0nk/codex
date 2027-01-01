@@ -1,0 +1,56 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T18:02:58Z",
+  "data": {
+    "key": "ARMR_ABLATIVE",
+    "name": "Ablative Armor",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "ARMR_ABLATIVE"
+      },
+      {
+        "key": "TYPE",
+        "value": "Transportation.Starship"
+      },
+      {
+        "key": "VISIBLE",
+        "value": "QUALIFY"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "FutureStarship"
+      },
+      {
+        "key": "PRETYPE",
+        "value": "1,PL8,PL9"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|sHard|20|TYPE=Equipment"
+      },
+      {
+        "key": "SPROP",
+        "value": "Armor (Ablative), Mil(+3)"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "modern/wizards_of_the_coast/msrd/future/future_equipment/futureequipment_equipmods_starships.lst",
+    "sha256": "1f2fb2bf7d1b411090e20b3a19297ba48d56a1f96a50442fa9bdb3f584fd747c",
+    "line": 129,
+    "record_key": "ARMR_ABLATIVE"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

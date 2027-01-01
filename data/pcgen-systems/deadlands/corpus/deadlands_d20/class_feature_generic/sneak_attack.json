@@ -1,0 +1,56 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:47:34Z",
+  "data": {
+    "key": "Sneak Attack",
+    "name": "Sneak Attack",
+    "description": "Sneak Attack %1d%2",
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Special.SpecialQuality"
+      },
+      {
+        "key": "DEFINE",
+        "value": "SneakAttackDice|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "SneakAttackDie|0"
+      },
+      {
+        "key": "DESC",
+        "value": "Sneak Attack %1d%2|SneakAttackDice|SneakAttackDie"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|SneakAttackDie|6"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "srdbasiccharacterclassesii"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "deadlands/pinnacle_entertainment/deadlands/deadlands_d20/dl_abilities_classes.lst",
+    "sha256": "1d15321ad87f0f59e710731996e3b6302aa1430db3840932eed8d10378dc917f",
+    "line": 142,
+    "record_key": "Sneak Attack"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

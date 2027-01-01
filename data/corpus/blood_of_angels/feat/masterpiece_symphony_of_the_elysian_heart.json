@@ -1,0 +1,29 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-23T16:39:31Z",
+  "data": {
+    "key": "Masterpiece (Symphony of the Elysian Heart)",
+    "category": "Masterpiece",
+    "name": "Masterpiece (Symphony of the Elysian Heart)",
+    "description": "You learn the masterpiece Symphony of the Elysian Heart.",
+    "prerequisites": [
+      "PRESKILL:1,Perform (Keyboard Instruments)=7,Perform (Wind Instruments)=7",
+      "PREVARGTEQ:MasterpieceLVL,1"
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/blood_of_angels/boa_feats.lst",
+    "sha256": "6adb6498049441bfbcfe0be0b218ba14bd03abfe2016ac11ad4792d4de4fccce",
+    "line": 27,
+    "record_key": "Masterpiece (Symphony of the Elysian Heart)"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

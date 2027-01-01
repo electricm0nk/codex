@@ -1,0 +1,248 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:43:29Z",
+  "data": {
+    "member_types": [
+      "EpicMonk",
+      "EpicRogue",
+      "EpicArcaneTrickster",
+      "EpicShadowdancer",
+      "GuardianParamount",
+      "PerfectWight"
+    ],
+    "key": "Self Concealment",
+    "name": "Self Concealment",
+    "description": "Attacks against you have a 10%% miss chance, similar to the effect of concealment.",
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "FEAT"
+      },
+      {
+        "key": "TYPE",
+        "value": "Epic"
+      },
+      {
+        "key": "PREABILITY",
+        "value": "1,CATEGORY=Special Ability,Improved Evasion"
+      },
+      {
+        "key": "PRELEVEL",
+        "value": "MIN=21"
+      },
+      {
+        "key": "PRESKILL",
+        "value": "2,Hide=30,Tumble=30"
+      },
+      {
+        "key": "PRESTAT",
+        "value": "1,DEX=30"
+      },
+      {
+        "key": "DESC",
+        "value": "Attacks against you have a 10%% miss chance, similar to the effect of concealment."
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "EpicFeats"
+      }
+    ],
+    "mods": [
+      {
+        "path": "35e/wizards_of_the_coast/rsrd/epic/rsrd_feats_epic.lst",
+        "line": 409,
+        "raw_tokens": [
+          {
+            "key": "TYPE",
+            "value": "EpicMonk"
+          }
+        ]
+      },
+      {
+        "path": "35e/wizards_of_the_coast/rsrd/epic/rsrd_feats_epic.lst",
+        "line": 478,
+        "raw_tokens": [
+          {
+            "key": "TYPE",
+            "value": "EpicRogue"
+          }
+        ]
+      },
+      {
+        "path": "35e/wizards_of_the_coast/rsrd/epic/rsrd_feats_epic.lst",
+        "line": 576,
+        "raw_tokens": [
+          {
+            "key": "TYPE",
+            "value": "EpicArcaneTrickster"
+          }
+        ]
+      },
+      {
+        "path": "35e/wizards_of_the_coast/rsrd/epic/rsrd_feats_epic.lst",
+        "line": 813,
+        "raw_tokens": [
+          {
+            "key": "TYPE",
+            "value": "EpicShadowdancer"
+          }
+        ]
+      },
+      {
+        "path": "35e/wizards_of_the_coast/rsrd/epic/rsrd_feats_epic.lst",
+        "line": 925,
+        "raw_tokens": [
+          {
+            "key": "TYPE",
+            "value": "GuardianParamount"
+          }
+        ]
+      },
+      {
+        "path": "35e/wizards_of_the_coast/rsrd/epic/rsrd_feats_epic.lst",
+        "line": 997,
+        "raw_tokens": [
+          {
+            "key": "TYPE",
+            "value": "PerfectWight"
+          }
+        ]
+      },
+      {
+        "path": "35e/wizards_of_the_coast/rsrd/epic/rsrd_feats_epic_mods.lst",
+        "line": 191,
+        "raw_tokens": [
+          {
+            "key": "TYPE",
+            "value": "EpicMonk"
+          }
+        ]
+      },
+      {
+        "path": "35e/wizards_of_the_coast/rsrd/epic/rsrd_feats_epic_mods.lst",
+        "line": 260,
+        "raw_tokens": [
+          {
+            "key": "TYPE",
+            "value": "EpicRogue"
+          }
+        ]
+      },
+      {
+        "path": "35e/wizards_of_the_coast/rsrd/epic/rsrd_feats_epic_mods.lst",
+        "line": 358,
+        "raw_tokens": [
+          {
+            "key": "TYPE",
+            "value": "EpicArcaneTrickster"
+          }
+        ]
+      },
+      {
+        "path": "35e/wizards_of_the_coast/rsrd/epic/rsrd_feats_epic_mods.lst",
+        "line": 595,
+        "raw_tokens": [
+          {
+            "key": "TYPE",
+            "value": "EpicShadowdancer"
+          }
+        ]
+      },
+      {
+        "path": "35e/wizards_of_the_coast/rsrd/epic/rsrd_feats_epic_mods.lst",
+        "line": 707,
+        "raw_tokens": [
+          {
+            "key": "TYPE",
+            "value": "GuardianParamount"
+          }
+        ]
+      },
+      {
+        "path": "35e/wizards_of_the_coast/rsrd/epic/rsrd_feats_epic_mods.lst",
+        "line": 779,
+        "raw_tokens": [
+          {
+            "key": "TYPE",
+            "value": "PerfectWight"
+          }
+        ]
+      }
+    ],
+    "effective_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "FEAT"
+      },
+      {
+        "key": "TYPE",
+        "value": "Epic"
+      },
+      {
+        "key": "PREABILITY",
+        "value": "1,CATEGORY=Special Ability,Improved Evasion"
+      },
+      {
+        "key": "PRELEVEL",
+        "value": "MIN=21"
+      },
+      {
+        "key": "PRESKILL",
+        "value": "2,Hide=30,Tumble=30"
+      },
+      {
+        "key": "PRESTAT",
+        "value": "1,DEX=30"
+      },
+      {
+        "key": "DESC",
+        "value": "Attacks against you have a 10%% miss chance, similar to the effect of concealment."
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "EpicFeats"
+      },
+      {
+        "key": "TYPE",
+        "value": "EpicMonk"
+      },
+      {
+        "key": "TYPE",
+        "value": "EpicRogue"
+      },
+      {
+        "key": "TYPE",
+        "value": "EpicArcaneTrickster"
+      },
+      {
+        "key": "TYPE",
+        "value": "EpicShadowdancer"
+      },
+      {
+        "key": "TYPE",
+        "value": "GuardianParamount"
+      },
+      {
+        "key": "TYPE",
+        "value": "PerfectWight"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/wizards_of_the_coast/rsrd/epic/rsrd_feats_epic.lst",
+    "sha256": "5febdae919faab2195fc419745764a599f15655c1a89c5d702450e6adb28fab7",
+    "line": 136,
+    "record_key": "Self Concealment"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

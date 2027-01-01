@@ -1,0 +1,77 @@
+[
+  {
+    "key": "Black Powder Vaulter ~ Art of the Gun",
+    "class": "Gunslinger",
+    "level": 7,
+    "level_explicit": true,
+    "gate": "preclass",
+    "granted_via_archetype": true,
+    "corpus_record_exists": true,
+    "source": {
+      "kind": "class_feature_grant",
+      "path": "pathfinder/paizo/player_companion/martial_arts_handbook/mah_abilities_class.lst",
+      "sha256": "e49667178a3dca3680cdb8e95392216fb7eecfe1311aca4a24cde568ed69f925",
+      "line": 66
+    }
+  },
+  {
+    "key": "Black Powder Vaulter ~ Daring Vault",
+    "class": "Gunslinger",
+    "level": 1,
+    "level_explicit": true,
+    "gate": "preclass",
+    "granted_via_archetype": true,
+    "corpus_record_exists": true,
+    "source": {
+      "kind": "class_feature_grant",
+      "path": "pathfinder/paizo/player_companion/martial_arts_handbook/mah_abilities_class.lst",
+      "sha256": "e49667178a3dca3680cdb8e95392216fb7eecfe1311aca4a24cde568ed69f925",
+      "line": 66
+    }
+  },
+  {
+    "key": "Black Powder Vaulter ~ Dual Shot on the Run",
+    "class": "Gunslinger",
+    "level": 11,
+    "level_explicit": true,
+    "gate": "preclass",
+    "granted_via_archetype": true,
+    "corpus_record_exists": true,
+    "source": {
+      "kind": "class_feature_grant",
+      "path": "pathfinder/paizo/player_companion/martial_arts_handbook/mah_abilities_class.lst",
+      "sha256": "e49667178a3dca3680cdb8e95392216fb7eecfe1311aca4a24cde568ed69f925",
+      "line": 66
+    }
+  },
+  {
+    "key": "Black Powder Vaulter ~ Mobile Reload",
+    "class": "Gunslinger",
+    "level": 1,
+    "level_explicit": true,
+    "gate": "preclass",
+    "granted_via_archetype": true,
+    "corpus_record_exists": true,
+    "source": {
+      "kind": "class_feature_grant",
+      "path": "pathfinder/paizo/player_companion/martial_arts_handbook/mah_abilities_class.lst",
+      "sha256": "e49667178a3dca3680cdb8e95392216fb7eecfe1311aca4a24cde568ed69f925",
+      "line": 66
+    }
+  },
+  {
+    "key": "Black Powder Vaulter ~ Shot on the Run",
+    "class": "Gunslinger",
+    "level": 3,
+    "level_explicit": true,
+    "gate": "preclass",
+    "granted_via_archetype": true,
+    "corpus_record_exists": true,
+    "source": {
+      "kind": "class_feature_grant",
+      "path": "pathfinder/paizo/player_companion/martial_arts_handbook/mah_abilities_class.lst",
+      "sha256": "e49667178a3dca3680cdb8e95392216fb7eecfe1311aca4a24cde568ed69f925",
+      "line": 66
+    }
+  }
+]

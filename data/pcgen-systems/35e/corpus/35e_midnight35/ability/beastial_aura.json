@@ -1,0 +1,88 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-26T22:38:44Z",
+  "data": {
+    "key": "Beast ~ Beastial Aura",
+    "name": "Beastial Aura",
+    "description": "The beast is vicious and territorial, and can make animals or beasts aware of this force.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Beast ~ Beastial Aura"
+      },
+      {
+        "key": "SORTKEY",
+        "value": "HeroicPath_Beast"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Extraordinary.SpecialQuality.HeroicPathAbilities.BeastHeroicPathAbilities"
+      },
+      {
+        "key": "VISIBLE",
+        "value": "YES"
+      },
+      {
+        "key": "DEFINE",
+        "value": "AllowImprovedTurning|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "AllowExtraTurning|0"
+      },
+      {
+        "key": "DESC",
+        "value": "The beast is vicious and territorial, and can make animals or beasts aware of this force."
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Basic Turning"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|TurnLevelBase|TL"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|TurnTimesBase|3+((TL>12)*3)"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "53"
+      },
+      {
+        "key": "ASPECT",
+        "value": "Times Per Day|%1/day|TurnTimesAnimals"
+      },
+      {
+        "key": "ASPECT",
+        "value": "Turn Level|%2|TurnLevelAnimals"
+      },
+      {
+        "key": "ASPECT",
+        "value": "Turn Damage|%3d%4+%5|TurnDiceAnimals|TurnDieSizeAnimals|TurnDamagePlusAnimals"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/fantasy_flight_games/midnight_campaign/campaign_setting/midnight_abilities_heroic_path.lst",
+    "sha256": "328194ada675d2e3487a8e04aa536e4f149b6af0d3a6310e05e63cc064a606bd",
+    "line": 55,
+    "record_key": "Beast ~ Beastial Aura"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

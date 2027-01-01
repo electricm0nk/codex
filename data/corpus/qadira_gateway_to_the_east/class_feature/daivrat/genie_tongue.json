@@ -1,0 +1,52 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T06:47:31Z",
+  "data": {
+    "key": "Daivrat ~ Genie-Tongue",
+    "name": "Genie-Tongue",
+    "class": "Daivrat",
+    "description": "You are well-versed in communicating with genies and genie-kin. You gain a +2 bonus on Charisma-based checks to influence the attitudes of genies and allies of genies, and a +4 bonus to Knowledge checks regarding genies.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Daivrat ~ Genie-Tongue"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "SpecialQuality"
+      },
+      {
+        "key": "VISIBLE",
+        "value": "YES"
+      },
+      {
+        "key": "DESC",
+        "value": "You are well-versed in communicating with genies and genie-kin. You gain a +2 bonus on Charisma-based checks to influence the attitudes of genies and allies of genies, and a +4 bonus to Knowledge checks regarding genies."
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.23"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/qadira_gateway_to_the_east/qgtte_abilities_class.lst",
+    "sha256": "1bcab8f2aee3178a3301a2efe266c5b7624773c3184cb03b1f518f44278a8ea8",
+    "line": 55,
+    "record_key": "Daivrat ~ Genie-Tongue"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

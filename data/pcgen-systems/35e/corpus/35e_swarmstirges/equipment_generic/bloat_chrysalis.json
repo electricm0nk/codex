@@ -1,0 +1,48 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:21:32Z",
+  "data": {
+    "key": "Bloat Chrysalis",
+    "name": "Bloat Chrysalis",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "TYPE",
+        "value": "Goods.Consumable"
+      },
+      {
+        "key": "COST",
+        "value": "600"
+      },
+      {
+        "key": "WT",
+        "value": "25"
+      },
+      {
+        "key": "SIZE",
+        "value": "S"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.23"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/behemoth3/masters_and_minions/a_swarm_of_stirges/swarmstirges_equip.lst",
+    "sha256": "e952f4cdd008fbb32e01f3660d69dbdbc63f51e930b4c027270ff5f87f410089",
+    "line": 10,
+    "record_key": "Bloat Chrysalis"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

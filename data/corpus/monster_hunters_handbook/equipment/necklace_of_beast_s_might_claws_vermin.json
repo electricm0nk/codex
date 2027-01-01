@@ -1,0 +1,47 @@
+{
+  "codex_generated_name": false,
+  "completeness": "full",
+  "data": {
+    "category": "MagicItems",
+    "cost_gp": 9000.0,
+    "description": "Quietly rattles when a creature of the vermin type is within 100 feet of the wearer; Wearer gains +2 on attack rolls vs. creatures of the vermin type.",
+    "key": "Necklace of Beast's Might (Claws/Vermin)",
+    "name": "Necklace of Beast's Might (Claws/Vermin)",
+    "raw_bonus_chains": [],
+    "raw_tokens": [
+      {
+        "key": "TYPE",
+        "value": "Magic.Wondrous.Neck.Necklace"
+      },
+      {
+        "key": "COST",
+        "value": "9000"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.29"
+      },
+      {
+        "key": "SPROP",
+        "value": "Quietly rattles when a creature of the vermin type is within 100 feet of the wearer; Wearer gains +2 on attack rolls vs. creatures of the vermin type."
+      }
+    ],
+    "weight_lbs": null
+  },
+  "ingested_at": "2026-12-15T01:31:12Z",
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "population": "in_scope",
+  "source": {
+    "kind": "lst_token",
+    "line": 27,
+    "path": "pathfinder/paizo/player_companion/monster_hunters_handbook/mhh_equip_magic_items.lst",
+    "record_key": "Necklace of Beast's Might (Claws/Vermin)",
+    "sha256": "bb582716d1c6861865cfdf2e118a6cac6a8f11990816bca27659809b3d33be0b"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:literal_magnitudes_only"
+  ]
+}

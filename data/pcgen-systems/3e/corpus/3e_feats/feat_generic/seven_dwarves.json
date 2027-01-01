@@ -1,0 +1,48 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:50:51Z",
+  "data": {
+    "key": "Seven Dwarves",
+    "name": "Seven Dwarves",
+    "description": "You gain a cumulative +1 racial bonus to all Perform (Ode) checks for every dwarf ally within 60 ft.",
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "FEAT"
+      },
+      {
+        "key": "TYPE",
+        "value": "General"
+      },
+      {
+        "key": "PRERACE",
+        "value": "1,Dwarf%"
+      },
+      {
+        "key": "DESC",
+        "value": "You gain a cumulative +1 racial bonus to all Perform (Ode) checks for every dwarf ally within 60 ft."
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.143"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/alderac_entertainment_group/feats/aeg_feats_feats_appendix.lst",
+    "sha256": "342c06e67cb1c4a24d7ebca345fe003ccc3e238c9d7ea453becf9eca88198ad9",
+    "line": 15,
+    "record_key": "Seven Dwarves"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

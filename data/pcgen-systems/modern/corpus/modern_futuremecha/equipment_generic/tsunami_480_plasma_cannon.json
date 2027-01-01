@@ -1,0 +1,76 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T18:03:05Z",
+  "data": {
+    "key": "Tsunami 480 Plasma Cannon",
+    "name": "Tsunami 480 Plasma Cannon",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "PROFICIENCY",
+        "value": "WEAPON|Tsunami 480 Plasma Cannon"
+      },
+      {
+        "key": "TYPE",
+        "value": "Weapon.Ranged.Standard.Mecha.Fire.PL7"
+      },
+      {
+        "key": "COST",
+        "value": "25"
+      },
+      {
+        "key": "WT",
+        "value": "75"
+      },
+      {
+        "key": "CRITMULT",
+        "value": "x2"
+      },
+      {
+        "key": "CRITRANGE",
+        "value": "1"
+      },
+      {
+        "key": "DAMAGE",
+        "value": "12d6"
+      },
+      {
+        "key": "RANGE",
+        "value": "150"
+      },
+      {
+        "key": "SIZE",
+        "value": "H"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "FutureMecha"
+      },
+      {
+        "key": "SPROP",
+        "value": "Optional attack: wide-angle beam (60' cone), Mil(+3)"
+      },
+      {
+        "key": "FACT",
+        "value": "RateOfFire|Single"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "modern/wizards_of_the_coast/msrd/future/future_mecha/futuremecha_equip_weap.lst",
+    "sha256": "67614bc071e25c69fa11a587827c5da96ce6e2df37aa2573c9496f620889762b",
+    "line": 28,
+    "record_key": "Tsunami 480 Plasma Cannon"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

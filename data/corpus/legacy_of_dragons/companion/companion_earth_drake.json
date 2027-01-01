@@ -1,0 +1,86 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-24T03:05:11Z",
+  "data": {
+    "ability_keys": [
+      "legacy_of_dragons:companion:drake_companion_mount",
+      "legacy_of_dragons:companion:drake_companion_burrow"
+    ],
+    "corpus_key": "Companion (Earth Drake)",
+    "external_ability_refs": [],
+    "key": "legacy_of_dragons:companion:companion_earth_drake",
+    "monster_class": "Dragon:1",
+    "name": "Drake Companion (Earth)",
+    "natural_armor": null,
+    "natural_attacks": [
+      {
+        "damage_dice": null,
+        "name": "Bite"
+      },
+      {
+        "damage_dice": null,
+        "name": "Tail Slap"
+      },
+      {
+        "damage_dice": null,
+        "name": "Drake Companion Traits"
+      }
+    ],
+    "race_subtype": "Drake Companion|DrakeCompanionBase|Earth",
+    "race_type": "Dragon",
+    "reach_feet": 0,
+    "record_type": "creature",
+    "size": "T",
+    "source_page": "p.22",
+    "speeds": [
+      {
+        "feet": 20,
+        "mode": "Walk"
+      }
+    ],
+    "stat_adjustments": [
+      {
+        "ability": "STR",
+        "amount": -2
+      },
+      {
+        "ability": "DEX",
+        "amount": 6
+      },
+      {
+        "ability": "CON",
+        "amount": 0
+      },
+      {
+        "ability": "INT",
+        "amount": -6
+      },
+      {
+        "ability": "WIS",
+        "amount": 0
+      },
+      {
+        "ability": "CHA",
+        "amount": -4
+      }
+    ],
+    "type_segments": [
+      "Dragon"
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/legacy_of_dragons/lod_races_companion.lst",
+    "sha256": "89e3d57aa565a7551c979651e27c15df51627305ae0ef5b422880024b69dfb07",
+    "line": 14,
+    "record_key": "Companion (Earth Drake)"
+  },
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:literal_magnitudes_only"
+  ]
+}

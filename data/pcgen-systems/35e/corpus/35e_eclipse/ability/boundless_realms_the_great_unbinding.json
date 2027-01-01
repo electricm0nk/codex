@@ -1,0 +1,64 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:22:14Z",
+  "data": {
+    "key": "The Boundless Realms ~ The Great Unbinding",
+    "name": "Boundless Realms / The Great Unbinding",
+    "description": "(6 CP). You may expend a Channeling attempt to create a private world similar to that created by a Rod of Sanctuary. Such a pocket dimension can accommodate up to (Intensity) creatures and has a base duration of (Magnitude) days. Characters using negative energy can temporarily suppress planar traits in a radius of (5 x Intensity) feet for up to (Magnitude) rounds.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "The Boundless Realms ~ The Great Unbinding"
+      },
+      {
+        "key": "SORTKEY",
+        "value": "Channel_Path_9j_6"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Paths.Channeling.ChannelingOutput.TheBoundlessRealms"
+      },
+      {
+        "key": "PREABILITY",
+        "value": "1,CATEGORY=Special Ability,TYPE.ChannelingBase"
+      },
+      {
+        "key": "PREABILITY",
+        "value": "1,CATEGORY=Special Ability,The Boundless Realms ~ The Focal Point ~ Negative"
+      },
+      {
+        "key": "DESC",
+        "value": "(6 CP). You may expend a Channeling attempt to create a private world similar to that created by a Rod of Sanctuary. Such a pocket dimension can accommodate up to (Intensity) creatures and has a base duration of (Magnitude) days. Characters using negative energy can temporarily suppress planar traits in a radius of (5 x Intensity) feet for up to (Magnitude) rounds."
+      },
+      {
+        "key": "COST",
+        "value": "6"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.71"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/distant_horizons_games/eclipse_d20_classless/eclipse_abilities_paths.lst",
+    "sha256": "3f67f3883b6c75ba41ab60f4619ac522fd536197d3783e68a97c1a082beb50d5",
+    "line": 197,
+    "record_key": "The Boundless Realms ~ The Great Unbinding"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

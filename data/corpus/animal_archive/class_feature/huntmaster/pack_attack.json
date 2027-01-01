@@ -1,0 +1,48 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-15T03:27:11Z",
+  "data": {
+    "key": "Huntmaster ~ Pack Attack",
+    "name": "Pack Attack",
+    "class": "Huntmaster",
+    "description": "At 11th level, whenever a huntmaster and any of his hunting pack or multiple animals in his hunting pack are adjacent and attack the same target in melee, they are treated as flanking. In addition, they can flank a creature with improved uncanny dodge if the huntmaster has at least 4 more levels than the target. This ability replaces mighty charge.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Huntmaster ~ Pack Attack"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Extraordinary.ClassFeatures.CavalierClassFeatures.SpecialQuality"
+      },
+      {
+        "key": "DESC",
+        "value": "At 11th level, whenever a huntmaster and any of his hunting pack or multiple animals in his hunting pack are adjacent and attack the same target in melee, they are treated as flanking. In addition, they can flank a creature with improved uncanny dodge if the huntmaster has at least 4 more levels than the target. This ability replaces mighty charge."
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.9"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/animal_archive/anar_abilities_class.lst",
+    "sha256": "0a46be4412bb93d052e0806f42518228c81800b439f5ac5ae710ac8681438fb7",
+    "line": 29,
+    "record_key": "Huntmaster ~ Pack Attack"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

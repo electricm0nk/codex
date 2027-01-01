@@ -1,0 +1,93 @@
+{
+  "format": "codex.rules_tables/1",
+  "table": "equipment_gap_tables/CURSE_OF_THE_CRIMSON_THRONE_AP12_GAP_ROWS",
+  "licence": {
+    "license": "OGL",
+    "book": "equipment_gap_tables",
+    "screen": "pi_screening::classify_field",
+    "pi_hits": [],
+    "redacted": []
+  },
+  "rows": [
+    {
+      "book": "AP12",
+      "key": "Armor of Skulls",
+      "name": "Armor of Skulls",
+      "category": "ArmsArmor",
+      "cost_gp": 0.0,
+      "weight_lbs": 35.0,
+      "description": "Unleash a 120-foot line of electricity, damage 24d8, Reflex DC 37 for half, or 30 ft. burst of electricity, damage 6d8, Reflex DC 37 for half 1/day.",
+      "name_pi_citation": null
+    },
+    {
+      "book": "AP12",
+      "key": "Bound Blade",
+      "name": "Bound Blade",
+      "category": "ArmsArmor",
+      "cost_gp": 0.0,
+      "weight_lbs": 6.0,
+      "description": "evil-aligned,+2d6 unholy damage vs. good,1 negative level bestowed to good wielder, upon striking a killing blow upon an opponent the Bound Blade can cast soul bind. Ignore 20 hardness",
+      "name_pi_citation": null
+    },
+    {
+      "book": "AP12",
+      "key": "Staff of the Slain",
+      "name": "Staff of the Slain",
+      "category": "ArmsArmor",
+      "cost_gp": 0.0,
+      "weight_lbs": 6.0,
+      "description": "+1d6 electricity damage, can store a single targeted spell of up to 3rd level with a casting time of 1 action",
+      "name_pi_citation": null
+    },
+    {
+      "book": "AP12",
+      "key": "Ring of Splendid Security",
+      "name": "Ring of Splendid Security",
+      "category": "MagicItems",
+      "cost_gp": 180000.0,
+      "weight_lbs": 0.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "AP12",
+      "key": "Crown of Fangs",
+      "name": "Crown of Fangs",
+      "category": "MagicItems",
+      "cost_gp": 0.0,
+      "weight_lbs": 4.0,
+      "description": "wearer is never surprised or flat-footed and is granted regeneration 20",
+      "name_pi_citation": null
+    },
+    {
+      "book": "AP12",
+      "key": "Howling Horn",
+      "name": "Howling Horn",
+      "category": "MagicItems",
+      "cost_gp": 0.0,
+      "weight_lbs": 12.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "AP12",
+      "key": "Shredskin",
+      "name": "Shredskin",
+      "category": "MagicItems",
+      "cost_gp": 0.0,
+      "weight_lbs": 20.0,
+      "description": "The mantle allows the user to speak with shadows.",
+      "name_pi_citation": null
+    },
+    {
+      "book": "AP12",
+      "key": "Throne of Nalt",
+      "name": "Throne of Nalt",
+      "category": "MagicItems",
+      "cost_gp": 0.0,
+      "weight_lbs": 3475.0,
+      "description": null,
+      "name_pi_citation": null
+    }
+  ]
+}

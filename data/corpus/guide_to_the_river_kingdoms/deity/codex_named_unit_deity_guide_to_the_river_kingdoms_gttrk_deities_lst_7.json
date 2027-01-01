@@ -1,0 +1,62 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-23T09:30:16Z",
+  "data": {
+    "key": "Codex-Named Unit (deity_guide_to_the_river_kingdoms_gttrk_deities_lst_7)",
+    "name": "Codex-Named Unit (deity_guide_to_the_river_kingdoms_gttrk_deities_lst_7)",
+    "raw_tokens": [
+      {
+        "key": "NAMEISPI",
+        "value": "YES"
+      },
+      {
+        "key": "DOMAINS",
+        "value": "Chaos,Destruction,Evil,Madness|PREALIGN:NE,CN,CE"
+      },
+      {
+        "key": "DESC",
+        "value": "Goddess of hatred, extortion, and spite"
+      },
+      {
+        "key": "FACT",
+        "value": "Title|The Angry Hag"
+      },
+      {
+        "key": "FACTSET",
+        "value": "Pantheon|Pathfinder Chronicles"
+      },
+      {
+        "key": "DEITYWEAP",
+        "value": "Dagger"
+      },
+      {
+        "key": "ALIGN",
+        "value": "CE"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.9"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/campaign_setting/guide_to_the_river_kingdoms/gttrk_deities.lst",
+    "sha256": "ff2faffa5ee9b4513555181df6dc84d0fb90e0cb62ef6a0144eb5d0932a074f9",
+    "line": 7,
+    "record_key": "Codex-Named Unit (deity_guide_to_the_river_kingdoms_gttrk_deities_lst_7)"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:simple_filename_kind_ingest"
+  ],
+  "license": "PI-REDACTED",
+  "pi_field": "name",
+  "pi_marker": "redacted",
+  "codex_generated_name": true,
+  "rename": {
+    "reason": "name_pi_blocked",
+    "coordinate": "guide_to_the_river_kingdoms:gttrk_deities.lst:7"
+  }
+}

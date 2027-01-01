@@ -1,0 +1,79 @@
+{
+  "completeness": "full",
+  "data": {
+    "description": "Gain a +1 bonus to the brawler's CMD when resisting a grapple or overrun combat maneuver.",
+    "key": "Halfling ~ Favored Class Bonus ~ Grapple and Overrun",
+    "name": "Bonus Grapple and Overrun",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Halfling ~ Favored Class Bonus ~ Grapple and Overrun"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "SpecialQuality.FavoredClassBonus.FavoredClassBrawler"
+      },
+      {
+        "key": "PREABILITY",
+        "value": "1,CATEGORY=Special Ability,Brawler"
+      },
+      {
+        "key": "PRECLASS",
+        "value": "1,Brawler=1"
+      },
+      {
+        "key": "PREFACT",
+        "value": "1,TEMPLATES,IsHalfling=true"
+      },
+      {
+        "key": "DEFINE",
+        "value": "HalflingBrawlerFavClassBonus|0"
+      },
+      {
+        "key": "DESC",
+        "value": "Gain a +1 bonus to the brawler's CMD when resisting a grapple or overrun combat maneuver."
+      },
+      {
+        "key": "STACK",
+        "value": "YES"
+      },
+      {
+        "key": "MULT",
+        "value": "YES"
+      },
+      {
+        "key": "CHOOSE",
+        "value": "NOCHOICE"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|HalflingBrawlerFavClassBonus|1"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|CMD_Overrun,CMD_Grapple|1"
+      }
+    ]
+  },
+  "ingested_at": "2026-12-17T14:40:10Z",
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "population": "in_scope",
+  "source": {
+    "kind": "lst_token",
+    "line": 186,
+    "path": "pathfinder/paizo/roleplaying_game/advanced_class_guide/acg_abilities_race.lst",
+    "record_key": "Halfling ~ Favored Class Bonus ~ Grapple and Overrun",
+    "sha256": "f57e4d6123c356c9af9b493e691f7224a98998d8cb76dddf894009af4c84820d"
+  },
+  "wiring_class": "computed",
+  "wiring_class_signals": [
+    "computed:choice",
+    "computed:pre_guard"
+  ]
+}

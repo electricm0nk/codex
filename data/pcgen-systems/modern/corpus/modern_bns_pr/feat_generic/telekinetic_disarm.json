@@ -1,0 +1,52 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:59:53Z",
+  "data": {
+    "key": "Telekinetic Disarm",
+    "name": "Telekinetic Disarm",
+    "description": "You can deprive your opponent of his weapon with telekinetic force at a distance.",
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "FEAT"
+      },
+      {
+        "key": "TYPE",
+        "value": "General.PsionicPowerFeat"
+      },
+      {
+        "key": "PREABILITY",
+        "value": "2,CATEGORY=FEAT,Telekinesis,Telekinetic Hand"
+      },
+      {
+        "key": "PRESKILL",
+        "value": "1,Concentration=5"
+      },
+      {
+        "key": "DESC",
+        "value": "You can deprive your opponent of his weapon with telekinetic force at a distance."
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.22"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "modern/rpg_objects/blood_and_space/prometheus_rising/bns_pr_feats.lst",
+    "sha256": "c466fe7e3e5b3a1ac8f4b0472e008b1ccec450f0ede0f4828e7ddf5478f68b53",
+    "line": 50,
+    "record_key": "Telekinetic Disarm"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

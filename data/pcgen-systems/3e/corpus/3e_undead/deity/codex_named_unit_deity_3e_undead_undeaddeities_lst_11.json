@@ -1,0 +1,63 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-26T22:39:10Z",
+  "data": {
+    "key": "Codex-Named Unit (deity_3e_undead_undeaddeities_lst_11)",
+    "name": "Codex-Named Unit (deity_3e_undead_undeaddeities_lst_11)",
+    "raw_tokens": [
+      {
+        "key": "NAMEISPI",
+        "value": "YES"
+      },
+      {
+        "key": "DOMAINS",
+        "value": "Death,Protection,Travel|PREALIGN:LG,LN,LE,NG,TN,NE,CG,CN,CE,NONE"
+      },
+      {
+        "key": "DESC",
+        "value": "the Guide, Death's Messenger, Soulfriend"
+      },
+      {
+        "key": "FACT",
+        "value": "Symbol|None"
+      },
+      {
+        "key": "FACTSET",
+        "value": "Pantheon|Lords of the Dead"
+      },
+      {
+        "key": "DEITYWEAP",
+        "value": "Sword (Short)"
+      },
+      {
+        "key": "ALIGN",
+        "value": "LN"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.69"
+      }
+    ],
+    "description": "the Guide, Death's Messenger, Soulfriend"
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/alderac_entertainment_group/undead/undeaddeities.lst",
+    "sha256": "1cd709a4f68e43f1bf167067dd1e3ce7ddf0252f5c2bc7d6eb8f83f2bd5f5a06",
+    "line": 11,
+    "record_key": "Codex-Named Unit (deity_3e_undead_undeaddeities_lst_11)"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:simple_filename_kind_ingest"
+  ],
+  "license": "PI-REDACTED",
+  "pi_field": "name",
+  "pi_marker": "redacted",
+  "codex_generated_name": true,
+  "rename": {
+    "reason": "name_pi_blocked",
+    "coordinate": "3e_undead:undeaddeities.lst:11"
+  }
+}

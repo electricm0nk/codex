@@ -1,0 +1,68 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-16T00:51:41Z",
+  "data": {
+    "key": "Prowler at World's End ~ Inspiring Call",
+    "name": "Inspiring Call",
+    "class": "Bloodrager",
+    "description": "(Intermediate) As a standard|!PREABILITY:1,CATEGORY=Special Ability,Prowler at World's End ~  Decisive Strike move|PREABILITY:1,CATEGORY=Special Ability,Prowler at World's End ~  Decisive Strike swift|PREABILITY:1,CATEGORY=Special Ability action, you can grant all allies who can see and hear you a %1 competence bonus on either saving throws or attack and damage rolls. You choose which bonus to grant each time you use inspiring call. This ability lasts for 1 round.|ProwlerSpiritBonus",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Prowler at World's End ~ Inspiring Call"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Bloodrager Class Feature.SpecialQuality.Supernatural"
+      },
+      {
+        "key": "DESC",
+        "value": "(Intermediate) As a"
+      },
+      {
+        "key": "DESC",
+        "value": "standard|!PREABILITY:1,CATEGORY=Special Ability,Prowler at World's End ~  Decisive Strike"
+      },
+      {
+        "key": "DESC",
+        "value": "move|PREABILITY:1,CATEGORY=Special Ability,Prowler at World's End ~  Decisive Strike"
+      },
+      {
+        "key": "DESC",
+        "value": "swift|PREABILITY:1,CATEGORY=Special Ability"
+      },
+      {
+        "key": "DESC",
+        "value": "action, you can grant all allies who can see and hear you a %1 competence bonus on either saving throws or attack and damage rolls. You choose which bonus to grant each time you use inspiring call. This ability lasts for 1 round.|ProwlerSpiritBonus"
+      },
+      {
+        "key": "TYPE",
+        "value": "PFSLegal"
+      },
+      {
+        "key": "PRETYPE",
+        "value": "1,PFSLegal"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/blood_of_the_beast/botb_abilities_class.lst",
+    "sha256": "d2d24209b4a19a9f3fa7171cd3f015de0fe07c16a9dfeb9ebfa9a54b44707cc6",
+    "line": 218,
+    "record_key": "Prowler at World's End ~ Inspiring Call"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

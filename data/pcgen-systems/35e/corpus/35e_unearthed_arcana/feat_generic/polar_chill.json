@@ -1,0 +1,52 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:30:33Z",
+  "data": {
+    "key": "Polar Chill",
+    "name": "Polar Chill",
+    "description": "[Not Implemented] You can call forth the cold of the arctic regions, making movement and fighting difficult for the unprepared.",
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "FEAT"
+      },
+      {
+        "key": "TYPE",
+        "value": "Spelltouched"
+      },
+      {
+        "key": "PRETEXT",
+        "value": "Prerequisite: Exposure to cone of cold or ice storm spell."
+      },
+      {
+        "key": "DESC",
+        "value": "[Not Implemented] You can call forth the cold of the arctic regions, making movement and fighting difficult for the unprepared."
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.94"
+      },
+      {
+        "key": "BENEFIT",
+        "value": "Once per day, you can make the ground icy in a 20- foot-radius spread around you. Each square in that area becomes covered with ice, so it takes two squares of movement to enter each square, and the DC of Balance and Tumble checks there increases by 5. A DC 10 Balance check is required to run or charge across the ice. The ice remains for 1 minute or until exposed to fire. You can't use this feat if you aren't touching the ground, and it doesn't work if the air temperature is above 100 degrees."
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/wizards_of_the_coast/unearthed_arcana/ua_feats.lst",
+    "sha256": "a603b20ecd9b1ce419b2face7d8632614347c904d30818fefb2acb25cbc37aba",
+    "line": 35,
+    "record_key": "Polar Chill"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

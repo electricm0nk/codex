@@ -1,0 +1,57 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-15T20:51:08Z",
+  "data": {
+    "key": "Medium ~ Psomeira ~ Divine Vengeance",
+    "name": "Divine Vengeance",
+    "class": "Medium",
+    "description": "As a divine warrior, you can cast each of the following spells once per day: align weapon (lawful), magic weapon, and shield of faith. Use your medium level in place of a cleric level. These spells do not count toward your regular allotment of spells per day, but you must have a Charisma score of at least 10 + the spell’s level to cast them.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Medium ~ Psomeira ~ Divine Vengeance"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.15"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "MediumClassFeatures.SpecialQuality.Supernatural"
+      },
+      {
+        "key": "SPELLS",
+        "value": "Medium|CASTERLEVEL=MediumLVL|Align Weapon (Law Only)|PREVARGTEQ:CHASCORE,12"
+      },
+      {
+        "key": "SPELLS",
+        "value": "Medium|CASTERLEVEL=MediumLVL|Magic Weapon|Shield of Faith|PREVARGTEQ:CHASCORE,11"
+      },
+      {
+        "key": "DESC",
+        "value": "As a divine warrior, you can cast each of the following spells once per day: align weapon (lawful), magic weapon, and shield of faith. Use your medium level in place of a cleric level. These spells do not count toward your regular allotment of spells per day, but you must have a Charisma score of at least 10 + the spell’s level to cast them."
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/heroes_of_golarion/support/heog_abilities_class_oa.lst",
+    "sha256": "3301fdc67b9822636b0342fccb1593cb2e99ce456f484e5e26518d406c8e1feb",
+    "line": 64,
+    "record_key": "Medium ~ Psomeira ~ Divine Vengeance"
+  },
+  "wiring_class": "computed",
+  "wiring_class_signals": [
+    "computed:pre_guard",
+    "derived:spells"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

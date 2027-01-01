@@ -1,0 +1,48 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:50:51Z",
+  "data": {
+    "key": "Brush with Greatness",
+    "name": "Brush with Greatness",
+    "description": "You have come into contact with something unquestionably greater than yourself, and you would give anything to be closer to that again.",
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "FEAT"
+      },
+      {
+        "key": "TYPE",
+        "value": "Quest"
+      },
+      {
+        "key": "PRETEXT",
+        "value": "You must have used or been directly affected by a major artifact or relic, or have survived having the undivided attention of a creature of CR 20+."
+      },
+      {
+        "key": "DESC",
+        "value": "You have come into contact with something unquestionably greater than yourself, and you would give anything to be closer to that again."
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.134"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/alderac_entertainment_group/feats/aeg_feats_feats_quest.lst",
+    "sha256": "8086c14e21b3614ea27da4c0003a71a964fd5d3d1d63ab5c255c03a9fbc9ccd7",
+    "line": 10,
+    "record_key": "Brush with Greatness"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

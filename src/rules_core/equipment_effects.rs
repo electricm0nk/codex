@@ -201,6 +201,18 @@ pub fn skill_set_rows(set: &str) -> Vec<String> {
     }
 }
 
+/// The modifier key that makes a tool masterwork (PCGen `MWORKT`).
+pub const MASTERWORK_ITEM_KEY: &str = "Special Quality ~ Masterwork ~ Item";
+
+/// A masterwork tool's skill bonus (CRB Thieves' Tools, masterwork: "+2 circumstance bonus on Disable
+/// Device checks"; the record's chain is gated `PRETYPE:1,Masterwork`, so the converter states it only
+/// as the record's `skill_check_bonus`): that bonus, as a circumstance bonus to its skill, when the copy
+/// holds [`MASTERWORK_ITEM_KEY`]; `None` otherwise.
+fn masterwork_tool_bonus(record: &CorpusEquipmentRecord, applied_modifiers: &[String]) -> Option<StatedBonus> {
+    let bonus = record.skill_check_bonus.as_ref().filter(|_| applied_modifiers.iter().any(|id| id == MASTERWORK_ITEM_KEY))?;
+    Some(StatedBonus { target: format!("skill:{}", crate::rules_core::sheet_rule::slug(&bonus.skill)), bonus_type: Some("Circumstance".to_owned()), value: bonus.bonus })
+}
+
 /// The worn selections' stated bonuses, stacked. A derived record stating none reads its stand-in's.
 pub fn worn_item_stated_bonuses(selections: &[EquipmentSelection], corpus: &SourcePackageContent) -> WornItemStatedBonuses {
     let worn: Vec<EquipmentSelection> =
@@ -212,7 +224,17 @@ pub fn worn_item_stated_bonuses(selections: &[EquipmentSelection], corpus: &Sour
             Some(base) if record.stated_bonuses.is_empty() => &base.stated_bonuses,
             _ => &record.stated_bonuses,
         };
-        for bonus in stated {
+        // A special ability on the copy (Shadow armor's Stealth) states its own bonus, whether the
+        // stock record names it (Catskin Leather) or the copy's file attaches it; one named by both counts once.
+        let mut modifiers = eqmod_referenced_converted_records(record, corpus);
+        for modifier in selection.applied_modifiers.iter().filter_map(|id| equipment_converted_resolve(id, corpus)) {
+            if !modifiers.iter().any(|held| std::ptr::eq(*held, modifier)) {
+                modifiers.push(modifier);
+            }
+        }
+        let on_the_copy = modifiers.iter().map(|modifier| modifier.stated_bonuses.as_slice());
+        let masterwork_tool = masterwork_tool_bonus(record, &selection.applied_modifiers).filter(|bonus| stated.iter().all(|held| held.target != bonus.target));
+        for bonus in std::iter::once(stated).chain(on_the_copy).flatten().chain(masterwork_tool.as_ref()) {
             let targets = match bonus.target.strip_prefix("skill_set:") {
                 Some(set) => skill_set_rows(set),
                 None => vec![bonus.target.clone()],
@@ -669,9 +691,13 @@ pub(crate) fn attached_weapon_enhancement(
     corpus: &SourcePackageContent,
 ) -> AttachedWeaponEnhancement {
     let weapon_is_natural_attack = is_natural_attack_weapon(weapon_record);
+    // CRB "Shield Bash Attacks": a shield's own enhancement or material does not improve its bash;
+    // only a weapon enhancement put on it (`Special Ability ~ +1 ~ Weapon`) does.
+    let host_is_shield = weapon_record.is_shield || stand_in_record(weapon_record, corpus).is_some_and(|base| base.is_shield);
     let records: Vec<&CorpusEquipmentRecord> = applied_modifiers
         .iter()
         .filter_map(|modifier_item_id| equipment_converted_resolve(modifier_item_id, corpus))
+        .filter(|record| !host_is_shield || record.identity.ends_with("~ Weapon"))
         .filter(|record| {
             // `compute_equipmods_effect` already reads the record's own settled enhancement and
             // returns `None` if it has none -- that alone is the precise "is this an equipmods
@@ -888,3 +914,84 @@ pub fn resolve_eqm_weightdiv_effect(item_id: &str, corpus: &SourcePackageContent
     )
 }
 
+
+#[cfg(test)]
+mod worn_modifier_tests {
+    use super::*;
+    use crate::rules_core::corpus_loader::{load_equipment_corpus, BookCorpusRoot};
+    use crate::rules_core::source_content::{SourceContentKind, SourceContentPayload};
+    use std::path::Path;
+
+    /// Every book's settled equipment, so a stock item's modifiers resolve across books.
+    fn every_book() -> SourcePackageContent<'static> {
+        let dirs: Vec<(String, std::path::PathBuf)> = std::fs::read_dir("data/corpus")
+            .expect("data/corpus")
+            .flatten()
+            .filter(|entry| entry.path().join("_settled/equipment.json").is_file())
+            .map(|entry| (entry.file_name().to_string_lossy().into_owned(), entry.path()))
+            .collect();
+        let roots: Vec<BookCorpusRoot> = dirs.iter().map(|(book, dir)| BookCorpusRoot { book_id: book, dir: Path::new(dir) }).collect();
+        load_equipment_corpus(&roots)
+    }
+
+    fn worn(item_id: &str, applied_modifiers: &[&str]) -> EquipmentSelection {
+        EquipmentSelection {
+            item_id: item_id.to_owned(),
+            equipped_or_active: true,
+            active_state: ActiveState::EquippedActive,
+            applied_modifiers: applied_modifiers.iter().map(|id| (*id).to_owned()).collect(),
+        }
+    }
+
+    /// Catskin Leather's own record names the Shadow ability: worn, Stealth +5 competence beside
+    /// the record's own Acrobatics +5 (Ultimate Equipment, Catskin Leather; CRB Shadow armor).
+    #[test]
+    fn a_stock_armor_whose_record_names_a_special_ability_states_that_abilitys_bonus() {
+        let corpus = every_book();
+        let bonuses = worn_item_stated_bonuses(&[worn("Catskin Leather", &[])], &corpus);
+        assert_eq!(bonuses.counted("skill:stealth", "Competence"), Some(5), "{:?}", bonuses.rows());
+        assert_eq!(bonuses.counted("skill:acrobatics", "Competence"), Some(5), "{:?}", bonuses.rows());
+    }
+
+    /// Thieves' tools (CRB): worn plain they add nothing; worn masterwork (the copy holds the
+    /// masterwork-item modifier) they add +2 circumstance to Disable Device.
+    #[test]
+    fn masterwork_thieves_tools_add_two_circumstance_to_disable_device() {
+        let corpus = every_book();
+        let plain = worn_item_stated_bonuses(&[worn("Thieves' Tools", &[])], &corpus);
+        assert_eq!(plain.counted("skill:disable_device", "Circumstance"), None, "{:?}", plain.rows());
+        let masterwork = worn_item_stated_bonuses(&[worn("Thieves' Tools", &[MASTERWORK_ITEM_KEY])], &corpus);
+        assert_eq!(masterwork.counted("skill:disable_device", "Circumstance"), Some(2), "{:?}", masterwork.rows());
+    }
+
+    /// A modifier the copy's file attaches and the record also names counts once.
+    #[test]
+    fn a_special_ability_named_by_the_record_and_the_copy_counts_once() {
+        let corpus = every_book();
+        let bonuses = worn_item_stated_bonuses(&[worn("Catskin Leather", &["Special Ability ~ Shadow ~ Armor"])], &corpus);
+        let stealth: Vec<&WornStatedBonus> = bonuses.rows().iter().filter(|row| row.target == "skill:stealth").collect();
+        assert_eq!(stealth.len(), 1, "{stealth:?}");
+    }
+
+    /// No record states as its own a bonus one of its named modifiers states too, so reading both
+    /// never counts one bonus twice (population: every settled equipment record of every book).
+    #[test]
+    fn no_record_states_a_bonus_its_own_modifier_states() {
+        let corpus = every_book();
+        let mut with_modifier_bonuses = 0;
+        let mut doubled = Vec::new();
+        for record in corpus.records_by_kind(SourceContentKind::Equipment) {
+            let SourceContentPayload::Equipment(item) = record.payload else { continue };
+            for modifier in eqmod_referenced_converted_records(item, &corpus) {
+                for bonus in &modifier.stated_bonuses {
+                    with_modifier_bonuses += 1;
+                    if item.stated_bonuses.contains(bonus) {
+                        doubled.push(format!("{} / {}: {bonus:?}", item.identity, modifier.identity));
+                    }
+                }
+            }
+        }
+        assert!(with_modifier_bonuses >= 8, "the population holds the stock armours that name a skill ability: {with_modifier_bonuses}");
+        assert!(doubled.is_empty(), "{doubled:#?}");
+    }
+}

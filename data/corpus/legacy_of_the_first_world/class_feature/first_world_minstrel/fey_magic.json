@@ -1,0 +1,52 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T06:47:31Z",
+  "data": {
+    "key": "First World Minstrel ~ Fey Magic",
+    "name": "Fey Magic",
+    "class": "Bard",
+    "description": "A First World minstrel adds summon nature's ally spells to his spell list instead of the equivalent summon monster spells. This ability alters the First World minstrel's spell list. [NOTE: PCGen is unable to remove spells at this time]",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "First World Minstrel ~ Fey Magic"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Bard Class Features.FirstWorldMinstrelClassFeatures.SpecialQuality"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.11"
+      },
+      {
+        "key": "DESC",
+        "value": "A First World minstrel adds summon nature's ally spells to his spell list instead of the equivalent summon monster spells. This ability alters the First World minstrel's spell list. [NOTE: PCGen is unable to remove spells at this time]"
+      },
+      {
+        "key": "SPELLLEVEL",
+        "value": "CLASS|Bard=1|Summon Nature's Ally I|Bard=2|Summon Nature's Ally II|Bard=3|Summon Nature's Ally III|Bard=4|Summon Nature's Ally IV|Bard=5|Summon Nature's Ally V|Bard=6|Summon Nature's Ally VI"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/legacy_of_the_first_world/lotfw_abilities_class.lst",
+    "sha256": "d2e269a039a461a6d3751aac19a275cd41fe8c4ed63d0f63d4e8bf972cabb05b",
+    "line": 62,
+    "record_key": "First World Minstrel ~ Fey Magic"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

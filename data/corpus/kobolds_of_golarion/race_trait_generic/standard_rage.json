@@ -1,0 +1,39 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-23T09:45:12Z",
+  "data": {
+    "key": "Standard Rage",
+    "name": "Standard Rage",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "TEMPBONUS",
+        "value": "PC|WEAPONPROF=Bite|DAMAGE|floor(FavoredClassBonusToNaturalAttacks/4)"
+      },
+      {
+        "key": "TEMPBONUS",
+        "value": "PC|WEAPONPROF=Claw|DAMAGE|floor(FavoredClassBonusToNaturalAttacks/4)"
+      },
+      {
+        "key": "TEMPBONUS",
+        "value": "PC|WEAPONPROF=Tail|DAMAGE|floor(FavoredClassBonusToNaturalAttacks/4)"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/kobolds_of_golarion/kog_abilities_race.lst",
+    "sha256": "aa8e06b0e5542aa40299e2e9af2238af405a83bea1c0070427e4693d3b98168e",
+    "line": 61,
+    "record_key": "Standard Rage"
+  },
+  "wiring_class": "computed",
+  "wiring_class_signals": [
+    "computed:tempbonus",
+    "derived:tempbonus"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

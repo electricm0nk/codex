@@ -1,0 +1,51 @@
+{
+  "codex_generated_name": false,
+  "completeness": "full",
+  "data": {
+    "category": "MagicItems",
+    "cost_gp": 45000.0,
+    "description": "All living creatures within 100 feet to take a –2 penalty on saving throws to resist poison or petrification effects. 3/day as a standard action, eyes can make ranged touch attack, 100 ft. range, DC 19 Fort or target transformed to stone.",
+    "key": "Meduseion",
+    "name": "Meduseion",
+    "raw_bonus_chains": [],
+    "raw_tokens": [
+      {
+        "key": "TYPE",
+        "value": "Magic.Wondrous"
+      },
+      {
+        "key": "COST",
+        "value": "45000"
+      },
+      {
+        "key": "WT",
+        "value": "10"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.29"
+      },
+      {
+        "key": "SPROP",
+        "value": "All living creatures within 100 feet to take a –2 penalty on saving throws to resist poison or petrification effects. 3/day as a standard action, eyes can make ranged touch attack, 100 ft. range, DC 19 Fort or target transformed to stone."
+      }
+    ],
+    "weight_lbs": 10.0
+  },
+  "ingested_at": "2026-12-23T12:44:40Z",
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "population": "in_scope",
+  "source": {
+    "kind": "lst_token",
+    "line": 10,
+    "path": "pathfinder/paizo/player_companion/agents_of_evil/aoe_equip_magic_items.lst",
+    "record_key": "Meduseion",
+    "sha256": "383281662e1e2faf7758e48cf2cd025f1ab5e75589ed760a4a8d95dae502036d"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:literal_magnitudes_only"
+  ]
+}

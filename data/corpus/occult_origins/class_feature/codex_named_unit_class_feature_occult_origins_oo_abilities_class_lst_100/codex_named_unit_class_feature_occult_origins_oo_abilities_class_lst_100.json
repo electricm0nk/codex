@@ -1,0 +1,88 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-15T15:21:15Z",
+  "data": {
+    "key": "Codex-Named Unit (class_feature_occult_origins_oo_abilities_class_lst_100)",
+    "name": "Codex-Named Unit (class_feature_occult_origins_oo_abilities_class_lst_100)",
+    "class": null,
+    "description": "[redacted PI]",
+    "raw_tokens": [
+      {
+        "key": "NAMEISPI",
+        "value": "YES"
+      },
+      {
+        "key": "KEY",
+        "value": "Codex-Named Unit (class_feature_occult_origins_oo_abilities_class_lst_100) ~ codex_named_unit_term_pi_blacklist_pi_screening_rs_54 Spirit"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "MediumClassFeatures.SpecialQuality.MediumSpirit.LegendaryMediumSpirit"
+      },
+      {
+        "key": "DESCISPI",
+        "value": "YES"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.11"
+      },
+      {
+        "key": "DESC",
+        "value": "[redacted PI]"
+      },
+      {
+        "key": "DESC",
+        "value": "[redacted PI]"
+      },
+      {
+        "key": "DESC",
+        "value": "[redacted PI]"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Codex-Named Unit (class_feature_occult_origins_oo_abilities_class_lst_100) ~ Archmage Spirit Bonus|!PREFACT:1,ABILITIES,Codex-Named Unit (class_feature_occult_origins_oo_abilities_class_lst_100)_CF_SpiritBonus=True"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Codex-Named Unit (class_feature_occult_origins_oo_abilities_class_lst_100) ~ Archmage Seance Boon|Codex-Named Unit (class_feature_occult_origins_oo_abilities_class_lst_100) ~ codex_named_unit_term_pi_blacklist_pi_screening_rs_54 ~ codex_named_unit_term_pi_blacklist_pi_screening_rs_54's Arcana"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Codex-Named Unit (class_feature_occult_origins_oo_abilities_class_lst_100) ~ codex_named_unit_term_pi_blacklist_pi_screening_rs_54 ~ Project Servitor|PREVARGTEQ:codex_named_unit_class_feature_occult_origins_oo_abilities_class_lst_100LVL,6"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Codex-Named Unit (class_feature_occult_origins_oo_abilities_class_lst_100) ~ codex_named_unit_term_pi_blacklist_pi_screening_rs_54 ~ Wild Arcana|PREVARGTEQ:codex_named_unit_class_feature_occult_origins_oo_abilities_class_lst_100LVL,11"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Codex-Named Unit (class_feature_occult_origins_oo_abilities_class_lst_100) ~ codex_named_unit_term_pi_blacklist_pi_screening_rs_54 ~ Personal Spire|PREVARGTEQ:codex_named_unit_class_feature_occult_origins_oo_abilities_class_lst_100LVL,17"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/occult_origins/oo_abilities_class.lst",
+    "sha256": "3939510143ab2e494ca8048a7bc6a314a0c8f665271b64218ff5d6bf37f97a39",
+    "line": 100,
+    "record_key": "Codex-Named Unit (class_feature_occult_origins_oo_abilities_class_lst_100)"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "PI-REDACTED",
+  "pi_field": "description,name,raw_tokens",
+  "pi_marker": "redacted",
+  "codex_generated_name": true,
+  "rename": {
+    "reason": "name_pi_blocked",
+    "coordinate": "occult_origins:oo_abilities_class.lst:100"
+  }
+}

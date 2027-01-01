@@ -1,0 +1,80 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-26T22:39:15Z",
+  "data": {
+    "key": "[redacted PI] Master",
+    "name": "[redacted PI] Master",
+    "description": "As an agent of the Guardians, you have received intense training with melee weapons, particularly knives",
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "FEAT"
+      },
+      {
+        "key": "TYPE",
+        "value": "Mystic"
+      },
+      {
+        "key": "PRESTAT",
+        "value": "2,STR=13,DEX=13"
+      },
+      {
+        "key": "PRETEMPLATE",
+        "value": "1,[redacted PI]"
+      },
+      {
+        "key": "DESC",
+        "value": "As an agent of the Guardians, you have received intense training with melee weapons, particularly knives"
+      },
+      {
+        "key": "BONUS",
+        "value": "WEAPONPROF=Dagger|DAMAGE|2"
+      },
+      {
+        "key": "BONUS",
+        "value": "WEAPONPROF=Foil|DAMAGE|2"
+      },
+      {
+        "key": "BONUS",
+        "value": "WEAPONPROF=Punch dagger|DAMAGE|2"
+      },
+      {
+        "key": "BONUS",
+        "value": "WEAPONPROF=Knife (Small)|DAMAGE|2"
+      },
+      {
+        "key": "BONUS",
+        "value": "WEAPONPROF=Knife|DAMAGE|2"
+      },
+      {
+        "key": "BONUS",
+        "value": "WEAPONPROF=Bayonet|DAMAGE|2"
+      },
+      {
+        "key": "BONUS",
+        "value": "WEAPONPROF=Sword|DAMAGE|2"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.218"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "spycraft/crafty_games/spycraft/shadowforce_archer/shadowforce_archer_feats.lst",
+    "sha256": "e1ece9d00fd2e7cbf2c280265c5a42d5c4ed52bd1fe4460e04e8685075a1914e",
+    "line": 75,
+    "record_key": "[redacted PI] Master"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "PI-REDACTED",
+  "pi_field": "key,name,raw_tokens",
+  "pi_marker": "redacted",
+  "codex_generated_name": false,
+  "rename": null
+}

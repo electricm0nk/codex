@@ -1,0 +1,43 @@
+{
+  "codex_generated_name": false,
+  "completeness": "chassis_only",
+  "data": {
+    "category": "ArmsArmor",
+    "cost_gp": 15.0,
+    "description": null,
+    "key": "Shifting Jerkin",
+    "name": "Shifting Jerkin",
+    "raw_bonus_chains": [],
+    "raw_tokens": [
+      {
+        "key": "EQMOD",
+        "value": "Special Ability ~ +1 ~ Armor.Special Ability ~ Enhancement Cost|4800"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.25"
+      },
+      {
+        "key": "SPROP",
+        "value": "Wearer can change appearance at will as disguise self, wearers with \"talents\" can trade out a talent once a day."
+      }
+    ],
+    "weight_lbs": null
+  },
+  "ingested_at": "2026-12-23T16:39:11Z",
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "population": "in_scope",
+  "source": {
+    "kind": "lst_token",
+    "line": 16,
+    "path": "pathfinder/paizo/player_companion/armor_masters_handbook/amh_equip_arms_armor.lst",
+    "record_key": "Shifting Jerkin",
+    "sha256": "a4941ffa8b769fd874f8f6794852784ea684e867126e5b62496632a220a710f4"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ]
+}

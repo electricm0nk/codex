@@ -1,0 +1,68 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:22:14Z",
+  "data": {
+    "key": "Inspiration ~ Double",
+    "name": "Inspiration / Double",
+    "description": "This doubles the power of any ongoing lesser artist ability the character possesses, even non-Inspiration ones. It doubles any one numerical component, not including the save DC.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Inspiration ~ Double"
+      },
+      {
+        "key": "SORTKEY",
+        "value": "Mystic Artist_1i"
+      },
+      {
+        "key": "OUTPUTNAME",
+        "value": "Inspiration Skill 60 ~ Double"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "MysticArtistOutput.MysticArtistSkill.Inspiration"
+      },
+      {
+        "key": "PREVARGTEQ",
+        "value": "InspirationSkillLvl,7"
+      },
+      {
+        "key": "PREVARGTEQ",
+        "value": "MysticArtistSkillTotal,60"
+      },
+      {
+        "key": "DESC",
+        "value": "This doubles the power of any ongoing lesser artist ability the character possesses, even non-Inspiration ones. It doubles any one numerical component, not including the save DC."
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|InspirationSkillLvl|1"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.86"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/distant_horizons_games/eclipse_d20_classless/eclipse_abilities_paths.lst",
+    "sha256": "3f67f3883b6c75ba41ab60f4619ac522fd536197d3783e68a97c1a082beb50d5",
+    "line": 344,
+    "record_key": "Inspiration ~ Double"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

@@ -1,0 +1,72 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:22:14Z",
+  "data": {
+    "key": "Save ~ Reflex",
+    "name": "Save / Reflex",
+    "description": "Increases the Reflex Save by +1 &nl;Increases the Reflex Save by +1. [+%1 Total].",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Save ~ Reflex"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "SavingThrow.Character Creation"
+      },
+      {
+        "key": "DESC",
+        "value": "Increases the Reflex Save by +1"
+      },
+      {
+        "key": "DESC",
+        "value": " &nl;Increases the Reflex Save by +1. [+%1 Total].|count(\"ABILITIES\",\"CATEGORY=Special Ability\",\"NAME=Save / Reflex\")"
+      },
+      {
+        "key": "STACK",
+        "value": "YES"
+      },
+      {
+        "key": "MULT",
+        "value": "YES"
+      },
+      {
+        "key": "CHOOSE",
+        "value": "NOCHOICE"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|BASE.Reflex|1"
+      },
+      {
+        "key": "COST",
+        "value": "3"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.10"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/distant_horizons_games/eclipse_d20_classless/eclipse_abilities.lst",
+    "sha256": "21e88645f8d6f1ba5d17efb01ba03ddfb8704cd56abbc8052133373690a6652c",
+    "line": 62,
+    "record_key": "Save ~ Reflex"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

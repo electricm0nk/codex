@@ -1,0 +1,48 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:28:22Z",
+  "data": {
+    "key": "Bowels of Steel",
+    "name": "Bowels of Steel",
+    "description": "A character with this feat is adept at keeping your sphincter clenched tight regardless of internal or external forces attempting to force it to do the contrary.",
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "FEAT"
+      },
+      {
+        "key": "TYPE",
+        "value": "General"
+      },
+      {
+        "key": "PREABILITY",
+        "value": "1,CATEGORY=FEAT,Great Fortitude"
+      },
+      {
+        "key": "DESC",
+        "value": "A character with this feat is adept at keeping your sphincter clenched tight regardless of internal or external forces attempting to force it to do the contrary."
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.48"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/skirmisher_publishing/nuisances/nuisances_feats.lst",
+    "sha256": "5cebda546e0f991a79004dc88671fb1c1b4834dbfd76288cce54d20e7e73cadb",
+    "line": 10,
+    "record_key": "Bowels of Steel"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

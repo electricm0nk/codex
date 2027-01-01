@@ -154,7 +154,7 @@ fn fighter_level12_baseline_melee_attack_bonus_rises() {
     // Baseline melee attack bonus rises by exactly the base-attack-bonus
     // delta (+1, from 17 at level 11 to 18 at level 12), since neither
     // Weapon Training's rank nor Weapon Focus changes at level 12.
-    assert_eq!(computation.baseline_melee_attack_bonus, 19);
+    assert_eq!(computation.baseline_melee_attack_bonus, 16);
 
     // Baseline armor class is unchanged: Armor Training's rank (and thus
     // maximum Dexterity bonus) does not rise again at level 12, and the
@@ -183,7 +183,7 @@ fn fighter_level11_truth_is_unchanged_by_this_slice() {
         "level-11 Fighter must not gain the level-12 bonus-feat seam"
     );
 
-    assert_eq!(computation.baseline_melee_attack_bonus, 18);
+    assert_eq!(computation.baseline_melee_attack_bonus, 15);
 }
 
 // ----- Negative control: level 21 stays claim-blocked (PF1 has no 21st character level) -----

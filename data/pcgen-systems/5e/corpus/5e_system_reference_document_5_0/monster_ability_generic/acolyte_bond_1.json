@@ -1,0 +1,56 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-27T01:05:03Z",
+  "data": {
+    "key": "Acolyte Bond ~ 1",
+    "name": "Acolyte Bond ~ 1",
+    "description": "I would die to recover an ancient relic of my faith that was lost long ago.",
+    "raw_tokens": [
+      {
+        "key": "SORTKEY",
+        "value": "Background"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "SpecialQuality.Acolyte Bond.Bond"
+      },
+      {
+        "key": "PREMULT",
+        "value": "1,[PREABILITY:1,CATEGORY=Special Ability,Bypass Background Restrictions],[PREABILITY:1,CATEGORY=Special Ability,Background ~ Acolyte]"
+      },
+      {
+        "key": "DESC",
+        "value": "I would die to recover an ancient relic of my faith that was lost long ago."
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|POOL_Background_Bond|-1"
+      },
+      {
+        "key": "COST",
+        "value": "0"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "5e/wizards_of_the_coast/srd5/srd5_abilities_race.lst",
+    "sha256": "60e7ef269c326535204dd8810e3e304bf5b5669cb377a2d5adc050cf7ec2301c",
+    "line": 199,
+    "record_key": "Acolyte Bond ~ 1"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

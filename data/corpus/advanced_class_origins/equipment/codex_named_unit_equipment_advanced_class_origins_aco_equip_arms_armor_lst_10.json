@@ -1,0 +1,32 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-15T11:50:43Z",
+  "data": {
+    "key": "Codex-Named Unit (equipment_advanced_class_origins_aco_equip_arms_armor_lst_10)",
+    "category": "ArmsArmor",
+    "name": "Codex-Named Unit (equipment_advanced_class_origins_aco_equip_arms_armor_lst_10)",
+    "cost_gp": 2.0,
+    "weight_lbs": 1.0,
+    "description": null
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/advanced_class_origins/aco_equip_arms_armor.lst",
+    "sha256": "b624ceea10754e637cad203c1785cfd4d652d4900a22475a31d8d1e4233fde20",
+    "line": 10,
+    "record_key": "Codex-Named Unit (equipment_advanced_class_origins_aco_equip_arms_armor_lst_10)"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:literal_magnitudes_only"
+  ],
+  "license": "PI-REDACTED",
+  "pi_field": "name",
+  "pi_marker": "redacted",
+  "codex_generated_name": true,
+  "rename": {
+    "reason": "name_pi_blocked",
+    "coordinate": "advanced_class_origins:aco_equip_arms_armor.lst:10"
+  }
+}

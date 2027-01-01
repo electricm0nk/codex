@@ -1,0 +1,29 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-23T10:32:29Z",
+  "data": {
+    "key": "Masterpiece (Song of Extinction)",
+    "category": "Masterpiece",
+    "name": "Masterpiece (Song of Extinction)",
+    "description": "You learn the masterpiece Song of Extinction.",
+    "prerequisites": [
+      "PRESKILL:1,Perform (Sing)=15,Perform (String Instruments)=15,Perform (Wind Instruments)=15",
+      "PREVARGTEQ:MasterpieceLVL,1"
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/campaign_setting/artifacts_and_legends/aandl_feats.lst",
+    "sha256": "e2958b4092b2e44e7102281e040ed0a3cdaec94bda34d8a2d90925cdc97a0516",
+    "line": 5,
+    "record_key": "Masterpiece (Song of Extinction)"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

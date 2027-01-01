@@ -5,7 +5,7 @@
     "cost_gp": 1000.0,
     "description": "Triggered rune puts nearby creatures into catatonic slumber.",
     "key": "Scroll of Symbol of Sleep (Arcane)",
-    "name": "Scroll",
+    "name": "Scroll of Symbol of Sleep (Arcane)",
     "raw_bonus_chains": [],
     "raw_tokens": [
       {

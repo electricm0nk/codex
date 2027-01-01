@@ -1,0 +1,52 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-27T01:05:02Z",
+  "data": {
+    "key": "Way of the Open Hand ~ Wholeness of Body",
+    "name": "Wholeness of Body",
+    "description": "At 6th level, you gain the ability to heal yourself. As an action, you can regain hit points equal to %1. You must finish a long rest before you can use this feature again.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Way of the Open Hand ~ Wholeness of Body"
+      },
+      {
+        "key": "SORTKEY",
+        "value": "Class"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Monk Class Feature.Class Feature.SpecialQuality"
+      },
+      {
+        "key": "DESC",
+        "value": "At 6th level, you gain the ability to heal yourself. As an action, you can regain hit points equal to %1. You must finish a long rest before you can use this feature again.|MonkLVL*3"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p."
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "5e/wizards_of_the_coast/srd5/srd5_abilities_class.lst",
+    "sha256": "615449ff06930c4c5adb0c0600296050aff7bb25b56d0a2e6c59674d7e603876",
+    "line": 613,
+    "record_key": "Way of the Open Hand ~ Wholeness of Body"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

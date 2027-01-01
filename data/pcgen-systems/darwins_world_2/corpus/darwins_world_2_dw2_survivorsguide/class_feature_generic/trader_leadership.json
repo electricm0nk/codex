@@ -1,0 +1,44 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T18:05:33Z",
+  "data": {
+    "key": "Trader ~ Leadership",
+    "name": "Leadership",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Trader ~ Leadership"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "SpecialQuality.Class Feature.Trader Class Feature"
+      },
+      {
+        "key": "ABILITY",
+        "value": "FEAT|AUTOMATIC|Leadership"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "darwins_world_2/rpg_objects/darwins_world_2/survivors_guide/dw2sg_abilities_class.lst",
+    "sha256": "61759de7c7f3b1621ae1e8241cf187d918f3e3bf7547ba2aea58499cc5efce71",
+    "line": 184,
+    "record_key": "Trader ~ Leadership"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

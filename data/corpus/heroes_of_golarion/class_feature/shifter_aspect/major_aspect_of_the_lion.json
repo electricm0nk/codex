@@ -1,0 +1,78 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-15T20:51:08Z",
+  "data": {
+    "key": "Shifter Aspect ~ Lion ~ Major",
+    "name": "Major Aspect of the Lion",
+    "class": "Shifter Aspect",
+    "description": "Your shape changes to that of a dire lion. While in this form, you gain a base speed of 40 feet, low-light vision, and scent (30 feet). %1 times per day, you can utter a mighty roar, allowing you to attempt an Intimidate check with a +5 circumstance bonus to demoralize enemies within 30 feet. Allies gain a +1 morale bonus on attack and damage rolls against creatures affected by this ability.",
+    "raw_tokens": [
+      {
+        "key": "SORTKEY",
+        "value": "Aspect_of_the_Lion_3"
+      },
+      {
+        "key": "KEY",
+        "value": "Shifter Aspect ~ Lion ~ Major"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "SpecialQuality.Supernatural"
+      },
+      {
+        "key": "DEFINE",
+        "value": "ShifterLionMajor|0"
+      },
+      {
+        "key": "DESC",
+        "value": "Your shape changes to that of a dire lion. While in this form, you gain a base speed of 40 feet, low-light vision, and scent (30 feet). %1 times per day, you can utter a mighty roar, allowing you to attempt an Intimidate check with a +5 circumstance bonus to demoralize enemies within 30 feet. Allies gain a +1 morale bonus on attack and damage rolls against creatures affected by this ability."
+      },
+      {
+        "key": "DESC",
+        "value": "At 8th level, you gain one of the following teamwork feats as a bonus feat: Outflank, Pack Attack, Paired Opportunists, or Shake It Off. You can grant allies within 30 feet the benefits of this feat as a swift action for %1 rounds.|3+WIS|PREVARGTEQ:ShifterLionAspectLVL,8"
+      },
+      {
+        "key": "DESC",
+        "value": "At 15th level, you provide a flanking bonus to any ally who threatens the same opponent as you do, and you can change places with an adjacent ally as a move action that does not provoke an attack of opportunity, as if using the Swap Places feat.|PREVARGTEQ:ShifterLionAspectLVL,15"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Low-Light Vision|Scent|PREVAREQ:ShifterLionMajor,1"
+      },
+      {
+        "key": "BONUS",
+        "value": "ABILITYPOOL|Lion Major Aspect Feat|1|PREVARGTEQ:ShifterLionAspectLVL,8"
+      },
+      {
+        "key": "TEMPBONUS",
+        "value": "PC|VAR|ShifterLionMajor|1"
+      },
+      {
+        "key": "TEMPBONUS",
+        "value": "PC|MOVEADD|TYPE.Walk|40-MOVEBASE"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/heroes_of_golarion/heog_abilities_class.lst",
+    "sha256": "dd1cf1089516e3f51a57c06da70954c3cf2a4c255ab95ce00245c90d81d0aeac",
+    "line": 319,
+    "record_key": "Shifter Aspect ~ Lion ~ Major"
+  },
+  "wiring_class": "computed",
+  "wiring_class_signals": [
+    "computed:pre_guard",
+    "computed:tempbonus",
+    "derived:prose_formula_segment"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

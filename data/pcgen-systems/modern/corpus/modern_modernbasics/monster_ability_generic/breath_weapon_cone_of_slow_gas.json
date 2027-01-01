@@ -1,0 +1,60 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T18:02:24Z",
+  "data": {
+    "key": "Breath Weapon ~ Cone of Slow Gas",
+    "name": "Breath Weapon ~ Cone of Slow Gas",
+    "description": "Breath Weapon (Su) - Cone of Slow Gas (%1 ft long, Fort save (DC %2) or be slowed for %3d%4+%5 rounds)",
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "SpecialQuality.Supernatural"
+      },
+      {
+        "key": "DESC",
+        "value": "Breath Weapon (Su) - Cone of Slow Gas (%1 ft long, Fort save (DC %2) or be slowed for %3d%4+%5 rounds)|BreathWeaponGasRange|BreathWeaponGasDC|BreathWeaponGasDice|BreathWeaponGasDamageDie|BreathWeaponGasBonusDamage"
+      },
+      {
+        "key": "DEFINE",
+        "value": "BreathWeaponGasRange|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "BreathWeaponGasDice|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "BreathWeaponGasDamageDie|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "BreathWeaponGasDC|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "BreathWeaponGasBonusDamage|0"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "modern/wizards_of_the_coast/msrd/basics/modern_basics/modernbasics_abilities_racial.lst",
+    "sha256": "cd99b18abe507195381d06f4f1e5998cabc5ccf38aea48477d47b3c7ee34dc00",
+    "line": 394,
+    "record_key": "Breath Weapon ~ Cone of Slow Gas"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

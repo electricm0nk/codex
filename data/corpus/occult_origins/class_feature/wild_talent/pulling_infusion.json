@@ -1,0 +1,56 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-15T15:21:15Z",
+  "data": {
+    "key": "Wild Talent ~ Pulling Infusion",
+    "name": "Pulling Infusion",
+    "class": "Wild Talent",
+    "description": "Element void; Type substance infusion; Level 1; Burn 1 &nl; Associated Blasts gravity, void; Saving Throw none; Your kinetic blast pulls foes toward you. Attempt a drag combat maneuver check against each target damaged by your infused blast (the blast always drags the foe closer to you), using your Constitution modifier instead of your Strength modifier to determine your CMB. This infusion can pull a foe a maximum of 5 feet. You can increase the maximum distance pulled by 5 feet per additional point of burn accepted.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Wild Talent ~ Pulling Infusion"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "SpecialAttack.Wild Talent.Infusion Wild Talent.Infusion Wild Talent Void"
+      },
+      {
+        "key": "PREVARGTEQ",
+        "value": "KineticistLVL_Void,1"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.7"
+      },
+      {
+        "key": "DESC",
+        "value": "Element void; Type substance infusion; Level 1; Burn 1"
+      },
+      {
+        "key": "DESC",
+        "value": "&nl; Associated Blasts gravity, void; Saving Throw none; Your kinetic blast pulls foes toward you. Attempt a drag combat maneuver check against each target damaged by your infused blast (the blast always drags the foe closer to you), using your Constitution modifier instead of your Strength modifier to determine your CMB. This infusion can pull a foe a maximum of 5 feet. You can increase the maximum distance pulled by 5 feet per additional point of burn accepted."
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/occult_origins/oo_abilities_class.lst",
+    "sha256": "3939510143ab2e494ca8048a7bc6a314a0c8f665271b64218ff5d6bf37f97a39",
+    "line": 44,
+    "record_key": "Wild Talent ~ Pulling Infusion"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

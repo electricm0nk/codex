@@ -1,0 +1,64 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:27:19Z",
+  "data": {
+    "key": "Damnation (aka Ylviuss' Wish)",
+    "name": "Damnation (aka Ylviuss' Wish)",
+    "description": "You have effectively been granted a wish by Ylviuss.",
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "FEAT"
+      },
+      {
+        "key": "TYPE",
+        "value": "Reward"
+      },
+      {
+        "key": "VISIBLE",
+        "value": "DISPLAY"
+      },
+      {
+        "key": "PRETEXT",
+        "value": "You must have worked toward gaining Ylviuss' attention for two levels."
+      },
+      {
+        "key": "SAB",
+        "value": "Soulless - You may not be raised or resurrected"
+      },
+      {
+        "key": "SAB",
+        "value": "Mark of Divine Disfavor"
+      },
+      {
+        "key": "DESC",
+        "value": "You have effectively been granted a wish by Ylviuss."
+      },
+      {
+        "key": "BONUS",
+        "value": "ABILITYPOOL|Damnation Reward|1"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.203"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/parents_basement_games/murchads_legacy/murchadslegacy_feats.lst",
+    "sha256": "724e9a29f49936b38baaba2879d1feb7d0a51dd6409c069c0ee80b9016ee4db1",
+    "line": 47,
+    "record_key": "Damnation (aka Ylviuss' Wish)"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

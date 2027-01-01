@@ -1,0 +1,47 @@
+{
+  "codex_generated_name": false,
+  "completeness": "full",
+  "data": {
+    "category": "General",
+    "cost_gp": 75.0,
+    "description": "When you swallow this marble-shaped alchemical pill as a full-round action, it instantly adjusts your body to the surrounding water pressure, though you take 3 points of nonlethal damage for every 100 feet of adjustment necessary (see Aquatic Adventures page 48 - Pressure).",
+    "key": "Pressure Pill",
+    "name": "Pressure Pill",
+    "raw_bonus_chains": [],
+    "raw_tokens": [
+      {
+        "key": "TYPE",
+        "value": "Goods.Alchemical.Consumable"
+      },
+      {
+        "key": "COST",
+        "value": "75"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.56"
+      },
+      {
+        "key": "SPROP",
+        "value": "When you swallow this marble-shaped alchemical pill as a full-round action, it instantly adjusts your body to the surrounding water pressure, though you take 3 points of nonlethal damage for every 100 feet of adjustment necessary (see Aquatic Adventures page 48 - Pressure)."
+      }
+    ],
+    "weight_lbs": null
+  },
+  "ingested_at": "2026-12-23T10:32:24Z",
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "population": "in_scope",
+  "source": {
+    "kind": "lst_token",
+    "line": 16,
+    "path": "pathfinder/paizo/campaign_setting/aquatic_adventures/aqua_equip.lst",
+    "record_key": "Pressure Pill",
+    "sha256": "54974241736867c007f2165c88e46fb5012a0c39ef710bfd4d02cb335d617594"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:literal_magnitudes_only"
+  ]
+}

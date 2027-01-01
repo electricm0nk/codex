@@ -1,0 +1,68 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:26:27Z",
+  "data": {
+    "key": "Boathook",
+    "name": "Boathook",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "PROFICIENCY",
+        "value": "WEAPON|Boathook"
+      },
+      {
+        "key": "TYPE",
+        "value": "Weapon.Exotic.Melee.Bludgeoning.Piercing.Wooden.Double"
+      },
+      {
+        "key": "COST",
+        "value": "6"
+      },
+      {
+        "key": "WT",
+        "value": "5"
+      },
+      {
+        "key": "CRITMULT",
+        "value": "x2"
+      },
+      {
+        "key": "CRITRANGE",
+        "value": "1"
+      },
+      {
+        "key": "DAMAGE",
+        "value": "1d6"
+      },
+      {
+        "key": "ALTDAMAGE",
+        "value": "1d4"
+      },
+      {
+        "key": "SIZE",
+        "value": "L"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.93"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/mongoose_publishing/travellers_tales/seas_of_blood/seabloodequipweapmelee.lst",
+    "sha256": "afb0879987bc5f8eb1f967df2bb052d3ff601f9c1ceb16a6d3995a2613029dd7",
+    "line": 7,
+    "record_key": "Boathook"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

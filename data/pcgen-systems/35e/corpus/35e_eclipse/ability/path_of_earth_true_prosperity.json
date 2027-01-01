@@ -1,0 +1,60 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:22:14Z",
+  "data": {
+    "key": "The Path of Earth ~ True Prosperity",
+    "name": "Path of Earth / True Prosperity",
+    "description": "Some Witches like to help people, or they just like to make nice, big gardens. True Prosperity allows them to enhance the fertility of a wide area, such as the fields of an entire village. Moreover, this effect is selective, allowing the Witch to exclude weeds, focus on just horses, or hinder disease. Some evil Witches use this ability to enhance the virulence of diseases and plagues, induce birth defects, and otherwise spread desolation. When combined with Covenbond, it can affect an entire city or forest.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "The Path of Earth ~ True Prosperity"
+      },
+      {
+        "key": "SORTKEY",
+        "value": "Witchcraft_5q"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Paths.WitchcraftOutput.WitchcraftAdvancedAbilities"
+      },
+      {
+        "key": "PREABILITY",
+        "value": "2,CATEGORY=Special Ability,Witchcraft"
+      },
+      {
+        "key": "DESC",
+        "value": "Some Witches like to help people, or they just like to make nice, big gardens. True Prosperity allows them to enhance the fertility of a wide area, such as the fields of an entire village. Moreover, this effect is selective, allowing the Witch to exclude weeds, focus on just horses, or hinder disease. Some evil Witches use this ability to enhance the virulence of diseases and plagues, induce birth defects, and otherwise spread desolation. When combined with Covenbond, it can affect an entire city or forest."
+      },
+      {
+        "key": "COST",
+        "value": "6"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.119"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/distant_horizons_games/eclipse_d20_classless/eclipse_abilities_paths.lst",
+    "sha256": "3f67f3883b6c75ba41ab60f4619ac522fd536197d3783e68a97c1a082beb50d5",
+    "line": 699,
+    "record_key": "The Path of Earth ~ True Prosperity"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

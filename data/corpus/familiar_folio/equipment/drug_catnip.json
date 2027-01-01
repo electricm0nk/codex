@@ -1,0 +1,47 @@
+{
+  "codex_generated_name": false,
+  "completeness": "full",
+  "data": {
+    "category": "General",
+    "cost_gp": 5.0,
+    "description": "Ingested; Addiction minor, Fortitude DC 11 Effects 1d6 minutes (felines only); +1 Initiative, +2 Reflex saves; Effect after 1d6 minutes; Fatigued for 1d3 hours; 1 Wis damage",
+    "key": "Drug (Catnip)",
+    "name": "Drug (Catnip)",
+    "raw_bonus_chains": [],
+    "raw_tokens": [
+      {
+        "key": "TYPE",
+        "value": "Goods.Drug.Consumable"
+      },
+      {
+        "key": "COST",
+        "value": "5"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.20"
+      },
+      {
+        "key": "SPROP",
+        "value": "Ingested; Addiction minor, Fortitude DC 11 Effects 1d6 minutes (felines only); +1 Initiative, +2 Reflex saves; Effect after 1d6 minutes; Fatigued for 1d3 hours; 1 Wis damage"
+      }
+    ],
+    "weight_lbs": null
+  },
+  "ingested_at": "2026-12-24T03:03:29Z",
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "population": "in_scope",
+  "source": {
+    "kind": "lst_token",
+    "line": 31,
+    "path": "pathfinder/paizo/player_companion/familiar_folio/ff_equip_general.lst",
+    "record_key": "Drug (Catnip)",
+    "sha256": "041aac21b851d23e4eb99ac4120821c00fc9d97bf177e9da4b2ea1548b0d4fe2"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:literal_magnitudes_only"
+  ]
+}

@@ -1,0 +1,35 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T06:53:03Z",
+  "data": {
+    "codex_generated_name": false,
+    "corpus_key": "Greater Ghul ~ Water's Fury",
+    "delivery": "Supernatural",
+    "description": "As a standard action, a great ghul may fire a jet of water in a 60-foot line. The water deals 1d6 hit points of damage and blinds anyone it hits for 1d6 rounds. A successful Reflex save (DC 18) means a creature takes half damage and is not blinded. The save DC is Charisma-based. Only a great ghul that was once a marid can have this ability.",
+    "description_variables": [],
+    "facet": "SpecialAttack",
+    "key": "dark_markets:monster_ability:greater_ghul_water_s_fury",
+    "name": "Water's Fury",
+    "owners": [],
+    "rename": null,
+    "source_page": null,
+    "traits": [
+      "GenieSelection"
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/campaign_setting/dark_markets/dm_abilities_race.lst",
+    "sha256": "4d1cdb46b0d62bb0fbd1800ae2820c13ca23e23cc5393d7adb6737393da3c548",
+    "line": 46,
+    "record_key": "Greater Ghul ~ Water's Fury"
+  },
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ]
+}

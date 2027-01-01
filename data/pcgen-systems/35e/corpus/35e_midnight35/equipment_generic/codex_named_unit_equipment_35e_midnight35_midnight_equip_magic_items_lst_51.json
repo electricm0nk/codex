@@ -1,0 +1,115 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-26T22:38:44Z",
+  "data": {
+    "key": "Codex-Named Unit (equipment_35e_midnight35_midnight_equip_magic_items_lst_51)",
+    "name": "Codex-Named Unit (equipment_35e_midnight35_midnight_equip_magic_items_lst_51)",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "NAMEISPI",
+        "value": "YES"
+      },
+      {
+        "key": "OUTPUTNAME",
+        "value": "[redacted PI]"
+      },
+      {
+        "key": "PROFICIENCY",
+        "value": "WEAPON|Warhammer"
+      },
+      {
+        "key": "TYPE",
+        "value": "Weapon.Martial.Melee.Specific.Enhancement.Magic.Bludgeoning.Hammer.Covenant"
+      },
+      {
+        "key": "COST",
+        "value": "0"
+      },
+      {
+        "key": "WT",
+        "value": "8"
+      },
+      {
+        "key": "DEFINE",
+        "value": "DurgensHonorLvl|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "DurgensHonorLvlMx|0"
+      },
+      {
+        "key": "CRITMULT",
+        "value": "x3"
+      },
+      {
+        "key": "CRITRANGE",
+        "value": "1"
+      },
+      {
+        "key": "DAMAGE",
+        "value": "1d8"
+      },
+      {
+        "key": "EQMOD",
+        "value": "STEEL"
+      },
+      {
+        "key": "MODS",
+        "value": "NO"
+      },
+      {
+        "key": "SIZE",
+        "value": "M"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "309"
+      },
+      {
+        "key": "SPELLS",
+        "value": "Magic Item|TIMES=3|CASTERLEVEL=5|Knock,13|PREVARGTEQ:DurgensHonorLvl,3"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|DurgensHonorLvl|(TL>=2)+(TL>=5)+(TL>=8)+(TL>=11)+CovenantPrimaryWeaponAbilityCount"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|DurgensHonorLvlMx|4"
+      },
+      {
+        "key": "BONUS",
+        "value": "WEAPON|DAMAGE,TOHIT|(DurgensHonorLvl>=2)+max(DurgensHonorLvl-DurgensHonorLvlMx,0)|TYPE=Enhancement"
+      },
+      {
+        "key": "SPROP",
+        "value": "Ignores up to four points of AC|PREVARGTEQ:DurgensHonorLvl,1"
+      },
+      {
+        "key": "SPROP",
+        "value": "Ignores up to 10 points of hardness when striking an object|PREVARGTEQ:DurgensHonorLvl,4"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/fantasy_flight_games/midnight_campaign/campaign_setting/midnight_equip_magic_items.lst",
+    "sha256": "2b495de8ba044a189f1646a444967ea52d5d7117923e827b2f82b66251dcc567",
+    "line": 51,
+    "record_key": "Codex-Named Unit (equipment_35e_midnight35_midnight_equip_magic_items_lst_51)"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "PI-REDACTED",
+  "pi_field": "name,raw_tokens",
+  "pi_marker": "redacted",
+  "codex_generated_name": true,
+  "rename": {
+    "reason": "name_pi_blocked",
+    "coordinate": "35e_midnight35:midnight_equip_magic_items.lst:51"
+  }
+}

@@ -1,0 +1,32 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "data": {
+    "key": "Inflict Moderate Wounds",
+    "name": "Inflict Moderate Wounds",
+    "description": null,
+    "mod_of": {
+      "kind": "spell",
+      "key": "Inflict Moderate Wounds",
+      "category": null
+    },
+    "raw_tokens": [
+      {
+        "key": "DOMAINS",
+        "value": "Disease,Pain=2"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/alderac_entertainment_group/evil/evil_spells.lst",
+    "sha256": "7631b556f51ea22cd1bf7c4c2a3ca3cc40fb85a76ed403e90d9e421ee1a35c25",
+    "line": 79,
+    "record_key": "Inflict Moderate Wounds.MOD"
+  },
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

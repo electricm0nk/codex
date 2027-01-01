@@ -1,0 +1,48 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:30:33Z",
+  "data": {
+    "key": "Weapon Group (Picks and Hammers)",
+    "name": "Weapon Group (Picks and Hammers)",
+    "description": "[Not Implemented] You understand how to use picks and hammers.",
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "FEAT"
+      },
+      {
+        "key": "TYPE",
+        "value": "Weapon Group"
+      },
+      {
+        "key": "DESC",
+        "value": "[Not Implemented] You understand how to use picks and hammers."
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.97"
+      },
+      {
+        "key": "BENEFIT",
+        "value": "You make attack rolls with the following weapons normally: light pick, heavy pick, light hammer, warhammer, scythe, and maul (two handed use). Normal: When using a weapon with which you are not proficient, you take a -4 penalty on attack rolls. Special: If you use the Arms and Equipment Guide, this weapon group also includes the lucerne hammer."
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/wizards_of_the_coast/unearthed_arcana/ua_feats.lst",
+    "sha256": "a603b20ecd9b1ce419b2face7d8632614347c904d30818fefb2acb25cbc37aba",
+    "line": 55,
+    "record_key": "Weapon Group (Picks and Hammers)"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

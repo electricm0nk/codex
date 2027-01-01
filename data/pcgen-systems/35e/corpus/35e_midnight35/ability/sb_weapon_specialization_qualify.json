@@ -1,0 +1,60 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-26T22:38:44Z",
+  "data": {
+    "key": "SB Weapon Specialization Qualify",
+    "name": "SB Weapon Specialization Qualify",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "SORTKEY",
+        "value": "HeroicPath_Steelblooded"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Internal.HeroicPathAbilities.SteelbloodedQualifies"
+      },
+      {
+        "key": "VISIBLE",
+        "value": "NO"
+      },
+      {
+        "key": "DEFINE",
+        "value": "WeapSpecQualify|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "SBWeaponSpecQualifyLVL|0"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|WeapSpecQualify|1|PREVARGTEQ:SBWeaponSpecQualifyLVL,4"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "71"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/fantasy_flight_games/midnight_campaign/campaign_setting/midnight_abilities_heroic_path.lst",
+    "sha256": "328194ada675d2e3487a8e04aa536e4f149b6af0d3a6310e05e63cc064a606bd",
+    "line": 553,
+    "record_key": "SB Weapon Specialization Qualify"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

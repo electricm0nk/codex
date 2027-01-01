@@ -1,0 +1,13 @@
+# System lane modern: books for a private repo (operator ruling R4, 2026-12-25)
+# Made by `python3 scripts/system_lane_status.py modern`; never edited by hand. Rows: 10.
+id	pcgen_path	where	hold
+modern_blood_and_secrets	modern/rpg_objects/modern_system/blood_and_secrets/blood_and_secrets.pcc	modern/rpg_objects/modern_system/blood_and_secrets/blood_and_secrets.pcc:25 (permission or policy sentence)	own
+modern_bnc	modern/rpg_objects/blood_and_circuits/blood_and_circuits/bnc.pcc	modern/rpg_objects/modern_system/blood_and_secrets/blood_and_secrets.pcc:25 (permission or policy sentence)	need modern_blood_and_secrets
+modern_bng_ivs	modern/rpg_objects/blood_and_guts/inside_vossburg_supermax/bng_ivs.pcc	modern/rpg_objects/modern_system/blood_and_secrets/blood_and_secrets.pcc:25 (permission or policy sentence)	need modern_blood_and_secrets
+modern_bng_soldiers	modern/rpg_objects/blood_and_guts/soldiers/bng_soldiers.pcc	modern/rpg_objects/modern_system/blood_and_secrets/blood_and_secrets.pcc:25 (permission or policy sentence)	need modern_blood_and_secrets
+modern_dark_inheritance	modern/mythic_dream_studios/dark_inheritance/modern/dark_inheritance.pcc	modern/mythic_dream_studios/dark_inheritance/modern/dark_inheritance.pcc:18 (ISLICENSED:YES)	own
+modern_ds_oql	modern/blue_devil_games/dawning_star/operation_quick_launch/ds_oql.pcc	modern/blue_devil_games/dawning_star/operation_quick_launch/ds_oql.pcc:24 (ISLICENSED:YES); modern/blue_devil_games/dawning_star/operation_quick_launch/ds_oql.pcc:25 (permission or policy sentence); modern/blue_devil_games/dawning_star/operation_quick_launch/ds_oql.pcc:26 (permission or policy sentence)	own
+modern_moderndispatch006	modern/rpg_objects/modern_dispatch/006_172nd_infantry_brigade/moderndispatch006.pcc	modern/rpg_objects/modern_system/blood_and_secrets/blood_and_secrets.pcc:25 (permission or policy sentence)	need modern_blood_and_secrets
+modern_moderndispatch075	modern/rpg_objects/modern_dispatch/075_[redacted PI f7bb6eff]_dossiers_1/moderndispatch075.pcc	modern/rpg_objects/modern_dispatch/075_[redacted PI f7bb6eff]_dossiers_1/moderndispatch075.pcc:31 (permission or policy sentence); modern/rpg_objects/modern_system/blood_and_secrets/blood_and_secrets.pcc:25 (permission or policy sentence)	own; need modern_blood_and_secrets
+modern_modernmilitary	modern/rpg_objects/blood_and_guts/modern_military/modernmilitary.pcc	modern/rpg_objects/modern_system/blood_and_secrets/blood_and_secrets.pcc:25 (permission or policy sentence)	need modern_blood_and_secrets
+modern_waronterror	modern/rpg_objects/blood_and_guts/war_on_terror/waronterror.pcc	modern/rpg_objects/modern_system/blood_and_secrets/blood_and_secrets.pcc:25 (permission or policy sentence)	need modern_blood_and_secrets

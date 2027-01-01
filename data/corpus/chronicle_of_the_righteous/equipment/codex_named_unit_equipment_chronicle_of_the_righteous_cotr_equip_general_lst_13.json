@@ -1,0 +1,32 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-23T10:32:24Z",
+  "data": {
+    "key": "Codex-Named Unit (equipment_chronicle_of_the_righteous_cotr_equip_general_lst_13)",
+    "category": "General",
+    "name": "Codex-Named Unit (equipment_chronicle_of_the_righteous_cotr_equip_general_lst_13)",
+    "cost_gp": 0.0,
+    "weight_lbs": 12.0,
+    "description": null
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/campaign_setting/chronicle_of_the_righteous/cotr_equip_general.lst",
+    "sha256": "5617359244d4cd95c6b4a9d46e8c18a4a5a569dd8d0ccf793170bda0f73181ac",
+    "line": 13,
+    "record_key": "Codex-Named Unit (equipment_chronicle_of_the_righteous_cotr_equip_general_lst_13)"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:literal_magnitudes_only"
+  ],
+  "license": "PI-REDACTED",
+  "pi_field": "name",
+  "pi_marker": "redacted",
+  "codex_generated_name": true,
+  "rename": {
+    "reason": "name_pi_blocked",
+    "coordinate": "chronicle_of_the_righteous:cotr_equip_general.lst:13"
+  }
+}

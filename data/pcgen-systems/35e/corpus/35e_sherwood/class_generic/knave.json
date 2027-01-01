@@ -1,0 +1,158 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:21:25Z",
+  "data": {
+    "key": "Knave",
+    "name": "Knave",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "HD",
+        "value": "6"
+      },
+      {
+        "key": "TYPE",
+        "value": "PC.Base"
+      },
+      {
+        "key": "MAXLEVEL",
+        "value": "10"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.4"
+      },
+      {
+        "key": "BONUS",
+        "value": "COMBAT|BASEAB|classlevel(\"APPLIEDAS=NONEPIC\")*3/4|TYPE=Base.REPLACE|PREVAREQ:UseFractionalBAB,0"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|BASE.Reflex|classlevel(\"APPLIEDAS=NONEPIC\")/2+2"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|BASE.Fortitude,BASE.Will|classlevel(\"APPLIEDAS=NONEPIC\")/3"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|ClassBABModerate|classlevel(\"APPLIEDAS=NONEPIC\")|PREVAREQ:UseFractionalBAB,1"
+      },
+      {
+        "key": "FACT",
+        "value": "Abb|Kna"
+      }
+    ],
+    "class_lines": [
+      {
+        "line": 24,
+        "head": "CLASS:Knave",
+        "raw_tokens": [
+          {
+            "key": "STARTSKILLPTS",
+            "value": "7"
+          },
+          {
+            "key": "CSKILL",
+            "value": "Appraise|Balance|Bluff|Climb|TYPE=Craft|Disguise|Escape Artist|Forgery|Gather Information|Hide|Intimidate|Jump|Knowledge (geography)|Knowledge (local)|Listen|Move Silently|TYPE=Perform|TYPE=Profession|Ride|Search|Sense Motive|Sleight of Hand|Spot|Swim|Tumble|Use Magic Device|Use Rope"
+          }
+        ]
+      },
+      {
+        "line": 25,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "TEMPLATE",
+            "value": "Core Class"
+          }
+        ]
+      },
+      {
+        "line": 27,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|All Automatic Proficiencies"
+          },
+          {
+            "key": "ABILITY",
+            "value": "FEAT|AUTOMATIC|Simple Weapon Proficiency"
+          },
+          {
+            "key": "AUTO",
+            "value": "WEAPONPROF|Flail|Shortbow"
+          }
+        ]
+      },
+      {
+        "line": 28,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "FEAT|AUTOMATIC|Armor Proficiency (Light)|Shield Proficiency"
+          }
+        ]
+      },
+      {
+        "line": 30,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "VAR|SwashbucklerBonusPoints|(CL+1)/2"
+          },
+          {
+            "key": "BONUS",
+            "value": "VAR|KnaveDefense|(((CL+4)*3)/8)+1"
+          },
+          {
+            "key": "BONUS",
+            "value": "VAR|SwashbucklingPointTotal|1"
+          },
+          {
+            "key": "ABILITY",
+            "value": "Internal|AUTOMATIC|KnaveDefense"
+          },
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Swashbuckling Points"
+          },
+          {
+            "key": "TEMPLATE",
+            "value": "Core Class"
+          }
+        ]
+      },
+      {
+        "line": 31,
+        "head": "2",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "ABILITYPOOL|Knave Ability|CL/2"
+          }
+        ]
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/battlefield_press/sherwood/sherwood_class.lst",
+    "sha256": "bfd383a53cb4f5208bd3697219c23c0be0cb8aaa78e24dd4960e5a739213bbd1",
+    "line": 22,
+    "record_key": "Knave"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

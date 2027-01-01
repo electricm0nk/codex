@@ -1,0 +1,222 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:43:29Z",
+  "data": {
+    "key": "Prismatic Dragon",
+    "name": "Prismatic Dragon",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "HD",
+        "value": "12"
+      },
+      {
+        "key": "TYPE",
+        "value": "Monster"
+      },
+      {
+        "key": "MAXLEVEL",
+        "value": "NOLIMIT"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "EpicMonsters(A-E)"
+      },
+      {
+        "key": "BONUS",
+        "value": "COMBAT|BASEAB|classlevel()|TYPE=Base.REPLACE"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|BASE.Fortitude,BASE.Reflex,BASE.Will|classlevel()/2+2"
+      },
+      {
+        "key": "FACT",
+        "value": "ClassType|Monster"
+      }
+    ],
+    "class_lines": [
+      {
+        "line": 27,
+        "head": "CLASS:Prismatic Dragon",
+        "raw_tokens": [
+          {
+            "key": "PRERACE",
+            "value": "1,Dragon (Prismatic%"
+          }
+        ]
+      },
+      {
+        "line": 29,
+        "head": "CLASS:Prismatic Dragon",
+        "raw_tokens": [
+          {
+            "key": "STARTSKILLPTS",
+            "value": "6"
+          },
+          {
+            "key": "MODTOSKILLS",
+            "value": "YES"
+          }
+        ]
+      },
+      {
+        "line": 30,
+        "head": "22",
+        "raw_tokens": [
+          {
+            "key": "ADD",
+            "value": "SPELLCASTER|Sorcerer"
+          }
+        ]
+      },
+      {
+        "line": 31,
+        "head": "23",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "PCLEVEL|Sorcerer|4"
+          }
+        ]
+      },
+      {
+        "line": 32,
+        "head": "28",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "PCLEVEL|Sorcerer|3"
+          }
+        ]
+      },
+      {
+        "line": 33,
+        "head": "33",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "PCLEVEL|Sorcerer|3"
+          }
+        ]
+      },
+      {
+        "line": 34,
+        "head": "38",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "PCLEVEL|Sorcerer|2"
+          }
+        ]
+      },
+      {
+        "line": 35,
+        "head": "43",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "PCLEVEL|Sorcerer|4"
+          }
+        ]
+      },
+      {
+        "line": 36,
+        "head": "48",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "PCLEVEL|Sorcerer|3"
+          }
+        ]
+      },
+      {
+        "line": 37,
+        "head": "53",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "PCLEVEL|Sorcerer|3"
+          }
+        ]
+      },
+      {
+        "line": 38,
+        "head": "58",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "PCLEVEL|Sorcerer|3"
+          }
+        ]
+      },
+      {
+        "line": 39,
+        "head": "63",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "PCLEVEL|Sorcerer|3"
+          }
+        ]
+      },
+      {
+        "line": 40,
+        "head": "68",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "PCLEVEL|Sorcerer|3"
+          }
+        ]
+      },
+      {
+        "line": 41,
+        "head": "73",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "PCLEVEL|Sorcerer|3"
+          }
+        ]
+      },
+      {
+        "line": 42,
+        "head": "78",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "PCLEVEL|Sorcerer|3"
+          }
+        ]
+      },
+      {
+        "line": 44,
+        "head": "53:REPEATLEVEL:5",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "ABILITYPOOL|Improved Spell Capacity|1"
+          }
+        ]
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/wizards_of_the_coast/rsrd/epic/rsrd_classes_monsters_dragons_epic.lst",
+    "sha256": "5340ec641f165fb0b9352922c43fade54579f94a59946d096d8029a3d057d66f",
+    "line": 25,
+    "record_key": "Prismatic Dragon"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

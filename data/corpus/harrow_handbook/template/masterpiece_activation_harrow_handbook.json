@@ -1,0 +1,39 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-23T09:42:50Z",
+  "data": {
+    "key": "Masterpiece Activation Harrow Handbook",
+    "name": "Masterpiece Activation Harrow Handbook",
+    "raw_tokens": [
+      {
+        "key": "VISIBLE",
+        "value": "NO"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Masterpiece ~ Illusion's Decree|PREMULT:1,[PRESPELL:1,Masterpiece (Illusion's Decree)],[PREABILITY:1,CATEGORY=FEAT,Masterpiece (Illusion's Decree)]"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Masterpiece ~ Tales of Twisting Steel|PREMULT:1,[PRESPELL:1,Masterpiece (Tales of Twisting Steel)],[PREABILITY:1,CATEGORY=FEAT,Masterpiece (Tales of Twisting Steel)]"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/harrow_handbook/hh_templates.lst",
+    "sha256": "e0c143cf4f95f260e30bf6bdc3b9eef8269105e9047e3aca64032f78f9575749",
+    "line": 3,
+    "record_key": "Masterpiece Activation Harrow Handbook"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

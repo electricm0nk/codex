@@ -5,7 +5,7 @@
     "cost_gp": 1125.0,
     "description": "Sends vision dealing 1d10 damage, fatigue.",
     "key": "Scroll of Nightmare (Arcane)",
-    "name": "Scroll",
+    "name": "Scroll of Nightmare (Arcane)",
     "raw_bonus_chains": [],
     "raw_tokens": [
       {

@@ -1,0 +1,72 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:22:14Z",
+  "data": {
+    "key": "Power Words ~ Improved",
+    "name": "Power Words / Improved",
+    "description": "(+6 CP) increases the total spell levels which can be stored to (Con score/2).",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Power Words ~ Improved"
+      },
+      {
+        "key": "SORTKEY",
+        "value": "Power Words_1b"
+      },
+      {
+        "key": "OUTPUTNAME",
+        "value": "Power Words / Improved"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "General.EclipseAbilityOutput.Abilities.Corruptable"
+      },
+      {
+        "key": "PREABILITY",
+        "value": "1,CATEGORY=Special Ability,Power Words"
+      },
+      {
+        "key": "DESC",
+        "value": "(+6 CP) increases the total spell levels which can be stored to (Con score/2)."
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|PowerWordsSpellLevels|CONSCORE/2|PREVAREQ:PowerWordTier,1"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|PowerWordTier|1"
+      },
+      {
+        "key": "COST",
+        "value": "6"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.39"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/distant_horizons_games/eclipse_d20_classless/eclipse_abilities.lst",
+    "sha256": "21e88645f8d6f1ba5d17efb01ba03ddfb8704cd56abbc8052133373690a6652c",
+    "line": 633,
+    "record_key": "Power Words ~ Improved"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

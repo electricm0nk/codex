@@ -1,0 +1,52 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:53:37Z",
+  "data": {
+    "key": "Tail Walking",
+    "name": "Tail Walking",
+    "description": "You have learned to use your tail while out of water somewhat more gracefully than most of your kind",
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "FEAT"
+      },
+      {
+        "key": "TYPE",
+        "value": "General"
+      },
+      {
+        "key": "PRERACE",
+        "value": "1,Merfolk,Half-Merrow"
+      },
+      {
+        "key": "DESC",
+        "value": "You have learned to use your tail while out of water somewhat more gracefully than most of your kind"
+      },
+      {
+        "key": "BONUS",
+        "value": "MOVEADD|TYPE=Walk|5"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.23"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/fantasy_flight_games/legends_and_lairs/seafarers_handbook/seafarers_feats.lst",
+    "sha256": "d6fcd41bef82c1cb686935c57ccb7d5245b52d35bc7ad36251f03d6d6df474e6",
+    "line": 35,
+    "record_key": "Tail Walking"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

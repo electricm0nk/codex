@@ -1,0 +1,80 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:42:42Z",
+  "data": {
+    "key": "INT_ITEM_CHA_10",
+    "name": "Int. Item Ability Cha 10",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "INT_ITEM_CHA_10"
+      },
+      {
+        "key": "NAMEOPT",
+        "value": "NOTHING"
+      },
+      {
+        "key": "TYPE",
+        "value": "IntItem"
+      },
+      {
+        "key": "COST",
+        "value": "0"
+      },
+      {
+        "key": "VISIBLE",
+        "value": "QUALIFY"
+      },
+      {
+        "key": "ITYPE",
+        "value": "AbilityCha.Cha10"
+      },
+      {
+        "key": "REPLACES",
+        "value": "INT_ITEM_CHA_12,INT_ITEM_CHA_13,INT_ITEM_CHA_14,INT_ITEM_CHA_15,INT_ITEM_CHA_16,INT_ITEM_CHA_17,INT_ITEM_CHA_18,INT_ITEM_CHA_19"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "RSRD MagicItemsVI"
+      },
+      {
+        "key": "PRETYPE",
+        "value": "3,IntItem,Int12,Int13,Int14,Int15,Int16,Int17,Int18,Int19,Wis12,Wis13,Wis14,Wis15,Wis16,Wis17,Wis18,Wis19"
+      },
+      {
+        "key": "!PRETYPE",
+        "value": "2,Wis10,Int10"
+      },
+      {
+        "key": "!PRETYPE",
+        "value": "3,AbilityInt,AbilityCha,AbilityWis"
+      },
+      {
+        "key": "SPROP",
+        "value": "Cha 10"
+      },
+      {
+        "key": "DEFINE",
+        "value": "IntItemPowerMod|0"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/wizards_of_the_coast/rsrd/basics/rsrd_equipmods.lst",
+    "sha256": "edf47287537460ced8cee63e0d2794266fb0644109ed7f56b61d2bc398890474",
+    "line": 752,
+    "record_key": "INT_ITEM_CHA_10"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

@@ -1,0 +1,33 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "data": {
+    "key": "Bard",
+    "name": "Bard",
+    "description": null,
+    "mod_of": {
+      "kind": "class",
+      "key": "Bard",
+      "category": null
+    },
+    "raw_tokens": [
+      {
+        "key": "CSKILL",
+        "value": "TYPE=Perform"
+      }
+    ],
+    "class_lines": []
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/fantasy_flight_games/legends_and_lairs/mythic_races/mythicracesclasses.lst",
+    "sha256": "7b85d17b79357639ace9a6669a9942c746ed5cdf83c8091f3e3287c78fcd8363",
+    "line": 511,
+    "record_key": "CLASS:Bard.MOD"
+  },
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

@@ -57,7 +57,7 @@
       },
       "base_attack_bonus": 1,
       "base_saves": { "fortitude": 2, "reflex": 0, "will": 0 },
-      "baseline_melee_attack_bonus": 5,
+      "baseline_melee_attack_bonus": 4,
       "baseline_armor_class": 17,
       "total_saves": { "fortitude": 4, "reflex": 2, "will": 1 },
       "selected_skill_modifiers": { "climb": 5, "intimidate": 3, "swim": 5 }
@@ -94,7 +94,7 @@
       { "cell_id": "sheet.save.reflex", "source_field": "chassis.total_saves.reflex", "value": { "kind": "Number", "value": 2 } },
       { "cell_id": "sheet.save.will", "source_field": "chassis.total_saves.will", "value": { "kind": "Number", "value": 1 } },
       { "cell_id": "sheet.armor_class", "source_field": "chassis.baseline_armor_class", "value": { "kind": "Number", "value": 17 } },
-      { "cell_id": "sheet.melee_attack_bonus", "source_field": "chassis.baseline_melee_attack_bonus", "value": { "kind": "Number", "value": 5 } },
+      { "cell_id": "sheet.melee_attack_bonus", "source_field": "chassis.baseline_melee_attack_bonus", "value": { "kind": "Number", "value": 4 } },
       { "cell_id": "sheet.skill.climb", "source_field": "skills.totals.skill:climb.total_modifier", "value": { "kind": "Number", "value": 7 } },
       { "cell_id": "sheet.skill.intimidate", "source_field": "skills.totals.skill:intimidate.total_modifier", "value": { "kind": "Number", "value": 3 } },
       { "cell_id": "sheet.skill.swim", "source_field": "skills.totals.skill:swim.total_modifier", "value": { "kind": "Number", "value": 7 } },

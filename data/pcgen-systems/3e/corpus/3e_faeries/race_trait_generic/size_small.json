@@ -1,0 +1,54 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:52:20Z",
+  "data": {
+    "key": "Size (Small)",
+    "name": "Size (Small)",
+    "description": "Racial Trait (Small Size)",
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "FaerieRacialTrait.SpecialQuality"
+      },
+      {
+        "key": "DESC",
+        "value": "Racial Trait (Small Size)"
+      },
+      {
+        "key": "BONUS",
+        "value": "SIZEMOD|NUMBER|-1"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|RacialTraitsECL|0.25"
+      },
+      {
+        "key": "COST",
+        "value": "0.25"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.7"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/dragonwing_games/bastion_press/faeries/faeries_abilities_racial.lst",
+    "sha256": "2b6c0776bfc5f0a80e1998d649c6376d96085106e8e3d12b8a447abac034b876",
+    "line": 46,
+    "record_key": "Size (Small)"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

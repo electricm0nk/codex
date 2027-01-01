@@ -1,0 +1,132 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T06:47:31Z",
+  "data": {
+    "key": "Spiritualist Archetype ~ Seeker of Enlightenment",
+    "name": "Seeker of Enlightenment",
+    "class": "Spiritualist Archetype",
+    "description": "Sometimes a spiritualist is so haunted by a past life's failure to reach enlightenment that the past life is reborn not as a new creature but as a phantom in a spiritualist's consciousness. The spiritualist and phantom work in tandem to reach enlightenment and atone for the past life's failures.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Spiritualist Archetype ~ Seeker of Enlightenment"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Archetype"
+      },
+      {
+        "key": "TYPE",
+        "value": "Archetype.SpiritualistArchetype"
+      },
+      {
+        "key": "PRECLASS",
+        "value": "1,Spiritualist=1"
+      },
+      {
+        "key": "PREMULT",
+        "value": "1,[PREABILITY:1,CATEGORY=Archetype,Spiritualist Archetype ~ Seeker of Enlightenment],[!PREFACT:1,ABILITIES,Spiritualist_Archetype_SharedConsciousness=True,Spiritualist_Archetype_DetectUndead=True,Spiritualist_Archetype_CalmSpirit=True,Spiritualist_Archetype_SeeInvisibility=True,Spiritualist_Archetype_FusedConsciousness=True,Spiritualist_Archetype_CallSpirit=True]"
+      },
+      {
+        "key": "DESC",
+        "value": "Sometimes a spiritualist is so haunted by a past life's failure to reach enlightenment that the past life is reborn not as a new creature but as a phantom in a spiritualist's consciousness. The spiritualist and phantom work in tandem to reach enlightenment and atone for the past life's failures."
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Seeker of Enlightenment ~ Echoes of Expertise|PRECLASS:1,Spiritualist=1"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Seeker of Enlightenment ~ Words of the Past|PRECLASS:1,Spiritualist=5"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Seeker of Enlightenment ~ Karmic Insight|PRECLASS:1,Spiritualist=7"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Seeker of Enlightenment ~ Pinpoint Influence|PRECLASS:1,Spiritualist=9"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Seeker of Enlightenment ~ Echoes of Mastery|PRECLASS:1,Spiritualist=10"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Seeker of Enlightenment ~ Knowledge of the Ancestors|PRECLASS:1,Spiritualist=16"
+      },
+      {
+        "key": "COST",
+        "value": "0"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.22"
+      },
+      {
+        "key": "FACT",
+        "value": "Spiritualist_Archetype_SharedConsciousness|true"
+      },
+      {
+        "key": "FACT",
+        "value": "Spiritualist_Archetype_DetectUndead|true"
+      },
+      {
+        "key": "FACT",
+        "value": "Spiritualist_Archetype_CalmSpirit|true"
+      },
+      {
+        "key": "FACT",
+        "value": "Spiritualist_Archetype_SeeInvisibility|true"
+      },
+      {
+        "key": "FACT",
+        "value": "Spiritualist_Archetype_FusedConsciousness|true"
+      },
+      {
+        "key": "FACT",
+        "value": "Spiritualist_Archetype_CallSpirit|true"
+      },
+      {
+        "key": "FACT",
+        "value": "Spiritualist_CF_SharedConsciousness|true"
+      },
+      {
+        "key": "FACT",
+        "value": "Spiritualist_CF_DetectUndead|true"
+      },
+      {
+        "key": "FACT",
+        "value": "Spiritualist_CF_CalmSpirit|true"
+      },
+      {
+        "key": "FACT",
+        "value": "Spiritualist_CF_SeeInvisibility|true"
+      },
+      {
+        "key": "FACT",
+        "value": "Spiritualist_CF_FusedConsciousness|true"
+      },
+      {
+        "key": "FACT",
+        "value": "Spiritualist_CF_CallSpirit|true"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/disciples_doctrine/support/dd_abilities_class_oa.lst",
+    "sha256": "a3659037d491cd4388465d2cbaf19f7737f2c801a8a6feff3de3330d381eb451",
+    "line": 34,
+    "record_key": "Spiritualist Archetype ~ Seeker of Enlightenment"
+  },
+  "wiring_class": "computed",
+  "wiring_class_signals": [
+    "computed:pre_guard"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

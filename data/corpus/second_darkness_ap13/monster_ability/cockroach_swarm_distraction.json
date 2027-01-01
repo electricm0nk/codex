@@ -1,0 +1,38 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T03:04:51Z",
+  "data": {
+    "codex_generated_name": false,
+    "corpus_key": "Cockroach Swarm Distraction",
+    "delivery": "Extraordinary",
+    "description": "DC %1 Fortitude save or be nauseated for 1 round",
+    "description_variables": [
+      "12+CON"
+    ],
+    "facet": "SpecialAttack",
+    "key": "second_darkness_ap13:monster_ability:cockroach_swarm_distraction",
+    "name": "Cockroach Swarm Distraction",
+    "owners": [
+      "second_darkness_ap13:monster:flesh_eating_cockroach_swarm"
+    ],
+    "rename": null,
+    "source_page": "p.84",
+    "traits": []
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/adventure_path/second_darkness/ap13/ap13_abilities_race.lst",
+    "sha256": "ccb0f846b77b21e4c586a8d5f9b01df3a0fa24aa40cff7b1120021058645d9af",
+    "line": 23,
+    "record_key": "Cockroach Swarm Distraction"
+  },
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "wiring_class": "derived",
+  "wiring_class_signals": [
+    "derived:prose_formula_segment",
+    "display:no_magnitude_token"
+  ]
+}

@@ -1,0 +1,32 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T03:04:07Z",
+  "data": {
+    "key": "Ascetic Form",
+    "category": "Combat",
+    "name": "Ascetic Form",
+    "description": "You have mastered the ability to blend the use of arms with martial arts. You can use the chosen melee weapon with any class ability that can be used with an unarmed strike, such as an unchained monk's style strike ability. In addition, you are treated as a monk with a level equal to your character level for the purpose of determining the number of times per day that you can use feats with uses per day that depend upon your monk level, such as the Stunning Fist or Perfect Strike feats.",
+    "prerequisites": [
+      "PREABILITY:1,CATEGORY=FEAT,Ascetic Style",
+      "PREABILITY:1,CATEGORY=FEAT,Weapon Focus (TYPE=Melee)",
+      "PREMULT:1,[PRETOTALAB:5],[PRECLASS:1,Monk=5]",
+      "PRETEXT:Prerequisites: Ascetic Style; Weapon Focus with the chosen melee weapon; base attack bonus +5 or monk level 5th."
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/weapon_masters_handbook/wmh_feats.lst",
+    "sha256": "09993336f753ecfa0092c4f4595d6959af673c5939f1f0dbc5679b16083189ce",
+    "line": 43,
+    "record_key": "Ascetic Form"
+  },
+  "wiring_class": "ambiguous",
+  "wiring_class_signals": [
+    "ambiguous:prose_scaling_phrase",
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

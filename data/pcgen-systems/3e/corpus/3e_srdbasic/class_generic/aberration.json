@@ -1,0 +1,114 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:57:12Z",
+  "data": {
+    "key": "Aberration",
+    "name": "Aberration",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "HD",
+        "value": "8"
+      },
+      {
+        "key": "TYPE",
+        "value": "Monster"
+      },
+      {
+        "key": "MAXLEVEL",
+        "value": "NOLIMIT"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "srdcreatureoverview"
+      },
+      {
+        "key": "LEVELSPERFEAT",
+        "value": "4"
+      },
+      {
+        "key": "BONUS",
+        "value": "COMBAT|BASEAB|classlevel()*3/4|TYPE=Base.REPLACE"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|BASE.Fortitude,BASE.Reflex|classlevel()/3"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|BASE.Will|classlevel()/2+2"
+      },
+      {
+        "key": "FACT",
+        "value": "ClassType|Monster"
+      }
+    ],
+    "class_lines": [
+      {
+        "line": 16,
+        "head": "CLASS:Aberration",
+        "raw_tokens": [
+          {
+            "key": "PRERACETYPE",
+            "value": "Aberration"
+          }
+        ]
+      },
+      {
+        "line": 18,
+        "head": "CLASS:Aberration",
+        "raw_tokens": [
+          {
+            "key": "STARTSKILLPTS",
+            "value": "2"
+          },
+          {
+            "key": "MODTOSKILLS",
+            "value": "NO"
+          },
+          {
+            "key": "MONSKILL",
+            "value": "2*INTSCORE"
+          },
+          {
+            "key": "MONNONSKILLHD",
+            "value": "1|PRESIZELTEQ:M"
+          },
+          {
+            "key": "MONNONSKILLHD",
+            "value": "2|PRESIZEEQ:L"
+          },
+          {
+            "key": "MONNONSKILLHD",
+            "value": "4|PRESIZEEQ:H"
+          },
+          {
+            "key": "MONNONSKILLHD",
+            "value": "16|PRESIZEEQ:G"
+          },
+          {
+            "key": "MONNONSKILLHD",
+            "value": "32|PRESIZEEQ:C"
+          }
+        ]
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/wizards_of_the_coast/srd/basics/srd_classes_creature_types.lst",
+    "sha256": "e59a51980baa2aa09f2176dd504053fc62c7e921c30cedc9a734df1761288063",
+    "line": 14,
+    "record_key": "Aberration"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

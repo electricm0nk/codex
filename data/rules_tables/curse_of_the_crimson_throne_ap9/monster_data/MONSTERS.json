@@ -1,0 +1,78 @@
+{
+  "format": "codex.rules_tables/1",
+  "table": "curse_of_the_crimson_throne_ap9/monster_data/MONSTERS",
+  "licence": {
+    "license": "OGL",
+    "book": "curse_of_the_crimson_throne_ap9",
+    "screen": "pi_screening::classify_field",
+    "pi_hits": [],
+    "redacted": []
+  },
+  "rows": [
+    {
+      "key": "Sikari Macaque Swarm",
+      "name": "Sikari Macaque Swarm",
+      "size": "T",
+      "speeds": [
+        {
+          "mode": "Walk",
+          "feet": 30
+        },
+        {
+          "mode": "Climb",
+          "feet": 30
+        }
+      ],
+      "race_type": "Animal",
+      "race_subtype": null,
+      "challenge_rating": "5",
+      "monster_class": "Animal:10",
+      "source_page": "p.88",
+      "natural_attacks": [
+        {
+          "name": "Swarm",
+          "damage_dice": "2d6"
+        }
+      ],
+      "stat_adjustments": [
+        {
+          "ability": "STR",
+          "amount": -6
+        },
+        {
+          "ability": "DEX",
+          "amount": 10
+        },
+        {
+          "ability": "CON",
+          "amount": 4
+        },
+        {
+          "ability": "INT",
+          "amount": -8
+        },
+        {
+          "ability": "WIS",
+          "amount": 6
+        },
+        {
+          "ability": "CHA",
+          "amount": -6
+        }
+      ],
+      "has_spell_like_abilities": false,
+      "sla_cl_token": null,
+      "spell_like_abilities": [],
+      "ability_keys": [
+        "Diseased",
+        "Sikari Rage"
+      ],
+      "external_ability_refs": [
+        "Distraction",
+        "Scent"
+      ],
+      "source_file": "ap9_races",
+      "source_line": 12
+    }
+  ]
+}

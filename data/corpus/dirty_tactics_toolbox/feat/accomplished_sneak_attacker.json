@@ -1,0 +1,32 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-23T19:29:33Z",
+  "data": {
+    "key": "Accomplished Sneak Attacker",
+    "category": "General",
+    "name": "Accomplished Sneak Attacker",
+    "description": "Your strikes against a foe's vital spots are extra deadly. Your sneak attack damage increases by 1d6. Your number of sneak attack dice cannot exceed .",
+    "prerequisites": [
+      "PREABILITY:1,CATEGORY=Special Ability,TYPE.Sneak Attack",
+      "PRETEXT:Sneak attack class feature."
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/dirty_tactics_toolbox/dtt_feats.lst",
+    "sha256": "c4d300c257737d06ce1ca1a668c5404b4bb7db4e6a804cabc1139b8a83d18b23",
+    "line": 12,
+    "record_key": "Accomplished Sneak Attacker"
+  },
+  "wiring_class": "computed",
+  "wiring_class_signals": [
+    "computed:pre_guard",
+    "derived:bonus",
+    "derived:prose_expr",
+    "derived:prose_formula_segment"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

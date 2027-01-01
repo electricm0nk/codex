@@ -1,0 +1,85 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-16T00:51:41Z",
+  "data": {
+    "key": "Expanded Versatility ~ Comedy",
+    "name": "Expanded Versatility (Comedy)",
+    "class": "Expanded Versatility",
+    "description": "The bard chooses one Perform skill that he has already selected with versatile performance. He adds one of the following skills to the list of skills that are associated with the chosen Perform skill for the purpose of the versatile performance ability: Bluff, Diplomacy, Disguise, Escape Artist, Handle Animal, Intimidate, Sense Motive, or Use Magic Device. This option can be selected multiple times, but no skill can be associated with the same Perform skill more than once.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Expanded Versatility ~ Comedy"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "BardClassFeatures.SpecialQuality.Extraordinary.VersatilePerformance.SkaldVersatilePerformance"
+      },
+      {
+        "key": "PREABILITY",
+        "value": "1,CATEGORY=Special Ability,Versatile Performance ~ Comedy,Skald Versatile Performance ~ Comedy"
+      },
+      {
+        "key": "PRECLASS",
+        "value": "1,Bard=6,Skald=6"
+      },
+      {
+        "key": "!PREFACT",
+        "value": "1,ABILITIES,Bard_CF_VersatilePerformance=True,Skald_CF_VersatilePerformance=True"
+      },
+      {
+        "key": "DESC",
+        "value": "The bard chooses one Perform skill that he has already selected with versatile performance. He adds one of the following skills to the list of skills that are associated with the chosen Perform skill for the purpose of the versatile performance ability: Bluff, Diplomacy, Disguise, Escape Artist, Handle Animal, Intimidate, Sense Motive, or Use Magic Device. This option can be selected multiple times, but no skill can be associated with the same Perform skill more than once."
+      },
+      {
+        "key": "STACK",
+        "value": "YES"
+      },
+      {
+        "key": "MULT",
+        "value": "YES"
+      },
+      {
+        "key": "CHOOSE",
+        "value": "NOCHOICE"
+      },
+      {
+        "key": "BONUS",
+        "value": "ABILITYPOOL|Expanded Versatility Comedy Skills|1"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.12"
+      },
+      {
+        "key": "TYPE",
+        "value": "PFSLegal"
+      },
+      {
+        "key": "PRETYPE",
+        "value": "1,PFSLegal"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/blood_of_the_beast/botb_abilities_class.lst",
+    "sha256": "d2d24209b4a19a9f3fa7171cd3f015de0fe07c16a9dfeb9ebfa9a54b44707cc6",
+    "line": 14,
+    "record_key": "Expanded Versatility ~ Comedy"
+  },
+  "wiring_class": "computed",
+  "wiring_class_signals": [
+    "computed:choice",
+    "computed:pre_guard"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

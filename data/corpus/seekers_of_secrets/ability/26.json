@@ -1,0 +1,61 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-23T09:33:02Z",
+  "data": {
+    "key": "Slotted Ioun Stone Resonant Power ~ 26",
+    "name": "26",
+    "description": "Stone holds the knowledge of a single rogue talent; if the bearer is a rogue, he gains the benefit of this talent as if he had selected it.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Slotted Ioun Stone Resonant Power ~ 26"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Slotted Ioun Stone Resonant Power.SpecialQuality.Dynamic"
+      },
+      {
+        "key": "DESC",
+        "value": "Stone holds the knowledge of a single rogue talent; if the bearer is a rogue, he gains the benefit of this talent as if he had selected it."
+      },
+      {
+        "key": "STACK",
+        "value": "YES"
+      },
+      {
+        "key": "MULT",
+        "value": "YES"
+      },
+      {
+        "key": "CHOOSE",
+        "value": "NOCHOICE"
+      },
+      {
+        "key": "BONUS",
+        "value": "ABILITYPOOL|Ioun Stone Rogue Talent|1|PRECLASS:1,Rogue=1"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/campaign_setting/seekers_of_secrets/sos_abilities.lst",
+    "sha256": "21338f2b486b931ebd0dedb895a673792152feac04ccf000a6d5ed3d9e4178d1",
+    "line": 340,
+    "record_key": "Slotted Ioun Stone Resonant Power ~ 26"
+  },
+  "wiring_class": "computed",
+  "wiring_class_signals": [
+    "computed:choice",
+    "computed:pre_guard"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

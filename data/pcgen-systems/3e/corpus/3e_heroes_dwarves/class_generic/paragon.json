@@ -1,0 +1,224 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:51:55Z",
+  "data": {
+    "key": "Paragon",
+    "name": "Paragon",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "HD",
+        "value": "10"
+      },
+      {
+        "key": "TYPE",
+        "value": "PC.Prestige"
+      },
+      {
+        "key": "MAXLEVEL",
+        "value": "10"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.42"
+      },
+      {
+        "key": "BONUS",
+        "value": "COMBAT|BASEAB|classlevel(\"APPLIEDAS=NONEPIC\")|TYPE=Base.REPLACE"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|BASE.Fortitude|classlevel(\"APPLIEDAS=NONEPIC\")/2+2"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|BASE.Reflex,BASE.Will|classlevel(\"APPLIEDAS=NONEPIC\")/3"
+      },
+      {
+        "key": "FACT",
+        "value": "Abb|Parag"
+      }
+    ],
+    "class_lines": [
+      {
+        "line": 129,
+        "head": "CLASS:Paragon",
+        "raw_tokens": [
+          {
+            "key": "PREABILITY",
+            "value": "2,CATEGORY=FEAT,Sunder,Weapon Specialization"
+          },
+          {
+            "key": "PRESA",
+            "value": "1,Lay on Hands (Su)"
+          },
+          {
+            "key": "PRESKILL",
+            "value": "2,Craft (Armorsmithing)=8,Knowledge (Dwarves)=6"
+          },
+          {
+            "key": "PRETEXT",
+            "value": "Weapon Specialization must be deities favored weapon"
+          },
+          {
+            "key": "PRETOTALAB",
+            "value": "5"
+          }
+        ]
+      },
+      {
+        "line": 131,
+        "head": "CLASS:Paragon",
+        "raw_tokens": [
+          {
+            "key": "STARTSKILLPTS",
+            "value": "2"
+          },
+          {
+            "key": "CSKILL",
+            "value": "Concentration|TYPE=Craft|Diplomacy|Heal|Knowledge (Arcana)|Knowledge (Religion)"
+          }
+        ]
+      },
+      {
+        "line": 132,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "VAR|SmiteEvil|1"
+          },
+          {
+            "key": "BONUS",
+            "value": "VAR|LayOnHands|max(CHA,0)*CL"
+          },
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Lay on Hands"
+          },
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Smite Evil"
+          }
+        ]
+      },
+      {
+        "line": 133,
+        "head": "2",
+        "raw_tokens": [
+          {
+            "key": "ADD",
+            "value": "SPELLCASTER|Divine"
+          },
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Forge Mastery"
+          }
+        ]
+      },
+      {
+        "line": 134,
+        "head": "3",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "VAR|AncestralWeaponLvl|1"
+          },
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Ancestral Weapon"
+          }
+        ]
+      },
+      {
+        "line": 135,
+        "head": "4",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "VAR|SmiteEvil|1"
+          },
+          {
+            "key": "ADD",
+            "value": "SPELLCASTER|Divine"
+          }
+        ]
+      },
+      {
+        "line": 136,
+        "head": "6",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "VAR|AncestralWeaponLvl|1"
+          },
+          {
+            "key": "ADD",
+            "value": "SPELLCASTER|Divine"
+          }
+        ]
+      },
+      {
+        "line": 137,
+        "head": "7",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "VAR|SmiteEvil|1"
+          }
+        ]
+      },
+      {
+        "line": 138,
+        "head": "8",
+        "raw_tokens": [
+          {
+            "key": "ADD",
+            "value": "SPELLCASTER|Divine"
+          }
+        ]
+      },
+      {
+        "line": 139,
+        "head": "9",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "VAR|AncestralWeaponLvl|1"
+          }
+        ]
+      },
+      {
+        "line": 140,
+        "head": "10",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "VAR|SmiteEvil|1"
+          },
+          {
+            "key": "ADD",
+            "value": "SPELLCASTER|Divine"
+          }
+        ]
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/badaxe_games/heroes_of_high_favor/dwarves/heroes_dwarves_classes.lst",
+    "sha256": "3681ac4a99a1eec125d8060e0149afce21d4ccb7d62674cc8d14d4c24f02345c",
+    "line": 127,
+    "record_key": "Paragon"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

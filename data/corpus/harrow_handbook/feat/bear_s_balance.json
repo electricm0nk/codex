@@ -1,0 +1,29 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T03:04:07Z",
+  "data": {
+    "key": "Bear's Balance",
+    "category": "Combat",
+    "name": "Bear's Balance",
+    "description": "Your anger is always available below the surfce, but can be careflly directed. Those who would frce you to lose control encounter an unpleasant surprise. You gain a +2 bonus on Intimidate checks when not raging. When you fail a saving throw against a fear effect, you can choose to enter your rage rather than succumb to fear. You can not voluntarily end your rage until the fear effect expires or is ended in some other way (such as due to the death of the fear-inducing creature) or you exhaust your rounds of rage for the day. This feat has no effect if you are already raging when exposed to a fear effect.",
+    "prerequisites": [
+      "PREABILITY:1,CATEGORY=FEAT,Iron Will",
+      "PREABILITY:1,CATEGORY=Special Ability,TYPE.Rage"
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/harrow_handbook/hh_feats.lst",
+    "sha256": "da55454ebfd59e3998bb4713064b52b26dc080aab9d73754daaca36ac30268d6",
+    "line": 8,
+    "record_key": "Bear's Balance"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

@@ -53,7 +53,24 @@ def neutral_coordinate_id(kind: str, book: str, source_file: str, source_line: i
     same `(book, source_file, source_line)` citation, which `v06_work_inventory`'s
     own enumeration already treats as the same object."""
     basename = os.path.basename(source_file)
-    return f"{_slug(kind)}_{_slug(book)}_{_slug(basename)}_{int(source_line)}"
+    return _without_terms(f"{_slug(kind)}_{_slug(book)}_{_slug(basename)}_{int(source_line)}")
+
+
+def _without_terms(coord_id: str) -> str:
+    """`coord_id` with each blacklisted term in it replaced by `pi`: a book id can hold one
+    (`<x>_of_<term>`). A term of 6 or more letters is replaced wherever it stands, a shorter one only
+    as a whole `_`-bounded word, the two ways the blacklist screen finds a term. Mirrors
+    `src/rules_core/codex_neutral_name.rs::without_terms`."""
+    import pi_scrub  # the term list; found the way this module is (scripts/ on sys.path)
+
+    out = f"_{coord_id}_"
+    for term in sorted({_slug(t) for t in pi_scrub.PI_BLACKLIST_TERMS}, key=lambda t: (-len(t), t)):
+        if len(term.replace("_", "")) >= 6:
+            out = out.replace(term, "pi")
+        else:
+            while f"_{term}_" in out:
+                out = out.replace(f"_{term}_", "_pi_")
+    return out[1:-1]
 
 
 def neutral_name(kind: str, book: str, source_file: str, source_line: int) -> str:

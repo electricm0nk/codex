@@ -1,0 +1,461 @@
+{
+  "format": "codex.rules_tables/1",
+  "table": "equipment_gap_tables/ADVANCED_CLASS_ORIGINS_GAP_ROWS",
+  "licence": {
+    "license": "OGL",
+    "book": "equipment_gap_tables",
+    "screen": "pi_screening::classify_field",
+    "pi_hits": [],
+    "redacted": []
+  },
+  "rows": [
+    {
+      "book": "ACO",
+      "key": "Codex-Named Unit (equipment_advanced_class_origins_aco_equip_arms_armor_lst_10)",
+      "name": "Codex-Named Unit (equipment_advanced_class_origins_aco_equip_arms_armor_lst_10)",
+      "category": "ArmsArmor",
+      "cost_gp": 2.0,
+      "weight_lbs": 1.0,
+      "description": null,
+      "name_pi_citation": [
+        "aco_equip_arms_armor",
+        10
+      ]
+    },
+    {
+      "book": "ACO",
+      "key": "Signifer's Fist",
+      "name": "Signifer's Fist",
+      "category": "ArmsArmor",
+      "cost_gp": 5.0,
+      "weight_lbs": 4.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "ACO",
+      "key": "Beast Wrestler's Gauntlets (Aberrations)",
+      "name": "Beast Wrestler's Gauntlets (Aberrations)",
+      "category": "MagicItems",
+      "cost_gp": 7500.0,
+      "weight_lbs": 1.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "ACO",
+      "key": "Beast Wrestler's Gauntlets (Animals)",
+      "name": "Beast Wrestler's Gauntlets (Animals)",
+      "category": "MagicItems",
+      "cost_gp": 7500.0,
+      "weight_lbs": 1.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "ACO",
+      "key": "Beast Wrestler's Gauntlets (Constructs)",
+      "name": "Beast Wrestler's Gauntlets (Constructs)",
+      "category": "MagicItems",
+      "cost_gp": 7500.0,
+      "weight_lbs": 1.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "ACO",
+      "key": "Beast Wrestler's Gauntlets (Dragons)",
+      "name": "Beast Wrestler's Gauntlets (Dragons)",
+      "category": "MagicItems",
+      "cost_gp": 7500.0,
+      "weight_lbs": 1.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "ACO",
+      "key": "Beast Wrestler's Gauntlets (Fey)",
+      "name": "Beast Wrestler's Gauntlets (Fey)",
+      "category": "MagicItems",
+      "cost_gp": 7500.0,
+      "weight_lbs": 1.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "ACO",
+      "key": "Beast Wrestler's Gauntlets (Humanoids/Aquatic)",
+      "name": "Beast Wrestler's Gauntlets (Humanoids/Aquatic)",
+      "category": "MagicItems",
+      "cost_gp": 7500.0,
+      "weight_lbs": 1.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "ACO",
+      "key": "Beast Wrestler's Gauntlets (Humanoids/Dwarf)",
+      "name": "Beast Wrestler's Gauntlets (Humanoids/Dwarf)",
+      "category": "MagicItems",
+      "cost_gp": 7500.0,
+      "weight_lbs": 1.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "ACO",
+      "key": "Beast Wrestler's Gauntlets (Humanoids/Elf)",
+      "name": "Beast Wrestler's Gauntlets (Humanoids/Elf)",
+      "category": "MagicItems",
+      "cost_gp": 7500.0,
+      "weight_lbs": 1.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "ACO",
+      "key": "Beast Wrestler's Gauntlets (Humanoids/Giant)",
+      "name": "Beast Wrestler's Gauntlets (Humanoids/Giant)",
+      "category": "MagicItems",
+      "cost_gp": 7500.0,
+      "weight_lbs": 1.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "ACO",
+      "key": "Beast Wrestler's Gauntlets (Humanoids/Gnoll)",
+      "name": "Beast Wrestler's Gauntlets (Humanoids/Gnoll)",
+      "category": "MagicItems",
+      "cost_gp": 7500.0,
+      "weight_lbs": 1.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "ACO",
+      "key": "Beast Wrestler's Gauntlets (Humanoids/Gnome)",
+      "name": "Beast Wrestler's Gauntlets (Humanoids/Gnome)",
+      "category": "MagicItems",
+      "cost_gp": 7500.0,
+      "weight_lbs": 1.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "ACO",
+      "key": "Beast Wrestler's Gauntlets (Humanoids/Goblinoid)",
+      "name": "Beast Wrestler's Gauntlets (Humanoids/Goblinoid)",
+      "category": "MagicItems",
+      "cost_gp": 7500.0,
+      "weight_lbs": 1.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "ACO",
+      "key": "Beast Wrestler's Gauntlets (Humanoids/Halfling)",
+      "name": "Beast Wrestler's Gauntlets (Humanoids/Halfling)",
+      "category": "MagicItems",
+      "cost_gp": 7500.0,
+      "weight_lbs": 1.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "ACO",
+      "key": "Beast Wrestler's Gauntlets (Humanoids/Human)",
+      "name": "Beast Wrestler's Gauntlets (Humanoids/Human)",
+      "category": "MagicItems",
+      "cost_gp": 7500.0,
+      "weight_lbs": 1.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "ACO",
+      "key": "Beast Wrestler's Gauntlets (Humanoids/Reptilian)",
+      "name": "Beast Wrestler's Gauntlets (Humanoids/Reptilian)",
+      "category": "MagicItems",
+      "cost_gp": 7500.0,
+      "weight_lbs": 1.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "ACO",
+      "key": "Beast Wrestler's Gauntlets (Humanoids/Orc)",
+      "name": "Beast Wrestler's Gauntlets (Humanoids/Orc)",
+      "category": "MagicItems",
+      "cost_gp": 7500.0,
+      "weight_lbs": 1.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "ACO",
+      "key": "Beast Wrestler's Gauntlets (Magical Beasts)",
+      "name": "Beast Wrestler's Gauntlets (Magical Beasts)",
+      "category": "MagicItems",
+      "cost_gp": 7500.0,
+      "weight_lbs": 1.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "ACO",
+      "key": "Beast Wrestler's Gauntlets (Monstrous Humanoids)",
+      "name": "Beast Wrestler's Gauntlets (Monstrous Humanoids)",
+      "category": "MagicItems",
+      "cost_gp": 7500.0,
+      "weight_lbs": 1.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "ACO",
+      "key": "Beast Wrestler's Gauntlets (Oozes)",
+      "name": "Beast Wrestler's Gauntlets (Oozes)",
+      "category": "MagicItems",
+      "cost_gp": 7500.0,
+      "weight_lbs": 1.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "ACO",
+      "key": "Beast Wrestler's Gauntlets (Outsiders/Air)",
+      "name": "Beast Wrestler's Gauntlets (Outsiders/Air)",
+      "category": "MagicItems",
+      "cost_gp": 7500.0,
+      "weight_lbs": 1.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "ACO",
+      "key": "Beast Wrestler's Gauntlets (Outsiders/Chaotic)",
+      "name": "Beast Wrestler's Gauntlets (Outsiders/Chaotic)",
+      "category": "MagicItems",
+      "cost_gp": 7500.0,
+      "weight_lbs": 1.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "ACO",
+      "key": "Beast Wrestler's Gauntlets (Outsiders/Earth)",
+      "name": "Beast Wrestler's Gauntlets (Outsiders/Earth)",
+      "category": "MagicItems",
+      "cost_gp": 7500.0,
+      "weight_lbs": 1.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "ACO",
+      "key": "Beast Wrestler's Gauntlets (Outsiders/Evil)",
+      "name": "Beast Wrestler's Gauntlets (Outsiders/Evil)",
+      "category": "MagicItems",
+      "cost_gp": 7500.0,
+      "weight_lbs": 1.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "ACO",
+      "key": "Beast Wrestler's Gauntlets (Outsiders/Fire)",
+      "name": "Beast Wrestler's Gauntlets (Outsiders/Fire)",
+      "category": "MagicItems",
+      "cost_gp": 7500.0,
+      "weight_lbs": 1.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "ACO",
+      "key": "Beast Wrestler's Gauntlets (Outsiders/Good)",
+      "name": "Beast Wrestler's Gauntlets (Outsiders/Good)",
+      "category": "MagicItems",
+      "cost_gp": 7500.0,
+      "weight_lbs": 1.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "ACO",
+      "key": "Beast Wrestler's Gauntlets (Outsiders/Lawful)",
+      "name": "Beast Wrestler's Gauntlets (Outsiders/Lawful)",
+      "category": "MagicItems",
+      "cost_gp": 7500.0,
+      "weight_lbs": 1.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "ACO",
+      "key": "Beast Wrestler's Gauntlets (Outsiders/Water)",
+      "name": "Beast Wrestler's Gauntlets (Outsiders/Water)",
+      "category": "MagicItems",
+      "cost_gp": 7500.0,
+      "weight_lbs": 1.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "ACO",
+      "key": "Beast Wrestler's Gauntlets (Plants)",
+      "name": "Beast Wrestler's Gauntlets (Plants)",
+      "category": "MagicItems",
+      "cost_gp": 7500.0,
+      "weight_lbs": 1.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "ACO",
+      "key": "Beast Wrestler's Gauntlets (Undead)",
+      "name": "Beast Wrestler's Gauntlets (Undead)",
+      "category": "MagicItems",
+      "cost_gp": 7500.0,
+      "weight_lbs": 1.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "ACO",
+      "key": "Beast Wrestler's Gauntlets (Vermin)",
+      "name": "Beast Wrestler's Gauntlets (Vermin)",
+      "category": "MagicItems",
+      "cost_gp": 7500.0,
+      "weight_lbs": 1.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "ACO",
+      "key": "Codex-Named Unit (equipment_advanced_class_origins_aco_equip_magic_items_lst_40)",
+      "name": "Codex-Named Unit (equipment_advanced_class_origins_aco_equip_magic_items_lst_40)",
+      "category": "MagicItems",
+      "cost_gp": 14000.0,
+      "weight_lbs": 1.0,
+      "description": null,
+      "name_pi_citation": [
+        "aco_equip_magic_items",
+        40
+      ]
+    },
+    {
+      "book": "ACO",
+      "key": "Codex-Named Unit (equipment_advanced_class_origins_aco_equip_magic_items_lst_41)",
+      "name": "Codex-Named Unit (equipment_advanced_class_origins_aco_equip_magic_items_lst_41)",
+      "category": "MagicItems",
+      "cost_gp": 10000.0,
+      "weight_lbs": 1.0,
+      "description": null,
+      "name_pi_citation": [
+        "aco_equip_magic_items",
+        41
+      ]
+    },
+    {
+      "book": "ACO",
+      "key": "Codex-Named Unit (equipment_advanced_class_origins_aco_equip_magic_items_lst_42)",
+      "name": "Codex-Named Unit (equipment_advanced_class_origins_aco_equip_magic_items_lst_42)",
+      "category": "MagicItems",
+      "cost_gp": 7000.0,
+      "weight_lbs": null,
+      "description": null,
+      "name_pi_citation": [
+        "aco_equip_magic_items",
+        42
+      ]
+    },
+    {
+      "book": "ACO",
+      "key": "Codex-Named Unit (equipment_advanced_class_origins_aco_equip_magic_items_lst_43)",
+      "name": "Codex-Named Unit (equipment_advanced_class_origins_aco_equip_magic_items_lst_43)",
+      "category": "MagicItems",
+      "cost_gp": 21600.0,
+      "weight_lbs": 1.0,
+      "description": null,
+      "name_pi_citation": [
+        "aco_equip_magic_items",
+        43
+      ]
+    },
+    {
+      "book": "ACO",
+      "key": "Codex-Named Unit (equipment_advanced_class_origins_aco_equip_magic_items_lst_44)",
+      "name": "Codex-Named Unit (equipment_advanced_class_origins_aco_equip_magic_items_lst_44)",
+      "category": "MagicItems",
+      "cost_gp": 24800.0,
+      "weight_lbs": 2.0,
+      "description": null,
+      "name_pi_citation": [
+        "aco_equip_magic_items",
+        44
+      ]
+    },
+    {
+      "book": "ACO",
+      "key": "Special Ability ~ Corsair ~ Armor",
+      "name": "Corsair",
+      "category": "Equipmods",
+      "cost_gp": 5000.0,
+      "weight_lbs": null,
+      "description": "Grants +5 on Acrobatics checks. If wearer regains a grit or panache point, this bonus doubles until the beginning of next turn.",
+      "name_pi_citation": null
+    },
+    {
+      "book": "ACO",
+      "key": "Special Ability ~ Crusading ~ Armor",
+      "name": "Crusading",
+      "category": "Equipmods",
+      "cost_gp": null,
+      "weight_lbs": null,
+      "description": "Expend 1 use of lay on hands or fervor to activate protective aura for 1 minute. Aura grants sacred bonus to AC of +2 (+3 vs. evil dragons, evil outsiders, and undead).",
+      "name_pi_citation": null
+    },
+    {
+      "book": "ACO",
+      "key": "Special Ability ~ Skewering ~ Melee",
+      "name": "Skewering",
+      "category": "Equipmods",
+      "cost_gp": null,
+      "weight_lbs": null,
+      "description": "On a critical threat, wielder can spend 1 panache point as an immediate action to automatically confirm the critical hit. May not regain panache for this critical, but may if attack is killing blow.",
+      "name_pi_citation": null
+    },
+    {
+      "book": "ACO",
+      "key": "CORSAIR",
+      "name": "CORSAIR",
+      "category": "Equipmods",
+      "cost_gp": 5000.0,
+      "weight_lbs": null,
+      "description": "Grants +5 on Acrobatics checks. If wearer regains a grit or panache point, this bonus doubles until the beginning of next turn.",
+      "name_pi_citation": null
+    },
+    {
+      "book": "ACO",
+      "key": "CRUSADING",
+      "name": "CRUSADING",
+      "category": "Equipmods",
+      "cost_gp": null,
+      "weight_lbs": null,
+      "description": "Expend 1 use of lay on hands or fervor to activate protective aura for 1 minute. Aura grants sacred bonus to AC of +2 (+3 vs. evil dragons, evil outsiders, and undead).",
+      "name_pi_citation": null
+    },
+    {
+      "book": "ACO",
+      "key": "SKEWERING",
+      "name": "SKEWERING",
+      "category": "Equipmods",
+      "cost_gp": null,
+      "weight_lbs": null,
+      "description": "On a critical threat, wielder can spend 1 panache point as an immediate action to automatically confirm the critical hit. May not regain panache for this critical, but may if attack is killing blow.",
+      "name_pi_citation": null
+    }
+  ]
+}

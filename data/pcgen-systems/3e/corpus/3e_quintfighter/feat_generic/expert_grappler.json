@@ -1,0 +1,52 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:54:28Z",
+  "data": {
+    "key": "Expert Grappler",
+    "name": "Expert Grappler",
+    "description": "You are an expert in bringing down opponants whilst unarmed.",
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "FEAT"
+      },
+      {
+        "key": "TYPE",
+        "value": "General.Fighter"
+      },
+      {
+        "key": "PREABILITY",
+        "value": "1,CATEGORY=FEAT,Weapon Focus"
+      },
+      {
+        "key": "PRESTAT",
+        "value": "2,DEX=15,STR=13"
+      },
+      {
+        "key": "DESC",
+        "value": "You are an expert in bringing down opponants whilst unarmed."
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.37"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/mongoose_publishing/collectors_series/quintessential_fighter/quintfighterfeats.lst",
+    "sha256": "a071d7ce43613df713f582da246b4defc22674a5c5a24b4e64259be67b405e78",
+    "line": 15,
+    "record_key": "Expert Grappler"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

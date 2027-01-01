@@ -1,0 +1,32 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "data": {
+    "key": "Bluff(class skill)",
+    "name": "Bluff(class skill)",
+    "description": null,
+    "mod_of": {
+      "kind": "ability",
+      "key": "Bluff(class skill)",
+      "category": "Starting Occupation"
+    },
+    "raw_tokens": [
+      {
+        "key": "TYPE",
+        "value": "Organized_Killer_Skills"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "modern/rpg_objects/blood_and_blades/bloodandblades_abilities_occupations.lst",
+    "sha256": "8d4ee84e2f668a55fbc46b2b8edb59a1ad7f4ccaad826124063244858c2d0d30",
+    "line": 13,
+    "record_key": "CATEGORY=Starting Occupation|Bluff(class skill).MOD"
+  },
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

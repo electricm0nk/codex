@@ -1,0 +1,60 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:22:14Z",
+  "data": {
+    "key": "Way of Inner Fire ~ Breath of the Dragon",
+    "name": "Way of Inner Fire / Breath of the Dragon",
+    "description": "(+6 CP, requires Dragonfire). While Dragonfire is normally fire-based, with Breath of the Dragon the character may make it into any energy type he or she knows of other than 'divine\" or 'infernal\" energy (unless the character happens to actually be a deity). Holy, Unholy, Lawful, and Chaotic energy forms usually require an appropriate alignment.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Way of Inner Fire ~ Breath of the Dragon"
+      },
+      {
+        "key": "SORTKEY",
+        "value": "Path of the Dragon_1g"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "PathoftheDragon.WayofInnerFire"
+      },
+      {
+        "key": "PREABILITY",
+        "value": "1,CATEGORY=Special Ability,Way of Inner Fire ~ Dragonfire"
+      },
+      {
+        "key": "DESC",
+        "value": "(+6 CP, requires Dragonfire). While Dragonfire is normally fire-based, with Breath of the Dragon the character may make it into any energy type he or she knows of other than 'divine\" or 'infernal\" energy (unless the character happens to actually be a deity). Holy, Unholy, Lawful, and Chaotic energy forms usually require an appropriate alignment."
+      },
+      {
+        "key": "COST",
+        "value": "6"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.93"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/distant_horizons_games/eclipse_d20_classless/eclipse_abilities_paths.lst",
+    "sha256": "3f67f3883b6c75ba41ab60f4619ac522fd536197d3783e68a97c1a082beb50d5",
+    "line": 446,
+    "record_key": "Way of Inner Fire ~ Breath of the Dragon"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

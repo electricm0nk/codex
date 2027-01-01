@@ -1,0 +1,48 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:28:44Z",
+  "data": {
+    "key": "Engineering",
+    "name": "Engineering",
+    "description": "The character has studied, either formally or informally, the construction of objects and structures. The character is versed in the science of engineering.",
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "FEAT"
+      },
+      {
+        "key": "TYPE",
+        "value": "General"
+      },
+      {
+        "key": "DESC",
+        "value": "The character has studied, either formally or informally, the construction of objects and structures. The character is versed in the science of engineering."
+      },
+      {
+        "key": "BONUS",
+        "value": "SKILL|Craft (Mechanical),Craft (Structural)|2"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.9"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/swords_edge_publishing/modern_medieval/modern_principles/modernprinciples_feats.lst",
+    "sha256": "b7cf0a1c5c7b657aa52732a76f59634491825849b87c62d050e626b0153b1f66",
+    "line": 16,
+    "record_key": "Engineering"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

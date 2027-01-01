@@ -1,0 +1,72 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:56:07Z",
+  "data": {
+    "key": "[redacted PI]'s Binding Flesh",
+    "name": "[redacted PI]'s Binding Flesh",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "DOMAINS",
+        "value": "Flesh=7"
+      },
+      {
+        "key": "SCHOOL",
+        "value": "Transmutation"
+      },
+      {
+        "key": "DESCRIPTOR",
+        "value": "Flesh"
+      },
+      {
+        "key": "COMPS",
+        "value": "V S"
+      },
+      {
+        "key": "CASTTIME",
+        "value": "1 action"
+      },
+      {
+        "key": "RANGE",
+        "value": "Touch"
+      },
+      {
+        "key": "TARGETAREA",
+        "value": "Creature Touched"
+      },
+      {
+        "key": "DURATION",
+        "value": "Permanent"
+      },
+      {
+        "key": "SAVEINFO",
+        "value": "Fortitude partial"
+      },
+      {
+        "key": "SPELLRES",
+        "value": "Y"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "Compendium p.33"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/paradigm_concepts/arcanis/codex_arcanis/codexarcanis_spells.lst",
+    "sha256": "c5ce6354bc6b1c4fc23bf0106828da32f17c566d4d93dd64e10e3fbf79e80564",
+    "line": 18,
+    "record_key": "[redacted PI]'s Binding Flesh"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "PI-REDACTED",
+  "pi_field": "key,name",
+  "pi_marker": "redacted",
+  "codex_generated_name": false,
+  "rename": null
+}

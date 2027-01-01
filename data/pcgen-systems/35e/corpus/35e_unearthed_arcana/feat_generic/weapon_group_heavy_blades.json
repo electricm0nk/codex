@@ -1,0 +1,48 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:30:33Z",
+  "data": {
+    "key": "Weapon Group (Heavy Blades)",
+    "name": "Weapon Group (Heavy Blades)",
+    "description": "[Not Implemented] You understand how to use large bladed weapons.",
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "FEAT"
+      },
+      {
+        "key": "TYPE",
+        "value": "Weapon Group"
+      },
+      {
+        "key": "DESC",
+        "value": "[Not Implemented] You understand how to use large bladed weapons."
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.96"
+      },
+      {
+        "key": "BENEFIT",
+        "value": "You make attack rolls with the following weapons normally: longsword, greatsword, falchion, scimitar, and bastard sword (two-handed use). Normal: When using a weapon with which you are not profi cient, you take a -4 penalty on attack rolls."
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/wizards_of_the_coast/unearthed_arcana/ua_feats.lst",
+    "sha256": "a603b20ecd9b1ce419b2face7d8632614347c904d30818fefb2acb25cbc37aba",
+    "line": 51,
+    "record_key": "Weapon Group (Heavy Blades)"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

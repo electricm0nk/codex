@@ -1,0 +1,41 @@
+{
+  "format": "codex.rules_tables/1",
+  "table": "people_of_the_north/spell_list/SPELL_LIST",
+  "licence": {
+    "license": "OGL",
+    "book": "people_of_the_north",
+    "screen": "pi_screening::classify_field",
+    "pi_hits": [],
+    "redacted": []
+  },
+  "rows": [
+    {
+      "key": "Flurry of Snowballs",
+      "name_pi_line": null,
+      "school": "Evocation",
+      "level": 2,
+      "description": "You send a flurry of snowballs hurtling at your foes. Any creature in the area takes 4d6 points of cold damage from being pelted with the icy spheres."
+    },
+    {
+      "key": "Frost Mammoth",
+      "name_pi_line": null,
+      "school": "Conjuration",
+      "level": 6,
+      "description": "A blast of snow suddenly fills an area with a space of 15 feet-this snow immediately forms the shape of a woolly mammoth that seems to be made of snow, with tusks of solid ice. The mammoth has statistics identical to those of a mastodon, save that it also has the cold subtype. The frost mammoth obeys your telepathic commands. It is treated as if combat trained."
+    },
+    {
+      "key": "Snowball",
+      "name_pi_line": null,
+      "school": "Conjuration",
+      "level": 1,
+      "description": "You conjure a ball of packed ice and snow that you can throw at a single target as a ranged touch attack. The snowball deals (min(5,CASTERLEVEL))d6 points of cold damage on a successful hit, and the target must make a successful Fortitude saving throw or be staggered for 1 round."
+    },
+    {
+      "key": "Winter's Grasp",
+      "name_pi_line": null,
+      "school": "Conjuration",
+      "level": 2,
+      "description": "Ice encrusts the ground. This icy ground is treated as normal ice, forcing creatures to spend 2 squares of movement to enter an icy square and increasing the DC of Acrobatics checks attempted in the area by 5. A creature that begins its turn in the affected area takes 1d6 points of cold damage, and takes a -2 penalty on saving throws against all spells with the cold descriptor for 1 round."
+    }
+  ]
+}

@@ -1,0 +1,48 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:56:07Z",
+  "data": {
+    "key": "Superior Weapon Focus",
+    "name": "Superior Weapon Focus",
+    "description": "You are even better with a particular weapon",
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "FEAT"
+      },
+      {
+        "key": "TYPE",
+        "value": "SharpShooter"
+      },
+      {
+        "key": "VISIBLE",
+        "value": "EXPORT"
+      },
+      {
+        "key": "DESC",
+        "value": "You are even better with a particular weapon"
+      },
+      {
+        "key": "BONUS",
+        "value": "WEAPONPROF=Flintlock|TOHIT|1"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/paradigm_concepts/arcanis/codex_arcanis/codexarcanis_feats.lst",
+    "sha256": "928d815f825cf216f810e0d9ba4095eab98e9bc1e3da069a485d75cba637145e",
+    "line": 46,
+    "record_key": "Superior Weapon Focus"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

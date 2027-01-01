@@ -1,0 +1,450 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:27:56Z",
+  "data": {
+    "key": "Arcane Archer ~ Core",
+    "name": "Arcane Archer ~ Core",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "HD",
+        "value": "8"
+      },
+      {
+        "key": "TYPE",
+        "value": "Base.PC.ArcaneArcher"
+      },
+      {
+        "key": "MAXLEVEL",
+        "value": "20"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.4"
+      },
+      {
+        "key": "DEFINE",
+        "value": "ArchaneArcherLVL|0"
+      },
+      {
+        "key": "BONUS",
+        "value": "COMBAT|BASEAB|classlevel(\"APPLIEDAS=NONEPIC\")"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|BASE.Fortitude,BASE.Reflex|classlevel(\"APPLIEDAS=NONEPIC\")/2+2"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|BASE.Will|classlevel(\"APPLIEDAS=NONEPIC\")/3"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|ArchaneArcherLVL|CL"
+      },
+      {
+        "key": "FACT",
+        "value": "SpellType|Arcane"
+      }
+    ],
+    "class_lines": [
+      {
+        "line": 8,
+        "head": "CLASS:Arcane Archer ~ Core",
+        "raw_tokens": [
+          {
+            "key": "PREMULT",
+            "value": "1,[PREPCLEVEL:MAX=1],[PREMULT:1,[!PRECLASS:1,TYPE.ArcaneArcher=1],[PRECLASS:1,Arcane Archer ~ Core=1]]"
+          },
+          {
+            "key": "PRERACE",
+            "value": "1,Elf%,Half-Elf"
+          }
+        ]
+      },
+      {
+        "line": 10,
+        "head": "CLASS:Arcane Archer ~ Core",
+        "raw_tokens": [
+          {
+            "key": "STARTSKILLPTS",
+            "value": "2"
+          },
+          {
+            "key": "CSKILL",
+            "value": "TYPE=Craft|Hide|Listen|Move Silently|Ride|Spot|Survival|Use Rope"
+          }
+        ]
+      },
+      {
+        "line": 12,
+        "head": "CLASS:Arcane Archer ~ Core",
+        "raw_tokens": [
+          {
+            "key": "SPELLSTAT",
+            "value": "INT"
+          },
+          {
+            "key": "SPELLBOOK",
+            "value": "YES"
+          },
+          {
+            "key": "BONUS",
+            "value": "CASTERLEVEL|Arcane Archer ~ Core|CL"
+          }
+        ]
+      },
+      {
+        "line": 14,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "SPELLLEVEL",
+            "value": "CLASS|Arcane Archer ~ Core=1|Arcane Mark,Burning Hands,Color Spray,Detect Magic,Eye of the Hawk,Light,Mage Hand,Magic Weapon,Obscuring Mist,Prestidigitation,Protection from Chaos,Protection from Evil,Protection from Good,Protection from Law,Read Magic,Shield,Sleep,True Strike"
+          }
+        ]
+      },
+      {
+        "line": 15,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "SPELLLEVEL",
+            "value": "CLASS|Arcane Archer ~ Core=2|Acid Arrow,Bear's Endurance,Blur,Cat's Grace,Darkness,Fog Cloud,Freezing Shot,Glitterdust,Gust of Wind,Hold Person,Invisibility,Protection from Arrows,See Invisibility,Summon Swarm,Web"
+          }
+        ]
+      },
+      {
+        "line": 16,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "SPELLLEVEL",
+            "value": "CLASS|Arcane Archer ~ Core=3|Blink,Daylight,Deep Slumber,Displacement,Flame Arrow,Flaming Sphere,Fly,Gaseous Form,Halt Undead,Haste,Heroism,Magic Circle against Chaos,Magic Circle against Evil,Magic Circle against Good,Magic Circle against Law,Magic Weapon (Greater),True Strike (Greater),Wind Wall"
+          }
+        ]
+      },
+      {
+        "line": 17,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "SPELLLEVEL",
+            "value": "CLASS|Arcane Archer ~ Core=4|Bow of the Ages,Confusion,Crushing Despair,Globe of Invulnerability (Lesser),Hold Monster,Ice Storm,Invisibility (Greater),Locate Creature,Overland Flight,Ray of Exhaustion,Stoneskin,Wall of Fire,Wall of Ice,Wall of Stone,Waves of Fatigue"
+          }
+        ]
+      },
+      {
+        "line": 19,
+        "head": "4",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "0,0"
+          }
+        ]
+      },
+      {
+        "line": 20,
+        "head": "5",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "0,0"
+          }
+        ]
+      },
+      {
+        "line": 21,
+        "head": "6",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "0,1"
+          }
+        ]
+      },
+      {
+        "line": 22,
+        "head": "7",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "0,1"
+          }
+        ]
+      },
+      {
+        "line": 23,
+        "head": "8",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "0,1,0"
+          }
+        ]
+      },
+      {
+        "line": 24,
+        "head": "9",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "0,1,0"
+          }
+        ]
+      },
+      {
+        "line": 25,
+        "head": "10",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "0,1,1"
+          }
+        ]
+      },
+      {
+        "line": 26,
+        "head": "11",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "0,1,1,0"
+          }
+        ]
+      },
+      {
+        "line": 27,
+        "head": "12",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "0,1,1,1"
+          }
+        ]
+      },
+      {
+        "line": 28,
+        "head": "13",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "0,1,1,1"
+          }
+        ]
+      },
+      {
+        "line": 29,
+        "head": "14",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "0,2,1,1,0"
+          }
+        ]
+      },
+      {
+        "line": 30,
+        "head": "15",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "0,2,1,1,1"
+          }
+        ]
+      },
+      {
+        "line": 31,
+        "head": "16",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "0,2,2,1,1"
+          }
+        ]
+      },
+      {
+        "line": 32,
+        "head": "17",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "0,2,2,2,1"
+          }
+        ]
+      },
+      {
+        "line": 33,
+        "head": "18",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "0,2,2,2,1"
+          }
+        ]
+      },
+      {
+        "line": 34,
+        "head": "19",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "0,3,3,3,2"
+          }
+        ]
+      },
+      {
+        "line": 35,
+        "head": "20",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "0,3,3,3,3"
+          }
+        ]
+      },
+      {
+        "line": 37,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Internal|AUTOMATIC|TYPE=WeaponProfMartial"
+          },
+          {
+            "key": "ABILITY",
+            "value": "FEAT|AUTOMATIC|Simple Weapon Proficiency"
+          }
+        ]
+      },
+      {
+        "line": 38,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "FEAT|AUTOMATIC|Armor Proficiency (Light)"
+          }
+        ]
+      },
+      {
+        "line": 39,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "AUTO",
+            "value": "SHIELDPROF|Buckler"
+          }
+        ]
+      },
+      {
+        "line": 41,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "FEAT|VIRTUAL|Point Blank Shot"
+          }
+        ]
+      },
+      {
+        "line": 42,
+        "head": "2",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "ABILITYPOOL|Weapon Focus|1"
+          }
+        ]
+      },
+      {
+        "line": 43,
+        "head": "3",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "FEAT|VIRTUAL|Precise Shot"
+          }
+        ]
+      },
+      {
+        "line": 44,
+        "head": "4",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Arcane Archer ~ Enhance Arrow"
+          }
+        ]
+      },
+      {
+        "line": 45,
+        "head": "5",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Arcane Archer ~ Imbue Arrow"
+          }
+        ]
+      },
+      {
+        "line": 46,
+        "head": "6",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Arcane Archer ~ Seeker Arrow"
+          }
+        ]
+      },
+      {
+        "line": 47,
+        "head": "9",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Arcane Archer ~ Phase Arrow"
+          }
+        ]
+      },
+      {
+        "line": 48,
+        "head": "14",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Arcane Archer ~ Hail of Arrows"
+          }
+        ]
+      },
+      {
+        "line": 49,
+        "head": "15",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Arcane Archer ~ Arrow of Death"
+          }
+        ]
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/secular_games/arcane_archer/arcanearcher_classes_base.lst",
+    "sha256": "2f783bf6cbaf6df0d58cc06287379446e44ff31af3c41abf5772179693bd9602",
+    "line": 6,
+    "record_key": "Arcane Archer ~ Core"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

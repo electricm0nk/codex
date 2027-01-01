@@ -1,0 +1,26 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T03:04:07Z",
+  "data": {
+    "key": "Sneaky Vagabond",
+    "category": "General",
+    "name": "Sneaky Vagabond",
+    "description": "You have a well-practiced ability at going unnoticed. You get a +2 bonus on Hide checks when others are actively trying to find you. In crowds, this bonus increases to +4. Additionally, you gain a +2 circumstance bonus on Gather Information and Knowledge (local) checks when trying to find a place to hide.",
+    "prerequisites": null
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/taldor_echoes_of_glory/teog_feats.lst",
+    "sha256": "c47ecbf70fe1c10eb12e380a090bd1ded50741c183312318c850f02309403c3e",
+    "line": 9,
+    "record_key": "Sneaky Vagabond"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

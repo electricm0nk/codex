@@ -1,0 +1,84 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:22:14Z",
+  "data": {
+    "key": "Grant of Aid",
+    "name": "Grant of Aid",
+    "description": "(6 CP). You are automatically healed of 1d8+5 points of damage or 1d3 points of attribute damage or 1 negative level (select as needed) once per day per three levels or part thereof. This does not require an action; the player simply decides when it happens.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Grant of Aid"
+      },
+      {
+        "key": "SORTKEY",
+        "value": "Grant of Aid_1a"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "General.EclipseAbilityOutput.Abilities.Corruptable"
+      },
+      {
+        "key": "!PREABILITY",
+        "value": "1,CATEGORY=Special Ability,Grant of Aid ~ HP Only"
+      },
+      {
+        "key": "DEFINE",
+        "value": "GrantOfAidBonusHP|0"
+      },
+      {
+        "key": "DESC",
+        "value": "(6 CP). You are automatically healed of 1d8+5 points of damage or 1d3 points of attribute damage or 1 negative level (select as needed) once per day per three levels or part thereof. This does not require an action; the player simply decides when it happens."
+      },
+      {
+        "key": "DESC",
+        "value": " &nl;%1/day Free Action - Heal 1d8+%2 hp|ceil(TL/3)|5|!PREABILITY:1,CATEGORY=Special Ability,Grant of Aid ~ Mighty"
+      },
+      {
+        "key": "DESC",
+        "value": " &nl;%1/day Free Action - [Mighty Applied] Heal 1d8+%2 hp|ceil(TL/3)|GrantOfAidBonusHP|PREABILITY:1,CATEGORY=Special Ability,Grant of Aid ~ Mighty"
+      },
+      {
+        "key": "DESC",
+        "value": " &nl;1d3 attribute damage or 1 negative level.|!PREABILITY:1,CATEGORY=Special Ability,Grant of Aid ~ Mighty"
+      },
+      {
+        "key": "DESC",
+        "value": " &nl;1d3+1 attribute damage or 2 negative levels.|PREABILITY:1,CATEGORY=Special Ability,Grant of Aid ~ Mighty"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|GrantOfAidBonusHP|5"
+      },
+      {
+        "key": "COST",
+        "value": "6"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.32"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/distant_horizons_games/eclipse_d20_classless/eclipse_abilities.lst",
+    "sha256": "21e88645f8d6f1ba5d17efb01ba03ddfb8704cd56abbc8052133373690a6652c",
+    "line": 278,
+    "record_key": "Grant of Aid"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

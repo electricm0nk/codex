@@ -1,0 +1,1 @@
+{"var":"va2b17b255d33b041","label":"Dwarf Paladin FCBCount HA","declared_by":[],"contributions":[{"rule_id":"horror_adventures:race_trait:fcb_dwarf_paladin_ha","expr":{"Const":1},"when":"Always"}],"provenance":{"outside_corpus_rows":["pathfinder/paizo/roleplaying_game/horror_adventures/ha_abilities_race.lst:113"]}}

@@ -1,0 +1,52 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:30:33Z",
+  "data": {
+    "key": "Illusion Aptitude ~ Gnome Paragon",
+    "name": "Illusion Aptitude",
+    "description": "A gnome paragon may add his class level to his caster level to determine the effects of any illusion spells he casts, including those gained as innate abilities of the gnome race. This bonus stacks with the extra spellcasting levels gained from the gnome paragon's spells per day entry (see above). For example, a 2nd-level wizard/3rd-level gnome paragon's caster level is 2nd for most wizard spells but 5th for wizard spells of the illusion school (and 4th for his innate spell-like abilities dancing lights, ghost sound, and prestidigitation). A 3rd-level bard/2nd-level gnome paragon's caster level is 5th for most bard spells but 7th for bard spells of the illusion school. This increased caster level affects only spells that the character can cast; it does not give him access to higher-level spells or more spells per day.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Illusion Aptitude ~ Gnome Paragon"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "SpecialQuality.Extraordinary"
+      },
+      {
+        "key": "DESC",
+        "value": "A gnome paragon may add his class level to his caster level to determine the effects of any illusion spells he casts, including those gained as innate abilities of the gnome race. This bonus stacks with the extra spellcasting levels gained from the gnome paragon's spells per day entry (see above). For example, a 2nd-level wizard/3rd-level gnome paragon's caster level is 2nd for most wizard spells but 5th for wizard spells of the illusion school (and 4th for his innate spell-like abilities dancing lights, ghost sound, and prestidigitation). A 3rd-level bard/2nd-level gnome paragon's caster level is 5th for most bard spells but 7th for bard spells of the illusion school. This increased caster level affects only spells that the character can cast; it does not give him access to higher-level spells or more spells per day."
+      },
+      {
+        "key": "BONUS",
+        "value": "CASTERLEVEL|SCHOOL.Illusion|var(\"CL=Gnome Paragon\")"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.37"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/wizards_of_the_coast/unearthed_arcana/ua_abilities_class.lst",
+    "sha256": "879da9ab9dad462548fe120ed788dd1e5e70ddcc61cbfeaffc36cfa0bc9aa7db",
+    "line": 299,
+    "record_key": "Illusion Aptitude ~ Gnome Paragon"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

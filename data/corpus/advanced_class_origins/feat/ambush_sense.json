@@ -1,0 +1,26 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-15T11:50:55Z",
+  "data": {
+    "key": "Ambush Sense",
+    "category": "Combat",
+    "name": "Ambush Sense",
+    "description": "You live in dangerous times, and are alert for betrayal or unexpected attack. You gain a bonus on Perception checks made to determine awareness for the surprise round of combat, and a dodge bonus to AC in any surprise round in which you get to act.",
+    "prerequisites": null
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/advanced_class_origins/aco_feats.lst",
+    "sha256": "05639be80fa7583c9c8554b29eaddffae9714f2c0bb23ae23b53303fbffb4751",
+    "line": 6,
+    "record_key": "Ambush Sense"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

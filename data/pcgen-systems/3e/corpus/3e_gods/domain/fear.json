@@ -1,0 +1,40 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-26T22:39:05Z",
+  "data": {
+    "key": "Fear",
+    "name": "Fear",
+    "raw_tokens": [
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.48"
+      },
+      {
+        "key": "DESC",
+        "value": "Intimidate is a class skill. You may make Intimidate checks and cast Fear domain spells against anything with an Intelligence score, overriding any normal immunities (unintelligent creatures without an immunity to fear are still affected). This is considered a supernatural ability."
+      },
+      {
+        "key": "SPELLLEVEL",
+        "value": "DOMAIN|Fear=1|Cause Fear|Fear=2|Scare|Fear=3|Fear|Fear=4|Confusion|Fear=5|Nightmare|Fear=6|Repulsion|Fear=7|Symbol|Fear=8|Insanity|Fear=9|Antipathy"
+      }
+    ],
+    "description": "Intimidate is a class skill. You may make Intimidate checks and cast Fear domain spells against anything with an Intelligence score, overriding any normal immunities (unintelligent creatures without an immunity to fear are still affected). This is considered a supernatural ability."
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/alderac_entertainment_group/gods/aeg_gods_domains.lst",
+    "sha256": "77d232cf27b7f554100ee088905d49fee7b27cebfd3d55afc16b29c07605788f",
+    "line": 21,
+    "record_key": "Fear"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:simple_filename_kind_ingest"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

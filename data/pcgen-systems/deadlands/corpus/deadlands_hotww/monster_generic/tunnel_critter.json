@@ -1,0 +1,112 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:47:47Z",
+  "data": {
+    "key": "Tunnel Critter",
+    "name": "Tunnel Critter",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "STARTFEATS",
+        "value": "1"
+      },
+      {
+        "key": "SIZE",
+        "value": "T"
+      },
+      {
+        "key": "MOVE",
+        "value": "Walk,30,Climb,15"
+      },
+      {
+        "key": "REACH",
+        "value": "0"
+      },
+      {
+        "key": "BONUS",
+        "value": "COMBAT|AC|5|TYPE=NaturalArmor"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|STR|-1"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|DEX|1"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|CON|-1"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|WIS|-3"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|CHA|-4"
+      },
+      {
+        "key": "NATURALATTACKS",
+        "value": "Bite,Weapon.Natural.Melee.Piercing,*1,1d3"
+      },
+      {
+        "key": "SAB",
+        "value": "Improved grab(Ex)"
+      },
+      {
+        "key": "SAB",
+        "value": "Paralysis(Ex)"
+      },
+      {
+        "key": "SAB",
+        "value": "Egg laying(Ex)"
+      },
+      {
+        "key": "DEFINESTAT",
+        "value": "NONSTAT|INT"
+      },
+      {
+        "key": "MONSTERCLASS",
+        "value": "Vermin:1"
+      },
+      {
+        "key": "RACETYPE",
+        "value": "Vermin"
+      },
+      {
+        "key": "HITDICEADVANCEMENT",
+        "value": "2,16"
+      },
+      {
+        "key": "CR",
+        "value": "1"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.97"
+      },
+      {
+        "key": "KIT",
+        "value": "1|TN"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "deadlands/pinnacle_entertainment/deadlands/horrors_o_the_weird_west/hotwwracest.lst",
+    "sha256": "5436cf4f66cf3f1e98d6fa57d9bc3b0aece94c20663045674c1760547449b18f",
+    "line": 12,
+    "record_key": "Tunnel Critter"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

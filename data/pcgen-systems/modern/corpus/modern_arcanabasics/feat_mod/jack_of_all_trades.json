@@ -1,0 +1,36 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "data": {
+    "key": "Jack of All Trades",
+    "name": "Jack of All Trades",
+    "description": "You have an amateur's knowledge of all skills, even ones that require training",
+    "mod_of": {
+      "kind": "feat",
+      "key": "Jack of All Trades",
+      "category": "Feat"
+    },
+    "raw_tokens": [
+      {
+        "key": "DESC",
+        "value": "You have an amateur's knowledge of all skills, even ones that require training"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "ArcanaOccupationsandFeats"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "modern/wizards_of_the_coast/msrd/arcana/basics/arcanabasics_feats.lst",
+    "sha256": "e0219a55752497a559811f96e45a44a60eaf66089135dbbfec304b7523232490",
+    "line": 28,
+    "record_key": "CATEGORY=Feat|Jack of All Trades.MOD"
+  },
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

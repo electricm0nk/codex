@@ -1,0 +1,44 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T18:03:12Z",
+  "data": {
+    "key": "Adrenaline Jolt (Dexterity)",
+    "name": "Adrenaline Jolt (Dexterity)",
+    "raw_tokens": [
+      {
+        "key": "VISIBLE",
+        "value": "NO"
+      },
+      {
+        "key": "TEMPDESC",
+        "value": "Once per day, as a free action, you can temporarily increase either your Strength or your Dexterity by 1d4+1 points. The increase lasts for a number of rounds equal to 3 + your Constitution modifier."
+      },
+      {
+        "key": "TEMPBONUS",
+        "value": "PC|STAT|DEX|%CHOICE|TYPE=Jolt"
+      },
+      {
+        "key": "TEMPVALUE",
+        "value": "MIN=2|MAX=5|TITLE=Adrenaline Jolt"
+      }
+    ],
+    "description": null
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "modern/wizards_of_the_coast/msrd/future/future_mutations/futuremutations_templates.lst",
+    "sha256": "8412d0cab0bea61a60462423efe2ae228d01d300039ed74ea3575dbe540ec25c",
+    "line": 8,
+    "record_key": "Adrenaline Jolt (Dexterity)"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:simple_filename_kind_ingest"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

@@ -1,0 +1,52 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-26T22:38:59Z",
+  "data": {
+    "key": "Immortality",
+    "name": "Immortality",
+    "description": "You are immortal.  You will never age, or die from aging effects.",
+    "raw_tokens": [
+      {
+        "key": "NAMEISPI",
+        "value": "NO"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "FEAT"
+      },
+      {
+        "key": "TYPE",
+        "value": "Infernal"
+      },
+      {
+        "key": "PREABILITY",
+        "value": "2,CATEGORY=FEAT,Infernal Pact,Unholy Blessing"
+      },
+      {
+        "key": "DESC",
+        "value": "You are immortal.  You will never age, or die from aging effects."
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p."
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/alderac_entertainment_group/evil/evil_feats.lst",
+    "sha256": "fd9bd603f31c0b5da88b55ec0fe5a8d36e2e62e427ae35503e18cc1ba64c3301",
+    "line": 11,
+    "record_key": "Immortality"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

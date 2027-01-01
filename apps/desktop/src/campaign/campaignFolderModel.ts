@@ -1,9 +1,22 @@
-import type { CampaignTreeEntry, RelocatedCampaign } from '../boundary/campaignFolder/types';
+import type { CampaignFolderSnapshot, CampaignTreeEntry, RelocatedCampaign } from '../boundary/campaignFolder/types';
 
 /**
  * What the campaign sheet shows of a campaign folder (SD-42 `decisions.md §11`). Pure; the sheet
  * reads the tree with `list_campaign_tree`.
  */
+
+/** The Create dialog starts with the date column hidden (the option is off for a new campaign). */
+export const NEW_CAMPAIGN_SHOW_DATE = false;
+
+/** A campaign.json saved before the option existed has no field: the column stays hidden. */
+export function showDateColumn(campaign: Pick<CampaignFolderSnapshot, 'showAdventureLogDate'>): boolean {
+  return campaign.showAdventureLogDate === true;
+}
+
+/** The campaign as saved by either dialog: the check box's value goes into campaign.json. */
+export function withDateOption<T extends object>(campaign: T, show: boolean): T & { showAdventureLogDate: boolean } {
+  return { ...campaign, showAdventureLogDate: show };
+}
 
 export type CampaignTab = 'resources' | 'adventureLog' | 'maps' | 'wiki';
 

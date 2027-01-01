@@ -1,0 +1,26 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T03:04:07Z",
+  "data": {
+    "key": "Bilge Rat",
+    "category": "General",
+    "name": "Bilge Rat",
+    "description": "Keeping a sailing vessel afloat means moving constantly between bright sunlight and darkened holds. You wear an eye patch, out of convenience rather than necessity, to make one of your eyes used to the dark and the other to the light. If you are wearing an eye patch when you are dazzled or blinded as a result of eye damage or a visual stimulus (such as from fireworks or a glitterdust spell), you can remove or switch your eye patch as a move action to favor the eye you had kept covered. Switching your eye patch allows you to ignore the dazzled condition or to reduce the blinded condition to dazzled until the effect ends, at which time you regain the ability to use this feat.",
+    "prerequisites": null
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/elemental_masters_handbook/emh_feats.lst",
+    "sha256": "b2e21788dc11732d036d7312add2daaa33c816424a844f1a25c1b1d84fff691e",
+    "line": 7,
+    "record_key": "Bilge Rat"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

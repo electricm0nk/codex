@@ -1,0 +1,56 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-27T01:05:03Z",
+  "data": {
+    "key": "Wings Of Flying",
+    "name": "Wings Of Flying",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "TYPE",
+        "value": "Wondrous Item.Rare.Attunement"
+      },
+      {
+        "key": "DEFINE",
+        "value": "Attunement_Wings_Of_Flying|0"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "srd5"
+      },
+      {
+        "key": "SOURCELINK",
+        "value": "http://www.5esrd.com/gamemastering/magic-items/"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|Attunement_Wings_Of_Flying|1"
+      },
+      {
+        "key": "SPROP",
+        "value": "Attuned to Item - While wearing this cloak, you can use an action to speak its command word. This turns the cloak into a pair of bat wings or bird wings on your back for 1 hour or until you repeat the command word as an action. The wings give you a flying speed of 60 feet. When they disappear, you can't use them again for 1d12 hours.|PREABILITY:1,CATEGORY=Attunement,Wings Of Flying"
+      },
+      {
+        "key": "SPROP",
+        "value": "Not attuned to Item|!PREABILITY:1,CATEGORY=Attunement,Wings Of Flying"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "5e/wizards_of_the_coast/srd5/srd5_equip_magic.lst",
+    "sha256": "818fb7ba08a116e02c191b61c97b24340cd5776c8f4562dde6a7a4b9c25a1fd2",
+    "line": 318,
+    "record_key": "Wings Of Flying"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

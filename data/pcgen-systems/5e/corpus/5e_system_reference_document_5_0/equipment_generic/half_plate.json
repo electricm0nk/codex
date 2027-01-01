@@ -1,0 +1,68 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-27T01:05:03Z",
+  "data": {
+    "key": "Half Plate",
+    "name": "Half Plate",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "PROFICIENCY",
+        "value": "ARMOR|Half Plate"
+      },
+      {
+        "key": "TYPE",
+        "value": "Armor.MediumArmor.Half Plate"
+      },
+      {
+        "key": "COST",
+        "value": "750"
+      },
+      {
+        "key": "WT",
+        "value": "40"
+      },
+      {
+        "key": "MAXDEX",
+        "value": "2"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Internal|AUTOMATIC|Unproficient Armor|!PREPROFWITHARMOR:1,TYPE.MediumArmor"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Internal|AUTOMATIC|Skill Disadvantage ~ Stealth (Medium Armor)"
+      },
+      {
+        "key": "BONUS",
+        "value": "COMBAT|AC|5|TYPE=Armor"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|AC_Armor|5"
+      },
+      {
+        "key": "QUALITY",
+        "value": "Stealth|Disadvantage"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "5e/wizards_of_the_coast/srd5/srd5_equip_arms_armor.lst",
+    "sha256": "5e348aa02d23b6c90c9a2149b7826bdb811ea1f04fe3eac62fcd640f946feb29",
+    "line": 16,
+    "record_key": "Half Plate"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

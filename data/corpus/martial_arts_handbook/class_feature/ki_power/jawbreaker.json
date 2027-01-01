@@ -1,0 +1,48 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-15T10:06:43Z",
+  "data": {
+    "key": "Ki Power ~ Jawbreaker",
+    "name": "Jawbreaker",
+    "class": "Ki Power",
+    "description": "Spend 1 ki point after making a successful Stunning Fist attempt against a grappled, helpless or stunned opponent to cripple their mouth, dealing normal unarmed damage and 1d4 bleed damage.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Ki Power ~ Jawbreaker"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "SpecialQuality.KiPower"
+      },
+      {
+        "key": "PRECLASS",
+        "value": "1,Monk=8"
+      },
+      {
+        "key": "DESC",
+        "value": "Spend 1 ki point after making a successful Stunning Fist attempt against a grappled, helpless or stunned opponent to cripple their mouth, dealing normal unarmed damage and 1d4 bleed damage."
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/martial_arts_handbook/mah_abilities_class.lst",
+    "sha256": "e49667178a3dca3680cdb8e95392216fb7eecfe1311aca4a24cde568ed69f925",
+    "line": 190,
+    "record_key": "Ki Power ~ Jawbreaker"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

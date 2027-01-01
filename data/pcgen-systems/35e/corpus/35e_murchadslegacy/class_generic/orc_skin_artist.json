@@ -1,0 +1,340 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:27:19Z",
+  "data": {
+    "key": "Orc Skin Artist",
+    "name": "Orc Skin Artist",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "HD",
+        "value": "6"
+      },
+      {
+        "key": "TYPE",
+        "value": "PC.Prestige"
+      },
+      {
+        "key": "MAXLEVEL",
+        "value": "10"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.29"
+      },
+      {
+        "key": "BONUS",
+        "value": "COMBAT|BASEAB|classlevel(\"APPLIEDAS=NONEPIC\")-1|TYPE=Base.REPLACE"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|BASE.Fortitude,BASE.Reflex|classlevel(\"APPLIEDAS=NONEPIC\")/3"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|BASE.Will|classlevel(\"APPLIEDAS=NONEPIC\")/2+2"
+      },
+      {
+        "key": "FACT",
+        "value": "Abb|SnArt"
+      },
+      {
+        "key": "FACT",
+        "value": "SpellType|Divine"
+      }
+    ],
+    "class_lines": [
+      {
+        "line": 72,
+        "head": "CLASS:Orc Skin Artist",
+        "raw_tokens": [
+          {
+            "key": "PREABILITY",
+            "value": "1,CATEGORY=FEAT,Scribe Scroll"
+          },
+          {
+            "key": "PRERACE",
+            "value": "1,Half-Orc,Orc (Gadohig),Orc%"
+          },
+          {
+            "key": "PRESKILL",
+            "value": "1,Profession (Skin Art/Tattoo)=8"
+          },
+          {
+            "key": "PRESPELLTYPE",
+            "value": "1,Arcane=1,Divine=1"
+          }
+        ]
+      },
+      {
+        "line": 74,
+        "head": "CLASS:Orc Skin Artist",
+        "raw_tokens": [
+          {
+            "key": "STARTSKILLPTS",
+            "value": "3"
+          },
+          {
+            "key": "CSKILL",
+            "value": "Concentration|TYPE=Craft|Handle Animal|Heal|TYPE=Profession|Spellcraft|Use Magic Device"
+          }
+        ]
+      },
+      {
+        "line": 76,
+        "head": "CLASS:Orc Skin Artist",
+        "raw_tokens": [
+          {
+            "key": "SPELLSTAT",
+            "value": "WIS"
+          },
+          {
+            "key": "KNOWNSPELLS",
+            "value": "LEVEL=0|LEVEL=1|LEVEL=2|LEVEL=3|LEVEL=4"
+          },
+          {
+            "key": "BONUS",
+            "value": "CASTERLEVEL|Orc Skin Artist|CL"
+          }
+        ]
+      },
+      {
+        "line": 78,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "SPELLLEVEL",
+            "value": "CLASS|Orc Skin Artist=0|Create Water,Cure Minor Wounds,Detect Magic,Ghost Sound,Guidance,Light,Mending,Purify Food and Drink,Read Magic,Touch of Fatigue"
+          }
+        ]
+      },
+      {
+        "line": 79,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "SPELLLEVEL",
+            "value": "CLASS|Orc Skin Artist=1|Bless,Burning Hands,Cause Fear,Command,Comprehend Languages,Cure Light Wounds,Detect Chaos,Detect Evil,Detect Good,Detect Law,Endure Elements,Obscuring Mist,Protection from Chaos,Protection from Evil,Protection from Good,Protection from Law,Sleep"
+          }
+        ]
+      },
+      {
+        "line": 80,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "SPELLLEVEL",
+            "value": "CLASS|Orc Skin Artist=2|Aid,Animal Trance,Bear's Endurance,Bull's Strength,Cat's Grace,Cure Moderate Wounds,Darkness,Delay Poison,Invisibility,Mirror Image,Resist Energy,Scorching Ray,See Invisibility,Web"
+          }
+        ]
+      },
+      {
+        "line": 81,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "SPELLLEVEL",
+            "value": "CLASS|Orc Skin Artist=3|Animate Dead,Bestow Curse,Contagion,Continual Flame,Cure Serious Wounds,Daylight,Deeper Darkness,Lightning Bolt,Neutralize Poison,Remove Curse,Remove Disease,Tongues"
+          }
+        ]
+      },
+      {
+        "line": 82,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "SPELLLEVEL",
+            "value": "CLASS|Orc Skin Artist=4|Cure Critical Wounds,Minor Creation,Polymorph,Restoration,Stoneskin,Wall of Fire"
+          }
+        ]
+      },
+      {
+        "line": 85,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "FEAT|AUTOMATIC|Simple Weapon Proficiency"
+          }
+        ]
+      },
+      {
+        "line": 86,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "FEAT|AUTOMATIC|Armor Proficiency (Light)"
+          }
+        ]
+      },
+      {
+        "line": 88,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "VAR|SkinArtProgression|(CL+1)/2"
+          },
+          {
+            "key": "DEFINE",
+            "value": "SkinArtProgression|0"
+          },
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Skin Art ~ Orc Skin Artist"
+          }
+        ]
+      },
+      {
+        "line": 90,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "3"
+          }
+        ]
+      },
+      {
+        "line": 91,
+        "head": "2",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "3,1"
+          },
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Remove Tattoo ~ Orc Skin Artist"
+          }
+        ]
+      },
+      {
+        "line": 92,
+        "head": "3",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "3,1"
+          }
+        ]
+      },
+      {
+        "line": 93,
+        "head": "4",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "4,2,1"
+          },
+          {
+            "key": "BONUS",
+            "value": "VAR|AugmentationBonus|2"
+          },
+          {
+            "key": "DEFINE",
+            "value": "AugmentationBonus|0"
+          },
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Augmentation ~ Orc Skin Artist"
+          }
+        ]
+      },
+      {
+        "line": 94,
+        "head": "5",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "4,2,2"
+          }
+        ]
+      },
+      {
+        "line": 95,
+        "head": "6",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "4,3,2,1"
+          },
+          {
+            "key": "BONUS",
+            "value": "VAR|AugmentationBonus|2"
+          },
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Remove Magical Tattoo ~ Orc Skin Artist"
+          }
+        ]
+      },
+      {
+        "line": 96,
+        "head": "7",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "5,3,3,2"
+          }
+        ]
+      },
+      {
+        "line": 97,
+        "head": "8",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "5,4,3,2,1"
+          },
+          {
+            "key": "BONUS",
+            "value": "VAR|AugmentationBonus|2"
+          }
+        ]
+      },
+      {
+        "line": 98,
+        "head": "9",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "5,4,4,3,2"
+          }
+        ]
+      },
+      {
+        "line": 99,
+        "head": "10",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "6,5,4,3,2"
+          },
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Ward ~ Orc Skin Artist"
+          }
+        ]
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/parents_basement_games/murchads_legacy/murchadslegacy_classes.lst",
+    "sha256": "21d3bb859cd490f4590fca6420c51d071beae5f95b7517f3dd0713e70b9adedb",
+    "line": 70,
+    "record_key": "Orc Skin Artist"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

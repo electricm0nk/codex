@@ -1,0 +1,60 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:22:14Z",
+  "data": {
+    "key": "The Path of Fire ~ Ashen Rebirth",
+    "name": "Path of Fire / Ashen Rebirth",
+    "description": "In using the magic of fire, some rare Witches discover the ability to transform themselves into beings of pure energy. The user gains DR 10/- and Fire Resistance 10, along with flight ~ 30' per round, a minor fire energy touch attack at 2d6 + ~ Dex Mod with a rangeof 20 feet, and is considered intangible. This costs 1 Power per minute. Characters who keep this effect active for more than 1 minute place their forms under considerable strain. The character becomes fatigued. After 2 minutes, he or she becomes exhausted. After 3 minutes, he or she begins taking 1d4 damage per round. Rumors whisper that a few Witches have found ways to transform permanently. If these are true, it could probably be done by managing to keep the effect going ~ without dying for several hours. For +3 CP the user gains the ability to \"jump\" from point to point while in energy form by spending 2 Power. This requires an open path, however crooked, between the starting and ending points but is otherwise equivalent to Dimension Door. For an additional +3 CP and 7 Power this becomes equivalent to Teleportation. Variants for other energy types are quite acceptable. It's the transformation which makes it a fire discipline.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "The Path of Fire ~ Ashen Rebirth"
+      },
+      {
+        "key": "SORTKEY",
+        "value": "Witchcraft_5r"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Paths.WitchcraftOutput.WitchcraftAdvancedAbilities"
+      },
+      {
+        "key": "PREABILITY",
+        "value": "2,CATEGORY=Special Ability,Witchcraft"
+      },
+      {
+        "key": "DESC",
+        "value": "In using the magic of fire, some rare Witches discover the ability to transform themselves into beings of pure energy. The user gains DR 10/- and Fire Resistance 10, along with flight ~ 30' per round, a minor fire energy touch attack at 2d6 + ~ Dex Mod with a rangeof 20 feet, and is considered intangible. This costs 1 Power per minute. Characters who keep this effect active for more than 1 minute place their forms under considerable strain. The character becomes fatigued. After 2 minutes, he or she becomes exhausted. After 3 minutes, he or she begins taking 1d4 damage per round. Rumors whisper that a few Witches have found ways to transform permanently. If these are true, it could probably be done by managing to keep the effect going ~ without dying for several hours. For +3 CP the user gains the ability to \"jump\" from point to point while in energy form by spending 2 Power. This requires an open path, however crooked, between the starting and ending points but is otherwise equivalent to Dimension Door. For an additional +3 CP and 7 Power this becomes equivalent to Teleportation. Variants for other energy types are quite acceptable. It's the transformation which makes it a fire discipline."
+      },
+      {
+        "key": "COST",
+        "value": "6"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.119"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/distant_horizons_games/eclipse_d20_classless/eclipse_abilities_paths.lst",
+    "sha256": "3f67f3883b6c75ba41ab60f4619ac522fd536197d3783e68a97c1a082beb50d5",
+    "line": 702,
+    "record_key": "The Path of Fire ~ Ashen Rebirth"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

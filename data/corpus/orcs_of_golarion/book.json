@@ -1,0 +1,236 @@
+{
+  "campaign": "Orcs of Golarion",
+  "generated_by": "scripts/book_lane.py",
+  "id": "orcs_of_golarion",
+  "kinds": {
+    "ability": {
+      "excluded": {},
+      "files": [
+        "oog_abilities.lst"
+      ],
+      "held": 5,
+      "pcgen": 5
+    },
+    "class_feature": {
+      "excluded": {},
+      "files": [
+        "oog_abilities_class.lst"
+      ],
+      "held": 12,
+      "pcgen": 12
+    },
+    "feat": {
+      "excluded": {},
+      "files": [
+        "oog_feats.lst"
+      ],
+      "held": 11,
+      "pcgen": 11
+    },
+    "race_trait": {
+      "excluded": {
+        "join: made by the whole-tree generators at the batch join (workflow-instruction.md 4.1)": [
+          "orcs_of_golarion:race_trait:trait_fury",
+          "orcs_of_golarion:race_trait:trait_mother_s_rage",
+          "orcs_of_golarion:race_trait:trait_sacred_smasher",
+          "orcs_of_golarion:race_trait:trait_unafraid"
+        ]
+      },
+      "files": [
+        "oog_abilities_race.lst"
+      ],
+      "held": 19,
+      "pcgen": 23
+    },
+    "spell": {
+      "excluded": {},
+      "files": [
+        "oog_spells.lst"
+      ],
+      "held": 6,
+      "pcgen": 6
+    },
+    "template": {
+      "excluded": {},
+      "files": [
+        "oog_templates.lst"
+      ],
+      "held": 4,
+      "pcgen": 4
+    }
+  },
+  "license": {
+    "copyright_lines": 4,
+    "isogl": true,
+    "records_processed": 57,
+    "records_redacted": 6,
+    "third_party_copyright_lines": [
+      3
+    ]
+  },
+  "needs": [
+    {
+      "campaign": "Advanced Player's Guide",
+      "path": "pathfinder/paizo/roleplaying_game/advanced_players_guide",
+      "status": "held:advanced_players_guide"
+    },
+    {
+      "campaign": "Ultimate Magic",
+      "path": "pathfinder/paizo/roleplaying_game/ultimate_magic",
+      "status": "held:ultimate_magic"
+    },
+    {
+      "campaign": "Advanced Class Guide",
+      "path": "pathfinder/paizo/roleplaying_game/advanced_class_guide",
+      "status": "held:advanced_class_guide"
+    }
+  ],
+  "oracle_sha": "7f818006e371188e5717fd18d74d18a420747fc6",
+  "pcgen_path": "pathfinder/paizo/player_companion/orcs_of_golarion",
+  "registry": {
+    "book_dirs": [
+      {}
+    ],
+    "book_source_dates": [
+      {
+        "at": 132,
+        "date": "2010-12"
+      }
+    ],
+    "catalog_module": [
+      {
+        "at": 88,
+        "module": "orcs_of_golarion"
+      }
+    ],
+    "class_feature_primary_files": [
+      {
+        "at": 69,
+        "file": "oog_abilities_class.lst"
+      }
+    ],
+    "feat_gap_arm": [
+      {
+        "at": 83,
+        "variant": "Oog"
+      }
+    ],
+    "feat_gap_package": [
+      {
+        "at": 83
+      }
+    ],
+    "feat_gap_replaced": [
+      {
+        "at": 83
+      }
+    ],
+    "feat_gap_static": [
+      {
+        "at": 83
+      }
+    ],
+    "ingest_diagnostic_book": [
+      {
+        "at": 43
+      }
+    ],
+    "ingest_diagnostic_order": [
+      {
+        "at": 43
+      }
+    ],
+    "rule_set_book_content_dump": [
+      {
+        "at": 100,
+        "variant": "Oog"
+      }
+    ],
+    "rule_set_book_feat_catalog": [
+      {
+        "at": 100,
+        "variant": "Oog"
+      }
+    ],
+    "rule_set_variant": [
+      {
+        "at": 100,
+        "variant": "Oog"
+      }
+    ],
+    "spell_catalog_book": [
+      {
+        "at": 79,
+        "code": "OOG"
+      }
+    ],
+    "spell_catalog_expected": [
+      {
+        "at": 43,
+        "code": "OOG"
+      }
+    ],
+    "spell_catalog_known_book": [
+      {
+        "at": 43,
+        "code": "OOG"
+      }
+    ],
+    "spell_ingest_books": [
+      {
+        "already_ingested": "None",
+        "at": 73,
+        "copy_variants": "false",
+        "dedup_within_book": "false",
+        "display_name": "Orcs of Golarion",
+        "lst_rel": "pathfinder/paizo/player_companion/orcs_of_golarion/oog_spells.lst",
+        "spell_id": "orcs_of_golarion",
+        "table_id": "orcs_of_golarion/spell_list/SPELL_LIST"
+      }
+    ],
+    "spell_ingest_ids": [
+      {
+        "at": 43,
+        "spell_id": "orcs_of_golarion"
+      }
+    ],
+    "spell_lane_books": [
+      {
+        "at": 43,
+        "spell_file": "oog_spells.lst"
+      }
+    ],
+    "spell_list_package": [
+      {
+        "at": 43
+      }
+    ],
+    "spell_list_replaced": [
+      {
+        "at": 43
+      }
+    ],
+    "spell_module": [
+      {}
+    ],
+    "spell_resolver_rows": [
+      {
+        "at": 43,
+        "code": "OOG"
+      }
+    ]
+  },
+  "schema_version": 1,
+  "todo": [
+    {
+      "command": "python3 scripts/book_lane.py run --id orcs_of_golarion --pcgen-path pathfinder/paizo/player_companion/orcs_of_golarion (after the join's generators), then check",
+      "what": "race_trait: 4 unit(s) not made in the lane",
+      "where": "data/corpus/orcs_of_golarion/race_trait/"
+    },
+    {
+      "command": "grep -h '^COPYRIGHT:' \"$PCGEN_CORPUS_ROOT/pathfinder/paizo/player_companion/orcs_of_golarion\"/*.pcc",
+      "what": "third-party COPYRIGHT line(s) [3] (1-based, among the COPYRIGHT: lines): review the units they name before records ship",
+      "where": "pathfinder/paizo/player_companion/orcs_of_golarion/*.pcc"
+    }
+  ]
+}

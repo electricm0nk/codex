@@ -1,0 +1,1 @@
+{"var":"v55f1adfddad79345","label":"Shifter Lion Major","declared_by":["heroes_of_golarion:class_feature:shifter_aspect_lion_major"],"contributions":[{"rule_id":"heroes_of_golarion:class_feature:shifter_aspect_lion_major","expr":{"Const":1},"when":{"Situational":{"text":"when active"}}}],"provenance":{}}

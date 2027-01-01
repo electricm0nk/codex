@@ -1,0 +1,51 @@
+{
+  "codex_generated_name": false,
+  "completeness": "full",
+  "data": {
+    "category": "General",
+    "cost_gp": 50.0,
+    "description": "These sleek and aquadynamic flippers grant their wearer a +2 circumstance bonus on Swim checks to perform complex maneuvers underwater or swim through rough waters. This bonus doesn't stack with racial bonuses on Swim checks from having a swim speed.",
+    "key": "Masterwork Flippers",
+    "name": "Masterwork Flippers",
+    "raw_bonus_chains": [],
+    "raw_tokens": [
+      {
+        "key": "TYPE",
+        "value": "Goods.Clothing.Resizable.Boot.Masterwork"
+      },
+      {
+        "key": "COST",
+        "value": "50"
+      },
+      {
+        "key": "WT",
+        "value": "1"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.56"
+      },
+      {
+        "key": "SPROP",
+        "value": "These sleek and aquadynamic flippers grant their wearer a +2 circumstance bonus on Swim checks to perform complex maneuvers underwater or swim through rough waters. This bonus doesn't stack with racial bonuses on Swim checks from having a swim speed."
+      }
+    ],
+    "weight_lbs": 1.0
+  },
+  "ingested_at": "2026-12-23T10:32:24Z",
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "population": "in_scope",
+  "source": {
+    "kind": "lst_token",
+    "line": 14,
+    "path": "pathfinder/paizo/campaign_setting/aquatic_adventures/aqua_equip.lst",
+    "record_key": "Masterwork Flippers",
+    "sha256": "54974241736867c007f2165c88e46fb5012a0c39ef710bfd4d02cb335d617594"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:literal_magnitudes_only"
+  ]
+}

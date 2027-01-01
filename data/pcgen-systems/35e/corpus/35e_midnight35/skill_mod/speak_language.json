@@ -1,0 +1,32 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "data": {
+    "key": "Speak Language",
+    "name": "Speak Language",
+    "description": null,
+    "mod_of": {
+      "kind": "skill",
+      "key": "Speak Language",
+      "category": null
+    },
+    "raw_tokens": [
+      {
+        "key": "CHOOSE",
+        "value": "LANG|QUALIFIED[TYPE=Midnight]"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/fantasy_flight_games/midnight_campaign/campaign_setting/midnight_skills.lst",
+    "sha256": "8169bbcf2b587af999d3074fbf3e89c5ef49d3a2dbc25e2846cf9849d6568c6c",
+    "line": 76,
+    "record_key": "Speak Language.MOD"
+  },
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

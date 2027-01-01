@@ -1,0 +1,29 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-23T12:44:40Z",
+  "data": {
+    "key": "Codex-Named Unit (equipment_modifier_faction_guide_pcfg_equipmods_lst_27)",
+    "category": "Equipmods",
+    "name": "Codex-Named Unit (equipment_modifier_faction_guide_pcfg_equipmods_lst_27)",
+    "cost_gp": null,
+    "weight_lbs": null,
+    "description": "Treat as cold iron."
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/campaign_setting/faction_guide/pcfg_equipmods.lst",
+    "sha256": "9561efbf97c4c24bce988dbce2bd0bc8005843880164082c111764aa8c68692e",
+    "line": 27,
+    "record_key": "Codex-Named Unit (equipment_modifier_faction_guide_pcfg_equipmods_lst_27)"
+  },
+  "wiring_class": "computed",
+  "wiring_class_signals": [
+    "computed:pre_guard",
+    "derived:cost"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

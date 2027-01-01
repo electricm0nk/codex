@@ -1,0 +1,158 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:57:34Z",
+  "data": {
+    "key": "Fatal Attraction",
+    "name": "Fatal Attraction",
+    "description": "You plant a hidden death urge impulse in the subject's unconscious",
+    "raw_tokens": [
+      {
+        "key": "TYPE",
+        "value": "Psionic"
+      },
+      {
+        "key": "CLASSES",
+        "value": "Psion=4"
+      },
+      {
+        "key": "STAT",
+        "value": "CHA"
+      },
+      {
+        "key": "SCHOOL",
+        "value": "Telepathy"
+      },
+      {
+        "key": "DESCRIPTOR",
+        "value": "Compulsion|Mind-Affecting"
+      },
+      {
+        "key": "COMPS",
+        "value": "Me"
+      },
+      {
+        "key": "CASTTIME",
+        "value": "1 action"
+      },
+      {
+        "key": "RANGE",
+        "value": "Medium"
+      },
+      {
+        "key": "TARGETAREA",
+        "value": "One living creature"
+      },
+      {
+        "key": "DURATION",
+        "value": "Instantaneous"
+      },
+      {
+        "key": "SAVEINFO",
+        "value": "Fortitude negates"
+      },
+      {
+        "key": "SPELLRES",
+        "value": "Yes"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "srdpsionicpowersdefgh"
+      },
+      {
+        "key": "DESC",
+        "value": "You plant a hidden death urge impulse in the subject's unconscious|!PRERULE:1,DisplayFullSpell"
+      }
+    ],
+    "mods": [
+      {
+        "path": "3e/wizards_of_the_coast/srd/psionics/srd_spells_psionic.lst",
+        "line": 444,
+        "raw_tokens": [
+          {
+            "key": "DESC",
+            "value": "The manifester plants a hidden death-urge impulse in the subject's unconscious. The impulse slowly takes root and reinforces itself in the subject's mind over a period of 1d4 days. The subject's conscious mind remains completely unaware of the death urge secretly swelling within. The subject's companions, if any, may each make one Wisdom check on the final day of the time period to notice that the subject seems unaccountably dour and fatalistic. When the urge has grown to an overpowering psychosis (after 1d4 days), the subject looks for the quickest, most likely method to end his or her life and attempts to do so. If nothing better offered itself, the subject would attempt to perform a coup de grace on him or herself. If the subject had no weapon, he or she would attempt to batter him or herself to death on a wall or other surface. If the subject goes through with a method but fails to die, he or she can make another Fortitude save against the original DC to break the compulsion. Otherwise, the urge secretly grows again over 1d4 days, and the cycle repeats.|PRERULE:1,DisplayFullSpell"
+          }
+        ]
+      }
+    ],
+    "effective_tokens": [
+      {
+        "key": "TYPE",
+        "value": "Psionic"
+      },
+      {
+        "key": "CLASSES",
+        "value": "Psion=4"
+      },
+      {
+        "key": "STAT",
+        "value": "CHA"
+      },
+      {
+        "key": "SCHOOL",
+        "value": "Telepathy"
+      },
+      {
+        "key": "DESCRIPTOR",
+        "value": "Compulsion|Mind-Affecting"
+      },
+      {
+        "key": "COMPS",
+        "value": "Me"
+      },
+      {
+        "key": "CASTTIME",
+        "value": "1 action"
+      },
+      {
+        "key": "RANGE",
+        "value": "Medium"
+      },
+      {
+        "key": "TARGETAREA",
+        "value": "One living creature"
+      },
+      {
+        "key": "DURATION",
+        "value": "Instantaneous"
+      },
+      {
+        "key": "SAVEINFO",
+        "value": "Fortitude negates"
+      },
+      {
+        "key": "SPELLRES",
+        "value": "Yes"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "srdpsionicpowersdefgh"
+      },
+      {
+        "key": "DESC",
+        "value": "You plant a hidden death urge impulse in the subject's unconscious|!PRERULE:1,DisplayFullSpell"
+      },
+      {
+        "key": "DESC",
+        "value": "The manifester plants a hidden death-urge impulse in the subject's unconscious. The impulse slowly takes root and reinforces itself in the subject's mind over a period of 1d4 days. The subject's conscious mind remains completely unaware of the death urge secretly swelling within. The subject's companions, if any, may each make one Wisdom check on the final day of the time period to notice that the subject seems unaccountably dour and fatalistic. When the urge has grown to an overpowering psychosis (after 1d4 days), the subject looks for the quickest, most likely method to end his or her life and attempts to do so. If nothing better offered itself, the subject would attempt to perform a coup de grace on him or herself. If the subject had no weapon, he or she would attempt to batter him or herself to death on a wall or other surface. If the subject goes through with a method but fails to die, he or she can make another Fortitude save against the original DC to break the compulsion. Otherwise, the urge secretly grows again over 1d4 days, and the cycle repeats.|PRERULE:1,DisplayFullSpell"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/wizards_of_the_coast/srd/psionics/srd_spells_psionic.lst",
+    "sha256": "ed72e3f02073614a34e6876366c9caf6a1d53798152b4cff66f823979b85a4b6",
+    "line": 129,
+    "record_key": "Fatal Attraction"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

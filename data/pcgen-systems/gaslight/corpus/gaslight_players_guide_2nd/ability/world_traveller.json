@@ -1,0 +1,64 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T18:11:23Z",
+  "data": {
+    "key": "World Traveller",
+    "name": "World Traveller",
+    "description": "This occupation represents people who have toured the world.",
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "Starting Occupation"
+      },
+      {
+        "key": "TYPE",
+        "value": "Occupation"
+      },
+      {
+        "key": "VISIBLE",
+        "value": "DISPLAY"
+      },
+      {
+        "key": "PRETEXT",
+        "value": "Age 25+"
+      },
+      {
+        "key": "DESC",
+        "value": "This occupation represents people who have toured the world."
+      },
+      {
+        "key": "BONUS",
+        "value": "ABILITYPOOL|World Traveller Occupation Skills|2"
+      },
+      {
+        "key": "BONUS",
+        "value": "ABILITYPOOL|World Traveller Feat|1"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|WealthBonus|4"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.92"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "gaslight/battlefield_press/gaslight/gaslight_players_guide_2nd/gaslight_abilities_occupations.lst",
+    "sha256": "02fe57c6d44b0274183981beecfe76488cc0cb5bb5a331683e740f1609ceba70",
+    "line": 54,
+    "record_key": "World Traveller"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

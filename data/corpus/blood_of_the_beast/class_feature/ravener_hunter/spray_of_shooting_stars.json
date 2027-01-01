@@ -1,0 +1,68 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-16T00:51:41Z",
+  "data": {
+    "key": "Ravener Hunter ~ Heavens Mystery ~ Spray of Shooting Stars",
+    "name": "Spray of Shooting Stars",
+    "class": "Inquisitor",
+    "description": "As a standard action, you can unleash a ball of energy that explodes in a 5-foot radius burst dealing %1d4 points of fire damage. A successful Reflex save (DC %2) halves this damage. This attack has a range of 60 feet. You can fire %3 explosive ball(s) per day. You can fire more than one ball at a time, but creatures caught inside more than one simultaneous explosions only take damage once.|RavenerHunterSprayofShootingStarsDamageDice|RavenerHunterRevelationDC|RavenerHunterSprayofShootingStarsTimes",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Ravener Hunter ~ Heavens Mystery ~ Spray of Shooting Stars"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Inquisitor Class Feature.RavenerHunterRevelation.RavenerHunterHeavensRevelation.SpecialAttack.Supernatural"
+      },
+      {
+        "key": "DEFINE",
+        "value": "RavenerHunterSprayofShootingStarsDamageDice|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "RavenerHunterSprayofShootingStarsTimes|0"
+      },
+      {
+        "key": "DESC",
+        "value": "As a standard action, you can unleash a ball of energy that explodes in a 5-foot radius burst dealing %1d4 points of fire damage. A successful Reflex save (DC %2) halves this damage. This attack has a range of 60 feet. You can fire %3 explosive ball(s) per day. You can fire more than one ball at a time, but creatures caught inside more than one simultaneous explosions only take damage once.|RavenerHunterSprayofShootingStarsDamageDice|RavenerHunterRevelationDC|RavenerHunterSprayofShootingStarsTimes"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|RavenerHunterSprayofShootingStarsDamageDice|InquisitorLVL"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|RavenerHunterSprayofShootingStarsTimes|InquisitorLVL/5+1"
+      },
+      {
+        "key": "TYPE",
+        "value": "PFSLegal"
+      },
+      {
+        "key": "PRETYPE",
+        "value": "1,PFSLegal"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/blood_of_the_beast/botb_abilities_class.lst",
+    "sha256": "d2d24209b4a19a9f3fa7171cd3f015de0fe07c16a9dfeb9ebfa9a54b44707cc6",
+    "line": 463,
+    "record_key": "Ravener Hunter ~ Heavens Mystery ~ Spray of Shooting Stars"
+  },
+  "wiring_class": "derived",
+  "wiring_class_signals": [
+    "derived:bonus"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

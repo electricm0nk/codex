@@ -1,0 +1,70 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-27T01:05:02Z",
+  "data": {
+    "key": "Dragonborn ~ Damage Resistance",
+    "name": "Damage Resistance",
+    "description": "You have resistance to the damage type associated with your draconic ancestry.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Dragonborn ~ Damage Resistance"
+      },
+      {
+        "key": "SORTKEY",
+        "value": "1_Race"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Dragonborn Trait.Base Dragonborn Trait.SpecialQuality.Race Trait"
+      },
+      {
+        "key": "DESC",
+        "value": "You have resistance to the damage type associated with your draconic ancestry."
+      },
+      {
+        "key": "DESC",
+        "value": " Acid. |PREVAREQ:DragonbornBreathWeapon_Acid,1"
+      },
+      {
+        "key": "DESC",
+        "value": " Lightning. |PREVAREQ:DragonbornBreathWeapon_Lightning,1"
+      },
+      {
+        "key": "DESC",
+        "value": " Poison. |PREVAREQ:DragonbornBreathWeapon_Poison,1"
+      },
+      {
+        "key": "DESC",
+        "value": " Fire. |PREVAREQ:DragonbornBreathWeapon_Fire,1"
+      },
+      {
+        "key": "DESC",
+        "value": " Cold. |PREVAREQ:DragonbornBreathWeapon_Cold,1"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p."
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "5e/wizards_of_the_coast/srd5/srd5_abilities_race.lst",
+    "sha256": "60e7ef269c326535204dd8810e3e304bf5b5669cb377a2d5adc050cf7ec2301c",
+    "line": 102,
+    "record_key": "Dragonborn ~ Damage Resistance"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

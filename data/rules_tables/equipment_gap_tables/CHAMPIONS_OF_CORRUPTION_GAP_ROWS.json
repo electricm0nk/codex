@@ -1,0 +1,283 @@
+{
+  "format": "codex.rules_tables/1",
+  "table": "equipment_gap_tables/CHAMPIONS_OF_CORRUPTION_GAP_ROWS",
+  "licence": {
+    "license": "OGL",
+    "book": "equipment_gap_tables",
+    "screen": "pi_screening::classify_field",
+    "pi_hits": [],
+    "redacted": []
+  },
+  "rows": [
+    {
+      "book": "COC",
+      "key": "Poison (Peasant's Woe)",
+      "name": "Poison (Peasant's Woe)",
+      "category": "General",
+      "cost_gp": 400.0,
+      "weight_lbs": null,
+      "description": "Injury; Fort DC 15; Onset -; Freq 1 rd (4); Effect -10 ft. speed, 1 Dex dmg; Cure 1 save",
+      "name_pi_citation": null
+    },
+    {
+      "book": "COC",
+      "key": "Poison (Brain Blot)",
+      "name": "Poison (Brain Blot)",
+      "category": "General",
+      "cost_gp": 800.0,
+      "weight_lbs": null,
+      "description": "Inhaled; Fort DC 13; Onset 1 min; Freq 1 min (6); Effect -5 concentration/1 hr, 1 Int dmg; Cure 1 save",
+      "name_pi_citation": null
+    },
+    {
+      "book": "COC",
+      "key": "Poison (Everwake Serum)",
+      "name": "Poison (Everwake Serum)",
+      "category": "General",
+      "cost_gp": 2500.0,
+      "weight_lbs": null,
+      "description": "Ingested; Fort DC 17; Onset -; Freq 1 day (5) Effect No sleep; Cure 2 consecutive saves",
+      "name_pi_citation": null
+    },
+    {
+      "book": "COC",
+      "key": "Drug (Euphoric Healing)",
+      "name": "Drug (Euphoric Healing)",
+      "category": "General",
+      "cost_gp": 0.0,
+      "weight_lbs": null,
+      "description": "Spell; Addiction minor, Fortitude DC 13; Effect 24 hr.; -2 penalty against all mind-affecting spells cast by the amulet's wearer; 1 Wis damage",
+      "name_pi_citation": null
+    },
+    {
+      "book": "COC",
+      "key": "Amulet of Euphoric Healing",
+      "name": "Amulet of Euphoric Healing",
+      "category": "General",
+      "cost_gp": 12000.0,
+      "weight_lbs": 1.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "COC",
+      "key": "Collar of Unliving Servitude",
+      "name": "Collar of Unliving Servitude",
+      "category": "General",
+      "cost_gp": 14000.0,
+      "weight_lbs": 1.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "COC",
+      "key": "Dark Life Ring",
+      "name": "Dark Life Ring",
+      "category": "General",
+      "cost_gp": 1250.0,
+      "weight_lbs": null,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "COC",
+      "key": "Dirgesinger's Choir",
+      "name": "Dirgesinger's Choir",
+      "category": "General",
+      "cost_gp": 34000.0,
+      "weight_lbs": 3.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "COC",
+      "key": "Elixir of Repression",
+      "name": "Elixir of Repression",
+      "category": "General",
+      "cost_gp": 150.0,
+      "weight_lbs": null,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "COC",
+      "key": "Hand of Hoarded Deaths",
+      "name": "Hand of Hoarded Deaths",
+      "category": "General",
+      "cost_gp": 25000.0,
+      "weight_lbs": null,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "COC",
+      "key": "Ring of Plagues",
+      "name": "Ring of Plagues",
+      "category": "General",
+      "cost_gp": 20000.0,
+      "weight_lbs": null,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "COC",
+      "key": "Shadow Piercing (Body/Minor)",
+      "name": "Shadow Piercing (Body/Minor)",
+      "category": "General",
+      "cost_gp": 1800.0,
+      "weight_lbs": null,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "COC",
+      "key": "Shadow Piercing (Body/Major)",
+      "name": "Shadow Piercing (Body/Major)",
+      "category": "General",
+      "cost_gp": 2400.0,
+      "weight_lbs": null,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "COC",
+      "key": "Shadow Piercing (Body/Greater)",
+      "name": "Shadow Piercing (Body/Greater)",
+      "category": "General",
+      "cost_gp": 3200.0,
+      "weight_lbs": null,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "COC",
+      "key": "Shadow Piercing (Chest/Minor)",
+      "name": "Shadow Piercing (Chest/Minor)",
+      "category": "General",
+      "cost_gp": 2200.0,
+      "weight_lbs": null,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "COC",
+      "key": "Shadow Piercing (Chest/Major)",
+      "name": "Shadow Piercing (Chest/Major)",
+      "category": "General",
+      "cost_gp": 3750.0,
+      "weight_lbs": null,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "COC",
+      "key": "Shadow Piercing (Chest/Greater)",
+      "name": "Shadow Piercing (Chest/Greater)",
+      "category": "General",
+      "cost_gp": 5750.0,
+      "weight_lbs": null,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "COC",
+      "key": "Shadow Piercing (Eye/Minor)",
+      "name": "Shadow Piercing (Eye/Minor)",
+      "category": "General",
+      "cost_gp": 6000.0,
+      "weight_lbs": null,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "COC",
+      "key": "Shadow Piercing (Eye/Major)",
+      "name": "Shadow Piercing (Eye/Major)",
+      "category": "General",
+      "cost_gp": 18000.0,
+      "weight_lbs": null,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "COC",
+      "key": "Shadow Piercing (Eye/Greater)",
+      "name": "Shadow Piercing (Eye/Greater)",
+      "category": "General",
+      "cost_gp": 32000.0,
+      "weight_lbs": null,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "COC",
+      "key": "Shadow Piercing (Head/Minor)",
+      "name": "Shadow Piercing (Head/Minor)",
+      "category": "General",
+      "cost_gp": 3750.0,
+      "weight_lbs": null,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "COC",
+      "key": "Shadow Piercing (Head/Major)",
+      "name": "Shadow Piercing (Head/Major)",
+      "category": "General",
+      "cost_gp": 6000.0,
+      "weight_lbs": null,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "COC",
+      "key": "Shadow Piercing (Head/Greater)",
+      "name": "Shadow Piercing (Head/Greater)",
+      "category": "General",
+      "cost_gp": 33600.0,
+      "weight_lbs": null,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "COC",
+      "key": "Shadow Piercing (Suspension/Minor)",
+      "name": "Shadow Piercing (Suspension/Minor)",
+      "category": "General",
+      "cost_gp": 6000.0,
+      "weight_lbs": null,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "COC",
+      "key": "Shadow Piercing (Suspension/Major)",
+      "name": "Shadow Piercing (Suspension/Major)",
+      "category": "General",
+      "cost_gp": 7200.0,
+      "weight_lbs": null,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "COC",
+      "key": "Shadow Piercing (Suspension/Greater)",
+      "name": "Shadow Piercing (Suspension/Greater)",
+      "category": "General",
+      "cost_gp": 11200.0,
+      "weight_lbs": null,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "COC",
+      "key": "Sinner's Wage",
+      "name": "Sinner's Wage",
+      "category": "General",
+      "cost_gp": 500.0,
+      "weight_lbs": null,
+      "description": null,
+      "name_pi_citation": null
+    }
+  ]
+}

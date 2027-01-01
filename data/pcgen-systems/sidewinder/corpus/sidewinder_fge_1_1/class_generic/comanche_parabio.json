@@ -1,0 +1,148 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T18:07:59Z",
+  "data": {
+    "key": "Comanche Parabio",
+    "name": "Comanche Parabio",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "HD",
+        "value": "8"
+      },
+      {
+        "key": "TYPE",
+        "value": "PC.Prestige"
+      },
+      {
+        "key": "MAXLEVEL",
+        "value": "5"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.13"
+      },
+      {
+        "key": "BONUS",
+        "value": "COMBAT|BASEAB|classlevel(\"APPLIEDAS=NONEPIC\")*3/4|TYPE=Base.REPLACE"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|BASE.Fortitude,BASE.Reflex,BASE.Will|classlevel(\"APPLIEDAS=NONEPIC\")/2+1"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|Reputation|CL/4+2"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|ClassDefense|(CL+1)/2"
+      },
+      {
+        "key": "FACT",
+        "value": "Abb|Cmp"
+      }
+    ],
+    "class_lines": [
+      {
+        "line": 8,
+        "head": "CLASS:Comanche Parabio",
+        "raw_tokens": [
+          {
+            "key": "PREABILITY",
+            "value": "1,CATEGORY=FEAT,Trustworthy"
+          },
+          {
+            "key": "PRESKILL",
+            "value": "2,Diplomacy=10,Intimidate=10"
+          },
+          {
+            "key": "PREVARGTEQ",
+            "value": "Reputation,6"
+          }
+        ]
+      },
+      {
+        "line": 10,
+        "head": "CLASS:Comanche Parabio",
+        "raw_tokens": [
+          {
+            "key": "STARTSKILLPTS",
+            "value": "4"
+          },
+          {
+            "key": "CSKILL",
+            "value": "Bluff|Diplomacy|Gather Information|Intimidate|Knowledge (Current Events)|Knowledge (History)|Knowledge (Popular Culture)|Listen|Profession|Read/Write Language|Ride|Sense Motive|SPEAK LANGUAGE"
+          }
+        ]
+      },
+      {
+        "line": 11,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "SAB",
+            "value": "Great Orator"
+          }
+        ]
+      },
+      {
+        "line": 12,
+        "head": "2",
+        "raw_tokens": [
+          {
+            "key": "SAB",
+            "value": "Battle Medicine"
+          }
+        ]
+      },
+      {
+        "line": 13,
+        "head": "3",
+        "raw_tokens": [
+          {
+            "key": "SAB",
+            "value": "Vision Quest"
+          }
+        ]
+      },
+      {
+        "line": 14,
+        "head": "4",
+        "raw_tokens": [
+          {
+            "key": "SAB",
+            "value": "Rally War Party"
+          }
+        ]
+      },
+      {
+        "line": 15,
+        "head": "5",
+        "raw_tokens": [
+          {
+            "key": "SAB",
+            "value": "Great Puha"
+          }
+        ]
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "sidewinder/doghouse_rules/fort_griffin_echo/volume1number1/fge-1-1_classes_prestige.lst",
+    "sha256": "bbb3ff54583fd313f4d642f1762bf259918819cd268017169d2ba116b2aae9ed",
+    "line": 6,
+    "record_key": "Comanche Parabio"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

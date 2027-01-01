@@ -1,0 +1,60 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:23:29Z",
+  "data": {
+    "key": "Lore Delving",
+    "name": "Lore Delving",
+    "description": "You are proficient at languages and knowledge skills.",
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "FEAT"
+      },
+      {
+        "key": "TYPE",
+        "value": "General"
+      },
+      {
+        "key": "PREDEITY",
+        "value": "1,Althain"
+      },
+      {
+        "key": "PRESKILL",
+        "value": "1,TYPE.Knowledge=4"
+      },
+      {
+        "key": "PRESTAT",
+        "value": "1,INT=13"
+      },
+      {
+        "key": "DESC",
+        "value": "You are proficient at languages and knowledge skills."
+      },
+      {
+        "key": "CSKILL",
+        "value": "TYPE=Knowledge|Speak Language"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.12"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/fantasy_community_council/diadamon_pantheon/diadamon_feat.lst",
+    "sha256": "35458d4e99676dc398b07f87e9c0c8a534977a26de1670d389bd8916e4d93b46",
+    "line": 16,
+    "record_key": "Lore Delving"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

@@ -1,0 +1,48 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:58:56Z",
+  "data": {
+    "key": "One with the Vehicle",
+    "name": "One with the Vehicle",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "TYPE",
+        "value": "DriverAbility"
+      },
+      {
+        "key": "VISIBLE",
+        "value": "NO"
+      },
+      {
+        "key": "SAB",
+        "value": "One with the Vehicle"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|vdefense|ClassDefense"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.101"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "modern/battlefield_press/pulp_fantasy/pulp_fantasy_rpg/pulpfantasy_feats_hidden.lst",
+    "sha256": "877a842c7ce8e56255ef3c6a6a23c5924130057557180919535345c85aceeae8",
+    "line": 241,
+    "record_key": "One with the Vehicle"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

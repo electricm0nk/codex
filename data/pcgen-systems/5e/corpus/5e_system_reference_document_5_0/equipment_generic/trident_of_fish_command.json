@@ -1,0 +1,162 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-27T01:05:03Z",
+  "data": {
+    "key": "Trident Of Fish Command",
+    "name": "Trident Of Fish Command",
+    "description": null,
+    "raw_tokens": [],
+    "copy_of": {
+      "key": "Trident",
+      "path": "5e/wizards_of_the_coast/srd5/srd5_equip_arms_armor.lst",
+      "line": 74
+    },
+    "mods": [
+      {
+        "path": "5e/wizards_of_the_coast/srd5/srd5_equip_magic.lst",
+        "line": 244,
+        "raw_tokens": [
+          {
+            "key": "TYPE",
+            "value": "Very Rare.Attunement"
+          },
+          {
+            "key": "DEFINE",
+            "value": "Attunement_Trident_Of_Fish_Command|0"
+          },
+          {
+            "key": "SOURCEPAGE",
+            "value": "srd5"
+          },
+          {
+            "key": "SOURCELINK",
+            "value": "http://www.5esrd.com/gamemastering/magic-items/"
+          },
+          {
+            "key": "BONUS",
+            "value": "VAR|Attunement_Trident_Of_Fish_Command|1"
+          },
+          {
+            "key": "SPROP",
+            "value": "Attuned to Item - This trident is a magic weapon. It has 3 charges. While you carry it, you can use an action and expend 1 charge to cast dominate beast (save DC 15) from it on a beast that has an innate swimming speed. The trident regains 1d3 expended charges daily at dawn.|PREABILITY:1,CATEGORY=Attunement,Trident Of Fish Command"
+          },
+          {
+            "key": "SPROP",
+            "value": "Not attuned to Item|!PREABILITY:1,CATEGORY=Attunement,Trident Of Fish Command"
+          }
+        ]
+      }
+    ],
+    "effective_tokens": [
+      {
+        "key": "KEY",
+        "value": "Trident"
+      },
+      {
+        "key": "PROFICIENCY",
+        "value": "WEAPON|Trident"
+      },
+      {
+        "key": "TYPE",
+        "value": "Weapon.Resizable.Melee.Manufactured.Weapon_Melee.Piercing.Increment3.Martial"
+      },
+      {
+        "key": "COST",
+        "value": "5"
+      },
+      {
+        "key": "WT",
+        "value": "4"
+      },
+      {
+        "key": "CRITRANGE",
+        "value": "1"
+      },
+      {
+        "key": "DAMAGE",
+        "value": "1d8"
+      },
+      {
+        "key": "WIELD",
+        "value": "OneHanded"
+      },
+      {
+        "key": "RANGE",
+        "value": "20"
+      },
+      {
+        "key": "SIZE",
+        "value": "M"
+      },
+      {
+        "key": "QUALITY",
+        "value": "RangeLongMult|3"
+      },
+      {
+        "key": "QUALITY",
+        "value": "ShortRange|20"
+      },
+      {
+        "key": "QUALITY",
+        "value": "LongRange|60"
+      },
+      {
+        "key": "FACT",
+        "value": "ShortRange|20"
+      },
+      {
+        "key": "FACT",
+        "value": "LongRange|60"
+      },
+      {
+        "key": "FACT",
+        "value": "RangeLongMult|3"
+      },
+      {
+        "key": "TYPE",
+        "value": "Very Rare.Attunement"
+      },
+      {
+        "key": "DEFINE",
+        "value": "Attunement_Trident_Of_Fish_Command|0"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "srd5"
+      },
+      {
+        "key": "SOURCELINK",
+        "value": "http://www.5esrd.com/gamemastering/magic-items/"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|Attunement_Trident_Of_Fish_Command|1"
+      },
+      {
+        "key": "SPROP",
+        "value": "Attuned to Item - This trident is a magic weapon. It has 3 charges. While you carry it, you can use an action and expend 1 charge to cast dominate beast (save DC 15) from it on a beast that has an innate swimming speed. The trident regains 1d3 expended charges daily at dawn.|PREABILITY:1,CATEGORY=Attunement,Trident Of Fish Command"
+      },
+      {
+        "key": "SPROP",
+        "value": "Not attuned to Item|!PREABILITY:1,CATEGORY=Attunement,Trident Of Fish Command"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "5e/wizards_of_the_coast/srd5/srd5_equip_magic.lst",
+    "sha256": "818fb7ba08a116e02c191b61c97b24340cd5776c8f4562dde6a7a4b9c25a1fd2",
+    "line": 52,
+    "record_key": "Trident Of Fish Command"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

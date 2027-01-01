@@ -1,0 +1,48 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-23T09:33:18Z",
+  "data": {
+    "key": "Combat Trick ~ Armored Athlete",
+    "name": "Combat Trick / Armored Athlete",
+    "description": "You can spend 3 stamina points to take 10 on a Dexterity- or Strength-based skill that is associated with this feat even when doing so would not normally allowed because of the strenuous circumstances.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Combat Trick ~ Armored Athlete"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "SpecialQuality.Combat Trick"
+      },
+      {
+        "key": "DESC",
+        "value": "You can spend 3 stamina points to take 10 on a Dexterity- or Strength-based skill that is associated with this feat even when doing so would not normally allowed because of the strenuous circumstances."
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.20"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/armor_masters_handbook/support/amh_abilities_pu_mtt.lst",
+    "sha256": "734a9fac77a8723c2870a3b03f5dcd60028aa625ce89df5f6b29d4c01ee6b190",
+    "line": 9,
+    "record_key": "Combat Trick ~ Armored Athlete"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

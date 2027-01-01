@@ -1,0 +1,76 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:42:42Z",
+  "data": {
+    "key": "INT_ITEM_INT_19",
+    "name": "Int. Item Ability Int 19",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "INT_ITEM_INT_19"
+      },
+      {
+        "key": "NAMEOPT",
+        "value": "NOTHING"
+      },
+      {
+        "key": "TYPE",
+        "value": "IntItem"
+      },
+      {
+        "key": "COST",
+        "value": "0"
+      },
+      {
+        "key": "VISIBLE",
+        "value": "QUALIFY"
+      },
+      {
+        "key": "ITYPE",
+        "value": "AbilityInt.Int19"
+      },
+      {
+        "key": "REPLACES",
+        "value": "INT_ITEM_INT_12,INT_ITEM_INT_13,INT_ITEM_INT_14,INT_ITEM_INT_15,INT_ITEM_INT_16,INT_ITEM_INT_17,INT_ITEM_INT_18,INT_ITEM_INT_10"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "RSRD MagicItemsVI"
+      },
+      {
+        "key": "PRETYPE",
+        "value": "2,IntItem,Type8"
+      },
+      {
+        "key": "!PRETYPE",
+        "value": "3,IntItem,AbilityCha,AbilityWis"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|ItemEgo|4"
+      },
+      {
+        "key": "SPROP",
+        "value": "Int 19"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/wizards_of_the_coast/rsrd/basics/rsrd_equipmods.lst",
+    "sha256": "edf47287537460ced8cee63e0d2794266fb0644109ed7f56b61d2bc398890474",
+    "line": 770,
+    "record_key": "INT_ITEM_INT_19"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

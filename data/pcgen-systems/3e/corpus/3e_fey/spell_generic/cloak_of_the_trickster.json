@@ -1,0 +1,80 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:55:09Z",
+  "data": {
+    "key": "Cloak of the Trickster",
+    "name": "Cloak of the Trickster",
+    "description": "If subject is motionless, it is invisible",
+    "raw_tokens": [
+      {
+        "key": "TYPE",
+        "value": "Divine"
+      },
+      {
+        "key": "CLASSES",
+        "value": "Ranger=4"
+      },
+      {
+        "key": "DOMAINS",
+        "value": "Fey=4"
+      },
+      {
+        "key": "SCHOOL",
+        "value": "Abjuration"
+      },
+      {
+        "key": "COMPS",
+        "value": "V S F"
+      },
+      {
+        "key": "CASTTIME",
+        "value": "1 Action"
+      },
+      {
+        "key": "RANGE",
+        "value": "Personal or Touch"
+      },
+      {
+        "key": "TARGETAREA",
+        "value": "You, creature or object weighing up to (CASTERLEVEL*100)lbs"
+      },
+      {
+        "key": "DURATION",
+        "value": "(CASTERLEVEL*10) minutes"
+      },
+      {
+        "key": "SAVEINFO",
+        "value": "None or Will Negates"
+      },
+      {
+        "key": "SPELLRES",
+        "value": "No or Yes"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.35"
+      },
+      {
+        "key": "DESC",
+        "value": "If subject is motionless, it is invisible"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/mongoose_publishing/encyclopaedia_divine/fey_magic/fey_spells.lst",
+    "sha256": "c2dac5acbd464e7f5cc6b2b931d9466065e370bd23cf2a4594a203dd39cc3c4a",
+    "line": 6,
+    "record_key": "Cloak of the Trickster"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

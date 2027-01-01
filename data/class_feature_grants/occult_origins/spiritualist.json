@@ -1,0 +1,92 @@
+[
+  {
+    "key": "Fated Guide ~ Divine Purpose",
+    "class": "Spiritualist",
+    "level": 1,
+    "level_explicit": true,
+    "gate": "preclass",
+    "granted_via_archetype": true,
+    "corpus_record_exists": true,
+    "source": {
+      "kind": "class_feature_grant",
+      "path": "pathfinder/paizo/player_companion/occult_origins/oo_abilities_class.lst",
+      "sha256": "3939510143ab2e494ca8048a7bc6a314a0c8f665271b64218ff5d6bf37f97a39",
+      "line": 204
+    }
+  },
+  {
+    "key": "Fated Guide ~ Iron Bond",
+    "class": "Spiritualist",
+    "level": 9,
+    "level_explicit": true,
+    "gate": "preclass",
+    "granted_via_archetype": true,
+    "corpus_record_exists": true,
+    "source": {
+      "kind": "class_feature_grant",
+      "path": "pathfinder/paizo/player_companion/occult_origins/oo_abilities_class.lst",
+      "sha256": "3939510143ab2e494ca8048a7bc6a314a0c8f665271b64218ff5d6bf37f97a39",
+      "line": 204
+    }
+  },
+  {
+    "key": "Fated Guide ~ Phantom",
+    "class": "Spiritualist",
+    "level": 1,
+    "level_explicit": true,
+    "gate": "preclass",
+    "granted_via_archetype": true,
+    "corpus_record_exists": true,
+    "source": {
+      "kind": "class_feature_grant",
+      "path": "pathfinder/paizo/player_companion/occult_origins/oo_abilities_class.lst",
+      "sha256": "3939510143ab2e494ca8048a7bc6a314a0c8f665271b64218ff5d6bf37f97a39",
+      "line": 204
+    }
+  },
+  {
+    "key": "Fated Guide ~ Shepherd to the Dead",
+    "class": "Spiritualist",
+    "level": 1,
+    "level_explicit": true,
+    "gate": "preclass",
+    "granted_via_archetype": true,
+    "corpus_record_exists": true,
+    "source": {
+      "kind": "class_feature_grant",
+      "path": "pathfinder/paizo/player_companion/occult_origins/oo_abilities_class.lst",
+      "sha256": "3939510143ab2e494ca8048a7bc6a314a0c8f665271b64218ff5d6bf37f97a39",
+      "line": 204
+    }
+  },
+  {
+    "key": "Fated Guide ~ Thanatopic Bonded Manifestation",
+    "class": "Spiritualist",
+    "level": 3,
+    "level_explicit": true,
+    "gate": "preclass",
+    "granted_via_archetype": true,
+    "corpus_record_exists": true,
+    "source": {
+      "kind": "class_feature_grant",
+      "path": "pathfinder/paizo/player_companion/occult_origins/oo_abilities_class.lst",
+      "sha256": "3939510143ab2e494ca8048a7bc6a314a0c8f665271b64218ff5d6bf37f97a39",
+      "line": 204
+    }
+  },
+  {
+    "key": "Fated Guide ~ Undeniable Bond",
+    "class": "Spiritualist",
+    "level": 16,
+    "level_explicit": true,
+    "gate": "preclass",
+    "granted_via_archetype": true,
+    "corpus_record_exists": true,
+    "source": {
+      "kind": "class_feature_grant",
+      "path": "pathfinder/paizo/player_companion/occult_origins/oo_abilities_class.lst",
+      "sha256": "3939510143ab2e494ca8048a7bc6a314a0c8f665271b64218ff5d6bf37f97a39",
+      "line": 204
+    }
+  }
+]

@@ -1,0 +1,56 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:47:52Z",
+  "data": {
+    "key": "Slip Shot",
+    "name": "Slip Shot",
+    "description": "You can fire a maximum of 3 bullets as a full action at any targets within your revolver's first range increment, with a penalty to hit of -3 per bullet.",
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "FEAT"
+      },
+      {
+        "key": "TYPE",
+        "value": "General"
+      },
+      {
+        "key": "PREABILITY",
+        "value": "1,CATEGORY=FEAT,Fannin'"
+      },
+      {
+        "key": "PRESTAT",
+        "value": "2,DEX=16,STR=13"
+      },
+      {
+        "key": "PRETOTALAB",
+        "value": "6"
+      },
+      {
+        "key": "DESC",
+        "value": "You can fire a maximum of 3 bullets as a full action at any targets within your revolver's first range increment, with a penalty to hit of -3 per bullet."
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.14"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "deadlands/pinnacle_entertainment/deadlands/the_way_of_the_gun/waygunfeats.lst",
+    "sha256": "eb499431cbf53aa9bc8620d43cb0287462d4a411564bf87adecb6297c70425ba",
+    "line": 11,
+    "record_key": "Slip Shot"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

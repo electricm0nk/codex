@@ -1,0 +1,28 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T03:04:07Z",
+  "data": {
+    "key": "Scale and Skin",
+    "category": "General",
+    "name": "Scale and Skin",
+    "description": "When you are changed by magic, your skin also toughens. Whenever a transmutation spell or spell-like ability affects you, your natural armor bonus increases by 1. If you have no natural armor bonus to Armor Class, treat your natural armor bonus as 0 for the purposes of this feat. The bonus to your natural armor bonus increases by 2 if the caster level of the effect is 10th or higher.",
+    "prerequisites": [
+      "PREVARGTEQ:PreStatScore_CON,13"
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/magic_tactics_toolbox/magtt_feats.lst",
+    "sha256": "f67788b5f4340cc66bd71a7f097386a4fd9dc96caf80741690918a5d05c6db7a",
+    "line": 44,
+    "record_key": "Scale and Skin"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

@@ -1,0 +1,97 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-16T00:51:41Z",
+  "data": {
+    "key": "Naga Bloodrager Bloodline ~ Naga Defenses",
+    "name": "Naga Defenses",
+    "class": "Bloodrager",
+    "description": "When entering a bloodrage, you gain a +%1 enhancement bonus to your natural armor bonus and a +%2 bonus on saves against poison.|NagaBloodlineArmorBonus|NagaBloodlinePoisonResistance|PREVARLT:BloodragerBloodlineLVL,20",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Naga Bloodrager Bloodline ~ Naga Defenses"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Class Feature.Bloodrager Class Feature.Naga Bloodrager Bloodline ~ Power LVL 08.Bloodrager Bloodline Power.SpecialQuality.Supernatural"
+      },
+      {
+        "key": "PREABILITY",
+        "value": "1,CATEGORY=Special Ability,Bloodrager Bloodline ~ Naga"
+      },
+      {
+        "key": "PREVARGTEQ",
+        "value": "Bloodrager_Naga_BloodlineProgressionLVL,8"
+      },
+      {
+        "key": "DEFINE",
+        "value": "Bloodrager_Naga_BloodlinePower8LVL|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "NagaBloodlineArmorBonus|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "NagaBloodlinePoisonResistance|0"
+      },
+      {
+        "key": "DESC",
+        "value": "When entering a bloodrage, you gain a +%1 enhancement bonus to your natural armor bonus and a +%2 bonus on saves against poison.|NagaBloodlineArmorBonus|NagaBloodlinePoisonResistance|PREVARLT:BloodragerBloodlineLVL,20"
+      },
+      {
+        "key": "DESC",
+        "value": "When entering a bloodrage, you gain a +%1 enhancement bonus to your natural armor bonus and you gain immunity to poison.|NagaBloodlineArmorBonus|PREVARGTEQ:BloodragerBloodlineLVL,20"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|NagaBloodlineArmorBonus|2+if(BloodragerBloodlineLVL>=16,2,0)+if(BloodragerBloodlineLVL>=20,2,0)"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|NagaBloodlinePoisonResistance|4+if(BloodragerBloodlineLVL>=16,4,0)"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.16"
+      },
+      {
+        "key": "ASPECT",
+        "value": "ChildAbility|NagaBloodragerBloodlinePowers"
+      },
+      {
+        "key": "TEMPBONUS",
+        "value": "PC|COMBAT|AC|NagaBloodlineArmorBonus|TYPE=NaturalArmor"
+      },
+      {
+        "key": "TYPE",
+        "value": "PFSLegal"
+      },
+      {
+        "key": "PRETYPE",
+        "value": "1,PFSLegal"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/blood_of_the_beast/botb_abilities_class.lst",
+    "sha256": "d2d24209b4a19a9f3fa7171cd3f015de0fe07c16a9dfeb9ebfa9a54b44707cc6",
+    "line": 263,
+    "record_key": "Naga Bloodrager Bloodline ~ Naga Defenses"
+  },
+  "wiring_class": "computed",
+  "wiring_class_signals": [
+    "computed:pre_guard",
+    "computed:tempbonus"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

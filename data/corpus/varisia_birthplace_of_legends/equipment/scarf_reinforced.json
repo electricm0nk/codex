@@ -1,0 +1,51 @@
+{
+  "codex_generated_name": false,
+  "completeness": "full",
+  "data": {
+    "category": "General",
+    "cost_gp": 10.0,
+    "description": "This Reinforced Scarf has hardness 10 and 4 hit points. It can be burst with a DC 24 Strength check",
+    "key": "Scarf (Reinforced)",
+    "name": "Scarf (Reinforced)",
+    "raw_bonus_chains": [],
+    "raw_tokens": [
+      {
+        "key": "TYPE",
+        "value": "Goods.Clothing.Resizable"
+      },
+      {
+        "key": "COST",
+        "value": "10"
+      },
+      {
+        "key": "WT",
+        "value": "1"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.15"
+      },
+      {
+        "key": "SPROP",
+        "value": "This Reinforced Scarf has hardness 10 and 4 hit points. It can be burst with a DC 24 Strength check"
+      }
+    ],
+    "weight_lbs": 1.0
+  },
+  "ingested_at": "2026-12-24T03:03:29Z",
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "population": "in_scope",
+  "source": {
+    "kind": "lst_token",
+    "line": 12,
+    "path": "pathfinder/paizo/player_companion/varisia_birthplace_of_legends/vbol_equip_general.lst",
+    "record_key": "Scarf (Reinforced)",
+    "sha256": "7f37a9c8e4c1fe8fa297c9288d3cc2abee042b608ef119658aa96194dc31b0b3"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:literal_magnitudes_only"
+  ]
+}

@@ -1,0 +1,29 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T03:04:07Z",
+  "data": {
+    "key": "Masterpiece (Illusion's Decree)",
+    "category": "Masterpiece",
+    "name": "Masterpiece (Illusion's Decree)",
+    "description": "You learn the masterpiece Illusion's Decree",
+    "prerequisites": [
+      "PREVARGTEQ:MasterpieceLVL,1",
+      "PRESKILL:1,Perform (comedy)=5,Perform (oratory)=5"
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/harrow_handbook/hh_feats.lst",
+    "sha256": "da55454ebfd59e3998bb4713064b52b26dc080aab9d73754daaca36ac30268d6",
+    "line": 22,
+    "record_key": "Masterpiece (Illusion's Decree)"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

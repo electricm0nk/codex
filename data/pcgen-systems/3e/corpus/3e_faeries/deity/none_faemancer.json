@@ -1,0 +1,52 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:52:20Z",
+  "data": {
+    "key": "None (Faemancer)",
+    "name": "None (Faemancer)",
+    "raw_tokens": [
+      {
+        "key": "DOMAINS",
+        "value": "Air,Animal,Chaos,Dream,Fey,Luck,Magic,Plant,Protection,Travel,Trickery|PREALIGN:CG,CN"
+      },
+      {
+        "key": "DESC",
+        "value": "Grants access to the Air, Animal, Chaos, Dream, Fey, Luck, Magic, Plant, Protection, Travel, or Trickery domain."
+      },
+      {
+        "key": "FACT",
+        "value": "Symbol|None"
+      },
+      {
+        "key": "ALIGN",
+        "value": "CN"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.20"
+      },
+      {
+        "key": "PRECLASS",
+        "value": "1,Faemancer=1"
+      }
+    ],
+    "description": "Grants access to the Air, Animal, Chaos, Dream, Fey, Luck, Magic, Plant, Protection, Travel, or Trickery domain."
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/dragonwing_games/bastion_press/faeries/faeries_deities.lst",
+    "sha256": "404297f5e01ba4de304dd7e05d3ea58d6dc764e53f95f5e141759699828c84bc",
+    "line": 6,
+    "record_key": "None (Faemancer)"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:simple_filename_kind_ingest"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

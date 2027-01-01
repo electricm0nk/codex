@@ -1,0 +1,51 @@
+{
+  "codex_generated_name": false,
+  "completeness": "full",
+  "data": {
+    "category": "MagicItems",
+    "cost_gp": 45000.0,
+    "description": "Once per week can summon 2d4+2 2nd level human barbarians to fight for the character who summoned them. Barbarians have same alignment as horn.",
+    "key": "Aligned Horn of Valhalla",
+    "name": "Aligned Horn of Valhalla",
+    "raw_bonus_chains": [],
+    "raw_tokens": [
+      {
+        "key": "TYPE",
+        "value": "Magic.Wondrous.Instrument"
+      },
+      {
+        "key": "COST",
+        "value": "45000"
+      },
+      {
+        "key": "WT",
+        "value": "2"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.37"
+      },
+      {
+        "key": "SPROP",
+        "value": "Once per week can summon 2d4+2 2nd level human barbarians to fight for the character who summoned them. Barbarians have same alignment as horn."
+      }
+    ],
+    "weight_lbs": 2.0
+  },
+  "ingested_at": "2026-12-23T10:32:24Z",
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "population": "in_scope",
+  "source": {
+    "kind": "lst_token",
+    "line": 12,
+    "path": "pathfinder/paizo/campaign_setting/classic_treasures_revisited/ctr_equip_magic_items.lst",
+    "record_key": "Aligned Horn of Valhalla",
+    "sha256": "ff63b9535394654e1e71c5c34b9fba7bdf5770077c0e48fd233adbc9c51e68de"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:literal_magnitudes_only"
+  ]
+}

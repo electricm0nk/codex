@@ -1,0 +1,278 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:52:20Z",
+  "data": {
+    "key": "Faemancer",
+    "name": "Faemancer",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "HD",
+        "value": "4"
+      },
+      {
+        "key": "TYPE",
+        "value": "PC.Prestige"
+      },
+      {
+        "key": "MAXLEVEL",
+        "value": "10"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.20"
+      },
+      {
+        "key": "BONUS",
+        "value": "COMBAT|BASEAB|classlevel(\"APPLIEDAS=NONEPIC\")|TYPE=Base.REPLACE"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|BASE.Fortitude|classlevel(\"APPLIEDAS=NONEPIC\")/3"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|BASE.Reflex,BASE.Will|classlevel(\"APPLIEDAS=NONEPIC\")/2+2"
+      },
+      {
+        "key": "FACT",
+        "value": "Abb|Fmc"
+      },
+      {
+        "key": "FACT",
+        "value": "SpellType|Arcane"
+      }
+    ],
+    "class_lines": [
+      {
+        "line": 10,
+        "head": "CLASS:Faemancer",
+        "raw_tokens": [
+          {
+            "key": "DEITY",
+            "value": "None (Faemancer)"
+          },
+          {
+            "key": "PREABILITY",
+            "value": "1,CATEGORY=FEAT,Leadership"
+          },
+          {
+            "key": "PREALIGN",
+            "value": "CG,CN"
+          },
+          {
+            "key": "PRESKILL",
+            "value": "2,Diplomacy=8,Knowledge (Fey)=8"
+          },
+          {
+            "key": "PRETEXT",
+            "value": "The character must have been chosen by the fey to become a faemancer."
+          }
+        ]
+      },
+      {
+        "line": 12,
+        "head": "CLASS:Faemancer",
+        "raw_tokens": [
+          {
+            "key": "STARTSKILLPTS",
+            "value": "4"
+          },
+          {
+            "key": "CSKILL",
+            "value": "Bluff|Concentration|TYPE=Craft|Diplomacy|Gather Information|Innuendo|Intimidate|Knowledge (Arcana)|Knowledge (Fey)|Sense Motive|Spellcraft"
+          }
+        ]
+      },
+      {
+        "line": 14,
+        "head": "CLASS:Faemancer",
+        "raw_tokens": [
+          {
+            "key": "SPELLSTAT",
+            "value": "INT"
+          },
+          {
+            "key": "KNOWNSPELLS",
+            "value": "LEVEL=1|LEVEL=2|LEVEL=3|LEVEL=4"
+          },
+          {
+            "key": "BONUS",
+            "value": "CASTERLEVEL|Faemancer|CL"
+          },
+          {
+            "key": "SPELLLIST",
+            "value": "1|Wizard"
+          }
+        ]
+      },
+      {
+        "line": 15,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "VAR|FaemancerComp|CL"
+          }
+        ]
+      },
+      {
+        "line": 16,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "0,1"
+          },
+          {
+            "key": "BONUS",
+            "value": "VAR|FeyCompanionProgression|1"
+          },
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Fey Companion ~ Faemancer|Life Bond"
+          }
+        ]
+      },
+      {
+        "line": 17,
+        "head": "2",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "0,2,0"
+          },
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Fey Companion Advancement|Fey Friend"
+          }
+        ]
+      },
+      {
+        "line": 18,
+        "head": "3",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "0,2,1"
+          },
+          {
+            "key": "BONUS",
+            "value": "DOMAIN|NUMBER|1"
+          },
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Luck of the Fey"
+          }
+        ]
+      },
+      {
+        "line": 19,
+        "head": "4",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "0,3,2,0"
+          },
+          {
+            "key": "BONUS",
+            "value": "VAR|FeyCompanionProgression|1"
+          }
+        ]
+      },
+      {
+        "line": 20,
+        "head": "5",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "0,3,2,1"
+          },
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Spirit Bond"
+          }
+        ]
+      },
+      {
+        "line": 21,
+        "head": "6",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "0,3,3,2,0"
+          }
+        ]
+      },
+      {
+        "line": 22,
+        "head": "7",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "0,4,3,2,1"
+          },
+          {
+            "key": "BONUS",
+            "value": "DOMAIN|NUMBER|1"
+          }
+        ]
+      },
+      {
+        "line": 23,
+        "head": "8",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "0,4,3,3,2"
+          }
+        ]
+      },
+      {
+        "line": 24,
+        "head": "9",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "0,4,4,3,2"
+          },
+          {
+            "key": "BONUS",
+            "value": "DOMAIN|NUMBER|1"
+          }
+        ]
+      },
+      {
+        "line": 25,
+        "head": "10",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "0,4,4,3,3"
+          },
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Mutual Bond"
+          }
+        ]
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/dragonwing_games/bastion_press/faeries/faeries_classes.lst",
+    "sha256": "3a65507b013dc4f9cd3bb8afd6ebab551c6da9ae86ea85343a71bea872fe1463",
+    "line": 8,
+    "record_key": "Faemancer"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

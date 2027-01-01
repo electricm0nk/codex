@@ -1,0 +1,26 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T03:04:07Z",
+  "data": {
+    "key": "Undermine",
+    "category": "Teamwork",
+    "name": "Undermine",
+    "description": "You and your allies take advantage of shifting terrain to unbalance enemies. When you use a combat maneuver to move a creature into or through a square adjacent to an ally with this feat, your opponent treats all squares adjacent to that ally as difficult terrain during his next turn. In addition, the DC of any of your opponent's Acrobatics checks in the affected squares increases by 2 for each of your allies with this feat who are adjacent to him.",
+    "prerequisites": null
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/people_of_the_sands/psand_feats.lst",
+    "sha256": "9e3b4d8c75a5fefb8969bc725b423742e9dcc6aed8ba1adc0c342edd2196d7db",
+    "line": 16,
+    "record_key": "Undermine"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

@@ -1,0 +1,279 @@
+{
+  "format": "codex.rules_tables/1",
+  "table": "equipment_gap_tables/HEROES_OF_THE_STREET_GAP_ROWS",
+  "licence": {
+    "license": "PI-REDACTED",
+    "book": "equipment_gap_tables",
+    "screen": "pi_screening::classify_field",
+    "pi_hits": [],
+    "redacted": [
+      {
+        "row": 0,
+        "field": "description"
+      },
+      {
+        "row": 6,
+        "field": "description"
+      },
+      {
+        "row": 7,
+        "field": "description"
+      }
+    ]
+  },
+  "rows": [
+    {
+      "book": "HOTS",
+      "key": "Codex-Named Unit (equipment_heroes_of_the_street_hots_equip_general_lst_11)",
+      "name": "Codex-Named Unit (equipment_heroes_of_the_street_hots_equip_general_lst_11)",
+      "category": "General",
+      "cost_gp": 1100.0,
+      "weight_lbs": 0.0,
+      "description": "[redacted PI]",
+      "name_pi_citation": [
+        "hots_equip_general",
+        11
+      ]
+    },
+    {
+      "book": "HOTS",
+      "key": "City Map",
+      "name": "City Map",
+      "category": "General",
+      "cost_gp": 40.0,
+      "weight_lbs": 0.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "HOTS",
+      "key": "Cryptography Book",
+      "name": "Cryptography Book",
+      "category": "General",
+      "cost_gp": 100.0,
+      "weight_lbs": 2.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "HOTS",
+      "key": "False-Bottomed Wagon",
+      "name": "False-Bottomed Wagon",
+      "category": "General",
+      "cost_gp": 375.0,
+      "weight_lbs": 400.0,
+      "description": "DC 20 Perception check to find hidden compartment.",
+      "name_pi_citation": null
+    },
+    {
+      "book": "HOTS",
+      "key": "Fashionable Accessories",
+      "name": "Fashionable Accessories",
+      "category": "General",
+      "cost_gp": 20.0,
+      "weight_lbs": 5.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "HOTS",
+      "key": "Hollow-Heeled Boot",
+      "name": "Hollow-Heeled Boot",
+      "category": "General",
+      "cost_gp": 10.0,
+      "weight_lbs": 1.0,
+      "description": "+4 on Slight of Hand checks",
+      "name_pi_citation": null
+    },
+    {
+      "book": "HOTS",
+      "key": "Poison in the Water",
+      "name": "Poison in the Water",
+      "category": "General",
+      "cost_gp": 600.0,
+      "weight_lbs": 0.0,
+      "description": "[redacted PI]",
+      "name_pi_citation": null
+    },
+    {
+      "book": "HOTS",
+      "key": "River of Ink and Silk",
+      "name": "River of Ink and Silk",
+      "category": "General",
+      "cost_gp": 3500.0,
+      "weight_lbs": 0.0,
+      "description": "[redacted PI]",
+      "name_pi_citation": null
+    },
+    {
+      "book": "HOTS",
+      "key": "Statue Disguise Kit",
+      "name": "Statue Disguise Kit",
+      "category": "General",
+      "cost_gp": 50.0,
+      "weight_lbs": 8.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "HOTS",
+      "key": "Litmus Strip",
+      "name": "Litmus Strip",
+      "category": "General",
+      "cost_gp": 15.0,
+      "weight_lbs": 0.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "HOTS",
+      "key": "Badge",
+      "name": "Badge",
+      "category": "General",
+      "cost_gp": 0.5,
+      "weight_lbs": 0.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "HOTS",
+      "key": "Cat Burglar's Kit",
+      "name": "Cat Burglar's Kit",
+      "category": "General",
+      "cost_gp": 15.0,
+      "weight_lbs": 12.0,
+      "description": "This kit includes a glass cutter, glue paper (5 sheets), a grappling hook, a masterwork backpack, and silk rope (50 feet).",
+      "name_pi_citation": null
+    },
+    {
+      "book": "HOTS",
+      "key": "Out-of-Towner's Kit",
+      "name": "Out-of-Towner's Kit",
+      "category": "General",
+      "cost_gp": 55.0,
+      "weight_lbs": 1.0,
+      "description": "This kit includes a blue book, a city map, and fashionable accessories.",
+      "name_pi_citation": null
+    },
+    {
+      "book": "HOTS",
+      "key": "Spycatcher's Kit",
+      "name": "Spycatcher's Kit",
+      "category": "General",
+      "cost_gp": 260.0,
+      "weight_lbs": 7.5,
+      "description": "This kit includes an antidote kit, a cryptography book, litmus strips (5; Pathfinder Player Companion: Dungeoneer's Handbook 26), and a portrait book.",
+      "name_pi_citation": null
+    },
+    {
+      "book": "HOTS",
+      "key": "Spy's Kit",
+      "name": "Spy's Kit",
+      "category": "General",
+      "cost_gp": 140.0,
+      "weight_lbs": 12.5,
+      "description": "This kit includes a book of letters, a disguise kit, a hollow-heeled boot (see above), ink (1 vial), an inkpen, paper (10 sheets), a poison pill ring UE (signet ring), sealing wax, simple invisible ink (3 vials), and a wrist sheath.",
+      "name_pi_citation": null
+    },
+    {
+      "book": "HOTS",
+      "key": "Watchman's Kit",
+      "name": "Watchman's Kit",
+      "category": "General",
+      "cost_gp": 3.0,
+      "weight_lbs": 10.0,
+      "description": "This kit includes a badge (tin brooch worth 5 sp), flint and steel, a shield sconce, a signal whistle, and torches (10).",
+      "name_pi_citation": null
+    },
+    {
+      "book": "HOTS",
+      "key": "Cornerstone Crossbow",
+      "name": "Cornerstone Crossbow",
+      "category": "MagicItems",
+      "cost_gp": 35.0,
+      "weight_lbs": 4.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "HOTS",
+      "key": "Emissary's Breastplate",
+      "name": "Emissary's Breastplate",
+      "category": "MagicItems",
+      "cost_gp": 200.0,
+      "weight_lbs": 30.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "HOTS",
+      "key": "Cloak of Daggers",
+      "name": "Cloak of Daggers",
+      "category": "MagicItems",
+      "cost_gp": 18000.0,
+      "weight_lbs": 2.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "HOTS",
+      "key": "Combat Sandals",
+      "name": "Combat Sandals",
+      "category": "MagicItems",
+      "cost_gp": 18000.0,
+      "weight_lbs": 3.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "HOTS",
+      "key": "Diminishing Sash",
+      "name": "Diminishing Sash",
+      "category": "MagicItems",
+      "cost_gp": 5000.0,
+      "weight_lbs": 1.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "HOTS",
+      "key": "Maintenance Overseer's Ring",
+      "name": "Maintenance Overseer's Ring",
+      "category": "MagicItems",
+      "cost_gp": 8000.0,
+      "weight_lbs": null,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "HOTS",
+      "key": "Marker's Monocle",
+      "name": "Marker's Monocle",
+      "category": "MagicItems",
+      "cost_gp": 5600.0,
+      "weight_lbs": null,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "HOTS",
+      "key": "Pauper's Robes",
+      "name": "Pauper's Robes",
+      "category": "MagicItems",
+      "cost_gp": 2400.0,
+      "weight_lbs": 4.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "HOTS",
+      "key": "Pickpocket's Bandolier",
+      "name": "Pickpocket's Bandolier",
+      "category": "MagicItems",
+      "cost_gp": 12500.0,
+      "weight_lbs": 2.0,
+      "description": null,
+      "name_pi_citation": null
+    }
+  ]
+}

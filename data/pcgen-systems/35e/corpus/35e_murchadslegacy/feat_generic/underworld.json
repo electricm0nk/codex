@@ -1,0 +1,64 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:27:19Z",
+  "data": {
+    "key": "Underworld",
+    "name": "Underworld",
+    "description": "You have connections that are beneath the law",
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "FEAT"
+      },
+      {
+        "key": "TYPE",
+        "value": "Background"
+      },
+      {
+        "key": "!PREABILITY",
+        "value": "1,CATEGORY=FEAT,TYPE.Background"
+      },
+      {
+        "key": "PREPCLEVEL",
+        "value": "MAX=1"
+      },
+      {
+        "key": "DESC",
+        "value": "You have connections that are beneath the law"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.16"
+      },
+      {
+        "key": "TEMPDESC",
+        "value": "Both of these bonuses are only applicable in one city and a ten-mile radius from that city, apply this when you are within your choosen city."
+      },
+      {
+        "key": "TEMPBONUS",
+        "value": "PC|SKILL|Gather Information|6|TYPE=Temporary"
+      },
+      {
+        "key": "TEMPBONUS",
+        "value": "PC|SKILL|Intimidate|4|TYPE=Temporary"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/parents_basement_games/murchads_legacy/murchadslegacy_feats.lst",
+    "sha256": "724e9a29f49936b38baaba2879d1feb7d0a51dd6409c069c0ee80b9016ee4db1",
+    "line": 20,
+    "record_key": "Underworld"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

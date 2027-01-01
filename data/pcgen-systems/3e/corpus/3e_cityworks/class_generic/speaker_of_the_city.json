@@ -1,0 +1,226 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:52:57Z",
+  "data": {
+    "key": "Speaker of the City",
+    "name": "Speaker of the City",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "HD",
+        "value": "8"
+      },
+      {
+        "key": "TYPE",
+        "value": "PC.Prestige"
+      },
+      {
+        "key": "MAXLEVEL",
+        "value": "10"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.28"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|BASE.Fortitude,BASE.Will|(classlevel(\"APPLIEDAS=NONEPIC\")/2)+2"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|BASE.Reflex|classlevel(\"APPLIEDAS=NONEPIC\")/3"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|BASE.Reflex|classlevel(\"APPLIEDAS=NONEPIC\")*3/4"
+      },
+      {
+        "key": "FACT",
+        "value": "Abb|SpC"
+      }
+    ],
+    "class_lines": [
+      {
+        "line": 27,
+        "head": "CLASS:Speaker of the City",
+        "raw_tokens": [
+          {
+            "key": "PRESKILL",
+            "value": "2,Hide=4,Scry=8"
+          },
+          {
+            "key": "PRESPELLTYPE",
+            "value": "1,Divine=3"
+          },
+          {
+            "key": "PRETEXT",
+            "value": "Special"
+          }
+        ]
+      },
+      {
+        "line": 29,
+        "head": "CLASS:Speaker of the City",
+        "raw_tokens": [
+          {
+            "key": "STARTSKILLPTS",
+            "value": "6"
+          },
+          {
+            "key": "CSKILL",
+            "value": "Animal Empathy|Climb|Concentration|TYPE=Craft|Gather Information|Handle Animal|Hide|TYPE=Knowledge|Pick Pocket|Scry|Sense Motive|Spellcraft|Wilderness Lore"
+          }
+        ]
+      },
+      {
+        "line": 30,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "SAB",
+            "value": "Spirit of the City (Social Insight)"
+          },
+          {
+            "key": "ADD",
+            "value": "SPELLCASTER|Divine"
+          },
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Speaker of the City in an urban setting"
+          },
+          {
+            "key": "ABILITY",
+            "value": "FEAT|AUTOMATIC|SpeakerSpells"
+          }
+        ]
+      },
+      {
+        "line": 31,
+        "head": "2",
+        "raw_tokens": [
+          {
+            "key": "ADD",
+            "value": "SPELLCASTER|Divine"
+          }
+        ]
+      },
+      {
+        "line": 32,
+        "head": "3",
+        "raw_tokens": [
+          {
+            "key": "SAB",
+            "value": "Spirit of the City (City Sense)"
+          },
+          {
+            "key": "ADD",
+            "value": "SPELLCASTER|Divine"
+          }
+        ]
+      },
+      {
+        "line": 33,
+        "head": "4",
+        "raw_tokens": [
+          {
+            "key": "ADD",
+            "value": "SPELLCASTER|Divine"
+          }
+        ]
+      },
+      {
+        "line": 34,
+        "head": "5",
+        "raw_tokens": [
+          {
+            "key": "SAB",
+            "value": "Spirit of the City (Cloak of the City)"
+          },
+          {
+            "key": "ADD",
+            "value": "SPELLCASTER|Divine"
+          }
+        ]
+      },
+      {
+        "line": 35,
+        "head": "6",
+        "raw_tokens": [
+          {
+            "key": "ADD",
+            "value": "SPELLCASTER|Divine"
+          }
+        ]
+      },
+      {
+        "line": 36,
+        "head": "7",
+        "raw_tokens": [
+          {
+            "key": "SAB",
+            "value": "Spirit of the City (Eye of the City, Cast Scrying 1/day)"
+          },
+          {
+            "key": "ADD",
+            "value": "SPELLCASTER|Divine"
+          }
+        ]
+      },
+      {
+        "line": 37,
+        "head": "8",
+        "raw_tokens": [
+          {
+            "key": "ADD",
+            "value": "SPELLCASTER|Divine"
+          }
+        ]
+      },
+      {
+        "line": 38,
+        "head": "9",
+        "raw_tokens": [
+          {
+            "key": "SAB",
+            "value": "Spirit of the City (Mind of the City)"
+          },
+          {
+            "key": "ADD",
+            "value": "SPELLCASTER|Divine"
+          }
+        ]
+      },
+      {
+        "line": 39,
+        "head": "10",
+        "raw_tokens": [
+          {
+            "key": "SAB",
+            "value": "Spirit of the City (Avatar of the City)"
+          },
+          {
+            "key": "ADD",
+            "value": "SPELLCASTER|Divine"
+          }
+        ]
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/fantasy_flight_games/legends_and_lairs/cityworks/cityworks_classes_prestige.lst",
+    "sha256": "54b05c42742e4ef28014263f370774043b0561752a565f3ca17168683a94410b",
+    "line": 25,
+    "record_key": "Speaker of the City"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

@@ -1,0 +1,78 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-24T03:04:52Z",
+  "data": {
+    "ability_keys": [
+      "second_darkness_ap14:monster_ability:siren_immunities",
+      "second_darkness_ap14:monster_ability:siren_song"
+    ],
+    "challenge_rating": "5",
+    "corpus_key": "Siren",
+    "external_ability_refs": [
+      "Bard ~ Bardic Performance",
+      "Flight Maneuverability"
+    ],
+    "has_spell_like_abilities": false,
+    "key": "second_darkness_ap14:monster:siren",
+    "monster_class": "Magical Beast:8",
+    "name": "Siren",
+    "natural_attacks": [
+      {
+        "damage_dice": "1d4",
+        "name": "Claw"
+      }
+    ],
+    "race_subtype": null,
+    "race_type": "Magical Beast",
+    "size": "M",
+    "source_page": "p.84",
+    "speeds": [
+      {
+        "feet": 30,
+        "mode": "Walk"
+      },
+      {
+        "feet": 60,
+        "mode": "Fly"
+      }
+    ],
+    "stat_adjustments": [
+      {
+        "ability": "DEX",
+        "amount": 8
+      },
+      {
+        "ability": "CON",
+        "amount": 2
+      },
+      {
+        "ability": "INT",
+        "amount": 4
+      },
+      {
+        "ability": "WIS",
+        "amount": 8
+      },
+      {
+        "ability": "CHA",
+        "amount": 10
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/adventure_path/second_darkness/ap14/ap14_races.lst",
+    "sha256": "a7cc3c71d4847f3d0b0dc9d5eb942051680d0a8bb035f3d8c8ba93d4c11f6bd5",
+    "line": 8,
+    "record_key": "Siren"
+  },
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "wiring_class": "derived",
+  "wiring_class_signals": [
+    "derived:bonus",
+    "derived:spells"
+  ]
+}

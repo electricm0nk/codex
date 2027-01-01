@@ -1,0 +1,60 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-26T22:39:15Z",
+  "data": {
+    "key": "Insinuation Junction",
+    "name": "Insinuation Junction",
+    "description": "You have learned to use your intuition to guide your telepathy, allowing you to breach the mental defenses of others far more easily",
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "FEAT"
+      },
+      {
+        "key": "TYPE",
+        "value": "TelepathicPsion"
+      },
+      {
+        "key": "PREABILITY",
+        "value": "2,CATEGORY=FEAT,Intuitive Mastery,Imprint Mastery"
+      },
+      {
+        "key": "PRECLASS",
+        "value": "1,Telepath=1"
+      },
+      {
+        "key": "PREVARGTEQ",
+        "value": "PSIONLEVEL,10"
+      },
+      {
+        "key": "DESC",
+        "value": "You have learned to use your intuition to guide your telepathy, allowing you to breach the mental defenses of others far more easily"
+      },
+      {
+        "key": "BONUS",
+        "value": "SKILL|TYPE.Imprint,TYPE.Intuitive|1"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.199"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "spycraft/crafty_games/spycraft/shadowforce_archer/shadowforce_archer_feats.lst",
+    "sha256": "e1ece9d00fd2e7cbf2c280265c5a42d5c4ed52bd1fe4460e04e8685075a1914e",
+    "line": 66,
+    "record_key": "Insinuation Junction"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

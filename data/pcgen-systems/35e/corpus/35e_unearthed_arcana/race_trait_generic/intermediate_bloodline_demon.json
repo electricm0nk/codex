@@ -1,0 +1,78 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:30:33Z",
+  "data": {
+    "key": "Intermediate Bloodline ~ Demon",
+    "name": "Demon",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Intermediate Bloodline ~ Demon"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Bloodline.Intermediate"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Bloodline Power ~ +2 on Move Silently checks|PREVARGTEQ:ECL,2"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Bloodline Power ~ Power Attack|PREVARGTEQ:ECL,4"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Bloodline Power ~ Strength +1|PRECLASS:1,Bloodline=1|PREVARGTEQ:ECL,6"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Bloodline Power ~ Resistance to Electricity 5|PRECLASS:1,Bloodline=1|PREVARGTEQ:ECL,8"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Bloodline Power ~ Demon Affinity +2|PRECLASS:1,Bloodline=1|PREVARGTEQ:ECL,10"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Bloodline Power ~ Smite Good 1/day|PRECLASS:1,Bloodline=2|PREVARGTEQ:ECL,12"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Bloodline Power ~ +2 on Hide checks|PRECLASS:1,Bloodline=2|PREVARGTEQ:ECL,14"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Bloodline Power ~ Resistance to Acid 5|PRECLASS:1,Bloodline=2|PREVARGTEQ:ECL,16"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Bloodline Power ~ Constitution +1|PRECLASS:1,Bloodline=2|PREVARGTEQ:ECL,18"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Bloodline Power ~ +2 on saves against poison|PRECLASS:1,Bloodline=2|PREVARGTEQ:ECL,20"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/wizards_of_the_coast/unearthed_arcana/ua_abilities_race.lst",
+    "sha256": "2ac4b4d1a684faf5d0e0d939acfe9f6de6323ef5bc418cb59e698ca0641c9c12",
+    "line": 206,
+    "record_key": "Intermediate Bloodline ~ Demon"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

@@ -1,0 +1,48 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-14T11:56:35Z",
+  "data": {
+    "key": "Iron Priest ~ Spontaneous Casting",
+    "name": "Spontaneous Casting",
+    "class": "Cleric",
+    "description": "An iron priest can spontaneously cast make whole and weater make whole in place of cure/ inflict moderate wounds and cure/inflict critical wounds, regardless of whether she channels positive or negative energy. This ability alters casting.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Iron Priest ~ Spontaneous Casting"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Cleric Class Feature.SpecialQuality"
+      },
+      {
+        "key": "DESC",
+        "value": "An iron priest can spontaneously cast make whole and weater make whole in place of cure/ inflict moderate wounds and cure/inflict critical wounds, regardless of whether she channels positive or negative energy. This ability alters casting."
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.12"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/campaign_setting/technology_guide/tg_abilities_class.lst",
+    "sha256": "414daeeeee839581a275cc8a1a3a68e0f2230dfc3a7bcc1273bba1f97ba844a2",
+    "line": 33,
+    "record_key": "Iron Priest ~ Spontaneous Casting"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

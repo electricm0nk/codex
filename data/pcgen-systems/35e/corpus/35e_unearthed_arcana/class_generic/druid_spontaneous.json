@@ -1,0 +1,736 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:30:33Z",
+  "data": {
+    "key": "Druid (Spontaneous)",
+    "name": "Druid (Spontaneous)",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "HD",
+        "value": "8"
+      },
+      {
+        "key": "TYPE",
+        "value": "Base.PC.Variant"
+      },
+      {
+        "key": "MAXLEVEL",
+        "value": "20"
+      },
+      {
+        "key": "EXCLASS",
+        "value": "Ex Druid"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.64"
+      },
+      {
+        "key": "LANGBONUS",
+        "value": "Sylvan"
+      },
+      {
+        "key": "AUTO",
+        "value": "LANG|Druidic"
+      },
+      {
+        "key": "BONUS",
+        "value": "COMBAT|BASEAB|classlevel(\"APPLIEDAS=NONEPIC\")*3/4|TYPE=Base.REPLACE"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|BASE.Fortitude,BASE.Will|classlevel(\"APPLIEDAS=NONEPIC\")/2+2"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|BASE.Reflex|classlevel(\"APPLIEDAS=NONEPIC\")/3"
+      },
+      {
+        "key": "ROLE",
+        "value": "Druid"
+      },
+      {
+        "key": "FACT",
+        "value": "ClassType|PC"
+      },
+      {
+        "key": "FACT",
+        "value": "Abb|Drd"
+      },
+      {
+        "key": "FACT",
+        "value": "SpellType|Divine"
+      },
+      {
+        "key": "SERVESAS",
+        "value": "CLASS|Druid"
+      }
+    ],
+    "class_lines": [
+      {
+        "line": 742,
+        "head": "CLASS:Druid (Spontaneous)",
+        "raw_tokens": [
+          {
+            "key": "PREALIGN",
+            "value": "LN,NG,TN,NE,CN"
+          }
+        ]
+      },
+      {
+        "line": 744,
+        "head": "CLASS:Druid (Spontaneous)",
+        "raw_tokens": [
+          {
+            "key": "STARTSKILLPTS",
+            "value": "4"
+          },
+          {
+            "key": "CSKILL",
+            "value": "Concentration|TYPE=Craft|Diplomacy|Handle Animal|Heal|Knowledge (Nature)|Listen|TYPE=Profession|Ride|Spellcraft|Spot|Survival|Swim"
+          }
+        ]
+      },
+      {
+        "line": 746,
+        "head": "CLASS:Druid (Spontaneous)",
+        "raw_tokens": [
+          {
+            "key": "SPELLSTAT",
+            "value": "WIS"
+          },
+          {
+            "key": "BONUS",
+            "value": "CASTERLEVEL|Druid (Spontaneous)|CL"
+          },
+          {
+            "key": "SPELLLIST",
+            "value": "1|Druid"
+          }
+        ]
+      },
+      {
+        "line": 748,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Druid ~ Weapon and Armor Proficiency|!PREABILITY:1,CATEGORY=ACF,TYPE.DruidProficiencies"
+          }
+        ]
+      },
+      {
+        "line": 753,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "VAR|DruidWildShape|CL"
+          }
+        ]
+      },
+      {
+        "line": 754,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "VAR|WildEmpathyBonus|CL"
+          },
+          {
+            "key": "BONUS",
+            "value": "VAR|AnimalCompanionLVL|CL"
+          }
+        ]
+      },
+      {
+        "line": 756,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "PROHIBITSPELL",
+            "value": "ALIGNMENT.Good|PREALIGN:LE,NE,CE"
+          },
+          {
+            "key": "PROHIBITSPELL",
+            "value": "ALIGNMENT.Good|PREDEITYALIGN:LE,NE,CE"
+          }
+        ]
+      },
+      {
+        "line": 757,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "PROHIBITSPELL",
+            "value": "ALIGNMENT.Evil|PREALIGN:LG,NG,CG"
+          },
+          {
+            "key": "PROHIBITSPELL",
+            "value": "ALIGNMENT.Evil|PREDEITYALIGN:LG,NG,CG"
+          }
+        ]
+      },
+      {
+        "line": 758,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "PROHIBITSPELL",
+            "value": "ALIGNMENT.Lawful|PREALIGN:CG,CN,CE"
+          },
+          {
+            "key": "PROHIBITSPELL",
+            "value": "ALIGNMENT.Lawful|PREDEITYALIGN:CG,CN,CE"
+          }
+        ]
+      },
+      {
+        "line": 759,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "PROHIBITSPELL",
+            "value": "ALIGNMENT.Chaotic|PREALIGN:LG,LN,LE"
+          },
+          {
+            "key": "PROHIBITSPELL",
+            "value": "ALIGNMENT.Chaotic|PREDEITYALIGN:LG,LN,LE"
+          }
+        ]
+      },
+      {
+        "line": 761,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Druid ~ Wild Shape|!PREABILITY:1,CATEGORY=ACF,TYPE.DruidWildShape"
+          }
+        ]
+      },
+      {
+        "line": 762,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Druid ~ Animal Companion|!PREABILITY:1,CATEGORY=ACF,TYPE.DruidAnimalCompanion"
+          }
+        ]
+      },
+      {
+        "line": 763,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Druid ~ Nature Sense|!PREABILITY:1,CATEGORY=ACF,TYPE.DruidNatureSense"
+          }
+        ]
+      },
+      {
+        "line": 764,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Druid ~ Wild Empathy|!PREABILITY:1,CATEGORY=ACF,TYPE.DruidWildEmpathy"
+          }
+        ]
+      },
+      {
+        "line": 765,
+        "head": "2",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Druid ~ Woodland Stride|!PREABILITY:1,CATEGORY=ACF,TYPE.DruidWoodlandStride"
+          }
+        ]
+      },
+      {
+        "line": 766,
+        "head": "3",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Druid ~ Trackless Step|!PREABILITY:1,CATEGORY=ACF,TYPE.DruidTracklessStep"
+          }
+        ]
+      },
+      {
+        "line": 767,
+        "head": "4",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Druid ~ Resist Nature's Lure|!PREABILITY:1,CATEGORY=ACF,TYPE.DruidResistNaturesLure"
+          }
+        ]
+      },
+      {
+        "line": 768,
+        "head": "9",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Druid ~ Venom Immunity|!PREABILITY:1,CATEGORY=ACF,TYPE.DruidVenomImmunity"
+          }
+        ]
+      },
+      {
+        "line": 769,
+        "head": "13",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Druid ~ A Thousand Faces|!PREABILITY:1,CATEGORY=ACF,TYPE.DruidAThousandFaces"
+          }
+        ]
+      },
+      {
+        "line": 770,
+        "head": "15",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Druid ~ Timeless Body|!PREABILITY:1,CATEGORY=ACF,TYPE.DruidTimelessBody"
+          },
+          {
+            "key": "TEMPLATE",
+            "value": "Timeless Body"
+          }
+        ]
+      },
+      {
+        "line": 772,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "3,1"
+          }
+        ]
+      },
+      {
+        "line": 773,
+        "head": "2",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "4,2"
+          }
+        ]
+      },
+      {
+        "line": 774,
+        "head": "3",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "4,2,1"
+          }
+        ]
+      },
+      {
+        "line": 775,
+        "head": "4",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "5,3,2"
+          }
+        ]
+      },
+      {
+        "line": 776,
+        "head": "5",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "5,3,2,1"
+          }
+        ]
+      },
+      {
+        "line": 777,
+        "head": "6",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "5,3,3,2"
+          }
+        ]
+      },
+      {
+        "line": 778,
+        "head": "7",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "6,4,3,2,1"
+          }
+        ]
+      },
+      {
+        "line": 779,
+        "head": "8",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "6,4,3,3,2"
+          }
+        ]
+      },
+      {
+        "line": 780,
+        "head": "9",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "6,4,4,3,2,1"
+          }
+        ]
+      },
+      {
+        "line": 781,
+        "head": "10",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "6,4,4,3,3,2"
+          }
+        ]
+      },
+      {
+        "line": 782,
+        "head": "11",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "6,5,4,4,3,2,1"
+          }
+        ]
+      },
+      {
+        "line": 783,
+        "head": "12",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "6,5,4,4,3,3,2"
+          }
+        ]
+      },
+      {
+        "line": 784,
+        "head": "13",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "6,5,5,4,4,3,2,1"
+          }
+        ]
+      },
+      {
+        "line": 785,
+        "head": "14",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "6,5,5,4,4,3,3,2"
+          }
+        ]
+      },
+      {
+        "line": 786,
+        "head": "15",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "6,5,5,5,4,4,3,2,1"
+          }
+        ]
+      },
+      {
+        "line": 787,
+        "head": "16",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "6,5,5,5,4,4,3,3,2"
+          }
+        ]
+      },
+      {
+        "line": 788,
+        "head": "17",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "6,5,5,5,5,4,4,3,2,1"
+          }
+        ]
+      },
+      {
+        "line": 789,
+        "head": "18",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "6,5,5,5,5,4,4,3,3,2"
+          }
+        ]
+      },
+      {
+        "line": 790,
+        "head": "19",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "6,5,5,5,5,5,4,4,3,3"
+          }
+        ]
+      },
+      {
+        "line": 791,
+        "head": "20",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "6,5,5,5,5,5,4,4,4,4"
+          }
+        ]
+      },
+      {
+        "line": 793,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "KNOWN",
+            "value": "4,2"
+          }
+        ]
+      },
+      {
+        "line": 794,
+        "head": "2",
+        "raw_tokens": [
+          {
+            "key": "KNOWN",
+            "value": "5,2"
+          }
+        ]
+      },
+      {
+        "line": 795,
+        "head": "3",
+        "raw_tokens": [
+          {
+            "key": "KNOWN",
+            "value": "5,3,0"
+          }
+        ]
+      },
+      {
+        "line": 796,
+        "head": "4",
+        "raw_tokens": [
+          {
+            "key": "KNOWN",
+            "value": "6,3,1"
+          }
+        ]
+      },
+      {
+        "line": 797,
+        "head": "5",
+        "raw_tokens": [
+          {
+            "key": "KNOWN",
+            "value": "6,4,2,0"
+          }
+        ]
+      },
+      {
+        "line": 798,
+        "head": "6",
+        "raw_tokens": [
+          {
+            "key": "KNOWN",
+            "value": "7,4,2,1"
+          }
+        ]
+      },
+      {
+        "line": 799,
+        "head": "7",
+        "raw_tokens": [
+          {
+            "key": "KNOWN",
+            "value": "7,5,3,2,0"
+          }
+        ]
+      },
+      {
+        "line": 800,
+        "head": "8",
+        "raw_tokens": [
+          {
+            "key": "KNOWN",
+            "value": "8,5,3,2,1"
+          }
+        ]
+      },
+      {
+        "line": 801,
+        "head": "9",
+        "raw_tokens": [
+          {
+            "key": "KNOWN",
+            "value": "8,5,4,3,2,0"
+          }
+        ]
+      },
+      {
+        "line": 802,
+        "head": "10",
+        "raw_tokens": [
+          {
+            "key": "KNOWN",
+            "value": "9,5,4,3,2,1"
+          }
+        ]
+      },
+      {
+        "line": 803,
+        "head": "11",
+        "raw_tokens": [
+          {
+            "key": "KNOWN",
+            "value": "9,5,5,4,3,2,0"
+          }
+        ]
+      },
+      {
+        "line": 804,
+        "head": "12",
+        "raw_tokens": [
+          {
+            "key": "KNOWN",
+            "value": "9,5,5,4,3,2,1"
+          }
+        ]
+      },
+      {
+        "line": 805,
+        "head": "13",
+        "raw_tokens": [
+          {
+            "key": "KNOWN",
+            "value": "9,5,5,4,4,3,2,0"
+          }
+        ]
+      },
+      {
+        "line": 806,
+        "head": "14",
+        "raw_tokens": [
+          {
+            "key": "KNOWN",
+            "value": "9,5,5,4,4,3,2,1"
+          }
+        ]
+      },
+      {
+        "line": 807,
+        "head": "15",
+        "raw_tokens": [
+          {
+            "key": "KNOWN",
+            "value": "9,5,5,4,4,4,3,2,0"
+          }
+        ]
+      },
+      {
+        "line": 808,
+        "head": "16",
+        "raw_tokens": [
+          {
+            "key": "KNOWN",
+            "value": "9,5,5,4,4,4,3,2,1"
+          }
+        ]
+      },
+      {
+        "line": 809,
+        "head": "17",
+        "raw_tokens": [
+          {
+            "key": "KNOWN",
+            "value": "9,5,5,4,4,4,3,3,2,0"
+          }
+        ]
+      },
+      {
+        "line": 810,
+        "head": "18",
+        "raw_tokens": [
+          {
+            "key": "KNOWN",
+            "value": "9,5,5,4,4,4,3,3,2,1"
+          }
+        ]
+      },
+      {
+        "line": 811,
+        "head": "19",
+        "raw_tokens": [
+          {
+            "key": "KNOWN",
+            "value": "9,5,5,4,4,4,3,3,3,2"
+          }
+        ]
+      },
+      {
+        "line": 812,
+        "head": "20",
+        "raw_tokens": [
+          {
+            "key": "KNOWN",
+            "value": "9,5,5,4,4,4,3,3,3,3"
+          }
+        ]
+      },
+      {
+        "line": 814,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "SPELLKNOWN",
+            "value": "CLASS|Druid (Spontaneous)=1|Summon Nature's Ally I|Druid (Spontaneous)=2|Summon Nature's Ally II|Druid (Spontaneous)=3|Summon Nature's Ally III|Druid (Spontaneous)=4|Summon Nature's Ally IV|Druid (Spontaneous)=5|Summon Nature's Ally V|Druid (Spontaneous)=6|Summon Nature's Ally VI|Druid (Spontaneous)=7|Summon Nature's Ally VII|Druid (Spontaneous)=8|Summon Nature's Ally VIII|Druid (Spontaneous)=9|Summon Nature's Ally IX"
+          }
+        ]
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/wizards_of_the_coast/unearthed_arcana/ua_classes.lst",
+    "sha256": "d1336b89b8176a02ef798f7a9babe19ad501844f34f8b96f2e3d10a0845d995c",
+    "line": 740,
+    "record_key": "Druid (Spontaneous)"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

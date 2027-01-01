@@ -1,0 +1,122 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:57:12Z",
+  "data": {
+    "key": "Halfling Racial Trait Default",
+    "name": "Halfling Racial Trait Default",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "Internal"
+      }
+    ],
+    "mods": [
+      {
+        "path": "3e/wizards_of_the_coast/srd/basics/srd_abilities_racial.lst",
+        "line": 126,
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Halfling Racial Trait|AUTOMATIC|Halfling Morale|!PREABILITY:1,CATEGORY=Special Ability,TYPE.HalflingMorale"
+          }
+        ]
+      },
+      {
+        "path": "3e/wizards_of_the_coast/srd/basics/srd_abilities_racial.lst",
+        "line": 127,
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Halfling Racial Trait|AUTOMATIC|Halfling Saves|!PREABILITY:1,CATEGORY=Special Ability,TYPE.HalflingSaves"
+          }
+        ]
+      },
+      {
+        "path": "3e/wizards_of_the_coast/srd/basics/srd_abilities_racial.lst",
+        "line": 128,
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Halfling Racial Trait|AUTOMATIC|Halfling Thrown Attacks|!PREABILITY:1,CATEGORY=Special Ability,TYPE.HalflingThrownAttacks"
+          }
+        ]
+      },
+      {
+        "path": "3e/wizards_of_the_coast/srd/basics/srd_abilities_racial.lst",
+        "line": 129,
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Halfling Racial Trait|AUTOMATIC|Halfling Skills|!PREABILITY:1,CATEGORY=Special Ability,TYPE.HalflingSkills"
+          }
+        ]
+      },
+      {
+        "path": "3e/wizards_of_the_coast/srd/basics/srd_abilities_racial.lst",
+        "line": 130,
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Halfling Racial Trait|AUTOMATIC|Racial Traits ~ Halfling"
+          }
+        ]
+      },
+      {
+        "path": "3e/wizards_of_the_coast/srd/basics/srd_abilities_racial.lst",
+        "line": 131,
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Halfling Racial Trait|AUTOMATIC|Halfling Listen|!PREABILITY:1,CATEGORY=Special Ability,TYPE.HalflingListen"
+          }
+        ]
+      }
+    ],
+    "effective_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "Internal"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Halfling Racial Trait|AUTOMATIC|Halfling Morale|!PREABILITY:1,CATEGORY=Special Ability,TYPE.HalflingMorale"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Halfling Racial Trait|AUTOMATIC|Halfling Saves|!PREABILITY:1,CATEGORY=Special Ability,TYPE.HalflingSaves"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Halfling Racial Trait|AUTOMATIC|Halfling Thrown Attacks|!PREABILITY:1,CATEGORY=Special Ability,TYPE.HalflingThrownAttacks"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Halfling Racial Trait|AUTOMATIC|Halfling Skills|!PREABILITY:1,CATEGORY=Special Ability,TYPE.HalflingSkills"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Halfling Racial Trait|AUTOMATIC|Racial Traits ~ Halfling"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Halfling Racial Trait|AUTOMATIC|Halfling Listen|!PREABILITY:1,CATEGORY=Special Ability,TYPE.HalflingListen"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/wizards_of_the_coast/srd/basics/srd_abilities_racial.lst",
+    "sha256": "fa5fcdf1a0b86012798192eca7bdfef22f2218ae0ec97dadf792ba86ea840aa5",
+    "line": 53,
+    "record_key": "Halfling Racial Trait Default"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

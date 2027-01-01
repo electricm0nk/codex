@@ -8,7 +8,7 @@ check_release_manifest.py's `_coherence_check` (tranche_id / release-notes
 binding) against the same manifest. It exists because
 `_coherence_check`'s `tranche_id.startswith("tranche-")` rule does not
 apply to the dev schema, which locks `tranche_id` to the const
-"STC-CODEX-SD-16".
+"codex-desktop".
 
 Run: python3 -m pytest tools/release/test_check_release_manifest_against_dev_schema.py -v
 """
@@ -30,8 +30,8 @@ MANIFEST_SCHEMA = REPO_ROOT / "schemas" / "update" / "update-manifest.schema.jso
 RESOLVER = REPO_ROOT / "tools" / "release" / "resolve_release_notes.py"
 # The notes the coherence check reads come from the release pointer, never from the update file's label.
 NOTES_REL = "notes/example/release-notes.md"
-# The fixed old-form label 0.44 and 0.45 write (decisions.md section 20); nothing reads it.
-LEGACY_LABEL = "docs/release/SD-16/release-notes.md"
+# The label update files published before 0.49 carry (decisions.md section 20); the schema refuses it now.
+LEGACY_LABEL = "notes/release-notes.md"
 
 REQUIRED_NOTES_SECTIONS = [
     "Summary",
@@ -55,7 +55,7 @@ def _dev_manifest(release_notes_path: str | None) -> dict:
         "channel": "alpha",
         "version": "0.0.0",
         "tag": "alpha/v0.0.0-abcdef12",
-        "tranche_id": "STC-CODEX-SD-16",
+        "tranche_id": "codex-desktop",
         "source_branch": "develop",
         "source_commit": "a" * 40,
         "release_notes_path": release_notes_path,
@@ -161,7 +161,7 @@ class TmpRepo(unittest.TestCase):
 
 
 class CheckReleaseManifestAgainstDevSchemaTests(TmpRepo):
-    def test_dev_schema_manifest_passes(self):
+    def test_a_manifest_with_the_old_label_is_refused(self):
         notes_path = self.workdir / NOTES_REL
         self._write(notes_path, _valid_release_notes())
 
@@ -172,8 +172,7 @@ class CheckReleaseManifestAgainstDevSchemaTests(TmpRepo):
         self._commit(notes_path, manifest_path)
 
         res = self._run_shim(manifest_path)
-        self.assertEqual(res.returncode, 0, msg=res.stderr or res.stdout)
-        self.assertIn("PASS", res.stdout)
+        self.assertNotEqual(res.returncode, 0, msg=res.stderr or res.stdout)
 
     def test_a_manifest_without_the_label_passes(self):
         notes_path = self.workdir / NOTES_REL
@@ -190,7 +189,7 @@ class CheckReleaseManifestAgainstDevSchemaTests(TmpRepo):
         # itself is never written or committed.
         (self.workdir / NOTES_REL).parent.mkdir(parents=True, exist_ok=True)
 
-        manifest_payload = _dev_manifest(LEGACY_LABEL)
+        manifest_payload = _dev_manifest(None)
         manifest_path = self.workdir / "update-manifest.json"
         self._write(manifest_path, json.dumps(manifest_payload))
         self._commit(manifest_path)

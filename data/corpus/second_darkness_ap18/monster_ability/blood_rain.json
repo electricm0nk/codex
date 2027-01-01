@@ -1,0 +1,38 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T03:04:56Z",
+  "data": {
+    "codex_generated_name": false,
+    "corpus_key": "Blood Rain",
+    "delivery": "Supernatural",
+    "description": "Black-blooded creatures constantly leak and spray bursts of freezing black blood (%1 Cold Damage)",
+    "description_variables": [
+      "CON"
+    ],
+    "facet": "SpecialAttack",
+    "key": "second_darkness_ap18:monster_ability:blood_rain",
+    "name": "Blood Rain",
+    "owners": [],
+    "rename": null,
+    "source_page": "p.82",
+    "traits": [
+      "Aura"
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/adventure_path/second_darkness/ap18/ap18_abilities_race.lst",
+    "sha256": "6f4d48ed6601ce2a9562f6f62c821f4d49c70dccb0cee9823678389698d33e59",
+    "line": 7,
+    "record_key": "Blood Rain"
+  },
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "wiring_class": "derived",
+  "wiring_class_signals": [
+    "derived:prose_formula_segment",
+    "display:no_magnitude_token"
+  ]
+}

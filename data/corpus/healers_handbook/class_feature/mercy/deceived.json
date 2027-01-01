@@ -1,0 +1,56 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T06:47:31Z",
+  "data": {
+    "key": "Mercy ~ Deceived",
+    "name": "Deceived",
+    "class": "Paladin",
+    "description": "The target can immediately attempt a new saving throw to disbelieve any ongoing illusions that it failed to disbelieve within the last minute.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Mercy ~ Deceived"
+      },
+      {
+        "key": "OUTPUTNAME",
+        "value": "Mercy (Deceived)"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "PaladinClassFeatures.SpecialQuality.Supernatural.Mercy.LayOnHands"
+      },
+      {
+        "key": "PREVARGTEQ",
+        "value": "MercyLVL,3"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.25"
+      },
+      {
+        "key": "DESC",
+        "value": "The target can immediately attempt a new saving throw to disbelieve any ongoing illusions that it failed to disbelieve within the last minute."
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/healers_handbook/hhb_abilities_class.lst",
+    "sha256": "c2cd39ed2ebcd5e9cf9e78e8c5e9f8cd8d4d1f395ccc992cb6d5bccee2c20801",
+    "line": 48,
+    "record_key": "Mercy ~ Deceived"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

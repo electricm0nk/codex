@@ -1,0 +1,90 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:51:38Z",
+  "data": {
+    "key": "Officer",
+    "name": "Officer",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "NAMEISPI",
+        "value": "NO"
+      },
+      {
+        "key": "HD",
+        "value": "10"
+      },
+      {
+        "key": "TYPE",
+        "value": "Base.PC"
+      },
+      {
+        "key": "MAXLEVEL",
+        "value": "1"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.42"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|BASE.Will|2"
+      },
+      {
+        "key": "FACT",
+        "value": "Abb|Off"
+      }
+    ],
+    "class_lines": [
+      {
+        "line": 142,
+        "head": "CLASS:Officer",
+        "raw_tokens": [
+          {
+            "key": "PRELEVEL",
+            "value": "MIN=1"
+          }
+        ]
+      },
+      {
+        "line": 143,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "SAB",
+            "value": "Forage (Ex)"
+          },
+          {
+            "key": "BONUS",
+            "value": "ABILITYPOOL|Panache Feat|1"
+          },
+          {
+            "key": "BONUS",
+            "value": "SKILL|Balance,Intimidate,Navigation,Piloting|2|TYPE=Class"
+          },
+          {
+            "key": "ABILITY",
+            "value": "FEAT|AUTOMATIC|Weapon Finesse(Rapier)"
+          }
+        ]
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/avalanche_press/black_flags/blackflags_classes.lst",
+    "sha256": "df1c418a9331da1e63c266d62adbff42e1fbe15112b97ac934b7e4ee7c4367dc",
+    "line": 140,
+    "record_key": "Officer"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

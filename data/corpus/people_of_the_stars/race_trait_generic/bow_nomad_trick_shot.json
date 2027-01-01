@@ -1,0 +1,66 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-23T09:47:55Z",
+  "data": {
+    "key": "Bow Nomad ~ Trick Shot",
+    "name": "Trick Shot",
+    "description": "A Bow Nomad can make a number of trick shots per day equal to 1/2 her ranger level + her Dexterity modifier. Unless otherwise noted, making a trick shot is a standard action that provokes attacks of opportunity. This ability replaces favored terrain.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Bow Nomad ~ Trick Shot"
+      },
+      {
+        "key": "SORTKEY",
+        "value": "Bow Nomad 4 ~ Trick Shot 0"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Ranger Class Feature.SpecialQuality.Extraordinary"
+      },
+      {
+        "key": "DESC",
+        "value": "A Bow Nomad can make a number of trick shots per day equal to 1/2 her ranger level + her Dexterity modifier. Unless otherwise noted, making a trick shot is a standard action that provokes attacks of opportunity. This ability replaces favored terrain."
+      },
+      {
+        "key": "ABILITY",
+        "value": "Ranger Class Feature|AUTOMATIC|Trick Shot ~ Deflecting Arrow|PRECLASS:1,Ranger=3"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Ranger Class Feature|AUTOMATIC|Trick Shot ~ Hampering Strike|PRECLASS:1,Ranger=8"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Ranger Class Feature|AUTOMATIC|Trick Shot ~ Pinning Strike|PRECLASS:1,Ranger=13"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Ranger Class Feature|AUTOMATIC|Trick Shot ~ Exploit the Gap|PRECLASS:1,Ranger=18"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.9"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/people_of_the_stars/pots_abilities_race.lst",
+    "sha256": "d5ef6764e7192a65e5f9485bb7612dc0874fb0dbd9038340a6206389be248556",
+    "line": 125,
+    "record_key": "Bow Nomad ~ Trick Shot"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

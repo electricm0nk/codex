@@ -1,0 +1,51 @@
+{
+  "codex_generated_name": false,
+  "completeness": "full",
+  "data": {
+    "category": "MagicItems",
+    "cost_gp": 4000.0,
+    "description": "Allows user to see through plaster, stone, wood or similar surfaces up to 10 ft thick",
+    "key": "Smear of Seeing",
+    "name": "Smear of Seeing",
+    "raw_bonus_chains": [],
+    "raw_tokens": [
+      {
+        "key": "TYPE",
+        "value": "Magic.Wondrous.Consumable"
+      },
+      {
+        "key": "COST",
+        "value": "4000"
+      },
+      {
+        "key": "WT",
+        "value": "1"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.31"
+      },
+      {
+        "key": "SPROP",
+        "value": "Allows user to see through plaster, stone, wood or similar surfaces up to 10 ft thick"
+      }
+    ],
+    "weight_lbs": 1.0
+  },
+  "ingested_at": "2026-12-24T03:03:29Z",
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "population": "in_scope",
+  "source": {
+    "kind": "lst_token",
+    "line": 14,
+    "path": "pathfinder/paizo/player_companion/dungeoneers_handbook/dh_equip_magic_items.lst",
+    "record_key": "Smear of Seeing",
+    "sha256": "45084b471fd250b935fb0cd728e76221a297faddca29ea6f1b397a15809e0bad"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:literal_magnitudes_only"
+  ]
+}

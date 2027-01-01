@@ -1,0 +1,67 @@
+{
+  "format": "codex.rules_tables/1",
+  "table": "feat_gap_tables/DUNGEONEERS_HANDBOOK_FEAT_GAP_ROWS",
+  "licence": {
+    "license": "OGL",
+    "book": "feat_gap_tables",
+    "screen": "pi_screening::classify_field",
+    "pi_hits": [],
+    "redacted": []
+  },
+  "rows": [
+    {
+      "key": "Arcane Trap Suppressor",
+      "category": "General",
+      "name": "Arcane Trap Suppressor",
+      "description": "Your magic can suppress magic traps longer than usual. When you target a magic trap with Dispel Magic or Greater Dispel Magic, if your caster level check exceeds the Disable Device DC of the trap, the trap is disabled for 1d4 minutes."
+    },
+    {
+      "key": "Close Call",
+      "category": "General",
+      "name": "Close Call",
+      "description": "Your nimble fingers are able to catch small slips before they become big disasters. Once per day, you may reroll either a Disable Device or Sleight of Hand check. You must decide to use this ability after the first attempt but before the results are revealed by the GM. You must take the second roll, even if it's worse."
+    },
+    {
+      "key": "Coaxing Spell",
+      "category": "Metamagic",
+      "name": "Coaxing Spell",
+      "description": "Your charms and enchantments reach the minds of even the lowliest dungeon denizens. This feat only works with mind-affecting effects. A coaxing spell affects mindless oozes and vermin as if they weren't mindless, but has no effect on other creature types. A coaxing spell uses a spell slot 2 levels higher than the spell's actual level."
+    },
+    {
+      "key": "Cursed Item Detection",
+      "category": "General",
+      "name": "Cursed Item Detection",
+      "description": "Your arcane prowess is so great that even cursed items fail to befuddle you. You gain a +2 bonus on checks made to identify the properties of magic items. In addition, you need only exceed the DC of these checks by 5 in order to determine whether or not an item is cursed."
+    },
+    {
+      "key": "Dampen Presence",
+      "category": "General",
+      "name": "Dampen Presence",
+      "description": "Your habitual stillness makes you difficult to perceive for creatures that use blindsight or blindsense. You may use the Stealth skill to hide from any creature attempting to perceive you using blindsight or blindsense, even if you are clearly in that creature's perceptual field. This feat does not confer any advantages against other forms of perception, such as scent, vision, or tremorsense."
+    },
+    {
+      "key": "Ostentatious Display",
+      "category": "General",
+      "name": "Ostentatious Display",
+      "description": "Your extravagant jewelry and accessories give you an air of importance you can use to your advantage in many social situations. As long as you are wearing a valuable nonmagical item in a magic item slot, you gain a +i bonus on skill checks with a corresponding skill. Bonuses from wearing items in multiple slots that affect the same skill do not stack."
+    },
+    {
+      "key": "Tactical Reposition",
+      "category": "Combat",
+      "name": "Tactical Reposition",
+      "description": "You excel at moving foes right where you want them. When making a reposition combat maneuver, you can move an enemy into a trap or other hazardous area, such as a pit, wall scythe, or blade barrier. When you do so, the moved enemy is treated as though it had activated the trap or triggered the hazard, and it takes a -2 penalty to AC and on saving throws to mitigate the trap or hazard's effects."
+    },
+    {
+      "key": "Torchbearer",
+      "category": "General",
+      "name": "Torchbearer",
+      "description": "You acquire a professional torchbearer to accompany you into the dungeon."
+    },
+    {
+      "key": "Torch Handling",
+      "category": "General",
+      "name": "Torch Handling",
+      "description": "In your grasp, a simple torch becomes a beacon. Torchbearers must take this feat at first level. You gain three benefits upon taking this feat. First, you treat torches as simple weapons. Second, the radius of normal and increased illumination shed by any torch or mundane light source you carry increases by 10 feet. Finally, once per day, you may reroll a single saving throw to resist any effect that would otherwise extinguish your light source."
+    }
+  ]
+}

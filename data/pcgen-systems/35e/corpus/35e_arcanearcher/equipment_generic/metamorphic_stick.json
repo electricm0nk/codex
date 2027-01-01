@@ -1,0 +1,40 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:27:56Z",
+  "data": {
+    "key": "Metamorphic Stick",
+    "name": "Metamorphic Stick",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "TYPE",
+        "value": "Ammuntion.Magic.Bolt.Arrow.Bullet"
+      },
+      {
+        "key": "COST",
+        "value": "350"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.33"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/secular_games/arcane_archer/arcanearcher_equip.lst",
+    "sha256": "194294e0257cc0185bbef4553dcb15206b9045723a868c63c24e2977e579934b",
+    "line": 12,
+    "record_key": "Metamorphic Stick"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

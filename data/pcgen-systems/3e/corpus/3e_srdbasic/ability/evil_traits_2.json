@@ -1,0 +1,44 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:57:12Z",
+  "data": {
+    "key": "Traits Output ~ Evil",
+    "name": "Evil Traits",
+    "description": "A creature with the evil subtype overcomes damage reduction as if its natural weapons and any weapons it wields were evil-aligned",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Traits Output ~ Evil"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "SpecialQuality.RacialTrait"
+      },
+      {
+        "key": "DESC",
+        "value": "A creature with the evil subtype overcomes damage reduction as if its natural weapons and any weapons it wields were evil-aligned"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/wizards_of_the_coast/srd/basics/srd_abilities_common.lst",
+    "sha256": "0fe14be815f26398d1dd5ba80473250feded3fb23d60e3d36166fba917a8b556",
+    "line": 156,
+    "record_key": "Traits Output ~ Evil"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

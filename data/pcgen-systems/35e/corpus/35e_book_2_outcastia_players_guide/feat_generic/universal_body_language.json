@@ -1,0 +1,52 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:41:07Z",
+  "data": {
+    "key": "Universal Body Language",
+    "name": "Universal Body Language",
+    "description": "You have an uncanny ability to mimic the body language of other cultures and even other creatures.",
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "FEAT"
+      },
+      {
+        "key": "TYPE",
+        "value": "General.Fighter"
+      },
+      {
+        "key": "PRESKILL",
+        "value": "2,Sense Motive=4,Intimidate=4"
+      },
+      {
+        "key": "DESC",
+        "value": "You have an uncanny ability to mimic the body language of other cultures and even other creatures."
+      },
+      {
+        "key": "BONUS",
+        "value": "SKILL|Bluff,Diplomacy,Intimidate|2|TYPE=Morale"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.160"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/nitehawk_interactive/outcastia_campaign_setting/players_guidebook/ocs_book_2_feats.lst",
+    "sha256": "77d8f758d09848c497dbd50f909f28e651aed1e3dc3d4988d44cbab643a65cff",
+    "line": 33,
+    "record_key": "Universal Body Language"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

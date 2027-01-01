@@ -1,0 +1,60 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-15T11:51:14Z",
+  "data": {
+    "key": "Slayer Talent ~ Studied Ally",
+    "name": "Studied Ally",
+    "class": "Slayer",
+    "description": "The slayer can study an ally or friendly creature he can see as a move|!PRECLASS:1,Slayer=7 move or swift|PRECLASS:1,Slayer=7 action. The slayer gains a +1 bonus on checks and attack rolls to use the aid another action to help with that ally's skill checks, attacks, or AC. This bonus increases at the same rate as a slayer's studied target bonus. A slayer's studied ally counts against the number of studied targets he can have active at once.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Slayer Talent ~ Studied Ally"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "SlayerTalent.LesserSlayerTalent.Slayer Class Feature.SpecialQuality.Extraordinary"
+      },
+      {
+        "key": "DESC",
+        "value": "The slayer can study an ally or friendly creature he can see as a"
+      },
+      {
+        "key": "DESC",
+        "value": "move|!PRECLASS:1,Slayer=7"
+      },
+      {
+        "key": "DESC",
+        "value": "move or swift|PRECLASS:1,Slayer=7"
+      },
+      {
+        "key": "DESC",
+        "value": " action. The slayer gains a +1 bonus on checks and attack rolls to use the aid another action to help with that ally's skill checks, attacks, or AC. This bonus increases at the same rate as a slayer's studied target bonus. A slayer's studied ally counts against the number of studied targets he can have active at once."
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.21"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/advanced_class_origins/aco_abilities_class.lst",
+    "sha256": "774655ff930b470196459b838950bf0e7ec0a32ba615056e9608d2a13abd3f5a",
+    "line": 368,
+    "record_key": "Slayer Talent ~ Studied Ally"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

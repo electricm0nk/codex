@@ -1,0 +1,33 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-11T22:25:39Z",
+  "data": {
+    "key": "Mirror Move",
+    "category": "Combat",
+    "name": "Mirror Move",
+    "description": "By tracking an opponent's movements, you can attempt to duplicate his techniques. If you are the only character threatening an opponent and that opponent uses a combat feat (including taking an action that benefits from a combat feat), you can take an immediate action to gain the benefit of that feat until the end of your next turn. You must meet all the feat's prerequisites. You can use Mirror Move times per day.",
+    "prerequisites": [
+      "PREABILITY:1,CATEGORY=FEAT,Combat Expertise",
+      "PREMULT:1,[PRESTAT:1,INT=13],[PREVARGTEQ:CombatFeatIntRequirement,13]",
+      "PRETEXT:Int 13, Combat Expertise, base attack bonus +4.",
+      "PRETOTALAB:4"
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/melee_tactics_toolbox/mtt_feats.lst",
+    "sha256": "8cfeac1e2e2d58a0930b120134f365a27d522a3eba1dc17fe67218de7d1ee5db",
+    "line": 26,
+    "record_key": "Mirror Move"
+  },
+  "wiring_class": "derived",
+  "wiring_class_signals": [
+    "derived:prose_expr",
+    "derived:prose_formula_segment",
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

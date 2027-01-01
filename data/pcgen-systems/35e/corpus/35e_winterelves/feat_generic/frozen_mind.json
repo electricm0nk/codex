@@ -1,0 +1,48 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:28:06Z",
+  "data": {
+    "key": "Frozen Mind",
+    "name": "Frozen Mind",
+    "description": "You've learned with the legendary Kuj'hey, a family of winter elves dedicated to study and develop the powers of the mind and discover how they interact with the cold energies and environments.",
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "FEAT"
+      },
+      {
+        "key": "TYPE",
+        "value": "Psionic"
+      },
+      {
+        "key": "PRECLASS",
+        "value": "1,SPELLCASTER.Psionic=8"
+      },
+      {
+        "key": "DESC",
+        "value": "You've learned with the legendary Kuj'hey, a family of winter elves dedicated to study and develop the powers of the mind and discover how they interact with the cold energies and environments."
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.29"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/secular_games/lines_of_legend/winter_elves/winterelves_feats.lst",
+    "sha256": "1fbe506a09bd390ae8ee11a4a20e33ba69a7688eff36e6ce2662c54db23b9e92",
+    "line": 10,
+    "record_key": "Frozen Mind"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

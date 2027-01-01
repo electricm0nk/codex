@@ -1,0 +1,52 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T06:21:20Z",
+  "data": {
+    "key": "Trait ~ Exposed to Awfulness",
+    "name": "Exposed to Awfulness (Guardian)",
+    "description": "As a child, you were badly mauled by a demon. The demon was slain before it could kill you, but you lingered at death's door for weeks before regaining consciousness. Ever since, you've been unusually hale and hearty, as if your body had reacted to its brush with doom by becoming supernaturally fit. Once per day when you fail a saving throw against an effect created by a demon that would kill or incapacitate you physically, you can immediately reroll that saving throw as a free action. You must take the second result, even if it is worse.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Trait ~ Exposed to Awfulness"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Trait.BasicTrait.CampaignTrait"
+      },
+      {
+        "key": "PREMULT",
+        "value": "1,[PREVAREQ:BypassTraitRestriction,1],[!PREABILITY:1,CATEGORY=Special Ability,TYPE.CampaignTrait],[PREABILITY:1,CATEGORY=Special Ability,Trait ~ Exposed to Awfulness]"
+      },
+      {
+        "key": "DESC",
+        "value": "As a child, you were badly mauled by a demon. The demon was slain before it could kill you, but you lingered at death's door for weeks before regaining consciousness. Ever since, you've been unusually hale and hearty, as if your body had reacted to its brush with doom by becoming supernaturally fit. Once per day when you fail a saving throw against an effect created by a demon that would kill or incapacitate you physically, you can immediately reroll that saving throw as a free action. You must take the second result, even if it is worse."
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.31"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/demon_hunters_handbook/dhh_abilities.lst",
+    "sha256": "02379ccdbdf4b0a8aa06e128e229bbfb242a6a021cf26714f2367a57d9947e12",
+    "line": 38,
+    "record_key": "Trait ~ Exposed to Awfulness"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

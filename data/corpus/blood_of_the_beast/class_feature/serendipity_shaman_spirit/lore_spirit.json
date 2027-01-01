@@ -1,0 +1,88 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-16T00:51:41Z",
+  "data": {
+    "key": "Serendipity Shaman Spirit ~ Lore",
+    "name": "Lore (Spirit)",
+    "class": "Shaman",
+    "description": "Spirit Magic Spells: true strike (1st), aid (2nd), protection from energy (3rd), freedom of movement (4th), break enchantment (5th), mislead (6th), spell turning (7th), moment of prescience (8th), miracle (9th) Spirit Magic Spells: identify (1st), tongues (2nd), locate object (3rd), legend lore (4th), contact other plane (5th), mass owl's wisdom (6th), vision (7th), moment of prescience (8th), time stop (9th)|PREABILITY:1,CATEGORY=Special Ability,Serendipity Shaman Luck Hex ~ Spirit Magic",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Serendipity Shaman Spirit ~ Lore"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "SerendipityShamanSpirit.SpecialQuality"
+      },
+      {
+        "key": "DEFINE",
+        "value": "ShamanLoreSpirit|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "ShamanLoreSpiritAnimal|0"
+      },
+      {
+        "key": "DESC",
+        "value": "Spirit Magic Spells: true strike (1st), aid (2nd), protection from energy (3rd), freedom of movement (4th), break enchantment (5th), mislead (6th), spell turning (7th), moment of prescience (8th), miracle (9th)"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Lore Spirit ~ Monstrous Insight"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Lore Spirit ~ Automatic Writing|PREVARGTEQ:ShamanSpiritGreater,1"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Lore Spirit ~ Perfect Knowledge|PREVARGTEQ:ShamanSpiritTrue,1"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Lore Spirit ~ Manifestation|PREVARGTEQ:Shaman Manifestation,1"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|ShamanLoreSpirit|1"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|ShamanLoreSpiritAnimal|FamiliarIsSpiritAnimal"
+      },
+      {
+        "key": "TYPE",
+        "value": "PFSNotLegal"
+      },
+      {
+        "key": "PRETYPE",
+        "value": "1,PFSLegal"
+      },
+      {
+        "key": "DESC",
+        "value": "Spirit Magic Spells: identify (1st), tongues (2nd), locate object (3rd), legend lore (4th), contact other plane (5th), mass owl's wisdom (6th), vision (7th), moment of prescience (8th), time stop (9th)|PREABILITY:1,CATEGORY=Special Ability,Serendipity Shaman Luck Hex ~ Spirit Magic"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/blood_of_the_beast/botb_abilities_class.lst",
+    "sha256": "d2d24209b4a19a9f3fa7171cd3f015de0fe07c16a9dfeb9ebfa9a54b44707cc6",
+    "line": 733,
+    "record_key": "Serendipity Shaman Spirit ~ Lore"
+  },
+  "wiring_class": "computed",
+  "wiring_class_signals": [
+    "computed:pre_guard"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

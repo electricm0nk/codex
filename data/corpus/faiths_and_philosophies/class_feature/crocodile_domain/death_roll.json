@@ -1,0 +1,57 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T06:47:31Z",
+  "data": {
+    "key": "Crocodile Domain ~ Death Roll",
+    "name": "Death Roll",
+    "class": "Cleric",
+    "description": "While grappling an enemy up to one size category larger than you, you may make a grapple check to roll wildly, knocking your enemy prone and dealing 1d8 points of damage. When using this ability, you gain a +%1 bonus to your CMB. You can use this ability %2 times per day.|max(1,floor(DomainCrocodileLVL/2))|DomainCrocodileTimes",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Crocodile Domain ~ Death Roll"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "SpecialQuality.Extraordinary.DomainPower.Crocodile Domain"
+      },
+      {
+        "key": "DESC",
+        "value": "While grappling an enemy up to one size category larger than you, you may make a grapple check to roll wildly, knocking your enemy prone and dealing 1d8 points of damage. When using this ability, you gain a +%1 bonus to your CMB. You can use this ability %2 times per day.|max(1,floor(DomainCrocodileLVL/2))|DomainCrocodileTimes"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.25"
+      },
+      {
+        "key": "ASPECT",
+        "value": "CheckCount|%1|DomainCrocodileTimes"
+      },
+      {
+        "key": "ASPECT",
+        "value": "CheckType|Uses per Day"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/faiths_and_philosophies/fap_abilities_class.lst",
+    "sha256": "c494176bd6d8ea13f546d8c04167e27a7f63939d3a94cd899b379573961155ac",
+    "line": 57,
+    "record_key": "Crocodile Domain ~ Death Roll"
+  },
+  "wiring_class": "derived",
+  "wiring_class_signals": [
+    "derived:prose_formula_segment",
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

@@ -1,0 +1,68 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:22:50Z",
+  "data": {
+    "key": "Starting Wealth ~ Common Skills",
+    "name": "Starting Wealth / Common Skills",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Starting Wealth ~ Common Skills"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "SpecialQuality.WTCommonChoice"
+      },
+      {
+        "key": "STACK",
+        "value": "YES"
+      },
+      {
+        "key": "MULT",
+        "value": "YES"
+      },
+      {
+        "key": "CHOOSE",
+        "value": "NUMCHOICES=4|SKILL|Craft%|Profession%"
+      },
+      {
+        "key": "SELECT",
+        "value": "4"
+      },
+      {
+        "key": "BONUS",
+        "value": "SKILLRANK|%LIST|1"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.186"
+      },
+      {
+        "key": "BENEFIT",
+        "value": "+4 SP to be spent on background skills (usually Craft or Profession skills)."
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/distant_horizons_games/the_practical_enchanter/practical_enchanter_abilities.lst",
+    "sha256": "1eef29cb1bff86fa4f870bd157adc605646ad9202fb589604366903eb5849226",
+    "line": 80,
+    "record_key": "Starting Wealth ~ Common Skills"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

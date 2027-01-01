@@ -1,0 +1,72 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:42:42Z",
+  "data": {
+    "key": "INT_ITEM_DEFEAT_TYPE",
+    "name": "Int. Item Purpose-Defeat/Slay Type of Creature",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "INT_ITEM_DEFEAT_TYPE"
+      },
+      {
+        "key": "NAMEOPT",
+        "value": "NOTHING"
+      },
+      {
+        "key": "TYPE",
+        "value": "SpecialPurpose"
+      },
+      {
+        "key": "COST",
+        "value": "0"
+      },
+      {
+        "key": "VISIBLE",
+        "value": "QUALIFY"
+      },
+      {
+        "key": "ITYPE",
+        "value": "Purpose"
+      },
+      {
+        "key": "REPLACES",
+        "value": "INT_ITEM_DEFEAT_ARCANE,INT_ITEM_DEFEAT_CHAOS,INT_ITEM_DEFEAT_DEITY,INT_ITEM_DEFEAT_DIVINE,INT_ITEM_DEFEAT_EVIL,INT_ITEM_DEFEAT_GOOD,INT_ITEM_DEFEAT_LAW,INT_ITEM_DEFEAT_NONSPELL,INT_ITEM_DEFEAT_RACE,INT_ITEM_DEFEAT_ALL,INT_ITEM_DEFEND_DEITY,INT_ITEM_DEFEND_RACE"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "RSRD MagicItemsVI"
+      },
+      {
+        "key": "!PRETYPE",
+        "value": "1,Purpose"
+      },
+      {
+        "key": "SPROP",
+        "value": "Special Purpose - Defeat/Slay Type of Creature"
+      },
+      {
+        "key": "CHOOSE",
+        "value": "STRING|Aberrations|Animals|Constructs|Dragons|Elementals|Fey|Giants|Humanoids (Aquatic)|Humanoids (Dwarf)|Humanoids (Elf)|Humanoids (Gnoll)|Humanoids (Gnome)|Humanoids (Goblinoid)|Humanoids (Halfling)|Humanoids (Human)|Humanoids (Reptilian)|Humanoids (Orc)|Magical Beasts|Monstrous Humanoids|Oozes|Outsiders (Air)|Outsiders (Chaotic)|Outsiders (Earth)|Outsiders (Evil)|Outsiders (Fire)|Outsiders (Good)|Outsiders (Lawful)|Outsiders (Water)|Plants|Undead|Vermin|TITLE=Designated Foe"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/wizards_of_the_coast/rsrd/basics/rsrd_equipmods.lst",
+    "sha256": "edf47287537460ced8cee63e0d2794266fb0644109ed7f56b61d2bc398890474",
+    "line": 875,
+    "record_key": "INT_ITEM_DEFEAT_TYPE"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

@@ -1,0 +1,66 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:42:35Z",
+  "data": {
+    "key": "Spirit Naga ~ Spells",
+    "name": "Spells",
+    "description": "Spirit nagas cast spells as 7th-level sorcerers, and can also cast spells from the cleric spell list and from the Chaos and Evil domains as arcane spells. The cleric spells and domain spells are considered arcane spells for a spirit naga, meaning that the creature does not need a divine focus to cast them. &nl; Typical Spells Known (6/7/7/5; save DC 13 + spell level): 0-cure minor wounds, daze, detect magic, mage hand, open/close, ray of frost, read magic; 1st-charm person, cure light wounds, divine favor, magic missile, shield of faith; 2nd-cat's grace, invisibility, summon swarm; 3rd-displacement, fireball.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Spirit Naga ~ Spells"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Spirit NagaRaceTrait.SpecialAttack"
+      },
+      {
+        "key": "VISIBLE",
+        "value": "YES"
+      },
+      {
+        "key": "DEFINE",
+        "value": "ChaosDomainAllowed|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "EvilDomainAllowed|0"
+      },
+      {
+        "key": "DESC",
+        "value": "Spirit nagas cast spells as 7th-level sorcerers, and can also cast spells from the cleric spell list and from the Chaos and Evil domains as arcane spells. The cleric spells and domain spells are considered arcane spells for a spirit naga, meaning that the creature does not need a divine focus to cast them."
+      },
+      {
+        "key": "DESC",
+        "value": "&nl; Typical Spells Known (6/7/7/5; save DC 13 + spell level): 0-cure minor wounds, daze, detect magic, mage hand, open/close, ray of frost, read magic; 1st-charm person, cure light wounds, divine favor, magic missile, shield of faith; 2nd-cat's grace, invisibility, summon swarm; 3rd-displacement, fireball."
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|ChaosDomainAllowed|1"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|EvilDomainAllowed|1"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/wizards_of_the_coast/rsrd/basics/rsrd_abilities_race.lst",
+    "sha256": "7de9eb26fecc48989a24b8ae1815a34795fa4bdd638078a45da02a3f654a8023",
+    "line": 2147,
+    "record_key": "Spirit Naga ~ Spells"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

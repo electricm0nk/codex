@@ -1,0 +1,29 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T03:04:07Z",
+  "data": {
+    "key": "Solid Shadows",
+    "category": "Metamagic",
+    "name": "Solid Shadows",
+    "description": "Your shadowy illusions are more potent. When casting greater shadow conjuration, greater shadow evocation, shadow conjuration, or shadow evocation (and, at the GM's discretion, any similar spell with the shadow descriptor that mimics a spell of another school), that spell is 20% more real then normal. A solid shadows spell takes up a spell slot 1 level higher than the spell's actual level.",
+    "prerequisites": [
+      "PREABILITY:1,CATEGORY=FEAT,Spell Focus (illusion)",
+      "PRETEXT:Spell Focus (illusion)."
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/monster_summoners_handbook/msh_feats.lst",
+    "sha256": "77b4e48802e1a9ecb930ccc06118b6e7324c2fbcdf23f40e9d86289d452a09f4",
+    "line": 15,
+    "record_key": "Solid Shadows"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

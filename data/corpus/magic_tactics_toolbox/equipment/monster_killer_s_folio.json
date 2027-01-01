@@ -1,0 +1,55 @@
+{
+  "codex_generated_name": false,
+  "completeness": "full",
+  "data": {
+    "category": "MagicItems",
+    "cost_gp": 60000.0,
+    "description": "+5 on Knowledge checks to identify a creature's special powers or vulnerabilities.",
+    "key": "Monster Killer's Folio",
+    "name": "Monster Killer's Folio",
+    "raw_bonus_chains": [],
+    "raw_tokens": [
+      {
+        "key": "TYPE",
+        "value": "Magic.Wondrous.Book"
+      },
+      {
+        "key": "COST",
+        "value": "60000"
+      },
+      {
+        "key": "WT",
+        "value": "4"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.17"
+      },
+      {
+        "key": "SPROP",
+        "value": "+5 on Knowledge checks to identify a creature's special powers or vulnerabilities."
+      },
+      {
+        "key": "SPELLS",
+        "value": "Monster Killer's Folio|CASTERLEVEL=5|Discovery Torch"
+      }
+    ],
+    "weight_lbs": 4.0
+  },
+  "ingested_at": "2026-12-24T03:03:29Z",
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "population": "in_scope",
+  "source": {
+    "kind": "lst_token",
+    "line": 12,
+    "path": "pathfinder/paizo/player_companion/magic_tactics_toolbox/magtt_equip_magic_items.lst",
+    "record_key": "Monster Killer's Folio",
+    "sha256": "a5d29180a7257e22827280df02fee1ef12c217a78e11163be8cc0408b4560408"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:literal_magnitudes_only"
+  ]
+}

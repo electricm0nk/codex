@@ -1,0 +1,52 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:43:29Z",
+  "data": {
+    "key": "Divine Emissary ~ Divine Hand",
+    "name": "Divine Hand",
+    "description": "%1/day",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Divine Emissary ~ Divine Hand"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "SpecialQuality.Supernatural"
+      },
+      {
+        "key": "VISIBLE",
+        "value": "YES"
+      },
+      {
+        "key": "DEFINE",
+        "value": "DEDivineHand|0"
+      },
+      {
+        "key": "DESC",
+        "value": "%1/day|DEDivineHand"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/wizards_of_the_coast/rsrd/epic/rsrd_abilities_class_epic.lst",
+    "sha256": "6bd479d06a6adc88c04ddefdacb1abbb2a71f25303ea105be935654c556a9506",
+    "line": 56,
+    "record_key": "Divine Emissary ~ Divine Hand"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

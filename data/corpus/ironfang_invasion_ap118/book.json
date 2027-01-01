@@ -1,0 +1,105 @@
+{
+  "campaign": "Ironfang Invasion, Chapter 4 - Siege of Stone",
+  "generated_by": "scripts/book_lane.py",
+  "id": "ironfang_invasion_ap118",
+  "kinds": {
+    "equipment": {
+      "excluded": {},
+      "files": [
+        "ap118_equip.lst"
+      ],
+      "held": 3,
+      "pcgen": 3
+    }
+  },
+  "license": {
+    "copyright_lines": 8,
+    "isogl": true,
+    "records_processed": 3,
+    "records_redacted": 0,
+    "third_party_copyright_lines": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ]
+  },
+  "needs": [
+    {
+      "campaign": "Ironfang Invasion Player's Guide",
+      "path": "pathfinder/paizo/adventure_path/ironfang_invasion/players_guide",
+      "status": "held:ironfang_invasion_players_guide"
+    },
+    {
+      "campaign": "Ultimate Combat",
+      "path": "pathfinder/paizo/roleplaying_game/ultimate_combat",
+      "status": "held:ultimate_combat"
+    },
+    {
+      "campaign": "Weapon Master's Handbook",
+      "path": "pathfinder/paizo/player_companion/weapon_masters_handbook",
+      "status": "held:weapon_masters_handbook"
+    }
+  ],
+  "oracle_sha": "7f818006e371188e5717fd18d74d18a420747fc6",
+  "pcgen_path": "pathfinder/paizo/adventure_path/ironfang_invasion/ap118",
+  "registry": {
+    "book_dirs": [
+      {}
+    ],
+    "book_source_dates": [
+      {
+        "at": 93,
+        "date": "2017-05"
+      }
+    ],
+    "equipment_catalog_book": [
+      {
+        "at": 65,
+        "code": "AP118"
+      }
+    ],
+    "equipment_gap_chain": [
+      {
+        "at": 75
+      }
+    ],
+    "equipment_gap_package": [
+      {
+        "at": 75
+      }
+    ],
+    "equipment_gap_replaced": [
+      {
+        "at": 75
+      }
+    ],
+    "equipment_gap_routing": [
+      {
+        "at": 75,
+        "code": "AP118"
+      }
+    ],
+    "equipment_gap_static": [
+      {
+        "at": 75
+      }
+    ],
+    "equipment_raw_token_books": [
+      {
+        "at": 71
+      }
+    ]
+  },
+  "schema_version": 1,
+  "todo": [
+    {
+      "command": "grep -h '^COPYRIGHT:' \"$PCGEN_CORPUS_ROOT/pathfinder/paizo/adventure_path/ironfang_invasion/ap118\"/*.pcc",
+      "what": "third-party COPYRIGHT line(s) [1, 2, 3, 4, 5, 6, 7] (1-based, among the COPYRIGHT: lines): review the units they name before records ship",
+      "where": "pathfinder/paizo/adventure_path/ironfang_invasion/ap118/*.pcc"
+    }
+  ]
+}

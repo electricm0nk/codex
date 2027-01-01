@@ -1,0 +1,29 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T03:04:07Z",
+  "data": {
+    "key": "Warning Shot",
+    "category": "Combat",
+    "name": "Warning Shot",
+    "description": "An intentional near-miss demonstrates your frightening skill at range. As a standard action, you can make a ranged touch attack using a ranged weapon with which you have Weapon Focus. If successful, instead of dealing damage or applying any other effects of the attack, you may attempt an Intimidate check to demoralize the target as a free action. The target doesn't need to be within 30 feet, nor does it need to be able to see or hear you.",
+    "prerequisites": [
+      "PREABILITY:3,CATEGORY=FEAT,Point-Blank Shot,Precise Shot,Weapon Focus",
+      "PRETEXT:Point-Blank Shot, Precise Shot, Weapon Focus, proficiency with the selected weapon."
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/ranged_tactics_toolbox/rtt_feats.lst",
+    "sha256": "1a928e2bb49f1720fb7a60c5615dde5f2e822d82959ab1d882026e0b6f6b9b6d",
+    "line": 32,
+    "record_key": "Warning Shot"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

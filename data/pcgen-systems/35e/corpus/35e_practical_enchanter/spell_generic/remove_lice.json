@@ -1,0 +1,76 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:22:50Z",
+  "data": {
+    "key": "Remove (Lice)",
+    "name": "Remove (Lice)",
+    "description": "Remove Lice instantly destroys a variety of small pests, parasites, and skin problems, including lice, fleas, fungal infections, green slime, vrock and yellow mold spores, and swarms of insects, normally inflicting 4d4 damage on each creature to be affected. Considering that most such creatures have one hit point at best, this is usually quite sufficient. Adventurers tend to find his marvelously handy when dealing with a few specific types of creature and fairly useless otherwise - unless, of course, they're in a plague-stricken area, in which case using this spell regularly can be a lifesaver.",
+    "raw_tokens": [
+      {
+        "key": "CLASSES",
+        "value": "ALL=1"
+      },
+      {
+        "key": "SCHOOL",
+        "value": "Abjuration"
+      },
+      {
+        "key": "COMPS",
+        "value": "V, S"
+      },
+      {
+        "key": "CASTTIME",
+        "value": "One Standard Action"
+      },
+      {
+        "key": "RANGE",
+        "value": "Close"
+      },
+      {
+        "key": "TARGETAREA",
+        "value": "10' Radius"
+      },
+      {
+        "key": "DURATION",
+        "value": "Instantaneous"
+      },
+      {
+        "key": "SAVEINFO",
+        "value": "Fortitude, for half"
+      },
+      {
+        "key": "SPELLRES",
+        "value": "Yes."
+      },
+      {
+        "key": "PRETEMPLATE",
+        "value": "1,01 - Allow Hedge Magic Spells for non-feat users"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.132"
+      },
+      {
+        "key": "DESC",
+        "value": "Remove Lice instantly destroys a variety of small pests, parasites, and skin problems, including lice, fleas, fungal infections, green slime, vrock and yellow mold spores, and swarms of insects, normally inflicting 4d4 damage on each creature to be affected. Considering that most such creatures have one hit point at best, this is usually quite sufficient. Adventurers tend to find his marvelously handy when dealing with a few specific types of creature and fairly useless otherwise - unless, of course, they're in a plague-stricken area, in which case using this spell regularly can be a lifesaver."
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/distant_horizons_games/the_practical_enchanter/practical_enchanter_spells.lst",
+    "sha256": "246d323484d4d225c6b33012838872f113a5f2c3df1cf0f4e942293d6bf84778",
+    "line": 647,
+    "record_key": "Remove (Lice)"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

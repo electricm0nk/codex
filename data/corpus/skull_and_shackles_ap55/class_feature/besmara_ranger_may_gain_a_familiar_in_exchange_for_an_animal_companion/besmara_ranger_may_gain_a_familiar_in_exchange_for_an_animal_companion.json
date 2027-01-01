@@ -1,0 +1,68 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-24T06:47:31Z",
+  "data": {
+    "key": "Besmara Ranger may gain a Familiar in exchange for an Animal Companion",
+    "name": "Besmara Ranger may gain a Familiar in exchange for an Animal Companion",
+    "class": null,
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "PREDEITY",
+        "value": "1,Besmara"
+      },
+      {
+        "key": "PRECLASS",
+        "value": "1,Ranger=1"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Internal"
+      },
+      {
+        "key": "TYPE",
+        "value": "ACF"
+      },
+      {
+        "key": "COST",
+        "value": "0"
+      },
+      {
+        "key": "FACT",
+        "value": "Ranger_CF_AnimalCompanion|true"
+      },
+      {
+        "key": "DEFINE",
+        "value": "FamiliarMasterLVL|0"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|FamiliarMasterLVL|RangerLVL-3|TYPE=Base"
+      },
+      {
+        "key": "FOLLOWERS",
+        "value": "Familiar|1"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Internal|AUTOMATIC|Standard Familiar List"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/adventure_path/skull_and_shackles/ap55/ap55_abilities_class.lst",
+    "sha256": "35297c651be3e60c44740925a339e4e0aaa90ea74ca4878597f093206a7d7b7b",
+    "line": 7,
+    "record_key": "Besmara Ranger may gain a Familiar in exchange for an Animal Companion"
+  },
+  "wiring_class": "computed",
+  "wiring_class_signals": [
+    "computed:pre_guard"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

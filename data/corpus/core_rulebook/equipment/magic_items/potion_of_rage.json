@@ -5,7 +5,7 @@
     "cost_gp": 750.0,
     "description": "+2 morale bonus to Strength and Constitution, +1 morale bonus on Will saves, and -2 penalty to AC for 3 rounds",
     "key": "Potion of Rage",
-    "name": "Potion",
+    "name": "Potion of Rage",
     "raw_bonus_chains": [],
     "raw_tokens": [
       {

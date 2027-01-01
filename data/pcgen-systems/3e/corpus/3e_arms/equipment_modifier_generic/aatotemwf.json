@@ -1,0 +1,64 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:52:07Z",
+  "data": {
+    "key": "AATOTEMWF",
+    "name": "Totem ~ Fox",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "AATOTEMWF"
+      },
+      {
+        "key": "TYPE",
+        "value": "Weapon"
+      },
+      {
+        "key": "PLUS",
+        "value": "2"
+      },
+      {
+        "key": "VISIBLE",
+        "value": "QUALIFY"
+      },
+      {
+        "key": "REPLACES",
+        "value": "AATOTEMWE,AATOTEMWO,AATOTEMWBA,AATOTEMWH,AATOTEMWR,AATOTEMWOT,AATOTEMWB,AATOTEMWW,AATOTEMWEL,AATOTEMWC,AATOTEMWD,AADIRETOTEMWB,AADIRETOTEMWE,AADIRETOTEMWO,AADIRETOTEMWBA,AADIRETOTEMWH,AADIRETOTEMWR,AADIRETOTEMWOT,AADIRETOTEMWF,AADIRETOTEMWW,AADIRETOTEMWEL,AADIRETOTEMWC,AADIRETOTEMWD"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.35"
+      },
+      {
+        "key": "PRETYPE",
+        "value": "2,Weapon,Enhancement"
+      },
+      {
+        "key": "SPROP",
+        "value": "Confers +2 bonus when dealing with foxs"
+      },
+      {
+        "key": "SPELLS",
+        "value": "Totem|TIMES=3|Speak with Animals"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/dragonwing_games/bastion_press/arms_and_armor/arms_equipmod.lst",
+    "sha256": "91ae3ba47af265c9a8131d9324c6f4ec63a1f7ed48ee2b97ae9a337d66aa924b",
+    "line": 237,
+    "record_key": "AATOTEMWF"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

@@ -1,0 +1,60 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:42:35Z",
+  "data": {
+    "key": "Drow Elf",
+    "name": "Drow",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Drow Elf"
+      },
+      {
+        "key": "CR",
+        "value": "1"
+      },
+      {
+        "key": "VISIBLE",
+        "value": "NO"
+      },
+      {
+        "key": "LEVELADJUSTMENT",
+        "value": "2"
+      },
+      {
+        "key": "AUTO",
+        "value": "LANG|Common|Elven|Undercommon"
+      },
+      {
+        "key": "LANGBONUS",
+        "value": ".CLEAR"
+      },
+      {
+        "key": "LANGBONUS",
+        "value": "Abyssal,Aquan,Draconic,Drow Sign Language,Gnome,Goblin"
+      },
+      {
+        "key": "SUBRACE",
+        "value": "Drow"
+      }
+    ],
+    "description": null
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/wizards_of_the_coast/rsrd/basics/rsrd_templates.lst",
+    "sha256": "cc1c98691a7c4b7823d274f1d39bedfb9cf1a330be543c02c8d0c4a9d1269f1a",
+    "line": 16,
+    "record_key": "Drow Elf"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:simple_filename_kind_ingest"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

@@ -1,0 +1,30 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-23T16:39:31Z",
+  "data": {
+    "key": "Extra Light and Dark",
+    "category": "General",
+    "name": "Extra Light and Dark",
+    "description": "You can twist the effects of positive and negative energy for longer periods of time. Your light and dark ability lasts 1 additional minute per day. You can take this feat multiple times. Its effects stack.",
+    "prerequisites": [
+      "PREABILITY:1,CATEGORY=Special Ability,Wayang ~ Light and Dark",
+      "PREFACT:1,TEMPLATES,IsWayang=true",
+      "PRETEXT:Light and dark racial trait, wayang."
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/blood_of_shadows/bos_feats.lst",
+    "sha256": "83ca7c2a06fb0b54c4a6becca508de3fdb0bab555a21ed7fc89d5e0fd1b8cdb2",
+    "line": 31,
+    "record_key": "Extra Light and Dark"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

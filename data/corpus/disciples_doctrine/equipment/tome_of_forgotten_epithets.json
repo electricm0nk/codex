@@ -1,0 +1,71 @@
+{
+  "codex_generated_name": false,
+  "completeness": "full",
+  "data": {
+    "category": "General",
+    "cost_gp": 108000.0,
+    "description": "The cover of this hefty, leather-bound volume has an ornate spine adorned with a stylized eye worked in metal and jewels hinges and is sealed shut by a strap with a brass scarab fastener. When first created, a tome of forgotten epithets has 50 pages. Each page can hold the name of a creature, along with a short description that distinguishes it from other creatures with the same name. The wielder of a tome of forgotten epithets can speak a command word to cause the burning eye on the cover to close, protecting those named within as per mind blank for 24 hours and sealing the book shut for this duration. Afterward, the eye on the cover reopens, and any pages that held names vanish.",
+    "key": "Tome of Forgotten Epithets",
+    "name": "Tome of Forgotten Epithets",
+    "raw_bonus_chains": [],
+    "raw_tokens": [
+      {
+        "key": "TYPE",
+        "value": "Magic.Wondrous"
+      },
+      {
+        "key": "COST",
+        "value": "108000"
+      },
+      {
+        "key": "WT",
+        "value": "2"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.30"
+      },
+      {
+        "key": "DESC",
+        "value": "The cover of this hefty, leather-bound volume has an ornate spine adorned with a stylized eye worked in metal and jewels hinges and is sealed shut by a strap with a brass scarab fastener. When first created, a tome of forgotten epithets has 50 pages. Each page can hold the name of a creature, along with a short description that distinguishes it from other creatures with the same name. The wielder of a tome of forgotten epithets can speak a command word to cause the burning eye on the cover to close, protecting those named within as per mind blank for 24 hours and sealing the book shut for this duration. Afterward, the eye on the cover reopens, and any pages that held names vanish."
+      },
+      {
+        "key": "QUALITY",
+        "value": "Aura|strong abjuration"
+      },
+      {
+        "key": "QUALITY",
+        "value": "Caster Level|15th"
+      },
+      {
+        "key": "QUALITY",
+        "value": "Slot|none"
+      },
+      {
+        "key": "QUALITY",
+        "value": "Construction Cost|54,000 gp"
+      },
+      {
+        "key": "QUALITY",
+        "value": "Construction Requirements|Craft Wondrous Item, mind blank, secret page"
+      }
+    ],
+    "weight_lbs": 2.0
+  },
+  "ingested_at": "2026-12-23T19:29:26Z",
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "population": "in_scope",
+  "source": {
+    "kind": "lst_token",
+    "line": 27,
+    "path": "pathfinder/paizo/player_companion/disciples_doctrine/dd_equip_general.lst",
+    "record_key": "Tome of Forgotten Epithets",
+    "sha256": "c981284b0cfd4663b5be234f2af5d9e2c3a68bc7f723bad0211192062e311f0f"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:literal_magnitudes_only"
+  ]
+}

@@ -1,0 +1,80 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:30:33Z",
+  "data": {
+    "key": "Paladin of Tyranny ~ Rebuke Undead",
+    "name": "Rebuke Undead",
+    "description": "A paladin of tyranny rebukes undead rather than turning undead.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Paladin of Tyranny ~ Rebuke Undead"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "PaladinClassFeatures.Internal"
+      },
+      {
+        "key": "VISIBLE",
+        "value": "NO"
+      },
+      {
+        "key": "DEFINE",
+        "value": "AllowImprovedTurning|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "AllowExtraTurning|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "PaladinTurnLVL|0"
+      },
+      {
+        "key": "DESC",
+        "value": "A paladin of tyranny rebukes undead rather than turning undead."
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|AllowImprovedTurning,AllowExtraTurning|1"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|TurnTimesBase|3+CHA|TYPE=Base"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|TurnCheckBase|CHA|TYPE=Base"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|TurnLevelBase,TurnDamagePlusBase|PaladinTurnLVL-3|TYPE=Level.REPLACE"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.55"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/wizards_of_the_coast/unearthed_arcana/ua_abilities_class.lst",
+    "sha256": "879da9ab9dad462548fe120ed788dd1e5e70ddcc61cbfeaffc36cfa0bc9aa7db",
+    "line": 106,
+    "record_key": "Paladin of Tyranny ~ Rebuke Undead"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

@@ -1,0 +1,72 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:57:13Z",
+  "data": {
+    "key": "BNS_SAV_LUC",
+    "name": "|Save Bonus (Luck)",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "BNS_SAV_LUC"
+      },
+      {
+        "key": "TYPE",
+        "value": "Armor.Shield.Weapon.Amulet.Belt.Bracer.Cape.Glove.Headgear.Instrument.Mantle.Ring.Robe.Shirt.Eyegear.Boot.Staff.Rod"
+      },
+      {
+        "key": "COST",
+        "value": "(2500*%CHOICE*%CHOICE)"
+      },
+      {
+        "key": "VISIBLE",
+        "value": "QUALIFY"
+      },
+      {
+        "key": "ITYPE",
+        "value": "Enhancement.Magic"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "srdmagicitemscreatingmagicitems"
+      },
+      {
+        "key": "PREMULT",
+        "value": "1,[PREMULT:2,[PRETYPE:1,Enhancement],[PRETYPE:1,Armor,Shield,Weapon]],[PRETYPE:1,Amulet,Belt,Bracer,Cape,Glove,Headgear,Instrument,Mantle,Ring,Robe,Shirt,Eyegear,Boot]"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|Fortitude,Reflex,Will|%CHOICE|TYPE=Luck"
+      },
+      {
+        "key": "SPROP",
+        "value": "Luck bonus to all saving throws of %CHOICE"
+      },
+      {
+        "key": "CHOOSE",
+        "value": "NUMBER|MIN=1|MAX=5|TITLE=Luck Bonus"
+      },
+      {
+        "key": "CHOOSE",
+        "value": "NUMBER|MIN=1|MAX=5|TITLE=Luck Bonus"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/wizards_of_the_coast/srd/basics/srd_equipmods_magic.lst",
+    "sha256": "b1a72cafe1c52d61f1568f91d39f7f6fe1aa079f95a133241ef565795cd624d2",
+    "line": 144,
+    "record_key": "BNS_SAV_LUC"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

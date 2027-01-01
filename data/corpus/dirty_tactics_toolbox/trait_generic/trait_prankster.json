@@ -1,0 +1,60 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T06:21:43Z",
+  "data": {
+    "key": "Trait ~ Prankster",
+    "name": "Prankster",
+    "description": "You gain a +1 trait bonus on dirty trick combat maneuver checks. You also gain a +1 trait bonus to your CMD when an opponent attempts a dirty trick combat maneuver check against you. If you succeed at a dirty trick combat maneuver check against a flatfooted opponent, increase the duration of the condition caused by 1 round.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Trait ~ Prankster"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Trait.RaceTrait.Gnome Race Trait"
+      },
+      {
+        "key": "PREMULT",
+        "value": "1,[PREVAREQ:BypassTraitRestriction,1],[!PREABILITY:1,CATEGORY=Special Ability,TYPE.RaceTrait],[PREABILITY:1,CATEGORY=Special Ability,Trait ~ Prankster]"
+      },
+      {
+        "key": "PREFACT",
+        "value": "1,TEMPLATES,IsGnome=true"
+      },
+      {
+        "key": "DESC",
+        "value": "You gain a +1 trait bonus on dirty trick combat maneuver checks. You also gain a +1 trait bonus to your CMD when an opponent attempts a dirty trick combat maneuver check against you. If you succeed at a dirty trick combat maneuver check against a flatfooted opponent, increase the duration of the condition caused by 1 round."
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "22"
+      },
+      {
+        "key": "ASPECT",
+        "value": "CombatBonus|+1 trait bonus on dirty trick combat maneuver checks and CMD against dirty trick combat maneuvers"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/dirty_tactics_toolbox/dtt_abilities.lst",
+    "sha256": "715bba890b379fc6ed46fb46d333a524c26fd694dd1c8295cbcc5f6ef7f408ed",
+    "line": 55,
+    "record_key": "Trait ~ Prankster"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

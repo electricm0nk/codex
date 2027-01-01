@@ -1,0 +1,55 @@
+{
+  "codex_generated_name": false,
+  "completeness": "full",
+  "data": {
+    "category": "General",
+    "cost_gp": 1800.0,
+    "description": "Ingested; Fort DC 25; Onset 1 minute; Frequency 1 round for 5 rounds; Effect 1d3 Dex damage, 1 Con damage, and nauseated for 1 round; Cure 2 saves",
+    "key": "Poison (Aconite Root)",
+    "name": "Poison (Aconite Root)",
+    "raw_bonus_chains": [],
+    "raw_tokens": [
+      {
+        "key": "OUTPUTNAME",
+        "value": "[NAME]"
+      },
+      {
+        "key": "TYPE",
+        "value": "Goods.Poison.Consumable"
+      },
+      {
+        "key": "COST",
+        "value": "1800"
+      },
+      {
+        "key": "WT",
+        "value": "0"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.14"
+      },
+      {
+        "key": "SPROP",
+        "value": "Ingested; Fort DC 25; Onset 1 minute; Frequency 1 round for 5 rounds; Effect 1d3 Dex damage, 1 Con damage, and nauseated for 1 round; Cure 2 saves"
+      }
+    ],
+    "weight_lbs": 0.0
+  },
+  "ingested_at": "2026-12-23T12:44:40Z",
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "population": "in_scope",
+  "source": {
+    "kind": "lst_token",
+    "line": 6,
+    "path": "pathfinder/paizo/campaign_setting/guide_to_the_river_kingdoms/gttrk_equip_general.lst",
+    "record_key": "Poison (Aconite Root)",
+    "sha256": "cf9b7b79e6d35f7226ccf6c0a4e4506a69acb2e82a5fa3f8ab5b59f85af3be0c"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:literal_magnitudes_only"
+  ]
+}

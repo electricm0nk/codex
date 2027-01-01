@@ -1,0 +1,100 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-15T03:27:11Z",
+  "data": {
+    "key": "Racer ~ Animal Feats",
+    "name": "Animal Feats",
+    "class": "Racer",
+    "description": "In addition to the standard animal companion feats, a bodyguard may select Bodyguard, Combat Patrol, Heroic Defiance, Heroic Recovery, and In Harm's Way.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Racer ~ Animal Feats"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "CompanionClassFeatures.ArchetypeAbility.SpecialQuality"
+      },
+      {
+        "key": "DEFINE",
+        "value": "AllowCompanionFeatAcrobaticSteps|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "AllowCompanionFeatChargeThrough|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "AllowCompanionFeatImprovedLightningReflexes|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "AllowCompanionFeatLightningStance|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "AllowCompanionFeatNimbleMoves|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "AllowCompanionFeatWindStance|0"
+      },
+      {
+        "key": "DESC",
+        "value": "In addition to the standard animal companion feats, a bodyguard may select Bodyguard, Combat Patrol, Heroic Defiance, Heroic Recovery, and In Harm's Way."
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|AllowCompanionFeatAcrobaticSteps|1"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|AllowCompanionFeatChargeThrough|1"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|AllowCompanionFeatImprovedLightningReflexes|1"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|AllowCompanionFeatLightningStance|1"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|AllowCompanionFeatNimbleMoves|1"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|AllowCompanionFeatWindStance|1"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.21"
+      },
+      {
+        "key": "ASPECT",
+        "value": "Archetype Base Class|Companion"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/animal_archive/anar_abilities_class.lst",
+    "sha256": "0a46be4412bb93d052e0806f42518228c81800b439f5ac5ae710ac8681438fb7",
+    "line": 140,
+    "record_key": "Racer ~ Animal Feats"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:literal_magnitudes_only"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

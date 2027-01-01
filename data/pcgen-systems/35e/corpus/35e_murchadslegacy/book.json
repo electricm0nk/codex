@@ -1,0 +1,272 @@
+{
+  "campaign": "PBG - Murchad's Legacy Campaign Setting",
+  "files": {
+    "listed_but_absent": [],
+    "listed_from_other_books": [],
+    "not_enumerated": [
+      "murchadslegacy_abilitycategories.lst",
+      "murchadslegacy_companionmods.lst"
+    ],
+    "not_ingested": {
+      "35e/parents_basement_games/murchads_legacy/murchadslegacy_abilitycategories.lst": {
+        "rows": 13,
+        "tag": "ABILITYCATEGORY"
+      },
+      "35e/parents_basement_games/murchads_legacy/murchadslegacy_companionmods.lst": {
+        "rows": 5,
+        "tag": "COMPANIONMOD"
+      }
+    },
+    "options_on_files_of_other_books": [],
+    "own": [
+      "35e/parents_basement_games/murchads_legacy/murchadslegacy_abilities_class.lst",
+      "35e/parents_basement_games/murchads_legacy/murchadslegacy_abilitycategories.lst",
+      "35e/parents_basement_games/murchads_legacy/murchadslegacy_classes.lst",
+      "35e/parents_basement_games/murchads_legacy/murchadslegacy_companionmods.lst",
+      "35e/parents_basement_games/murchads_legacy/murchadslegacy_deities.lst",
+      "35e/parents_basement_games/murchads_legacy/murchadslegacy_domains.lst",
+      "35e/parents_basement_games/murchads_legacy/murchadslegacy_equip.lst",
+      "35e/parents_basement_games/murchads_legacy/murchadslegacy_equip_magicitems.lst",
+      "35e/parents_basement_games/murchads_legacy/murchadslegacy_feats.lst",
+      "35e/parents_basement_games/murchads_legacy/murchadslegacy_languages.lst",
+      "35e/parents_basement_games/murchads_legacy/murchadslegacy_races.lst",
+      "35e/parents_basement_games/murchads_legacy/murchadslegacy_skills.lst",
+      "35e/parents_basement_games/murchads_legacy/murchadslegacy_spells.lst",
+      "35e/parents_basement_games/murchads_legacy/murchadslegacy_templates.lst"
+    ],
+    "read_as_windows_1252": []
+  },
+  "game_mode": "35e",
+  "generated_by": "scripts/book_lane.py",
+  "id": "35e_murchadslegacy",
+  "kinds": {
+    "class": {
+      "excluded": {},
+      "held": 9,
+      "pcgen": 9
+    },
+    "class_feature": {
+      "excluded": {},
+      "held": 97,
+      "pcgen": 97
+    },
+    "deity": {
+      "excluded": {},
+      "held": 18,
+      "pcgen": 18
+    },
+    "domain": {
+      "excluded": {},
+      "held": 2,
+      "pcgen": 2
+    },
+    "equipment": {
+      "excluded": {},
+      "held": 9,
+      "pcgen": 9
+    },
+    "feat": {
+      "excluded": {},
+      "held": 29,
+      "pcgen": 29
+    },
+    "language": {
+      "excluded": {},
+      "held": 9,
+      "pcgen": 9
+    },
+    "race": {
+      "excluded": {},
+      "held": 2,
+      "pcgen": 2
+    },
+    "skill": {
+      "excluded": {},
+      "held": 15,
+      "pcgen": 15
+    },
+    "spell": {
+      "excluded": {},
+      "held": 30,
+      "pcgen": 30
+    },
+    "template": {
+      "excluded": {},
+      "held": 3,
+      "pcgen": 3
+    }
+  },
+  "license": {
+    "copyright_lines": 4,
+    "islicensed": null,
+    "isogl": true,
+    "license_lines": 0,
+    "license_lines_claiming_names": [],
+    "pi_names": 0,
+    "pi_review": "not needed",
+    "records_processed": 261,
+    "records_redacted": 0,
+    "third_party_copyright_lines": [
+      2
+    ]
+  },
+  "needs": [],
+  "oracle_sha": "7f818006e371188e5717fd18d74d18a420747fc6",
+  "pcgen_path": "35e/parents_basement_games/murchads_legacy/murchadslegacy.pcc",
+  "rows": {
+    "mod_rows_as_records": 38,
+    "mod_rows_merged": 0,
+    "mod_rows_not_merged": [],
+    "not_units": {
+      "class level or SUBCLASS line (in its class record: data.class_lines)": [
+        "murchadslegacy_classes.lst:108",
+        "murchadslegacy_classes.lst:109",
+        "murchadslegacy_classes.lst:110",
+        "murchadslegacy_classes.lst:111",
+        "murchadslegacy_classes.lst:112",
+        "murchadslegacy_classes.lst:113",
+        "murchadslegacy_classes.lst:114",
+        "murchadslegacy_classes.lst:115",
+        "murchadslegacy_classes.lst:116",
+        "murchadslegacy_classes.lst:117",
+        "murchadslegacy_classes.lst:118",
+        "murchadslegacy_classes.lst:119",
+        "murchadslegacy_classes.lst:120",
+        "murchadslegacy_classes.lst:121",
+        "murchadslegacy_classes.lst:122",
+        "murchadslegacy_classes.lst:123",
+        "murchadslegacy_classes.lst:125",
+        "murchadslegacy_classes.lst:126",
+        "murchadslegacy_classes.lst:128",
+        "murchadslegacy_classes.lst:129",
+        "murchadslegacy_classes.lst:13",
+        "murchadslegacy_classes.lst:130",
+        "murchadslegacy_classes.lst:131",
+        "murchadslegacy_classes.lst:132",
+        "murchadslegacy_classes.lst:133",
+        "murchadslegacy_classes.lst:134",
+        "murchadslegacy_classes.lst:135",
+        "murchadslegacy_classes.lst:136",
+        "murchadslegacy_classes.lst:14",
+        "murchadslegacy_classes.lst:148",
+        "murchadslegacy_classes.lst:149",
+        "murchadslegacy_classes.lst:15",
+        "murchadslegacy_classes.lst:150",
+        "murchadslegacy_classes.lst:152",
+        "murchadslegacy_classes.lst:153",
+        "murchadslegacy_classes.lst:154",
+        "murchadslegacy_classes.lst:155",
+        "murchadslegacy_classes.lst:156",
+        "murchadslegacy_classes.lst:157",
+        "murchadslegacy_classes.lst:158",
+        "murchadslegacy_classes.lst:159",
+        "murchadslegacy_classes.lst:160",
+        "murchadslegacy_classes.lst:161",
+        "murchadslegacy_classes.lst:17",
+        "murchadslegacy_classes.lst:171",
+        "murchadslegacy_classes.lst:172",
+        "murchadslegacy_classes.lst:174",
+        "murchadslegacy_classes.lst:175",
+        "murchadslegacy_classes.lst:176",
+        "murchadslegacy_classes.lst:177",
+        "murchadslegacy_classes.lst:178",
+        "murchadslegacy_classes.lst:179",
+        "murchadslegacy_classes.lst:18",
+        "murchadslegacy_classes.lst:180",
+        "murchadslegacy_classes.lst:189",
+        "murchadslegacy_classes.lst:19",
+        "murchadslegacy_classes.lst:190",
+        "murchadslegacy_classes.lst:191",
+        "murchadslegacy_classes.lst:192",
+        "murchadslegacy_classes.lst:193",
+        "murchadslegacy_classes.lst:28",
+        "murchadslegacy_classes.lst:29",
+        "murchadslegacy_classes.lst:31",
+        "murchadslegacy_classes.lst:32",
+        "murchadslegacy_classes.lst:33",
+        "murchadslegacy_classes.lst:34",
+        "murchadslegacy_classes.lst:43",
+        "murchadslegacy_classes.lst:44",
+        "murchadslegacy_classes.lst:46",
+        "murchadslegacy_classes.lst:47",
+        "murchadslegacy_classes.lst:48",
+        "murchadslegacy_classes.lst:49",
+        "murchadslegacy_classes.lst:50",
+        "murchadslegacy_classes.lst:51",
+        "murchadslegacy_classes.lst:52",
+        "murchadslegacy_classes.lst:61",
+        "murchadslegacy_classes.lst:62",
+        "murchadslegacy_classes.lst:63",
+        "murchadslegacy_classes.lst:64",
+        "murchadslegacy_classes.lst:65",
+        "murchadslegacy_classes.lst:66",
+        "murchadslegacy_classes.lst:78",
+        "murchadslegacy_classes.lst:79",
+        "murchadslegacy_classes.lst:80",
+        "murchadslegacy_classes.lst:81",
+        "murchadslegacy_classes.lst:82",
+        "murchadslegacy_classes.lst:85",
+        "murchadslegacy_classes.lst:86",
+        "murchadslegacy_classes.lst:88",
+        "murchadslegacy_classes.lst:90",
+        "murchadslegacy_classes.lst:91",
+        "murchadslegacy_classes.lst:92",
+        "murchadslegacy_classes.lst:93",
+        "murchadslegacy_classes.lst:94",
+        "murchadslegacy_classes.lst:95",
+        "murchadslegacy_classes.lst:96",
+        "murchadslegacy_classes.lst:97",
+        "murchadslegacy_classes.lst:98",
+        "murchadslegacy_classes.lst:99"
+      ],
+      "further CLASS: line of the class above (in its class record: data.class_lines)": [
+        "murchadslegacy_classes.lst:105",
+        "murchadslegacy_classes.lst:107",
+        "murchadslegacy_classes.lst:11",
+        "murchadslegacy_classes.lst:142",
+        "murchadslegacy_classes.lst:144",
+        "murchadslegacy_classes.lst:146",
+        "murchadslegacy_classes.lst:167",
+        "murchadslegacy_classes.lst:169",
+        "murchadslegacy_classes.lst:186",
+        "murchadslegacy_classes.lst:188",
+        "murchadslegacy_classes.lst:25",
+        "murchadslegacy_classes.lst:27",
+        "murchadslegacy_classes.lst:40",
+        "murchadslegacy_classes.lst:42",
+        "murchadslegacy_classes.lst:58",
+        "murchadslegacy_classes.lst:60",
+        "murchadslegacy_classes.lst:72",
+        "murchadslegacy_classes.lst:74",
+        "murchadslegacy_classes.lst:76",
+        "murchadslegacy_classes.lst:9"
+      ]
+    },
+    "pcc_rule_lines": [],
+    "source_rows": 364
+  },
+  "schema_version": 1,
+  "system": "35e",
+  "todo": [
+    {
+      "command": "grep -h '^COPYRIGHT:' \"$PCGEN_CORPUS_ROOT/35e/parents_basement_games/murchads_legacy/murchadslegacy.pcc\"",
+      "what": "third-party COPYRIGHT line(s) [2] (1-based, among the COPYRIGHT: lines): review the units they name before records ship",
+      "where": "35e/parents_basement_games/murchads_legacy/murchadslegacy.pcc"
+    },
+    {
+      "command": "grep -c -v -E '^(#|[[:space:]]*$|SOURCE[A-Z]*:)' \"$PCGEN_CORPUS_ROOT/35e/parents_basement_games/murchads_legacy/murchadslegacy_abilitycategories.lst\"",
+      "what": "13 row(s) of 1 ABILITYCATEGORY file(s) not ingested: no record shape for the kind (book.json files.not_ingested)",
+      "where": "35e/parents_basement_games/murchads_legacy/murchadslegacy_abilitycategories.lst"
+    },
+    {
+      "command": "grep -c -v -E '^(#|[[:space:]]*$|SOURCE[A-Z]*:)' \"$PCGEN_CORPUS_ROOT/35e/parents_basement_games/murchads_legacy/murchadslegacy_companionmods.lst\"",
+      "what": "5 row(s) of 1 COMPANIONMOD file(s) not ingested: no record shape for the kind (book.json files.not_ingested)",
+      "where": "35e/parents_basement_games/murchads_legacy/murchadslegacy_companionmods.lst"
+    },
+    {
+      "command": "find data/pcgen-systems/35e/corpus/35e_murchadslegacy -path '*_mod/*.json' | wc -l",
+      "what": "38 .MOD row(s) of another book's records held as <kind>_mod/ records of this book, not merged into the record they change (book.json rows.mod_rows_as_records)",
+      "where": "murchadslegacy_feats.lst"
+    }
+  ]
+}

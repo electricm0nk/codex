@@ -1,0 +1,31 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-15T10:00:48Z",
+  "data": {
+    "key": "Shapeshifter Savage",
+    "category": "Combat",
+    "name": "Shapeshifter Savage",
+    "description": "You have enough control over your transformations that you can lash out at an opponent while assuming your alternate form. While you are using Shapeshifter Style, if you use your change shape or wild shape ability as a standard action, you can also make a single melee attack with one of your natural weapons at your highest base attack bonus against one foe within your reach.",
+    "prerequisites": [
+      "PREABILITY:2,CATEGORY=FEAT,Shapeshifter Style,Shapeshifter Twist",
+      "PRETOTALAB:8",
+      "PREMULT:1,[PREABILITY:1,CATEGORY=Special Ability,Wild Shape],[PRERACE:1,RACESUBTYPE=Shapechanger]",
+      "PRETEXT:Change Shape ability (or wild shape)"
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/martial_arts_handbook/mah_feats.lst",
+    "sha256": "327d88e8a1264556afc8f72d08d8a4ee8b243c1897b46752abc9d77ca765f51d",
+    "line": 30,
+    "record_key": "Shapeshifter Savage"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

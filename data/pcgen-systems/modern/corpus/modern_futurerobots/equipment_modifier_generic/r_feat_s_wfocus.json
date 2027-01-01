@@ -1,0 +1,52 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T18:03:18Z",
+  "data": {
+    "key": "R_FEAT_S_WFOCUS",
+    "name": "Robot Feat Software (Weapon Focus)",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "R_FEAT_S_WFOCUS"
+      },
+      {
+        "key": "TYPE",
+        "value": "RobotFeatWeaponFocus"
+      },
+      {
+        "key": "VISIBLE",
+        "value": "QUALIFY"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "FutureRobots"
+      },
+      {
+        "key": "ABILITY",
+        "value": "FEAT|AUTOMATIC|Weapon Focus (%LIST)|PRERACE:1,TYPE=Robot"
+      },
+      {
+        "key": "CHOOSE",
+        "value": "WEAPONPROFICIENCY|Grapple|PC|SPELLCASTER[Ray]"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "modern/wizards_of_the_coast/msrd/future/future_robots/futurerobots_equipmods.lst",
+    "sha256": "735f3d8765ba85018b728cf824685b679fdb321fd510b24a62eeedb0b40b627e",
+    "line": 63,
+    "record_key": "R_FEAT_S_WFOCUS"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

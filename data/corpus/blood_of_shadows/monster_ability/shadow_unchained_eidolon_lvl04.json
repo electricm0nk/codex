@@ -1,0 +1,35 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T06:52:54Z",
+  "data": {
+    "codex_generated_name": false,
+    "corpus_key": "Shadow ~ Unchained Eidolon LVL04",
+    "delivery": null,
+    "description": "At 4th level, shadow eidolons effortlessly blend into the shadows, giving them concealment (20%% miss chance) in any illumination other than bright light. In dim light or darkness, shadow eidolons have a 50%% miss chance instead of the normal 20%% miss chance; this doesn't grant the eidolons total concealment. A shadow eidolon can suspend or resume this ability as a free action.",
+    "description_variables": [],
+    "facet": "SpecialQuality",
+    "key": "blood_of_shadows:monster_ability:shadow_unchained_eidolon_lvl04",
+    "name": "Eidolon Progession Lv.4",
+    "owners": [],
+    "rename": null,
+    "source_page": null,
+    "traits": [
+      "ShadowLVL4"
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/blood_of_shadows/support/bos_abilities_race_pu.lst",
+    "sha256": "877ef35262b2dc0ea9e1f686fda7cb633ddf4f2660ea798abac75cab0ba3ae10",
+    "line": 19,
+    "record_key": "Shadow ~ Unchained Eidolon LVL04"
+  },
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ]
+}

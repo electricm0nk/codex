@@ -1,0 +1,68 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T06:47:31Z",
+  "data": {
+    "key": "Hoaxer ~ Counterfeiter",
+    "name": "Counterfeiter",
+    "class": "Bard",
+    "description": "A hoaxer adds +%1 on all Appraise, Bluff, and Sleight of Hand checks, as well as on Craft, Knowledge, Linguistics, Perception, and Profession checks to create or detect a counterfeit or forgery. He can attempt such skill checks untrained.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Hoaxer ~ Counterfeiter"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Bard Class Feature.HoaxerClassFeatures.SpecialQuality.Extraordinary"
+      },
+      {
+        "key": "DEFINE",
+        "value": "HoaxerCounterfeiterBonus|0"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.29"
+      },
+      {
+        "key": "DESC",
+        "value": "A hoaxer adds +%1 on all Appraise, Bluff, and Sleight of Hand checks, as well as on Craft, Knowledge, Linguistics, Perception, and Profession checks to create or detect a counterfeit or forgery. He can attempt such skill checks untrained."
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|HoaxerCounterfeiterBonus|max(1,BardLVL/2)"
+      },
+      {
+        "key": "BONUS",
+        "value": "SKILL|Appraise|HoaxerCounterfeiterBonus"
+      },
+      {
+        "key": "BONUS",
+        "value": "SKILL|Bluff|HoaxerCounterfeiterBonus"
+      },
+      {
+        "key": "BONUS",
+        "value": "SKILL|Sleight of Hand|HoaxerCounterfeiterBonus"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/black_markets/bm_abilities_class.lst",
+    "sha256": "22856b15c397986c64d7245d36c5b71e56f089944d2e921a482a90df46eabb97",
+    "line": 55,
+    "record_key": "Hoaxer ~ Counterfeiter"
+  },
+  "wiring_class": "derived",
+  "wiring_class_signals": [
+    "derived:bonus"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

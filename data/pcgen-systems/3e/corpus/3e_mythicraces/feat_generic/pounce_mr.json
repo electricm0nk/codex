@@ -1,0 +1,56 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:53:03Z",
+  "data": {
+    "key": "Pounce (MR)",
+    "name": "Pounce (MR)",
+    "description": "Mhuinntir has learned to jump and attack in animal form",
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "FEAT"
+      },
+      {
+        "key": "TYPE",
+        "value": "Mhuinntir"
+      },
+      {
+        "key": "PRERACE",
+        "value": "1,Mhuinntir"
+      },
+      {
+        "key": "PRESKILL",
+        "value": "1,Jump=4"
+      },
+      {
+        "key": "PRESTAT",
+        "value": "1,DEX=13"
+      },
+      {
+        "key": "DESC",
+        "value": "Mhuinntir has learned to jump and attack in animal form"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.77"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/fantasy_flight_games/legends_and_lairs/mythic_races/mythicracesfeats.lst",
+    "sha256": "2314467c8b618fa075b7ba6bb250bcdd9d154af8c675a6ce300023871345d8a0",
+    "line": 16,
+    "record_key": "Pounce (MR)"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

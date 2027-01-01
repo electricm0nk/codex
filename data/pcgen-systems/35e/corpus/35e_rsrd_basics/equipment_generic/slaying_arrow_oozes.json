@@ -1,0 +1,56 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:42:40Z",
+  "data": {
+    "key": "Slaying Arrow (Oozes)",
+    "name": "Slaying Arrow (Oozes)",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "TYPE",
+        "value": "Magic.Enhancement.Ammunition.SpecificArrow.Individual"
+      },
+      {
+        "key": "COST",
+        "value": "2282"
+      },
+      {
+        "key": "WT",
+        "value": "0.15"
+      },
+      {
+        "key": "EQMOD",
+        "value": "STEEL.WOOD"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "MagicItemsII"
+      },
+      {
+        "key": "BONUS",
+        "value": "WEAPON|DAMAGE,TOHIT|1"
+      },
+      {
+        "key": "SPROP",
+        "value": "Any creature of the type or subtype must made a fortitude save (DC 20) or dies (or be destroyed) instantly when hit"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/wizards_of_the_coast/rsrd/basics/rsrd_equip_arms_and_armor.lst",
+    "sha256": "4a7069424d09c4f3ef04801619c4c1df571926381932fee7d9c9b2fe01a43ecd",
+    "line": 291,
+    "record_key": "Slaying Arrow (Oozes)"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

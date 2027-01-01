@@ -1,0 +1,84 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:20:29Z",
+  "data": {
+    "key": "Expanded Awareness",
+    "name": "Expanded Awareness",
+    "description": "Expanded Awareness (Low-light vision)",
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "SpecialQuality.ClassFeature.Extraordinary"
+      },
+      {
+        "key": "DEFINE",
+        "value": "ExpandedAwarenessProgression|0"
+      },
+      {
+        "key": "SPELLS",
+        "value": "Class|TIMES=ATWILL|CASTERLEVEL=(max(TL,1))|Comprehend Languages,11+CHA|Read Magic,10+CHA|PREVARGTEQ:ExpandedAwarenessProgression,3"
+      },
+      {
+        "key": "SPELLS",
+        "value": "Class|TIMES=ATWILL|CASTERLEVEL=(max(TL,1))|Arcane Sight,13+CHA|PREVARGTEQ:ExpandedAwarenessProgression,4"
+      },
+      {
+        "key": "SPELLS",
+        "value": "Class|TIMES=ATWILL|CASTERLEVEL=(max(TL,1))|True Seeing,16+CHA|PREVARGTEQ:ExpandedAwarenessProgression,5"
+      },
+      {
+        "key": "DESC",
+        "value": "Expanded Awareness (Low-light vision)|PREVAREQ:ExpandedAwarenessProgression,1"
+      },
+      {
+        "key": "DESC",
+        "value": "Expanded Awareness (Low-light vision, Darkvision)|PREVAREQ:ExpandedAwarenessProgression,2"
+      },
+      {
+        "key": "DESC",
+        "value": "Expanded Awareness (Low-light vision, Darkvision, Comprehend Languages and Read Magic)|PREVAREQ:ExpandedAwarenessProgression,3"
+      },
+      {
+        "key": "DESC",
+        "value": "Expanded Awareness (Low-light vision, Darkvision, Comprehend Languages, Read Magic and Arcane Sight)|PREVAREQ:ExpandedAwarenessProgression,4"
+      },
+      {
+        "key": "DESC",
+        "value": "Expanded Awareness (Low-light vision, Darkvision, Comprehend Languages, Read Magic, Arcane Sight and True Seeing)|PREVARGTEQ:ExpandedAwarenessProgression,5"
+      },
+      {
+        "key": "BONUS",
+        "value": "SKILL|Spot|ExpandedAwarenessProgression"
+      },
+      {
+        "key": "BONUS",
+        "value": "SKILL|Sense Motive|ExpandedAwarenessProgression|PREVARGTEQ:ExpandedAwarenessProgression,2"
+      },
+      {
+        "key": "VISION",
+        "value": "Low-Light Vision"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/12_to_midnight/curses/curses_abilities_class.lst",
+    "sha256": "8c11cc7c6ddd618a0998f45bba27956a55a6163d5dcd5e2064c23210a0e38a3c",
+    "line": 23,
+    "record_key": "Expanded Awareness"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

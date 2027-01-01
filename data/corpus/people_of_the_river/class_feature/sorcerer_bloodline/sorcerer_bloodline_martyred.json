@@ -1,0 +1,52 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T06:47:31Z",
+  "data": {
+    "key": "Sorcerer Bloodline ~ Martyred",
+    "name": "Sorcerer Bloodline ~ Martyred",
+    "class": "Sorcerer",
+    "description": "One of your ancestors was unjustly executed, and your soul is infused with this forebear's vengeful spirit.|PREABILITY:1,CATEGORY=Special Ability,Wildblooded ~ Retribution One of your ancestors was unjustly executed, and your soul is infused with this forebear's vengeful spirit.|PREABILITY:1,CATEGORY=Special Ability,Wildblooded ~ Retribution",
+    "raw_tokens": [
+      {
+        "key": "DESC",
+        "value": "One of your ancestors was unjustly executed, and your soul is infused with this forebear's vengeful spirit.|PREABILITY:1,CATEGORY=Special Ability,Wildblooded ~ Retribution"
+      },
+      {
+        "key": "ASPECT",
+        "value": "NAME|Retribution Bloodline|PREABILITY:1,CATEGORY=Special Ability,Wildblooded ~ Retribution"
+      },
+      {
+        "key": "ASPECT",
+        "value": "Bloodline|Martyred (Retribution)|PREABILITY:1,CATEGORY=Special Ability,Wildblooded ~ Retribution"
+      },
+      {
+        "key": "DESC",
+        "value": "One of your ancestors was unjustly executed, and your soul is infused with this forebear's vengeful spirit.|PREABILITY:1,CATEGORY=Special Ability,Wildblooded ~ Retribution"
+      },
+      {
+        "key": "ASPECT",
+        "value": "NAME|Retribution Bloodline|PREABILITY:1,CATEGORY=Special Ability,Wildblooded ~ Retribution"
+      },
+      {
+        "key": "ASPECT",
+        "value": "Bloodline|Martyred (Retribution)|PREABILITY:1,CATEGORY=Special Ability,Wildblooded ~ Retribution"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/people_of_the_river/support/potr_abilities_class_boa.lst",
+    "sha256": "d8d07d8cf150d44ab51116b2c792d310a1e9926375bebad7a34fd33a89b61cc4",
+    "line": 13,
+    "record_key": "Sorcerer Bloodline ~ Martyred"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

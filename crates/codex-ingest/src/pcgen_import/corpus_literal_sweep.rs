@@ -137,6 +137,9 @@ pub struct ShippedRecord {
     pub settled_cost_gp: Option<f64>,
     /// `data.weight_lbs`, the `WT:` sibling of [`Self::cost_gp`].
     pub weight_lbs: Option<f64>,
+    /// The weight the converter re-derives for the cited row (`PriceContext::converter_weight`: a
+    /// held book's `.MOD` `WT`, an eqmod's divisor), set by the bin like [`Self::settled_cost_gp`].
+    pub settled_weight_lbs: Option<f64>,
     /// Field 0 of the cited corpus row (the record's name as the book states it), set by the bin
     /// and `None` from [`parse_document`]. On a `codex_generated_name` record it is the Product
     /// Identity name the shipped record must not restate.
@@ -294,7 +297,10 @@ pub fn token_closure(
 ) -> BTreeSet<String> {
     let mut closure: BTreeSet<String> =
         tab_tokens(base_row).into_iter().map(str::to_string).collect();
-    for identity in identities {
+    // The cited row's own `KEY:` is an identity too: a record renamed under a neutral name ships a
+    // name no `.MOD` row targets.
+    let own_key = tab_tokens(base_row).into_iter().find_map(|t| t.strip_prefix("KEY:")).map(str::to_string);
+    for identity in identities.iter().chain(own_key.iter()) {
         for row in mod_index.get(identity).into_iter().flatten() {
             closure.extend(tab_tokens(row).into_iter().map(str::to_string));
         }
@@ -354,7 +360,7 @@ fn compare_typed_numeric_field(
         return None;
     }
     if rederived.is_some_and(|r| (r - shipped).abs() < f64::EPSILON) {
-        tally.typed_cost_rederived += 1;
+        tally.typed_cost_rederived += usize::from(field == "cost_gp");
         return None;
     }
     Some(Finding::TypedFieldNotInClosure {
@@ -362,6 +368,14 @@ fn compare_typed_numeric_field(
         field,
         shipped_value: format_lst_number(shipped),
         lst_key,
+    })
+}
+
+/// `true` when `record` states a `weight_lbs` that no flat `WT:` entry in `closure` carries: the
+/// only records whose weight the bin must re-derive ([`ShippedRecord::settled_weight_lbs`]).
+pub fn weight_needs_rederivation(record: &ShippedRecord, closure: &BTreeSet<String>) -> bool {
+    record.weight_lbs.is_some_and(|shipped| {
+        !closure_numeric_values(closure, "WT").iter().any(|c| (*c - shipped).abs() < f64::EPSILON)
     })
 }
 
@@ -679,7 +693,7 @@ pub fn compare_tokens(
         "weight_lbs",
         "WT",
         record.weight_lbs,
-        None,
+        record.settled_weight_lbs,
         closure,
         tally,
     ));
@@ -843,6 +857,7 @@ fn parse_transcription(
         cost_gp,
         settled_cost_gp: None,
         weight_lbs,
+        settled_weight_lbs: None,
         source_row_name: None,
     }))
 }
@@ -908,6 +923,7 @@ mod tests {
             cost_gp: None,
             settled_cost_gp: None,
             weight_lbs: None,
+            settled_weight_lbs: None,
             source_row_name: None,
         }
     }
@@ -924,6 +940,18 @@ mod tests {
             }
         }
         token_closure(rows[0], identities, &index, None)
+    }
+
+    /// A record shipped under a Codex-generated neutral name keeps the `.MOD` rows that target its
+    /// cited row's own `KEY:`: the name it ships under is not one a `.MOD` row can name.
+    #[test]
+    fn a_renamed_record_keeps_the_mod_rows_of_its_cited_rows_own_key() {
+        let identities: BTreeSet<String> = ["Codex-Named Unit (x)".to_string()].into_iter().collect();
+        let rows = [
+            "Real Name\tKEY:Archetype ~ Real Name\tCATEGORY:Archetype",
+            "CATEGORY=Archetype|Archetype ~ Real Name.MOD\tFACT:Trapfinding|true",
+        ];
+        assert!(closure_of(&rows, &identities).contains("FACT:Trapfinding|true"));
     }
 
     // ---- the detection cases: each of these MUST go red on a corrupted record
@@ -1497,6 +1525,22 @@ mod tests {
             let findings = compare_tokens(&rec, &closure_of(&rows, &rec.identities), &BTreeSet::new(), &mut tally);
             assert_eq!(!findings.is_empty(), finds, "settled {settled:?}");
             assert_eq!(tally.typed_cost_rederived, usize::from(!finds), "settled {settled:?}");
+        }
+    }
+
+    /// A weight the converter settles (a held book's `.MOD` `WT`, an eqmod's divisor) is derivable
+    /// when the bin's re-derivation equals it; a different or missing one is still a finding.
+    #[test]
+    fn a_weight_lbs_the_converter_rederives_is_derivable_and_a_different_one_is_not() {
+        let rows = ["Thing\tKEY:Thing\tWT:5"];
+        for (settled, finds) in [(Some(2.5), false), (Some(2.0), true), (None, true)] {
+            let mut rec = record(&[]);
+            rec.weight_lbs = Some(2.5);
+            rec.settled_weight_lbs = settled;
+            let closure = closure_of(&rows, &rec.identities);
+            assert!(weight_needs_rederivation(&rec, &closure));
+            let findings = compare_tokens(&rec, &closure, &BTreeSet::new(), &mut SweepTally::default());
+            assert_eq!(!findings.is_empty(), finds, "settled {settled:?}");
         }
     }
 

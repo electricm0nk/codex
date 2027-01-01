@@ -1,0 +1,23 @@
+{
+  "format": "codex.rules_tables/1",
+  "table": "equipment_gap_tables/CITIES_OF_GOLARION_GAP_ROWS",
+  "licence": {
+    "license": "OGL",
+    "book": "equipment_gap_tables",
+    "screen": "pi_screening::classify_field",
+    "pi_hits": [],
+    "redacted": []
+  },
+  "rows": [
+    {
+      "book": "CoG",
+      "key": "Poison (Heathensnuff)",
+      "name": "Poison (Heathensnuff)",
+      "category": "General",
+      "cost_gp": 10.0,
+      "weight_lbs": null,
+      "description": "Ingested; Fort DC 13; Freq 1 hour (4); Effect Endure Pain feat for 1 hour;Secondary Effect 1 Con damage; Cure 1 save. Must make a DC 10 save or become addicted. Withdrawal after 5 days: save or 1d4 Dex and 1d4 Wis damage. Save DC increases by +5 for every 5 days since last dose. Two consecutive saves removes addiction.",
+      "name_pi_citation": null
+    }
+  ]
+}

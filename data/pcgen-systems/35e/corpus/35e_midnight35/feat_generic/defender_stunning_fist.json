@@ -1,0 +1,76 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-26T22:38:44Z",
+  "data": {
+    "key": "Defender ~ Stunning Fist",
+    "name": "Stunning Fist",
+    "description": "%1/day you may stun an opponant with a carefully placed unarmed attack (DC %2)",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Defender ~ Stunning Fist"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "FEAT"
+      },
+      {
+        "key": "TYPE",
+        "value": "General.Fighter.AttackOption"
+      },
+      {
+        "key": "VISIBLE",
+        "value": "EXPORT"
+      },
+      {
+        "key": "PREABILITY",
+        "value": "1,CATEGORY=FEAT,Improved Unarmed Strike"
+      },
+      {
+        "key": "DEFINE",
+        "value": "StunningFistAttackTimes|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "StunningFistDC|0"
+      },
+      {
+        "key": "DESC",
+        "value": "%1/day you may stun an opponant with a carefully placed unarmed attack (DC %2)|StunningFistAttackTimes|StunningFistDC"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|StunningFistDC|10+STR"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|StunningFistDC|TL/2|TYPE=NoStack"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|StunningFistAttackTimes|DefenderLvl+3+(TL-DefenderLvl)/4|TYPE=NoStack"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "Feats"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/fantasy_flight_games/midnight_campaign/campaign_setting/midnight_feats.lst",
+    "sha256": "b4ce41353951dfda2c6b7d81b5a67c63e946480c4dc242c4f2157e6969a1bbdf",
+    "line": 90,
+    "record_key": "Defender ~ Stunning Fist"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

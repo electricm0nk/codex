@@ -1,0 +1,55 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-23T09:30:20Z",
+  "data": {
+    "key": "Codex-Named Unit (ability_chronicle_of_the_righteous_cotr_abilities_faith_lst_181)",
+    "name": "Codex-Named Unit (ability_chronicle_of_the_righteous_cotr_abilities_faith_lst_181)",
+    "description": "If you have performed your daily obedience, once per day, you can place a symbol on a target who has shirked his obligations or showed poor judgment in his official capacity; that symbol acts similarly to a mark of justice. This spell-like ability has a casting time of 1 round instead of 10 minutes, and when the mark activates it causes the target to take a -6 penalty to Wisdom and Charisma. The conditions you place on the mark must relate to the target's actions as a leader.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "[redacted PI]"
+      },
+      {
+        "key": "NAMEISPI",
+        "value": "YES"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Faith Based Boon.SpecialQuality.SpellLike"
+      },
+      {
+        "key": "DESC",
+        "value": "If you have performed your daily obedience, once per day, you can place a symbol on a target who has shirked his obligations or showed poor judgment in his official capacity; that symbol acts similarly to a mark of justice. This spell-like ability has a casting time of 1 round instead of 10 minutes, and when the mark activates it causes the target to take a -6 penalty to Wisdom and Charisma. The conditions you place on the mark must relate to the target's actions as a leader."
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.19"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/campaign_setting/chronicle_of_the_righteous/cotr_abilities_faith.lst",
+    "sha256": "f967b6a5176362a17b09f65462059957cc4dacd80c7abe188bfaf644f50b7d0d",
+    "line": 181,
+    "record_key": "Codex-Named Unit (ability_chronicle_of_the_righteous_cotr_abilities_faith_lst_181)"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "PI-REDACTED",
+  "pi_field": "name,raw_tokens",
+  "pi_marker": "redacted",
+  "codex_generated_name": true,
+  "rename": {
+    "reason": "name_pi_blocked",
+    "coordinate": "chronicle_of_the_righteous:cotr_abilities_faith.lst:181"
+  }
+}

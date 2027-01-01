@@ -1,0 +1,44 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T06:47:31Z",
+  "data": {
+    "key": "Pathfinder Field Agent Training ~ Deft Defender",
+    "name": "Deft Defender",
+    "class": "Pathfinder Field Agent",
+    "description": "When the Pathfinder field agent successfully uses the aid another action to increase an ally's Armor Class, she gains a +1 dodge bonus to her AC until the start of her next turn.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Pathfinder Field Agent Training ~ Deft Defender"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Pathfinder Field Agent Training.SpecialQuality.Extraordinary"
+      },
+      {
+        "key": "DESC",
+        "value": "When the Pathfinder field agent successfully uses the aid another action to increase an ally's Armor Class, she gains a +1 dodge bonus to her AC until the start of her next turn."
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/pathfinder_society_primer/pfsp_abilities_class.lst",
+    "sha256": "d3370606e8a9daa497193f55bcee0dad143c7dd46881e086a1c9bed99c155251",
+    "line": 24,
+    "record_key": "Pathfinder Field Agent Training ~ Deft Defender"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

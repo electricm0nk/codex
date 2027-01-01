@@ -1,0 +1,52 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:54:51Z",
+  "data": {
+    "key": "Dismiss Demon",
+    "name": "Dismiss Demon",
+    "description": "You may instantly dismiss ant demon you encounter, sending it back to the infernal planes.",
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "FEAT"
+      },
+      {
+        "key": "TYPE",
+        "value": "Special"
+      },
+      {
+        "key": "PRESKILL",
+        "value": "1,Knowledge (Demonology)=10"
+      },
+      {
+        "key": "PRESTAT",
+        "value": "1,CHA=13"
+      },
+      {
+        "key": "DESC",
+        "value": "You may instantly dismiss ant demon you encounter, sending it back to the infernal planes."
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.41"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/mongoose_publishing/encyclopaedia_arcane/demonology/demonology_feats.lst",
+    "sha256": "b270eddeb8507a4d40375bc0188934652b1bd1a7ddaf27d3c96451bc71cee0a7",
+    "line": 7,
+    "record_key": "Dismiss Demon"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

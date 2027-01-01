@@ -1,0 +1,28 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T03:04:07Z",
+  "data": {
+    "key": "Charge of the Righteous",
+    "category": "Combat",
+    "name": "Charge of the Righteous",
+    "description": "You charge undead and fiends with confidence in your righteous cause.",
+    "prerequisites": [
+      "PRETOTALAB:1"
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/faiths_of_purity/fop_feats.lst",
+    "sha256": "453eb61cc286fb5e7288cac3f8305d02fde3d200c65e6bcf69447a3d0cfaae18",
+    "line": 14,
+    "record_key": "Charge of the Righteous"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

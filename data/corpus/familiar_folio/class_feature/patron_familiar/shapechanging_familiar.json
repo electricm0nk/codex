@@ -1,0 +1,64 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T06:47:31Z",
+  "data": {
+    "key": "Patron Familiar ~ Shapechanging Familiar",
+    "name": "Shapechanging Familiar",
+    "class": "Patron Familiar",
+    "description": "The familiar is able to transform itself. For %1 minutes per day, the familiar can alter its appearance so that it looks like a different creature of its type and size. This duration need not be consecutive, but it must be used in 1 minute increments. For instance, a cat familiar could appear as any Tiny animal. This change is purely cosmetic, and doesn't alter the familiar's statistics.|PatronFamiliarDuration",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Patron Familiar ~ Shapechanging Familiar"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "SpecialQuality.Supernatural"
+      },
+      {
+        "key": "DEFINE",
+        "value": "PatronFamiliarDuration|0"
+      },
+      {
+        "key": "DESC",
+        "value": "The familiar is able to transform itself. For %1 minutes per day, the familiar can alter its appearance so that it looks like a different creature of its type and size. This duration need not be consecutive, but it must be used in 1 minute increments. For instance, a cat familiar could appear as any Tiny animal. This change is purely cosmetic, and doesn't alter the familiar's statistics.|PatronFamiliarDuration"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|PatronFamiliarDuration|WitchLVL"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|PatronFamiliarDuration|WitchLVL|PRECLASS:1,Witch=8"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|PatronFamiliarDuration|WitchLVL|PRECLASS:1,Witch=16"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.17"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/familiar_folio/ff_abilities_class.lst",
+    "sha256": "2ca66fb2933ae4d8456a8b77cf7491593ab129ba4f661d94c47af640855b8ed3",
+    "line": 129,
+    "record_key": "Patron Familiar ~ Shapechanging Familiar"
+  },
+  "wiring_class": "computed",
+  "wiring_class_signals": [
+    "computed:pre_guard"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

@@ -1,0 +1,47 @@
+{
+  "codex_generated_name": false,
+  "completeness": "full",
+  "data": {
+    "category": "General",
+    "cost_gp": 1.0,
+    "description": "Creatures in the same square as a darkflare when it explodes must make a DC 15 Fortitude save or be unable to see with darkvision for 1d10 rounds. Can still see in normal light with no penalty. Craft (alchemy) DC 20 to create.",
+    "key": "Darkflare",
+    "name": "Darkflare",
+    "raw_bonus_chains": [],
+    "raw_tokens": [
+      {
+        "key": "TYPE",
+        "value": "Goods.Alchemical.Consumable"
+      },
+      {
+        "key": "COST",
+        "value": "1"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.55"
+      },
+      {
+        "key": "SPROP",
+        "value": "Creatures in the same square as a darkflare when it explodes must make a DC 15 Fortitude save or be unable to see with darkvision for 1d10 rounds. Can still see in normal light with no penalty. Craft (alchemy) DC 20 to create."
+      }
+    ],
+    "weight_lbs": null
+  },
+  "ingested_at": "2026-12-23T12:44:40Z",
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "population": "in_scope",
+  "source": {
+    "kind": "lst_token",
+    "line": 12,
+    "path": "pathfinder/paizo/campaign_setting/faction_guide/pcfg_equip_general.lst",
+    "record_key": "Darkflare",
+    "sha256": "5bfb0c4810dda96ca975c5c4a5698c783101b2cbf1c8e2fa96ea091b0b90013e"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:literal_magnitudes_only"
+  ]
+}

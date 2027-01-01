@@ -1,0 +1,44 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:42:35Z",
+  "data": {
+    "key": "Weather",
+    "name": "Weather",
+    "raw_tokens": [
+      {
+        "key": "CSKILL",
+        "value": "Survival"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "DivineDomainsandSpells"
+      },
+      {
+        "key": "DESC",
+        "value": "Survival is a class skill."
+      },
+      {
+        "key": "SPELLLEVEL",
+        "value": "DOMAIN|Weather=1|Obscuring Mist|Weather=2|Fog Cloud|Weather=3|Call Lightning|Weather=4|Sleet Storm|Weather=5|Ice Storm|Weather=6|Control Winds|Weather=7|Control Weather|Weather=8|Whirlwind|Weather=9|Storm of Vengeance"
+      }
+    ],
+    "description": "Survival is a class skill."
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/wizards_of_the_coast/rsrd/basics/rsrd_domains.lst",
+    "sha256": "bea45d888b7da2c0e09c5354984eb82c910bcbbb29df053adbeb9b63fa8c1711",
+    "line": 43,
+    "record_key": "Weather"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:simple_filename_kind_ingest"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

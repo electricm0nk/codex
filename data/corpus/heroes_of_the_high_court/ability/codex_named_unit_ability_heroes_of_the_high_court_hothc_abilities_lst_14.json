@@ -1,0 +1,55 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-23T09:42:50Z",
+  "data": {
+    "key": "Codex-Named Unit (ability_heroes_of_the_high_court_hothc_abilities_lst_14)",
+    "name": "Codex-Named Unit (ability_heroes_of_the_high_court_hothc_abilities_lst_14)",
+    "description": "Once per day, you can attempt a Diplomacy check to reduce the cost of an item by 10%% (DC = 15, + 1 for every 500 gp of the item’s base cost). The item must have a market value of 5,000 gp or less.",
+    "raw_tokens": [
+      {
+        "key": "NAMEISPI",
+        "value": "YES"
+      },
+      {
+        "key": "KEY",
+        "value": "[redacted PI]"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "[redacted PI]"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "5"
+      },
+      {
+        "key": "DESC",
+        "value": "Once per day, you can attempt a Diplomacy check to reduce the cost of an item by 10%% (DC = 15, + 1 for every 500 gp of the item’s base cost). The item must have a market value of 5,000 gp or less."
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/heroes_of_the_high_court/hothc_abilities.lst",
+    "sha256": "7d20364214bddca02f5ff2892d2db0520274339365b15fd465429aa205afb43b",
+    "line": 14,
+    "record_key": "Codex-Named Unit (ability_heroes_of_the_high_court_hothc_abilities_lst_14)"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "PI-REDACTED",
+  "pi_field": "name,raw_tokens",
+  "pi_marker": "redacted",
+  "codex_generated_name": true,
+  "rename": {
+    "reason": "name_pi_blocked",
+    "coordinate": "heroes_of_the_high_court:hothc_abilities.lst:14"
+  }
+}

@@ -1,0 +1,78 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-23T09:45:12Z",
+  "data": {
+    "key": "Kobold ~ Wild Forest Kobold",
+    "name": "Wild Forest Kobold",
+    "description": "You're one of the barbaric kobolds dwelling in the forests of the surface world. Your culture shuns artifice, but teaches how to endure and hunt. You gain a +2 racial bonus on Perception and Survival checks.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Kobold ~ Wild Forest Kobold"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "RacialTraits.Kobold Racial Trait.SpecialQuality.Special Quality"
+      },
+      {
+        "key": "PREMULT",
+        "value": "1,[PREABILITY:1,CATEGORY=Special Ability,Kobold ~ Wild Forest Kobold],[!PREFACT:1,ABILITIES,Kobold_ReplaceCrafty=True]"
+      },
+      {
+        "key": "DESC",
+        "value": "You're one of the barbaric kobolds dwelling in the forests of the surface world. Your culture shuns artifice, but teaches how to endure and hunt. You gain a +2 racial bonus on Perception and Survival checks."
+      },
+      {
+        "key": "DESC",
+        "value": "This racial trait replaces crafty.|!PREABILITY:1,CATEGORY=Special Ability,Kobold ~ Wild Forest Kobold"
+      },
+      {
+        "key": "DESC",
+        "value": "Stealth and Survival are always class skills for you."
+      },
+      {
+        "key": "ABILITY",
+        "value": "Class Skill|AUTOMATIC|Stealth|Survival"
+      },
+      {
+        "key": "BONUS",
+        "value": "SKILL|Perception,Survival|2|TYPE=Racial"
+      },
+      {
+        "key": "COST",
+        "value": "0"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.7"
+      },
+      {
+        "key": "ASPECT",
+        "value": "RacialSkillModifier|+2 Perception, +2 Survival"
+      },
+      {
+        "key": "FACT",
+        "value": "Kobold_ReplaceCrafty|True"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/kobolds_of_golarion/kog_abilities_race.lst",
+    "sha256": "aa8e06b0e5542aa40299e2e9af2238af405a83bea1c0070427e4693d3b98168e",
+    "line": 35,
+    "record_key": "Kobold ~ Wild Forest Kobold"
+  },
+  "wiring_class": "computed",
+  "wiring_class_signals": [
+    "computed:pre_guard"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

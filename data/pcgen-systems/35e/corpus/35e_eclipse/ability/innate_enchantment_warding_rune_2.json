@@ -1,0 +1,102 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:22:14Z",
+  "data": {
+    "key": "Innate Enchantment ~ L1 ~ Warding Rune Lv",
+    "name": "Innate Enchantment / Warding Rune",
+    "description": "[At Will] Warding Rune (gain 1 + classlevel()/3, +4 maximum, Resistance Bonus on Saves)",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Innate Enchantment ~ L1 ~ Warding Rune Lv"
+      },
+      {
+        "key": "SORTKEY",
+        "value": "Innate Enchantment_Level_01_Warding Rune"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "InnateEnchantmentChoice.EclipseAbilityOutput"
+      },
+      {
+        "key": "DESC",
+        "value": "[At Will] Warding Rune (gain 1 + classlevel()/3, +4 maximum, Resistance Bonus on Saves)"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|ALL|(min((1)+(TL/3)),4)|TYPE=Resistance"
+      },
+      {
+        "key": "COST",
+        "value": "1400"
+      }
+    ],
+    "mods": [
+      {
+        "path": "35e/distant_horizons_games/eclipse_d20_classless/eclipse_abilities_enchantments.lst",
+        "line": 201,
+        "raw_tokens": [
+          {
+            "key": "TYPE",
+            "value": "IELesserOutsider"
+          }
+        ]
+      }
+    ],
+    "effective_tokens": [
+      {
+        "key": "KEY",
+        "value": "Innate Enchantment ~ L1 ~ Warding Rune Lv"
+      },
+      {
+        "key": "SORTKEY",
+        "value": "Innate Enchantment_Level_01_Warding Rune"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "InnateEnchantmentChoice.EclipseAbilityOutput"
+      },
+      {
+        "key": "DESC",
+        "value": "[At Will] Warding Rune (gain 1 + classlevel()/3, +4 maximum, Resistance Bonus on Saves)"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|ALL|(min((1)+(TL/3)),4)|TYPE=Resistance"
+      },
+      {
+        "key": "COST",
+        "value": "1400"
+      },
+      {
+        "key": "TYPE",
+        "value": "IELesserOutsider"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/distant_horizons_games/eclipse_d20_classless/eclipse_abilities_enchantments.lst",
+    "sha256": "7be048264784687642fa58e7dd63baae2e98abc10fa6ec784fd9f54ef046bbf6",
+    "line": 194,
+    "record_key": "Innate Enchantment ~ L1 ~ Warding Rune Lv"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

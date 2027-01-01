@@ -1,0 +1,44 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T19:24:50Z",
+  "data": {
+    "key": "Improved Second Attempt",
+    "name": "Improved Second Attempt",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "ConArtistSpecialAbilities"
+      },
+      {
+        "key": "SAB",
+        "value": "Improved Second Attempt"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "Chap.3, Con Artist, Special Ability"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/fantasy_flight_games/legends_and_lairs/path_of_shadow/pathshadow_feats_hidden.lst",
+    "sha256": "57138eb02a0bc60a570b8f9f02d441559346418b11bec77404062d3055a3491d",
+    "line": 33,
+    "record_key": "Improved Second Attempt"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

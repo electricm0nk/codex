@@ -1,0 +1,72 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:22:14Z",
+  "data": {
+    "key": "Hysteria",
+    "name": "Hysteria",
+    "description": "(6 CP). Similar to Berserker, Hysteria lets the user briefly expand his or her own abilities. This costs 4 Power or 1 Mana, and grants a +6 bonus to a save, Caster Level, turning intensity, AC, skill or attribute check, or similar trait. While the specific bonus is selected by the user when he or she activates the ability, he or she must select a theme (magical, physical, or mental) when he or she purchases the feat and must choose bonuses in keeping with the theme. This activates as a Free Action and lasts for 1 round. You may take this ability multiple times. Each time, you add another form of Hysteria. You may not stack Hysteria with itself, although you can combine it with Berserker if you can justify it to your Game Master.",
+    "raw_tokens": [
+      {
+        "key": "SORTKEY",
+        "value": "Hysteria_1a"
+      },
+      {
+        "key": "OUTPUTNAME",
+        "value": "Hysteria"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "General.EclipseAbilityOutput.Abilities.Corruptable"
+      },
+      {
+        "key": "DESC",
+        "value": "(6 CP). Similar to Berserker, Hysteria lets the user briefly expand his or her own abilities. This costs 4 Power or 1 Mana, and grants a +6 bonus to a save, Caster Level, turning intensity, AC, skill or attribute check, or similar trait. While the specific bonus is selected by the user when he or she activates the ability, he or she must select a theme (magical, physical, or mental) when he or she purchases the feat and must choose bonuses in keeping with the theme. This activates as a Free Action and lasts for 1 round."
+      },
+      {
+        "key": "DESC",
+        "value": "You may take this ability multiple times. Each time, you add another form of Hysteria. You may not stack Hysteria with itself, although you can combine it with Berserker if you can justify it to your Game Master."
+      },
+      {
+        "key": "STACK",
+        "value": "NO"
+      },
+      {
+        "key": "MULT",
+        "value": "YES"
+      },
+      {
+        "key": "CHOOSE",
+        "value": "STRING|Magical|Mental|Physical"
+      },
+      {
+        "key": "COST",
+        "value": "6"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.33"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/distant_horizons_games/eclipse_d20_classless/eclipse_abilities.lst",
+    "sha256": "21e88645f8d6f1ba5d17efb01ba03ddfb8704cd56abbc8052133373690a6652c",
+    "line": 307,
+    "record_key": "Hysteria"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

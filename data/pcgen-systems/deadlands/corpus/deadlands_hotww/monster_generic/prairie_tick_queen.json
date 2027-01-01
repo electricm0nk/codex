@@ -1,0 +1,108 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:47:47Z",
+  "data": {
+    "key": "Prairie Tick (Queen)",
+    "name": "Prairie Tick (Queen)",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "STARTFEATS",
+        "value": "1"
+      },
+      {
+        "key": "SIZE",
+        "value": "S"
+      },
+      {
+        "key": "MOVE",
+        "value": "Walk,20,Climb,10"
+      },
+      {
+        "key": "REACH",
+        "value": "5"
+      },
+      {
+        "key": "BONUS",
+        "value": "COMBAT|AC|10|TYPE=NaturalArmor"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|STR|3"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|DEX|3"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|CON|8"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|CHA|1"
+      },
+      {
+        "key": "NATURALATTACKS",
+        "value": "Hook,Weapon.Natural.Melee.Piercing,*4,1d4|Bite,Weapon.Natural.Melee.Piercing,*1,1d3"
+      },
+      {
+        "key": "SAB",
+        "value": "Improved grab(Ex)"
+      },
+      {
+        "key": "SAB",
+        "value": "Blood drain(Ex)"
+      },
+      {
+        "key": "SAB",
+        "value": "Hive mind(Ex)"
+      },
+      {
+        "key": "DEFINESTAT",
+        "value": "NONSTAT|INT"
+      },
+      {
+        "key": "MONSTERCLASS",
+        "value": "Vermin:6"
+      },
+      {
+        "key": "RACETYPE",
+        "value": "Vermin"
+      },
+      {
+        "key": "HITDICEADVANCEMENT",
+        "value": "7,18"
+      },
+      {
+        "key": "CR",
+        "value": "6"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.79"
+      },
+      {
+        "key": "KIT",
+        "value": "1|TN"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "deadlands/pinnacle_entertainment/deadlands/horrors_o_the_weird_west/hotwwracesp.lst",
+    "sha256": "5818413e4151591678776146109e13e1c50524fdffccf0854a4dcd3433940d20",
+    "line": 19,
+    "record_key": "Prairie Tick (Queen)"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

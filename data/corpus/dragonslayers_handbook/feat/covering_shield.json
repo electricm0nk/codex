@@ -1,0 +1,30 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T03:04:07Z",
+  "data": {
+    "key": "Covering Shield",
+    "category": "Combat",
+    "name": "Covering Shield",
+    "description": "You can use your shield to protect your most vulnerable parts from area effects. While using a shield of the type to which your Shield Focus feat applies, you gain a bonus on Reflex saves against area of effect attacks equal to your shield's base bonus to armor class plus any bonuses granted by feats or class abilities. This does not transfer any enhancement bonuses on a shield to Reflex saves.",
+    "prerequisites": [
+      "PREABILITY:1,CATEGORY=FEAT,Shield Focus",
+      "PREMULT:1,[PREVARGTEQ:PreStatScore_DEX,13],[PREVARGTEQ:FeatDexRequirement,13]",
+      "PRETEXT:Dex 13, Shield Focus, Shield Proficiency."
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/dragonslayers_handbook/dsh_feats.lst",
+    "sha256": "5653e6c12997eb422f158953e525b43b4d98d4ae67346e123bf4a81d85b1a12a",
+    "line": 13,
+    "record_key": "Covering Shield"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

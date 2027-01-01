@@ -1,0 +1,346 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:53:43Z",
+  "data": {
+    "key": "Urban Ranger",
+    "name": "Urban Ranger",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "HD",
+        "value": "10"
+      },
+      {
+        "key": "TYPE",
+        "value": "Base.PC"
+      },
+      {
+        "key": "MAXLEVEL",
+        "value": "20"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.33"
+      },
+      {
+        "key": "DEFINE",
+        "value": "AnimalCompanionLVL|0"
+      },
+      {
+        "key": "BONUS",
+        "value": "COMBAT|BASEAB|classlevel(\"APPLIEDAS=NONEPIC\")|TYPE=Base.REPLACE"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|BASE.Fortitude|classlevel(\"APPLIEDAS=NONEPIC\")/2+2"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|BASE.Reflex,BASE.Will|classlevel(\"APPLIEDAS=NONEPIC\")/3"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|AnimalCompanionLVL|CL/2"
+      },
+      {
+        "key": "FACT",
+        "value": "Abb|UrRgr"
+      },
+      {
+        "key": "FACT",
+        "value": "SpellType|Divine"
+      }
+    ],
+    "class_lines": [
+      {
+        "line": 96,
+        "head": "CLASS:Urban Ranger",
+        "raw_tokens": [
+          {
+            "key": "STARTSKILLPTS",
+            "value": "4"
+          },
+          {
+            "key": "CSKILL",
+            "value": "Animal Empathy|Climb|Concentration|TYPE=Craft|Handle Animal|Heal|Hide|Intuit Direction|Jump|Knowledge (Nature)|Listen|Move Silently|TYPE=Profession|Ride|Search|Spot|Swim|Use Rope|Wilderness Lore"
+          }
+        ]
+      },
+      {
+        "line": 98,
+        "head": "CLASS:Urban Ranger",
+        "raw_tokens": [
+          {
+            "key": "SPELLSTAT",
+            "value": "WIS"
+          },
+          {
+            "key": "KNOWNSPELLS",
+            "value": "LEVEL=0|LEVEL=1|LEVEL=2|LEVEL=3|LEVEL=4"
+          },
+          {
+            "key": "ITEMCREATE",
+            "value": "0.5"
+          },
+          {
+            "key": "BONUS",
+            "value": "CASTERLEVEL|Urban Ranger|CL/2|PRECLASS:1,Urban Ranger=4"
+          },
+          {
+            "key": "SPELLLIST",
+            "value": "1|Ranger"
+          }
+        ]
+      },
+      {
+        "line": 100,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Internal|AUTOMATIC|TYPE=WeaponProfMartial"
+          }
+        ]
+      },
+      {
+        "line": 101,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "FEAT|AUTOMATIC|Armor Proficiency (Light)|Armor Proficiency (Medium)"
+          }
+        ]
+      },
+      {
+        "line": 102,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "FEAT|AUTOMATIC|Shield Proficiency"
+          }
+        ]
+      },
+      {
+        "line": 104,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "ABILITYPOOL|Favored Enemy|var(\"RangerFavoredEnemyLVL\")/5+1"
+          },
+          {
+            "key": "BONUS",
+            "value": "VAR|RangerFavoredEnemyLVL|CL"
+          },
+          {
+            "key": "DEFINE",
+            "value": "RangerFavoredEnemyLVL|0"
+          }
+        ]
+      },
+      {
+        "line": 106,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "FEAT|VIRTUAL|Ambidexterity|Two-Weapon Fighting"
+          },
+          {
+            "key": "ABILITY",
+            "value": "FEAT|AUTOMATIC|Track"
+          }
+        ]
+      },
+      {
+        "line": 107,
+        "head": "4",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "0,0"
+          }
+        ]
+      },
+      {
+        "line": 108,
+        "head": "5",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "0,0"
+          }
+        ]
+      },
+      {
+        "line": 109,
+        "head": "6",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "0,1"
+          }
+        ]
+      },
+      {
+        "line": 110,
+        "head": "7",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "0,1"
+          }
+        ]
+      },
+      {
+        "line": 111,
+        "head": "8",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "0,1,0"
+          }
+        ]
+      },
+      {
+        "line": 112,
+        "head": "9",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "0,1,0"
+          }
+        ]
+      },
+      {
+        "line": 113,
+        "head": "10",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "0,1,1"
+          }
+        ]
+      },
+      {
+        "line": 114,
+        "head": "11",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "0,1,1,0"
+          }
+        ]
+      },
+      {
+        "line": 115,
+        "head": "12",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "0,1,1,1"
+          }
+        ]
+      },
+      {
+        "line": 116,
+        "head": "13",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "0,1,1,1"
+          }
+        ]
+      },
+      {
+        "line": 117,
+        "head": "14",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "0,2,1,1,0"
+          }
+        ]
+      },
+      {
+        "line": 118,
+        "head": "15",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "0,2,1,1,1"
+          }
+        ]
+      },
+      {
+        "line": 119,
+        "head": "16",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "0,2,2,1,1"
+          }
+        ]
+      },
+      {
+        "line": 120,
+        "head": "17",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "0,2,2,2,1"
+          }
+        ]
+      },
+      {
+        "line": 121,
+        "head": "18",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "0,3,2,2,1"
+          }
+        ]
+      },
+      {
+        "line": 122,
+        "head": "19",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "0,3,3,3,2"
+          }
+        ]
+      },
+      {
+        "line": 123,
+        "head": "20",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "0,3,3,3,3"
+          }
+        ]
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/fantasy_flight_games/legends_and_lairs/sorcery_and_steam/altpcc/sorcerysteam_classes_alt.lst",
+    "sha256": "5d1a7a22699937026e04bc37719f3114765defb54445819902dce3a4c9885bea",
+    "line": 94,
+    "record_key": "Urban Ranger"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

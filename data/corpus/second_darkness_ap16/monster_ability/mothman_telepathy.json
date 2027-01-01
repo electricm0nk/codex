@@ -1,0 +1,40 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T03:04:54Z",
+  "data": {
+    "codex_generated_name": false,
+    "corpus_key": "Mothman Telepathy",
+    "delivery": "Supernatural",
+    "description": "%1 ft. range",
+    "description_variables": [
+      "TelepathyRange"
+    ],
+    "facet": "SpecialQuality",
+    "key": "second_darkness_ap16:monster_ability:mothman_telepathy",
+    "name": "Mothman Telepathy",
+    "owners": [
+      "second_darkness_ap16:monster:demon_omox",
+      "second_darkness_ap16:monster:mothman"
+    ],
+    "rename": null,
+    "source_page": null,
+    "traits": [
+      "Communicate"
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/adventure_path/second_darkness/ap16/ap16_abilities_race.lst",
+    "sha256": "cbedb465a8709cf79dc233dc1dbee40188caf316bdfa9052e4be350c06518497",
+    "line": 43,
+    "record_key": "Mothman Telepathy"
+  },
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "wiring_class": "computed",
+  "wiring_class_signals": [
+    "computed:pre_guard"
+  ]
+}

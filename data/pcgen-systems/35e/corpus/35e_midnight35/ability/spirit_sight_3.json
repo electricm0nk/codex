@@ -1,0 +1,64 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-26T22:38:44Z",
+  "data": {
+    "key": "Sunderborn ~ Spirit Sight ~ Perfect Darkvision",
+    "name": "Spirit Sight",
+    "description": "The sunderborn begins to see the world as his outsider kin do.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Sunderborn ~ Spirit Sight ~ Perfect Darkvision"
+      },
+      {
+        "key": "SORTKEY",
+        "value": "HeroicPath_Sunderborn"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Supernatural.SpecialQuality.HeroicPathAbilities.SunderbornAbilities"
+      },
+      {
+        "key": "VISIBLE",
+        "value": "YES"
+      },
+      {
+        "key": "DESC",
+        "value": "The sunderborn begins to see the world as his outsider kin do."
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|DarkvisionRange|60|TYPE=Base"
+      },
+      {
+        "key": "VISION",
+        "value": "Pefect Darkvision"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "72"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/fantasy_flight_games/midnight_campaign/campaign_setting/midnight_abilities_heroic_path.lst",
+    "sha256": "328194ada675d2e3487a8e04aa536e4f149b6af0d3a6310e05e63cc064a606bd",
+    "line": 578,
+    "record_key": "Sunderborn ~ Spirit Sight ~ Perfect Darkvision"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

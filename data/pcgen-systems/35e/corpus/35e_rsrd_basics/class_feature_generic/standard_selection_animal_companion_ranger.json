@@ -1,0 +1,96 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:42:38Z",
+  "data": {
+    "key": "Standard Selection ~ Animal Companion (Ranger)",
+    "name": "Animal Companion (Default Ranger)",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Standard Selection ~ Animal Companion (Ranger)"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Internal"
+      },
+      {
+        "key": "TYPE",
+        "value": "AnimalCompanionBase.AnimalCompanionSelection"
+      },
+      {
+        "key": "!PREABILITY",
+        "value": "1,CATEGORY=Internal,TYPE.AnimalCompanionAlternate"
+      },
+      {
+        "key": "COMPANIONLIST",
+        "value": "Animal Companion|Companion ~ Badger,Companion ~ Camel,Companion ~ Dire Animal (Dire Rat),Companion ~ Dog,Companion ~ Dog (Riding),Companion ~ Eagle,Companion ~ Hawk,Companion ~ Horse (Heavy),Companion ~ Horse (Light),Companion ~ Owl,Companion ~ Pony,Companion ~ Porpoise,Companion ~ Shark (Medium),Companion ~ Snake (Viper/Medium),Companion ~ Snake (Viper/Small),Companion ~ Squid,RACESUBTYPE=AnimalCompanion"
+      },
+      {
+        "key": "COMPANIONLIST",
+        "value": "Animal Companion|Companion ~ Ape,Companion ~ Bear (Black),Companion ~ Bison,Companion ~ Boar,Companion ~ Cheetah,Companion ~ Crocodile,Companion ~ Leopard,Companion ~ Lizard (Monitor),Companion ~ Shark (Large),Companion ~ Snake (Constrictor),Companion ~ Snake (Viper/Large),Companion ~ Wolverine|FOLLOWERADJUSTMENT:-3"
+      },
+      {
+        "key": "COMPANIONLIST",
+        "value": "Animal Companion|Companion ~ Bear (Brown),Companion ~ Crocodile (Giant),Companion ~ Lion,Companion ~ Rhinoceros,Companion ~ Snake (Viper/Huge),Companion ~ Tiger|FOLLOWERADJUSTMENT:-6"
+      },
+      {
+        "key": "COMPANIONLIST",
+        "value": "Animal Companion|Companion ~ Bear (Polar),Companion ~ Shark (Huge),Companion ~ Snake (Constrictor/Giant),Companion ~ Whale (Orca)|FOLLOWERADJUSTMENT:-9"
+      },
+      {
+        "key": "COMPANIONLIST",
+        "value": "Animal Companion|Companion ~ Elephant,Companion ~ Octopus (Giant)|FOLLOWERADJUSTMENT:-12"
+      },
+      {
+        "key": "COMPANIONLIST",
+        "value": "Animal Companion|Companion ~ Squid (Giant)|FOLLOWERADJUSTMENT:-15"
+      },
+      {
+        "key": "COMPANIONLIST",
+        "value": "Animal Companion|Companion ~ Dire Animal (Dire Rat)"
+      },
+      {
+        "key": "COMPANIONLIST",
+        "value": "Animal Companion|Companion ~ Dire Animal (Dire Badger),Companion ~ Dire Animal (Dire Bat),Companion ~ Dire Animal (Dire Weasel)|FOLLOWERADJUSTMENT:-3"
+      },
+      {
+        "key": "COMPANIONLIST",
+        "value": "Animal Companion|Companion ~ Dinosaur (Deinonychus),Companion ~ Dinosaur (Elasmosaurus),Companion ~ Dire Animal (Dire Ape),Companion ~ Dire Animal (Dire Boar),Companion ~ Dire Animal (Dire Wolf),Companion ~ Dire Animal (Dire Wolverine)|FOLLOWERADJUSTMENT:-6"
+      },
+      {
+        "key": "COMPANIONLIST",
+        "value": "Animal Companion|Companion ~ Dinosaur (Megaraptor),Companion ~ Dire Animal (Dire Lion)|FOLLOWERADJUSTMENT:-9"
+      },
+      {
+        "key": "COMPANIONLIST",
+        "value": "Animal Companion|Companion ~ Dire Animal (Dire Bear)|FOLLOWERADJUSTMENT:-12"
+      },
+      {
+        "key": "COMPANIONLIST",
+        "value": "Animal Companion|Companion ~ Dinosaur (Triceratops),Companion ~ Dinosaur (Tyrannosaurus),Companion ~ Dire Animal (Dire Shark),Companion ~ Dire Animal (Dire Tiger)|FOLLOWERADJUSTMENT:-15"
+      },
+      {
+        "key": "COST",
+        "value": "0"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/wizards_of_the_coast/rsrd/basics/rsrd_abilities_class.lst",
+    "sha256": "ca0bef1fcc6708cfcef9840bf114c26eae5b37fb0d5bf5c81e6b4e1cb7b31677",
+    "line": 588,
+    "record_key": "Standard Selection ~ Animal Companion (Ranger)"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

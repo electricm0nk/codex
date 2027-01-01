@@ -1,0 +1,56 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:53:37Z",
+  "data": {
+    "key": "SE_1COMPLET_WP",
+    "name": "|Spell Effect (Single/Completion)",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "SE_1COMPLET_WP"
+      },
+      {
+        "key": "NAMEOPT",
+        "value": "SPELL"
+      },
+      {
+        "key": "TYPE",
+        "value": "WaterproofScroll"
+      },
+      {
+        "key": "COST",
+        "value": "((25*%SPELLLEVEL*%CASTERLEVEL)+%SPELLCOST+(5*%SPELLXPCOST))/2*1.1"
+      },
+      {
+        "key": "ITYPE",
+        "value": "Magic"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.24"
+      },
+      {
+        "key": "CHOOSE",
+        "value": "EQBUILDER.SPELL"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/fantasy_flight_games/legends_and_lairs/seafarers_handbook/seafarers_equipmods_magic.lst",
+    "sha256": "20cfdac5444656d89f9da31806c01f5e666e2f6eddcb1b5cbd3f824ee74cb3d7",
+    "line": 9,
+    "record_key": "SE_1COMPLET_WP"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

@@ -1,0 +1,60 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-26T22:38:44Z",
+  "data": {
+    "key": "Whisper Adept ~ Tree Meld",
+    "name": "Tree Meld",
+    "description": "The whisper adept becomes a living part of the forest. He can meld his physical form with any whispering tree, allowing him to perfectly hide from enemies and to rest without worry of being found.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Whisper Adept ~ Tree Meld"
+      },
+      {
+        "key": "SORTKEY",
+        "value": "Class_WhisperAdept"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "ClassFeatures.Supernatural.SpecialQuality.WhisperAdeptAbilities"
+      },
+      {
+        "key": "VISIBLE",
+        "value": "YES"
+      },
+      {
+        "key": "DESC",
+        "value": "The whisper adept becomes a living part of the forest. He can meld his physical form with any whispering tree, allowing him to perfectly hide from enemies and to rest without worry of being found."
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "112"
+      },
+      {
+        "key": "ASPECT",
+        "value": "Duration|%1 hrs|WhisperAdeptLvl"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/fantasy_flight_games/midnight_campaign/campaign_setting/midnight_abilities_class.lst",
+    "sha256": "c647c965f5b1a455f5b6677679df56d30ac5d6481eb054406ec24391e2cdac9d",
+    "line": 423,
+    "record_key": "Whisper Adept ~ Tree Meld"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

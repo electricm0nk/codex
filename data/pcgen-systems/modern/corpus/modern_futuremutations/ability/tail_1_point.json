@@ -1,0 +1,60 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T19:23:49Z",
+  "data": {
+    "key": "Tail (1 point)",
+    "name": "Tail (1 point)",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "OUTPUTNAME",
+        "value": "Tail"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Mutation"
+      },
+      {
+        "key": "TYPE",
+        "value": "MinorMutation"
+      },
+      {
+        "key": "VISIBLE",
+        "value": "YES"
+      },
+      {
+        "key": "!PREABILITY",
+        "value": "1,CATEGORY=Mutation,Prehensile Tail (4 points)"
+      },
+      {
+        "key": "TEMPLATE",
+        "value": "Mutant Tail"
+      },
+      {
+        "key": "BONUS",
+        "value": "SKILL|Balance|2|TYPE=Mutation"
+      },
+      {
+        "key": "COST",
+        "value": "1"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "modern/wizards_of_the_coast/msrd/future/future_mutations/futuremutations_feats.lst",
+    "sha256": "da5ab48e408d9ad4467ccab8caea8a2c92b3aaaefb7572c0213ba9663b7e8e81",
+    "line": 36,
+    "record_key": "Tail (1 point)"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

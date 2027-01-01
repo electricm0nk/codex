@@ -1,0 +1,26 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-15T20:49:20Z",
+  "data": {
+    "key": "Ioun Resonance",
+    "category": "General",
+    "name": "Ioun Resonance",
+    "description": "You can create a magic link between your ioun heart and an ioun stone in your possession. As a standard action, you can create a link between your ioun core and an active ioun stone you hold or carry. For as long as you gain the benefits of the linked stone, any numerical bonuses and penalties granted by the stone are increased by 1. You can maintain a link with only one ioun stoneat a time. Creating a link to a new stone ends any previous links.",
+    "prerequisites": null
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/heroes_of_golarion/heog_feats.lst",
+    "sha256": "e23b8b72adcd5d172912c6cfe6bb79f071b2fefa4f2b1bb59fcc8640b8ee5ca1",
+    "line": 21,
+    "record_key": "Ioun Resonance"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

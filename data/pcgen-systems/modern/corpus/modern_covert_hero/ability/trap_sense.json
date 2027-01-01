@@ -1,0 +1,68 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T19:23:31Z",
+  "data": {
+    "key": "Trap Sense",
+    "name": "Trap Sense",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "Talent"
+      },
+      {
+        "key": "TYPE",
+        "value": "CovertHeroTalent.ScoutTalent"
+      },
+      {
+        "key": "VISIBLE",
+        "value": "YES"
+      },
+      {
+        "key": "PREABILITY",
+        "value": "1,CATEGORY=FEAT,Trap Finding"
+      },
+      {
+        "key": "SAB",
+        "value": "Trap Sense (Ex) +%|TrapSense"
+      },
+      {
+        "key": "DEFINE",
+        "value": "TrapSense|0"
+      },
+      {
+        "key": "STACK",
+        "value": "YES"
+      },
+      {
+        "key": "MULT",
+        "value": "YES"
+      },
+      {
+        "key": "CHOOSE",
+        "value": "NOCHOICE"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|TrapSense|1"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "modern/swords_edge_publishing/roles_and_classes/covert_hero/coverthero_feats_hidden.lst",
+    "sha256": "95d5990aa4d6f6221a49bcb86b6a63ca19acc2e088da216e34f150b113860461",
+    "line": 20,
+    "record_key": "Trap Sense"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

@@ -1,0 +1,68 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:59:20Z",
+  "data": {
+    "key": "Mental Disorder (Impulse control)",
+    "name": "Mental Disorder (Impulse control)",
+    "description": "These disorders include compulsive gambling, and stealing (kleptomania), pathological lying, and the impulse to start fires (pyromania).",
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "FEAT"
+      },
+      {
+        "key": "TYPE",
+        "value": "MentalDisorder"
+      },
+      {
+        "key": "VISIBLE",
+        "value": "YES"
+      },
+      {
+        "key": "DESC",
+        "value": "These disorders include compulsive gambling, and stealing (kleptomania), pathological lying, and the impulse to start fires (pyromania)."
+      },
+      {
+        "key": "STACK",
+        "value": "YES"
+      },
+      {
+        "key": "MULT",
+        "value": "YES"
+      },
+      {
+        "key": "CHOOSE",
+        "value": "NOCHOICE"
+      },
+      {
+        "key": "ADD",
+        "value": "ABILITY|FEAT|NORMAL|TYPE=ImpulseControl"
+      },
+      {
+        "key": "COST",
+        "value": "0"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.27"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "modern/rpg_objects/blood_and_blades/bloodandblades_feats_flaws.lst",
+    "sha256": "50d1823de1732373641d950180a74a63a8df5738cbf9ca22e159e35ff2bcab54",
+    "line": 24,
+    "record_key": "Mental Disorder (Impulse control)"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

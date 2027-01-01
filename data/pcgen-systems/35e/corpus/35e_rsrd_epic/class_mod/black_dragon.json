@@ -1,0 +1,125 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "data": {
+    "key": "Black Dragon",
+    "name": "Black Dragon",
+    "description": null,
+    "mod_of": {
+      "kind": "class",
+      "key": "Black Dragon",
+      "category": null
+    },
+    "raw_tokens": [],
+    "class_lines": [
+      {
+        "line": 58,
+        "head": "40",
+        "raw_tokens": [
+          {
+            "key": "SPELLS",
+            "value": "Innate|TIMES=3|CASTERLEVEL=DragonCL|Darkness (Epic Radius),12+CHA|PREVARGTEQ:DragonAge,13"
+          }
+        ]
+      },
+      {
+        "line": 59,
+        "head": "40",
+        "raw_tokens": [
+          {
+            "key": "DR",
+            "value": "15/Epic"
+          }
+        ]
+      },
+      {
+        "line": 61,
+        "head": "40:REPEATLEVEL:3",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "VAR|DragonAge|1"
+          }
+        ]
+      },
+      {
+        "line": 62,
+        "head": "40:REPEATLEVEL:3",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "MISC|CR|2"
+          },
+          {
+            "key": "BONUS",
+            "value": "MISC|SR|2"
+          }
+        ]
+      },
+      {
+        "line": 63,
+        "head": "40:REPEATLEVEL:3",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "STAT|STR|2|TYPE=Racial.STACK"
+          },
+          {
+            "key": "BONUS",
+            "value": "STAT|CON|2|TYPE=Racial.STACK"
+          }
+        ]
+      },
+      {
+        "line": 65,
+        "head": "40:REPEATLEVEL:6",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "STAT|INT|2|TYPE=Racial.STACK"
+          },
+          {
+            "key": "BONUS",
+            "value": "STAT|WIS|2|TYPE=Racial.STACK"
+          },
+          {
+            "key": "BONUS",
+            "value": "STAT|CHA|2|TYPE=Racial.STACK"
+          }
+        ]
+      },
+      {
+        "line": 67,
+        "head": "49:REPEATLEVEL:9",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "ABILITYPOOL|Improved Spell Capacity|1"
+          }
+        ]
+      },
+      {
+        "line": 68,
+        "head": "54:REPEATLEVEL:9",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "ABILITYPOOL|Improved Spell Capacity|1"
+          }
+        ]
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/wizards_of_the_coast/rsrd/epic/rsrd_classes_monsters_dragons_epic.lst",
+    "sha256": "5340ec641f165fb0b9352922c43fade54579f94a59946d096d8029a3d057d66f",
+    "line": 57,
+    "record_key": "CLASS:Black Dragon.MOD"
+  },
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

@@ -1,0 +1,81 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T06:47:31Z",
+  "data": {
+    "key": "Butterfly Blade ~ Butterfly's Kiss",
+    "name": "Butterfly's Kiss",
+    "class": "Slayer",
+    "description": "Butterfly blades train to inflict painful cuts rather than lethal ones. A butterfly blade can deal nonlethal damage with butterfly swords without taking a penalty on attack rolls. A butterfly blade gets a +%1 bonus on attack rolls with butterfly swords, and the damage die of any butterfly sword he wields increases by %1 step(s).|PRECLASS:1,Slayer=3 The butterfly blade gains the knockout class feature (Pathfinder RPG Advanced Class Guide 24), as per a brawler of his class level – 2.|PRECLASS:1,Slayer=6",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Butterfly Blade ~ Butterfly's Kiss"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Slayer Class Feature.ButterflyBladeClassFeatures.SpecialAttack.Extraordinary"
+      },
+      {
+        "key": "DEFINE",
+        "value": "ButterflyBladeBonus|0"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.24"
+      },
+      {
+        "key": "DESC",
+        "value": "Butterfly blades train to inflict painful cuts rather than lethal ones. A butterfly blade can deal nonlethal damage with butterfly swords without taking a penalty on attack rolls."
+      },
+      {
+        "key": "DESC",
+        "value": "A butterfly blade gets a +%1 bonus on attack rolls with butterfly swords, and the damage die of any butterfly sword he wields increases by %1 step(s).|PRECLASS:1,Slayer=3"
+      },
+      {
+        "key": "DESC",
+        "value": "The butterfly blade gains the knockout class feature (Pathfinder RPG Advanced Class Guide 24), as per a brawler of his class level – 2.|PRECLASS:1,Slayer=6"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|ButterflyBladeBonus|(SlayerLVL+3)/6|PRECLASS:1,Slayer=3"
+      },
+      {
+        "key": "BONUS",
+        "value": "WEAPONPROF=Butterfly Sword|TOHIT,DAMAGESIZE|ButterflyBladeBonus"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|KnockoutTimes|(SlayerLVL)/6"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|KnockoutDC|((SlayerLVL-2)/2)"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Brawler ~ Knockout"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/heroes_of_the_high_court/support/hothc_abilities_class_ui.lst",
+    "sha256": "23772516d5688cd6be51b495fcbe7c3a4c7bc9b1157633c06104d2efe95db879",
+    "line": 11,
+    "record_key": "Butterfly Blade ~ Butterfly's Kiss"
+  },
+  "wiring_class": "computed",
+  "wiring_class_signals": [
+    "computed:pre_guard",
+    "derived:bonus"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

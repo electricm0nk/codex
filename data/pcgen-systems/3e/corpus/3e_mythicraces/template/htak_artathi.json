@@ -1,0 +1,48 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:53:03Z",
+  "data": {
+    "key": "Htak'artathi",
+    "name": "Htak'artathi",
+    "raw_tokens": [
+      {
+        "key": "VISIBLE",
+        "value": "NO"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.26"
+      },
+      {
+        "key": "PRERACE",
+        "value": "1,Artathi"
+      },
+      {
+        "key": "FAVOREDCLASS",
+        "value": "Ranger"
+      },
+      {
+        "key": "SUBRACE",
+        "value": "Htak'artathi"
+      }
+    ],
+    "description": null
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/fantasy_flight_games/legends_and_lairs/mythic_races/mythicracestemplates.lst",
+    "sha256": "b185886a2d06e802cebec77ed0e56b036e31fba7eb7d479ded1bcae6127a14b0",
+    "line": 20,
+    "record_key": "Htak'artathi"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:simple_filename_kind_ingest"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

@@ -1,0 +1,76 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:20:29Z",
+  "data": {
+    "key": "Raven's Curse",
+    "name": "Raven's Curse",
+    "description": "Raven's curse makes its target the victim of constant harassment by small animals. Material Component: A raven's feather and a drop of hag's blood.",
+    "raw_tokens": [
+      {
+        "key": "CLASSES",
+        "value": "Bard,Druid,Ranger=3|Cleric,Sorcerer,Wizard=4"
+      },
+      {
+        "key": "SCHOOL",
+        "value": "Necromancy"
+      },
+      {
+        "key": "DESCRIPTOR",
+        "value": "Curse"
+      },
+      {
+        "key": "COMPS",
+        "value": "V, S, M"
+      },
+      {
+        "key": "CASTTIME",
+        "value": "1 standard action"
+      },
+      {
+        "key": "RANGE",
+        "value": "Close"
+      },
+      {
+        "key": "TARGETAREA",
+        "value": "One creature"
+      },
+      {
+        "key": "DURATION",
+        "value": "Permanent (D)"
+      },
+      {
+        "key": "SAVEINFO",
+        "value": "Will negates"
+      },
+      {
+        "key": "SPELLRES",
+        "value": "Yes"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.11"
+      },
+      {
+        "key": "DESC",
+        "value": "Raven's curse makes its target the victim of constant harassment by small animals. Material Component: A raven's feather and a drop of hag's blood."
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/12_to_midnight/curses/curses_spells.lst",
+    "sha256": "8dd0f61c29ae741a317628a1388d2d928966bf95e122353f34a2b7cdb665d7c7",
+    "line": 21,
+    "record_key": "Raven's Curse"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

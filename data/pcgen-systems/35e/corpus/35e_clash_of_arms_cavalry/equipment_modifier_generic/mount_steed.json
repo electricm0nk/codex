@@ -1,0 +1,64 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:28:51Z",
+  "data": {
+    "key": "MOUNT_STEED",
+    "name": "Mount Quality (Steed)",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "MOUNT_STEED"
+      },
+      {
+        "key": "NAMEOPT",
+        "value": "TEXT=Steed"
+      },
+      {
+        "key": "TYPE",
+        "value": "Mount"
+      },
+      {
+        "key": "COST",
+        "value": "4*BASECOST"
+      },
+      {
+        "key": "VISIBLE",
+        "value": "QUALIFY"
+      },
+      {
+        "key": "ITYPE",
+        "value": "MountQuality"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.8"
+      },
+      {
+        "key": "PRETYPE",
+        "value": "2,Mount,Transportation"
+      },
+      {
+        "key": "!PRETYPE",
+        "value": "1,MountQuality"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/vigilance_press/clash_of_arms_cavalry/clash_of_arms_cavalry_equipmod.lst",
+    "sha256": "ac9f754dc74c8366c3b1d95cfb99738ddf0d5aef0b73f712bcd945a0e1256647",
+    "line": 14,
+    "record_key": "MOUNT_STEED"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

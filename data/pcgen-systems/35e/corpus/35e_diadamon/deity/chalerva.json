@@ -1,0 +1,64 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:23:29Z",
+  "data": {
+    "key": "Chalerva",
+    "name": "Chalerva",
+    "raw_tokens": [
+      {
+        "key": "DOMAINS",
+        "value": "Chaos,Emotion,Good,Water|PREALIGN:NG,CG,CN"
+      },
+      {
+        "key": "DESC",
+        "value": "Lesser Deity"
+      },
+      {
+        "key": "FACT",
+        "value": "Symbol|Fountain or a pair of masks."
+      },
+      {
+        "key": "FACT",
+        "value": "Title|Breath of Creation, Lady of Eloquent Grace, Light Twin, She of the Honeyed Voice, Sublime Patron, Virgin Goddess."
+      },
+      {
+        "key": "FACT",
+        "value": "Worshippers|Artists, architects, bards, patrons of the arts, thespians, performers, illuminators, and architects."
+      },
+      {
+        "key": "FACTSET",
+        "value": "Pantheon|Diadamon"
+      },
+      {
+        "key": "DEITYWEAP",
+        "value": "Rapier"
+      },
+      {
+        "key": "ALIGN",
+        "value": "CG"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.62"
+      }
+    ],
+    "description": "Lesser Deity"
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/fantasy_community_council/diadamon_pantheon/diadamon_deity.lst",
+    "sha256": "31ccb183d8bed36ea4186e6295e447568396e1bcf6c8241e29f0aaff2eb97522",
+    "line": 39,
+    "record_key": "Chalerva"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:simple_filename_kind_ingest"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

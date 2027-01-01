@@ -1,0 +1,35 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T06:52:51Z",
+  "data": {
+    "codex_generated_name": false,
+    "corpus_key": "Ragewight ~ Create Spawn",
+    "delivery": "Supernatural",
+    "description": "Most humanoids slain by a ragewight rise as cairn wights (though with chaotic evil alignments) in 1d4 rounds. However, humanoids with 6 or more Hit Dice and the rage class feature instead become ragewights, retaining the rage powers they had in life. Such spawn are under the command of their creator until its death, at which point they become free-willed undead.",
+    "description_variables": [],
+    "facet": "SpecialAttack",
+    "key": "pi_birthplace_of_freedom:monster_ability:ragewight_create_spawn",
+    "name": "Create Spawn",
+    "owners": [
+      "pi_birthplace_of_freedom:monster:ragewight"
+    ],
+    "rename": null,
+    "source_page": null,
+    "traits": []
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/campaign_setting/andoran_birthplace_of_freedom/abof_abilities_race.lst",
+    "sha256": "84147d0e4807b2c5acf94ebcce76ce60164ba04c9aafa693ef90bec450257101",
+    "line": 45,
+    "record_key": "Ragewight ~ Create Spawn"
+  },
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ]
+}

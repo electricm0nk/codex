@@ -1,0 +1,1 @@
+{"var":"v36967f2b0b9055aa","label":"Shaman Frost Spirit","declared_by":["heroes_of_golarion:class_feature:shaman_spirit_frost"],"contributions":[{"rule_id":"heroes_of_golarion:class_feature:shaman_spirit_frost","expr":{"Const":1},"when":"Always"}],"provenance":{}}

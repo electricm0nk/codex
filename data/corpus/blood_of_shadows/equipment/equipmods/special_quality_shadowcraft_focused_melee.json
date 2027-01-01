@@ -1,0 +1,63 @@
+{
+  "codex_generated_name": false,
+  "completeness": "full",
+  "data": {
+    "category": "Equipmods",
+    "cost_gp": 500.0,
+    "description": "As a swift action, can be used to increase the caster level of any spell of the shadow subschool or spell with the darkness or shadow descriptors by 1",
+    "key": "Special Quality ~ Shadowcraft / Focused ~ Melee",
+    "name": "Focused Shadowcraft Weapon",
+    "raw_bonus_chains": [],
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Special Quality ~ Shadowcraft / Focused ~ Melee"
+      },
+      {
+        "key": "NAMEOPT",
+        "value": "TEXT=Focused"
+      },
+      {
+        "key": "TYPE",
+        "value": "Weapon.Melee"
+      },
+      {
+        "key": "COST",
+        "value": "500"
+      },
+      {
+        "key": "VISIBLE",
+        "value": "QUALIFY"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.22"
+      },
+      {
+        "key": "PRETYPE",
+        "value": "4,WeaponEnhancement,Weapon,ShadowStuff,Melee"
+      },
+      {
+        "key": "SPROP",
+        "value": "As a swift action, can be used to increase the caster level of any spell of the shadow subschool or spell with the darkness or shadow descriptors by 1"
+      }
+    ],
+    "weight_lbs": null
+  },
+  "ingested_at": "2026-12-23T16:39:11Z",
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "population": "in_scope",
+  "source": {
+    "kind": "lst_token",
+    "line": 21,
+    "path": "pathfinder/paizo/player_companion/blood_of_shadows/bos_equipmods.lst",
+    "record_key": "Special Quality ~ Shadowcraft / Focused ~ Melee",
+    "sha256": "ce404cbb58a372ec306c5051211ce4b0a31685a8c6624c6123495e8d8a1c0ac5"
+  },
+  "wiring_class": "computed",
+  "wiring_class_signals": [
+    "computed:pre_guard"
+  ]
+}

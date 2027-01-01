@@ -1,0 +1,72 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:54:15Z",
+  "data": {
+    "key": "Covenant Item (The Eris Stone)",
+    "name": "Covenant Item (The Eris Stone)",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "OUTPUTNAME",
+        "value": "The Eris Stone"
+      },
+      {
+        "key": "TYPE",
+        "value": "Magic.Stone"
+      },
+      {
+        "key": "COST",
+        "value": "0"
+      },
+      {
+        "key": "WT",
+        "value": "1"
+      },
+      {
+        "key": "MODS",
+        "value": "NO"
+      },
+      {
+        "key": "SIZE",
+        "value": "T"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.88"
+      },
+      {
+        "key": "SPELLS",
+        "value": "Magic Item|TIMES=ATWILL|CASTERLEVEL=TL|Light,10"
+      },
+      {
+        "key": "SPELLS",
+        "value": "Magic Item|TIMES=3|CASTERLEVEL=13|Sunburst,22"
+      },
+      {
+        "key": "SPROP",
+        "value": "Wielder heals twice the rate as normal|PREPCLEVEL:MIN=4"
+      },
+      {
+        "key": "SPROP",
+        "value": "Can shed a 30ft green light which grants a +2 bonus to attack and damage rolls for 1 minute 1/day|PREPCLEVEL:MIN=7"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/fantasy_flight_games/midnight_campaign/campaign_setting/midnight_equip_magic_items.lst",
+    "sha256": "0e96480720e1e61d2c6a6838c24c5c464cba83ff9fe76628b78ba423ce305e58",
+    "line": 55,
+    "record_key": "Covenant Item (The Eris Stone)"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

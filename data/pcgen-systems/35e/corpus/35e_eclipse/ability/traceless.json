@@ -1,0 +1,60 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:22:14Z",
+  "data": {
+    "key": "Traceless",
+    "name": "Traceless",
+    "description": "(6 CP). Traceless characters leave no discernable traces of a particular type of activity. The user must choose a specific form. Common forms include - Travel means the character leaves no traces when moving about. The character leaves no footprints, disturbs no leaves, and breaks no twigs. Magic means the character leaves no aura behind and his or her magic does not leave a discernable trace. It does not help with enemies using direct divination or assessing his or her aura in person. Genetic means the character leaves no personal biological evidence, such as fingerprints or usable DNA. More exotic forms include Murder (the victim remains dead, but there is no discernable cause of death and no blood or other traces), Computer Hacking, Surgery, and many more. This may be taken multiple times, each time applying to another activity.",
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "General.EclipseAbilityOutput.Abilities.Corruptable"
+      },
+      {
+        "key": "DESC",
+        "value": "(6 CP). Traceless characters leave no discernable traces of a particular type of activity. The user must choose a specific form. Common forms include - Travel means the character leaves no traces when moving about. The character leaves no footprints, disturbs no leaves, and breaks no twigs. Magic means the character leaves no aura behind and his or her magic does not leave a discernable trace. It does not help with enemies using direct divination or assessing his or her aura in person. Genetic means the character leaves no personal biological evidence, such as fingerprints or usable DNA. More exotic forms include Murder (the victim remains dead, but there is no discernable cause of death and no blood or other traces), Computer Hacking, Surgery, and many more. This may be taken multiple times, each time applying to another activity."
+      },
+      {
+        "key": "MULT",
+        "value": "YES"
+      },
+      {
+        "key": "CHOOSE",
+        "value": "USERINPUT|TITLE=Traceless Choice"
+      },
+      {
+        "key": "SELECT",
+        "value": "1"
+      },
+      {
+        "key": "COST",
+        "value": "6"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.47"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/distant_horizons_games/eclipse_d20_classless/eclipse_abilities.lst",
+    "sha256": "21e88645f8d6f1ba5d17efb01ba03ddfb8704cd56abbc8052133373690a6652c",
+    "line": 830,
+    "record_key": "Traceless"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

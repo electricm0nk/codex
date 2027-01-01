@@ -1,0 +1,56 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-15T15:21:15Z",
+  "data": {
+    "key": "Composite Blast ~ Winter Blast",
+    "name": "Winter Blast",
+    "class": "Composite Blast",
+    "description": "Element water and wood; Type composite blast (Sp); Level ; Burn 2 &nl; Blast Type physical; Damage half cold and half bludgeoning, piercing, or slashing; You unleash a blast of frigid frost and jagged, bare branches at your target.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Composite Blast ~ Winter Blast"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "SpecialAttack.Composite Blast"
+      },
+      {
+        "key": "PRETEXT",
+        "value": "Prerequisites cold blast, wood blast"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.9"
+      },
+      {
+        "key": "DESC",
+        "value": "Element water and wood; Type composite blast (Sp); Level ; Burn 2"
+      },
+      {
+        "key": "DESC",
+        "value": "&nl; Blast Type physical; Damage half cold and half bludgeoning, piercing, or slashing; You unleash a blast of frigid frost and jagged, bare branches at your target."
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/occult_origins/oo_abilities_class.lst",
+    "sha256": "3939510143ab2e494ca8048a7bc6a314a0c8f665271b64218ff5d6bf37f97a39",
+    "line": 36,
+    "record_key": "Composite Blast ~ Winter Blast"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

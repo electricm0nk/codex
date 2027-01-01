@@ -1,0 +1,30 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T03:04:07Z",
+  "data": {
+    "key": "Verdant Spell",
+    "category": "Metamagic",
+    "name": "Verdant Spell",
+    "description": "Your magical connection to nature allows you to entice, fool, and misdirect plants and fungi as though they were people. A verdant spell affects plant creatures (even mindless plant creatures) as if they weren't immune to mind-affecting effects, but has no effect on other types of creatures. A verdant spell uses up a spell slot 2 levels higher than the spell's actual level. This feat works only on mind-affecting spells.",
+    "prerequisites": [
+      "PREABILITY:1,CATEGORY=FEAT,Spell Focus (Enchantment)",
+      "PRESKILL:1,Knowledge (Nature)=6",
+      "PRETEXT:Spell Focus (enchantment), Knowledge (nature) 6 ranks."
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/heroes_of_the_wild/hotw_feats.lst",
+    "sha256": "79bbe813d42825c80cefb2f7ad5df444a0a5d89a01b08ad8982d7547e7aa95bd",
+    "line": 32,
+    "record_key": "Verdant Spell"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

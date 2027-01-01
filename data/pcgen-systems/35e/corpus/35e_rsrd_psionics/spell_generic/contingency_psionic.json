@@ -1,0 +1,150 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:30:22Z",
+  "data": {
+    "key": "Contingency (Psionic)",
+    "name": "Contingency, Psionic",
+    "description": "Sets trigger condition for another power.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Contingency (Psionic)"
+      },
+      {
+        "key": "TYPE",
+        "value": "Psionic"
+      },
+      {
+        "key": "CLASSES",
+        "value": "Psion,Wilder=6"
+      },
+      {
+        "key": "SCHOOL",
+        "value": "Clairsentience"
+      },
+      {
+        "key": "COMPS",
+        "value": "Ol"
+      },
+      {
+        "key": "CASTTIME",
+        "value": "10 minutes or longer"
+      },
+      {
+        "key": "RANGE",
+        "value": "Personal"
+      },
+      {
+        "key": "TARGETAREA",
+        "value": "You"
+      },
+      {
+        "key": "DURATION",
+        "value": "(CASTERLEVEL) days [D] or until discharged"
+      },
+      {
+        "key": "SAVEINFO",
+        "value": "None"
+      },
+      {
+        "key": "SPELLRES",
+        "value": "No"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "PsionicPowersA-C"
+      },
+      {
+        "key": "DESC",
+        "value": "Sets trigger condition for another power.|!PRERULE:1,DisplayFullSpell"
+      }
+    ],
+    "mods": [
+      {
+        "path": "35e/wizards_of_the_coast/rsrd/psionics/rsrd_spells.lst",
+        "line": 375,
+        "raw_tokens": [
+          {
+            "key": "DESC",
+            "value": "You can place another power upon your person so that it comes into effect under some condition you dictate when manifesting psionic contingency. The psionic contingency power and the companion power are manifest at the same time. The 10-minute manifesting time is the minimum total for both manifestations; if the companion power has a manifesting time longer than 10 minutes, use that instead. The power to be brought into effect by the psionic contingency must be one that affects your person and be of a power level no higher than one-third your manifester level (rounded down, maximum 6th level). The conditions needed to bring the power into effect must be clear, although they can be general. In all cases, the psionic contingency immediately brings into effect the companion power, the latter being \"manifested\" instantaneously only when the prescribed circumstances occur. If complicated or convoluted conditions are prescribed, the power combination (psionic contingency and the companion power) may fail when called on. You can use only one psionic contingency companion power at a time; if a second is manifested, the first one (if still active) is dismissed. XP Cost: 15 XP.|PRERULE:1,DisplayFullSpell"
+          }
+        ]
+      }
+    ],
+    "effective_tokens": [
+      {
+        "key": "KEY",
+        "value": "Contingency (Psionic)"
+      },
+      {
+        "key": "TYPE",
+        "value": "Psionic"
+      },
+      {
+        "key": "CLASSES",
+        "value": "Psion,Wilder=6"
+      },
+      {
+        "key": "SCHOOL",
+        "value": "Clairsentience"
+      },
+      {
+        "key": "COMPS",
+        "value": "Ol"
+      },
+      {
+        "key": "CASTTIME",
+        "value": "10 minutes or longer"
+      },
+      {
+        "key": "RANGE",
+        "value": "Personal"
+      },
+      {
+        "key": "TARGETAREA",
+        "value": "You"
+      },
+      {
+        "key": "DURATION",
+        "value": "(CASTERLEVEL) days [D] or until discharged"
+      },
+      {
+        "key": "SAVEINFO",
+        "value": "None"
+      },
+      {
+        "key": "SPELLRES",
+        "value": "No"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "PsionicPowersA-C"
+      },
+      {
+        "key": "DESC",
+        "value": "Sets trigger condition for another power.|!PRERULE:1,DisplayFullSpell"
+      },
+      {
+        "key": "DESC",
+        "value": "You can place another power upon your person so that it comes into effect under some condition you dictate when manifesting psionic contingency. The psionic contingency power and the companion power are manifest at the same time. The 10-minute manifesting time is the minimum total for both manifestations; if the companion power has a manifesting time longer than 10 minutes, use that instead. The power to be brought into effect by the psionic contingency must be one that affects your person and be of a power level no higher than one-third your manifester level (rounded down, maximum 6th level). The conditions needed to bring the power into effect must be clear, although they can be general. In all cases, the psionic contingency immediately brings into effect the companion power, the latter being \"manifested\" instantaneously only when the prescribed circumstances occur. If complicated or convoluted conditions are prescribed, the power combination (psionic contingency and the companion power) may fail when called on. You can use only one psionic contingency companion power at a time; if a second is manifested, the first one (if still active) is dismissed. XP Cost: 15 XP.|PRERULE:1,DisplayFullSpell"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/wizards_of_the_coast/rsrd/psionics/rsrd_spells.lst",
+    "sha256": "4adc47befb3a134768f74fac4dc093badb8dd11c1c9bfea8eada7d68db53131e",
+    "line": 55,
+    "record_key": "Contingency (Psionic)"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

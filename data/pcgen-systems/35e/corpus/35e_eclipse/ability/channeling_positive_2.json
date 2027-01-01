@@ -1,0 +1,100 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:22:14Z",
+  "data": {
+    "key": "Channeling ~ Positive Normal",
+    "name": "Channeling / Positive",
+    "description": "Channel Positive Energy %1/day, Channeling Check 1d20+%7 [Intensity Base=%2], Magnitude %3d%4+%5 with a Range of %6 feet, Channeling Level=%8",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Channeling ~ Positive Normal"
+      },
+      {
+        "key": "SORTKEY",
+        "value": "Channel_1a"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "ChannelingOutput"
+      },
+      {
+        "key": "DEFINE",
+        "value": "ChannelingChangePositive|0"
+      },
+      {
+        "key": "DESC",
+        "value": "Channel Positive Energy %1/day, Channeling Check 1d20+%7 [Intensity Base=%2], Magnitude %3d%4+%5 with a Range of %6 feet, Channeling Level=%8|ChannelingUses|ChannelingIntensity|ChannelingMagnitudeDice|ChannelingMagnitudeSize|ChannelingMagnitudeBonus|ChannelingRange|ChannelingCheck|ChannelingLevel"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.66"
+      },
+      {
+        "key": "ASPECT",
+        "value": "ChannelingType|Positive"
+      },
+      {
+        "key": "ASPECT",
+        "value": "ChannelingKind|Energy"
+      },
+      {
+        "key": "ASPECT",
+        "value": "ChannelingUses|%1|ChannelingUses"
+      },
+      {
+        "key": "ASPECT",
+        "value": "ChannelingCheck|%1|ChannelingCheck"
+      },
+      {
+        "key": "ASPECT",
+        "value": "ChannelingIntensity|%1|ChannelingIntensity"
+      },
+      {
+        "key": "ASPECT",
+        "value": "ChannelingMagnitude|%1d%2|ChannelingMagnitudeDice|ChannelingMagnitudeSize"
+      },
+      {
+        "key": "ASPECT",
+        "value": "ChannelingMagnitudeBonus|+%1|ChannelingMagnitudeBonus"
+      },
+      {
+        "key": "ASPECT",
+        "value": "ChannelingRange|%1|ChannelingRange"
+      },
+      {
+        "key": "ASPECT",
+        "value": "ChannelingLevel|%1|ChannelingLevel"
+      },
+      {
+        "key": "ASPECT",
+        "value": "ChannelingNotes|You can channel positive energy effects"
+      },
+      {
+        "key": "ASPECT",
+        "value": "ChannelingChangePositive|1"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/distant_horizons_games/eclipse_d20_classless/eclipse_abilities_paths.lst",
+    "sha256": "3f67f3883b6c75ba41ab60f4619ac522fd536197d3783e68a97c1a082beb50d5",
+    "line": 27,
+    "record_key": "Channeling ~ Positive Normal"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

@@ -1,0 +1,81 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T06:47:31Z",
+  "data": {
+    "key": "Earthshadow ~ Earthcraft",
+    "name": "Earthcraft",
+    "class": "Rogue",
+    "description": "An earthshadow can draw upon the power of earth to perform mystical tricks. At the start of each day, an earthshadow gains a pool of %1 earthcraft points, and she can spend earthcraft points to use certain spell-like abilities. The caster level of these spell-like abilities is equal to the earthshadow's rogue level. Earthcraft effects affect only the earthshadow, even if the spell could normally affect others. She can spend 1 earthcraft point to cast blend (Advanced Race Guide p.29), even if she is not an elf, but this ability works only in areas of natural earth or unworked stone.|EarthcraftPool An earthshadow can spend 2 earthcraft points to cast meld into stone.|PRECLASS:1,RogueLVL=4 An earthshadow can spend 3 earthcraft points to cast dimension door. She must be able to see her destination (or she must be able to otherwise sense its surface, such as with tremorsense), and her current location must be connected to her destination by continuous natural earth or unworked stone.|PRECLASS:1,RogueLVL=8 An earthshadow can spend 5 earthcraft points to cast the spell stone tell but can communicate only with unworked stone.|PRECLASS:1,RogueLVL=12 An earthshadow can spend 6 earthcraft points to cast statue.|PRECLASS:1,RogueLVL=16",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Earthshadow ~ Earthcraft"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Rogue Class Features.EarthshadowClassFeatures.SpecialQuality.Supernatural.Earthcraft"
+      },
+      {
+        "key": "DEFINE",
+        "value": "EarthcraftPool|0"
+      },
+      {
+        "key": "DESC",
+        "value": "An earthshadow can draw upon the power of earth to perform mystical tricks. At the start of each day, an earthshadow gains a pool of %1 earthcraft points, and she can spend earthcraft points to use certain spell-like abilities. The caster level of these spell-like abilities is equal to the earthshadow's rogue level. Earthcraft effects affect only the earthshadow, even if the spell could normally affect others. She can spend 1 earthcraft point to cast blend (Advanced Race Guide p.29), even if she is not an elf, but this ability works only in areas of natural earth or unworked stone.|EarthcraftPool"
+      },
+      {
+        "key": "DESC",
+        "value": " An earthshadow can spend 2 earthcraft points to cast meld into stone.|PRECLASS:1,RogueLVL=4"
+      },
+      {
+        "key": "DESC",
+        "value": " An earthshadow can spend 3 earthcraft points to cast dimension door. She must be able to see her destination (or she must be able to otherwise sense its surface, such as with tremorsense), and her current location must be connected to her destination by continuous natural earth or unworked stone.|PRECLASS:1,RogueLVL=8"
+      },
+      {
+        "key": "DESC",
+        "value": " An earthshadow can spend 5 earthcraft points to cast the spell stone tell but can communicate only with unworked stone.|PRECLASS:1,RogueLVL=12"
+      },
+      {
+        "key": "DESC",
+        "value": " An earthshadow can spend 6 earthcraft points to cast statue.|PRECLASS:1,RogueLVL=16"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|EarthcraftPool|RogueLVL/2+WIS"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.8"
+      },
+      {
+        "key": "ASPECT",
+        "value": "CheckType|Points"
+      },
+      {
+        "key": "ASPECT",
+        "value": "CheckCount|%1|EarthcraftPool"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/elemental_masters_handbook/emh_abilities_class.lst",
+    "sha256": "ba9afb047cece05f5a5c4e31b6173fdd3593f563fd2f5d315fccde12f8a99b05",
+    "line": 215,
+    "record_key": "Earthshadow ~ Earthcraft"
+  },
+  "wiring_class": "computed",
+  "wiring_class_signals": [
+    "computed:pre_guard",
+    "derived:bonus"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

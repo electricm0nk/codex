@@ -1,0 +1,52 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T06:47:31Z",
+  "data": {
+    "key": "Witch Hex ~ Peacebond",
+    "name": "Peacebond",
+    "class": "Witch",
+    "description": "A witch can use this hex on a creature to prevent it from drawing a weapon for a number of rounds equal to the witch's level. This hex has no effect on natural weapons or weapons already in a creature's hands, but does prevent an archer from drawing arrows. A Will save negates this effect, and whether or not the save is successful, a creature cannot be the target of this hex again for 1 day.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Witch Hex ~ Peacebond"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "WitchClassFeatures.SpecialQuality.Supernatural.WitchHex.MinorHex"
+      },
+      {
+        "key": "PREMULT",
+        "value": "1,[PREVARGTEQ:WitchMinorHexQualify,1],[PREVARGTEQ:WitchHexAbilityLVL,1]"
+      },
+      {
+        "key": "DESC",
+        "value": "A witch can use this hex on a creature to prevent it from drawing a weapon for a number of rounds equal to the witch's level. This hex has no effect on natural weapons or weapons already in a creature's hands, but does prevent an archer from drawing arrows. A Will save negates this effect, and whether or not the save is successful, a creature cannot be the target of this hex again for 1 day."
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.27"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/champions_of_purity/cop_abilities_class.lst",
+    "sha256": "d0b571d6765b2455ccd038a6096114b9c926d10d58f9d43c8c1acd60aeb7b212",
+    "line": 74,
+    "record_key": "Witch Hex ~ Peacebond"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

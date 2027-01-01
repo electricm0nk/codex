@@ -49,3 +49,21 @@ export async function sendReport(request: ReportRequest): Promise<ReportOutcome>
     throw new Error(`Failed to send the report: ${formatError(cause)}`);
   }
 }
+
+/** The report offered after an import that left things out, built in Rust: `shown` is the exact text sent. */
+export interface ImportReportPreview {
+  title: string;
+  body: string;
+  shown: string;
+}
+
+export async function loadImportReportPreview(errors: string[], pcgenVersion: string | null): Promise<ImportReportPreview> {
+  if (!hasTauriRuntime()) {
+    throw new Error('Tauri runtime not available for building the import report');
+  }
+  try {
+    return await invoke<ImportReportPreview>('import_report_preview', { errors, pcgenVersion });
+  } catch (cause: unknown) {
+    throw new Error(`Failed to build the import report: ${formatError(cause)}`);
+  }
+}

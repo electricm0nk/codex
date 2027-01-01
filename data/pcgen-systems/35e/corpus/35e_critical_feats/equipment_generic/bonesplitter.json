@@ -1,0 +1,76 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:27:34Z",
+  "data": {
+    "key": "Bonesplitter",
+    "name": "Bonesplitter",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "PROFICIENCY",
+        "value": "WEAPON|Warhammer"
+      },
+      {
+        "key": "TYPE",
+        "value": "Weapon.Melee.Martial.Standard.Bludgeoning.Hammer"
+      },
+      {
+        "key": "COST",
+        "value": "11012"
+      },
+      {
+        "key": "WT",
+        "value": "5"
+      },
+      {
+        "key": "CRITMULT",
+        "value": "x3"
+      },
+      {
+        "key": "CRITRANGE",
+        "value": "1"
+      },
+      {
+        "key": "DAMAGE",
+        "value": "1d8"
+      },
+      {
+        "key": "EQMOD",
+        "value": "MWORKW.PLUS1W.STEEL"
+      },
+      {
+        "key": "WIELD",
+        "value": "OneHanded"
+      },
+      {
+        "key": "SIZE",
+        "value": "M"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.12"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|ArmBreakerDC|4|PREABILITY:1,CATEGORY=FEAT,Arm Breaker"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/reality_deviant/critical_feats/critical_feats_equipment_weapons.lst",
+    "sha256": "3e210540f5a4b34c3f0d8040c286b9bcea78869ea532c4836e46961c1dc688a0",
+    "line": 7,
+    "record_key": "Bonesplitter"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

@@ -5,7 +5,7 @@
     "cost_gp": 4500.0,
     "description": "Barkskin toughens a creature's skin granting an enhancement bonus to the creature's existing natural armor bonus.",
     "key": "Wand of Barkskin",
-    "name": "Wand",
+    "name": "Wand of Barkskin",
     "raw_bonus_chains": [],
     "raw_tokens": [
       {

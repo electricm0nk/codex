@@ -1,0 +1,48 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T18:11:23Z",
+  "data": {
+    "key": "Artifice",
+    "name": "Artifice",
+    "raw_tokens": [
+      {
+        "key": "BONUS",
+        "value": "CASTERLEVEL|SUBSCHOOL.Creation|1|PRERULE:1,SYS_DOMAIN"
+      },
+      {
+        "key": "BONUS",
+        "value": "SKILL|TYPE.Craft|4"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.276"
+      },
+      {
+        "key": "DESC",
+        "value": "Cast Conjuration (creation) spells at +1 casterlevel."
+      },
+      {
+        "key": "SPELLLEVEL",
+        "value": "DOMAIN|Artifice=1|Animate Rope|Artifice=2|Arcane Lock|Artifice=3|Shatter|Artifice=4|Magic Bullets|Artifice=5|Wall of Iron"
+      }
+    ],
+    "description": "Cast Conjuration (creation) spells at +1 casterlevel."
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "gaslight/battlefield_press/gaslight/gaslight_players_guide_2nd/gaslight_domains.lst",
+    "sha256": "bcd86ee44274503fbb6290e09d9bbd1828251d0bb55a338a7858c664c1b771e6",
+    "line": 6,
+    "record_key": "Artifice"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:simple_filename_kind_ingest"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

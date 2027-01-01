@@ -1,0 +1,42 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:30:33Z",
+  "data": {
+    "key": "Earth Dwarf ~ Improved Stonecunning",
+    "name": "Improved Stonecunning",
+    "description": "An earth dwarf's racial bonus on Search checks to notice unusual stonework is +4 (instead of +2).",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Earth Dwarf ~ Improved Stonecunning"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "DwarfRaceTrait.RaceTrait.SpecialQuality"
+      },
+      {
+        "key": "DESC",
+        "value": "An earth dwarf's racial bonus on Search checks to notice unusual stonework is +4 (instead of +2)."
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/wizards_of_the_coast/unearthed_arcana/ua_abilities_race.lst",
+    "sha256": "2ac4b4d1a684faf5d0e0d939acfe9f6de6323ef5bc418cb59e698ca0641c9c12",
+    "line": 137,
+    "record_key": "Earth Dwarf ~ Improved Stonecunning"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

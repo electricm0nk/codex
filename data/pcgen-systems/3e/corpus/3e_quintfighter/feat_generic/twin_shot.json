@@ -1,0 +1,60 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:54:28Z",
+  "data": {
+    "key": "Twin Shot",
+    "name": "Twin Shot",
+    "description": "You are able to use small ranged weapons in each hand, effectively making you a 'double-barrel' threat.",
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "FEAT"
+      },
+      {
+        "key": "TYPE",
+        "value": "General"
+      },
+      {
+        "key": "PREABILITY",
+        "value": "1,CATEGORY=FEAT,Ambidexterity"
+      },
+      {
+        "key": "DESC",
+        "value": "You are able to use small ranged weapons in each hand, effectively making you a 'double-barrel' threat."
+      },
+      {
+        "key": "STACK",
+        "value": "NO"
+      },
+      {
+        "key": "MULT",
+        "value": "YES"
+      },
+      {
+        "key": "CHOOSE",
+        "value": "WEAPONPROFICIENCY|EQUIPMENT[TYPE=Ranged]|SPELLCASTER[Ray]"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.41"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/mongoose_publishing/collectors_series/quintessential_fighter/quintfighterfeats.lst",
+    "sha256": "a071d7ce43613df713f582da246b4defc22674a5c5a24b4e64259be67b405e78",
+    "line": 34,
+    "record_key": "Twin Shot"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

@@ -1,0 +1,48 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:27:19Z",
+  "data": {
+    "key": "Artisan's Tools (Gunsmithing)",
+    "name": "Artisan's Tools (Gunsmithing)",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "TYPE",
+        "value": "Goods.Tools.Artisan.GunsmithingTools"
+      },
+      {
+        "key": "COST",
+        "value": "5"
+      },
+      {
+        "key": "WT",
+        "value": "5"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.36"
+      },
+      {
+        "key": "BONUS",
+        "value": "SKILL|Craft (Gunsmithing)|2|TYPE=Circumstance|PRETYPE:1,Masterwork"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/parents_basement_games/murchads_legacy/murchadslegacy_equip.lst",
+    "sha256": "44fc31c47c86228b35bbf19943209f0878a5c4bdb45ee7f7b5fd12cda9ae9ac9",
+    "line": 26,
+    "record_key": "Artisan's Tools (Gunsmithing)"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

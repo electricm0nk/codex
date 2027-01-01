@@ -1,0 +1,72 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T18:02:24Z",
+  "data": {
+    "key": "MWORKW",
+    "name": "Masterwork",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "MWORKW"
+      },
+      {
+        "key": "NAMEOPT",
+        "value": "NORMAL"
+      },
+      {
+        "key": "COST",
+        "value": "3*%CHOICE"
+      },
+      {
+        "key": "VISIBLE",
+        "value": "QUALIFY"
+      },
+      {
+        "key": "ITYPE",
+        "value": "Masterwork"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "msrdequipmentweaponsandarmor"
+      },
+      {
+        "key": "PRETYPE",
+        "value": "1,Weapon,Ammunition"
+      },
+      {
+        "key": "BONUS",
+        "value": "WEAPON|TOHIT|%CHOICE|TYPE=Enhancement"
+      },
+      {
+        "key": "SPROP",
+        "value": "Mastercraft (%CHOICE)"
+      },
+      {
+        "key": "CHOOSE",
+        "value": "NUMBER|MIN=1|MAX=3|TITLE=Weapon Bonus"
+      },
+      {
+        "key": "ASSIGNTOALL",
+        "value": "YES"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "modern/wizards_of_the_coast/msrd/basics/modern_basics/modernbasics_equipmods.lst",
+    "sha256": "c74e747cf802483891f2421641ab41b7f053063e1af688de609e2f49995e4b39",
+    "line": 33,
+    "record_key": "MWORKW"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

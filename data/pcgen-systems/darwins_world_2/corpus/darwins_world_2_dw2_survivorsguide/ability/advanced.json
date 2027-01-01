@@ -1,0 +1,48 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T19:23:01Z",
+  "data": {
+    "key": "Advanced",
+    "name": "Advanced",
+    "description": "Advanced background characters come from a community that has, for whatever reason, managed to avoid the ravages of nuclear war and the ruin of civilization, not only preserving the technology and culture of the Ancients, but also improving upon it over the years. Such exceedingly rare communities will often have even more advanced technology than the Ancients possessed, giving them an increased advantage. Such groups generally scorn the Ancients for destroying the world and consider them weak, ignorant, and even primitive in comparison to themselves.",
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "Background"
+      },
+      {
+        "key": "TYPE",
+        "value": "Background"
+      },
+      {
+        "key": "VISIBLE",
+        "value": "DISPLAY"
+      },
+      {
+        "key": "DESC",
+        "value": "Advanced background characters come from a community that has, for whatever reason, managed to avoid the ravages of nuclear war and the ruin of civilization, not only preserving the technology and culture of the Ancients, but also improving upon it over the years. Such exceedingly rare communities will often have even more advanced technology than the Ancients possessed, giving them an increased advantage. Such groups generally scorn the Ancients for destroying the world and consider them weak, ignorant, and even primitive in comparison to themselves."
+      },
+      {
+        "key": "TEMPLATE",
+        "value": "Background (Advanced)"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "darwins_world_2/rpg_objects/darwins_world_2/survivors_guide/dw2sg_abilities_race.lst",
+    "sha256": "77bfc16bf65e67f33b50c7fed8d7613866864d32c4f5049e14313739984b328b",
+    "line": 16,
+    "record_key": "Advanced"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

@@ -1,0 +1,68 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:22:14Z",
+  "data": {
+    "key": "Martial Arts Skill ~ Strike",
+    "name": "Martial Arts Basic / Strike",
+    "description": "You may deal lethal or nonlethal damage at will without penalty. Your base damage is at least 1d4. This may only be taken once.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Martial Arts Skill ~ Strike"
+      },
+      {
+        "key": "SORTKEY",
+        "value": "Martial Arts_1d"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "MartialArtsOutput.MartialArtsSkill.BasicTechnique.MartialArtsBasicTechnique"
+      },
+      {
+        "key": "DEFINE",
+        "value": "UseMartialArts|0"
+      },
+      {
+        "key": "DESC",
+        "value": "You may deal lethal or nonlethal damage at will without penalty. Your base damage is at least 1d4. This may only be taken once."
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Martial Arts Counter"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|UseMartialArts|1"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|MartialArtsDieSize|2|!PREABILITY:1,CATEGORY=Special Ability,Martial Arts"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.81"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/distant_horizons_games/eclipse_d20_classless/eclipse_abilities_paths.lst",
+    "sha256": "3f67f3883b6c75ba41ab60f4619ac522fd536197d3783e68a97c1a082beb50d5",
+    "line": 272,
+    "record_key": "Martial Arts Skill ~ Strike"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

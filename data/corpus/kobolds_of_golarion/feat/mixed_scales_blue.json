@@ -1,0 +1,28 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T03:04:07Z",
+  "data": {
+    "key": "Mixed Scales ~ Blue",
+    "category": "SpecialQuality",
+    "name": "Blue Scales",
+    "description": "Some of your scales are blue as well, so you also gain resistance 5 to electricity.",
+    "prerequisites": [
+      "!PREABILITY:1,CATEGORY=Kobold Scale Color,Blue"
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/kobolds_of_golarion/kog_feats.lst",
+    "sha256": "afe76b184a08ba8386e58a7b0d7b959eeea86d7bb9e387c8a0cf2d54a6041e3d",
+    "line": 31,
+    "record_key": "Mixed Scales ~ Blue"
+  },
+  "wiring_class": "computed",
+  "wiring_class_signals": [
+    "computed:pre_guard"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

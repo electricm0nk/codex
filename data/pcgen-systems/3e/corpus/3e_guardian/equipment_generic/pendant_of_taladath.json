@@ -1,0 +1,56 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:51:33Z",
+  "data": {
+    "key": "Pendant of Taladath",
+    "name": "Pendant of Taladath",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "TYPE",
+        "value": "Magic.Wondrous.Pendant"
+      },
+      {
+        "key": "COST",
+        "value": "10000"
+      },
+      {
+        "key": "WT",
+        "value": "0"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.79"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|Fortitude,Reflex,Will|1|TYPE=Luck"
+      },
+      {
+        "key": "BONUS",
+        "value": "SKILL|LIST,ALL|1|TYPE=Luck"
+      },
+      {
+        "key": "SPROP",
+        "value": "+1 Luck bonus to ability checks"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/auran_d20/dark_awakenings_guardian/guardianequipwondrousitems.lst",
+    "sha256": "2fc55579621e5af3f47b5c179ca4a9a097c3625bc21a4496d3fb1e87127bb55f",
+    "line": 11,
+    "record_key": "Pendant of Taladath"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

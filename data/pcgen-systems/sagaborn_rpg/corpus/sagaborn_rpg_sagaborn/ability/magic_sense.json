@@ -1,0 +1,44 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T18:13:41Z",
+  "data": {
+    "key": "Archeon ~ Magic Sense",
+    "name": "Magic Sense",
+    "description": "When an archeon spends time in a place, or with a person or creature, he may detect if magic has been used. He can also sense if it was ravaging magic. He must spend half an hour in the area or with a person to detect this automatically. If an archeon witnesses the use of magic, he can tell if it is ravaging magic with a DC (Difficulty Class) 15 Awareness check.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Archeon ~ Magic Sense"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "SpecialQuality.Class Feature.Archeon Class Feature"
+      },
+      {
+        "key": "DESC",
+        "value": "When an archeon spends time in a place, or with a person or creature, he may detect if magic has been used. He can also sense if it was ravaging magic. He must spend half an hour in the area or with a person to detect this automatically. If an archeon witnesses the use of magic, he can tell if it is ravaging magic with a DC (Difficulty Class) 15 Awareness check."
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "sagaborn_rpg/lone_wanderer_entertainment/campaign/srs_abilities.lst",
+    "sha256": "edfacba0170dc0aeadd1a20817bf3b4326e6be6df34cdd43e4c7adfb56925be1",
+    "line": 162,
+    "record_key": "Archeon ~ Magic Sense"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

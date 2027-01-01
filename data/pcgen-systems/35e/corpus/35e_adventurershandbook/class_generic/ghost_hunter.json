@@ -1,0 +1,196 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:40:57Z",
+  "data": {
+    "key": "Ghost Hunter",
+    "name": "Ghost Hunter",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "HD",
+        "value": "6"
+      },
+      {
+        "key": "TYPE",
+        "value": "PC.Prestige"
+      },
+      {
+        "key": "MAXLEVEL",
+        "value": "10"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.130"
+      },
+      {
+        "key": "BONUS",
+        "value": "COMBAT|BASEAB|classlevel(\"APPLIEDAS=NONEPIC\")/2|TYPE=Base.REPLACE"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|BASE.Fortitude,BASE.Will|(classlevel(\"APPLIEDAS=NONEPIC\")+1)/2"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|BASE.Reflex|min(1,classlevel(\"APPLIEDAS=NONEPIC\")/2)+min(1,classlevel(\"APPLIEDAS=NONEPIC\")/5)"
+      }
+    ],
+    "class_lines": [
+      {
+        "line": 11,
+        "head": "CLASS:Ghost Hunter",
+        "raw_tokens": [
+          {
+            "key": "PREABILITY",
+            "value": "1,CATEGORY=FEAT,Alertness"
+          },
+          {
+            "key": "PRESKILL",
+            "value": "2,Knowledge (Undead)=4,Sense Motive=4"
+          },
+          {
+            "key": "PRETEXT",
+            "value": "To become a ghost hunter the player character must have encountered and defied the approaches of at least one ghost, without the aid of others or magical assistance."
+          },
+          {
+            "key": "PRETOTALAB",
+            "value": "4"
+          }
+        ]
+      },
+      {
+        "line": 13,
+        "head": "CLASS:Ghost Hunter",
+        "raw_tokens": [
+          {
+            "key": "CSKILL",
+            "value": "Concentration|TYPE=Craft|Diplomacy|Knowledge (Undead)|Listen|Search|Sense Motive|Spot"
+          }
+        ]
+      },
+      {
+        "line": 15,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "FEAT|AUTOMATIC|Simple Weapon Proficiency"
+          }
+        ]
+      },
+      {
+        "line": 16,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "FEAT|AUTOMATIC|Armor Proficiency (Light)|Armor Proficiency (Medium)"
+          }
+        ]
+      },
+      {
+        "line": 18,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "VAR|ResistanceFrightfulMoanHD|CL"
+          },
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Resistance to Frightful Moan"
+          }
+        ]
+      },
+      {
+        "line": 19,
+        "head": "2",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Ghostly Insight"
+          }
+        ]
+      },
+      {
+        "line": 20,
+        "head": "3",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "VAR|EtheralSightDuration|CL"
+          },
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Ethereal Sight"
+          }
+        ]
+      },
+      {
+        "line": 21,
+        "head": "4",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "VAR|EtheralAttack|CL/2-1"
+          },
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Ethereal Attack"
+          }
+        ]
+      },
+      {
+        "line": 22,
+        "head": "5",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "VAR|PlanarShiftDuration|CL"
+          },
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Planar Shift"
+          }
+        ]
+      },
+      {
+        "line": 23,
+        "head": "7",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Improved Resistance to Frightful Moan"
+          }
+        ]
+      },
+      {
+        "line": 24,
+        "head": "9",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Contact Ether Plane"
+          }
+        ]
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/nitehawk_interactive/adventurers_handbook/ahb_classes_prestige.lst",
+    "sha256": "5cebf78b5b1d456e9bda45fbc60e1dbf192c1c942d394244fa94497486f5cf6f",
+    "line": 9,
+    "record_key": "Ghost Hunter"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

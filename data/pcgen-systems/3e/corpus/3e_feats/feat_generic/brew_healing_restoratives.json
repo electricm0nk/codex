@@ -1,0 +1,48 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:50:51Z",
+  "data": {
+    "key": "Brew Healing Restoratives",
+    "name": "Brew Healing Restoratives",
+    "description": "You can create herbal medicines to aid healers and their patients.",
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "FEAT"
+      },
+      {
+        "key": "TYPE",
+        "value": "ItemCreation"
+      },
+      {
+        "key": "PREMULT",
+        "value": "2,[PRESKILL:1,Alchemy=8,Profession (Herbalist)=8,Profession (Apothecary)=8],[PRESKILL:1,Heal=4]"
+      },
+      {
+        "key": "DESC",
+        "value": "You can create herbal medicines to aid healers and their patients."
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.104"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/alderac_entertainment_group/feats/aeg_feats_feats_magic.lst",
+    "sha256": "16305631731e6617148f3f29ee5512d3290f2e96f5fec6e935beb854035645c5",
+    "line": 54,
+    "record_key": "Brew Healing Restoratives"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

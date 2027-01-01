@@ -1,0 +1,48 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T06:47:31Z",
+  "data": {
+    "key": "Envoy of Balance ~ Ethical Paradox",
+    "name": "Ethical Paradox",
+    "class": "Envoy of Balance",
+    "description": "An envoy of balance remains unaffected by effects from spells and magical abilities based on her alignment or faith. She doesn't trigger magical traps or sensors set to activate based on a creature's alignment or religion. She counts as the most favorable alignment or faith for the purposes of any harmful effects these alignment- or faith-based spells or abilities may have, but doesn't gain benefits these effects might grant those of a particular alignment or faith unless she is actually of that alignment or faith.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Envoy of Balance ~ Ethical Paradox"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "ClassFeatures.EoBClassFeatures.SpecialQuality.Supernatural"
+      },
+      {
+        "key": "DESC",
+        "value": "An envoy of balance remains unaffected by effects from spells and magical abilities based on her alignment or faith. She doesn't trigger magical traps or sensors set to activate based on a creature's alignment or religion. She counts as the most favorable alignment or faith for the purposes of any harmful effects these alignment- or faith-based spells or abilities may have, but doesn't gain benefits these effects might grant those of a particular alignment or faith unless she is actually of that alignment or faith."
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.31"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/champions_of_balance/cob_abilities_class.lst",
+    "sha256": "d0cbc6ef935740867c2adce8e959d99f7e3592b480a0c16c3f34a88b06c69e09",
+    "line": 63,
+    "record_key": "Envoy of Balance ~ Ethical Paradox"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

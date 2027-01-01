@@ -1,0 +1,64 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T18:02:03Z",
+  "data": {
+    "key": "Squire",
+    "name": "Squire",
+    "description": "Squires serve as assistants to warriors in hopes of learning the skills they will need to be warriors themselves one day.",
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "Starting Occupation"
+      },
+      {
+        "key": "TYPE",
+        "value": "Occupation"
+      },
+      {
+        "key": "VISIBLE",
+        "value": "DISPLAY"
+      },
+      {
+        "key": "PRESTAT",
+        "value": "1,STR=13,DEX=13"
+      },
+      {
+        "key": "DESC",
+        "value": "Squires serve as assistants to warriors in hopes of learning the skills they will need to be warriors themselves one day."
+      },
+      {
+        "key": "BONUS",
+        "value": "ABILITYPOOL|Squire Feat|1"
+      },
+      {
+        "key": "BONUS",
+        "value": "ABILITYPOOL|Squire Occupation Skills|3"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|WealthBonus|1"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "ArcanaOccupationsandFeats"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "modern/wizards_of_the_coast/msrd/arcana/basics/arcanabasics_abilities_occupations.lst",
+    "sha256": "299f32794deef299f47444b066b17fb20c2c0ea8b1a9f1ae9491f6d0b1189a31",
+    "line": 11,
+    "record_key": "Squire"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

@@ -1,0 +1,44 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-15T03:27:11Z",
+  "data": {
+    "key": "Huntmaster Follower ~ 9",
+    "name": "Huntmaster Follower ~ 9",
+    "class": "Huntmaster Follower",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "FOLLOWERS",
+        "value": "Animal Companion 9|1"
+      },
+      {
+        "key": "COMPANIONLIST",
+        "value": "Animal Companion 9|Companion (Dog),Companion (Bird (Eagle)),Companion (Bird (Hawk)),Companion (Bird (Owl))"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.125"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/animal_archive/anar_abilities_class.lst",
+    "sha256": "0a46be4412bb93d052e0806f42518228c81800b439f5ac5ae710ac8681438fb7",
+    "line": 65,
+    "record_key": "Huntmaster Follower ~ 9"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

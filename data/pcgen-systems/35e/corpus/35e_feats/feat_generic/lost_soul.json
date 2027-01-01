@@ -1,0 +1,48 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:20:49Z",
+  "data": {
+    "key": "Lost Soul",
+    "name": "Lost Soul",
+    "description": "You've made a terrible, terrible mistake, and while it provides you some benefits on occasion, you have put yourself at great risk.",
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "FEAT"
+      },
+      {
+        "key": "TYPE",
+        "value": "Quest"
+      },
+      {
+        "key": "PRETEXT",
+        "value": "A powerful creature (usually but not alwaysan undeador outsider of CR 15or greater;some evil wizardsand clerics may be able to fulfill this role, at the GM'sdiscretion) must havetaken your soul from you, usually through a deal though certain necromantic effects may duplicateit."
+      },
+      {
+        "key": "DESC",
+        "value": "You've made a terrible, terrible mistake, and while it provides you some benefits on occasion, you have put yourself at great risk."
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.138"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/alderac_entertainment_group/feats/35e/aeg_feats_35e_feats_quest.lst",
+    "sha256": "8086c14e21b3614ea27da4c0003a71a964fd5d3d1d63ab5c255c03a9fbc9ccd7",
+    "line": 27,
+    "record_key": "Lost Soul"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

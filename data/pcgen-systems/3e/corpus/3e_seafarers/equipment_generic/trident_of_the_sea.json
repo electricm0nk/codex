@@ -1,0 +1,80 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:53:37Z",
+  "data": {
+    "key": "Trident of the Sea",
+    "name": "Trident of the Sea",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "PROFICIENCY",
+        "value": "WEAPON|Trident"
+      },
+      {
+        "key": "TYPE",
+        "value": "Magic.Weapon.Martial.Melee.Ranged.Standard.Piercing.Metal.Thrown.Trident.Aquatic"
+      },
+      {
+        "key": "COST",
+        "value": "18000"
+      },
+      {
+        "key": "WT",
+        "value": "5"
+      },
+      {
+        "key": "CRITMULT",
+        "value": "x2"
+      },
+      {
+        "key": "CRITRANGE",
+        "value": "1"
+      },
+      {
+        "key": "DAMAGE",
+        "value": "1d8"
+      },
+      {
+        "key": "RANGE",
+        "value": "20"
+      },
+      {
+        "key": "SIZE",
+        "value": "M"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.43"
+      },
+      {
+        "key": "BONUS",
+        "value": "WEAPON|DAMAGE,TOHIT|1|TYPE=Enhancement"
+      },
+      {
+        "key": "SPROP",
+        "value": "Returning"
+      },
+      {
+        "key": "SPROP",
+        "value": "+3 vs Intelligent Aquatic Creatures"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/fantasy_flight_games/legends_and_lairs/seafarers_handbook/seafarers_equip_weap_melee_specific.lst",
+    "sha256": "448054272bc276561d9be7552592aaca3f8dd97f76328e39413c8fdf87fddb4c",
+    "line": 6,
+    "record_key": "Trident of the Sea"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

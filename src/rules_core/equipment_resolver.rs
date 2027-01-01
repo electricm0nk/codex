@@ -26,6 +26,8 @@ use crate::rules_core::rules_catalog::{
 };
 use crate::rules_core::equipment_record::CorpusEquipmentRecord;
 use crate::rules_core::source_content::{SourceContentKind, SourcePackageContent};
+use std::collections::HashMap;
+use crate::rules_core::sheet_rule::book_source_date;
 
 fn normalize_equipment_name(name: &str) -> String {
     let stripped = match name.find('(') {
@@ -86,15 +88,9 @@ fn resolve_equipment_pair<'a>(
 ) -> Option<(&'a CorpusEquipmentRecord, Option<TableCellRef>)> {
     let needle = item_id.strip_prefix("item:").unwrap_or(item_id);
     let normalized_needle = normalize_equipment_name(needle);
-
-    let records: Vec<&'a CorpusEquipmentRecord> = corpus
-        .records_by_kind(SourceContentKind::Equipment)
-        .into_iter()
-        .filter_map(|record| match record.payload {
-            SourceContentPayload::Equipment(converted) => Some(converted),
-            _ => None,
-        })
-        .collect();
+    let lookup = corpus.equipment_lookup.get_or_init(|| EquipmentLookup::of(corpus));
+    let record_at = |rank: usize| lookup.record(corpus, rank);
+    let first_of = |map: &HashMap<String, usize>| [map.get(needle), map.get(item_id)].into_iter().flatten().min().copied();
 
     // A record's corpus IDENTITY is its `KEY:` token when it carries one and
     // its NAME when it does not -- the same rule `equipment_catalog_rows()`
@@ -131,25 +127,83 @@ fn resolve_equipment_pair<'a>(
     // own `KEY:` when the source line carried one, else its name
     // (SD-35 `AT-35-E6-003-RULED` cycle 10). Before cycle 13 this function
     // re-derived it here, off the parser row, through `equipment_key_token`.
-    for converted in &records {
-        if converted.identity == needle || converted.identity == item_id {
-            return Some((converted, table_cell_for(rule_set, &converted.identity)));
+    let rank = first_of(&lookup.identity)
+        .or_else(|| first_of(&lookup.name))
+        .or_else(|| lookup.normalized_name.get(&normalized_needle).copied())
+        .or_else(|| {
+            // A legacy `item:<slug>` minted from a name the record no longer carries (PCGen's name
+            // replaced it): the identity it normalizes from, and only when that is one item.
+            let ranks = lookup.normalized_identity.get(&normalized_needle)?;
+            let identity = the_one_identity(ranks.iter().map(|&rank| record_at(rank).identity.as_str()).collect())?;
+            lookup.identity.get(identity).copied()
+        })?;
+    let found = record_at(rank);
+    Some((found, table_cell_for(rule_set, &found.identity)))
+}
+
+/// Where each equipment record of a bundle answers, as its rank in load order: the first rank wins,
+/// as the resolver's passes always read it, except that an identity two books print answers with
+/// its newest dated printing (each record's `source_ref.source_path` names its book). Built
+/// once per bundle (`SourcePackageContent::equipment_lookup`), so a resolve is a few map reads and
+/// not a copy and sort of every record: the sheet resolves each held item many times per load,
+/// over every book's equipment.
+#[derive(Debug, Clone, Default)]
+pub struct EquipmentLookup {
+    /// The bundle's `records` positions of its equipment records, in load order.
+    order: Vec<usize>,
+    identity: HashMap<String, usize>,
+    name: HashMap<String, usize>,
+    normalized_name: HashMap<String, usize>,
+    /// Every rank, not the first: the legacy pass needs each identity a slug normalizes from.
+    normalized_identity: HashMap<String, Vec<usize>>,
+}
+
+impl EquipmentLookup {
+    fn of(corpus: &SourcePackageContent<'_>) -> Self {
+        let mut lookup = EquipmentLookup {
+            order: (0..corpus.records.len()).filter(|&at| equipment_at(corpus, at).is_some()).collect(),
+            ..Default::default()
+        };
+        // When two books print one identity the newest dated printing answers (PCGen loads the later
+        // book over the earlier); an undated book only when no dated one prints it; ties keep the first.
+        let printed = |rank: usize| book_source_date(&corpus.records[lookup.order[rank]].source_ref.source_path);
+        for (rank, &at) in lookup.order.iter().enumerate() {
+            let record = equipment_at(corpus, at).expect("the order holds equipment records only");
+            let held = *lookup.identity.entry(record.identity.clone()).or_insert(rank);
+            if printed(rank) > printed(held) {
+                lookup.identity.insert(record.identity.clone(), rank);
+            }
+            lookup.name.entry(record.name.clone()).or_insert(rank);
+            lookup.normalized_name.entry(normalize_equipment_name(&record.name)).or_insert(rank);
+            lookup.normalized_identity.entry(normalize_equipment_name(&record.identity)).or_default().push(rank);
         }
+        lookup
     }
 
-    for converted in &records {
-        if converted.name == needle || converted.name == item_id {
-            return Some((converted, table_cell_for(rule_set, &converted.identity)));
-        }
+    fn record<'a>(&self, corpus: &SourcePackageContent<'a>, rank: usize) -> &'a CorpusEquipmentRecord {
+        equipment_at(corpus, self.order[rank]).expect("the order holds equipment records only")
     }
+}
 
-    for converted in &records {
-        if normalize_equipment_name(&converted.name) == normalized_needle {
-            return Some((converted, table_cell_for(rule_set, &converted.identity)));
-        }
+fn equipment_at<'a>(corpus: &SourcePackageContent<'a>, at: usize) -> Option<&'a CorpusEquipmentRecord> {
+    match (corpus.records[at].kind, corpus.records[at].payload) {
+        (SourceContentKind::Equipment, SourceContentPayload::Equipment(converted)) => Some(converted),
+        _ => None,
     }
+}
 
-    None
+/// The one item a legacy slug's identities name, or none when they name several: `item:shield` is
+/// five shields, and picking one would list a shield nobody holds. `X` and `X (Base)` are one item
+/// (the base it is cut from), and `X` answers.
+fn the_one_identity(mut identities: Vec<&str>) -> Option<&str> {
+    identities.sort_unstable();
+    identities.dedup();
+    let all = identities.clone();
+    identities.retain(|identity| !identity.strip_suffix(" (Base)").is_some_and(|item| all.contains(&item)));
+    match identities[..] {
+        [one] => Some(one),
+        _ => None,
+    }
 }
 
 /// Which ingested book a [`EquipmentCatalogRow`] came from. These codes are
@@ -560,7 +614,10 @@ pub fn equipment_cost_gp_headless_resolve(item_id: &str) -> Option<f64> {
     if let Some(row) = resolve_catalog_row(hand_authored_equipment_rows(), item_id) {
         return row.cost_gp;
     }
-    resolve_catalog_row(equipment_catalog_rows(), item_id).and_then(|row| row.cost_gp)
+    // The legacy slug stage runs last, so it never answers before another book's exact key.
+    resolve_catalog_row(equipment_catalog_rows(), item_id)
+        .or_else(|| legacy_catalog_row(hand_authored_equipment_rows(), item_id))
+        .and_then(|row| row.cost_gp)
 }
 
 /// The five-stage identity match this resolver has always used, over one row
@@ -591,16 +648,176 @@ fn resolve_catalog_row<'a>(
         })
 }
 
+/// A legacy `item:<slug>` minted from a name the CRB record no longer carries: its identity, when
+/// that is one item ([`the_one_identity`]).
+fn legacy_catalog_row<'a>(rows: &'a [EquipmentCatalogRow], item_id: &str) -> Option<&'a EquipmentCatalogRow> {
+    let normalized_needle = normalize_equipment_name(item_id.strip_prefix("item:").unwrap_or(item_id));
+    let crb = || rows.iter().filter(|row| row.book == EQUIPMENT_BOOK_CRB);
+    let key = the_one_identity(crb().filter(|row| normalize_equipment_name(row.key) == normalized_needle).map(|row| row.key).collect())?;
+    crb().find(|row| row.key == key)
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
 
+    fn every_book_equipment() -> SourcePackageContent<'static> {
+        use crate::rules_core::corpus_loader::{load_equipment_corpus, BookCorpusRoot};
+        let dirs: Vec<(String, std::path::PathBuf)> = std::fs::read_dir("data/corpus")
+            .expect("data/corpus")
+            .flatten()
+            .filter(|entry| entry.path().join("_settled/equipment.json").is_file())
+            .map(|entry| (entry.file_name().to_string_lossy().into_owned(), entry.path()))
+            .collect();
+        let roots: Vec<BookCorpusRoot> =
+            dirs.iter().map(|(book, dir)| BookCorpusRoot { book_id: book, dir: dir.as_path() }).collect();
+        load_equipment_corpus(&roots)
+    }
+
+    /// The sheet resolves each held item many times per load, over every book's equipment. One
+    /// resolve must cost far less than copying and sorting that equipment once; measured against
+    /// that copy on the same machine at the same moment, so a loaded host moves both sides.
+    /// Before the lookup, every resolve made that copy (`one resolve 528.811µs, one copy 360.7µs`).
+    #[test]
+    fn resolving_an_item_costs_less_than_copying_the_equipment_list() {
+        let corpus = every_book_equipment();
+        let started = std::time::Instant::now();
+        for _ in 0..5 {
+            assert!(!corpus.records_by_kind(SourceContentKind::Equipment).is_empty());
+        }
+        let copy = started.elapsed() / 5;
+        // The first resolve builds the bundle's lookup, once; the sheet pays it once per process.
+        assert!(equipment_converted_resolve("item:longsword", &corpus).is_some());
+        let started = std::time::Instant::now();
+        for _ in 0..20 {
+            assert!(equipment_converted_resolve("item:longsword", &corpus).is_some());
+        }
+        let resolve = started.elapsed() / 20;
+        assert!(resolve * 4 < copy, "one resolve {resolve:?}, one copy of the equipment list {copy:?}");
+    }
+
+    /// Every record of every book answers to its identity with its newest dated printing; an
+    /// undated book's record only when no dated book prints the identity; ties to the record loaded
+    /// first (population: every settled equipment record of every book).
+    #[test]
+    fn every_identity_resolves_to_its_newest_printing() {
+        use crate::rules_core::sheet_rule::book_source_date;
+        let corpus = every_book_equipment();
+        let mut newest: std::collections::HashMap<&str, (Option<&str>, &CorpusEquipmentRecord)> =
+            std::collections::HashMap::new();
+        for record in &corpus.records {
+            if let SourceContentPayload::Equipment(item) = record.payload {
+                let printed = book_source_date(&record.source_ref.source_path);
+                let held = newest.entry(item.identity.as_str()).or_insert((printed, item));
+                if printed > held.0 {
+                    *held = (printed, item);
+                }
+            }
+        }
+        assert!(newest.len() > 5_000, "every book came in: {}", newest.len());
+        for (identity, (_, expected)) in &newest {
+            let got = equipment_converted_resolve(identity, &corpus).unwrap_or_else(|| panic!("{identity} resolves"));
+            assert!(std::ptr::eq(got, *expected), "{identity}: got {} from another record", got.name);
+        }
+    }
+
+    fn two_books(first: (&'static str, &'static str), second: (&'static str, &'static str)) -> SourcePackageContent<'static> {
+        use crate::rules_core::corpus_loader::{load_equipment_corpus, BookCorpusRoot};
+        let root = |(book_id, dir): (&'static str, &'static str)| BookCorpusRoot { book_id, dir: std::path::Path::new(dir) };
+        load_equipment_corpus(&[root(first), root(second)])
+    }
+
+    fn kit(corpus: &SourcePackageContent<'_>) -> (Option<f64>, Option<f64>) {
+        let record = equipment_converted_resolve("Alchemist's Kit", corpus).expect("the kit resolves");
+        (record.weight_lbs, record.cost_gp)
+    }
+
+    /// Two books print `Alchemist's Kit` (2010-08: 5 lb, 25 gp; 2012-08: 24 lb, 40 gp): the newest
+    /// printing answers, whichever book loads first, as PCGen's book order makes it.
+    #[test]
+    fn an_identity_two_books_print_resolves_to_the_newest_printing() {
+        let apg = ("advanced_players_guide", "data/corpus/advanced_players_guide");
+        let ue = ("ultimate_equipment", "data/corpus/ultimate_equipment");
+        assert_eq!(kit(&two_books(apg, ue)), (Some(24.0), Some(40.0)));
+        assert_eq!(kit(&two_books(ue, apg)), (Some(24.0), Some(40.0)));
+    }
+
+    /// A book with no printing date never replaces a dated printing; between two undated books the
+    /// one loaded first answers, as before printings were ranked.
+    #[test]
+    fn an_undated_book_yields_to_a_dated_printing_and_two_undated_keep_load_order() {
+        let apg = ("advanced_players_guide", "data/corpus/advanced_players_guide");
+        let ue_undated = ("an_undated_book", "data/corpus/ultimate_equipment");
+        assert_eq!(kit(&two_books(ue_undated, apg)), (Some(5.0), Some(25.0)));
+        assert_eq!(kit(&two_books(apg, ue_undated)), (Some(5.0), Some(25.0)));
+        let apg_undated = ("b_undated_book", "data/corpus/advanced_players_guide");
+        assert_eq!(kit(&two_books(apg_undated, ue_undated)), (Some(5.0), Some(25.0)));
+        assert_eq!(kit(&two_books(ue_undated, apg_undated)), (Some(24.0), Some(40.0)));
+    }
 
 
 
 
 
 
+
+
+    /// A record cut from a base carries its own name, in the catalog and in the settled corpus the
+    /// printed sheet reads; the base it was cut from stays its `base_item`.
+    #[test]
+    fn a_potion_and_the_darkwood_buckler_carry_their_own_names() {
+        use crate::rules_core::corpus_loader::{load_equipment_corpus, BookCorpusRoot};
+        let roots = [BookCorpusRoot { book_id: "core_rulebook", dir: std::path::Path::new("data/corpus/core_rulebook") }];
+        let corpus = load_equipment_corpus(&roots);
+        for key in ["Potion of Cure Light Wounds", "Potion of Cure Moderate Wounds", "Darkwood Buckler"] {
+            assert_eq!(equipment_catalog_row_by_key(key).map(|row| row.name), Some(key), "catalog name of {key}");
+            let (record, _) = equipment_id_resolve(key, RuleSetId::Crb, &corpus).unwrap_or_else(|| panic!("{key} resolves"));
+            assert_eq!(record.name, key, "settled name of {key}");
+        }
+        let (buckler, _) = equipment_id_resolve("Darkwood Buckler", RuleSetId::Crb, &corpus).unwrap();
+        assert_eq!(buckler.base_item.as_deref(), Some("Light Wooden Shield (Base)"));
+    }
+
+    /// A legacy `item:<slug>` minted from a record's old name still answers after the record took
+    /// PCGen's name (`Mug (Clay)` now reads `Mug, Clay`): the slug falls back to the identity it
+    /// normalizes from, at the price it resolved to before the rename.
+    #[test]
+    fn a_legacy_item_slug_still_resolves_after_its_record_is_renamed() {
+        use crate::rules_core::corpus_loader::{load_equipment_corpus, BookCorpusRoot};
+        let roots = [BookCorpusRoot { book_id: "core_rulebook", dir: std::path::Path::new("data/corpus/core_rulebook") }];
+        let corpus = load_equipment_corpus(&roots);
+        for (slug, identity, cost) in [
+            ("item:mug", "Mug (Clay)", Some(0.02)),
+            ("item:scroll_case", "Scroll Case", Some(1.0)),
+            ("item:sling_bullet", "Sling Bullet (Base)", Some(0.01)),
+            ("item:studded_leather", "Studded Leather", None),
+        ] {
+            assert_eq!(equipment_cost_gp_headless_resolve(slug), cost, "price of {slug}");
+            let record = equipment_converted_resolve(slug, &corpus).unwrap_or_else(|| panic!("{slug} resolves"));
+            assert_eq!(record.identity, identity, "record of {slug}");
+        }
+    }
+
+    /// A legacy slug that several items normalize from names none of them: the seeds' Absent
+    /// `item:shield` is five shields, and answering one would list a shield nobody holds.
+    #[test]
+    fn a_legacy_item_slug_naming_several_items_answers_nothing() {
+        use crate::rules_core::corpus_loader::{load_equipment_corpus, BookCorpusRoot};
+        let roots = [BookCorpusRoot { book_id: "core_rulebook", dir: std::path::Path::new("data/corpus/core_rulebook") }];
+        let corpus = load_equipment_corpus(&roots);
+        assert_eq!(equipment_converted_resolve("item:shield", &corpus).map(|record| record.identity.as_str()), None);
+        assert_eq!(equipment_cost_gp_headless_resolve("item:shield"), None);
+    }
+
+    /// The legacy stage answers after every book's exact key: a gap row keyed `Saddle (Gorthek)`
+    /// prices as itself, not as the one hand-authored `Saddle (...)` its slug also names.
+    #[test]
+    fn a_legacy_item_slug_never_answers_before_an_exact_key() {
+        for key in ["Saddle (Gorthek)", "Bolts (Bolas/10)"] {
+            let by_key = equipment_catalog_row_by_key(key).unwrap_or_else(|| panic!("{key} is a catalog key"));
+            assert_eq!(equipment_cost_gp_headless_resolve(key), by_key.cost_gp, "{key}");
+        }
+    }
 
     #[test]
     fn equipment_cost_gp_headless_resolve_finds_a_real_item_by_the_legacy_item_prefix() {
@@ -697,7 +914,8 @@ mod tests {
         // has the full story). 3312 - 3 = 3309; 4 + 3 = 7.
         assert_eq!(count(EQUIPMENT_BOOK_CRB), 3309);
         assert_eq!(count(EQUIPMENT_BOOK_APG), 375);
-        assert_eq!(count(EQUIPMENT_BOOK_ACG), 319);
+        // 319 -> 317: the two ACG `.FORGET` directive rows left the gap table (CODEX-136).
+        assert_eq!(count(EQUIPMENT_BOOK_ACG), 317);
         assert_eq!(count(EQUIPMENT_BOOK_B1), 7);
         assert_eq!(count(EQUIPMENT_BOOK_ARG), 215);
         assert_eq!(count(EQUIPMENT_BOOK_PU), 42);
@@ -820,7 +1038,24 @@ mod tests {
         // unchanged (still 6,146, asserted above, still passing) --
         // 6,146 + 1,973 = 8,119, matching `rows.len()` live. Retargeted to
         // the proven total.
-        assert_eq!(rows.len(), 8_119);
+        // + 349 gap rows of the two Player Companion books (adventurers_armory_2 258 +
+        // melee_tactics_toolbox 91, `tests/corpus_catalogs/equipment_gap_tables.rs`): 8,468.
+        // + 311 gap rows of adventurers_armory (same file's `EXPECTED_PER_BOOK`): 8,779.
+        // + 281 gap rows of technology_guide (same file's `EXPECTED_PER_BOOK`): 9,060.
+        // + 140 gap rows of monster_hunters_handbook (same file's `EXPECTED_PER_BOOK`): 9,200.
+        // + 135 gap rows of animal_archive (133 items + 2 modifiers; same file's `EXPECTED_PER_BOOK`): 9,335.
+        // + 15 gap rows of martial_arts_handbook (13 items + 2 modifiers): 9,350.
+        // + 43 gap rows of advanced_class_origins (37 items + 6 modifiers): 9,393.
+        // + 1 gap row of occult_origins (Scarab of the Second Throne): 9,394.
+        // + 13 gap rows of haunted_heroes_handbook: 9,407.
+        // + 8 gap rows of heroes_of_golarion: 9,415.
+        // + 1 gap row of blood_of_the_beast (the Clockwork artisan's-tools modifier): 9,416.
+        // - 2 gap rows of advanced_class_guide (the `.FORGET` directive rows, CODEX-136): 9,414.
+        // + STC-50 batch 1 (J1) gap rows: 9,775.
+        // + STC-50 batch 2 (J2) gap rows: 10,193.
+        // + batch 3 (J3) gap rows: 10,369.
+        // + batch 4 (J4) gap rows: 10,556 (this test's failing run).
+        assert_eq!(rows.len(), 11_603);
 
         // CRB first, then the documented chain order -- the property the
         // "CRB behaviour unchanged" guarantee rests on.
@@ -1015,6 +1250,33 @@ mod tests {
         // `equipment_cost_gp_headless_resolve`'s free-form, CRB-precedence
         // matching resolves to a different real `Rod` row. Both records are
         // real; not this cycle's file grant to fix.
+        //
+        // GREW 20 -> 31: the two newest player companion books' equipment
+        // (`1766d2d0c5`, `adventurers_armory_2`) adds four alchemical
+        // `Bolt (...)` rows, four treasure `Chest (...)` sizes,
+        // `Greatclub (Brutally Weighted)` and two `Scroll (Planar
+        // Adaptation/...)` rows -- the same shape: a variant `KEY:` the
+        // free-form matcher resolves to its base row. A caller holding a
+        // catalog key resolves by that key (the remedy in this test's doc).
+        // GREW 31 -> 42: the ten books added to the book table bring the same shape --
+        // `Arrow (Whistling/20)`, `Bullet (Screaming)`, `Artisan's Tools (Clockwork)`, the cheap and
+        // expensive `Hat`/`Mask`/`Vest` rows, `Ram` and `Figurine of Wondrous Power (Glass Walrus)`:
+        // a variant or same-named `KEY:` the free-form matcher resolves to another real row. Re-derived
+        // from `cargo test -p codex --lib -- --include-ignored the_two_lookups_agree_on_every_catalog_key`.
+        // GREW 42 -> 52: the first book lane batch brings the same shape -- `Bag of Holding (Minor)`,
+        // `Bag of Tricks (Aquamarine)`, `Bottle (Stong Brandy)` (the corpus spelling),
+        // `Figurine of Wondrous Power (Coral Hippocampus)` and the three-grade `Rod (Murky...)` and
+        // `Rod (Steam...)` rows: variant `KEY:`s the free-form matcher resolves to their base row.
+        // GREW 52 -> 55: the second book lane batch brings the same shape -- alchemy_manual's reagent rows
+        // `Gold` and `Silver` (a key another book's material row also answers to) and faction_guide's
+        // `Rod (Utilitarian)` (a variant `KEY:` the free-form matcher resolves to its base row).
+        // GREW 55 -> 63: batches 3 and 4 bring the same shape -- blood_of_shadows' `Rod (Delumination)` and the
+        // three-grade `Rod (Eclipsed...)` and `Rod (Snuffing...)` rows, and demon_hunters_handbook's
+        // `Caltrops (Cold Iron)`: variant `KEY:`s the free-form matcher resolves to their base row.
+        // GREW 63 -> 95: the big join's 93 books bring the same shape -- variant `KEY:`s (`Bolt (Fire)`, the
+        // `Feather Token (...)` and `Rod (...)` families, `Spyglass (Masterwork)`, ...) the free-form matcher resolves to
+        // another real row. Re-derived from this assertion's own `left` (`cargo test --locked -p codex --lib -- --ignored
+        // --exact rules_core::equipment_resolver::tests::the_two_lookups_agree_on_every_catalog_key_but_the_one_pinned_collision`).
         assert_eq!(
             disagreements,
             vec![
@@ -1022,21 +1284,96 @@ mod tests {
                 "Adamantine (Light Armor)",
                 "Adamantine (Medium Armor)",
                 "Adamantine (Weapon)",
+                "Arrow (Whistling/20)",
+                "Artisan's Tools (Clockwork)",
                 "Backpack (Carrier)",
                 "Backpack (Hydration)",
                 "Backpack (Weaponrack)",
+                "Bag of Holding (Minor)",
+                "Bag of Tricks (Aquamarine)",
+                "Bolt (Acid)",
+                "Bolt (Alchemical Fire)",
+                "Bolt (Drow/Poison)",
+                "Bolt (Fire)",
+                "Bolt (Liquid Ice)",
+                "Bolt (Poison)",
+                "Boots (Trackless)",
+                "Bottle (Stong Brandy)",
+                "Bullet (Screaming)",
                 "Bullet (Sling/Alchemical)",
+                "Caltrops (Cold Iron)",
+                "Caltrops (Vicious)",
+                "Chest (Huge Treasure)",
+                "Chest (Large Treasure)",
+                "Chest (Medium Treasure)",
+                "Chest (Small Treasure)",
                 "Feather Token (Catapult)",
+                "Feather Token (Floating Feather)",
+                "Feather Token (Lance)",
                 "Feather Token (Ram)",
+                "Feather Token (Returning Raven)",
                 "Feather Token (Siege Tower)",
+                "Feather Token (Sky Hook)",
+                "Feather Token (Tar and Feathers)",
+                "Figurine of Wondrous Power (Coral Hippocampus)",
+                "Figurine of Wondrous Power (Glass Walrus)",
+                "Figurine of Wondrous Power (Serpentine Eagle)",
+                "Glaive (Ripsaw)",
+                "Gold",
+                "Greatclub (Brutally Weighted)",
+                "Hat (Cheap/Light)",
+                "Hat (Expensive/Heavy)",
+                "Hat (Pirate)",
                 "Incense (10 sticks)",
+                "Javelin (Shrillshaft)",
+                "Mask (Cheap)",
+                "Mask (Expensive)",
                 "Mithral (Heavy Armor)",
                 "Mithral (Item)",
                 "Mithral (Medium Armor)",
+                "Necklace (Copper)",
                 "OBSIDIAN",
+                "Potion (Hero's Brew)",
                 "REACH",
                 "ROPE",
+                "Ram",
+                "Ring (Immolation)",
+                "Rod (Delumination)",
+                "Rod (Eclipsed)",
+                "Rod (Eclipsed/Greater)",
+                "Rod (Eclipsed/Lesser)",
+                "Rod (Fossilizing)",
+                "Rod (Giant Summoning)",
+                "Rod (Giant Summoning/Greater)",
+                "Rod (Giant Summoning/Lesser)",
+                "Rod (Gravitic Force)",
+                "Rod (Hindered Healing)",
+                "Rod (Minor Curses)",
+                "Rod (Murky)",
+                "Rod (Murky/Greater)",
+                "Rod (Murky/Lesser)",
+                "Rod (Perilous Pits)",
+                "Rod (Snuffing)",
+                "Rod (Snuffing/Greater)",
+                "Rod (Snuffing/Lesser)",
+                "Rod (Spellsight)",
+                "Rod (Steam)",
+                "Rod (Steam/Greater)",
+                "Rod (Steam/Lesser)",
                 "Rod (Storm Kindler's)",
+                "Rod (Subtle Menace)",
+                "Rod (Tangling Ectoplasm)",
+                "Rod (Thriceborn)",
+                "Rod (Thriceborn/Greater)",
+                "Rod (Thriceborn/Lesser)",
+                "Rod (Utilitarian)",
+                "Scroll (Planar Adaptation/Arcane)",
+                "Scroll (Planar Adaptation/Divine)",
+                "Silver",
+                "Sling (Double)",
+                "Spyglass (Masterwork)",
+                "Vest (cheap)",
+                "Vest (expensive)",
                 "Wooden",
             ],
             "a cross-book identity collision outside this pinned set means a newly ambiguous id \

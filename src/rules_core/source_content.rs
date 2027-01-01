@@ -584,6 +584,10 @@ pub struct SourcePackageContent<'a, P = SourceContentPayload<'a>> {
     /// Projection-side diagnostics (lossy mappings, malformed
     /// forwards, unsupported tokens).
     pub diagnostics: Vec<SourceContentDiagnostic>,
+    /// The equipment resolver's lookup over `records`, built on its first resolve. [`Self::push`]
+    /// clears it. shortcut: a caller that changes `records` directly after a resolve leaves it
+    /// stale (none does: only `push` adds); make `records` private if one ever needs to.
+    pub(crate) equipment_lookup: std::sync::OnceLock<crate::rules_core::equipment_resolver::EquipmentLookup>,
 }
 
 impl<'a, P> SourcePackageContent<'a, P> {
@@ -596,11 +600,13 @@ impl<'a, P> SourcePackageContent<'a, P> {
             source_ref,
             records: Vec::new(),
             diagnostics: Vec::new(),
+            equipment_lookup: std::sync::OnceLock::new(),
         }
     }
 
     /// Append a record to the bundle.
     pub fn push(&mut self, record: SourceContentRecord<'a, P>) {
+        self.equipment_lookup.take();
         self.records.push(record);
     }
 

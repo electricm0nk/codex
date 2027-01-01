@@ -1,0 +1,32 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "data": {
+    "key": "Focused",
+    "name": "Focused",
+    "description": null,
+    "mod_of": {
+      "kind": "feat",
+      "key": "Focused",
+      "category": "FEAT"
+    },
+    "raw_tokens": [
+      {
+        "key": "TYPE",
+        "value": "Inquisitor"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "modern/rpg_objects/blood_and_relics/bnr2_feat_mod.lst",
+    "sha256": "fa4d77819bf707303aa4684c17a73b4dc5cb650e5cda0df99963c2a44c6aeb23",
+    "line": 31,
+    "record_key": "CATEGORY=FEAT|Focused.MOD"
+  },
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

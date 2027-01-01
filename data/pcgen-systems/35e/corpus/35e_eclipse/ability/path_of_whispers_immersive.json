@@ -1,0 +1,60 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:22:14Z",
+  "data": {
+    "key": "Path of Whispers ~ Immersive",
+    "name": "Path of Whispers / Immersive",
+    "description": "(+6 CP, Requires Compelling). Your arts can convey memories and/or experiences to those exposed. This can be used simply to let people experience tales and myths or as an adjunct to other art to add meaning and depth, but it can also be used to grant those exposed XP equal to the skill check used up to a maximum of once per week and a lifetime limit of 3000 XP for any given target.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Path of Whispers ~ Immersive"
+      },
+      {
+        "key": "SORTKEY",
+        "value": "Mystic Artist_6d"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Paths.MysticArtistOutput.MysticArtistOfWhispers"
+      },
+      {
+        "key": "PREABILITY",
+        "value": "1,CATEGORY=Special Ability,Path of Whispers ~ Compelling"
+      },
+      {
+        "key": "DESC",
+        "value": "(+6 CP, Requires Compelling). Your arts can convey memories and/or experiences to those exposed. This can be used simply to let people experience tales and myths or as an adjunct to other art to add meaning and depth, but it can also be used to grant those exposed XP equal to the skill check used up to a maximum of once per week and a lifetime limit of 3000 XP for any given target."
+      },
+      {
+        "key": "COST",
+        "value": "6"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.89"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/distant_horizons_games/eclipse_d20_classless/eclipse_abilities_paths.lst",
+    "sha256": "3f67f3883b6c75ba41ab60f4619ac522fd536197d3783e68a97c1a082beb50d5",
+    "line": 395,
+    "record_key": "Path of Whispers ~ Immersive"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

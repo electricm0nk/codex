@@ -1,0 +1,68 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-27T01:05:02Z",
+  "data": {
+    "key": "Starting Equipment ~ Cleric",
+    "name": "Starting Equipment ~ Cleric",
+    "raw_tokens": [
+      {
+        "key": "VISIBLE",
+        "value": "NO"
+      },
+      {
+        "key": "TEMPLATE",
+        "value": "CHOOSE:mace|warhammer"
+      },
+      {
+        "key": "TEMPLATE",
+        "value": "CHOOSE:scale mail|leather armor|Chain mail"
+      },
+      {
+        "key": "TEMPLATE",
+        "value": "CHOOSE:light crossbow and 20 bolts|Any simple weapon"
+      },
+      {
+        "key": "TEMPLATE",
+        "value": "CHOOSE:priest's pack|explorer's pack"
+      },
+      {
+        "key": "TEMPLATE",
+        "value": "CHOOSE:TYPE=Holy Symbol"
+      },
+      {
+        "key": "PRETEMPLATE",
+        "value": "1,Cleric"
+      },
+      {
+        "key": "KIT",
+        "value": "1|Starting gold ~ Cleric"
+      },
+      {
+        "key": "KIT",
+        "value": "1|Shield"
+      },
+      {
+        "key": "TYPE",
+        "value": "Starting Equipment"
+      }
+    ],
+    "description": null
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "5e/wizards_of_the_coast/srd5/srd5_templates.lst",
+    "sha256": "a981f43afb3fb53e7736dc88b2ce5314de622dc34c069d928c733c480b89849e",
+    "line": 121,
+    "record_key": "Starting Equipment ~ Cleric"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:simple_filename_kind_ingest"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

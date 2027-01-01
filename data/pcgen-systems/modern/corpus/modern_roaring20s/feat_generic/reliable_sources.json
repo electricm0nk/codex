@@ -1,0 +1,56 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T18:00:59Z",
+  "data": {
+    "key": "Reliable Sources",
+    "name": "Reliable Sources",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "FEAT"
+      },
+      {
+        "key": "TYPE",
+        "value": "ClassAbility"
+      },
+      {
+        "key": "VISIBLE",
+        "value": "NO"
+      },
+      {
+        "key": "SAB",
+        "value": "Reliable Sources (2 hours)|PREVARLT:ReliableSources,5"
+      },
+      {
+        "key": "SAB",
+        "value": "Reliable Sources (1 hour)|PREMULT:2,[PREVARGTEQ:ReliableSources,5],[PREVARLT:ReliableSources,10]"
+      },
+      {
+        "key": "SAB",
+        "value": "Reliable Sources (1 minute)|PREVARGTEQ:ReliableSources,10"
+      },
+      {
+        "key": "DEFINE",
+        "value": "ReliableSources|0"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "modern/rpg_objects/timeline/roaring20s_feats_hidden.lst",
+    "sha256": "9e847582ff0788a15b5f345a26b3adc9654498f0cca216e86d545333f1c01327",
+    "line": 18,
+    "record_key": "Reliable Sources"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

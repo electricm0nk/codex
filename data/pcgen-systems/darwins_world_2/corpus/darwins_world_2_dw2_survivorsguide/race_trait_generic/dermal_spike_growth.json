@@ -1,0 +1,78 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T18:05:33Z",
+  "data": {
+    "key": "Dermal Spike Growth",
+    "name": "Dermal Spike Growth",
+    "description": "You cause a 1d%1 Piercing (crit x2) attack when grappling; also +%2 Natural Armor Bonus",
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "Mutation"
+      },
+      {
+        "key": "TYPE",
+        "value": "MutantAbility.Mutation"
+      },
+      {
+        "key": "VISIBLE",
+        "value": "YES"
+      },
+      {
+        "key": "DEFINE",
+        "value": "spikeAC|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "spikeDmg|0"
+      },
+      {
+        "key": "DESC",
+        "value": "You cause a 1d%1 Piercing (crit x2) attack when grappling; also +%2 Natural Armor Bonus|spikeDmg|spikeAC"
+      },
+      {
+        "key": "STACK",
+        "value": "YES"
+      },
+      {
+        "key": "MULT",
+        "value": "YES"
+      },
+      {
+        "key": "CHOOSE",
+        "value": "NOCHOICE"
+      },
+      {
+        "key": "BONUS",
+        "value": "COMBAT|AC|spikeAC|TYPE=NaturalArmor"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|spikeAC|(2*count(\"ABILITIES\",\"CATEGORY=Mutation\",\"NAME=Dermal Spike Growth\"))"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|spikeDmg|4+spikeAC"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.79"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "darwins_world_2/rpg_objects/darwins_world_2/survivors_guide/dw2sg_abilities_race.lst",
+    "sha256": "77bfc16bf65e67f33b50c7fed8d7613866864d32c4f5049e14313739984b328b",
+    "line": 387,
+    "record_key": "Dermal Spike Growth"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

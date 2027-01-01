@@ -1,0 +1,64 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T19:26:29Z",
+  "data": {
+    "key": "Dyslexic",
+    "name": "Dyslexic",
+    "description": "A character with this Defect transposes letters, numbers, and other written characters and can make mistakes accordingly.",
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Defect.SpecialQaulity.Weakness.General"
+      },
+      {
+        "key": "VISIBLE",
+        "value": "DISPLAY"
+      },
+      {
+        "key": "SAB",
+        "value": "Dyslexic"
+      },
+      {
+        "key": "DESC",
+        "value": "A character with this Defect transposes letters, numbers, and other written characters and can make mistakes accordingly."
+      },
+      {
+        "key": "ABILITY",
+        "value": "Internal|AUTOMATIC|Defect Bonus Feats"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|DefectCount|1"
+      },
+      {
+        "key": "COST",
+        "value": "0"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.64"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/skirmisher_publishing/nuisances/nuisances_feats_defects.lst",
+    "sha256": "9f59fee8efaa4aefb58e822f820366d6f9e9eecf100cdf7b3a4d89387e5c52a8",
+    "line": 23,
+    "record_key": "Dyslexic"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

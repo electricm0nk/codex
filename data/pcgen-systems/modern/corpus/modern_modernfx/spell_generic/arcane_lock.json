@@ -1,0 +1,156 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T18:02:38Z",
+  "data": {
+    "key": "Arcane Lock",
+    "name": "Arcane Lock",
+    "description": "Magically locks a portal or chest.",
+    "raw_tokens": [
+      {
+        "key": "TYPE",
+        "value": "Arcane"
+      },
+      {
+        "key": "CLASSES",
+        "value": "Mage=2"
+      },
+      {
+        "key": "SCHOOL",
+        "value": "Abjuration"
+      },
+      {
+        "key": "COMPS",
+        "value": "V,S,M"
+      },
+      {
+        "key": "CASTTIME",
+        "value": "Attack action"
+      },
+      {
+        "key": "RANGE",
+        "value": "Touch"
+      },
+      {
+        "key": "TARGETAREA",
+        "value": "One door, cabinet, chest, or portal touched, up to (CASTERLEVEL*30) sq. ft. in size"
+      },
+      {
+        "key": "DURATION",
+        "value": "Permanent"
+      },
+      {
+        "key": "SAVEINFO",
+        "value": "None"
+      },
+      {
+        "key": "SPELLRES",
+        "value": "No"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "msrdspells"
+      },
+      {
+        "key": "DESC",
+        "value": "Magically locks a portal or chest."
+      }
+    ],
+    "mods": [
+      {
+        "path": "modern/wizards_of_the_coast/msrd/basics/modern_fx/modernfx_spells.lst",
+        "line": 150,
+        "raw_tokens": [
+          {
+            "key": "DESC",
+            "value": "Magically locks a portal or chest.|!PRERULE:1,DisplayFullSpell"
+          }
+        ]
+      },
+      {
+        "path": "modern/wizards_of_the_coast/msrd/basics/modern_fx/modernfx_spells.lst",
+        "line": 270,
+        "raw_tokens": [
+          {
+            "key": "DESC",
+            "value": "An arcane lock spell cast upon a door, cabinet, chest, or portal magically locks it. The caster can freely pass his or her own lock without affecting it; otherwise, a door or object secured with arcane lock can be opened only by breaking in or by a successful dispel magic or knock spell. Add +10 to the normal DC to break open a door or portal affected by this spell. Note that a knock spell does not remove an arcane lock. It only suppresses it for 10 minutes.Material Component: Purchase DC 15.|PRERULE:1,DisplayFullSpell"
+          }
+        ]
+      }
+    ],
+    "effective_tokens": [
+      {
+        "key": "TYPE",
+        "value": "Arcane"
+      },
+      {
+        "key": "CLASSES",
+        "value": "Mage=2"
+      },
+      {
+        "key": "SCHOOL",
+        "value": "Abjuration"
+      },
+      {
+        "key": "COMPS",
+        "value": "V,S,M"
+      },
+      {
+        "key": "CASTTIME",
+        "value": "Attack action"
+      },
+      {
+        "key": "RANGE",
+        "value": "Touch"
+      },
+      {
+        "key": "TARGETAREA",
+        "value": "One door, cabinet, chest, or portal touched, up to (CASTERLEVEL*30) sq. ft. in size"
+      },
+      {
+        "key": "DURATION",
+        "value": "Permanent"
+      },
+      {
+        "key": "SAVEINFO",
+        "value": "None"
+      },
+      {
+        "key": "SPELLRES",
+        "value": "No"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "msrdspells"
+      },
+      {
+        "key": "DESC",
+        "value": "Magically locks a portal or chest."
+      },
+      {
+        "key": "DESC",
+        "value": "Magically locks a portal or chest.|!PRERULE:1,DisplayFullSpell"
+      },
+      {
+        "key": "DESC",
+        "value": "An arcane lock spell cast upon a door, cabinet, chest, or portal magically locks it. The caster can freely pass his or her own lock without affecting it; otherwise, a door or object secured with arcane lock can be opened only by breaking in or by a successful dispel magic or knock spell. Add +10 to the normal DC to break open a door or portal affected by this spell. Note that a knock spell does not remove an arcane lock. It only suppresses it for 10 minutes.Material Component: Purchase DC 15.|PRERULE:1,DisplayFullSpell"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "modern/wizards_of_the_coast/msrd/basics/modern_fx/modernfx_spells.lst",
+    "sha256": "b81c9a53b4b18c2dfc26114f22ba4126a1bb9c43149af71761895d6b75640573",
+    "line": 18,
+    "record_key": "Arcane Lock"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

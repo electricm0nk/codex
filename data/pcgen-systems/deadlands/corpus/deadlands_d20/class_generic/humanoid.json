@@ -1,0 +1,110 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:47:34Z",
+  "data": {
+    "key": "Humanoid",
+    "name": "Humanoid",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "HD",
+        "value": "8"
+      },
+      {
+        "key": "TYPE",
+        "value": "Monster"
+      },
+      {
+        "key": "MAXLEVEL",
+        "value": "NOLIMIT"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.4"
+      },
+      {
+        "key": "LEVELSPERFEAT",
+        "value": "4"
+      },
+      {
+        "key": "BONUS",
+        "value": "COMBAT|BASEAB|classlevel()*3/4|TYPE=Base.REPLACE"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|BASE.Fortitude,BASE.Will|classlevel()/3"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|BASE.Reflex|classlevel()/2+2"
+      }
+    ],
+    "class_lines": [
+      {
+        "line": 86,
+        "head": "CLASS:Humanoid",
+        "raw_tokens": [
+          {
+            "key": "PRERACETYPE",
+            "value": "Humanoid"
+          }
+        ]
+      },
+      {
+        "line": 88,
+        "head": "CLASS:Humanoid",
+        "raw_tokens": [
+          {
+            "key": "STARTSKILLPTS",
+            "value": "1"
+          },
+          {
+            "key": "MODTOSKILLS",
+            "value": "NO"
+          },
+          {
+            "key": "MONSKILL",
+            "value": "2+INT"
+          },
+          {
+            "key": "MONNONSKILLHD",
+            "value": "1|PRESIZELTEQ:M"
+          },
+          {
+            "key": "MONNONSKILLHD",
+            "value": "2|PRESIZEEQ:L"
+          },
+          {
+            "key": "MONNONSKILLHD",
+            "value": "4|PRESIZEEQ:H"
+          },
+          {
+            "key": "MONNONSKILLHD",
+            "value": "16|PRESIZEEQ:G"
+          },
+          {
+            "key": "MONNONSKILLHD",
+            "value": "32|PRESIZEEQ:C"
+          }
+        ]
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "deadlands/pinnacle_entertainment/deadlands/deadlands_d20/deadlands_mon_classes.lst",
+    "sha256": "23a116baa6dddeb6b73c8cc9b2276b86f752ece3bf0c77fd162151977d91419e",
+    "line": 84,
+    "record_key": "Humanoid"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

@@ -1,0 +1,465 @@
+{
+  "format": "codex.rules_tables/1",
+  "table": "second_darkness_ap14/monster_data/MONSTER_ABILITIES",
+  "licence": {
+    "license": "OGL",
+    "book": "second_darkness_ap14",
+    "screen": "pi_screening::classify_field",
+    "pi_hits": [],
+    "redacted": []
+  },
+  "rows": [
+    {
+      "key": "Akata Immunities",
+      "name": "Akata Immunities",
+      "facet": "SpecialQuality",
+      "delivery": null,
+      "traits": [
+        "Resistance"
+      ],
+      "description": "Immune to cold, disease, fire, poison, suffocation",
+      "description_variables": [],
+      "source_page": "p.80",
+      "owners": [
+        "Akata"
+      ],
+      "source_file": "ap14_abilities_race",
+      "source_line": 6,
+      "codex_generated_name": false,
+      "rename_reason": null,
+      "rename_coordinate": null
+    },
+    {
+      "key": "Akata Deaf",
+      "name": "Akata Deaf",
+      "facet": "SpecialQuality",
+      "delivery": "Extraordinary",
+      "traits": [
+        "Resistance"
+      ],
+      "description": "Akatas cannot hear",
+      "description_variables": [],
+      "source_page": "p.82",
+      "owners": [
+        "Akata"
+      ],
+      "source_file": "ap14_abilities_race",
+      "source_line": 7,
+      "codex_generated_name": false,
+      "rename_reason": null,
+      "rename_coordinate": null
+    },
+    {
+      "key": "Akata No Breath",
+      "name": "Akata No Breath",
+      "facet": "SpecialQuality",
+      "delivery": "Extraordinary",
+      "traits": [
+        "Resistance"
+      ],
+      "description": "Akatas do not breathe, and as such are immune to inhaled toxins",
+      "description_variables": [],
+      "source_page": "p.82",
+      "owners": [
+        "Akata"
+      ],
+      "source_file": "ap14_abilities_race",
+      "source_line": 8,
+      "codex_generated_name": false,
+      "rename_reason": null,
+      "rename_coordinate": null
+    },
+    {
+      "key": "Akata Hibernation",
+      "name": "Akata Hibernation",
+      "facet": "SpecialQuality",
+      "delivery": "Extraordinary",
+      "traits": [
+        "Resistance"
+      ],
+      "description": "Akatas can enter a state of hibernation for an effectively infinite number of years",
+      "description_variables": [],
+      "source_page": "p.82",
+      "owners": [
+        "Akata"
+      ],
+      "source_file": "ap14_abilities_race",
+      "source_line": 9,
+      "codex_generated_name": false,
+      "rename_reason": null,
+      "rename_coordinate": null
+    },
+    {
+      "key": "Void Bite",
+      "name": "Void Bite",
+      "facet": "SpecialAttack",
+      "delivery": "Extraordinary",
+      "traits": [],
+      "description": "Akatas hold hundreds of microscopic larval young within their mouths",
+      "description_variables": [],
+      "source_page": "p.82",
+      "owners": [
+        "Akata"
+      ],
+      "source_file": "ap14_abilities_race",
+      "source_line": 10,
+      "codex_generated_name": false,
+      "rename_reason": null,
+      "rename_coordinate": null
+    },
+    {
+      "key": "Salt Water Vulnerability",
+      "name": "Salt Water Vulnerability",
+      "facet": "SpecialQuality",
+      "delivery": "Extraordinary",
+      "traits": [
+        "Weakness"
+      ],
+      "description": "Due to their bizarre physiology, salt water acts as an extremely strong acid to akatas",
+      "description_variables": [],
+      "source_page": "p.80",
+      "owners": [
+        "Akata"
+      ],
+      "source_file": "ap14_abilities_race",
+      "source_line": 11,
+      "codex_generated_name": false,
+      "rename_reason": null,
+      "rename_coordinate": null
+    },
+    {
+      "key": "Moonflower Hide",
+      "name": "Moonflower Hide",
+      "facet": "SpecialQuality",
+      "delivery": null,
+      "traits": [
+        "RacialTrait"
+      ],
+      "description": null,
+      "description_variables": [],
+      "source_page": "p.82",
+      "owners": [
+        "Moonflower"
+      ],
+      "source_file": "ap14_abilities_race",
+      "source_line": 15,
+      "codex_generated_name": false,
+      "rename_reason": null,
+      "rename_coordinate": null
+    },
+    {
+      "key": "Light Pulse",
+      "name": "Light Pulse",
+      "facet": "SpecialAttack",
+      "delivery": "Supernatural",
+      "traits": [],
+      "description": "As a standard action, a moonflower can release a pulse of bright light from its numerous blossoms every 1d6 rounds up to 3 times a day",
+      "description_variables": [],
+      "source_page": "p.82",
+      "owners": [
+        "Moonflower"
+      ],
+      "source_file": "ap14_abilities_race",
+      "source_line": 16,
+      "codex_generated_name": false,
+      "rename_reason": null,
+      "rename_coordinate": null
+    },
+    {
+      "key": "Pod Prison",
+      "name": "Pod Prison",
+      "facet": "SpecialAttack",
+      "delivery": "Extraordinary",
+      "traits": [],
+      "description": "Once every 1d4 rounds, a moonflower can try to swallow a grabbed opponent of a smaller size than itself by making a successful grapple check",
+      "description_variables": [],
+      "source_page": "p.82",
+      "owners": [
+        "Moonflower"
+      ],
+      "source_file": "ap14_abilities_race",
+      "source_line": 17,
+      "codex_generated_name": false,
+      "rename_reason": null,
+      "rename_coordinate": null
+    },
+    {
+      "key": "Pod Spawn",
+      "name": "Pod Spawn",
+      "facet": "SpecialQuality",
+      "delivery": "Extraordinary",
+      "traits": [],
+      "description": "Should a moonflower's pod prison be allowed to kill and digest a Small or larger creature, 1d4 hours later it transforms into an adult moonflower with full hit points",
+      "description_variables": [],
+      "source_page": "p.82",
+      "owners": [
+        "Moonflower"
+      ],
+      "source_file": "ap14_abilities_race",
+      "source_line": 18,
+      "codex_generated_name": false,
+      "rename_reason": null,
+      "rename_coordinate": null
+    },
+    {
+      "key": "Siren Song",
+      "name": "Siren Song",
+      "facet": "SpecialAttack",
+      "delivery": "Supernatural",
+      "traits": [],
+      "description": "The siren's most infamous weapons are her songs",
+      "description_variables": [],
+      "source_page": "p.84",
+      "owners": [
+        "Siren"
+      ],
+      "source_file": "ap14_abilities_race",
+      "source_line": 22,
+      "codex_generated_name": false,
+      "rename_reason": null,
+      "rename_coordinate": null
+    },
+    {
+      "key": "Siren Immunities",
+      "name": "Siren Immunities",
+      "facet": "SpecialQuality",
+      "delivery": null,
+      "traits": [
+        "Immunity"
+      ],
+      "description": null,
+      "description_variables": [],
+      "source_page": "p.84",
+      "owners": [
+        "Siren"
+      ],
+      "source_file": "ap14_abilities_race",
+      "source_line": 23,
+      "codex_generated_name": false,
+      "rename_reason": null,
+      "rename_coordinate": null
+    },
+    {
+      "key": "Armor of Valor",
+      "name": "Armor of Valor",
+      "facet": "SpecialQuality",
+      "delivery": "Supernatural",
+      "traits": [
+        "ModifyAC"
+      ],
+      "description": "A halo of righteous energy surrounds Thais, granting her a deflection bonus",
+      "description_variables": [],
+      "source_page": "p.86",
+      "owners": [
+        "Thais"
+      ],
+      "source_file": "ap14_abilities_race",
+      "source_line": 27,
+      "codex_generated_name": false,
+      "rename_reason": null,
+      "rename_coordinate": null
+    },
+    {
+      "key": "Aura of Bravery",
+      "name": "Aura of Bravery",
+      "facet": "SpecialQuality",
+      "delivery": "Supernatural",
+      "traits": [
+        "Aura"
+      ],
+      "description": "Thais is surrounded by an aura of courage that inspires her allies",
+      "description_variables": [],
+      "source_page": "p.86",
+      "owners": [
+        "Thais"
+      ],
+      "source_file": "ap14_abilities_race",
+      "source_line": 28,
+      "codex_generated_name": false,
+      "rename_reason": null,
+      "rename_coordinate": null
+    },
+    {
+      "key": "Thais Change Shape",
+      "name": "Thais Change Shape",
+      "facet": "SpecialQuality",
+      "delivery": "Supernatural",
+      "traits": [],
+      "description": "Thais can assume the form of a female elf, half-elf, or human from Medium to Huge size at will",
+      "description_variables": [],
+      "source_page": "p.86",
+      "owners": [
+        "Thais"
+      ],
+      "source_file": "ap14_abilities_race",
+      "source_line": 29,
+      "codex_generated_name": false,
+      "rename_reason": null,
+      "rename_coordinate": null
+    },
+    {
+      "key": "Charmed Life",
+      "name": "Charmed Life",
+      "facet": "SpecialQuality",
+      "delivery": "Extraordinary",
+      "traits": [],
+      "description": "As the personification of luck, up to three times per day, Thais can choose to reroll any die roll that she makes before it results in success or failure",
+      "description_variables": [],
+      "source_page": "p.86",
+      "owners": [
+        "Thais"
+      ],
+      "source_file": "ap14_abilities_race",
+      "source_line": 30,
+      "codex_generated_name": false,
+      "rename_reason": null,
+      "rename_coordinate": null
+    },
+    {
+      "key": "Fortune's Kiss",
+      "name": "Fortune's Kiss",
+      "facet": "SpecialQuality",
+      "delivery": "Supernatural",
+      "traits": [],
+      "description": "Three times per day, as a standard action, Thais can blow a kiss that grants good luck to any one creature within 30 feet",
+      "description_variables": [],
+      "source_page": "p.86",
+      "owners": [
+        "Thais"
+      ],
+      "source_file": "ap14_abilities_race",
+      "source_line": 31,
+      "codex_generated_name": false,
+      "rename_reason": null,
+      "rename_coordinate": null
+    },
+    {
+      "key": "Thais Piercing Gaze",
+      "name": "Thais Piercing Gaze",
+      "facet": "SpecialAttack",
+      "delivery": "Supernatural",
+      "traits": [],
+      "description": "Thais's penetrating gaze burns deep into the hearts and souls of enemies within 30 feet",
+      "description_variables": [],
+      "source_page": "p.86",
+      "owners": [
+        "Thais"
+      ],
+      "source_file": "ap14_abilities_race",
+      "source_line": 32,
+      "codex_generated_name": false,
+      "rename_reason": null,
+      "rename_coordinate": null
+    },
+    {
+      "key": "Thais Tongues",
+      "name": "Thais Tongues",
+      "facet": "SpecialQuality",
+      "delivery": "SpellLike",
+      "traits": [],
+      "description": "Thais can speak with any creature that has a language, as if using a tongues spell",
+      "description_variables": [],
+      "source_page": "p.86",
+      "owners": [
+        "Thais"
+      ],
+      "source_file": "ap14_abilities_race",
+      "source_line": 33,
+      "codex_generated_name": false,
+      "rename_reason": null,
+      "rename_coordinate": null
+    },
+    {
+      "key": "Absorb Force",
+      "name": "Absorb Force",
+      "facet": "SpecialAttack",
+      "delivery": "Supernatural",
+      "traits": [],
+      "description": "As long as it has at least one hand free, a witchwyrd can \"catch\" magic missiles fired at it",
+      "description_variables": [],
+      "source_page": "p.88",
+      "owners": [
+        "Witchwyrd"
+      ],
+      "source_file": "ap14_abilities_race",
+      "source_line": 37,
+      "codex_generated_name": false,
+      "rename_reason": null,
+      "rename_coordinate": null
+    },
+    {
+      "key": "Force Bolt",
+      "name": "Force Bolt",
+      "facet": "SpecialAttack",
+      "delivery": "Supernatural",
+      "traits": [],
+      "description": "A witchwyrd can \"throw\" a magic missile from each free upper hand as a free action",
+      "description_variables": [],
+      "source_page": "p.88",
+      "owners": [
+        "Witchwyrd"
+      ],
+      "source_file": "ap14_abilities_race",
+      "source_line": 38,
+      "codex_generated_name": false,
+      "rename_reason": null,
+      "rename_coordinate": null
+    },
+    {
+      "key": "Witchwyrd Tongues",
+      "name": "Witchwyrd Tongues",
+      "facet": "SpecialQuality",
+      "delivery": "SpellLike",
+      "traits": [],
+      "description": "A witchwyrd can speak with any creature that has a language, as if using a tongues spell",
+      "description_variables": [],
+      "source_page": "p.88",
+      "owners": [
+        "Witchwyrd"
+      ],
+      "source_file": "ap14_abilities_race",
+      "source_line": 39,
+      "codex_generated_name": false,
+      "rename_reason": null,
+      "rename_coordinate": null
+    },
+    {
+      "key": "Void Zombie Blood Drain",
+      "name": "Void Zombie Blood Drain",
+      "facet": "SpecialAttack",
+      "delivery": "Extraordinary",
+      "traits": [],
+      "description": "If a void zombie hits a living creature with its tongue attack, it drains blood from the creature, inflicting 2 points of Strength damage before the tongue detaches",
+      "description_variables": [],
+      "source_page": "p.81",
+      "owners": [
+        "Zombie (Void)"
+      ],
+      "source_file": "ap14_abilities_race",
+      "source_line": 43,
+      "codex_generated_name": false,
+      "rename_reason": null,
+      "rename_coordinate": null
+    },
+    {
+      "key": "Void Zombie Vulnerable to Critical Hits",
+      "name": "Void Zombie Vulnerable to Critical Hits",
+      "facet": "SpecialQuality",
+      "delivery": null,
+      "traits": [
+        "Weakness"
+      ],
+      "description": "a void zombie does not enjoy the typical undead immunity to critical hits and sneak attacks",
+      "description_variables": [],
+      "source_page": "p.81",
+      "owners": [
+        "Zombie (Void)"
+      ],
+      "source_file": "ap14_abilities_race",
+      "source_line": 44,
+      "codex_generated_name": false,
+      "rename_reason": null,
+      "rename_coordinate": null
+    }
+  ]
+}

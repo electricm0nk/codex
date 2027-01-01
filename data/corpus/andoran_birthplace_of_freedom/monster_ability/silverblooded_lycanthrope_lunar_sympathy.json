@@ -1,0 +1,33 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T06:52:51Z",
+  "data": {
+    "codex_generated_name": false,
+    "corpus_key": "Silverblooded Lycanthrope ~ Lunar Sympathy",
+    "delivery": "Supernatural",
+    "description": "A silverblood lycanthrope is filled with enthusiastic vigor when the light of the moon is strongest. When the moon is at least half full, a silverblood lycanthrope gains the benefit of bless whenever it is outdoors at night. On nights of the full moon, a silverblood lycanthrope gains the effect of heroism rather than bless, and retains the benefit indoors. When the moon is less than half full, a silverblood lycanthrope becomes fatigued during the night. On nights of the new moon, a silverblood lycanthrope becomes fatigued during the day and each night becomes exhausted and takes 1d4 points of Constitution damage. A successful DC 20 Fortitude save reduces the Constitution damage by half.",
+    "description_variables": [],
+    "facet": "SpecialQuality",
+    "key": "pi_birthplace_of_freedom:monster_ability:silverblooded_lycanthrope_lunar_sympathy",
+    "name": "Lunar Sympathy",
+    "owners": [],
+    "rename": null,
+    "source_page": null,
+    "traits": []
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/campaign_setting/andoran_birthplace_of_freedom/abof_abilities_race.lst",
+    "sha256": "84147d0e4807b2c5acf94ebcce76ce60164ba04c9aafa693ef90bec450257101",
+    "line": 58,
+    "record_key": "Silverblooded Lycanthrope ~ Lunar Sympathy"
+  },
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ]
+}

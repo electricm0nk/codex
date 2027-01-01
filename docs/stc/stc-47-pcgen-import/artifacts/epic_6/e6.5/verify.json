@@ -1,0 +1,75 @@
+{
+ "card": "E6.5",
+ "sha": "fad2c8d76ca6c38849da61897499b21ac9088f7d",
+ "rows": [
+  {
+   "stage": "red",
+   "command": "scripts/run_tests.sh -- bash -c 'cd apps/desktop/src-tauri && cargo test --locked --bin codex-desktop -- starfinder_skill_ranks_above_the_level_are_refused_and_nothing_is_saved a_battleflower_archetype_is_taken_with_dancer_ranks_given_at_creation'",
+   "sha": "4ec0005bf5 (rebuilt as 78f314e01f, same code)",
+   "exit": 101,
+   "line": "test result: FAILED. 0 passed; 2 failed; 0 ignored; 0 measured; 1566 filtered out; finished in 0.24s",
+   "host": "guest test-01",
+   "log": "/home/ubuntu/cargo-target/stc47-handoff/B1/e6.5/logs/red-unit.log",
+   "result": "/home/ubuntu/.local/state/codex-run-tests/results/20261207T125439Z-4037016.json"
+  },
+  {
+   "stage": "green-targeted",
+   "command": "same as red",
+   "sha": "2cfc88c9e3 (rebuilt as c731276d9e, same code)",
+   "exit": 0,
+   "line": "test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 1566 filtered out; finished in 0.72s",
+   "host": "guest test-02",
+   "log": "/home/ubuntu/cargo-target/stc47-handoff/B1/e6.5/logs/green-unit.log",
+   "result": "/home/ubuntu/.local/state/codex-run-tests/results/20261207T131108Z-4109446.json"
+  },
+  {
+   "stage": "verify",
+   "command": "scripts/run_tests.sh -- bash -c 'cd apps/desktop/src-tauri && cargo test --locked --no-fail-fast'",
+   "sha": "fad2c8d76c",
+   "exit": 0,
+   "line": "test result: ok. 1338 passed; 0 failed; 230 ignored; 0 measured; 0 filtered out; finished in 362.67s (unittests src/main.rs); 1581 passed over every suite, 0 'test result: FAILED' lines",
+   "host": "local: test-01 held, test-02 held",
+   "log": "/home/ubuntu/cargo-target/stc47-handoff/B1/e6.5/logs/desktop-suite.log",
+   "result": "/home/ubuntu/.local/state/codex-run-tests/results/20261207T140404Z-352546.json"
+  },
+  {
+   "stage": "verify",
+   "command": "scripts/run_tests.sh -- bash -c 'cd apps/desktop/src-tauri && cargo test --locked --bin codex-desktop choice_census -- --include-ignored --nocapture'",
+   "sha": "fad2c8d76c",
+   "exit": 0,
+   "line": "test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 1566 filtered out; finished in 1969.70s",
+   "host": "local: test-01 held, test-02 held",
+   "log": "/home/ubuntu/cargo-target/stc47-handoff/B1/e6.5/logs/census.log",
+   "result": "/home/ubuntu/.local/state/codex-run-tests/results/20261207T140435Z-356068.json"
+  },
+  {
+   "stage": "verify",
+   "command": "scripts/run_tests.sh -- bash -c 'cd apps/desktop && npm ci && npm run typecheck && npm test'",
+   "sha": "2cfc88c9e3 (no frontend file changed after it: git diff --name-only 2cfc88c9e3 fad2c8d76c -- apps/desktop/src prints nothing)",
+   "exit": 0,
+   "line": "231/231 test files passed.",
+   "host": "local: test-01 held, test-02 held",
+   "log": "/home/ubuntu/cargo-target/stc47-handoff/B1/e6.5/logs/frontend.log",
+   "result": "/home/ubuntu/.local/state/codex-run-tests/results/20261207T132102Z-17786.json"
+  },
+  {
+   "stage": "verify",
+   "command": "cd apps/desktop && RUN_DESKTOP_AGENT=stc47-e6.5-B1 RUN_DESKTOP_WINDOW_TIMEOUT=600 node scripts/ui-smoke/run.mjs --only sf-skill-ranks-creation,sf-skill-ranks-sheet",
+   "sha": "fad2c8d76c",
+   "exit": 0,
+   "line": "2/2 green, 0 red, 0 blocked, 0 manual, 0 not-run (M = 2 rows)",
+   "host": "local: needs Xvfb and the app",
+   "log": "/home/ubuntu/cargo-target/stc47-handoff/B1/e6.5/logs/smoke.log",
+   "evidence": "/home/ubuntu/cargo-target/stc47-handoff/B1/e6.5/smoke/results.json"
+  },
+  {
+   "stage": "verify",
+   "command": "cd apps/desktop/src-tauri && cargo clippy --locked --tests",
+   "sha": "fad2c8d76c",
+   "exit": 0,
+   "line": "Finished `dev` profile [unoptimized] target(s) in 1m 10s (0 warnings, 0 errors)",
+   "host": "local: clippy",
+   "log": "/home/ubuntu/cargo-target/stc47-handoff/B1/e6.5/logs/clippy.log"
+  }
+ ]
+}

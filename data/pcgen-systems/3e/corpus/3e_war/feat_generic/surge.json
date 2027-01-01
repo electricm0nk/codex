@@ -1,0 +1,48 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:51:00Z",
+  "data": {
+    "key": "Surge",
+    "name": "Surge",
+    "description": "At any point in combat, you may add up to a +5 bonus to your current initiative value.",
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "FEAT"
+      },
+      {
+        "key": "TYPE",
+        "value": "General"
+      },
+      {
+        "key": "PREABILITY",
+        "value": "1,CATEGORY=FEAT,Improved Initiative"
+      },
+      {
+        "key": "DESC",
+        "value": "At any point in combat, you may add up to a +5 bonus to your current initiative value."
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.47"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/alderac_entertainment_group/war/warfeats.lst",
+    "sha256": "880a4e210ff1bdd6bfa027f09a41614dcbaf9174046bf01eadf4fa13f39eadb5",
+    "line": 20,
+    "record_key": "Surge"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

@@ -1,0 +1,68 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-15T11:51:14Z",
+  "data": {
+    "key": "Black Blood Bloodrager Bloodline ~ Abnormal Reach",
+    "name": "Abnormal Reach",
+    "class": "Bloodrager",
+    "description": "The black blood pumping within you twists and elongates your limbs. Your reach increases by 5 feet.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Black Blood Bloodrager Bloodline ~ Abnormal Reach"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Class Feature.Bloodrager Class Feature.Black Blood Bloodrager Bloodline ~ Power LVL 04.Bloodrager Bloodline Power.SpecialQuality.Supernatural"
+      },
+      {
+        "key": "PREABILITY",
+        "value": "1,CATEGORY=Special Ability,Bloodrager Bloodline ~ BlackBlood"
+      },
+      {
+        "key": "PREVARGTEQ",
+        "value": "Bloodrager_BlackBlood_BloodlineProgressionLVL,4"
+      },
+      {
+        "key": "DEFINE",
+        "value": "Bloodrager_BlackBlood_BloodlinePower4LVL|0"
+      },
+      {
+        "key": "DESC",
+        "value": "The black blood pumping within you twists and elongates your limbs. Your reach increases by 5 feet."
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.9"
+      },
+      {
+        "key": "BONUS",
+        "value": "COMBAT|REACH|5"
+      },
+      {
+        "key": "ASPECT",
+        "value": "ChildAbility|BlackBloodBloodragerBloodlinePowers"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/advanced_class_origins/aco_abilities_class.lst",
+    "sha256": "774655ff930b470196459b838950bf0e7ec0a32ba615056e9608d2a13abd3f5a",
+    "line": 48,
+    "record_key": "Black Blood Bloodrager Bloodline ~ Abnormal Reach"
+  },
+  "wiring_class": "computed",
+  "wiring_class_signals": [
+    "computed:pre_guard"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

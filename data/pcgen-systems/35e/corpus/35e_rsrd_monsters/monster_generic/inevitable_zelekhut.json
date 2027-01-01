@@ -1,0 +1,160 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:30:12Z",
+  "data": {
+    "key": "Inevitable (Zelekhut)",
+    "name": "Inevitable (Zelekhut)",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "OUTPUTNAME",
+        "value": "[NAME]"
+      },
+      {
+        "key": "STARTFEATS",
+        "value": "1"
+      },
+      {
+        "key": "SIZE",
+        "value": "L"
+      },
+      {
+        "key": "MOVE",
+        "value": "Walk,50"
+      },
+      {
+        "key": "FACE",
+        "value": "10"
+      },
+      {
+        "key": "REACH",
+        "value": "10"
+      },
+      {
+        "key": "BONUS",
+        "value": "COMBAT|AC|10|TYPE=NaturalArmor"
+      },
+      {
+        "key": "BONUS",
+        "value": "SKILL|Search,Sense Motive|4|TYPE=Racial"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|STR|10"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|WIS|6"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|CHA|4"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|DarkvisionRange|60|TYPE=Base"
+      },
+      {
+        "key": "MONCSKILL",
+        "value": "Diplomacy|Listen|Search|Sense Motive|Spot|Survival"
+      },
+      {
+        "key": "AUTO",
+        "value": "ARMORPROF|ARMORTYPE=Heavy"
+      },
+      {
+        "key": "AUTO",
+        "value": "LANG|Abyssal|Celestial|Infernal"
+      },
+      {
+        "key": "AUTO",
+        "value": "WEAPONPROF|Chain (Spiked)"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Internal|AUTOMATIC|Race Traits ~ Inevitable (Zelekhut)"
+      },
+      {
+        "key": "LEGS",
+        "value": "2"
+      },
+      {
+        "key": "NATURALATTACKS",
+        "value": "Spiked Chains,Weapon.Natural.Melee.Finesseable.Bludgeoning.Piercing.Electricity,*2,2d6"
+      },
+      {
+        "key": "SR",
+        "value": "20"
+      },
+      {
+        "key": "DR",
+        "value": "10/Chaotic"
+      },
+      {
+        "key": "MONSTERCLASS",
+        "value": "Construct:8"
+      },
+      {
+        "key": "RACETYPE",
+        "value": "Construct"
+      },
+      {
+        "key": "RACESUBTYPE",
+        "value": "Extraplanar|Lawful"
+      },
+      {
+        "key": "TYPE",
+        "value": "Construct"
+      },
+      {
+        "key": "HITDICEADVANCEMENT",
+        "value": "16,24"
+      },
+      {
+        "key": "LEVELADJUSTMENT",
+        "value": "7"
+      },
+      {
+        "key": "CR",
+        "value": "9"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "MonstersH-I"
+      },
+      {
+        "key": "SPELLS",
+        "value": "Innate|TIMES=ATWILL|CASTERLEVEL=8|Clairaudience/Clairvoyance,13+CHA|Dimensional Anchor,14+CHA|Dispel Magic,13+CHA|Fear,14+CHA|Hold Person,13+CHA|Locate Creature,14+CHA|True Seeing,15+CHA"
+      },
+      {
+        "key": "SPELLS",
+        "value": "Innate|TIMES=3|CASTERLEVEL=8|Hold Monster,15+CHA|Mark of Justice,15+CHA"
+      },
+      {
+        "key": "SPELLS",
+        "value": "Innate|TIMES=1|CASTERLEVEL=8|Geas (Lesser),14+CHA"
+      },
+      {
+        "key": "KIT",
+        "value": "1|LN"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/wizards_of_the_coast/rsrd/monsters/rsrd_races.lst",
+    "sha256": "44bf16650025d90f31d7d606f40d4d855757e33b37e42ee5131ff00302fd1699",
+    "line": 257,
+    "record_key": "Inevitable (Zelekhut)"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

@@ -1,0 +1,36 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "data": {
+    "key": "Orc",
+    "name": "Orc",
+    "description": null,
+    "mod_of": {
+      "kind": "race",
+      "key": "Orc",
+      "category": null
+    },
+    "raw_tokens": [
+      {
+        "key": "FAVCLASS",
+        "value": "Fighter"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.30"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/fantasy_flight_games/dragonstar/starfarers_handbook/starfarershb_races.lst",
+    "sha256": "8fee75693e58a6c677744b8baea192cdf1a4983d781594a28a99ad570f5f2172",
+    "line": 20,
+    "record_key": "Orc.MOD"
+  },
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

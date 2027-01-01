@@ -1,0 +1,60 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:52:38Z",
+  "data": {
+    "key": "Enchanted Baton (Fireball)",
+    "name": "Enchanted Baton (Fireball)",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "OUTPUTNAME",
+        "value": "Enchanted [NAME] Baton"
+      },
+      {
+        "key": "TYPE",
+        "value": "Magic.Wand"
+      },
+      {
+        "key": "COST",
+        "value": "525"
+      },
+      {
+        "key": "WT",
+        "value": "1"
+      },
+      {
+        "key": "BASEITEM",
+        "value": "Wand"
+      },
+      {
+        "key": "EQMOD",
+        "value": "SPL_CHRG|SPELLNAME[Fireball]SPELLLEVEL[3]CASTERLEVEL[7]CHARGES[1]"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.36"
+      },
+      {
+        "key": "SPROP",
+        "value": "See text"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/fantasy_community_council/netbook/magical_treasures/magical_treasures_equip_rodstaffswands.lst",
+    "sha256": "50c19f86e1395c2f419ed31d1e187c3140039cfe433f7660dffa32d862d26a55",
+    "line": 28,
+    "record_key": "Enchanted Baton (Fireball)"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

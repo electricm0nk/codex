@@ -1,0 +1,32 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-15T10:00:48Z",
+  "data": {
+    "key": "Dragonfly Flight",
+    "category": "Combat",
+    "name": "Dragonfly Flight",
+    "description": "You can fly short distances through the air. While using Dragonfly Style, you can attempt an Acrobatics check to high jump as a move action, and then immediately Glide as the spell for 1 round. If you have not used your standard action after using Dragonfly Flight to make a high jump and start gliding, you can charge while gliding. This charge follows the rules for charging when you are only able to take a standard action.",
+    "prerequisites": [
+      "PREABILITY:3,CATEGORY=FEAT,Dragonfly Wings,Dragonfly Style,Improved Unarmed Strike",
+      "PRETEXT:Dex 15, Wis 15",
+      "PREVARGTEQ:PreStatScore_DEX,15",
+      "PREVARGTEQ:PreStatScore_WIS,15",
+      "PRESKILL:2,Acrobatics=10,Climb=10"
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/martial_arts_handbook/mah_feats.lst",
+    "sha256": "327d88e8a1264556afc8f72d08d8a4ee8b243c1897b46752abc9d77ca765f51d",
+    "line": 21,
+    "record_key": "Dragonfly Flight"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

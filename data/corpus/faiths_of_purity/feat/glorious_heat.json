@@ -1,0 +1,29 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T03:04:07Z",
+  "data": {
+    "key": "Glorious Heat",
+    "category": "General",
+    "name": "Glorious Heat",
+    "description": "When you cast divine fire spells, their heat empowers nearby allies.",
+    "prerequisites": [
+      "PREMULT:1,[PRECLASS:1,SPELLCASTER=5],[PREVARGTEQ:CasterLevel_Highest,5]",
+      "PRESPELLCAST:TYPE=Divine"
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/faiths_of_purity/fop_feats.lst",
+    "sha256": "453eb61cc286fb5e7288cac3f8305d02fde3d200c65e6bcf69447a3d0cfaae18",
+    "line": 17,
+    "record_key": "Glorious Heat"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

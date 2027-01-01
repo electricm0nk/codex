@@ -1,0 +1,29 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T03:04:07Z",
+  "data": {
+    "key": "Stunning Fist Adept",
+    "category": "Combat",
+    "name": "Stunning Fist Adept",
+    "description": "Your Stunning Fist strikes become even deadlier. Add +1 to the saving throw DC against your Stunning Fist attacks. This bonus does not stack with feats that grant you bonuses to the DC for saving throws against your Stunning Fist attacks, such as Mantis Style.",
+    "prerequisites": [
+      "PREABILITY:1,CATEGORY=FEAT,Stunning Fist",
+      "PRETOTALAB:3"
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/dragon_empires_primer/dep_feats.lst",
+    "sha256": "2ca3704a63d2a5912499b6ed059129a44941c78bebb8c2c0aeaaf76491251e1a",
+    "line": 18,
+    "record_key": "Stunning Fist Adept"
+  },
+  "wiring_class": "computed",
+  "wiring_class_signals": [
+    "computed:pre_guard"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

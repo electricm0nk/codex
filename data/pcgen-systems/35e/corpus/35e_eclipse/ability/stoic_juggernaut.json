@@ -1,0 +1,60 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:22:14Z",
+  "data": {
+    "key": "Stoic ~ Juggernaut",
+    "name": "Stoic / Juggernaut",
+    "description": "(+6 CP) requires Ferocity and allows characters to remain active for three rounds after dying. Although no amount of healing can help them, only resurrection magic, characters with this feat who die may remain active and continue to fight, cast spells, or take any normal action. The GM may or may not allow characters disintegrated or otherwise destroyed to remain active - this depends on the world and whether or not the thought amuses him or her.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Stoic ~ Juggernaut"
+      },
+      {
+        "key": "SORTKEY",
+        "value": "Stoic_1d / Juggernaut"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "General.EclipseAbilityOutput.Abilities.Corruptable"
+      },
+      {
+        "key": "PREABILITY",
+        "value": "1,CATEGORY=Special Ability,Stoic"
+      },
+      {
+        "key": "DESC",
+        "value": "(+6 CP) requires Ferocity and allows characters to remain active for three rounds after dying. Although no amount of healing can help them, only resurrection magic, characters with this feat who die may remain active and continue to fight, cast spells, or take any normal action. The GM may or may not allow characters disintegrated or otherwise destroyed to remain active - this depends on the world and whether or not the thought amuses him or her."
+      },
+      {
+        "key": "COST",
+        "value": "6"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.45"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/distant_horizons_games/eclipse_d20_classless/eclipse_abilities.lst",
+    "sha256": "21e88645f8d6f1ba5d17efb01ba03ddfb8704cd56abbc8052133373690a6652c",
+    "line": 804,
+    "record_key": "Stoic ~ Juggernaut"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

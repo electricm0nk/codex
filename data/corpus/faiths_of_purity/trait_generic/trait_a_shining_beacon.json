@@ -1,0 +1,56 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T01:08:42Z",
+  "data": {
+    "key": "Trait ~ A Shining Beacon",
+    "name": "A Shining Beacon",
+    "description": "You carry a burning hatred in your heart for all things demonic, and have studied their weaknesses carefully. You deal additional damage  equal to your weapon's critical hit modifier when you score a successful critical hit with a weapon on a demon. This damage is added only after the damage is totaled, and is not multiplied by the critical hit multiple.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Trait ~ A Shining Beacon"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Trait.ReligionTrait"
+      },
+      {
+        "key": "PREDEITY",
+        "value": "[redacted PI]"
+      },
+      {
+        "key": "PREMULT",
+        "value": "1,[PREABILITY:1,CATEGORY=Special Ability,Trait ~ A Shining Beacon],[PREVAREQ:BypassTraitRestriction,1],[!PREABILITY:1,CATEGORY=Special Ability,TYPE.ReligionTrait]"
+      },
+      {
+        "key": "DESC",
+        "value": "You carry a burning hatred in your heart for all things demonic, and have studied their weaknesses carefully. You deal additional damage  equal to your weapon's critical hit modifier when you score a successful critical hit with a weapon on a demon. This damage is added only after the damage is totaled, and is not multiplied by the critical hit multiple."
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.11"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/faiths_of_purity/fop_abilities.lst",
+    "sha256": "296ad1cb242fbbbc4c7e47176a3fdfdac717751609cce6d0c7dfff59debc4c96",
+    "line": 21,
+    "record_key": "Trait ~ A Shining Beacon"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "PI-REDACTED",
+  "pi_field": "raw_tokens",
+  "pi_marker": "redacted",
+  "codex_generated_name": false,
+  "rename": null
+}

@@ -1,0 +1,29 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T03:04:07Z",
+  "data": {
+    "key": "Conservatory-Trained",
+    "category": "General",
+    "name": "Conservatory-Trained",
+    "description": "[redacted PI]",
+    "prerequisites": [
+      "PRESKILL:1,Sense Motive=1"
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/heroes_of_the_high_court/hothc_feats.lst",
+    "sha256": "8ad4ab0d1554e07986a342bed5e483b93a7f14dde3a6c9d95193b88b83bfd469",
+    "line": 7,
+    "record_key": "Conservatory-Trained"
+  },
+  "wiring_class": "ambiguous",
+  "wiring_class_signals": [
+    "ambiguous:prose_ability_scaling",
+    "display:no_magnitude_token"
+  ],
+  "license": "PI-REDACTED",
+  "pi_field": "description",
+  "pi_marker": "redacted"
+}

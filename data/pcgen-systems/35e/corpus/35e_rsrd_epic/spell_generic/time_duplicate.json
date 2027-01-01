@@ -1,0 +1,80 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:43:29Z",
+  "data": {
+    "key": "Time Duplicate",
+    "name": "Time Duplicate",
+    "description": "See text. Spellcraft DC 71.",
+    "raw_tokens": [
+      {
+        "key": "TYPE",
+        "value": "Arcane.Divine.Epic"
+      },
+      {
+        "key": "CLASSES",
+        "value": "Epic Spells (Arcane/CHA),Epic Spells (Arcane/INT),Epic Spells (Arcane/WIS),Epic Spells (Divine/CHA),Epic Spells (Divine/INT),Epic Spells (Divine/WIS)=10"
+      },
+      {
+        "key": "SCHOOL",
+        "value": "Conjuration"
+      },
+      {
+        "key": "DESCRIPTOR",
+        "value": "Teleportation"
+      },
+      {
+        "key": "COMPS",
+        "value": "V, S"
+      },
+      {
+        "key": "CASTTIME",
+        "value": "1 free action"
+      },
+      {
+        "key": "TARGETAREA",
+        "value": "You"
+      },
+      {
+        "key": "DURATION",
+        "value": "1 round (see text)"
+      },
+      {
+        "key": "SAVEINFO",
+        "value": "None (harmless)"
+      },
+      {
+        "key": "SPELLRES",
+        "value": "None (harmless)"
+      },
+      {
+        "key": "PREABILITY",
+        "value": "1,CATEGORY=FEAT,Epic Spellcasting"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "EpicSpells"
+      },
+      {
+        "key": "DESC",
+        "value": "See text. Spellcraft DC 71."
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/wizards_of_the_coast/rsrd/epic/rsrd_spells_epic.lst",
+    "sha256": "e2cb3ffc0e4dab359b80334323d8ee0b2b82684c3900a4f495e375bd0d298e5f",
+    "line": 100,
+    "record_key": "Time Duplicate"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

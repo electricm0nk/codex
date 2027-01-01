@@ -1,0 +1,222 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T18:13:41Z",
+  "data": {
+    "key": "Fighter",
+    "name": "Fighter",
+    "description": "The world is filled with those who choose to face problems with a sharp edge. The fighter is the guardian of the group, and the one who cuts a path through the enemy.",
+    "raw_tokens": [
+      {
+        "key": "HD",
+        "value": "10"
+      },
+      {
+        "key": "TYPE",
+        "value": "Base.PC"
+      },
+      {
+        "key": "MAXLEVEL",
+        "value": "8"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p."
+      },
+      {
+        "key": "DEFINE",
+        "value": "FighterLVL|0"
+      },
+      {
+        "key": "BONUS",
+        "value": "COMBAT|BASEAB|classlevel(\"APPLIEDAS=NONEPIC\")|TYPE=Base.REPLACE|PREVAREQ:UseAlternateBABProgression,0"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|BASE.Fortitude|classlevel(\"APPLIEDAS=NONEPIC\")/2+2|PREVAREQ:UseAlternateSaveProgression,0"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|BASE.Reflex|classlevel(\"APPLIEDAS=NONEPIC\")/3|PREVAREQ:UseAlternateSaveProgression,0"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|BASE.Will|classlevel(\"APPLIEDAS=NONEPIC\")/3|PREVAREQ:UseAlternateSaveProgression,0"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|FighterLVL|CL"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|ClassBABFull|classlevel(\"APPLIEDAS=NONEPIC\")|PREVAREQ:UseFractionalBAB,1"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|ClassSaveGood_Fortitude|classlevel()|PREVAREQ:UseFractionalSave,1"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|ClassSavePoor_Reflex|classlevel()|PREVAREQ:UseFractionalSave,1"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|ClassSavePoor_Will|classlevel()|PREVAREQ:UseFractionalSave,1"
+      },
+      {
+        "key": "DESC",
+        "value": "The world is filled with those who choose to face problems with a sharp edge. The fighter is the guardian of the group, and the one who cuts a path through the enemy."
+      },
+      {
+        "key": "FACT",
+        "value": "Abb|Ftr"
+      },
+      {
+        "key": "FACT",
+        "value": "ClassType|Warrior"
+      }
+    ],
+    "class_lines": [
+      {
+        "line": 8,
+        "head": "CLASS:Fighter",
+        "raw_tokens": [
+          {
+            "key": "PREPCLEVEL",
+            "value": "MAX=8"
+          }
+        ]
+      },
+      {
+        "line": 10,
+        "head": "CLASS:Fighter",
+        "raw_tokens": [
+          {
+            "key": "STARTSKILLPTS",
+            "value": "1"
+          },
+          {
+            "key": "CSKILL",
+            "value": "TYPE=Class"
+          }
+        ]
+      },
+      {
+        "line": 11,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Fighter Class Feature|AUTOMATIC|Fighter"
+          }
+        ]
+      },
+      {
+        "line": 13,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "VAR|Pool_Talent|1"
+          }
+        ]
+      },
+      {
+        "line": 14,
+        "head": "2",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "VAR|Pool_Talent|1"
+          }
+        ]
+      },
+      {
+        "line": 15,
+        "head": "4",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "VAR|Pool_Talent|1"
+          }
+        ]
+      },
+      {
+        "line": 16,
+        "head": "6",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "VAR|Pool_Talent|1"
+          }
+        ]
+      },
+      {
+        "line": 17,
+        "head": "8",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "VAR|Pool_Talent|1"
+          }
+        ]
+      },
+      {
+        "line": 19,
+        "head": "5",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "COMBAT|AC|1"
+          }
+        ]
+      },
+      {
+        "line": 21,
+        "head": "2",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "HP|CURRENTMAX|2"
+          }
+        ]
+      },
+      {
+        "line": 22,
+        "head": "7",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "HP|CURRENTMAX|5"
+          }
+        ]
+      },
+      {
+        "line": 24,
+        "head": "8",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "VAR|Pool_Ability_Point|1"
+          }
+        ]
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "sagaborn_rpg/lone_wanderer_entertainment/campaign/srs_classes.lst",
+    "sha256": "b7962d51cdf8a45317650dd8f8cba55b847a35cbc87a489373f01ea6627413a0",
+    "line": 6,
+    "record_key": "Fighter"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

@@ -1,0 +1,29 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T03:04:07Z",
+  "data": {
+    "key": "Diversion Shot",
+    "category": "Combat,Teamwork",
+    "name": "Diversion Shot",
+    "description": "You can use your shots to distract opponents. When you hit a target using Target of Opportunity, the ally who triggered your ranged attack can attempt a Stealth check to hide from your target as an immediate action, even if your target is aware of your ally's presence. Your ally must also have this feat to benefit from this effect. This Stealth check applies only to the target you hit, and the stealth ends if the ally takes any action other than to move into cover or concealment.",
+    "prerequisites": [
+      "PREABILITY:2,CATEGORY=FEAT,Stealthy,Target of Opportunity",
+      "PRETEXT:Stealthy, Target of Opportunity."
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/heroes_of_the_wild/hotw_feats.lst",
+    "sha256": "79bbe813d42825c80cefb2f7ad5df444a0a5d89a01b08ad8982d7547e7aa95bd",
+    "line": 15,
+    "record_key": "Diversion Shot"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

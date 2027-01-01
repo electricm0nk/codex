@@ -1,0 +1,46 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:42:35Z",
+  "data": {
+    "key": "Ghost Template ~ Draining Touch",
+    "name": "Draining Touch",
+    "description": "A ghost that hits a living target with its incorporeal touch attack drains 1d4 points from any one ability score it selects. On each such successful attack, the ghost heals 5 points of damage to itself. Against ethereal opponents, it adds its Strength modifier to attack rolls only. Against nonethereal opponents, it adds its Dexterity modifier to attack rolls only.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Ghost Template ~ Draining Touch"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Ghost TemplateRaceTrait.SpecialAttack.Supernatural"
+      },
+      {
+        "key": "VISIBLE",
+        "value": "YES"
+      },
+      {
+        "key": "DESC",
+        "value": "A ghost that hits a living target with its incorporeal touch attack drains 1d4 points from any one ability score it selects. On each such successful attack, the ghost heals 5 points of damage to itself. Against ethereal opponents, it adds its Strength modifier to attack rolls only. Against nonethereal opponents, it adds its Dexterity modifier to attack rolls only."
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/wizards_of_the_coast/rsrd/basics/rsrd_abilities_race.lst",
+    "sha256": "7de9eb26fecc48989a24b8ae1815a34795fa4bdd638078a45da02a3f654a8023",
+    "line": 1770,
+    "record_key": "Ghost Template ~ Draining Touch"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

@@ -1,0 +1,60 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T06:47:31Z",
+  "data": {
+    "key": "Discovery ~ Spell Knowledge",
+    "name": "Spell Knowledge",
+    "class": "Alchemist",
+    "description": "Your studies into how all things are interconnected have taught you to cast a very limited number of spells. Select a single spell from the sorcerer/wizard spell list that is at least 2 levels lower than your highest-level extract known. You can prepare and cast this spell as an arcane spell. Preparing the spell uses up an extract slot 1 level higher than the spell's level. Your caster level is equal to your alchemist level, and your save DCs and concentration checks are Intelligence-based. You're considered to have this spell on your spell list for purposes of prerequisites, spell completion items, and spell trigger items. You may select this discovery more than once. Each time, it grants you access to another spell from the sorcerer/wizard spell list.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Discovery ~ Spell Knowledge"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "AlchemistClassFeatures.SpecialQuality.AlchemistDiscovery"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.13"
+      },
+      {
+        "key": "DESC",
+        "value": "Your studies into how all things are interconnected have taught you to cast a very limited number of spells. Select a single spell from the sorcerer/wizard spell list that is at least 2 levels lower than your highest-level extract known. You can prepare and cast this spell as an arcane spell. Preparing the spell uses up an extract slot 1 level higher than the spell's level. Your caster level is equal to your alchemist level, and your save DCs and concentration checks are Intelligence-based. You're considered to have this spell on your spell list for purposes of prerequisites, spell completion items, and spell trigger items. You may select this discovery more than once. Each time, it grants you access to another spell from the sorcerer/wizard spell list."
+      },
+      {
+        "key": "MULT",
+        "value": "YES"
+      },
+      {
+        "key": "STACK",
+        "value": "YES"
+      },
+      {
+        "key": "CHOOSE",
+        "value": "SPELLS|CLASSLIST=Wizard[LEVELMIN=0;LEVELMAX=MAXCASTABLE-2]"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/cohorts_and_companions/cac_abilities_class.lst",
+    "sha256": "f111ca0b7a9ba2483010743dd96db4dfa75b79d81fac760d54373ec7240fc664",
+    "line": 25,
+    "record_key": "Discovery ~ Spell Knowledge"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

@@ -1,0 +1,28 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-23T12:44:46Z",
+  "data": {
+    "key": "Coven Caster",
+    "category": "General",
+    "name": "Coven Caster",
+    "description": "You share your mother’s gift for working in groups. As a standard action, you can attempt a special aid another action (1d20 + your choice of your Intelligence or Charisma modifier; DC 10). If you succeed, you can increase an adjacent spellcaster’s caster level by 1 until the beginning of your next turn. If you also have the coven witch hex, you can apply this bonus to all members of your coven within 30 feet.",
+    "prerequisites": [
+      "PREFACT:1,TEMPLATES,IsChangeling=true"
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/agents_of_evil/aoe_feats.lst",
+    "sha256": "5dc104f35a0309d87f35a4fb23340b18f0ea533a9ad75d9c1edaed87e5acaa75",
+    "line": 5,
+    "record_key": "Coven Caster"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

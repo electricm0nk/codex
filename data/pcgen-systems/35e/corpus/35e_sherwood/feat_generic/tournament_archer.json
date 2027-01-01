@@ -1,0 +1,83 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:21:25Z",
+  "data": {
+    "member_types": [
+      "Knave",
+      "ManAtArms",
+      "Noble"
+    ],
+    "key": "Tournament Archer",
+    "name": "Tournament Archer",
+    "description": "With a well placed shot you can knock a weapon or other object out of your enemy's hand.",
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "FEAT"
+      },
+      {
+        "key": "TYPE",
+        "value": "General"
+      },
+      {
+        "key": "DESC",
+        "value": "With a well placed shot you can knock a weapon or other object out of your enemy's hand."
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.29"
+      }
+    ],
+    "mods": [
+      {
+        "path": "35e/battlefield_press/sherwood/sherwood_feats_mods.lst",
+        "line": 89,
+        "raw_tokens": [
+          {
+            "key": "TYPE",
+            "value": "Knave.ManAtArms.Noble"
+          }
+        ]
+      }
+    ],
+    "effective_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "FEAT"
+      },
+      {
+        "key": "TYPE",
+        "value": "General"
+      },
+      {
+        "key": "DESC",
+        "value": "With a well placed shot you can knock a weapon or other object out of your enemy's hand."
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.29"
+      },
+      {
+        "key": "TYPE",
+        "value": "Knave.ManAtArms.Noble"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/battlefield_press/sherwood/sherwood_feats.lst",
+    "sha256": "2759d0eba0f0dee2b0af890c5b771d2ba66becc1b112f1e6ae3c139fcee23880",
+    "line": 42,
+    "record_key": "Tournament Archer"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

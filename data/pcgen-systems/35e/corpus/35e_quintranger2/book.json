@@ -1,0 +1,214 @@
+{
+  "campaign": "Mongoose - Quintessential Ranger II",
+  "files": {
+    "listed_but_absent": [],
+    "listed_from_other_books": [
+      "35e/mongoose_publishing/collectors_series/quintessential_ranger/quintranger_skills.lst"
+    ],
+    "not_enumerated": [
+      "quintranger2_abilitycategories.lst",
+      "quintranger2_companionmods.lst",
+      "quintranger2_profs_weapon.lst"
+    ],
+    "not_ingested": {
+      "35e/mongoose_publishing/collectors_series/quintessential_ranger_2/quintranger2_abilitycategories.lst": {
+        "rows": 8,
+        "tag": "ABILITYCATEGORY"
+      },
+      "35e/mongoose_publishing/collectors_series/quintessential_ranger_2/quintranger2_companionmods.lst": {
+        "rows": 16,
+        "tag": "COMPANIONMOD"
+      },
+      "35e/mongoose_publishing/collectors_series/quintessential_ranger_2/quintranger2_profs_weapon.lst": {
+        "rows": 3,
+        "tag": "WEAPONPROF"
+      }
+    },
+    "options_on_files_of_other_books": [],
+    "own": [
+      "35e/mongoose_publishing/collectors_series/quintessential_ranger_2/quintranger2_abilities_careers.lst",
+      "35e/mongoose_publishing/collectors_series/quintessential_ranger_2/quintranger2_abilities_class.lst",
+      "35e/mongoose_publishing/collectors_series/quintessential_ranger_2/quintranger2_abilitycategories.lst",
+      "35e/mongoose_publishing/collectors_series/quintessential_ranger_2/quintranger2_classes_prestige.lst",
+      "35e/mongoose_publishing/collectors_series/quintessential_ranger_2/quintranger2_companionmods.lst",
+      "35e/mongoose_publishing/collectors_series/quintessential_ranger_2/quintranger2_equip.lst",
+      "35e/mongoose_publishing/collectors_series/quintessential_ranger_2/quintranger2_equipmods.lst",
+      "35e/mongoose_publishing/collectors_series/quintessential_ranger_2/quintranger2_feats.lst",
+      "35e/mongoose_publishing/collectors_series/quintessential_ranger_2/quintranger2_skills.lst",
+      "35e/mongoose_publishing/collectors_series/quintessential_ranger_2/quintranger2_spells.lst",
+      "35e/mongoose_publishing/collectors_series/quintessential_ranger_2/quintranger2_templates.lst",
+      "35e/mongoose_publishing/collectors_series/quintessential_ranger_2/quintranger2_profs_weapon.lst"
+    ],
+    "read_as_windows_1252": []
+  },
+  "game_mode": "35e",
+  "generated_by": "scripts/book_lane.py",
+  "id": "35e_quintranger2",
+  "kinds": {
+    "ability": {
+      "excluded": {},
+      "held": 28,
+      "pcgen": 28
+    },
+    "class": {
+      "excluded": {},
+      "held": 6,
+      "pcgen": 6
+    },
+    "class_feature": {
+      "excluded": {},
+      "held": 84,
+      "pcgen": 84
+    },
+    "equipment": {
+      "excluded": {},
+      "held": 35,
+      "pcgen": 35
+    },
+    "equipment_modifier": {
+      "excluded": {},
+      "held": 19,
+      "pcgen": 19
+    },
+    "feat": {
+      "excluded": {},
+      "held": 21,
+      "pcgen": 21
+    },
+    "skill": {
+      "excluded": {},
+      "held": 1,
+      "pcgen": 1
+    },
+    "spell": {
+      "excluded": {},
+      "held": 12,
+      "pcgen": 12
+    },
+    "template": {
+      "excluded": {},
+      "held": 6,
+      "pcgen": 6
+    }
+  },
+  "license": {
+    "copyright_lines": 4,
+    "islicensed": null,
+    "isogl": true,
+    "license_lines": 0,
+    "license_lines_claiming_names": [],
+    "pi_names": 0,
+    "pi_review": "not needed",
+    "records_processed": 212,
+    "records_redacted": 0,
+    "third_party_copyright_lines": [
+      2,
+      4
+    ]
+  },
+  "needs": [],
+  "oracle_sha": "7f818006e371188e5717fd18d74d18a420747fc6",
+  "pcgen_path": "35e/mongoose_publishing/collectors_series/quintessential_ranger_2/quintranger2.pcc",
+  "rows": {
+    "mod_rows_as_records": 0,
+    "mod_rows_merged": 0,
+    "mod_rows_not_merged": [],
+    "not_units": {
+      "class level or SUBCLASS line (in its class record: data.class_lines)": [
+        "quintranger2_classes_prestige.lst:100",
+        "quintranger2_classes_prestige.lst:101",
+        "quintranger2_classes_prestige.lst:102",
+        "quintranger2_classes_prestige.lst:114",
+        "quintranger2_classes_prestige.lst:115",
+        "quintranger2_classes_prestige.lst:116",
+        "quintranger2_classes_prestige.lst:117",
+        "quintranger2_classes_prestige.lst:118",
+        "quintranger2_classes_prestige.lst:119",
+        "quintranger2_classes_prestige.lst:120",
+        "quintranger2_classes_prestige.lst:121",
+        "quintranger2_classes_prestige.lst:122",
+        "quintranger2_classes_prestige.lst:123",
+        "quintranger2_classes_prestige.lst:17",
+        "quintranger2_classes_prestige.lst:18",
+        "quintranger2_classes_prestige.lst:19",
+        "quintranger2_classes_prestige.lst:20",
+        "quintranger2_classes_prestige.lst:21",
+        "quintranger2_classes_prestige.lst:22",
+        "quintranger2_classes_prestige.lst:23",
+        "quintranger2_classes_prestige.lst:24",
+        "quintranger2_classes_prestige.lst:25",
+        "quintranger2_classes_prestige.lst:37",
+        "quintranger2_classes_prestige.lst:38",
+        "quintranger2_classes_prestige.lst:39",
+        "quintranger2_classes_prestige.lst:40",
+        "quintranger2_classes_prestige.lst:41",
+        "quintranger2_classes_prestige.lst:42",
+        "quintranger2_classes_prestige.lst:43",
+        "quintranger2_classes_prestige.lst:44",
+        "quintranger2_classes_prestige.lst:45",
+        "quintranger2_classes_prestige.lst:46",
+        "quintranger2_classes_prestige.lst:58",
+        "quintranger2_classes_prestige.lst:59",
+        "quintranger2_classes_prestige.lst:60",
+        "quintranger2_classes_prestige.lst:61",
+        "quintranger2_classes_prestige.lst:62",
+        "quintranger2_classes_prestige.lst:63",
+        "quintranger2_classes_prestige.lst:64",
+        "quintranger2_classes_prestige.lst:65",
+        "quintranger2_classes_prestige.lst:66",
+        "quintranger2_classes_prestige.lst:67",
+        "quintranger2_classes_prestige.lst:78",
+        "quintranger2_classes_prestige.lst:79",
+        "quintranger2_classes_prestige.lst:80",
+        "quintranger2_classes_prestige.lst:81",
+        "quintranger2_classes_prestige.lst:82",
+        "quintranger2_classes_prestige.lst:83",
+        "quintranger2_classes_prestige.lst:84",
+        "quintranger2_classes_prestige.lst:85",
+        "quintranger2_classes_prestige.lst:86",
+        "quintranger2_classes_prestige.lst:98",
+        "quintranger2_classes_prestige.lst:99"
+      ],
+      "further CLASS: line of the class above (in its class record: data.class_lines)": [
+        "quintranger2_classes_prestige.lst:110",
+        "quintranger2_classes_prestige.lst:112",
+        "quintranger2_classes_prestige.lst:13",
+        "quintranger2_classes_prestige.lst:15",
+        "quintranger2_classes_prestige.lst:33",
+        "quintranger2_classes_prestige.lst:35",
+        "quintranger2_classes_prestige.lst:54",
+        "quintranger2_classes_prestige.lst:56",
+        "quintranger2_classes_prestige.lst:75",
+        "quintranger2_classes_prestige.lst:77",
+        "quintranger2_classes_prestige.lst:94",
+        "quintranger2_classes_prestige.lst:96"
+      ]
+    },
+    "pcc_rule_lines": [],
+    "source_rows": 277
+  },
+  "schema_version": 1,
+  "system": "35e",
+  "todo": [
+    {
+      "command": "grep -h '^COPYRIGHT:' \"$PCGEN_CORPUS_ROOT/35e/mongoose_publishing/collectors_series/quintessential_ranger_2/quintranger2.pcc\"",
+      "what": "third-party COPYRIGHT line(s) [2, 4] (1-based, among the COPYRIGHT: lines): review the units they name before records ship",
+      "where": "35e/mongoose_publishing/collectors_series/quintessential_ranger_2/quintranger2.pcc"
+    },
+    {
+      "command": "grep -c -v -E '^(#|[[:space:]]*$|SOURCE[A-Z]*:)' \"$PCGEN_CORPUS_ROOT/35e/mongoose_publishing/collectors_series/quintessential_ranger_2/quintranger2_abilitycategories.lst\"",
+      "what": "8 row(s) of 1 ABILITYCATEGORY file(s) not ingested: no record shape for the kind (book.json files.not_ingested)",
+      "where": "35e/mongoose_publishing/collectors_series/quintessential_ranger_2/quintranger2_abilitycategories.lst"
+    },
+    {
+      "command": "grep -c -v -E '^(#|[[:space:]]*$|SOURCE[A-Z]*:)' \"$PCGEN_CORPUS_ROOT/35e/mongoose_publishing/collectors_series/quintessential_ranger_2/quintranger2_companionmods.lst\"",
+      "what": "16 row(s) of 1 COMPANIONMOD file(s) not ingested: no record shape for the kind (book.json files.not_ingested)",
+      "where": "35e/mongoose_publishing/collectors_series/quintessential_ranger_2/quintranger2_companionmods.lst"
+    },
+    {
+      "command": "grep -c -v -E '^(#|[[:space:]]*$|SOURCE[A-Z]*:)' \"$PCGEN_CORPUS_ROOT/35e/mongoose_publishing/collectors_series/quintessential_ranger_2/quintranger2_profs_weapon.lst\"",
+      "what": "3 row(s) of 1 WEAPONPROF file(s) not ingested: no record shape for the kind (book.json files.not_ingested)",
+      "where": "35e/mongoose_publishing/collectors_series/quintessential_ranger_2/quintranger2_profs_weapon.lst"
+    }
+  ]
+}

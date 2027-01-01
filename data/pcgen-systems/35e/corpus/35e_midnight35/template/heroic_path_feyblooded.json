@@ -1,0 +1,104 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-26T22:38:44Z",
+  "data": {
+    "key": "Heroic Path ~ Feyblooded",
+    "name": "Heroic Path ~ Feyblooded",
+    "raw_tokens": [
+      {
+        "key": "OUTPUTNAME",
+        "value": "Feyblooded Heroic Path"
+      },
+      {
+        "key": "VISIBLE",
+        "value": "YES"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.57"
+      },
+      {
+        "key": "DEFINE",
+        "value": "UnearthlyGraceMx|0"
+      },
+      {
+        "key": "BONUS",
+        "value": "ABILITYPOOL|Feyblooded Fey Vision|1"
+      },
+      {
+        "key": "BONUS",
+        "value": "ABILITYPOOL|Feyblooded Unearthly Grace|TL/4"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|UnearthlyGraceMx|TL/4"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|HeroicPath|1"
+      },
+      {
+        "key": "SPELLS",
+        "value": "Innate|TIMES=1+(TL>=11)|CASTERLEVEL=(max(TL,1))|Disguise Self|PREPCLEVEL:MIN=2"
+      },
+      {
+        "key": "SPELLS",
+        "value": "Innate|TIMES=1+(TL>=12)|CASTERLEVEL=(max(TL,1))|Ventriloquism|PREPCLEVEL:MIN=3"
+      },
+      {
+        "key": "SPELLS",
+        "value": "Innate|TIMES=1+(TL>=14)|CASTERLEVEL=(max(TL,1))|Magic Aura|PREPCLEVEL:MIN=5"
+      },
+      {
+        "key": "SPELLS",
+        "value": "Innate|TIMES=1|CASTERLEVEL=(max(TL,1))|Invisibility|PREPCLEVEL:MIN=6"
+      },
+      {
+        "key": "SPELLS",
+        "value": "Innate|TIMES=1|CASTERLEVEL=(max(TL,1))|Nondetection|PREPCLEVEL:MIN=9"
+      },
+      {
+        "key": "SPELLS",
+        "value": "Innate|TIMES=1|CASTERLEVEL=(max(TL,1))|Glibness|PREPCLEVEL:MIN=10"
+      },
+      {
+        "key": "SPELLS",
+        "value": "Innate|TIMES=1+(TL>=18)|CASTERLEVEL=(max(TL,1))|Deep Slumber|PREPCLEVEL:MIN=11"
+      },
+      {
+        "key": "SPELLS",
+        "value": "Innate|TIMES=1|CASTERLEVEL=(max(TL,1))|False Vision|PREPCLEVEL:MIN=14"
+      },
+      {
+        "key": "SPELLS",
+        "value": "Innate|TIMES=1|CASTERLEVEL=(max(TL,1))|Rainbow Pattern|PREPCLEVEL:MIN=15"
+      },
+      {
+        "key": "SPELLS",
+        "value": "Innate|TIMES=1|CASTERLEVEL=(max(TL,1))|Mislead|PREPCLEVEL:MIN=17"
+      },
+      {
+        "key": "SPELLS",
+        "value": "Innate|TIMES=1|CASTERLEVEL=(max(TL,1))|Seeming|PREPCLEVEL:MIN=18"
+      }
+    ],
+    "description": null
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/fantasy_flight_games/midnight_campaign/campaign_setting/midnight_templates.lst",
+    "sha256": "9756aae6261895b11b90229dd6cc9ac554c3ed315c8ed0be5eb0e5e2e8fbc76a",
+    "line": 18,
+    "record_key": "Heroic Path ~ Feyblooded"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:simple_filename_kind_ingest"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

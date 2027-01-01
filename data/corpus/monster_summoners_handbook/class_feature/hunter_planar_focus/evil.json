@@ -1,0 +1,76 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T06:47:31Z",
+  "data": {
+    "key": "Hunter Planar Focus ~ Evil",
+    "name": "Evil",
+    "class": "Hunter Planar Focus",
+    "description": "You gain a +%1 profane bonus to AC and on saves against attacks made and effects created by good outsiders.|HunterPlanarFocusEvilACBonus",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Hunter Planar Focus ~ Evil"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "HunterAnimalFocusAbility"
+      },
+      {
+        "key": "VISIBLE",
+        "value": "DISPLAY"
+      },
+      {
+        "key": "PREABILITY",
+        "value": "1,CATEGORY=FEAT,Planar Focus"
+      },
+      {
+        "key": "PREALIGN",
+        "value": "LE,NE,CE"
+      },
+      {
+        "key": "DEFINE",
+        "value": "HunterPlanarFocusEvilACBonus|0"
+      },
+      {
+        "key": "DESC",
+        "value": "You gain a +%1 profane bonus to AC and on saves against attacks made and effects created by good outsiders.|HunterPlanarFocusEvilACBonus"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|HunterPlanarFocusEvilACBonus|1"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|HunterPlanarFocusEvilACBonus|1||PREVARGTEQ:HunterAnimalFocusLVL,10"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.14"
+      },
+      {
+        "key": "ASPECT",
+        "value": "CombatBonus|+%1 bonus to AC and on saves vs. attacks and effects from good outsiders.|HunterPlanarFocusEvilACBonus"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/monster_summoners_handbook/msh_abilities_class.lst",
+    "sha256": "959629307456ac22e77fc56193849fd2fd89e480c6b67a2c0bf6d09489d47b7c",
+    "line": 53,
+    "record_key": "Hunter Planar Focus ~ Evil"
+  },
+  "wiring_class": "computed",
+  "wiring_class_signals": [
+    "computed:pre_guard"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

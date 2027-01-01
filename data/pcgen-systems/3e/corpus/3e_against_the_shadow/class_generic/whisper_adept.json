@@ -1,0 +1,204 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:54:08Z",
+  "data": {
+    "key": "Whisper Adept",
+    "name": "Whisper Adept",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "HD",
+        "value": "8"
+      },
+      {
+        "key": "TYPE",
+        "value": "PC.Prestige"
+      },
+      {
+        "key": "MAXLEVEL",
+        "value": "10"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.63"
+      },
+      {
+        "key": "BONUS",
+        "value": "COMBAT|BASEAB|(classlevel(\"APPLIEDAS=NONEPIC\")*3)/4|TYPE=Base.REPLACE"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|BASE.Fortitude,BASE.Reflex|classlevel(\"APPLIEDAS=NONEPIC\")/3"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|BASE.Will|classlevel(\"APPLIEDAS=NONEPIC\")/2+2"
+      },
+      {
+        "key": "FACT",
+        "value": "Abb|whs"
+      }
+    ],
+    "class_lines": [
+      {
+        "line": 188,
+        "head": "CLASS:Whisper Adept",
+        "raw_tokens": [
+          {
+            "key": "PREABILITY",
+            "value": "1,CATEGORY=FEAT,TYPE.Magecraft"
+          },
+          {
+            "key": "PREABILITY",
+            "value": "1,CATEGORY=FEAT,TYPE.Spellcasting"
+          },
+          {
+            "key": "PRERACE",
+            "value": "1,Elf"
+          },
+          {
+            "key": "PRESKILL",
+            "value": "3,Knowledge (Nature)=8,Scry=5,Wilderness Lore=6"
+          },
+          {
+            "key": "PRESTAT",
+            "value": "1,WIS=15"
+          }
+        ]
+      },
+      {
+        "line": 190,
+        "head": "CLASS:Whisper Adept",
+        "raw_tokens": [
+          {
+            "key": "STARTSKILLPTS",
+            "value": "4"
+          },
+          {
+            "key": "CSKILL",
+            "value": "Alchemy|Animal Empathy|Bluff|Concentration|TYPE=Craft|Diplomacy|Handle Animal|Heal|Intimidate|TYPE=Knowledge|TYPE=Profession|Scry|Sense Motive|Spellcraft|Wilderness Lore"
+          }
+        ]
+      },
+      {
+        "line": 191,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "VAR|CommandNature|CL"
+          }
+        ]
+      },
+      {
+        "line": 192,
+        "head": "1:REPEATLEVEL:1",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "ABILITYPOOL|Improved Spellcasting|1"
+          }
+        ]
+      },
+      {
+        "line": 193,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "CASTERLEVEL|Channeler|1"
+          },
+          {
+            "key": "BONUS",
+            "value": "VAR|MaxSpellChanneling|CL"
+          }
+        ]
+      },
+      {
+        "line": 194,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "VAR|SpellEnergy|CL"
+          }
+        ]
+      },
+      {
+        "line": 195,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "VAR|WhisperSenseLvl|CL"
+          },
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Whisper Sense"
+          }
+        ]
+      },
+      {
+        "line": 196,
+        "head": "3",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Fell Touch"
+          }
+        ]
+      },
+      {
+        "line": 197,
+        "head": "5",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "VAR|TreeMeldLvl|CL"
+          },
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Tree Meld"
+          }
+        ]
+      },
+      {
+        "line": 198,
+        "head": "7",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Strength of the Wood"
+          }
+        ]
+      },
+      {
+        "line": 199,
+        "head": "10",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Tree Stride"
+          }
+        ]
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/fantasy_flight_games/midnight_campaign/against_the_shadow/ats_classes_prestige.lst",
+    "sha256": "3db6d51bba9ed0efbb645c348dc8ffc661ca1caf4312f53ad73a8a14b1489fc1",
+    "line": 186,
+    "record_key": "Whisper Adept"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

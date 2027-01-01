@@ -1,0 +1,48 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:28:13Z",
+  "data": {
+    "key": "Art of Trickery",
+    "name": "Art of Trickery",
+    "description": "Art of Trickery +%1",
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "ClassAbility.SpecialQuality"
+      },
+      {
+        "key": "DEFINE",
+        "value": "ArtOfTrickery|0"
+      },
+      {
+        "key": "DESC",
+        "value": "Art of Trickery +%1|ArtOfTrickery"
+      },
+      {
+        "key": "BONUS",
+        "value": "SKILL|Bluff,Disguise,Forgery|ArtOfTrickery"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/secular_games/shadows_of_shinobi/shadows_of_shinobi_abilities_class.lst",
+    "sha256": "d7291b16574de803123855ce9f0fa9845fa696e4c6fe030334f20e8accd0101a",
+    "line": 11,
+    "record_key": "Art of Trickery"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

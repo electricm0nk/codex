@@ -1,0 +1,512 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:54:15Z",
+  "data": {
+    "key": "Legate",
+    "name": "Legate",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "HD",
+        "value": "8"
+      },
+      {
+        "key": "TYPE",
+        "value": "PC.Base"
+      },
+      {
+        "key": "MAXLEVEL",
+        "value": "20"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.42"
+      },
+      {
+        "key": "DEFINE",
+        "value": "UnlimitedSpells|0"
+      },
+      {
+        "key": "BONUS",
+        "value": "COMBAT|BASEAB|classlevel(\"APPLIEDAS=NONEPIC\")*3/4|TYPE=Base.REPLACE"
+      },
+      {
+        "key": "BONUS",
+        "value": "DOMAIN|NUMBER|2"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|BASE.Fortitude,BASE.Will|classlevel(\"APPLIEDAS=NONEPIC\")/2+2"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|BASE.Reflex|classlevel(\"APPLIEDAS=NONEPIC\")/3"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|UnlimitedSpells|1"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|MaximumSpellLevelBonus|1"
+      },
+      {
+        "key": "TEMPLATE",
+        "value": "Maximum Spell Level"
+      },
+      {
+        "key": "FACT",
+        "value": "SpellType|Divine"
+      }
+    ],
+    "class_lines": [
+      {
+        "line": 62,
+        "head": "CLASS:Legate",
+        "raw_tokens": [
+          {
+            "key": "PREALIGN",
+            "value": "LE,TN,NE,CE"
+          }
+        ]
+      },
+      {
+        "line": 64,
+        "head": "CLASS:Legate",
+        "raw_tokens": [
+          {
+            "key": "STARTSKILLPTS",
+            "value": "2"
+          },
+          {
+            "key": "CSKILL",
+            "value": "Concentration|TYPE=Craft|Diplomacy|Handle Animal|Heal|Intimidate|Knowledge (Arcana)|Knowledge (Religion)|TYPE=Profession|Scry|Spellcraft"
+          }
+        ]
+      },
+      {
+        "line": 66,
+        "head": "CLASS:Legate",
+        "raw_tokens": [
+          {
+            "key": "SPELLSTAT",
+            "value": "WIS"
+          },
+          {
+            "key": "KNOWNSPELLS",
+            "value": "LEVEL=0|LEVEL=1|LEVEL=2|LEVEL=3|LEVEL=4|LEVEL=5|LEVEL=6|LEVEL=7|LEVEL=8|LEVEL=9"
+          },
+          {
+            "key": "BONUS",
+            "value": "CASTERLEVEL|Legate|CL"
+          },
+          {
+            "key": "SPELLLIST",
+            "value": "1|Cleric"
+          }
+        ]
+      },
+      {
+        "line": 68,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "PROHIBITSPELL",
+            "value": "ALIGNMENT.Good|PREALIGN:LE,NE,CE"
+          }
+        ]
+      },
+      {
+        "line": 69,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "PROHIBITSPELL",
+            "value": "ALIGNMENT.Evil|PREALIGN:LG,NG,CG"
+          }
+        ]
+      },
+      {
+        "line": 70,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "PROHIBITSPELL",
+            "value": "ALIGNMENT.Lawful|PREALIGN:CG,CN,CE"
+          }
+        ]
+      },
+      {
+        "line": 71,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "PROHIBITSPELL",
+            "value": "ALIGNMENT.Chaotic|PREALIGN:LG,LN,LE"
+          }
+        ]
+      },
+      {
+        "line": 72,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "PROHIBITSPELL",
+            "value": "ALIGNMENT.Good|PREDEITYALIGN:LE,NE,CE"
+          }
+        ]
+      },
+      {
+        "line": 73,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "PROHIBITSPELL",
+            "value": "ALIGNMENT.Evil|PREDEITYALIGN:LG,NG,CG"
+          }
+        ]
+      },
+      {
+        "line": 74,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "PROHIBITSPELL",
+            "value": "ALIGNMENT.Lawful|PREDEITYALIGN:CG,CN,CE"
+          }
+        ]
+      },
+      {
+        "line": 75,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "PROHIBITSPELL",
+            "value": "ALIGNMENT.Chaotic|PREDEITYALIGN:LG,LN,LE"
+          }
+        ]
+      },
+      {
+        "line": 77,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "VAR|TurnTimesBase|3+CHA|TYPE=Base"
+          },
+          {
+            "key": "BONUS",
+            "value": "VAR|AllowExtraTurning|1"
+          },
+          {
+            "key": "DEFINE",
+            "value": "AllowExtraTurning|0"
+          },
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Basic Turning|Rebuke Undead"
+          }
+        ]
+      },
+      {
+        "line": 78,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "VAR|TurnLevelBase|CL|TYPE=Level.REPLACE"
+          }
+        ]
+      },
+      {
+        "line": 79,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "VAR|TurnDamagePlusBase|CL|TYPE=Level.REPLACE"
+          }
+        ]
+      },
+      {
+        "line": 80,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "VAR|TurnCheckBase|CHA|TYPE=Base"
+          }
+        ]
+      },
+      {
+        "line": 82,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "FEAT|AUTOMATIC|Simple Weapon Proficiency"
+          }
+        ]
+      },
+      {
+        "line": 83,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|All Automatic Proficiencies"
+          }
+        ]
+      },
+      {
+        "line": 84,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "FEAT|AUTOMATIC|Armor Proficiency (Heavy)|Armor Proficiency (Light)|Armor Proficiency (Medium)"
+          }
+        ]
+      },
+      {
+        "line": 85,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "FEAT|AUTOMATIC|Shield Proficiency"
+          }
+        ]
+      },
+      {
+        "line": 87,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "3,1"
+          },
+          {
+            "key": "SAB",
+            "value": "Spontaneous Casting"
+          },
+          {
+            "key": "TEMPLATE",
+            "value": "Maximum Spell Level"
+          }
+        ]
+      },
+      {
+        "line": 88,
+        "head": "2",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "4,2"
+          },
+          {
+            "key": "SAB",
+            "value": "Astirax Companion (Ex)"
+          }
+        ]
+      },
+      {
+        "line": 89,
+        "head": "3",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "4,2,1"
+          }
+        ]
+      },
+      {
+        "line": 90,
+        "head": "4",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "5,3,2"
+          }
+        ]
+      },
+      {
+        "line": 91,
+        "head": "5",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "5,3,2,1"
+          }
+        ]
+      },
+      {
+        "line": 92,
+        "head": "6",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "5,3,3,2"
+          }
+        ]
+      },
+      {
+        "line": 93,
+        "head": "7",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "6,4,3,2,1"
+          }
+        ]
+      },
+      {
+        "line": 94,
+        "head": "8",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "6,4,3,3,2"
+          }
+        ]
+      },
+      {
+        "line": 95,
+        "head": "9",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "6,4,4,3,2,1"
+          }
+        ]
+      },
+      {
+        "line": 96,
+        "head": "10",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "6,4,4,3,3,2"
+          }
+        ]
+      },
+      {
+        "line": 97,
+        "head": "11",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "6,5,4,4,3,2,1"
+          }
+        ]
+      },
+      {
+        "line": 98,
+        "head": "12",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "6,5,4,4,3,3,2"
+          }
+        ]
+      },
+      {
+        "line": 99,
+        "head": "13",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "6,5,5,4,4,3,2,1"
+          }
+        ]
+      },
+      {
+        "line": 100,
+        "head": "14",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "6,5,5,4,4,3,3,2"
+          }
+        ]
+      },
+      {
+        "line": 101,
+        "head": "15",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "6,5,5,5,4,4,3,2,1"
+          }
+        ]
+      },
+      {
+        "line": 102,
+        "head": "16",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "6,5,5,5,4,4,3,3,2"
+          }
+        ]
+      },
+      {
+        "line": 103,
+        "head": "17",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "6,5,5,5,5,4,4,3,2,1"
+          }
+        ]
+      },
+      {
+        "line": 104,
+        "head": "18",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "6,5,5,5,5,4,4,3,3,2"
+          }
+        ]
+      },
+      {
+        "line": 105,
+        "head": "19",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "6,5,5,5,5,5,4,4,3,3"
+          }
+        ]
+      },
+      {
+        "line": 106,
+        "head": "20",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "6,5,5,5,5,5,4,4,4,4"
+          }
+        ]
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/fantasy_flight_games/midnight_campaign/campaign_setting/midnight_classes.lst",
+    "sha256": "4b401bec45a3aec705bd3f7642101d2f1cca3fe758fae9bdb74a8b5d2ae2a5e9",
+    "line": 60,
+    "record_key": "Legate"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

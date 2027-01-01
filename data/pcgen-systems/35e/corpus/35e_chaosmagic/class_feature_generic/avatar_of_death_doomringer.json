@@ -1,0 +1,40 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:24:53Z",
+  "data": {
+    "key": "Avatar of Death ~ Doomringer",
+    "name": "Avatar of Death",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Avatar of Death ~ Doomringer"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "SpecialQuality"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/mongoose_publishing/encyclopaedia_arcane/chaos_magic/chaosmagic_abilities_class.lst",
+    "sha256": "4031d5f63213379bc5bdb7457a17840e9e1269b9d9898672103dc7d7d55acf35",
+    "line": 24,
+    "record_key": "Avatar of Death ~ Doomringer"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

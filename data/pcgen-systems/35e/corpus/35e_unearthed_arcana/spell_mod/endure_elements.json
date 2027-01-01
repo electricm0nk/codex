@@ -1,0 +1,32 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "data": {
+    "key": "Endure Elements",
+    "name": "Endure Elements",
+    "description": null,
+    "mod_of": {
+      "kind": "spell",
+      "key": "Endure Elements",
+      "category": null
+    },
+    "raw_tokens": [
+      {
+        "key": "CLASSES",
+        "value": "Paladin of Slaughter=1"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/wizards_of_the_coast/unearthed_arcana/ua_spells.lst",
+    "sha256": "8d188da85ae7f031aed50f57117fe9d48eea9494d029a02eeafabf3729b38055",
+    "line": 21,
+    "record_key": "Endure Elements.MOD"
+  },
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

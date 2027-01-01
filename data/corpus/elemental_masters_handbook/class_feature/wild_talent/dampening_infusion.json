@@ -1,0 +1,52 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T06:47:31Z",
+  "data": {
+    "key": "Wild Talent ~ Dampening Infusion",
+    "name": "Dampening Infusion",
+    "class": "Wild Talent",
+    "description": "Element void; Type substance infusion; Level 1; Burn 1; Associated Blasts negative, void; Saving Throw Will negates; Your kinetic blast swirls with darkness, making it harder for your foes to see. This otherwise functions as dazzling infusion.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Wild Talent ~ Dampening Infusion"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "SpecialQuality.Wild Talent.Infusion Wild Talent"
+      },
+      {
+        "key": "PREVARGTEQ",
+        "value": "KineticistLVL_Void,1"
+      },
+      {
+        "key": "DESC",
+        "value": "Element void; Type substance infusion; Level 1; Burn 1; Associated Blasts negative, void; Saving Throw Will negates; Your kinetic blast swirls with darkness, making it harder for your foes to see. This otherwise functions as dazzling infusion."
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.22"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/elemental_masters_handbook/emh_abilities_class.lst",
+    "sha256": "ba9afb047cece05f5a5c4e31b6173fdd3593f563fd2f5d315fccde12f8a99b05",
+    "line": 128,
+    "record_key": "Wild Talent ~ Dampening Infusion"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

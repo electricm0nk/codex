@@ -1,0 +1,56 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:30:23Z",
+  "data": {
+    "key": "HEART",
+    "name": "Heartening",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "HEART"
+      },
+      {
+        "key": "TYPE",
+        "value": "Shield"
+      },
+      {
+        "key": "COST",
+        "value": "720"
+      },
+      {
+        "key": "VISIBLE",
+        "value": "QUALIFY"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "PsionicItems"
+      },
+      {
+        "key": "PRETYPE",
+        "value": "2,Enhancement,Shield"
+      },
+      {
+        "key": "SPROP",
+        "value": "grants 5 temporary hitpoints a day for up to 4 minutes"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/wizards_of_the_coast/rsrd/psionics/rsrd_equipmods.lst",
+    "sha256": "d5e423b71b458b554bb4c49b06115323c62870b1a3916cf302122f92c359614b",
+    "line": 42,
+    "record_key": "HEART"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

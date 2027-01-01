@@ -1,0 +1,52 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:20:49Z",
+  "data": {
+    "key": "Ritual Atonement",
+    "name": "Ritual Atonement",
+    "description": "You have been absolved of your greatest sins.",
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "FEAT"
+      },
+      {
+        "key": "TYPE",
+        "value": "Quest"
+      },
+      {
+        "key": "PREALIGN",
+        "value": "LG,LN,NG,TN,CG,CN"
+      },
+      {
+        "key": "PRETEXT",
+        "value": "You must recompense those you have seriously wronged in some way, quested to gain the forgiveness of your deity, and received an atonement."
+      },
+      {
+        "key": "DESC",
+        "value": "You have been absolved of your greatest sins."
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.140"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/alderac_entertainment_group/feats/35e/aeg_feats_35e_feats_quest.lst",
+    "sha256": "8086c14e21b3614ea27da4c0003a71a964fd5d3d1d63ab5c255c03a9fbc9ccd7",
+    "line": 35,
+    "record_key": "Ritual Atonement"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

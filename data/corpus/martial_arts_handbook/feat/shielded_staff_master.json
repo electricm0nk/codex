@@ -1,0 +1,31 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-15T10:00:48Z",
+  "data": {
+    "key": "Shielded Staff Master",
+    "category": "Combat",
+    "name": "Shielded Staff Master",
+    "description": "Your staff and shield act as a single item. While using Shielded Staff Style, you add the attached buckler's or shield's enhancement bonus (if any) to the shield bonus you gain from this style. In addition, you do not take the –1 penalty to attacks made with a shielded staff. If both your shield and weapon have an enhancement bonus, use the higher of the two bonuses to determine your shielded staff's enhancement bonus to attack and damage rolls.",
+    "prerequisites": [
+      "PREABILITY:4,CATEGORY=FEAT,Shielded Staff Ambush,Shielded Staff Style,Improved Two-Weapon Fighting,Two-Weapon Fighting",
+      "PRETEXT:Dex 17",
+      "PREVARGTEQ:PreStatScore_DEX,17",
+      "PRETOTALAB:8"
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/martial_arts_handbook/mah_feats.lst",
+    "sha256": "327d88e8a1264556afc8f72d08d8a4ee8b243c1897b46752abc9d77ca765f51d",
+    "line": 34,
+    "record_key": "Shielded Staff Master"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

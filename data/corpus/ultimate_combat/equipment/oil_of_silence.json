@@ -5,7 +5,7 @@
     "cost_gp": 250.0,
     "description": "When applied to a one-handed or two-handed firearm, this strange grayish oil renders that firearm silent for 1 hour. Five vials of oil of silence can be used in conjunction to silence a Large firearm siege engine, and 10 can be used to silence a Huge firearm siege engine. The oil does not work on firearm siege engines that are larger than Huge.",
     "key": "Oil (Of Silence)",
-    "name": "Oil [NAME]",
+    "name": "Oil (Of Silence)",
     "raw_bonus_chains": [],
     "raw_tokens": [
       {

@@ -1,0 +1,93 @@
+{
+  "format": "codex.rules_tables/1",
+  "table": "equipment_gap_tables/CHELIAX_EMPIRE_OF_DEVILS_GAP_ROWS",
+  "licence": {
+    "license": "OGL",
+    "book": "equipment_gap_tables",
+    "screen": "pi_screening::classify_field",
+    "pi_hits": [],
+    "redacted": []
+  },
+  "rows": [
+    {
+      "book": "CEOD",
+      "key": "Abrogailian Corset",
+      "name": "Abrogailian Corset",
+      "category": "ArmsArmor",
+      "cost_gp": 25.0,
+      "weight_lbs": 10.0,
+      "description": "prevent 20 points of damage per day, after that nauseated for 1 round (Fort DC 18 negates)",
+      "name_pi_citation": null
+    },
+    {
+      "book": "CEOD",
+      "key": "Barbazu Beard",
+      "name": "Barbazu Beard",
+      "category": "ArmsArmor",
+      "cost_gp": 25.0,
+      "weight_lbs": 5.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "CEOD",
+      "key": "Grudge Blade",
+      "name": "Grudge Blade",
+      "category": "ArmsArmor",
+      "cost_gp": 20.0,
+      "weight_lbs": 2.0,
+      "description": "Gain a cumulative +1 bonus (+5 max.) to damage for repeated hits against one target",
+      "name_pi_citation": null
+    },
+    {
+      "book": "CEOD",
+      "key": "Hellcaller's Edge",
+      "name": "Hellcaller's Edge",
+      "category": "ArmsArmor",
+      "cost_gp": 50.0,
+      "weight_lbs": 8.0,
+      "description": "Once per days, summon magical hellfire around you in a 10 ft. radius, 40 ft. high cylinder for 9d6 points of damage (Reflex DC 17 for half). Half the damage is fire.",
+      "name_pi_citation": null
+    },
+    {
+      "book": "CEOD",
+      "key": "Ring of Terrible Cost",
+      "name": "Ring of Terrible Cost",
+      "category": "MagicItems",
+      "cost_gp": 20000.0,
+      "weight_lbs": null,
+      "description": "As a standard action, charge the ring with a +1 profane bonus (max. +5) by sacrificing 2 hp that cannot be healed until the bonus is expended. As an immediate action, add the stored bonus to a single attack roll, damage roll, skill check roll, or saving throw.",
+      "name_pi_citation": null
+    },
+    {
+      "book": "CEOD",
+      "key": "Cloak of Flash and Shadow",
+      "name": "Cloak of Flash and Shadow",
+      "category": "MagicItems",
+      "cost_gp": 11000.0,
+      "weight_lbs": 1.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "CEOD",
+      "key": "Pact Parchment",
+      "name": "Pact Parchment",
+      "category": "MagicItems",
+      "cost_gp": 3500.0,
+      "weight_lbs": 0.0,
+      "description": "Seal a pact in blood on this parchment. Pact breakers suffer -4 penalty to attack rolles, saves, ability checks, and skill checks.",
+      "name_pi_citation": null
+    },
+    {
+      "book": "CEOD",
+      "key": "Verdict of the Netherworld",
+      "name": "Verdict of the Netherworld",
+      "category": "MagicItems",
+      "cost_gp": 32000.0,
+      "weight_lbs": 2.0,
+      "description": "Once per day, judge a single foe within 30 ft. with the effects of a Dictum spell.",
+      "name_pi_citation": null
+    }
+  ]
+}

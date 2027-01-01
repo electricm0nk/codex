@@ -1,0 +1,31 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-15T10:00:48Z",
+  "data": {
+    "key": "Whipcrack",
+    "category": "Combat",
+    "name": "Whipcrack",
+    "description": "You move an opponent and use his momentum to send him reeling across the battlefield. When you successfully reposition an opponent, its movement need not remain within your reach, though once the opponent leaves your reach, its remaining movement must be in a straight line. This movement doesn't provoke attacks of opportunity unless you have the Greater Reposition feat.",
+    "prerequisites": [
+      "PREABILITY:2,CATEGORY=FEAT,Combat Expertise,Improved Reposition",
+      "PREMULT:1,[PRETOTALAB:3],[PREVARGTEQ:MonkLVL,1]",
+      "PRETEXT:Int 13",
+      "PREVARGTEQ:PreStatScore_INT,13"
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/martial_arts_handbook/mah_feats.lst",
+    "sha256": "327d88e8a1264556afc8f72d08d8a4ee8b243c1897b46752abc9d77ca765f51d",
+    "line": 63,
+    "record_key": "Whipcrack"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

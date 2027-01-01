@@ -8,6 +8,7 @@
 //! flat-footed AC, so none is laid out.
 
 use super::{block, cells_row, did_not_compute, humanise, notes, other_totals, rules_and_features, with_options, Placement, NO_VALUE};
+use crate::character_custom::CharacterCustomDto;
 use crate::character_hub::SheetLineDto;
 use crate::print::blocks::{line_row, SheetSources};
 use crate::print::model::{SheetBlock, SheetDocument, SheetRow};
@@ -102,6 +103,14 @@ fn spellbook(lines: &[&SheetLineDto]) -> SheetBlock {
     SheetBlock::new("Spellbook", rows).on_new_page()
 }
 
+/// The player-made items (`custom.json` equipment, what the sheet's list shows): each whole name as
+/// its row's label, which the frame's label column wraps, and its description. None, no block.
+fn player_made_items(custom: &CharacterCustomDto) -> Option<SheetBlock> {
+    let rows: Vec<SheetRow> =
+        custom.equipment.iter().map(|item| SheetRow::new(item.name.clone(), Vec::<String>::new()).with_markdown(&item.description)).collect();
+    (!rows.is_empty()).then(|| SheetBlock::new("Player-made items", rows))
+}
+
 /// The sheet's blocks, in print order.
 pub fn layout(sources: &SheetSources) -> SheetDocument {
     let loaded = sources.loaded;
@@ -174,6 +183,7 @@ pub fn layout(sources: &SheetSources) -> SheetDocument {
     boxes.push(other_totals(&mut placed));
     sheet.extend(boxes.into_iter().flatten());
     sheet.extend(notes(&loaded.diagnostics, &[PATHFINDER_FIELDS_DIAGNOSTIC]));
+    sheet.extend(player_made_items(&sources.custom));
     sheet.extend(rules_and_features(&lines, loaded.sheet_rules_unavailable_reason.as_deref()));
 
     let blocks = with_options(sheet, || spellbook(&lines), sources);
@@ -382,6 +392,37 @@ mod print_sf {
         let signed = if fortitude >= 0 { format!("+{fortitude}") } else { fortitude.to_string() };
         assert!(text.contains(&format!("Fortitude {signed}")), "Fortitude {signed}: {text}");
         assert!(text.contains(&format!("Hit Points {}", row("sf.hit_points"))), "{text}");
+    }
+
+    /// Q-E1.7-7 (`decisions.md §2.5`, D-35): a Starfinder character's player-made item (its
+    /// `custom.json` equipment record, as an import writes it) prints in the Player-made items
+    /// block with its whole 154-character name, wrapped: its first and last word print at two
+    /// heights on one page. Typst raises no diagnostic.
+    #[test]
+    fn print_sf_player_made_item_prints_whole_name_wrapped() {
+        use crate::character_custom::{restore_character_custom_at_root, CharacterCustomDto, CustomRecordDto};
+        let seeds = saved_seeds("long-name");
+        let (_, root) = seeds.iter().find(|(seed, _)| *seed == "SF-Soldier-3").expect("the Soldier seed");
+        let name = format!("Firstword{} Lastword", " wrapped".repeat(17));
+        assert_eq!(name.chars().count(), 154);
+        let record = CustomRecordDto { id: "long".to_owned(), name: name.clone(), description: "Made by the player.".to_owned(), ..Default::default() };
+        restore_character_custom_at_root(root, &CharacterCustomDto { equipment: vec![record], ..Default::default() }).expect("custom.json writes");
+        let document = sheet_document_at_root(root, &request(Paper::A4, false, false, false)).expect("the sheet lays out");
+        let block = document.blocks.iter().find(|block| block.heading == "Player-made items").unwrap_or_else(|| panic!("the block: {:?}", headings(&document)));
+        assert_eq!(block.rows.iter().map(|row| row.label.as_str()).collect::<Vec<_>>(), [name.as_str()], "the row is the whole name");
+        let rendered = render_sheet_pdf_at_root(root, &request(Paper::A4, false, false, false)).expect("the sheet renders");
+        assert!(rendered.warnings.is_empty(), "Typst reports no diagnostics: {:?}", rendered.warnings);
+        let bare: String = pdf_text(&rendered.pdf).split_whitespace().collect();
+        let whole: String = name.split_whitespace().collect();
+        assert!(bare.contains(&whole) && bare.contains("Madebytheplayer."), "the whole name and its words print: {bare}");
+        let doc = pdf_extract::Document::load_mem(&rendered.pdf).expect("the PDF parses");
+        let mut words = crate::character_custom::tests::WordHeights::default();
+        pdf_extract::output_doc(&doc, &mut words).expect("the PDF's words extract");
+        words.flush();
+        let at = |wanted: &str| words.words.iter().filter(|(word, ..)| word.contains(wanted)).map(|(_, page, y)| (*page, *y)).collect::<Vec<_>>();
+        let (first, last) = (at("Firstword"), at("Lastword"));
+        assert_eq!((first.len(), last.len()), (1, 1), "the name prints once");
+        assert!(first[0].0 == last[0].0 && (first[0].1 - last[0].1).abs() > 1.0, "the name wraps: first word at {:?}, last at {:?}", first[0], last[0]);
     }
 
     /// The three option boxes: Spellbook prints each known spell's whole line, Show the math

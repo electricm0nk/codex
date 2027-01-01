@@ -1,0 +1,63 @@
+{
+  "codex_generated_name": false,
+  "completeness": "full",
+  "data": {
+    "category": "Equipmods",
+    "cost_gp": null,
+    "description": "Expend 1 use of lay on hands or fervor to activate protective aura for 1 minute. Aura grants sacred bonus to AC of +2 (+3 vs. evil dragons, evil outsiders, and undead).",
+    "key": "CRUSADING",
+    "name": "CRUSADING",
+    "raw_bonus_chains": [],
+    "raw_tokens": [
+      {
+        "key": "VISIBLE",
+        "value": "NO"
+      },
+      {
+        "key": "KEY",
+        "value": "Special Ability ~ Crusading ~ Armor"
+      },
+      {
+        "key": "TYPE",
+        "value": "Armor"
+      },
+      {
+        "key": "PLUS",
+        "value": "1"
+      },
+      {
+        "key": "VISIBLE",
+        "value": "QUALIFY"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.28"
+      },
+      {
+        "key": "PRETYPE",
+        "value": "2,ArmorEnhancement,Armor"
+      },
+      {
+        "key": "SPROP",
+        "value": "Expend 1 use of lay on hands or fervor to activate protective aura for 1 minute. Aura grants sacred bonus to AC of +2 (+3 vs. evil dragons, evil outsiders, and undead)."
+      }
+    ],
+    "weight_lbs": null
+  },
+  "ingested_at": "2026-12-15T11:50:43Z",
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "population": "in_scope",
+  "source": {
+    "kind": "lst_token",
+    "line": 25,
+    "path": "pathfinder/paizo/player_companion/advanced_class_origins/aco_equipmods.lst",
+    "record_key": "CRUSADING",
+    "sha256": "6ae4e73b714d4a019af046630e545e120bcc48f20aa37369f9f5186fc0ab7435"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ]
+}

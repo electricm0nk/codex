@@ -1,0 +1,276 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-26T20:03:45Z",
+  "data": {
+    "key": "Snoop",
+    "name": "Snoop",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "HD",
+        "value": "8"
+      },
+      {
+        "key": "TYPE",
+        "value": "Base.PC"
+      },
+      {
+        "key": "MAXLEVEL",
+        "value": "20"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.28"
+      },
+      {
+        "key": "BONUS",
+        "value": "COMBAT|BASEAB|classlevel(\"APPLIEDAS=NONEPIC\")/2|TYPE=Base.REPLACE"
+      },
+      {
+        "key": "BONUS",
+        "value": "COMBAT|AC|CL-(CL>=4)-(CL>=8)-(CL>=13)-(CL>=18)|TYPE=ClassDefense.REPLACE"
+      },
+      {
+        "key": "BONUS",
+        "value": "COMBAT|INITIATIVE|(CL/2)+2"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|BASE.Fortitude|classlevel(\"APPLIEDAS=NONEPIC\")/3"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|BASE.Reflex,BASE.Will|(((classlevel(\"APPLIEDAS=NONEPIC\")+3)*2)/5)"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|BUDGETPOINTS|CL*2"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|GADGETPOINTS|CL"
+      },
+      {
+        "key": "FACT",
+        "value": "Abb|Snp"
+      }
+    ],
+    "class_lines": [
+      {
+        "line": 99,
+        "head": "CLASS:Snoop",
+        "raw_tokens": [
+          {
+            "key": "STARTSKILLPTS",
+            "value": "8"
+          },
+          {
+            "key": "CSKILL",
+            "value": "Appraise|Bureaucracy|Computers|Concentration|TYPE=Craft|Cryptography|Cultures|Diplomacy|Driver|Electronics|First Aid|Gather Information|Hide|TYPE=Hobby|TYPE=Knowledge|LANGUAGES|TYPE=Language|Listen|Mechanics|Move Silently|TYPE=Profession|Read Lips|Search|Sense Motive|Spot|[redacted PI]"
+          }
+        ]
+      },
+      {
+        "line": 101,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Flawless Search ~ Snoop"
+          }
+        ]
+      },
+      {
+        "line": 102,
+        "head": "2",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Intuition ~ Snoop"
+          }
+        ]
+      },
+      {
+        "line": 103,
+        "head": "3",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Jury-rig ~ Snoop"
+          }
+        ]
+      },
+      {
+        "line": 104,
+        "head": "4",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Back Door ~ Snoop"
+          }
+        ]
+      },
+      {
+        "line": 105,
+        "head": "10",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Master Cracker ~ Snoop"
+          }
+        ]
+      },
+      {
+        "line": 106,
+        "head": "14",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Global Search ~ Snoop"
+          }
+        ]
+      },
+      {
+        "line": 108,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "FEAT|AUTOMATIC|Armor Proficiency (Light)|Weapon Group Proficiency (Handgun)|Weapon Group Proficiency (Melee)"
+          },
+          {
+            "key": "TEMPLATE",
+            "value": "Class Core Ability"
+          }
+        ]
+      },
+      {
+        "line": 109,
+        "head": "2",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "VAR|Intuition|1"
+          }
+        ]
+      },
+      {
+        "line": 110,
+        "head": "3",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "VAR|Juryrig|(CL+1)/2"
+          }
+        ]
+      },
+      {
+        "line": 111,
+        "head": "4",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "VAR|BackDoor|CL/4"
+          }
+        ]
+      },
+      {
+        "line": 112,
+        "head": "6",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "ABILITYPOOL|Snoop Class Ability|1"
+          }
+        ]
+      },
+      {
+        "line": 113,
+        "head": "9",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "ABILITYPOOL|Snoop Class Ability|1"
+          }
+        ]
+      },
+      {
+        "line": 114,
+        "head": "10",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "VAR|MasterCracker|CL/10"
+          }
+        ]
+      },
+      {
+        "line": 115,
+        "head": "11",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "VAR|Intuition|1"
+          }
+        ]
+      },
+      {
+        "line": 116,
+        "head": "12",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "ABILITYPOOL|Snoop Class Ability|1"
+          }
+        ]
+      },
+      {
+        "line": 117,
+        "head": "15",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "ABILITYPOOL|Snoop Class Ability|1"
+          }
+        ]
+      },
+      {
+        "line": 118,
+        "head": "18",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "ABILITYPOOL|Snoop Class Ability|1"
+          }
+        ]
+      },
+      {
+        "line": 119,
+        "head": "19",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "VAR|Intuition|1"
+          }
+        ]
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "spycraft/crafty_games/spycraft/spycraft/spycraft_classes.lst",
+    "sha256": "72c38e44c9eb2c850d2c8dd02dfccf1ad6f880a15c2deb6b7a4a56f9e3c000d7",
+    "line": 97,
+    "record_key": "Snoop"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "PI-REDACTED",
+  "pi_field": "class_lines",
+  "pi_marker": "redacted",
+  "codex_generated_name": false,
+  "rename": null
+}

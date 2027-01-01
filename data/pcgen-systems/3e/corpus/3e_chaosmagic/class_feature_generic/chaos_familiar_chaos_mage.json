@@ -1,0 +1,40 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:54:45Z",
+  "data": {
+    "key": "Chaos Familiar ~ Chaos Mage",
+    "name": "Chaos Familiar",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Chaos Familiar ~ Chaos Mage"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "SpecialQuality"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/mongoose_publishing/encyclopaedia_arcane/chaos_magic/chaosmagic_abilities_class.lst",
+    "sha256": "4031d5f63213379bc5bdb7457a17840e9e1269b9d9898672103dc7d7d55acf35",
+    "line": 7,
+    "record_key": "Chaos Familiar ~ Chaos Mage"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

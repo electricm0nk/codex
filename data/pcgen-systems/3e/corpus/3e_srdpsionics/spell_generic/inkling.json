@@ -1,0 +1,150 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:57:34Z",
+  "data": {
+    "key": "Inkling",
+    "name": "Inkling",
+    "description": "You are 50%% likely to know if an intended action is good or bad",
+    "raw_tokens": [
+      {
+        "key": "TYPE",
+        "value": "Psionic"
+      },
+      {
+        "key": "CLASSES",
+        "value": "Psion=0"
+      },
+      {
+        "key": "STAT",
+        "value": "WIS"
+      },
+      {
+        "key": "SCHOOL",
+        "value": "Clairsentience"
+      },
+      {
+        "key": "COMPS",
+        "value": "Ol, Au"
+      },
+      {
+        "key": "CASTTIME",
+        "value": "1 action"
+      },
+      {
+        "key": "RANGE",
+        "value": "Personal"
+      },
+      {
+        "key": "TARGETAREA",
+        "value": "You"
+      },
+      {
+        "key": "DURATION",
+        "value": "Instantaneous"
+      },
+      {
+        "key": "SAVEINFO",
+        "value": "None"
+      },
+      {
+        "key": "SPELLRES",
+        "value": "No"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "srdpsionicpowersijklmnop"
+      },
+      {
+        "key": "DESC",
+        "value": "You are 50%% likely to know if an intended action is good or bad|!PRERULE:1,DisplayFullSpell"
+      }
+    ],
+    "mods": [
+      {
+        "path": "3e/wizards_of_the_coast/srd/psionics/srd_spells_psionic.lst",
+        "line": 486,
+        "raw_tokens": [
+          {
+            "key": "DESC",
+            "value": "An inkling can tell whether a particular action will bring good or bad results for the manifester in the immediate future. The base chance for receiving a meaningful reply is 50%%, plus 1%% per manifester level; the DM makes the roll secretly. The DM may determine that the question is so straightforward that a successful result is automatic, or so vague as to have no chance of success. If the inkling succeeds, the manifester gets one of four results: \"Weal\" (if the action will probably bring good results). \"Woe\" (for bad results). \"Weal and woe\" (for both). \"Nothing\" (for actions that don't have especially good or bad results). If the power fails, the manifester gets the \"nothing\" result. A psion who gets the \"nothing\" result has no way to tell whether it resulted from a failed or successful inkling. The inkling can see into the future only about half an hour, so anything that might happen after that does not affect the inkling. Thus, it might miss the long-term consequences of the contemplated action. All inklings manifested by the same person about the same action use the same die roll result as the first inkling. Note: A character may only manifest inkling a number of times per day equal to his or her Wisdom modifier +1, regardless of further payment of power points or number of free manifestations left in the day.|PRERULE:1,DisplayFullSpell"
+          }
+        ]
+      }
+    ],
+    "effective_tokens": [
+      {
+        "key": "TYPE",
+        "value": "Psionic"
+      },
+      {
+        "key": "CLASSES",
+        "value": "Psion=0"
+      },
+      {
+        "key": "STAT",
+        "value": "WIS"
+      },
+      {
+        "key": "SCHOOL",
+        "value": "Clairsentience"
+      },
+      {
+        "key": "COMPS",
+        "value": "Ol, Au"
+      },
+      {
+        "key": "CASTTIME",
+        "value": "1 action"
+      },
+      {
+        "key": "RANGE",
+        "value": "Personal"
+      },
+      {
+        "key": "TARGETAREA",
+        "value": "You"
+      },
+      {
+        "key": "DURATION",
+        "value": "Instantaneous"
+      },
+      {
+        "key": "SAVEINFO",
+        "value": "None"
+      },
+      {
+        "key": "SPELLRES",
+        "value": "No"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "srdpsionicpowersijklmnop"
+      },
+      {
+        "key": "DESC",
+        "value": "You are 50%% likely to know if an intended action is good or bad|!PRERULE:1,DisplayFullSpell"
+      },
+      {
+        "key": "DESC",
+        "value": "An inkling can tell whether a particular action will bring good or bad results for the manifester in the immediate future. The base chance for receiving a meaningful reply is 50%%, plus 1%% per manifester level; the DM makes the roll secretly. The DM may determine that the question is so straightforward that a successful result is automatic, or so vague as to have no chance of success. If the inkling succeeds, the manifester gets one of four results: \"Weal\" (if the action will probably bring good results). \"Woe\" (for bad results). \"Weal and woe\" (for both). \"Nothing\" (for actions that don't have especially good or bad results). If the power fails, the manifester gets the \"nothing\" result. A psion who gets the \"nothing\" result has no way to tell whether it resulted from a failed or successful inkling. The inkling can see into the future only about half an hour, so anything that might happen after that does not affect the inkling. Thus, it might miss the long-term consequences of the contemplated action. All inklings manifested by the same person about the same action use the same die roll result as the first inkling. Note: A character may only manifest inkling a number of times per day equal to his or her Wisdom modifier +1, regardless of further payment of power points or number of free manifestations left in the day.|PRERULE:1,DisplayFullSpell"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/wizards_of_the_coast/srd/psionics/srd_spells_psionic.lst",
+    "sha256": "ed72e3f02073614a34e6876366c9caf6a1d53798152b4cff66f823979b85a4b6",
+    "line": 173,
+    "record_key": "Inkling"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

@@ -1,0 +1,48 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-26T20:02:18Z",
+  "data": {
+    "key": "Condition ~ Exhaustion",
+    "name": "Exhaustion",
+    "description": "1 Disadvantage on ability checks; 2 Speed halved; 3 Disadvantage on attack rolls and saving throws; 4 Hit point maximum halved; 5 Speed reduced to 0; 6 Death &nl;If an already exhausted creature suffers another effect that causes exhaustion, its current level of exhaustion increases by the amount specified in the effect's description. A creature suffers the effect of its current level of exhaustion as well as all lower levels. For example, a creature suffering level 2 exhaustion has its speed halved and has disadvantage on ability checks. An effect that removes exhaustion reduces its level as specified in the effect's description, with all exhaustion effects ending if a creature's exhaustion level is reduced below 1. Finishing a long rest reduces a creature's exhaustion level by 1, provided that the creature has also ingested some food and drink.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Condition ~ Exhaustion"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "SpecialQuality.Condition"
+      },
+      {
+        "key": "DESC",
+        "value": "1 Disadvantage on ability checks; 2 Speed halved; 3 Disadvantage on attack rolls and saving throws; 4 Hit point maximum halved; 5 Speed reduced to 0; 6 Death"
+      },
+      {
+        "key": "DESC",
+        "value": "&nl;If an already exhausted creature suffers another effect that causes exhaustion, its current level of exhaustion increases by the amount specified in the effect's description. A creature suffers the effect of its current level of exhaustion as well as all lower levels. For example, a creature suffering level 2 exhaustion has its speed halved and has disadvantage on ability checks. An effect that removes exhaustion reduces its level as specified in the effect's description, with all exhaustion effects ending if a creature's exhaustion level is reduced below 1. Finishing a long rest reduces a creature's exhaustion level by 1, provided that the creature has also ingested some food and drink."
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "5e/wizards_of_the_coast/universal_rules/ur_abilities.lst",
+    "sha256": "e2aa9bba36311fd6f9b08856dc64015dbc59792efc6a3c8718bc52054ae9cf5f",
+    "line": 59,
+    "record_key": "Condition ~ Exhaustion"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

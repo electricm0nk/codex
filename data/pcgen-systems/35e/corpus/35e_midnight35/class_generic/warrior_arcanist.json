@@ -1,0 +1,212 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-26T22:38:44Z",
+  "data": {
+    "key": "Warrior Arcanist",
+    "name": "Warrior Arcanist",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "OUTPUTNAME",
+        "value": "Warrior Arcanist"
+      },
+      {
+        "key": "HD",
+        "value": "8"
+      },
+      {
+        "key": "TYPE",
+        "value": "PC.Prestige"
+      },
+      {
+        "key": "MAXLEVEL",
+        "value": "10"
+      },
+      {
+        "key": "DEFINE",
+        "value": "WarriorArcanistLvl|0"
+      },
+      {
+        "key": "BONUS",
+        "value": "COMBAT|BASEAB|classlevel(\"APPLIEDAS=NONEPIC\")|TYPE=Base.REPLACE"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|BASE.Fortitude|classlevel(\"APPLIEDAS=NONEPIC\")/2+2"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|BASE.Reflex,BASE.Will|classlevel(\"APPLIEDAS=NONEPIC\")/3"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|WarriorArcanistLvl|CL"
+      },
+      {
+        "key": "FACT",
+        "value": "SpellType|Arcane"
+      }
+    ],
+    "class_lines": [
+      {
+        "line": 240,
+        "head": "CLASS:Warrior Arcanist",
+        "raw_tokens": [
+          {
+            "key": "PREABILITY",
+            "value": "3,CATEGORY=FEAT,TYPE.Spellcasting,TYPE.Magecraft,Weapon Focus"
+          },
+          {
+            "key": "PRESKILL",
+            "value": "1,Spellcraft=8"
+          },
+          {
+            "key": "PREVARGTEQ",
+            "value": "BAB,4"
+          }
+        ]
+      },
+      {
+        "line": 242,
+        "head": "CLASS:Warrior Arcanist",
+        "raw_tokens": [
+          {
+            "key": "STARTSKILLPTS",
+            "value": "2"
+          },
+          {
+            "key": "CSKILL",
+            "value": "Climb|Concentration|TYPE=Craft|Intimidate|Jump|Knowledge (arcana)|TYPE=Profession|Ride|Speak Language|Spellcraft|Swim"
+          }
+        ]
+      },
+      {
+        "line": 244,
+        "head": "CLASS:Warrior Arcanist",
+        "raw_tokens": [
+          {
+            "key": "BONUSSPELLSTAT",
+            "value": "NONE"
+          },
+          {
+            "key": "SPELLBOOK",
+            "value": "NO"
+          },
+          {
+            "key": "BONUS",
+            "value": "CASTERLEVEL|Warrior Arcanist|TL"
+          },
+          {
+            "key": "SPELLLIST",
+            "value": "1|Channeler"
+          }
+        ]
+      },
+      {
+        "line": 246,
+        "head": "1:REPEATLEVEL:1",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "SpellCast0,SpellCast1,SpellCast2,SpellCast3,SpellCast4,SpellCast5,SpellCast6,SpellCast7,SpellCast8,SpellCast9"
+          }
+        ]
+      },
+      {
+        "line": 247,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Warrior Arcanist ~ Weapon and Armor Proficiency"
+          }
+        ]
+      },
+      {
+        "line": 248,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Warrior Arcanist ~ Armored Casting|Warrior Arcanist ~ Channeled Combat ~ Attack"
+          }
+        ]
+      },
+      {
+        "line": 249,
+        "head": "2",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "ABILITYPOOL|Spell Pool|CL-1"
+          },
+          {
+            "key": "BONUS",
+            "value": "VAR|SpellEnergy|CL-1"
+          },
+          {
+            "key": "BONUS",
+            "value": "VAR|SpellcasterLvl|CL-1"
+          }
+        ]
+      },
+      {
+        "line": 250,
+        "head": "4",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Warrior Arcanist ~ Channeled Combat ~ AC"
+          }
+        ]
+      },
+      {
+        "line": 251,
+        "head": "6",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Warrior Arcanist ~ Melee Caster"
+          }
+        ]
+      },
+      {
+        "line": 252,
+        "head": "8",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Warrior Arcanist ~ Channeled Combat ~ Damage"
+          }
+        ]
+      },
+      {
+        "line": 253,
+        "head": "10",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Warrior Arcanist ~ Regenerative Strike"
+          }
+        ]
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/fantasy_flight_games/midnight_campaign/campaign_setting/midnight_classes_prestige.lst",
+    "sha256": "24450fcb6414b737a3fd1f69b5e32f3da07739554b7b24dce0e7427fc37a5b91",
+    "line": 238,
+    "record_key": "Warrior Arcanist"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

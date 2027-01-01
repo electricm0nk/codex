@@ -1,0 +1,37 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T06:53:04Z",
+  "data": {
+    "codex_generated_name": false,
+    "corpus_key": "Brethedan ~ Constrict",
+    "delivery": "Extraordinary",
+    "description": "(1d6+4)",
+    "description_variables": [],
+    "facet": "SpecialQuality",
+    "key": "distant_worlds:monster_ability:brethedan_constrict",
+    "name": "Constrict",
+    "owners": [
+      "distant_worlds:monster:brethedan"
+    ],
+    "rename": null,
+    "source_page": "p.59",
+    "traits": [
+      "Brethedan Racial Trait"
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/campaign_setting/distant_worlds/dw_abilities_race.lst",
+    "sha256": "79ecf39c67a4e0e006ea125b2d7f02153ccb6bdf1fcac7282bcdf26cae8d752a",
+    "line": 25,
+    "record_key": "Brethedan ~ Constrict"
+  },
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ]
+}

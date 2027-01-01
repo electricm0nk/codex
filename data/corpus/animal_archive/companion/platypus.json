@@ -1,0 +1,110 @@
+{
+  "completeness": "chassis_only",
+  "data": {
+    "ability_keys": [
+      "animal_archive:companion:platypus_electrolocation",
+      "animal_archive:companion:platypus_poison",
+      "animal_archive:companion:platypus_semiaquatic"
+    ],
+    "corpus_key": "Platypus",
+    "external_ability_refs": [],
+    "key": "animal_archive:companion:platypus",
+    "monster_class": "Animal:1",
+    "name": "Platypus",
+    "natural_armor": null,
+    "natural_attacks": [
+      {
+        "damage_dice": "1d3",
+        "name": "Spur"
+      }
+    ],
+    "race_subtype": null,
+    "race_type": "Animal",
+    "raw_tokens": [
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Platypus ~ Electrolocation|Platypus ~ Poison|Platypus ~ Semiaquatic"
+      },
+      {
+        "key": "BONUS",
+        "value": "SITUATION|Perception=Underwater|4"
+      },
+      {
+        "key": "CR",
+        "value": "1/6"
+      },
+      {
+        "key": "FACT",
+        "value": "BaseSize|T"
+      },
+      {
+        "key": "KIT",
+        "value": "1|Default ~ Platypus"
+      },
+      {
+        "key": "MONSTERCLASS",
+        "value": "Animal:1"
+      },
+      {
+        "key": "MOVE",
+        "value": "Walk,10,Swim,40"
+      },
+      {
+        "key": "NATURALATTACKS",
+        "value": "Spur,Natural.Weapon.Melee,*1,1d3,SPROP=Plus Poison"
+      },
+      {
+        "key": "RACETYPE",
+        "value": "Animal"
+      },
+      {
+        "key": "SIZE",
+        "value": "T"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.30"
+      },
+      {
+        "key": "STARTFEATS",
+        "value": "1"
+      },
+      {
+        "key": "VISION",
+        "value": "Electrolocation (30')"
+      }
+    ],
+    "reach_feet": null,
+    "record_type": "creature",
+    "size": "T",
+    "source_page": "p.30",
+    "speeds": [
+      {
+        "feet": 10,
+        "mode": "Walk"
+      },
+      {
+        "feet": 40,
+        "mode": "Swim"
+      }
+    ],
+    "stat_adjustments": [],
+    "type_segments": []
+  },
+  "ingested_at": "2026-12-15T08:54:48Z",
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "population": "in_scope",
+  "source": {
+    "kind": "lst_token",
+    "line": 20,
+    "path": "pathfinder/paizo/player_companion/animal_archive/anar_races.lst",
+    "record_key": "Platypus",
+    "sha256": "bf55d7a869ce4d3532398986c6687937fde244772f1fa58cf33259c83ea17dd6"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:literal_magnitudes_only"
+  ]
+}

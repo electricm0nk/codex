@@ -2,7 +2,7 @@
 //! `Situational`, `SYNTHESIS.md` C9). Each arm cites the mapping-table row it transcribes.
 
 use super::ctx::{split_top_level, RecordCtx, RuleLookup};
-use super::formula::{ability, cmp_expr, convert_formula};
+use super::formula::{ability, cmp_expr, convert_formula, integer_literal};
 use codex::rules_core::game_system::GameSystem;
 use codex::rules_core::sheet_rule::{Applies, Cmp, DeityRef, Expr, HeldFilter, Holdable, ProfRef, RuleId, SpellKind};
 
@@ -162,6 +162,30 @@ fn equipped_census_words(op: Cmp, phrase: &str, rhs: &Expr) -> Option<Applies> {
     }))
 }
 
+/// The words for `<load> <op> <n>`, PCGen's load numbered light 0, medium 1, heavy 2, overloaded 3.
+/// `None` for a set of loads these words do not name.
+fn load_words(op: Cmp, n: i32) -> Option<Applies> {
+    let allowed: Vec<i32> = (0..=3)
+        .filter(|l| match op {
+            Cmp::Eq => *l == n,
+            Cmp::Ne => *l != n,
+            Cmp::Lt => *l < n,
+            Cmp::Lte => *l <= n,
+            Cmp::Gt => *l > n,
+            Cmp::Gte => *l >= n,
+        })
+        .collect();
+    let words = match allowed.as_slice() {
+        [0] => "while carrying a light load",
+        [0, 1] => "while carrying no more than a medium load",
+        [0, 1, 2] => "while carrying no more than a heavy load",
+        [1] => "while carrying a medium load",
+        [2] => "while carrying a heavy load",
+        _ => return None,
+    };
+    Some(situational(words))
+}
+
 /// A gate as a 0/1 `Expr` for folding into an addend (row 19 / C17); `None` when the gate
 /// reads a held-set fact the arithmetic cannot express.
 pub fn applies_as_01(a: &Applies) -> Option<Expr> {
@@ -249,6 +273,14 @@ fn convert_pre(ctx: &mut RecordCtx, kind: &str, body: &str) -> Result<Applies, S
             }
             let mut terms = Vec::new();
             for pair in parts.chunks(2) {
+                // The character's load the sheet does not hold: print the gate's words
+                // (Fast Movement, `PREVARLT:ENCUMBERANCE,2,...`, `cr_abilities_class.lst:420`).
+                if matches!(pair[0].trim().to_ascii_uppercase().as_str(), "ENCUMBERANCE" | "ENCUMBRANCE")
+                    && let Some(words) = integer_literal(pair[1].trim()).and_then(|n| load_words(op, n))
+                {
+                    terms.push(words);
+                    continue;
+                }
                 // An equipped-item census the sheet does not hold: print the gate's words
                 // rather than refuse the row it sits on (`equipped_census_phrase`).
                 if let Some(phrase) = equipped_census_phrase(pair[0].trim())
@@ -312,7 +344,12 @@ fn convert_pre(ctx: &mut RecordCtx, kind: &str, body: &str) -> Result<Applies, S
             if !excluded.is_empty() {
                 of = of.into_iter().map(|term| exclude_from_tag_count(ctx, term, &excluded)).collect();
             }
-            at_least(n, of)
+            // One `TYPE.` item with a count: PCGen counts the held abilities of that type.
+            // shortcut: a count over several items (`PREABILITY:3,TYPE.A,TYPE.B`) still counts items, not abilities.
+            match of.as_slice() {
+                [Applies::Holds { what: what @ Holdable::RuleTag { .. }, count: 1 }] if n > 1 => Applies::Holds { what: what.clone(), count: n },
+                _ => at_least(n, of),
+            }
         }
         // Row PRECLASS: AtLeast{N, Compare{ClassLevel >= lvl}}; SPELLCASTER forms -> HighestSpellLevel.
         "PRECLASS" => {
@@ -383,11 +420,10 @@ fn convert_pre(ctx: &mut RecordCtx, kind: &str, body: &str) -> Result<Applies, S
             at_least(n, of)
         }
         "PRETOTALAB" => Applies::Compare { lhs: Expr::BaseAttack, op: Cmp::Gte, rhs: Expr::Const(body.trim().parse().unwrap_or(0)) },
-        // Starfinder only (Pathfinder's 16 `PREATT` rows keep their reading, so its package is
-        // unmoved). PCGen `PreAttackTester`: base attack bonus >= n. `PreHandsTester` /
-        // `PreReachTester`: the character's hands / reach >= n -- the sheet holds neither as a
-        // total, so they print as words.
-        "PREATT" | "PREHANDS" | "PREREACH" if ctx.tree.system != GameSystem::Pathfinder1e => {
+        // PCGen `PreAttackTester`: base attack bonus >= n, in both systems. `PreHandsTester` /
+        // `PreReachTester` (Starfinder only): the character's hands / reach >= n -- the sheet
+        // holds neither as a total, so they print as words.
+        "PREATT" | "PREHANDS" | "PREREACH" if kind == "PREATT" || ctx.tree.system != GameSystem::Pathfinder1e => {
             let n: i32 = body.trim().parse().map_err(|_| format!("{kind} (operand {body} is not an integer)"))?;
             match kind {
                 "PREATT" => Applies::Compare { lhs: Expr::BaseAttack, op: Cmp::Gte, rhs: Expr::Const(n) },
@@ -621,10 +657,25 @@ fn convert_pre(ctx: &mut RecordCtx, kind: &str, body: &str) -> Result<Applies, S
             at_least(n, of)
         }
         // Situational rows (C9): the words come from a per-type template, never the token body.
+        // The gate holds only for a character with armour of that type among their gear (an armour
+        // record carries `ArmorProf<Light|Medium|Heavy>`; a heavy shield carries `Heavy` too, so
+        // the bare weight word is read as the armour tag), and prints that it must be worn.
+        // shortcut: gear carried but not worn opens the gate; a worn-armour fact would close it.
         "PREARMORTYPE" => {
-            let (_, items) = count_prefix(body);
-            let kinds: Vec<String> = items.iter().map(|i| i.trim_start_matches("TYPE.").trim_start_matches("TYPE=").to_ascii_lowercase()).collect();
-            situational(&format!("while wearing {} armor", kinds.join(" or ")))
+            let (n, items) = count_prefix(body);
+            let tags: Vec<String> = items
+                .iter()
+                .map(|i| {
+                    let tag = i.trim_start_matches("TYPE.").trim_start_matches("TYPE=").trim_end_matches(']');
+                    if ["Light", "Medium", "Heavy"].iter().any(|w| w.eq_ignore_ascii_case(tag)) { format!("ArmorProf{tag}") } else { tag.to_string() }
+                })
+                .collect();
+            let words: Vec<String> = tags
+                .iter()
+                .map(|t| t.strip_prefix("ArmorProf").unwrap_or(t).replace('_', " ").to_ascii_lowercase().trim_end_matches(" armor").to_string())
+                .collect();
+            let of: Vec<Applies> = tags.into_iter().map(|tag| holds(Holdable::RuleTag { pool: String::new(), tag })).collect();
+            Applies::All(vec![at_least(n, of), situational(&format!("while wearing {} armor", words.join(" or ")))])
         }
         "PREEQUIP" | "PREEQUIPPRIMARY" | "PREEQUIPSECONDARY" | "PREEQUIPBOTH" | "PREEQUIPTWOWEAPON" => {
             let (_, items) = count_prefix(body);
@@ -649,6 +700,7 @@ fn convert_pre(ctx: &mut RecordCtx, kind: &str, body: &str) -> Result<Applies, S
         }
         "PREDR" => situational("requires damage reduction"),
         "PREHANDSGTEQ" | "PREHANDSGT" | "PREHANDSEQ" | "PREHANDSLT" | "PREHANDSLTEQ" => situational(&format!("requires {} hands", body.trim())),
+        "PRELEGSGTEQ" => situational(&format!("requires {} or more legs", body.trim())),
         "PREREACHGTEQ" | "PREREACHGT" | "PREREACHEQ" => situational(&format!("requires reach {} ft. or more", body.trim())),
         "PRETEXT" => pretext(ctx, body),
         "PREITEM" => {
@@ -816,7 +868,27 @@ fn names_own_row(ctx: &RecordCtx, category: &str, name: &str) -> bool {
 
 /// [`resolve_holdable_rule`], plus the `(base, option)` a parameterised `<Base> (<Option>)` name
 /// carried when only its base resolved (`None` for a name that resolved whole, or did not resolve).
-fn resolve_holdable_rule_with_option(ctx: &mut RecordCtx, category: &str, name: &str) -> (Holdable, Option<(String, String)>) {
+/// `<Base> (<Option>)` or `<Base>(<Option>)` -> `(base, option)`, the option being the whole last
+/// parenthesised group, its own parentheses kept (`Improved Critical(Crossbow (Hand))` ->
+/// `Improved Critical`, `Crossbow (Hand)`; `ug_spells`' bow-aspect grant writes no space).
+pub(super) fn parameter_of(name: &str) -> Option<(&str, &str)> {
+    let body = name.trim().strip_suffix(')')?;
+    let mut depth = 0usize;
+    for (i, c) in body.char_indices().rev() {
+        match c {
+            ')' => depth += 1,
+            '(' if depth == 0 => {
+                let base = body[..i].trim_end();
+                return (!base.is_empty()).then(|| (base, body[i + 1..].trim()));
+            }
+            '(' => depth -= 1,
+            _ => {}
+        }
+    }
+    None
+}
+
+pub(super) fn resolve_holdable_rule_with_option(ctx: &mut RecordCtx, category: &str, name: &str) -> (Holdable, Option<(String, String)>) {
     match ctx.resolve_rule_checked(category, name) {
         RuleLookup::Found(id) => return (Holdable::Rule(id), None),
         RuleLookup::Ambiguous => {
@@ -828,9 +900,7 @@ fn resolve_holdable_rule_with_option(ctx: &mut RecordCtx, category: &str, name: 
     if names_own_row(ctx, category, name) {
         return (Holdable::Rule(ctx.record.id.clone()), None);
     }
-    if let Some((base, option)) = name.rsplit_once(" (")
-        && let Some(option) = option.strip_suffix(')')
-    {
+    if let Some((base, option)) = parameter_of(name) {
         match ctx.resolve_rule_checked(category, base) {
             RuleLookup::Found(id) => {
                 // Parameterised: the base rule, with the option the caller may gate on
@@ -852,7 +922,21 @@ fn resolve_holdable_rule_with_option(ctx: &mut RecordCtx, category: &str, name: 
         return (Holdable::MissingRule { pool: super::ctx::slug(category), name: "[name withheld]".to_string() }, None);
     }
     ctx.defect("unresolved-references", format!("{}: {category}|{name}", ctx.record.id));
-    (Holdable::MissingRule { pool: super::ctx::slug(category), name: name.to_string() }, None)
+    (Holdable::MissingRule { pool: super::ctx::slug(category), name: without_glued_token(name).to_string() }, None)
+}
+
+/// A name with a next token glued on by a missing `|` in the row (`Trait ~ Urban AcolytePREALIGN:LN,NG`): the
+/// name before it. PCGen matches no rule by that name either; the sheet never prints the token.
+fn without_glued_token(name: &str) -> &str {
+    let b = name.as_bytes();
+    for i in (1..b.len()).filter(|&i| name.is_char_boundary(i) && name[i..].starts_with("PRE")) {
+        let tail = &b[i + 3..];
+        let caps = tail.iter().take_while(|c| c.is_ascii_uppercase()).count();
+        if caps > 0 && tail.get(caps) == Some(&b':') {
+            return name[..i].trim_end();
+        }
+    }
+    name
 }
 
 #[cfg(test)]
@@ -862,6 +946,14 @@ mod tests {
     use super::super::ctx::{CorpusIndex, RecordRef};
     use std::collections::{BTreeMap, BTreeSet};
     use std::path::PathBuf;
+
+    #[test]
+    fn a_name_with_a_glued_prerequisite_token_loses_the_token() {
+        assert_eq!(without_glued_token("Trait ~ Urban AcolytePREALIGN:LN,NG,TN"), "Trait ~ Urban Acolyte");
+        assert_eq!(without_glued_token("Prestidigitation"), "Prestidigitation");
+        assert_eq!(without_glued_token("PRESENCE: none"), "PRESENCE: none");
+        assert_eq!(without_glued_token("Élan PREx"), "Élan PREx");
+    }
 
     /// A minimal `PinnedTree` carrying only an `ability_category_parent` entry -- everything
     /// else `resolve_holdable_rule` never reads through `RecordCtx::resolve_rule_checked`.
@@ -881,10 +973,12 @@ mod tests {
             level_lines: BTreeMap::new(),
             fact_index: BTreeMap::new(),
             pfs_base_keys: BTreeSet::new(),
+            pfs_mod_index: BTreeMap::new(),
             ability_category_parent: pairs.iter().map(|(c, p)| (c.to_string(), p.to_string())).collect(),
             ability_category_type: BTreeMap::new(),
             ability_category_pool: BTreeMap::new(),
             armor_class_split: BTreeMap::new(),
+            foreign: Default::default(),
         }
     }
 
@@ -909,6 +1003,23 @@ mod tests {
             class_selection_of: None,
             joined: true,
         }
+    }
+
+    /// The four heads the added books carry with no mapping row (`_tokens.json` census:
+    /// `unmapped:PREATT`, `PRELEGSGTEQ`, `PREREGION`, `PRESIZEGT`) each read under a row now:
+    /// base attack, legs as words, a region as no gate, size as a rank.
+    #[test]
+    fn the_added_books_prerequisite_heads_each_have_a_row() {
+        for head in ["PREATT", "PRELEGSGTEQ", "PREREGION", "PRESIZEGT"] {
+            assert!(super::super::table::row_for_head(head, "").is_some(), "{head} has a mapping row");
+        }
+        let tree = tree_with_parent(&[]);
+        let index = CorpusIndex::default();
+        let record = minimal_record("book:feat:sure_footed");
+        let closure = Closure::default();
+        let mut ctx = RecordCtx::new(&tree, &index, &record, &closure);
+        assert_eq!(convert_pre_token(&mut ctx, "PRELEGSGTEQ:4"), Ok(Applies::Situational { text: "requires 4 or more legs".into() }));
+        assert_eq!(convert_pre_token(&mut ctx, "PREREGION:Varisia"), Ok(Applies::Always));
     }
 
     /// F1 adversarial finding 4, the `resolve_holdable_rule` half: an ambiguous parent-retry
@@ -1007,5 +1118,95 @@ mod tests {
         assert!(applies_as_01(&g).is_some());
         let h = Applies::Holds { what: Holdable::Rule("a:b:c".into()), count: 1 };
         assert!(applies_as_01(&h).is_none());
+    }
+
+    /// `PREARMORTYPE:1,TYPE.ArmorProfHeavy` (the default record's grant of the armour gauntlet,
+    /// `cr_abilities_class.lst`) holds only for a character with heavy armour among their gear,
+    /// and prints "while wearing heavy armor". A bare weight word reads as the armour tag, since a
+    /// heavy shield is tagged `Heavy` too.
+    #[test]
+    fn an_armour_type_gate_asks_for_armour_of_that_type() {
+        let tree = tree_with_parent(&[]);
+        let index = CorpusIndex::default();
+        let record = minimal_record("book:class_feature:default");
+        let closure = Closure::default();
+        let mut ctx = RecordCtx::new(&tree, &index, &record, &closure);
+        let heavy = |tag: &str| Applies::Holds { what: Holdable::RuleTag { pool: String::new(), tag: tag.into() }, count: 1 };
+        for token in ["PREARMORTYPE:1,TYPE.ArmorProfHeavy", "PREARMORTYPE:1,TYPE.Heavy"] {
+            let gate = convert_pre_token(&mut ctx, token).expect(token);
+            assert_eq!(gate, Applies::All(vec![heavy("ArmorProfHeavy"), Applies::Situational { text: "while wearing heavy armor".into() }]), "{token}");
+        }
+        let either = convert_pre_token(&mut ctx, "PREARMORTYPE:1,TYPE.Medium,TYPE.Heavy").unwrap();
+        assert_eq!(
+            either,
+            Applies::All(vec![
+                Applies::AtLeast { n: 1, of: vec![heavy("ArmorProfMedium"), heavy("ArmorProfHeavy")] },
+                Applies::Situational { text: "while wearing medium or heavy armor".into() },
+            ])
+        );
+    }
+
+    fn grit_shared(count: u8) -> Applies {
+        Applies::Holds { what: Holdable::RuleTag { pool: "special_ability".into(), tag: "GritShared".into() }, count }
+    }
+
+    /// `PREABILITY:2,CATEGORY=Special Ability,TYPE.GritShared` counts the held abilities of that
+    /// type (PCGen's combined grit and panache line): two of them, not two of one listed term,
+    /// which no character can meet. A count of 1 reads as before.
+    #[test]
+    fn an_ability_type_gate_with_a_count_asks_for_that_many_held_abilities_of_the_type() {
+        let tree = tree_with_parent(&[]);
+        let index = CorpusIndex::default();
+        let record = minimal_record("book:class_feature:default");
+        let closure = Closure::default();
+        let mut ctx = RecordCtx::new(&tree, &index, &record, &closure);
+        assert_eq!(convert_pre_token(&mut ctx, "PREABILITY:2,CATEGORY=Special Ability,TYPE.GritShared"), Ok(grit_shared(2)));
+        assert_eq!(convert_pre_token(&mut ctx, "PREABILITY:1,CATEGORY=Special Ability,TYPE.GritShared"), Ok(grit_shared(1)));
+    }
+
+    /// The converted gate on a made-up build: with grit and panache held, the combined pool line is
+    /// held once, its points the sum of the two pools, and the separate panache points line is gone;
+    /// with panache alone there is no combined line and the panache points line reads as before.
+    #[test]
+    fn a_character_with_grit_and_panache_holds_one_combined_pool_line_and_panache_alone_holds_none() {
+        use codex::rules_core::sheet_rule::{render_sheet, CharacterFacts, HeldSeed, SheetLineValue, SheetRule, SheetRulePackage, VarTable};
+        let tree = tree_with_parent(&[]);
+        let index = CorpusIndex::default();
+        let record = minimal_record("book:class_feature:default");
+        let closure = Closure::default();
+        let mut ctx = RecordCtx::new(&tree, &index, &record, &closure);
+        let gate = serde_json::to_value(convert_pre_token(&mut ctx, "PREABILITY:2,CATEGORY=Special Ability,TYPE.GritShared").unwrap()).unwrap();
+        let rule = |id: &str, value: serde_json::Value, tags: &[&str], granted_by: serde_json::Value| -> SheetRule {
+            serde_json::from_value(serde_json::json!({
+                "id": format!("book:class_feature:{id}"), "label": id, "value": value, "applies": "Always", "print": true,
+                "pool": "special_ability", "tags": tags, "subject": "Character", "repeatable": false, "granted_by": granted_by,
+                "provenance": {"book": "book", "kind": "class_feature", "closure_rows": [], "oracle_pin": "", "converter_version": ""}
+            }))
+            .unwrap()
+        };
+        let by = |id: &str, when: serde_json::Value| serde_json::json!([{"by": {"Rule": format!("book:class_feature:{id}")}, "when": when}]);
+        let mut package = SheetRulePackage::new();
+        package.insert_rule(rule("default", serde_json::json!("Text"), &[], serde_json::json!([])));
+        package.insert_rule(rule("grit", serde_json::json!("Text"), &["GritShared"], serde_json::json!([])));
+        package.insert_rule(rule("panache", serde_json::json!("Text"), &["GritShared"], serde_json::json!([])));
+        package.insert_rule(rule("combined", serde_json::json!({"Number": {"Sum": [{"Var": "vpanache"}, {"Var": "vgrit"}]}}), &[], by("default", gate.clone())));
+        package.insert_rule(rule("panache_points", serde_json::json!({"Number": {"Var": "vpanache"}}), &[], by("panache", serde_json::json!({"Not": gate}))));
+        for (var, owner, points) in [("vgrit", "grit", 1), ("vpanache", "panache", 6)] {
+            package.insert_var(
+                serde_json::from_value::<VarTable>(serde_json::json!({
+                    "var": var, "declared_by": [format!("book:class_feature:{owner}")], "provenance": {},
+                    "contributions": [{"rule_id": format!("book:class_feature:{owner}"), "expr": {"Const": points}, "when": "Always"}]
+                }))
+                .unwrap(),
+            );
+        }
+        package.finish();
+        let render = |held: &[&str]| {
+            let seed = HeldSeed { rule_ids: held.iter().map(|id| format!("book:class_feature:{id}")).collect(), ..Default::default() };
+            let lines = render_sheet(&package, &seed, &CharacterFacts { level: 11, ..Default::default() });
+            ["combined", "panache_points"].map(|id| lines.iter().find(|l| l.id == format!("book:class_feature:{id}")).map(|l| l.value.clone()))
+        };
+        assert_eq!(render(&["default", "grit", "panache"]), [Some(SheetLineValue::Resolved(7)), None], "one combined line, the pools' sum");
+        assert_eq!(render(&["default", "panache"]), [None, Some(SheetLineValue::Resolved(6))], "panache alone reads as before");
     }
 }

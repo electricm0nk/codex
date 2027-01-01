@@ -1,0 +1,64 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:56:40Z",
+  "data": {
+    "key": "SPELLMATERIAL",
+    "name": "Spell Material Component Value",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "SPELLMATERIAL"
+      },
+      {
+        "key": "NAMEOPT",
+        "value": "NOTHING"
+      },
+      {
+        "key": "TYPE",
+        "value": "MaterialComponent"
+      },
+      {
+        "key": "COST",
+        "value": "0"
+      },
+      {
+        "key": "VISIBLE",
+        "value": "QUALIFY"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "srdmagicoverview"
+      },
+      {
+        "key": "PRETYPE",
+        "value": "1,MaterialComponent"
+      },
+      {
+        "key": "BONUS",
+        "value": "ITEMCOST|TYPE.MaterialComponent|%CHOICE"
+      },
+      {
+        "key": "CHOOSE",
+        "value": "NUMBER|MIN=0|MAX=50000|TITLE=Material Component Value"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/rpg_objects/darwins_world/world_rules/wr_equipmods.lst",
+    "sha256": "90239fac649ff4290bf5b47653b9fa01b0e1a961914d9b99057d977325774c60",
+    "line": 47,
+    "record_key": "SPELLMATERIAL"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

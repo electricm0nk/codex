@@ -1,0 +1,120 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:47:42Z",
+  "data": {
+    "key": "Terrormental (Greater)",
+    "name": "Terrormental (Greater)",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "STARTFEATS",
+        "value": "1"
+      },
+      {
+        "key": "SIZE",
+        "value": "H"
+      },
+      {
+        "key": "MOVE",
+        "value": "Walk,35"
+      },
+      {
+        "key": "REACH",
+        "value": "10"
+      },
+      {
+        "key": "PREALIGN",
+        "value": "CE"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|STR|12"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|DEX|1"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|CON|2"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|INT|-5"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|WIS|1"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|CHA|4"
+      },
+      {
+        "key": "LEGS",
+        "value": "2"
+      },
+      {
+        "key": "NATURALATTACKS",
+        "value": "Punch,Weapon.Natural.Melee.Bludgeoning,*1,1d3"
+      },
+      {
+        "key": "SAB",
+        "value": "Fear(Ex)"
+      },
+      {
+        "key": "SAB",
+        "value": "Flame bolts(Sp)"
+      },
+      {
+        "key": "SAB",
+        "value": "Water drain(Sp)"
+      },
+      {
+        "key": "SAB",
+        "value": "Suffocation(Su)"
+      },
+      {
+        "key": "SAB",
+        "value": "Separation(Su)"
+      },
+      {
+        "key": "MONSTERCLASS",
+        "value": "Elemental (All):1"
+      },
+      {
+        "key": "RACETYPE",
+        "value": "Elemental"
+      },
+      {
+        "key": "HITDICEADVANCEMENT",
+        "value": "17,48"
+      },
+      {
+        "key": "CR",
+        "value": "10"
+      },
+      {
+        "key": "SOURCEWEB",
+        "value": "/WeirdWest/Support/Adventures/HotWW"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "deadlands/pinnacle_entertainment/deadlands/deadlands_web/deadlandswebmonraces.lst",
+    "sha256": "74c19d2c76e684dbab82eb3723304b463573b1e90098414d2a22e98a6aba0f11",
+    "line": 11,
+    "record_key": "Terrormental (Greater)"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

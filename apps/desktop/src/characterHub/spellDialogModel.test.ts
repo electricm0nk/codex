@@ -179,7 +179,8 @@ function verifiesHunterSkaldAlchemistAndInvestigatorGetAPicker() {
       perDay: [row('class_chassis.hunter.spontaneous.base_spells_per_day.spell_level_1', 1), row('class_chassis.skald.spontaneous.base_spells_per_day.spell_level_1', 1)],
       known: [
         row('class_chassis.hunter.spontaneous.spells_known.spell_level_0', 4),
-        row('class_chassis.hunter.spontaneous.spells_known.spell_level_1', 2),
+        row('class_chassis.hunter.spontaneous.spells_known.spell_level_1', 3),
+        row('class_chassis.hunter.spontaneous.spells_known.automatic.spell_level_1', 1),
         row('class_chassis.skald.spontaneous.spells_known.spell_level_1', 2),
       ],
     })
@@ -187,7 +188,7 @@ function verifiesHunterSkaldAlchemistAndInvestigatorGetAPicker() {
   assertEqual(
     JSON.stringify(spontaneous.groupLimits),
     JSON.stringify({ 'hunter:0': 4, 'hunter:1': 2, 'skald:1': 2 }),
-    'each class quota is its spells known'
+    'each class quota is its spells known, less the ones it knows automatically (the hunter knows Summon Nature\'s Ally I of its 3)'
   );
   assertEqual(spontaneous.readOnly.length, 0, 'no "not counted yet" text for them any more');
 

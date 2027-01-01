@@ -1,0 +1,170 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:41:07Z",
+  "data": {
+    "key": "Scream of Fear",
+    "name": "Scream of Fear",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "CLASSES",
+        "value": "Bard,Elocutionist,Utter Master=5|Witch=6"
+      },
+      {
+        "key": "SCHOOL",
+        "value": "Illusion"
+      },
+      {
+        "key": "SUBSCHOOL",
+        "value": "Phantasm"
+      },
+      {
+        "key": "DESCRIPTOR",
+        "value": "Death|Fear|Mind-Affecting|Power|Sonic"
+      },
+      {
+        "key": "COMPS",
+        "value": "V"
+      },
+      {
+        "key": "CASTTIME",
+        "value": "1 standard action"
+      },
+      {
+        "key": "RANGE",
+        "value": "Medium"
+      },
+      {
+        "key": "TARGETAREA",
+        "value": "One living creature"
+      },
+      {
+        "key": "DURATION",
+        "value": "Instantaneous"
+      },
+      {
+        "key": "SAVEINFO",
+        "value": "Will disbelief (if interacted with), then Fortitude partial; see text"
+      },
+      {
+        "key": "SPELLRES",
+        "value": "Yes"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.214"
+      }
+    ],
+    "mods": [
+      {
+        "path": "35e/nitehawk_interactive/outcastia_campaign_setting/players_guidebook/ocs_book_2_spells_mod.lst",
+        "line": 259,
+        "raw_tokens": [
+          {
+            "key": "CLASSES",
+            "value": "Elocutionist=5"
+          }
+        ]
+      },
+      {
+        "path": "35e/nitehawk_interactive/outcastia_campaign_setting/players_guidebook/ocs_book_2_spells_mod.lst",
+        "line": 929,
+        "raw_tokens": [
+          {
+            "key": "CLASSES",
+            "value": "Utter Master=5"
+          }
+        ]
+      },
+      {
+        "path": "35e/nitehawk_interactive/outcastia_campaign_setting/players_guidebook/ocs_book_2_spells_mod.lst",
+        "line": 1192,
+        "raw_tokens": [
+          {
+            "key": "CLASSES",
+            "value": "Witch=6"
+          }
+        ]
+      }
+    ],
+    "effective_tokens": [
+      {
+        "key": "CLASSES",
+        "value": "Bard,Elocutionist,Utter Master=5|Witch=6"
+      },
+      {
+        "key": "SCHOOL",
+        "value": "Illusion"
+      },
+      {
+        "key": "SUBSCHOOL",
+        "value": "Phantasm"
+      },
+      {
+        "key": "DESCRIPTOR",
+        "value": "Death|Fear|Mind-Affecting|Power|Sonic"
+      },
+      {
+        "key": "COMPS",
+        "value": "V"
+      },
+      {
+        "key": "CASTTIME",
+        "value": "1 standard action"
+      },
+      {
+        "key": "RANGE",
+        "value": "Medium"
+      },
+      {
+        "key": "TARGETAREA",
+        "value": "One living creature"
+      },
+      {
+        "key": "DURATION",
+        "value": "Instantaneous"
+      },
+      {
+        "key": "SAVEINFO",
+        "value": "Will disbelief (if interacted with), then Fortitude partial; see text"
+      },
+      {
+        "key": "SPELLRES",
+        "value": "Yes"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.214"
+      },
+      {
+        "key": "CLASSES",
+        "value": "Elocutionist=5"
+      },
+      {
+        "key": "CLASSES",
+        "value": "Utter Master=5"
+      },
+      {
+        "key": "CLASSES",
+        "value": "Witch=6"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/nitehawk_interactive/outcastia_campaign_setting/players_guidebook/ocs_book_2_spells.lst",
+    "sha256": "cf27afffe500a2ae298eb4658571de8e3abb6414287e79219543806c1ac3d387",
+    "line": 98,
+    "record_key": "Scream of Fear"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

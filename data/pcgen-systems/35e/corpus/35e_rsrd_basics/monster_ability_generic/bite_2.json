@@ -1,0 +1,116 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:42:42Z",
+  "data": {
+    "key": "Bite",
+    "name": "Bite",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "Internal"
+      },
+      {
+        "key": "TYPE",
+        "value": "NaturalAttack"
+      },
+      {
+        "key": "DEFINE",
+        "value": "CompanionBiteMultiattack|0"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Internal|AUTOMATIC|Bite (Fine)|PRESIZEEQ:F|PREVAREQ:CompanionBiteMultiattack,0"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Internal|AUTOMATIC|Bite (Diminutive)|PRESIZEEQ:D|PREVAREQ:CompanionBiteMultiattack,0"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Internal|AUTOMATIC|Bite (Tiny)|PRESIZEEQ:T|PREVAREQ:CompanionBiteMultiattack,0"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Internal|AUTOMATIC|Bite (Small)|PRESIZEEQ:S|PREVAREQ:CompanionBiteMultiattack,0"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Internal|AUTOMATIC|Bite (Medium)|PRESIZEEQ:M"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Internal|AUTOMATIC|Bite (Large)|PRESIZEEQ:L|PREVAREQ:CompanionBiteMultiattack,0"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Internal|AUTOMATIC|Bite (Huge)|PRESIZEEQ:H|PREVAREQ:CompanionBiteMultiattack,0"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Internal|AUTOMATIC|Bite (Gargantuan)|PRESIZEEQ:G|PREVAREQ:CompanionBiteMultiattack,0"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Internal|AUTOMATIC|Bite (Colossal)|PRESIZEEQ:C|PREVAREQ:CompanionBiteMultiattack,0"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Internal|AUTOMATIC|Bite x2 (Fine)|PRESIZEEQ:F|PREVAREQ:CompanionBiteMultiattack,1"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Internal|AUTOMATIC|Bite x2 (Diminutive)|PRESIZEEQ:D|PREVAREQ:CompanionBiteMultiattack,1"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Internal|AUTOMATIC|Bite x2 (Tiny)|PRESIZEEQ:T|PREVAREQ:CompanionBiteMultiattack,1"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Internal|AUTOMATIC|Bite x2 (Small)|PRESIZEEQ:S|PREVAREQ:CompanionBiteMultiattack,1"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Internal|AUTOMATIC|Bite x2 (Medium)|PRESIZEEQ:M"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Internal|AUTOMATIC|Bite x2 (Large)|PRESIZEEQ:L|PREVAREQ:CompanionBiteMultiattack,1"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Internal|AUTOMATIC|Bite x2 (Huge)|PRESIZEEQ:H|PREVAREQ:CompanionBiteMultiattack,1"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Internal|AUTOMATIC|Bite x2 (Gargantuan)|PRESIZEEQ:G|PREVAREQ:CompanionBiteMultiattack,1"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Internal|AUTOMATIC|Bite x2 (Colossal)|PRESIZEEQ:C|PREVAREQ:CompanionBiteMultiattack,1"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|CompanionBiteMultiattack|CompanionSecondAttack"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/wizards_of_the_coast/rsrd/basics/rsrd_abilities_race.lst",
+    "sha256": "7de9eb26fecc48989a24b8ae1815a34795fa4bdd638078a45da02a3f654a8023",
+    "line": 68,
+    "record_key": "Bite"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

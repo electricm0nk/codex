@@ -1,0 +1,102 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:59:37Z",
+  "data": {
+    "key": "Ideologue",
+    "name": "Ideologue",
+    "description": "You are able to impress your values on your followers.",
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "FEAT"
+      },
+      {
+        "key": "TYPE",
+        "value": "General"
+      },
+      {
+        "key": "PREABILITY",
+        "value": "2,CATEGORY=FEAT,Henchmen,Inspired Leadership"
+      },
+      {
+        "key": "PRELEVEL",
+        "value": "MIN=7"
+      },
+      {
+        "key": "PRESTAT",
+        "value": "1,CHA=15"
+      },
+      {
+        "key": "DESC",
+        "value": "You are able to impress your values on your followers."
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.19"
+      }
+    ],
+    "mods": [
+      {
+        "path": "modern/rpg_objects/blood_and_relics/bnr2_feat_mod.lst",
+        "line": 37,
+        "raw_tokens": [
+          {
+            "key": "TYPE",
+            "value": "Cultist.Inquisitor"
+          }
+        ]
+      }
+    ],
+    "effective_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "FEAT"
+      },
+      {
+        "key": "TYPE",
+        "value": "General"
+      },
+      {
+        "key": "PREABILITY",
+        "value": "2,CATEGORY=FEAT,Henchmen,Inspired Leadership"
+      },
+      {
+        "key": "PRELEVEL",
+        "value": "MIN=7"
+      },
+      {
+        "key": "PRESTAT",
+        "value": "1,CHA=15"
+      },
+      {
+        "key": "DESC",
+        "value": "You are able to impress your values on your followers."
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.19"
+      },
+      {
+        "key": "TYPE",
+        "value": "Cultist.Inquisitor"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "modern/rpg_objects/blood_and_relics/bnr2_feat.lst",
+    "sha256": "0afccca32638ae9ea4cad74fd1125e1f9c6ea56e82742b68140d00ed76cc35b2",
+    "line": 20,
+    "record_key": "Ideologue"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

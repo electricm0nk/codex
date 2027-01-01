@@ -189,4 +189,65 @@ fn import_starfinder_file_saves_a_starfinder_character() {
     assert_eq!(equipment_sets::load(&root).unwrap().expect("a sets file"), wire.equipment_sets);
     let loaded = crate::rule_system_adapter::load_saved_character_via_envelope(&root).unwrap();
     assert_eq!(loaded.summary.display_label, envelope.display_label);
+    assert!(!wire.bio.languages.is_empty(), "the file's LANGUAGE line");
+    assert_eq!(loaded.languages.known, wire.bio.languages, "the Starfinder load reads the bio's languages");
+}
+
+/// The file's languages, biography and notes reach their own fields: the sheet's language list,
+/// the Biography, and the Notes (the player's text first); none is a custom feat.
+#[test]
+fn import_bio_fields_reach_the_sheet() {
+    let dir = tempdir("bio-pcg");
+    let pcg = dir.join("bio.pcg");
+    std::fs::write(
+        &pcg,
+        "PCGVERSION:2.0\nGAMEMODE:Pathfinder_RPG\nCHARACTERNAME:Bio Tester\nSTAT:STR|SCORE:14\nSTAT:DEX|SCORE:12\n\
+STAT:CON|SCORE:14\nSTAT:INT|SCORE:10\nSTAT:WIS|SCORE:10\nSTAT:CHA|SCORE:10\nRACE:Human\nCLASS:Fighter|LEVEL:1\n\
+LANGUAGE:Varisian|LANGUAGE:Common\nCHARACTERBIO:Born in a port town.\nCHARACTERCOMP:A mule.\n\
+NOTE:Debts|ID:0|PARENTID:-1|VALUE:Owes 10 gp\nNOTE:Empty|ID:1|PARENTID:-1|VALUE:\nTABNAME:Tab\n",
+    )
+    .unwrap();
+    let (root, _, _) = import(&pcg, &tempdir("bio"), "bio");
+    assert_eq!(load_saved_character_at_root(&root).unwrap().languages.known, ["Varisian", "Common"]);
+    let bio = load_character_bio_at_root(&root).unwrap();
+    assert_eq!(bio.biography, "Born in a port town.");
+    assert!(bio.notes.starts_with("## Companions\n\nA mule.\n\n## Note: Debts\n\nOwes 10 gp\n\n## Imported from PCGen ("), "{}", bio.notes);
+    let custom = load_character_custom_at_root(&root).unwrap();
+    let names: Vec<&str> = custom.feats.iter().map(|feat| feat.name.as_str()).collect();
+    assert!(!names.iter().any(|name| ["Languages", "Biography", "Debts", "Empty", "Tab"].contains(name)), "{names:?}");
+}
+
+/// E4.9: an own armour (`fixtures/pcg_own_item.pcg`, `EQMOD=PLUS3A`, no record) is worn in its place
+/// and its +3 reaches the engine's rows: the per-item row "AC by source" reads, the AC row and its
+/// armor part, and the print's Armor and Shields block. Its line in the Notes names it an own item.
+///
+/// **Does not cover:** a real file's own item; its check penalty and damage (text stat lines: no engine
+/// row exists for them); an own armour beside worn catalog armour (counts only by what it beats it by).
+#[test]
+fn import_own_armor_bonus_reaches_the_sheet() {
+    let (root, _, _) = import(&fixture("pcg_own_item.pcg"), &tempdir("own-item"), "own-item");
+    let custom = load_character_custom_at_root(&root).unwrap();
+    let hauberk = custom.equipment.iter().find(|record| record.name == "Invented Test Hauberk").expect("the own item");
+    assert!(hauberk.worn, "worn in the Armor place");
+
+    let loaded = load_saved_character_at_root(&root).unwrap();
+    let item_id = format!("{}{}", crate::character_custom::CUSTOM_ITEM_PREFIX, hauberk.id);
+    let effects = &loaded.corpus_derived.equipment_effects;
+    let row = effects.per_item.iter().find(|row| row.item_id == item_id).unwrap_or_else(|| panic!("{item_id}: {:?}", effects.per_item));
+    assert_eq!(row.armor_class_bonus, Some(3));
+    let explanation = |id: &str| loaded.explanations.iter().find(|row| row.id == id).unwrap_or_else(|| panic!("{id}"));
+    let armor_class = explanation("defense.baseline_armor_class");
+    assert!(armor_class.detail.contains("Invented Test Hauberk"), "{}", armor_class.detail);
+    let part = explanation(codex::rules_core::pilot_compute::ArmorClassPart::of_bonus_type(Some("Armor")).id());
+    assert!(part.value >= 3 && part.detail.contains("+3 Armor (Invented Test Hauberk)"), "{part:?}");
+
+    let request = crate::print::PrintRequest { paper: crate::print::Paper::A4, sections: Some(crate::print::PrintSections::FIRST_TIME), campaigns: Vec::new() };
+    let document = crate::print::sheet_document_at_root(&root, &request).expect("the document builds");
+    let block = document.blocks.iter().find(|block| block.heading == "Armor and Shields").expect("the Armor and Shields block");
+    let line = block.rows.iter().find(|line| line.label.contains("Invented Test Hauberk")).unwrap_or_else(|| panic!("{:?}", block.rows));
+    assert_eq!(line.values[0], "+3");
+
+    let notes = load_character_bio_at_root(&root).unwrap().notes;
+    assert!(notes.contains("- Invented Test Hauberk: not in our books: kept as your own item"), "{notes}");
+    std::fs::remove_dir_all(&root).ok();
 }

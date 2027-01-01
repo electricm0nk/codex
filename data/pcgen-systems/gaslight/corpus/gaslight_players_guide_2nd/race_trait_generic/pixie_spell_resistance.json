@@ -1,0 +1,50 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T18:11:23Z",
+  "data": {
+    "key": "Pixie ~ Spell resistance",
+    "name": "Spell resistance",
+    "description": "Pixies have a natural spell resistance equal to 5 + class levels.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Pixie ~ Spell resistance"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Pixie Race Trait.SpecialQuality"
+      },
+      {
+        "key": "DESC",
+        "value": "Pixies have a natural spell resistance equal to 5 + class levels."
+      },
+      {
+        "key": "SR",
+        "value": "TL+8"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p."
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "gaslight/battlefield_press/gaslight/gaslight_players_guide_2nd/gaslight_abilities_racial.lst",
+    "sha256": "4a08a1fd13366100916bb6f89c43000f52ed2621bed79d3f41480048950da7b6",
+    "line": 51,
+    "record_key": "Pixie ~ Spell resistance"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

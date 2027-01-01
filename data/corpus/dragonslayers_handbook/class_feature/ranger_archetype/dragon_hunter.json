@@ -1,0 +1,108 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T06:47:31Z",
+  "data": {
+    "key": "Ranger Archetype ~ Dragon Hunter",
+    "name": "Dragon Hunter",
+    "class": "Ranger Archetype",
+    "description": "The quintessential dragonslayers, dragon hunters are experts at forging through the wilds in search of great wyrms.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Ranger Archetype ~ Dragon Hunter"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Archetype"
+      },
+      {
+        "key": "TYPE",
+        "value": "Archetype.RangerArchetype.RangerTrack.RangerFavoredEnemy"
+      },
+      {
+        "key": "PRECLASS",
+        "value": "1,Ranger=1"
+      },
+      {
+        "key": "PREMULT",
+        "value": "1,[PREABILITY:1,CATEGORY=Archetype,Ranger Archetype ~ Dragon Hunter],[!PREABILITY:1,CATEGORY=Archetype,TYPE.RangerTrack,TYPE.RangerFavoredEnemy]"
+      },
+      {
+        "key": "DESC",
+        "value": "The quintessential dragonslayers, dragon hunters are experts at forging through the wilds in search of great wyrms."
+      },
+      {
+        "key": "ABILITY",
+        "value": "Ranger Class Feature|AUTOMATIC|Dragon Hunter ~ Class Skills|PRECLASS:1,Ranger=1"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Ranger Class Feature|AUTOMATIC|Dragon Hunter ~ Predatory Deduction|PRECLASS:1,Ranger=1"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Ranger Class Feature|AUTOMATIC|Dragon Hunter ~ Wyrm Hatred|PRECLASS:1,Ranger=1"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Ranger Class Feature|AUTOMATIC|Dragon Hunter ~ Dragoncrafting|PRECLASS:1,Ranger=5"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Ranger Class Feature|AUTOMATIC|Dragon Hunter ~ Undaunted|PRECLASS:1,Ranger=10"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Ranger Class Feature|AUTOMATIC|Dragon Hunter ~ Expert Dragoncrafter|PRECLASS:1,Ranger=15"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Ranger Class Feature|AUTOMATIC|Dragon Hunter ~ Elemental Resilience|PRECLASS:1,Ranger=20"
+      },
+      {
+        "key": "COST",
+        "value": "0"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.22"
+      },
+      {
+        "key": "PREMULT",
+        "value": "1,[PREABILITY:1,CATEGORY=Archetype,Ranger Archetype ~ Dragon Hunter],[!PREFACT:1,ABILITIES,Ranger_Archetype_Track=True,Ranger_Archetype_FavoredEnemy=True]"
+      },
+      {
+        "key": "FACT",
+        "value": "Ranger_CF_Track|true"
+      },
+      {
+        "key": "FACT",
+        "value": "Ranger_CF_FavoredEnemy|true"
+      },
+      {
+        "key": "FACT",
+        "value": "Ranger_Archetype_Track|true"
+      },
+      {
+        "key": "FACT",
+        "value": "Ranger_Archetype_FavoredEnemy|true"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/dragonslayers_handbook/dsh_abilities_class.lst",
+    "sha256": "4b5cd150429a76968d453ae2cc570c187ea47f5b00c33b26f2af530f791eaf07",
+    "line": 30,
+    "record_key": "Ranger Archetype ~ Dragon Hunter"
+  },
+  "wiring_class": "computed",
+  "wiring_class_signals": [
+    "computed:pre_guard"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

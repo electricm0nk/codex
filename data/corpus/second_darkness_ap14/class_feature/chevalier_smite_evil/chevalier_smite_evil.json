@@ -1,0 +1,49 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T06:47:31Z",
+  "data": {
+    "key": "Chevalier Smite Evil",
+    "name": "Chevalier Smite Evil",
+    "class": "Chevalier",
+    "description": "1/day, adds + %1 to attack roll and deals %2 extra points of damage|CHA|TL-HD",
+    "raw_tokens": [
+      {
+        "key": "OUTPUTNAME",
+        "value": "Smite Evil"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "SpecialAttack.Supernatural"
+      },
+      {
+        "key": "DESC",
+        "value": "1/day, adds + %1 to attack roll and deals %2 extra points of damage|CHA|TL-HD"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.63"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/adventure_path/second_darkness/ap14/ap14_abilities_class.lst",
+    "sha256": "a359416fd5eaea9ef292cad4798d9c13f9f2f5d0b8a178acc5cac102e62b43df",
+    "line": 12,
+    "record_key": "Chevalier Smite Evil"
+  },
+  "wiring_class": "derived",
+  "wiring_class_signals": [
+    "derived:prose_formula_segment",
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

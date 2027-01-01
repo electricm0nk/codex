@@ -1,0 +1,52 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:20:29Z",
+  "data": {
+    "key": "Persistent Curse",
+    "name": "Persistent Curse",
+    "description": "The spells of the curse subtype that you cast require more power to remove.",
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "FEAT"
+      },
+      {
+        "key": "TYPE",
+        "value": "General"
+      },
+      {
+        "key": "PREABILITY",
+        "value": "1,CATEGORY=FEAT,Potent Curse"
+      },
+      {
+        "key": "PRESPELLTYPE",
+        "value": "1,Arcane=3,Divine=3"
+      },
+      {
+        "key": "DESC",
+        "value": "The spells of the curse subtype that you cast require more power to remove."
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.13"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/12_to_midnight/curses/curses_feats.lst",
+    "sha256": "e5269ac77a6f412cf85cdf557fe1f61e46106041e19298300741434d8cc58273",
+    "line": 12,
+    "record_key": "Persistent Curse"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

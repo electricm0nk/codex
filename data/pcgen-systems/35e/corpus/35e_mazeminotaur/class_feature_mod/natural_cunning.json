@@ -1,0 +1,32 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "data": {
+    "key": "Natural Cunning",
+    "name": "Natural Cunning",
+    "description": null,
+    "mod_of": {
+      "kind": "class_feature",
+      "key": "Natural Cunning",
+      "category": "Special Ability"
+    },
+    "raw_tokens": [
+      {
+        "key": "TEMPLATE",
+        "value": "Natural Cunning"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/behemoth3/masters_and_minions/maze_of_the_minotaur/mazeminotaur_abilities_class.lst",
+    "sha256": "f35fe90111ac385fe751b260c70bc78839fa85b61a8eb658033710a824e9ee26",
+    "line": 14,
+    "record_key": "CATEGORY=Special Ability|Natural Cunning.MOD"
+  },
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

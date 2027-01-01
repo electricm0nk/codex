@@ -1,0 +1,32 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T03:04:07Z",
+  "data": {
+    "member_types": [
+      "Performance"
+    ],
+    "key": "Leapfrog",
+    "category": "Combat",
+    "name": "Leapfrog",
+    "description": "You can use an opponent as a springboard. When you spend a swift action to attempt a performance combat check after a successful charge attack or combat maneuver, you gain a +2 bonus on your performance combat check and gain a +4 bonus on your next Acrobatics, Climb, Fly, Ride, or Swim check attempted before the end of your next turn.",
+    "prerequisites": [
+      "PRESKILL:1,Acrobatics=3",
+      "PRETEXT:Acrobatics 3 ranks."
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/people_of_the_river/potr_feats.lst",
+    "sha256": "746d5df2f783cef41d8ebc9b7f17e774534c2ae5a06d164bb78a6db939b68a82",
+    "line": 21,
+    "record_key": "Leapfrog"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

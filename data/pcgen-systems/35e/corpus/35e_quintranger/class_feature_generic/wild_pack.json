@@ -1,0 +1,56 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:24:29Z",
+  "data": {
+    "key": "Wild Pack",
+    "name": "Wild Pack",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Class.Hidden"
+      },
+      {
+        "key": "VISIBLE",
+        "value": "NO"
+      },
+      {
+        "key": "SAB",
+        "value": "Wild Pack (Ex)"
+      },
+      {
+        "key": "DEFINE",
+        "value": "WildPackLvl|0"
+      },
+      {
+        "key": "FOLLOWERS",
+        "value": "Wild Pack|var(\"CL=Wild Hunter\")"
+      },
+      {
+        "key": "COMPANIONLIST",
+        "value": "Wild Pack|Dog (Riding)"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/mongoose_publishing/collectors_series/quintessential_ranger/quintranger_abilities_class.lst",
+    "sha256": "9f73acfc63d11a7b05453028d98f444032111968fda59acb7bf11a0044251f90",
+    "line": 249,
+    "record_key": "Wild Pack"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

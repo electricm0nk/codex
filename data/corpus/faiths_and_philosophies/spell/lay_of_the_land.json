@@ -1,0 +1,26 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T02:23:27Z",
+  "data": {
+    "key": "Lay of the Land",
+    "school": "Divination",
+    "level": 2,
+    "description": "In a flash of recognition, you learn about the geography of your surroundings within a radius of (max(1,floor(CASTERLEVEL/2))) miles. This instant familiarity grants you a +(min(5,CASTERLEVEL)) insight bonus on Knowledge (geography) checks and Survival checks to avoid getting lost so long as you remain in the affected area. Additionally, for the duration of the spell you can make Knowledge (geography) checks regarding the affected area as though you were trained in that skill."
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/faiths_and_philosophies/fap_spells.lst",
+    "sha256": "8dc453fc6d1349af3e168244f60d56f38ec7c10aa9f2803b9d3813ccb5bfed72",
+    "line": 15,
+    "record_key": "Lay of the Land"
+  },
+  "wiring_class": "derived",
+  "wiring_class_signals": [
+    "derived:prose_expr"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

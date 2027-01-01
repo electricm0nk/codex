@@ -1,0 +1,51 @@
+{
+  "codex_generated_name": false,
+  "completeness": "full",
+  "data": {
+    "category": "General",
+    "cost_gp": 150.0,
+    "description": "This brass timepiece can be wound with a small key, causing it to count down until it reaches the end of its duration, at which point it emits a small chime. Most dials have a maximum duration of 60 minutes, with each turn of a key adding 10 minutes, though some are crafted with longer or shorter durations and intervals.",
+    "key": "Clockwork Dial",
+    "name": "Clockwork Dial",
+    "raw_bonus_chains": [],
+    "raw_tokens": [
+      {
+        "key": "TYPE",
+        "value": "Goods.General"
+      },
+      {
+        "key": "COST",
+        "value": "150"
+      },
+      {
+        "key": "WT",
+        "value": ".5"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.4"
+      },
+      {
+        "key": "DESC",
+        "value": "This brass timepiece can be wound with a small key, causing it to count down until it reaches the end of its duration, at which point it emits a small chime. Most dials have a maximum duration of 60 minutes, with each turn of a key adding 10 minutes, though some are crafted with longer or shorter durations and intervals."
+      }
+    ],
+    "weight_lbs": 0.5
+  },
+  "ingested_at": "2026-12-24T03:03:29Z",
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "population": "in_scope",
+  "source": {
+    "kind": "lst_token",
+    "line": 12,
+    "path": "pathfinder/paizo/player_companion/merchants_manifest/mmf_equip_general.lst",
+    "record_key": "Clockwork Dial",
+    "sha256": "f3e90d75e53dc1b5667b24071dddef0bf0ff3b2f6504ddbcdd17900a8f3448aa"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:literal_magnitudes_only"
+  ]
+}

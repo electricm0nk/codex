@@ -1,0 +1,27 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T02:23:27Z",
+  "data": {
+    "key": "Master's Mutation",
+    "school": "Transmutation",
+    "level": 5,
+    "description": "You can mold the ephemeral substance of the Outer Planes, mutating one summoned creature that you control to better suit your needs. Select up to two of the following abilities and grant them to the target for the spell's duration: burrow 30 feet, climb 40 feet, constrict, darkvision 90 feet, ferocity, fly 60 feet (average maneuverability), grab, jet, low-light vision, poison, rake, scent, swim 60 feet, trample, trip, or water breathing. Additionally, instead of selecting an ability, you can replace one of the target's primary natural attacks with another natural attack that deals the same amount of damage, such as replacing a Medium target's bite attack (1d6) with a gore attack (1d6). If you choose to alter a creature's natural attacks, all attacks of the chosen type are altered. A summoner can target his eidolon with this spell."
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/monster_summoners_handbook/msh_spells.lst",
+    "sha256": "37fdbb6b46f01f851a921ffd589bb4eefc7a36813c4253c2214510e58713fe29",
+    "line": 16,
+    "record_key": "Master's Mutation"
+  },
+  "wiring_class": "derived",
+  "wiring_class_signals": [
+    "derived:prose_expr",
+    "derived:range_keyword"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

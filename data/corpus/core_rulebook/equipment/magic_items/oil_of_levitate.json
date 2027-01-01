@@ -5,7 +5,7 @@
     "cost_gp": 300.0,
     "description": "Allows you to move yourself, another creature, or an object up and down as you wish for 3 minutes.",
     "key": "Oil of Levitate",
-    "name": "Potion",
+    "name": "Oil of Levitate",
     "raw_bonus_chains": [],
     "raw_tokens": [
       {

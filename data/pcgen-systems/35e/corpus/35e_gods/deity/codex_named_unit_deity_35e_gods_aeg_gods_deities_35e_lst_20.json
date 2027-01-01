@@ -1,0 +1,75 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-26T22:38:24Z",
+  "data": {
+    "key": "Codex-Named Unit (deity_35e_gods_aeg_gods_deities_35e_lst_20)",
+    "name": "Codex-Named Unit (deity_35e_gods_aeg_gods_deities_35e_lst_20)",
+    "raw_tokens": [
+      {
+        "key": "NAMEISPI",
+        "value": "YES"
+      },
+      {
+        "key": "DOMAINS",
+        "value": "Good|PREALIGN:LG,NG,CG"
+      },
+      {
+        "key": "DOMAINS",
+        "value": "Healing,Nature,Weather"
+      },
+      {
+        "key": "FACT",
+        "value": "Symbol|Tree"
+      },
+      {
+        "key": "FACT",
+        "value": "Title|The Green Mother, Empress of the Elements, Lifebringer"
+      },
+      {
+        "key": "FACT",
+        "value": "Worshippers|Sylvan Forces"
+      },
+      {
+        "key": "FACTSET",
+        "value": "Pantheon|AEG_Gods"
+      },
+      {
+        "key": "DEITYWEAP",
+        "value": "Quarterstaff"
+      },
+      {
+        "key": "ALIGN",
+        "value": "NG"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.151"
+      },
+      {
+        "key": "PREALIGN",
+        "value": "LG,NG,CG"
+      }
+    ],
+    "description": null
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/alderac_entertainment_group/gods/gods_35e/aeg_gods_deities_35e.lst",
+    "sha256": "2ec8f4f0d84371f210a060fabb8f0da1233376bc057b15cb639e5dcf9863de43",
+    "line": 20,
+    "record_key": "Codex-Named Unit (deity_35e_gods_aeg_gods_deities_35e_lst_20)"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:simple_filename_kind_ingest"
+  ],
+  "license": "PI-REDACTED",
+  "pi_field": "name",
+  "pi_marker": "redacted",
+  "codex_generated_name": true,
+  "rename": {
+    "reason": "name_pi_blocked",
+    "coordinate": "35e_gods:aeg_gods_deities_35e.lst:20"
+  }
+}

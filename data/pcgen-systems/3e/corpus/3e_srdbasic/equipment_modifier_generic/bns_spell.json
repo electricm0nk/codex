@@ -1,0 +1,72 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:57:13Z",
+  "data": {
+    "key": "BNS_SPELL",
+    "name": "|Bonus Spell",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "BNS_SPELL"
+      },
+      {
+        "key": "TYPE",
+        "value": "Armor.Shield.Weapon.Amulet.Belt.Bracer.Cape.Glove.Headgear.Instrument.Mantle.Ring.Robe.Shirt.Eyegear.Boot.Staff.Rod"
+      },
+      {
+        "key": "COST",
+        "value": "(1000*max((%CHOICE),1)*max((%CHOICE),(1/2)))"
+      },
+      {
+        "key": "VISIBLE",
+        "value": "QUALIFY"
+      },
+      {
+        "key": "ITYPE",
+        "value": "Enhancement.Magic"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "srdmagicitemscreatingmagicitems"
+      },
+      {
+        "key": "PREMULT",
+        "value": "1,[PREMULT:2,[PRETYPE:1,Enhancement],[PRETYPE:1,Armor,Shield,Weapon]],[PRETYPE:1,Amulet,Belt,Bracer,Cape,Glove,Headgear,Instrument,Mantle,Ring,Robe,Shirt,Eyegear,Boot]"
+      },
+      {
+        "key": "BONUS",
+        "value": "SPELLCAST|CLASS=Any;LEVEL=%CHOICE|1"
+      },
+      {
+        "key": "SPROP",
+        "value": "bonus spell"
+      },
+      {
+        "key": "CHOOSE",
+        "value": "NUMBER|0|1|2|3|4|5|6|7|8|9|MULTIPLE|TITLE=Spell Level"
+      },
+      {
+        "key": "CHOOSE",
+        "value": "NUMBER|0|1|2|3|4|5|6|7|8|9|MULTIPLE|TITLE=Spell Level"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/wizards_of_the_coast/srd/basics/srd_equipmods_magic.lst",
+    "sha256": "b1a72cafe1c52d61f1568f91d39f7f6fe1aa079f95a133241ef565795cd624d2",
+    "line": 141,
+    "record_key": "BNS_SPELL"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

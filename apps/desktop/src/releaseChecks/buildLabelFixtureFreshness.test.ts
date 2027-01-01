@@ -51,7 +51,7 @@ function readPackageJsonVersion(): string {
 // from the tranche/11 cut. Some files also carry unrelated arbitrary version
 // placeholders (e.g. '0.0.0-test') for isolated formatter tests — those
 // aren't "the current build" fixture and must not be flagged here.
-const STALE_LABEL = 'Codex 0.11.0-test';
+const STALE_LABEL = 'Codex 0.46.0-test';
 
 function verifiesFixturesCarryCurrentTrancheBuildLabel() {
   const pkgVersion = readPackageJsonVersion();

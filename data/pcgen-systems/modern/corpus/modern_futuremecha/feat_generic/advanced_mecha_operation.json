@@ -1,0 +1,56 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T18:03:05Z",
+  "data": {
+    "key": "Advanced Mecha Operation",
+    "name": "Advanced Mecha Operation",
+    "description": "You have received advanced training or extensive practice in mecha movement. When you are operating a mecha of the chosen size, you gain a +1 dodge bonus to Defense",
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "FEAT"
+      },
+      {
+        "key": "TYPE",
+        "value": "General.Mecha"
+      },
+      {
+        "key": "PREABILITY",
+        "value": "1,CATEGORY=FEAT,Mecha Operation"
+      },
+      {
+        "key": "DESC",
+        "value": "You have received advanced training or extensive practice in mecha movement. When you are operating a mecha of the chosen size, you gain a +1 dodge bonus to Defense"
+      },
+      {
+        "key": "MULT",
+        "value": "YES"
+      },
+      {
+        "key": "CHOOSE",
+        "value": "STRING|Colossal|Gargantuan|Huge|Large"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "FutureMecha"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "modern/wizards_of_the_coast/msrd/future/future_mecha/futuremecha_feats.lst",
+    "sha256": "81622af6da839540cfea2c379a8100b18270fbc68eabe434c31d6bcee562c5eb",
+    "line": 15,
+    "record_key": "Advanced Mecha Operation"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

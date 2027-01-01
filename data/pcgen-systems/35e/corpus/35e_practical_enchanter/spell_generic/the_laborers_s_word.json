@@ -1,0 +1,76 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:22:50Z",
+  "data": {
+    "key": "The Laborers's Word",
+    "name": "The Laborers's Word",
+    "description": "The Laborer's Word simply does work  equivalent to that performed by a healthy, well-equipped, laborer working with the caster's skills for one hour plus one additional hour [to a maximum of eight] per three levels or part thereof. Sadly, the spell cannot work against resistance; living targets must willingly accept being brushed/cleaned/whatever. Similarly, it cannot overcome conditions which would balk a normal laborer, such as magical defenses, people holding doors shut or defending the barricade you want to tear down, and so on. Tools are unnecessary, but materials suitable for the task in question must be available if any are required; the spell can comb hair and straighten clothing on it's own, but if you want it to darn socks, it will need a bit of yarn to work with. Outside of those limitations, the nature of the task does not matter; the spell will cook, clean, hammer out metalwork, dig out coal, or dig ditches just as well as the caster could  or better, if, say, the caster happens to be bedridden at the moment. Such work cannot be \"dispelled\"; it's actually done. It can be undone through normal means however.",
+    "raw_tokens": [
+      {
+        "key": "CLASSES",
+        "value": "ALL=2"
+      },
+      {
+        "key": "SCHOOL",
+        "value": "Universal"
+      },
+      {
+        "key": "COMPS",
+        "value": "V, S"
+      },
+      {
+        "key": "CASTTIME",
+        "value": "One Standard Action"
+      },
+      {
+        "key": "RANGE",
+        "value": "Close"
+      },
+      {
+        "key": "TARGETAREA",
+        "value": "Special"
+      },
+      {
+        "key": "DURATION",
+        "value": "Instantaneous"
+      },
+      {
+        "key": "SAVEINFO",
+        "value": "Will Negates"
+      },
+      {
+        "key": "SPELLRES",
+        "value": "Yes (Harmless)"
+      },
+      {
+        "key": "PRETEMPLATE",
+        "value": "1,01 - Allow Hedge Magic Spells for non-feat users"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.132"
+      },
+      {
+        "key": "DESC",
+        "value": "The Laborer's Word simply does work  equivalent to that performed by a healthy, well-equipped, laborer working with the caster's skills for one hour plus one additional hour [to a maximum of eight] per three levels or part thereof. Sadly, the spell cannot work against resistance; living targets must willingly accept being brushed/cleaned/whatever. Similarly, it cannot overcome conditions which would balk a normal laborer, such as magical defenses, people holding doors shut or defending the barricade you want to tear down, and so on. Tools are unnecessary, but materials suitable for the task in question must be available if any are required; the spell can comb hair and straighten clothing on it's own, but if you want it to darn socks, it will need a bit of yarn to work with. Outside of those limitations, the nature of the task does not matter; the spell will cook, clean, hammer out metalwork, dig out coal, or dig ditches just as well as the caster could  or better, if, say, the caster happens to be bedridden at the moment. Such work cannot be \"dispelled\"; it's actually done. It can be undone through normal means however."
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/distant_horizons_games/the_practical_enchanter/practical_enchanter_spells.lst",
+    "sha256": "246d323484d4d225c6b33012838872f113a5f2c3df1cf0f4e942293d6bf84778",
+    "line": 681,
+    "record_key": "The Laborers's Word"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

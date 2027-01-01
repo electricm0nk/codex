@@ -1,0 +1,29 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T03:04:07Z",
+  "data": {
+    "key": "Emergency Attunement",
+    "category": "General",
+    "name": "Emergency Attunement",
+    "description": "You can adapt your defenses to any situation. As a standard action, you can alter one of your ongoing abjuration or transmutation spells. It must be currently affecting you and must grant a choice of options when cast. You change its benefit to a different one from the same list. In order to accomplish this, you must make a successful Spellcraft check (DC equal to 10 + the level of the spell to be altered). The duration of the spell is reduced to half of the spell’s remaining duration. For example, a 7thlevel wizard could change her resist energy ( fire) spell with 50 minutes of its duration remaining into resist energy (cold), but the new duration would be 25 minutes. This ability does not change the benefit for any other creatures targeted by the original spell.",
+    "prerequisites": [
+      "PRETEXT:Prerequisite: Spellcraft 7 ranks.",
+      "PRESKILL:1,Spellcraft=7"
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/pathfinder_society_primer/pfsp_feats.lst",
+    "sha256": "d1967feba9f342f7660a42d14347c50b4e6edeb0e89b6f67b0b8528b27ab9de6",
+    "line": 17,
+    "record_key": "Emergency Attunement"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

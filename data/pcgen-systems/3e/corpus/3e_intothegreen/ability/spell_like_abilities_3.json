@@ -1,0 +1,48 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:52:26Z",
+  "data": {
+    "key": "Horned Man ~ Spell-like Abilities",
+    "name": "Spell-like Abilities",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Horned Man ~ Spell-like Abilities"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "SPELLS",
+        "value": "Innate|TIMES=ATWILL|CASTERLEVEL=13|Dominate Animal|Speak with Animals|Speak with Plants"
+      },
+      {
+        "key": "SPELLS",
+        "value": "Innate|TIMES=3|CASTERLEVEL=9|Charm Person or Animal|Control Plants"
+      },
+      {
+        "key": "SPELLS",
+        "value": "Innate|TIMES=1|CASTERLEVEL=13|Control Weather|Summon Nature's Ally VII"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/dragonwing_games/bastion_press/into_the_green/intothegreen_abilities.lst",
+    "sha256": "08038daaf1ed9b542fbe1a7d78a13957040290efbe7fde28313793d99037d274",
+    "line": 28,
+    "record_key": "Horned Man ~ Spell-like Abilities"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

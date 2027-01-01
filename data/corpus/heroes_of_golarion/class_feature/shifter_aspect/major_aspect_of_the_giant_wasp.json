@@ -1,0 +1,86 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-15T20:51:08Z",
+  "data": {
+    "key": "Shifter Aspect ~ Giant Wasp ~ Major",
+    "name": "Major Aspect of the Giant Wasp",
+    "class": "Shifter Aspect",
+    "description": "Your shape changes to that of a giant wasp. This ability uses the vermin shape spell, rather than beast shape, for the purposes of wild shape. While in this form, you gain a fly speed of %1 feet|if(ShifterGiantWaspAspectLVL<8,40,if(ShifterGiantWaspAspectLVL<15,60,80))",
+    "raw_tokens": [
+      {
+        "key": "SORTKEY",
+        "value": "Aspect_of_the_GiantWasp_3"
+      },
+      {
+        "key": "KEY",
+        "value": "Shifter Aspect ~ Giant Wasp ~ Major"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "SpecialQuality.Supernatural"
+      },
+      {
+        "key": "DESC",
+        "value": "Your shape changes to that of a giant wasp. This ability uses the vermin shape spell, rather than beast shape, for the purposes of wild shape. While in this form, you gain a fly speed of %1 feet|if(ShifterGiantWaspAspectLVL<8,40,if(ShifterGiantWaspAspectLVL<15,60,80))"
+      },
+      {
+        "key": "DESC",
+        "value": "(clumsy),|PREVARLT:ShifterGiantWaspAspectLVL,8"
+      },
+      {
+        "key": "DESC",
+        "value": "(average),|PREMULT:2,[PREVARGTEQ:ShifterGiantWaspAspectLVL,8],[PREVARLT:ShifterGiantWaspAspectLVL,15]"
+      },
+      {
+        "key": "DESC",
+        "value": "(good),|PREVARGTEQ:ShifterGiantWaspAspectLVL,15"
+      },
+      {
+        "key": "DESC",
+        "value": "and swarms and vermin do not attack you unless magically commanded to do so."
+      },
+      {
+        "key": "DESC",
+        "value": "At 8th level, this fly speed increases to 60 feet (average), and you gain a sting attack usable %1 times per day, which applies the following poison. &nl; Wasp Venom (Ex): Stingâ€\"injury; save Fort DC = %2; frequency 1/round for 4 rounds; effect 1d3 Dex damage; cure 2 consecutive saves.|3+WIS|10+(ShifterGiantWaspAspectLVL/2)+CON|PREVARGTEQ:ShifterGiantWaspAspectLVL,8"
+      },
+      {
+        "key": "DESC",
+        "value": "&nl; At 15th level, your fly speed increases to 80 feet (good), and you can attempt to gain control of a mindless swarm as a full-round action. To gain control of the swarm, you must succeed at a Charisma check against a DC of 10 + the swarmâ€™s CR. You can direct the swarm to disperse, remain in a designated location, or attack an opponent. This control lasts for %1 rounds.|ShifterGiantWaspAspectLVL/2"
+      },
+      {
+        "key": "MOVE",
+        "value": "Fly,0"
+      },
+      {
+        "key": "TEMPBONUS",
+        "value": "PC|MOVEADD|TYPE.Fly|if(ShifterGiantWaspAspectLVL<8,40,if(ShifterGiantWaspAspectLVL<15,60,80))"
+      },
+      {
+        "key": "TEMPBONUS",
+        "value": "PC|VAR|Maneuverability|if(ShifterGiantWaspAspectLVL<8,1,if(ShifterGiantWaspAspectLVL<15,3,4))"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/heroes_of_golarion/heog_abilities_class.lst",
+    "sha256": "dd1cf1089516e3f51a57c06da70954c3cf2a4c255ab95ce00245c90d81d0aeac",
+    "line": 313,
+    "record_key": "Shifter Aspect ~ Giant Wasp ~ Major"
+  },
+  "wiring_class": "computed",
+  "wiring_class_signals": [
+    "computed:pre_guard",
+    "computed:tempbonus",
+    "derived:prose_formula_segment"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

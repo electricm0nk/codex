@@ -1,0 +1,64 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T18:03:05Z",
+  "data": {
+    "key": "LRG_QUAD_MCH",
+    "name": "Quadrupedal",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "LRG_QUAD_MCH"
+      },
+      {
+        "key": "TYPE",
+        "value": "Superstructure"
+      },
+      {
+        "key": "COST",
+        "value": "0"
+      },
+      {
+        "key": "VISIBLE",
+        "value": "QUALIFY"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "FutureMecha"
+      },
+      {
+        "key": "PRETYPE",
+        "value": "1,Large"
+      },
+      {
+        "key": "PRETYPE",
+        "value": "1,Large,Huge,Gargantuan,Colossal"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|M_BaseSpeed|10"
+      },
+      {
+        "key": "SPROP",
+        "value": " -- QUADRUPEDAL gains a +4 stability bonus on checks made to resist bull rush and trip attempts"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "modern/wizards_of_the_coast/msrd/future/future_mecha/futuremecha_equipmods.lst",
+    "sha256": "988df935f2628fdf07a37d82560692ac5206e1c2b93bc15fc91c71f9fb0f7561",
+    "line": 33,
+    "record_key": "LRG_QUAD_MCH"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

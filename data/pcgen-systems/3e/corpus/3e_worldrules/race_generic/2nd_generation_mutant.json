@@ -1,0 +1,128 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:56:39Z",
+  "data": {
+    "key": "2nd Generation Mutant",
+    "name": "2nd Generation Mutant",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "STARTFEATS",
+        "value": "1"
+      },
+      {
+        "key": "SIZE",
+        "value": "M"
+      },
+      {
+        "key": "MOVE",
+        "value": "Walk,30"
+      },
+      {
+        "key": "FACE",
+        "value": "5,5"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|RacialAdjust|1"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|MPoints|10"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|MPointsTotal|10"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|MPointsSpent|0"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|DPoints|10"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|DPointsTotal|10"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|DPointsSpent|0"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|CMove|30"
+      },
+      {
+        "key": "CSKILL",
+        "value": "Concentration"
+      },
+      {
+        "key": "SAB",
+        "value": "Medical Incompatibility (-2)"
+      },
+      {
+        "key": "DEFINE",
+        "value": "RacialAdjust|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "MPoints|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "MPointsTotal|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "MPointsSpent|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "DPoints|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "DPointsTotal|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "DPointsSpent|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "CMove|0"
+      },
+      {
+        "key": "RACETYPE",
+        "value": "Humanoid"
+      },
+      {
+        "key": "TEMPLATE",
+        "value": "CHOOSE:[redacted PI]|[redacted PI]|Radical|[redacted PI]|[redacted PI]|[redacted PI]|[redacted PI]"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.9"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/rpg_objects/darwins_world/world_rules/worldrulesraces.lst",
+    "sha256": "7b8a6327d8f781ca5ae1e9265b5d58c925193f758371cc8b726c897a3eb50589",
+    "line": 14,
+    "record_key": "2nd Generation Mutant"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "PI-REDACTED",
+  "pi_field": "raw_tokens",
+  "pi_marker": "redacted",
+  "codex_generated_name": false,
+  "rename": null
+}

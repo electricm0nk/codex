@@ -1,0 +1,46 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:42:35Z",
+  "data": {
+    "key": "Vrock ~ Summon Demon",
+    "name": "Summon Demon",
+    "description": "Once per day a vrock can attempt to summon 2d10 dretches or another vrock with a 35%% chance of success. This ability is the equivalent of a 3rd-level spell.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Vrock ~ Summon Demon"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "VrockRaceTrait.SpecialAttack.SpellLike"
+      },
+      {
+        "key": "VISIBLE",
+        "value": "YES"
+      },
+      {
+        "key": "DESC",
+        "value": "Once per day a vrock can attempt to summon 2d10 dretches or another vrock with a 35%% chance of success. This ability is the equivalent of a 3rd-level spell."
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/wizards_of_the_coast/rsrd/basics/rsrd_abilities_race.lst",
+    "sha256": "7de9eb26fecc48989a24b8ae1815a34795fa4bdd638078a45da02a3f654a8023",
+    "line": 1416,
+    "record_key": "Vrock ~ Summon Demon"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

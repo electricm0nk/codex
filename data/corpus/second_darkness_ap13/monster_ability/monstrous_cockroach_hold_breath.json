@@ -1,0 +1,38 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T03:04:51Z",
+  "data": {
+    "codex_generated_name": false,
+    "corpus_key": "Monstrous Cockroach Hold Breath",
+    "delivery": "Extraordinary",
+    "description": "A monstrous cockroach can hold its breath for %1 rounds before it risks drowning",
+    "description_variables": [
+      "CONSCORE*4"
+    ],
+    "facet": "SpecialQuality",
+    "key": "second_darkness_ap13:monster_ability:monstrous_cockroach_hold_breath",
+    "name": "Monstrous Cockroach Hold Breath",
+    "owners": [
+      "second_darkness_ap13:monster:monstrous_cockroach"
+    ],
+    "rename": null,
+    "source_page": "p.84",
+    "traits": []
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/adventure_path/second_darkness/ap13/ap13_abilities_race.lst",
+    "sha256": "ccb0f846b77b21e4c586a8d5f9b01df3a0fa24aa40cff7b1120021058645d9af",
+    "line": 18,
+    "record_key": "Monstrous Cockroach Hold Breath"
+  },
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "wiring_class": "derived",
+  "wiring_class_signals": [
+    "derived:prose_formula_segment",
+    "display:no_magnitude_token"
+  ]
+}

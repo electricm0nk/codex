@@ -1,0 +1,44 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:59:42Z",
+  "data": {
+    "key": "Assault Training",
+    "name": "Assault Training",
+    "description": "You have received specialized training in the boarding and seizing of enemy spacecraft, space stations and planetary bases.",
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "FEAT"
+      },
+      {
+        "key": "TYPE",
+        "value": "AdvancedTraining"
+      },
+      {
+        "key": "DESC",
+        "value": "You have received specialized training in the boarding and seizing of enemy spacecraft, space stations and planetary bases."
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.13"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "modern/rpg_objects/blood_and_space/high_flyers_and_ground_pounders/bns_hfngp_feats_advanced_training.lst",
+    "sha256": "ffbaf4867ddfecf2c283f4b6e4a6b48c1584a05365372528849804faf690619c",
+    "line": 6,
+    "record_key": "Assault Training"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

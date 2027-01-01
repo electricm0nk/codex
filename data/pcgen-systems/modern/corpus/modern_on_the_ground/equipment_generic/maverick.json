@@ -1,0 +1,64 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:59:31Z",
+  "data": {
+    "key": "Maverick",
+    "name": "Maverick",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "TYPE",
+        "value": "Weapon.Ranged.Military.Vehicle.Projectile.Ballistic"
+      },
+      {
+        "key": "CRITMULT",
+        "value": "x2"
+      },
+      {
+        "key": "CRITRANGE",
+        "value": "1"
+      },
+      {
+        "key": "DAMAGE",
+        "value": "10d12"
+      },
+      {
+        "key": "RANGE",
+        "value": "300"
+      },
+      {
+        "key": "SIZE",
+        "value": "H"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.7"
+      },
+      {
+        "key": "SPROP",
+        "value": "Magazine varies"
+      },
+      {
+        "key": "FACT",
+        "value": "RateOfFire|S"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "modern/rpg_objects/blood_and_guts_2/on_the_ground/on_the_ground_equipment_weapons.lst",
+    "sha256": "f377ac1e2cfd4c8c5b5c2cec0eafb383f04fbb4a628b551806284aa3de4dc390",
+    "line": 17,
+    "record_key": "Maverick"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

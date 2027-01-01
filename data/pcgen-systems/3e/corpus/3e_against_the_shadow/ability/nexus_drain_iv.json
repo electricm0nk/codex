@@ -1,0 +1,48 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:54:08Z",
+  "data": {
+    "key": "Nexus Drain IV",
+    "name": "Nexus Drain IV",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "LivingNexusAbility.NexusDrain"
+      },
+      {
+        "key": "!PREABILITY",
+        "value": "1,CATEGORY=Special Ability,TYPE.NexusDrain"
+      },
+      {
+        "key": "PREVAREQ",
+        "value": "var(\"classlevel()=Living Nexus\"),4"
+      },
+      {
+        "key": "SAB",
+        "value": "Nexus Drain (Su) [Drain 8 points of Spell Energy from a nexus]"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/fantasy_flight_games/midnight_campaign/against_the_shadow/ats_abilities.lst",
+    "sha256": "a6a493173173d278271834a11fdc90cf05298f585a73adbdcd7f4a4c7e3b36e1",
+    "line": 175,
+    "record_key": "Nexus Drain IV"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

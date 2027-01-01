@@ -1,0 +1,48 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T18:11:23Z",
+  "data": {
+    "key": "Knight of the Fey ~ Call Knight of the Fey",
+    "name": "Call Knight of the Fey",
+    "description": "At 5th level, a knight of the fey is awarded a magical horn, giving him the ability to call another knight to his aide. The knight, summoned through force of will and the sounding of the horn, will arrive in 1d10 rounds. The arriving knight will be less or more experienced than the summoner (1d6, 1-3 less, 4-6 more) by 1d4 levels. The knight will fight for the remainder of that melee combat, ensure the safety of the fellow knight and his companions, and then leave.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Knight of the Fey ~ Call Knight of the Fey"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Knight of the Fey Class Feature.SpecialQuality.Supernatural"
+      },
+      {
+        "key": "DESC",
+        "value": "At 5th level, a knight of the fey is awarded a magical horn, giving him the ability to call another knight to his aide. The knight, summoned through force of will and the sounding of the horn, will arrive in 1d10 rounds. The arriving knight will be less or more experienced than the summoner (1d6, 1-3 less, 4-6 more) by 1d4 levels. The knight will fight for the remainder of that melee combat, ensure the safety of the fellow knight and his companions, and then leave."
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p."
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "gaslight/battlefield_press/gaslight/gaslight_players_guide_2nd/gaslight_abilities_class.lst",
+    "sha256": "d2bf77812139332c56a3d544c6d190d15d848e94b3599b501b12daf6a6e9bfbd",
+    "line": 631,
+    "record_key": "Knight of the Fey ~ Call Knight of the Fey"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

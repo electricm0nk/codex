@@ -1,0 +1,48 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:41:07Z",
+  "data": {
+    "key": "Desert Rose",
+    "name": "Desert Rose",
+    "description": "You are at your best when environmental conditions are at their worst.",
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "FEAT"
+      },
+      {
+        "key": "TYPE",
+        "value": "Epic"
+      },
+      {
+        "key": "PRESKILL",
+        "value": "2,Knowledge (Nature)=12,Survival=12"
+      },
+      {
+        "key": "DESC",
+        "value": "You are at your best when environmental conditions are at their worst."
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.165"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/nitehawk_interactive/outcastia_campaign_setting/players_guidebook/ocs_book_2_feats_epic.lst",
+    "sha256": "d3935ef7809d5bed5ee0314fde1292a7e8e4414e6cafb446e20287799a9d3e9a",
+    "line": 12,
+    "record_key": "Desert Rose"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

@@ -1,0 +1,33 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T03:04:07Z",
+  "data": {
+    "key": "Animal Ally",
+    "category": "General",
+    "name": "Animal Ally",
+    "description": "Your respect for nature is so great that you can form a deep and lasting friendship with an animal. You gain an animal companion as if you were a druid of your character level -3 from the following list: badger, bird, camel, cat (small), dire rat, dog, horse, pony, snake (viper), or wolf. If you later gain an animal companion through another source (such as the Animal domain, divine bond, hunter's bond, mount, or nature bond class features), the effective druid level granted by this feat stacks with that granted by other sources.",
+    "prerequisites": [
+      "PREABILITY:1,CATEGORY=FEAT,Nature Soul",
+      "!PREABILITY:1,CATEGORY=Special Ability,TYPE.Animal Companion,TYPE.Mount,TYPE.Special Mount",
+      "PRELEVEL:MIN=4",
+      "PRETEXT:Nature Soul, character level 4th, must not have an animal companion or mount that advances as an animal companion."
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/faiths_and_philosophies/fap_feats.lst",
+    "sha256": "b961fea1c827f2c38ab1b1820b746b0d8f54d1676503e9d0f11e812c1fde1a4c",
+    "line": 12,
+    "record_key": "Animal Ally"
+  },
+  "wiring_class": "computed",
+  "wiring_class_signals": [
+    "ambiguous:prose_scaling_phrase",
+    "computed:pre_guard",
+    "derived:bonus"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

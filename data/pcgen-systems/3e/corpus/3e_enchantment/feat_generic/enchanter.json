@@ -1,0 +1,52 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:54:57Z",
+  "data": {
+    "key": "Enchanter",
+    "name": "Enchanter",
+    "description": "You possess a great deal of talent and innate potential with enchantment spells.",
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "FEAT"
+      },
+      {
+        "key": "TYPE",
+        "value": "General"
+      },
+      {
+        "key": "PREABILITY",
+        "value": "1,CATEGORY=FEAT,Spell Focus (Enchantment)"
+      },
+      {
+        "key": "DESC",
+        "value": "You possess a great deal of talent and innate potential with enchantment spells."
+      },
+      {
+        "key": "COST",
+        "value": "1"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.43"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/mongoose_publishing/encyclopaedia_arcane/enchantment/enchantment_feats.lst",
+    "sha256": "425d88c6879632521c1fe9b413cba034406586ba24b5c4e024f1350f9b649fec",
+    "line": 9,
+    "record_key": "Enchanter"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

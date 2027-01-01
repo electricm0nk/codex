@@ -1,0 +1,76 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:22:14Z",
+  "data": {
+    "key": "Imbuement ~ Unarmed",
+    "name": "Imbuement / Unarmed",
+    "description": "Once taken, the user defines this for a specific weapon type or for unarmed attacks. Weapons gain a +(level/4) enhancement bonus to hit and damage. This does not stack with a magic weapon's bonuses.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Imbuement ~ Unarmed"
+      },
+      {
+        "key": "SORTKEY",
+        "value": "Imbuement_1b_Unarmed"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "SpecialAttack.CombatEnhancements.Corruptable"
+      },
+      {
+        "key": "DEFINE",
+        "value": "ImbuementUnarmedPool|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "UnarmedImbuementLvl|0"
+      },
+      {
+        "key": "DESC",
+        "value": "Once taken, the user defines this for a specific weapon type or for unarmed attacks. Weapons gain a +(level/4) enhancement bonus to hit and damage. This does not stack with a magic weapon's bonuses."
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Unarmed Imbuement ~ DISPLAY"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|ImbuementUnarmedPool|floor((TL/7)+(0.500001))|PREVAREQ:UnarmedImbuementLvl,1"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|UnarmedImbuementLvl|1"
+      },
+      {
+        "key": "COST",
+        "value": "6"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.53"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/distant_horizons_games/eclipse_d20_classless/eclipse_abilities_combat_enhancements.lst",
+    "sha256": "636b07f45ec6835e97baf5c1063d1ac7733d6aa5b3f024f0afd82d4ef3a66644",
+    "line": 161,
+    "record_key": "Imbuement ~ Unarmed"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

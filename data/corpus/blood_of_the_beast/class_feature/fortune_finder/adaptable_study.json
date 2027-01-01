@@ -1,0 +1,56 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-16T00:51:41Z",
+  "data": {
+    "key": "Fortune Finder ~ Adaptable Study",
+    "name": "Adaptable Study",
+    "class": "Ranger",
+    "description": "A fortune-finder can adapt and orient himself to new environments and new enemies. He gains a +1 bonus on initiative checks and Knowledge (geography), Perception, Stealth, and Survival checks whenever he is in a terrain he hasn't selected as one of his favored terrains. He leaves no trail and can't be tracked in any such terrain (though he can leave a trail if he so chooses). In addition to this, the fortune-finder can study an opponent he can see as a move action. He then gains a bonus on Bluff, Knowledge, Perception, Sense Motive, and Survival checks attempted against that opponent, as well as on weapon attack and damage rolls against it. The bonus is equal to half the fortune-seeker's highest favored enemy bonus. A fortune-finder can't attempt Knowledge checks untrained to identify an opponent he has studied with adaptable study. Bonuses from adaptable study don't stack with those from the favored enemy ability. The ranger can study only a single target at a time.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Fortune Finder ~ Adaptable Study"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Ranger Class Feature.FortuneFinderClassFeatures.SpecialQuality.Extraordinary"
+      },
+      {
+        "key": "DESC",
+        "value": "A fortune-finder can adapt and orient himself to new environments and new enemies. He gains a +1 bonus on initiative checks and Knowledge (geography), Perception, Stealth, and Survival checks whenever he is in a terrain he hasn't selected as one of his favored terrains. He leaves no trail and can't be tracked in any such terrain (though he can leave a trail if he so chooses). In addition to this, the fortune-finder can study an opponent he can see as a move action. He then gains a bonus on Bluff, Knowledge, Perception, Sense Motive, and Survival checks attempted against that opponent, as well as on weapon attack and damage rolls against it. The bonus is equal to half the fortune-seeker's highest favored enemy bonus. A fortune-finder can't attempt Knowledge checks untrained to identify an opponent he has studied with adaptable study. Bonuses from adaptable study don't stack with those from the favored enemy ability. The ranger can study only a single target at a time."
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.30"
+      },
+      {
+        "key": "TYPE",
+        "value": "PFSLegal"
+      },
+      {
+        "key": "PRETYPE",
+        "value": "1,PFSLegal"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/blood_of_the_beast/botb_abilities_class.lst",
+    "sha256": "d2d24209b4a19a9f3fa7171cd3f015de0fe07c16a9dfeb9ebfa9a54b44707cc6",
+    "line": 679,
+    "record_key": "Fortune Finder ~ Adaptable Study"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

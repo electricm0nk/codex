@@ -1,0 +1,150 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:57:34Z",
+  "data": {
+    "key": "Control Sound",
+    "name": "Control Sound",
+    "description": "You shape and alter existing sounds",
+    "raw_tokens": [
+      {
+        "key": "TYPE",
+        "value": "Psionic"
+      },
+      {
+        "key": "CLASSES",
+        "value": "Psion=3"
+      },
+      {
+        "key": "STAT",
+        "value": "CON"
+      },
+      {
+        "key": "SCHOOL",
+        "value": "Psychokinesis"
+      },
+      {
+        "key": "COMPS",
+        "value": "Vi"
+      },
+      {
+        "key": "CASTTIME",
+        "value": "1 action"
+      },
+      {
+        "key": "RANGE",
+        "value": "Medium"
+      },
+      {
+        "key": "TARGETAREA",
+        "value": "One sound or mixture of related sounds"
+      },
+      {
+        "key": "DURATION",
+        "value": "Concentration up to (CASTERLEVEL) minutes"
+      },
+      {
+        "key": "SAVEINFO",
+        "value": "See text"
+      },
+      {
+        "key": "SPELLRES",
+        "value": "No"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "srdpsionicpowersabc"
+      },
+      {
+        "key": "DESC",
+        "value": "You shape and alter existing sounds|!PRERULE:1,DisplayFullSpell"
+      }
+    ],
+    "mods": [
+      {
+        "path": "3e/wizards_of_the_coast/srd/psionics/srd_spells_psionic.lst",
+        "line": 392,
+        "raw_tokens": [
+          {
+            "key": "DESC",
+            "value": "The manifester shapes and alter existing sounds. The manifester can target one sound or a group of related sounds. A sound as quiet as a snapping finger can be controlled, but no quieter. The character can substitute any nonmagical sound he or she has heard for the target sound. The manifester can change the words of a speaker into inarticulate babble or into other words entirely. If The manifester attempts to exactly duplicate the voice of a specific individual, or an inherently terrifying sound, he or she must succeed at a Bluff check with a +5 circumstance bonus opposed by the defender's Sense Motive check to avoid arousing suspicion. The manifester can muffle a sound all the way to nothing, or magnify a sound to such loudness that it can shatter nonmagical objects of crystal, glass, ceramics, or porcelain (vials, bottles, flasks, jugs, mirrors, and so forth). When a sound is destructively magnified in this manner, all applicable objects within a 3-foot radius of the originating sound are smashed into dozens of pieces. Objects weighing more than 1 pound per manifester level are not affected. Alternatively, the manifester can modulate a sound so that it affects only a single item of the appropriate material weighing up to 10 pounds per manifester level, if within 5 feet of the originating sound. Crystalline creatures of any weight take 1d6 points of damage per manifester level (maximum 10d6) if within 5 feet of the originating sound.|PRERULE:1,DisplayFullSpell"
+          }
+        ]
+      }
+    ],
+    "effective_tokens": [
+      {
+        "key": "TYPE",
+        "value": "Psionic"
+      },
+      {
+        "key": "CLASSES",
+        "value": "Psion=3"
+      },
+      {
+        "key": "STAT",
+        "value": "CON"
+      },
+      {
+        "key": "SCHOOL",
+        "value": "Psychokinesis"
+      },
+      {
+        "key": "COMPS",
+        "value": "Vi"
+      },
+      {
+        "key": "CASTTIME",
+        "value": "1 action"
+      },
+      {
+        "key": "RANGE",
+        "value": "Medium"
+      },
+      {
+        "key": "TARGETAREA",
+        "value": "One sound or mixture of related sounds"
+      },
+      {
+        "key": "DURATION",
+        "value": "Concentration up to (CASTERLEVEL) minutes"
+      },
+      {
+        "key": "SAVEINFO",
+        "value": "See text"
+      },
+      {
+        "key": "SPELLRES",
+        "value": "No"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "srdpsionicpowersabc"
+      },
+      {
+        "key": "DESC",
+        "value": "You shape and alter existing sounds|!PRERULE:1,DisplayFullSpell"
+      },
+      {
+        "key": "DESC",
+        "value": "The manifester shapes and alter existing sounds. The manifester can target one sound or a group of related sounds. A sound as quiet as a snapping finger can be controlled, but no quieter. The character can substitute any nonmagical sound he or she has heard for the target sound. The manifester can change the words of a speaker into inarticulate babble or into other words entirely. If The manifester attempts to exactly duplicate the voice of a specific individual, or an inherently terrifying sound, he or she must succeed at a Bluff check with a +5 circumstance bonus opposed by the defender's Sense Motive check to avoid arousing suspicion. The manifester can muffle a sound all the way to nothing, or magnify a sound to such loudness that it can shatter nonmagical objects of crystal, glass, ceramics, or porcelain (vials, bottles, flasks, jugs, mirrors, and so forth). When a sound is destructively magnified in this manner, all applicable objects within a 3-foot radius of the originating sound are smashed into dozens of pieces. Objects weighing more than 1 pound per manifester level are not affected. Alternatively, the manifester can modulate a sound so that it affects only a single item of the appropriate material weighing up to 10 pounds per manifester level, if within 5 feet of the originating sound. Crystalline creatures of any weight take 1d6 points of damage per manifester level (maximum 10d6) if within 5 feet of the originating sound.|PRERULE:1,DisplayFullSpell"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/wizards_of_the_coast/srd/psionics/srd_spells_psionic.lst",
+    "sha256": "ed72e3f02073614a34e6876366c9caf6a1d53798152b4cff66f823979b85a4b6",
+    "line": 75,
+    "record_key": "Control Sound"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

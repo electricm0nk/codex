@@ -1,0 +1,238 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:53:03Z",
+  "data": {
+    "key": "Fairy Dreamer",
+    "name": "Fairy Dreamer",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "HD",
+        "value": "4"
+      },
+      {
+        "key": "TYPE",
+        "value": "PC.Prestige"
+      },
+      {
+        "key": "MAXLEVEL",
+        "value": "10"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.58-61"
+      },
+      {
+        "key": "BONUS",
+        "value": "COMBAT|BASEAB|classlevel(\"APPLIEDAS=NONEPIC\")/2|TYPE=Base.REPLACE"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|BASE.Fortitude,BASE.Reflex|classlevel(\"APPLIEDAS=NONEPIC\")/3"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|BASE.Will|classlevel(\"APPLIEDAS=NONEPIC\")/2+2"
+      }
+    ],
+    "class_lines": [
+      {
+        "line": 155,
+        "head": "CLASS:Fairy Dreamer",
+        "raw_tokens": [
+          {
+            "key": "PRERACE",
+            "value": "1,Fairy"
+          },
+          {
+            "key": "PRESKILL",
+            "value": "1,Spellcraft=5"
+          },
+          {
+            "key": "PRESPELLTYPE",
+            "value": "1,Arcane=3"
+          }
+        ]
+      },
+      {
+        "line": 157,
+        "head": "CLASS:Fairy Dreamer",
+        "raw_tokens": [
+          {
+            "key": "STARTSKILLPTS",
+            "value": "2"
+          },
+          {
+            "key": "CSKILL",
+            "value": "Balance|Bluff|Concentration|Diplomacy|Hide|Intuit Direction|Jump|Move Silently|Scry|Sense Motive|Spellcraft"
+          }
+        ]
+      },
+      {
+        "line": 158,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "SAB",
+            "value": "Dream Augury"
+          },
+          {
+            "key": "SAB",
+            "value": "Dream Walk %/day|DreamWalk"
+          },
+          {
+            "key": "SAB",
+            "value": "Dreaming Familiar"
+          },
+          {
+            "key": "BONUS",
+            "value": "VAR|DreamWalk|1"
+          },
+          {
+            "key": "DEFINE",
+            "value": "DreamWalk|0"
+          }
+        ]
+      },
+      {
+        "line": 159,
+        "head": "2",
+        "raw_tokens": [
+          {
+            "key": "SAB",
+            "value": "Dream Summoning I"
+          }
+        ]
+      },
+      {
+        "line": 160,
+        "head": "3",
+        "raw_tokens": [
+          {
+            "key": "SAB",
+            "value": "Dream Step (% ft.)|DreamStep"
+          },
+          {
+            "key": "SAB",
+            "value": "True Mind"
+          },
+          {
+            "key": "BONUS",
+            "value": "VAR|DreamStep|20"
+          },
+          {
+            "key": "DEFINE",
+            "value": "DreamStep|0"
+          }
+        ]
+      },
+      {
+        "line": 161,
+        "head": "4",
+        "raw_tokens": [
+          {
+            "key": "SAB",
+            "value": "Dream Summoning II"
+          }
+        ]
+      },
+      {
+        "line": 162,
+        "head": "5",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "VAR|DreamStep|20"
+          },
+          {
+            "key": "BONUS",
+            "value": "VAR|DreamWalk|1"
+          }
+        ]
+      },
+      {
+        "line": 163,
+        "head": "6",
+        "raw_tokens": [
+          {
+            "key": "SAB",
+            "value": "Dream Summoning III"
+          }
+        ]
+      },
+      {
+        "line": 164,
+        "head": "7",
+        "raw_tokens": [
+          {
+            "key": "SAB",
+            "value": "Dream Fear"
+          },
+          {
+            "key": "BONUS",
+            "value": "VAR|DreamStep|20"
+          }
+        ]
+      },
+      {
+        "line": 165,
+        "head": "8",
+        "raw_tokens": [
+          {
+            "key": "SAB",
+            "value": "Dream Summoning IV"
+          }
+        ]
+      },
+      {
+        "line": 166,
+        "head": "9",
+        "raw_tokens": [
+          {
+            "key": "SAB",
+            "value": "Dream Window"
+          },
+          {
+            "key": "BONUS",
+            "value": "VAR|DreamStep|20"
+          }
+        ]
+      },
+      {
+        "line": 167,
+        "head": "10",
+        "raw_tokens": [
+          {
+            "key": "SAB",
+            "value": "Dream Summoning V"
+          },
+          {
+            "key": "SAB",
+            "value": "Dream Trap"
+          },
+          {
+            "key": "BONUS",
+            "value": "VAR|DreamWalk|1"
+          }
+        ]
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/fantasy_flight_games/legends_and_lairs/mythic_races/mythicracesclasses.lst",
+    "sha256": "7b85d17b79357639ace9a6669a9942c746ed5cdf83c8091f3e3287c78fcd8363",
+    "line": 153,
+    "record_key": "Fairy Dreamer"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

@@ -1,0 +1,76 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-15T17:53:56Z",
+  "data": {
+    "key": "Wizard Patron ~ Nightmares",
+    "name": "Nightmares Patron",
+    "class": "Wizard Patron",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Wizard Patron ~ Nightmares"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "PactWizardPatron.SpecialQuality"
+      },
+      {
+        "key": "SPELLKNOWN",
+        "value": "CLASS|Wizard=1|Sleep|PREVARGTEQ:WizardLVL,2"
+      },
+      {
+        "key": "SPELLKNOWN",
+        "value": "CLASS|Wizard=2|Detect Thoughts|PREVARGTEQ:WizardLVL,4"
+      },
+      {
+        "key": "SPELLKNOWN",
+        "value": "CLASS|Wizard=3|Oneiric Horror|PREVARGTEQ:WizardLVL,6"
+      },
+      {
+        "key": "SPELLKNOWN",
+        "value": "CLASS|Wizard=4|Phantasmal Killer|PREVARGTEQ:WizardLVL,8"
+      },
+      {
+        "key": "SPELLKNOWN",
+        "value": "CLASS|Wizard=5|Nightmare|PREVARGTEQ:WizardLVL,10"
+      },
+      {
+        "key": "SPELLKNOWN",
+        "value": "CLASS|Wizard=6|Dream Travel|PREVARGTEQ:WizardLVL,12"
+      },
+      {
+        "key": "SPELLKNOWN",
+        "value": "CLASS|Wizard=7|Symbol of Weakness|PREVARGTEQ:WizardLVL,14"
+      },
+      {
+        "key": "SPELLKNOWN",
+        "value": "CLASS|Wizard=8|Demand|PREVARGTEQ:WizardLVL,16"
+      },
+      {
+        "key": "SPELLKNOWN",
+        "value": "CLASS|Wizard=9|Polar Midnight|PREVARGTEQ:WizardLVL,18"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/haunted_heroes_handbook/support/hhh_abilities_class_ha.lst",
+    "sha256": "8c95e98461b1279017171b4ec047d4c81c7359dd3ab43882692c485838b4c5cd",
+    "line": 7,
+    "record_key": "Wizard Patron ~ Nightmares"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

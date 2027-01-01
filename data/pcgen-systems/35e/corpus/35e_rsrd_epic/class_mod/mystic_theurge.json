@@ -1,0 +1,64 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "data": {
+    "key": "Mystic Theurge",
+    "name": "Mystic Theurge",
+    "description": null,
+    "mod_of": {
+      "kind": "class",
+      "key": "Mystic Theurge",
+      "category": null
+    },
+    "raw_tokens": [
+      {
+        "key": "MAXLEVEL",
+        "value": "NOLIMIT"
+      }
+    ],
+    "class_lines": [
+      {
+        "line": 65,
+        "head": "11:REPEATLEVEL:2",
+        "raw_tokens": [
+          {
+            "key": "ADD",
+            "value": "SPELLCASTER|Arcane"
+          }
+        ]
+      },
+      {
+        "line": 66,
+        "head": "12:REPEATLEVEL:2",
+        "raw_tokens": [
+          {
+            "key": "ADD",
+            "value": "SPELLCASTER|Divine"
+          }
+        ]
+      },
+      {
+        "line": 67,
+        "head": "16:REPEATLEVEL:6",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "ABILITYPOOL|Epic Mystic Theurge Feat|1"
+          }
+        ]
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/wizards_of_the_coast/rsrd/epic/rsrd_classes_prestige_epic.lst",
+    "sha256": "1ba3142d951814f5513c58423669ddf253e6da0b454762dd8d652cb4522c6ce5",
+    "line": 64,
+    "record_key": "CLASS:Mystic Theurge.MOD"
+  },
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

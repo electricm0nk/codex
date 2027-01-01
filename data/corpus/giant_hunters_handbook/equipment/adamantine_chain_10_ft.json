@@ -1,0 +1,51 @@
+{
+  "codex_generated_name": false,
+  "completeness": "full",
+  "data": {
+    "category": "General",
+    "cost_gp": 3030.0,
+    "description": "Hardness 20, 6 hp, DC 30 Strength check to burst.",
+    "key": "Adamantine Chain (10 ft.)",
+    "name": "Adamantine Chain (10 ft.)",
+    "raw_bonus_chains": [],
+    "raw_tokens": [
+      {
+        "key": "TYPE",
+        "value": "Goods.Tools"
+      },
+      {
+        "key": "COST",
+        "value": "3030"
+      },
+      {
+        "key": "WT",
+        "value": "2"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.24"
+      },
+      {
+        "key": "SPROP",
+        "value": "Hardness 20, 6 hp, DC 30 Strength check to burst."
+      }
+    ],
+    "weight_lbs": 2.0
+  },
+  "ingested_at": "2026-12-24T03:03:29Z",
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "population": "in_scope",
+  "source": {
+    "kind": "lst_token",
+    "line": 12,
+    "path": "pathfinder/paizo/player_companion/giant_hunters_handbook/ghh_equip_general.lst",
+    "record_key": "Adamantine Chain (10 ft.)",
+    "sha256": "4582c5eb4e433e62196e21f63a59fce981121af708d180b3f6f42b482a26d212"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:literal_magnitudes_only"
+  ]
+}

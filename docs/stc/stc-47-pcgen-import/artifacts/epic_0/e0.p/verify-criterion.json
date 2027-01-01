@@ -1,0 +1,21 @@
+{
+  "card": "E0.P",
+  "lens": "criterion",
+  "read_sha": {"origin/tranche-47": "3a216e24f594b8cff09bb3ae44bff231732ea41b", "origin/stc47/e0.p": "361460cedb8999bf9be4c9b1bdc6f162197202ef"},
+  "refuted": false,
+  "points": [],
+  "checked": [
+    {"claim": "acceptance passes", "command": "card acceptance in .worktrees/tranche-47 (HEAD = 361460cedb) with projection written to scratch, not the tree", "result": "self-test ok; 4 Run lines; kanban/run-plan card diff empty (58 = 58); regenerated projection.txt byte-identical to the committed one"},
+    {"claim": "RED", "command": "git show origin/tranche-47:docs/stc/stc-47-pcgen-import/artifacts/epic_0/run-plan.md", "result": "absent at 3a216e24f5 (matches lead RED)"},
+    {"claim": "run table lane/cargo/tokens = board", "command": "python compare of kanban.md cols Status/Lane/Cargo vs run-plan.md cols Status/Lane/Cargo", "result": "0 mismatches of 58"},
+    {"claim": "class prices 18.1/122.3/130.9", "command": "grep -n 'n=17 median' docs/stc/stc-45-abilities-feedback/artifacts/epic_0/run-plan.md", "result": "line 138, section 0b (latest, E8.MC 2026-12-06)"},
+    {"claim": "gates 23.91 s + 1636.02 s", "command": "grep 'test result' artifacts/epic_0/e0.3/gates.txt", "result": "matches"},
+    {"claim": "23 population cards, 10,993 rows", "command": "awk -F'\\t' 'NR>1{s+=$2; n++} END{print n, s}' artifacts/epic_0/e0.3/populations.tsv", "result": "23 10993 (card text's 10,735 corrected, retro correction logged)"},
+    {"claim": "15 of Run B's 25 cargo all", "command": "awk from run-plan.md section 2", "result": "15 of 25"},
+    {"claim": "Run C 65.1 h second implementation", "command": "awk 'BEGIN{c=130.9*60; p=23.91+1636.02; printf \"%.1f\\n\", (23*(c+p)+2*c)/3600}'", "result": "65.1"},
+    {"claim": "sensitivities 92/91/500/200 rows, --books 3", "command": "project_runs.py with each flag", "result": "165.6 ok / 168.2 STOP / B 47.9 C 81.0 / B 53.1 C 123.3 / B 51.2 (books 14.2): all match"},
+    {"claim": "calibration 22,585 s", "command": "11052+4469+14+6928+122", "result": "22585 (lead's note figures)"},
+    {"claim": "guards", "command": "package_name_guard.py --baseline ...; git log -p 3a216e24f5..HEAD | name_term_guard.py --scan-stdin --token-shapes; test_inventory.py check", "result": "PASS; 0 hits; ok 1374 = 1374"}
+  ],
+  "notes": "verify.sh --quick on guest test-01 had preflight-disk FAIL (guest disk 95%); 40 other stages passed, no test result: FAILED line; local preflight-disk PASS. Guest-disk condition, not this docs-only change; does not make the acceptance false. Not covered by this check: the lead's Run A durations (taken as given per lead note); the model's omission of cross-lane dependency chains (card defines the model)."
+}

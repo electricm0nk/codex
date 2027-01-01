@@ -1,0 +1,64 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T06:47:31Z",
+  "data": {
+    "key": "Solar Mystery ~ Torch Touch",
+    "name": "Torch Touch",
+    "class": "Oracle",
+    "description": "As a move action, you can alter the amount of light shed by any nonmagical light source within 60 feet so that its light radius is either halved or doubled. You can affect light sources up to the size of a torch.|!PRECLASS:1,Oracle=7 You can affect any Medium or smaller nonmagical light source (such as a campfire).|PRECLASS:1,Oracle=7|!PRECLASS:1,Oracle=14 You can affect Large or smaller nonmagical light sources (such as bonfres) and magical light sources up to the size of an everburning torch.|PRECLASS:1,Oracle=14 If a creature is holding the light source you are trying to affect, the creature can attempt a Reﬂex save to avoid the effect.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Solar Mystery ~ Torch Touch"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "OracleClassFeatures.SpecialQuality.OracleRevelation.SolarRevelation.Supernatural"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.27"
+      },
+      {
+        "key": "DESC",
+        "value": "As a move action, you can alter the amount of light shed by any nonmagical light source within 60 feet so that its light radius is either halved or doubled."
+      },
+      {
+        "key": "DESC",
+        "value": "You can affect light sources up to the size of a torch.|!PRECLASS:1,Oracle=7"
+      },
+      {
+        "key": "DESC",
+        "value": "You can affect any Medium or smaller nonmagical light source (such as a campfire).|PRECLASS:1,Oracle=7|!PRECLASS:1,Oracle=14"
+      },
+      {
+        "key": "DESC",
+        "value": "You can affect Large or smaller nonmagical light sources (such as bonfres) and magical light sources up to the size of an everburning torch.|PRECLASS:1,Oracle=14"
+      },
+      {
+        "key": "DESC",
+        "value": "If a creature is holding the light source you are trying to affect, the creature can attempt a Reﬂex save to avoid the effect."
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/harrow_handbook/hh_abilities_class.lst",
+    "sha256": "a61c68708612ffabed931e701f599ffbb3691976ff50eff45ebdb0e030fcd1e8",
+    "line": 139,
+    "record_key": "Solar Mystery ~ Torch Touch"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

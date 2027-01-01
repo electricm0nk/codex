@@ -1,0 +1,60 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-23T09:46:46Z",
+  "data": {
+    "key": "Mythic Path Ability ~ Prior Claim",
+    "name": "Prior Claim",
+    "description": "As an immediate action, you can expend one use of mythic power to delay the effects of a mind-affecting effect for a %1 rounds. You can continue to delay the effects each round with further expenditures of mythic power as a free action. Any mind-affecting effect already affecting you or any mind-affecting effect to which you are exposed during this ability's duration does not affect you until the ability's duration has expired.|MythicLevel",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Mythic Path Ability ~ Prior Claim"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Mythic Path Ability.SpecialQuality.Supernatural"
+      },
+      {
+        "key": "PREDEITY",
+        "value": "[redacted PI]"
+      },
+      {
+        "key": "PREVARGTEQ",
+        "value": "MythicTierLevel,1"
+      },
+      {
+        "key": "DESC",
+        "value": "As an immediate action, you can expend one use of mythic power to delay the effects of a mind-affecting effect for a %1 rounds. You can continue to delay the effects each round with further expenditures of mythic power as a free action. Any mind-affecting effect already affecting you or any mind-affecting effect to which you are exposed during this ability's duration does not affect you until the ability's duration has expired.|MythicLevel"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.10"
+      },
+      {
+        "key": "ASPECT",
+        "value": "ChildAbility|Mythic Power"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/mythic_origins/mo_abilities.lst",
+    "sha256": "60695fc871f5050f8804a61d3ffd1bb6259bc0706546199b8c0b8e51b06354eb",
+    "line": 26,
+    "record_key": "Mythic Path Ability ~ Prior Claim"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "PI-REDACTED",
+  "pi_field": "raw_tokens",
+  "pi_marker": "redacted",
+  "codex_generated_name": false,
+  "rename": null
+}

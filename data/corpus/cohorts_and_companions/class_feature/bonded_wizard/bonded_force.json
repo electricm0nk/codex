@@ -1,0 +1,85 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T06:47:31Z",
+  "data": {
+    "key": "Bonded Wizard ~ Bonded Force",
+    "name": "Bonded Force",
+    "class": "Wizard",
+    "description": "A bonded wizard wearing or wielding her bonded object can channel magical energies through it to create tools, armor, and weapons from pure force. She gains a pool of %1 force points. She can expend 1 point from his force pool as a standard action to create an effect that acts as mage armor (lasting 1 hour), shield (lasting 1 minute), or spiritual weapon (any simple or martial weapon, using her Intelligence modifier to determine its attack bonus rather than Wisdom and lasting %2 rounds). These effects are visible; they take the appearance of armor, shields, or weapons as appropriate, and they always have some visual detail reminiscent of the wizard's bonded item (such as the pattern of a bonded ring appearing as decoration on a mage armor or shield effect).|WizardLVL/2|WizardLVL &nl; When the bonded wizard uses bonded force for mage armor, the armor bonus increases by %1; when she uses bonded force for shield, the shield bonus increases by %1; and she gains a +%1 enhancement bonus on attack and damage rolls when using bonded force for spiritual weapon. When she uses bonded force for spiritual weapon, the bonded wizard can choose to reduce this enhancement bonus by 1 to double the spiritual weapon's critical threat range as the keen weapon property, and for mage armor or shield, she can choose to reduce the armor or shield bonus by 1 to protect herself from critical hits and sneak attacks as the light fortification armor property.|BondedWizardForceBonus|PRECLASS:1,Wizard=9 &nl; Alternatively, the bonded wizard can expend a point from her force pool to create a tool of force, which functions as a masterwork version of a simple tool of her choice that could be reproduced by a traveler's any-tool (Ultimate Equipment 323). The tool has the same AC and durability as a spiritual weapon and lasts for 10 minutes. The circumstance bonus the tool of force grants to appropriate skill checks is +%1.|2+(WizardLVL>=9)+(WizardLVL>=13)+(WizardLVL>=17) &nl; A bonded wizard can only have one instance of bonded force active at a time. If she uses this ability again, any previously created force construct immediately ends.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Bonded Wizard ~ Bonded Force"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Wizard Class Feature.BondedWizardClassFeatures.SpecialQuality.Supernatural"
+      },
+      {
+        "key": "DEFINE",
+        "value": "BondedWizardForceBonus|0"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.17"
+      },
+      {
+        "key": "DESC",
+        "value": "A bonded wizard wearing or wielding her bonded object can channel magical energies through it to create tools, armor, and weapons from pure force. She gains a pool of %1 force points. She can expend 1 point from his force pool as a standard action to create an effect that acts as mage armor (lasting 1 hour), shield (lasting 1 minute), or spiritual weapon (any simple or martial weapon, using her Intelligence modifier to determine its attack bonus rather than Wisdom and lasting %2 rounds). These effects are visible; they take the appearance of armor, shields, or weapons as appropriate, and they always have some visual detail reminiscent of the wizard's bonded item (such as the pattern of a bonded ring appearing as decoration on a mage armor or shield effect).|WizardLVL/2|WizardLVL"
+      },
+      {
+        "key": "DESC",
+        "value": "&nl; When the bonded wizard uses bonded force for mage armor, the armor bonus increases by %1; when she uses bonded force for shield, the shield bonus increases by %1; and she gains a +%1 enhancement bonus on attack and damage rolls when using bonded force for spiritual weapon. When she uses bonded force for spiritual weapon, the bonded wizard can choose to reduce this enhancement bonus by 1 to double the spiritual weapon's critical threat range as the keen weapon property, and for mage armor or shield, she can choose to reduce the armor or shield bonus by 1 to protect herself from critical hits and sneak attacks as the light fortification armor property.|BondedWizardForceBonus|PRECLASS:1,Wizard=9"
+      },
+      {
+        "key": "DESC",
+        "value": "&nl; Alternatively, the bonded wizard can expend a point from her force pool to create a tool of force, which functions as a masterwork version of a simple tool of her choice that could be reproduced by a traveler's any-tool (Ultimate Equipment 323). The tool has the same AC and durability as a spiritual weapon and lasts for 10 minutes. The circumstance bonus the tool of force grants to appropriate skill checks is +%1.|2+(WizardLVL>=9)+(WizardLVL>=13)+(WizardLVL>=17)"
+      },
+      {
+        "key": "DESC",
+        "value": "&nl; A bonded wizard can only have one instance of bonded force active at a time. If she uses this ability again, any previously created force construct immediately ends."
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|BondedWizardForceBonus|1"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|BondedWizardForceBonus|1|PRECLASS:1,Wizard=13"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|BondedWizardForceBonus|1|PRECLASS:1,Wizard=17"
+      },
+      {
+        "key": "ASPECT",
+        "value": "CheckCount|%1|WizardLVL/2"
+      },
+      {
+        "key": "ASPECT",
+        "value": "CheckType|Force Points"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/cohorts_and_companions/cac_abilities_class.lst",
+    "sha256": "f111ca0b7a9ba2483010743dd96db4dfa75b79d81fac760d54373ec7240fc664",
+    "line": 145,
+    "record_key": "Bonded Wizard ~ Bonded Force"
+  },
+  "wiring_class": "computed",
+  "wiring_class_signals": [
+    "computed:pre_guard",
+    "derived:prose_formula_segment"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

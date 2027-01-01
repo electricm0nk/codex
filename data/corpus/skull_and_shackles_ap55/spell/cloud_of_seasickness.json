@@ -1,0 +1,27 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T02:23:27Z",
+  "data": {
+    "key": "Cloud of Seasickness",
+    "school": "Conjuration",
+    "level": 2,
+    "description": "Cloud of vapors makes creatures sickened."
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/adventure_path/skull_and_shackles/ap55/ap55_spells.lst",
+    "sha256": "8de4b2b9cbb8195964e86080d61bbca7dc1fe85aac168f27082d7a710d63f40a",
+    "line": 8,
+    "record_key": "Cloud of Seasickness"
+  },
+  "wiring_class": "derived",
+  "wiring_class_signals": [
+    "derived:prose_expr",
+    "derived:range_keyword"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

@@ -1,0 +1,120 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-15T15:21:15Z",
+  "data": {
+    "key": "Occultist Archetype ~ Reliquarian",
+    "name": "Reliquarian",
+    "class": "Occultist Archetype",
+    "description": "Not all occultists derive their power from psychic impressions left on objects. Some find faith first, and draw out the divine potential in religious relics. Many see these religious scholars as eccentrics or heretics who pilfer holy magic with their bizarre rituals.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Occultist Archetype ~ Reliquarian"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Archetype"
+      },
+      {
+        "key": "TYPE",
+        "value": "Archetype.OccultistArchetype"
+      },
+      {
+        "key": "PREDEITY",
+        "value": "1,Y"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.14"
+      },
+      {
+        "key": "DESC",
+        "value": "Not all occultists derive their power from psychic impressions left on objects. Some find faith first, and draw out the divine potential in religious relics. Many see these religious scholars as eccentrics or heretics who pilfer holy magic with their bizarre rituals."
+      },
+      {
+        "key": "PRECLASS",
+        "value": "1,Occultist=1"
+      },
+      {
+        "key": "PREMULT",
+        "value": "1,[PREABILITY:1,CATEGORY=Archetype,Occultist Archetype ~ Reliquarian],[!PREFACT:1,ABILITIES,Occultist_Archetype_WeaponandArmorProficiency=True,Occultist_Archetype_Spells=True,Occultist_Archetype_FocusPowers=True,Occultist_Archetype_Implements=True,Occultist_Archetype_Knacks=True,Occultist_Archetype_MentalFocus=True]"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Reliquarian ~ Faithful|PRECLASS:1,Occultist=1"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Reliquarian ~ Spells|PRECLASS:1,Occultist=1"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Reliquarian ~ Domain|PRECLASS:1,Occultist=1"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Reliquarian ~ Diminished Focus Power|PRECLASS:1,Occultist=1"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Reliquarian ~ Sacred Implements|PRECLASS:1,Occultist=1"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Reliquarian ~ Orisons|PRECLASS:1,Occultist=1"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Reliquarian ~ Divine Focus|PRECLASS:1,Occultist=1"
+      },
+      {
+        "key": "FACT",
+        "value": "Occultist_Archetype_WeaponandArmorProficiency|true"
+      },
+      {
+        "key": "FACT",
+        "value": "Occultist_Archetype_Spells|true"
+      },
+      {
+        "key": "FACT",
+        "value": "Occultist_Archetype_FocusPowers|true"
+      },
+      {
+        "key": "FACT",
+        "value": "Occultist_Archetype_Implements|true"
+      },
+      {
+        "key": "FACT",
+        "value": "Occultist_Archetype_Knacks|true"
+      },
+      {
+        "key": "FACT",
+        "value": "Occultist_Archetype_MentalFocus|true"
+      },
+      {
+        "key": "FACT",
+        "value": "Occultist_CF_Knacks|true"
+      },
+      {
+        "key": "COST",
+        "value": "0"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/occult_origins/oo_abilities_class.lst",
+    "sha256": "3939510143ab2e494ca8048a7bc6a314a0c8f665271b64218ff5d6bf37f97a39",
+    "line": 133,
+    "record_key": "Occultist Archetype ~ Reliquarian"
+  },
+  "wiring_class": "computed",
+  "wiring_class_signals": [
+    "computed:pre_guard"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

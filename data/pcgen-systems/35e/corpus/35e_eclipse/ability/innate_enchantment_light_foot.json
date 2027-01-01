@@ -1,0 +1,56 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:22:14Z",
+  "data": {
+    "key": "Innate Enchantment ~ L1 ~ Light Foot",
+    "name": "Innate Enchantment / Light Foot",
+    "description": "L1 Transmutation. The user becomes extremely light on his or her feet, gaining a +30 circumstance bonus on his or her ground movement speed, a +10 circumstance bonus on jump checks, and DR 10 versus Falling Damage [only], for 1d6+2 rounds. The user is, however, considered one size category smaller in a Bull Rush, Grapple, Trip, or Overrun situation (1400 GP).",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Innate Enchantment ~ L1 ~ Light Foot"
+      },
+      {
+        "key": "SORTKEY",
+        "value": "Innate Enchantment_Level_01_Light Foot"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "InnateEnchantmentChoice.EclipseAbilityOutput"
+      },
+      {
+        "key": "DESC",
+        "value": "L1 Transmutation. The user becomes extremely light on his or her feet, gaining a +30 circumstance bonus on his or her ground movement speed, a +10 circumstance bonus on jump checks, and DR 10 versus Falling Damage [only], for 1d6+2 rounds. The user is, however, considered one size category smaller in a Bull Rush, Grapple, Trip, or Overrun situation (1400 GP)."
+      },
+      {
+        "key": "BONUS",
+        "value": "MOVEADD|TYPE.Walk|30|TYPE=Circumstance"
+      },
+      {
+        "key": "COST",
+        "value": "1400"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/distant_horizons_games/eclipse_d20_classless/eclipse_abilities_enchantments.lst",
+    "sha256": "7be048264784687642fa58e7dd63baae2e98abc10fa6ec784fd9f54ef046bbf6",
+    "line": 115,
+    "record_key": "Innate Enchantment ~ L1 ~ Light Foot"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

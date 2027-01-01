@@ -1,0 +1,66 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-15T15:21:15Z",
+  "data": {
+    "key": "Supernaturalist ~ Paranormal Scholar",
+    "name": "Paranormal Scholar",
+    "class": "Druid",
+    "description": "A supernaturalist gains Psychic Sensitivity as a bonus feat and adds Diplomacy, Knowledge (arcana), and Sense Motive as class skills. At 3rd level and every 3 levels thereafter, she can select a spell from the psychic class’s spell list (Occult Adventures 69) and add it to her druid spell list, and is able to prepare and cast it as a druid spell.|PRECLASS:1,Druid=3",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Supernaturalist ~ Paranormal Scholar"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Druid Class Features.SupernaturalistClassFeatures.SpecialQuality.Extraordinary"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.21"
+      },
+      {
+        "key": "DESC",
+        "value": "A supernaturalist gains Psychic Sensitivity as a bonus feat and adds Diplomacy, Knowledge (arcana), and Sense Motive as class skills."
+      },
+      {
+        "key": "DESC",
+        "value": "At 3rd level and every 3 levels thereafter, she can select a spell from the psychic class’s spell list (Occult Adventures 69) and add it to her druid spell list, and is able to prepare and cast it as a druid spell.|PRECLASS:1,Druid=3"
+      },
+      {
+        "key": "ABILITY",
+        "value": "FEAT|AUTOMATIC|Psychic Sensitivity"
+      },
+      {
+        "key": "CSKILL",
+        "value": "Diplomacy|Knowledge (arcana)|Sense Motive"
+      },
+      {
+        "key": "BONUS",
+        "value": "ABILITYPOOL|Supernaturalist Psychic Spell|DruidLVL/3"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/occult_origins/support/oo_abilities_class_arg.lst",
+    "sha256": "4cf218107910af0d62e008cab66361445eab5485755b2330e0b2b08fee59bdfc",
+    "line": 10,
+    "record_key": "Supernaturalist ~ Paranormal Scholar"
+  },
+  "wiring_class": "computed",
+  "wiring_class_signals": [
+    "ambiguous:prose_scaling_phrase",
+    "computed:pre_guard",
+    "derived:bonus"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

@@ -1,0 +1,116 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-26T22:38:44Z",
+  "data": {
+    "key": "Mastery of the Unnatural Base",
+    "name": "Mastery of the Unnatural Base",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "OUTPUTNAME",
+        "value": "Mastery of the Unnatural"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Turning.ClassFeatures.SpecialAttack"
+      },
+      {
+        "key": "VISIBLE",
+        "value": "EXPORT"
+      },
+      {
+        "key": "DEFINE",
+        "value": "TurnTimesOutsider|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "TurnLevelOutsider|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "TurnDiceOutsider|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "TurnDieSizeOutsider|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "TurnDamagePlusOutsider|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "TurnCheckOutsider|0"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|TurnTimesOutsider|TurnTimesBase"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|TurnLevelOutsider|TurnLevelBase"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|TurnDiceOutsider|TurnDiceBase"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|TurnDieSizeOutsider|TurnDieSizeBase"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|TurnDamagePlusOutsider|TurnDamagePlusBase"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|TurnCheckOutsider|TurnCheckBase"
+      },
+      {
+        "key": "ASPECT",
+        "value": "TurnType|Turn"
+      },
+      {
+        "key": "ASPECT",
+        "value": "TurnKind|Outsider or Construct"
+      },
+      {
+        "key": "ASPECT",
+        "value": "TurnTimes|%1|TurnTimesOutsider"
+      },
+      {
+        "key": "ASPECT",
+        "value": "TurnLevel|%1|TurnLevelOutsider"
+      },
+      {
+        "key": "ASPECT",
+        "value": "TurnDamage|%1d%2+%3|TurnDiceOutsider|TurnDieSizeOutsider|TurnDamagePlusOutsider"
+      },
+      {
+        "key": "ASPECT",
+        "value": "TurnCheck|%1|TurnCheckOutsider"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/fantasy_flight_games/midnight_campaign/campaign_setting/midnight_abilities_class.lst",
+    "sha256": "c647c965f5b1a455f5b6677679df56d30ac5d6481eb054406ec24391e2cdac9d",
+    "line": 39,
+    "record_key": "Mastery of the Unnatural Base"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

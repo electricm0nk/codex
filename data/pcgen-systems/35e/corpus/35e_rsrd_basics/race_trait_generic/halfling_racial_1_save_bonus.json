@@ -1,0 +1,50 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:42:35Z",
+  "data": {
+    "key": "Halfling ~ Racial +1 Save Bonus",
+    "name": "+1 racial bonus on all saving throws.",
+    "description": "+1 racial bonus on all saving throws: Halflings are surprisingly capable of avoiding mishaps.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Halfling ~ Racial +1 Save Bonus"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "HalflingRaceTrait.RaceTrait"
+      },
+      {
+        "key": "DEFINE",
+        "value": "HalflingSaveBonus|0"
+      },
+      {
+        "key": "DESC",
+        "value": "+1 racial bonus on all saving throws: Halflings are surprisingly capable of avoiding mishaps."
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|HalflingSaveBonus|1|TYPE=Racial"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/wizards_of_the_coast/rsrd/basics/rsrd_abilities_race.lst",
+    "sha256": "7de9eb26fecc48989a24b8ae1815a34795fa4bdd638078a45da02a3f654a8023",
+    "line": 547,
+    "record_key": "Halfling ~ Racial +1 Save Bonus"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

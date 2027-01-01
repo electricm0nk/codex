@@ -1,0 +1,29 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-23T10:32:29Z",
+  "data": {
+    "key": "Child of Two Worlds",
+    "category": "Story",
+    "name": "Child of Two Worlds",
+    "description": null,
+    "prerequisites": [
+      "PRELEVEL:MAX=1",
+      "PRETEXT:Prerequisite:Whether through an elixir of two worlds (Aquatic Adventures page 62) or other means, one of your parents was aquatic and the other was a land-dweller. You are mostly a normal member of your race, except as stated in this feat. You must select this feat at 1st level, and you can't have other feats, traits, or abilities that specify your bloodline such as Racial HeritageAPG. Thematically appropriate backgrounds include Adopted Outside Your Race, Bastard Born, Death in the Family, One of a Kind, and The Relative. These backgrounds are found in Pathfinder RPG Ultimate Intrigue."
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/campaign_setting/aquatic_adventures/aqua_feats.lst",
+    "sha256": "42912bf3d86bceab1f9b5d9306e8e8dceec4139732c98fd4815ae199ace586f2",
+    "line": 29,
+    "record_key": "Child of Two Worlds"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

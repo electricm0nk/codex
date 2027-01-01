@@ -1,0 +1,52 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:53:55Z",
+  "data": {
+    "key": "Wand (Lucius's Rustling Leaves)",
+    "name": "Wand (Lucius's Rustling Leaves)",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "OUTPUTNAME",
+        "value": "Wand of [NAME]"
+      },
+      {
+        "key": "TYPE",
+        "value": "Magic.Wand.Divine"
+      },
+      {
+        "key": "WT",
+        "value": "0.0625"
+      },
+      {
+        "key": "BASEITEM",
+        "value": "Wand"
+      },
+      {
+        "key": "EQMOD",
+        "value": "SPL_CHRG|SPELLNAME[Lucius's Rustling Leaves]SPELLLEVEL[1]CASTERLEVEL[1]CHARGES[50]"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.32"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/fantasy_flight_games/legends_and_lairs/spells_and_spellcraft/spellsspellcraft_equip_rodsstaffswands.lst",
+    "sha256": "d0385aa5b1e6de53089c20d47491916ca5c25e7de0d711609c61593515cde547",
+    "line": 64,
+    "record_key": "Wand (Lucius's Rustling Leaves)"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

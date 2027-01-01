@@ -1,0 +1,48 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:42:35Z",
+  "data": {
+    "key": "Animal",
+    "name": "Animal",
+    "raw_tokens": [
+      {
+        "key": "CSKILL",
+        "value": "Knowledge (Nature)"
+      },
+      {
+        "key": "SPELLS",
+        "value": "Class|TIMES=1|CASTERLEVEL=max(TL,1)|Speak with Animals,11+WIS"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "SpellListI"
+      },
+      {
+        "key": "DESC",
+        "value": "You can use speak with animals once per day as a spell-like ability."
+      },
+      {
+        "key": "SPELLLEVEL",
+        "value": "DOMAIN|Animal=1|Calm Animals|Animal=2|Hold Animal|Animal=3|Dominate Animal|Animal=4|Summon Nature's Ally IV|Animal=5|Commune with Nature|Animal=6|Antilife Shell|Animal=7|Animal Shapes|Animal=8|Summon Nature's Ally VIII|Animal=9|Shapechange"
+      }
+    ],
+    "description": "You can use speak with animals once per day as a spell-like ability."
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/wizards_of_the_coast/rsrd/basics/rsrd_domains.lst",
+    "sha256": "bea45d888b7da2c0e09c5354984eb82c910bcbbb29df053adbeb9b63fa8c1711",
+    "line": 7,
+    "record_key": "Animal"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:simple_filename_kind_ingest"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

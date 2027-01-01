@@ -5,7 +5,7 @@
     "cost_gp": 24500.0,
     "description": "The wielder can cast up to three spells per day without verbal components as though using the Silent Spell feat.",
     "key": "Rod (Silent/Greater)",
-    "name": "Rod",
+    "name": "Greater Silent Metamagic Rod",
     "raw_bonus_chains": [],
     "raw_tokens": [
       {

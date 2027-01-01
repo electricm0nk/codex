@@ -1,0 +1,26 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T06:45:11Z",
+  "data": {
+    "key": "Bestow Curse (Greater)",
+    "school": "Necromancy",
+    "level": 7,
+    "description": "You place a curse on the subject."
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/champions_of_corruption/coc_spells.lst",
+    "sha256": "05ba43d652f30d21c7da2497191395a556b019d77d800260c0f641bb6013fbc7",
+    "line": 25,
+    "record_key": "Bestow Curse (Greater)"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:literal_magnitudes_only"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

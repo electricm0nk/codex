@@ -1,0 +1,299 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:25:37Z",
+  "data": {
+    "key": "Assassin (Mong)",
+    "name": "Assassin (Mong)",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "OUTPUTNAME",
+        "value": "Assassin"
+      },
+      {
+        "key": "HD",
+        "value": "6"
+      },
+      {
+        "key": "TYPE",
+        "value": "Base.PC"
+      },
+      {
+        "key": "MAXLEVEL",
+        "value": "20"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.4-8"
+      },
+      {
+        "key": "BONUS",
+        "value": "COMBAT|BASEAB|classlevel(\"APPLIEDAS=NONEPIC\")*3/4|TYPE=Base.REPLACE|PREVAREQ:UseFractionalBAB,0"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|BASE.Reflex|classlevel(\"APPLIEDAS=NONEPIC\")/2+2"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|BASE.Fortitude,BASE.Will|classlevel(\"APPLIEDAS=NONEPIC\")/3"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|ClassBABModerate|classlevel(\"APPLIEDAS=NONEPIC\")|PREVAREQ:UseFractionalBAB,1"
+      },
+      {
+        "key": "FACT",
+        "value": "Abb|MAsn"
+      }
+    ],
+    "mods": [
+      {
+        "path": "35e/mongoose_publishing/power_classes/assassin/assassin_35e/assassinclasses_35e.lst",
+        "line": 6,
+        "raw_tokens": [
+          {
+            "key": "CSKILL",
+            "value": ".CLEAR.Alchemy"
+          },
+          {
+            "key": "CSKILL",
+            "value": ".CLEAR.Innuendo"
+          },
+          {
+            "key": "CSKILL",
+            "value": ".CLEAR.Pick Pocket"
+          },
+          {
+            "key": "CSKILL",
+            "value": ".CLEAR.Read Lips"
+          },
+          {
+            "key": "CSKILL",
+            "value": "Sleight of Hand"
+          }
+        ],
+        "class_lines": []
+      }
+    ],
+    "effective_tokens": [
+      {
+        "key": "OUTPUTNAME",
+        "value": "Assassin"
+      },
+      {
+        "key": "HD",
+        "value": "6"
+      },
+      {
+        "key": "TYPE",
+        "value": "Base.PC"
+      },
+      {
+        "key": "MAXLEVEL",
+        "value": "20"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.4-8"
+      },
+      {
+        "key": "BONUS",
+        "value": "COMBAT|BASEAB|classlevel(\"APPLIEDAS=NONEPIC\")*3/4|TYPE=Base.REPLACE|PREVAREQ:UseFractionalBAB,0"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|BASE.Reflex|classlevel(\"APPLIEDAS=NONEPIC\")/2+2"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|BASE.Fortitude,BASE.Will|classlevel(\"APPLIEDAS=NONEPIC\")/3"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|ClassBABModerate|classlevel(\"APPLIEDAS=NONEPIC\")|PREVAREQ:UseFractionalBAB,1"
+      },
+      {
+        "key": "FACT",
+        "value": "Abb|MAsn"
+      },
+      {
+        "key": "CSKILL",
+        "value": "Sleight of Hand"
+      }
+    ],
+    "class_lines": [
+      {
+        "line": 8,
+        "head": "CLASS:Assassin (Mong)",
+        "raw_tokens": [
+          {
+            "key": "PREALIGN",
+            "value": "LN,LE,TN,NE,CN,CE"
+          }
+        ]
+      },
+      {
+        "line": 10,
+        "head": "CLASS:Assassin (Mong)",
+        "raw_tokens": [
+          {
+            "key": "STARTSKILLPTS",
+            "value": "4"
+          },
+          {
+            "key": "CSKILL",
+            "value": "Alchemy|Appraise|Balance|Bluff|Climb|TYPE=Craft|Disable Device|Disguise|Gather Information|Hide|Innuendo|Intimidate|Jump|Listen|Move Silently|Open Lock|Pick Pocket|TYPE=Profession|Read Lips|Ride|Search|Sense Motive|Spot|Swim|Tumble|Use Rope"
+          }
+        ]
+      },
+      {
+        "line": 12,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "SAB",
+            "value": "Assassination +%d%|Assassination|AssassinationDie"
+          },
+          {
+            "key": "BONUS",
+            "value": "VAR|SneakAttackDice|(CL+1)/2"
+          },
+          {
+            "key": "BONUS",
+            "value": "VAR|Assassination|floor((CL+1)/2)*2"
+          },
+          {
+            "key": "BONUS",
+            "value": "VAR|AssassinationDie|6"
+          },
+          {
+            "key": "DEFINE",
+            "value": "Assassination|0"
+          },
+          {
+            "key": "DEFINE",
+            "value": "AssassinationDie|0"
+          },
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Sneak Attack"
+          }
+        ]
+      },
+      {
+        "line": 14,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|All Automatic Proficiencies"
+          },
+          {
+            "key": "ABILITY",
+            "value": "FEAT|AUTOMATIC|Assassin (Mong) Weapon Proficiencies|Simple Weapon Proficiency"
+          }
+        ]
+      },
+      {
+        "line": 15,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "FEAT|AUTOMATIC|Armor Proficiency (Light)"
+          }
+        ]
+      },
+      {
+        "line": 17,
+        "head": "2",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Assassin ~ Poison Use"
+          }
+        ]
+      },
+      {
+        "line": 18,
+        "head": "4",
+        "raw_tokens": [
+          {
+            "key": "SAB",
+            "value": "Meticulous Planning (+%)|MeticulousPlanning"
+          },
+          {
+            "key": "BONUS",
+            "value": "VAR|MeticulousPlanning|(CL+2)/6"
+          },
+          {
+            "key": "DEFINE",
+            "value": "MeticulousPlanning|0"
+          }
+        ]
+      },
+      {
+        "line": 19,
+        "head": "5",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "VAR|PoisonUse|(CL+1)/3"
+          },
+          {
+            "key": "DEFINE",
+            "value": "PoisonUse|0"
+          }
+        ]
+      },
+      {
+        "line": 20,
+        "head": "6",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "ABILITYPOOL|Exotic Weapon Proficiency|1"
+          }
+        ]
+      },
+      {
+        "line": 21,
+        "head": "12",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "ABILITYPOOL|Exotic Weapon Proficiency|1"
+          }
+        ]
+      },
+      {
+        "line": 22,
+        "head": "18",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "ABILITYPOOL|Exotic Weapon Proficiency|1"
+          }
+        ]
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/mongoose_publishing/power_classes/assassin/assassinclasses.lst",
+    "sha256": "96f4c7b5da9c51aafb1bd4e08d2346745bc9414422d34da32f2640d5640c1647",
+    "line": 6,
+    "record_key": "Assassin (Mong)"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

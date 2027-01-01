@@ -1,0 +1,606 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-27T01:05:02Z",
+  "data": {
+    "key": "Sorcerer",
+    "name": "Sorcerer",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "HD",
+        "value": "6"
+      },
+      {
+        "key": "TYPE",
+        "value": "PC.Base"
+      },
+      {
+        "key": "DEFINE",
+        "value": "SorcererLVL|0"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|SorcererLVL|CL"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|SpellCasterTotalLVL|SorcererLVL"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|SpellCasterClassCount|1"
+      },
+      {
+        "key": "FACT",
+        "value": "SpellType|Arcane"
+      }
+    ],
+    "class_lines": [
+      {
+        "line": 403,
+        "head": "CLASS:Sorcerer",
+        "raw_tokens": [
+          {
+            "key": "PREMULT",
+            "value": "1,[!PRETEMPLATE:1,First Level],[PREABILITY:1,CATEGORY=Internal,Multiclass Allowed ~ Sorcerer],[PRECLASS:1,Sorcerer=1]"
+          }
+        ]
+      },
+      {
+        "line": 405,
+        "head": "CLASS:Sorcerer",
+        "raw_tokens": [
+          {
+            "key": "SPELLSTAT",
+            "value": "CHA"
+          },
+          {
+            "key": "MEMORIZE",
+            "value": "NO"
+          },
+          {
+            "key": "BONUS",
+            "value": "CASTERLEVEL|Sorcerer|CL"
+          }
+        ]
+      },
+      {
+        "line": 407,
+        "head": "1:REPEATLEVEL:1",
+        "raw_tokens": [
+          {
+            "key": "DONOTADD",
+            "value": "SKILLPOINTS"
+          }
+        ]
+      },
+      {
+        "line": 409,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Class|AUTOMATIC|Sorcerer"
+          }
+        ]
+      },
+      {
+        "line": 411,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Sorcerer Class Feature|AUTOMATIC|Sorcerer ~ Spell Casting"
+          }
+        ]
+      },
+      {
+        "line": 412,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Sorcerer Class Feature|AUTOMATIC|Sorcerer ~ Cantrips"
+          }
+        ]
+      },
+      {
+        "line": 413,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Sorcerer Class Feature|AUTOMATIC|Sorcerer ~ Sorcerous Origin"
+          }
+        ]
+      },
+      {
+        "line": 414,
+        "head": "2",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Sorcerer Class Feature|AUTOMATIC|Sorcerer ~ Font of Magic"
+          }
+        ]
+      },
+      {
+        "line": 415,
+        "head": "2",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Sorcerer Class Feature|AUTOMATIC|Sorcerer ~ Sorcery Points"
+          }
+        ]
+      },
+      {
+        "line": 416,
+        "head": "2",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Sorcerer Class Feature|AUTOMATIC|Sorcerer ~ Flexible Casting"
+          }
+        ]
+      },
+      {
+        "line": 417,
+        "head": "2",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Sorcerer Class Feature|AUTOMATIC|Sorcerer ~ Creating Spell Slots"
+          }
+        ]
+      },
+      {
+        "line": 418,
+        "head": "3",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Sorcerer Class Feature|AUTOMATIC|Sorcerer ~ Metamagic"
+          }
+        ]
+      },
+      {
+        "line": 419,
+        "head": "4",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Sorcerer Class Feature|AUTOMATIC|Sorcerer ~ Ability Score Improvement"
+          }
+        ]
+      },
+      {
+        "line": 420,
+        "head": "20",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Sorcerer Class Feature|AUTOMATIC|Sorcerer ~ Sorcerous Restoration"
+          }
+        ]
+      },
+      {
+        "line": 422,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "0,2"
+          }
+        ]
+      },
+      {
+        "line": 423,
+        "head": "2",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "0,3"
+          }
+        ]
+      },
+      {
+        "line": 424,
+        "head": "3",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "0,4,2"
+          }
+        ]
+      },
+      {
+        "line": 425,
+        "head": "4",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "0,4,3"
+          }
+        ]
+      },
+      {
+        "line": 426,
+        "head": "5",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "0,4,3,2"
+          }
+        ]
+      },
+      {
+        "line": 427,
+        "head": "6",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "0,4,3,3"
+          }
+        ]
+      },
+      {
+        "line": 428,
+        "head": "7",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "0,4,3,3,1"
+          }
+        ]
+      },
+      {
+        "line": 429,
+        "head": "8",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "0,4,3,3,2"
+          }
+        ]
+      },
+      {
+        "line": 430,
+        "head": "9",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "0,4,3,3,3,1"
+          }
+        ]
+      },
+      {
+        "line": 431,
+        "head": "10",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "0,4,3,3,3,2"
+          }
+        ]
+      },
+      {
+        "line": 432,
+        "head": "11",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "0,4,3,3,3,2,1"
+          }
+        ]
+      },
+      {
+        "line": 433,
+        "head": "12",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "0,4,3,3,3,2,1"
+          }
+        ]
+      },
+      {
+        "line": 434,
+        "head": "13",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "0,4,3,3,3,2,1,1"
+          }
+        ]
+      },
+      {
+        "line": 435,
+        "head": "14",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "0,4,3,3,3,2,1,1"
+          }
+        ]
+      },
+      {
+        "line": 436,
+        "head": "15",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "0,4,3,3,3,2,1,1,1"
+          }
+        ]
+      },
+      {
+        "line": 437,
+        "head": "16",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "0,4,3,3,3,2,1,1,1"
+          }
+        ]
+      },
+      {
+        "line": 438,
+        "head": "17",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "0,4,3,3,3,2,1,1,1,1"
+          }
+        ]
+      },
+      {
+        "line": 439,
+        "head": "18",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "0,4,3,3,3,3,1,1,1,1"
+          }
+        ]
+      },
+      {
+        "line": 440,
+        "head": "19",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "0,4,3,3,3,3,2,1,1,1"
+          }
+        ]
+      },
+      {
+        "line": 441,
+        "head": "20",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "0,4,3,3,3,3,2,2,1,1"
+          }
+        ]
+      },
+      {
+        "line": 443,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "KNOWN",
+            "value": "0,2"
+          }
+        ]
+      },
+      {
+        "line": 444,
+        "head": "2",
+        "raw_tokens": [
+          {
+            "key": "KNOWN",
+            "value": "0,3"
+          }
+        ]
+      },
+      {
+        "line": 445,
+        "head": "3",
+        "raw_tokens": [
+          {
+            "key": "KNOWN",
+            "value": "0,2,2"
+          }
+        ]
+      },
+      {
+        "line": 446,
+        "head": "4",
+        "raw_tokens": [
+          {
+            "key": "KNOWN",
+            "value": "0,1,4"
+          }
+        ]
+      },
+      {
+        "line": 447,
+        "head": "5",
+        "raw_tokens": [
+          {
+            "key": "KNOWN",
+            "value": "0,0,4,2"
+          }
+        ]
+      },
+      {
+        "line": 448,
+        "head": "6",
+        "raw_tokens": [
+          {
+            "key": "KNOWN",
+            "value": "0,0,3,4"
+          }
+        ]
+      },
+      {
+        "line": 449,
+        "head": "7",
+        "raw_tokens": [
+          {
+            "key": "KNOWN",
+            "value": "0,0,2,4,2"
+          }
+        ]
+      },
+      {
+        "line": 450,
+        "head": "8",
+        "raw_tokens": [
+          {
+            "key": "KNOWN",
+            "value": "0,0,1,4,4"
+          }
+        ]
+      },
+      {
+        "line": 451,
+        "head": "9",
+        "raw_tokens": [
+          {
+            "key": "KNOWN",
+            "value": "0,0,0,4,4,2"
+          }
+        ]
+      },
+      {
+        "line": 452,
+        "head": "10",
+        "raw_tokens": [
+          {
+            "key": "KNOWN",
+            "value": "0,0,0,3,4,4"
+          }
+        ]
+      },
+      {
+        "line": 453,
+        "head": "11",
+        "raw_tokens": [
+          {
+            "key": "KNOWN",
+            "value": "0,0,0,2,4,4,2"
+          }
+        ]
+      },
+      {
+        "line": 454,
+        "head": "12",
+        "raw_tokens": [
+          {
+            "key": "KNOWN",
+            "value": "0,0,0,1,4,4,3"
+          }
+        ]
+      },
+      {
+        "line": 455,
+        "head": "13",
+        "raw_tokens": [
+          {
+            "key": "KNOWN",
+            "value": "0,0,0,0,4,4,3,2"
+          }
+        ]
+      },
+      {
+        "line": 456,
+        "head": "14",
+        "raw_tokens": [
+          {
+            "key": "KNOWN",
+            "value": "0,0,0,0,3,4,3,3"
+          }
+        ]
+      },
+      {
+        "line": 457,
+        "head": "15",
+        "raw_tokens": [
+          {
+            "key": "KNOWN",
+            "value": "0,0,0,0,2,4,3,3,2"
+          }
+        ]
+      },
+      {
+        "line": 458,
+        "head": "16",
+        "raw_tokens": [
+          {
+            "key": "KNOWN",
+            "value": "0,0,0,0,1,4,3,3,3"
+          }
+        ]
+      },
+      {
+        "line": 459,
+        "head": "17",
+        "raw_tokens": [
+          {
+            "key": "KNOWN",
+            "value": "0,0,0,0,0,4,3,3,3,2"
+          }
+        ]
+      },
+      {
+        "line": 460,
+        "head": "18",
+        "raw_tokens": [
+          {
+            "key": "KNOWN",
+            "value": "0,0,0,0,0,3,3,3,3,3"
+          }
+        ]
+      },
+      {
+        "line": 461,
+        "head": "19",
+        "raw_tokens": [
+          {
+            "key": "KNOWN",
+            "value": "0,0,0,0,0,2,3,3,3,4"
+          }
+        ]
+      },
+      {
+        "line": 462,
+        "head": "20",
+        "raw_tokens": [
+          {
+            "key": "KNOWN",
+            "value": "0,0,0,0,0,1,3,3,3,5"
+          }
+        ]
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "5e/wizards_of_the_coast/srd5/srd5_classes.lst",
+    "sha256": "b77e4d31afd6a5707174e80b8ff8059a02aa84ea39deee5b75dbccac265904e6",
+    "line": 401,
+    "record_key": "Sorcerer"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

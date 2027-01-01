@@ -1,0 +1,48 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:22:50Z",
+  "data": {
+    "key": "Imbuement ~ Bonded",
+    "name": "Imbuement / Bonded",
+    "description": "Spells from the item use the wielder's caster level and attribute modifiers if those are better than its own. This usually increases the sale price by 20%%, it does not increase the base cost for making an item.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Imbuement ~ Bonded"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "SpecialQuality.ImbuementFeatChoice"
+      },
+      {
+        "key": "DESC",
+        "value": "Spells from the item use the wielder's caster level and attribute modifiers if those are better than its own. This usually increases the sale price by 20%%, it does not increase the base cost for making an item."
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.134"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/distant_horizons_games/the_practical_enchanter/practical_enchanter_abilities.lst",
+    "sha256": "1eef29cb1bff86fa4f870bd157adc605646ad9202fb589604366903eb5849226",
+    "line": 188,
+    "record_key": "Imbuement ~ Bonded"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

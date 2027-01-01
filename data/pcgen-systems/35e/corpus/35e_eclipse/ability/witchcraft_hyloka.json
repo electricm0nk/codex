@@ -1,0 +1,52 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:22:14Z",
+  "data": {
+    "key": "Witchcraft ~ Hyloka",
+    "name": "Witchcraft / Hyloka",
+    "description": "The manipulation of biophysical processes is a rare gift. This can be used to briefly move physical attribute points around (up to 6 points for 1 Power per hour), slip into hibernation (1 power; lasts up to a week), help resist heat or cold (1 Power per hour, this grants 5 points of fire or cold resistance), stop bleeding, delay poison (one hour per power), grow hair or make it fall out (1 power), and to inflict or ease ailments like arthritis (spend 1 power/week to inflict, 1 power/day to ease).",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Witchcraft ~ Hyloka"
+      },
+      {
+        "key": "SORTKEY",
+        "value": "Witchcraft_1i"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "WitchcraftOutput.WitchcraftAbilities"
+      },
+      {
+        "key": "DESC",
+        "value": "The manipulation of biophysical processes is a rare gift. This can be used to briefly move physical attribute points around (up to 6 points for 1 Power per hour), slip into hibernation (1 power; lasts up to a week), help resist heat or cold (1 Power per hour, this grants 5 points of fire or cold resistance), stop bleeding, delay poison (one hour per power), grow hair or make it fall out (1 power), and to inflict or ease ailments like arthritis (spend 1 power/week to inflict, 1 power/day to ease)."
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.110"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/distant_horizons_games/eclipse_d20_classless/eclipse_abilities_paths.lst",
+    "sha256": "3f67f3883b6c75ba41ab60f4619ac522fd536197d3783e68a97c1a082beb50d5",
+    "line": 589,
+    "record_key": "Witchcraft ~ Hyloka"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

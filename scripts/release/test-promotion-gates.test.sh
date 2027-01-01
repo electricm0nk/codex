@@ -168,7 +168,7 @@ write_notes "$NOTES_WITH_BETA_ONLY_BLOCKER" "- [blocker] Beta-lane-only issue."
 GOOD_MANIFEST="$TMP/tranche-manifest.json"
 cat > "$GOOD_MANIFEST" << 'EOF'
 {
-  "tranche_id": "codex-tranche-2-5",
+  "tranche_id": "codex-promotion",
   "release_notes_path": "notes/release-notes.md"
 }
 EOF
@@ -258,7 +258,7 @@ run_alpha "$GOOD_NOTES" "$GOOD_MANIFEST" "$EVIDENCE_FILE"
 assert_rc zero "$RC" "alpha exits zero when all gates pass"
 assert_contains "STATUS=ready" "$OUT" "alpha prints STATUS=ready"
 assert_not_contains "FAIL: " "$OUT" "alpha prints no FAIL lines on success"
-assert_contains "tranche_id: codex-tranche-2-5" "$OUT" "alpha body has tranche_id (AV-BR-6)"
+assert_contains "tranche_id: codex-promotion" "$OUT" "alpha body has tranche_id (AV-BR-6)"
 assert_contains "release_notes_path: $GOOD_NOTES" "$OUT" "alpha body has release_notes_path (AV-BR-6)"
 assert_contains "alpha_release_url: https://github.com/electricm0nk/codex/releases/tag/alpha%2F0.5.0-abc1234" "$OUT" "alpha body has alpha_release_url (AV-BR-6)"
 assert_contains "verification_evidence: $EVIDENCE_FILE" "$OUT" "alpha body has verification_evidence (AV-BR-6)"
@@ -276,7 +276,7 @@ BODY_OUT_FILE="$TMP/alpha-body.md"
 run_alpha "$GOOD_NOTES" "$GOOD_MANIFEST" "$EVIDENCE_FILE" --body-out "$BODY_OUT_FILE"
 assert_rc zero "$RC" "alpha --body-out exits zero"
 BODY_CONTENT="$(cat "$BODY_OUT_FILE" 2>/dev/null || echo MISSING)"
-assert_contains "tranche_id: codex-tranche-2-5" "$BODY_CONTENT" "alpha --body-out file contains the PR body"
+assert_contains "tranche_id: codex-promotion" "$BODY_CONTENT" "alpha --body-out file contains the PR body"
 
 # --- beta gate failures (each gate individually) -------------------------------
 
@@ -326,7 +326,7 @@ assert_rc zero "$RC" "beta exits zero when all gates pass"
 assert_contains "STATUS=ready" "$OUT" "beta prints STATUS=ready"
 assert_not_contains "FAIL: " "$OUT" "beta prints no FAIL lines on success"
 assert_not_contains "G_NO_STABLE_BLOCKERS" "$OUT" "beta-only [blocker] does not trip G_NO_STABLE_BLOCKERS"
-assert_contains "tranche_id: codex-tranche-2-5" "$OUT" "beta body has tranche_id (AV-BR-6)"
+assert_contains "tranche_id: codex-promotion" "$OUT" "beta body has tranche_id (AV-BR-6)"
 assert_contains "release_notes_path: $NOTES_WITH_BETA_ONLY_BLOCKER" "$OUT" "beta body has release_notes_path (AV-BR-6)"
 assert_contains "alpha_release_url:" "$OUT" "beta body has alpha_release_url key (AV-BR-6)"
 assert_contains "verification_evidence: https://ci.example/runs/1" "$OUT" "beta body has verification_evidence (AV-BR-6)"

@@ -1,0 +1,52 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T06:47:31Z",
+  "data": {
+    "key": "Steel Falcon ~ Heart of Freedom",
+    "name": "Heart of Freedom",
+    "class": "Steel Falcon",
+    "description": "You gain a +4 morale bonus to saving throws against charm and compulsion effects and attempts to possess your body or mind.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Steel Falcon ~ Heart of Freedom"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "SpecialQuality.Extraordinary.SaveBonus"
+      },
+      {
+        "key": "DESC",
+        "value": "You gain a +4 morale bonus to saving throws against charm and compulsion effects and attempts to possess your body or mind."
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.22"
+      },
+      {
+        "key": "ASPECT",
+        "value": "SaveBonus|+4 against charm, compulsion, and possession"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/andoran_spirit_of_liberty/asol_abilities_class.lst",
+    "sha256": "c4c794552447e103939d946ee7e64faaf4825d20aee0f20d45292e1d9f7e898c",
+    "line": 9,
+    "record_key": "Steel Falcon ~ Heart of Freedom"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

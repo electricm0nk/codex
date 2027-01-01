@@ -1,0 +1,64 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:30:32Z",
+  "data": {
+    "key": "Trait ~ Nightsighted",
+    "name": "Nightsighted",
+    "description": "Your eyes are particularly well suited to using darkvision, but they are less well adapted to what others consider normal light.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Trait ~ Nightsighted"
+      },
+      {
+        "key": "SORTKEY",
+        "value": "Trait"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Traits.SpecialQuality"
+      },
+      {
+        "key": "DESC",
+        "value": "Your eyes are particularly well suited to using darkvision, but they are less well adapted to what others consider normal light."
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|DarkvisionRange|10"
+      },
+      {
+        "key": "COST",
+        "value": "0"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.89"
+      },
+      {
+        "key": "BENEFIT",
+        "value": "Add 10 feet to the range of your darkvision. Drawback - You take a -1 penalty on Spot checks when in areas of bright light. Special -  You must have darkvision as a racial ability to have this trait."
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/wizards_of_the_coast/unearthed_arcana/ua_abilities.lst",
+    "sha256": "1bc02a89fbfa8806d9bdd110914cd369f00521a34e8f40efb6a1f2305fdab340",
+    "line": 295,
+    "record_key": "Trait ~ Nightsighted"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

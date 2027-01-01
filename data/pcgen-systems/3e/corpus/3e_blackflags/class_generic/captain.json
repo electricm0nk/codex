@@ -1,0 +1,208 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:51:38Z",
+  "data": {
+    "key": "Captain",
+    "name": "Captain",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "NAMEISPI",
+        "value": "NO"
+      },
+      {
+        "key": "HD",
+        "value": "10"
+      },
+      {
+        "key": "TYPE",
+        "value": "Prestige.PC"
+      },
+      {
+        "key": "MAXLEVEL",
+        "value": "10"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.42"
+      },
+      {
+        "key": "BONUS",
+        "value": "COMBAT|BASEAB|classlevel(\"APPLIEDAS=NONEPIC\")|TYPE=Base.REPLACE"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|BASE.Fortitude,BASE.Will|classlevel(\"APPLIEDAS=NONEPIC\")/3"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|BASE.Reflex|classlevel(\"APPLIEDAS=NONEPIC\")/2+2"
+      },
+      {
+        "key": "FACT",
+        "value": "Abb|Cap"
+      }
+    ],
+    "class_lines": [
+      {
+        "line": 148,
+        "head": "CLASS:Captain",
+        "raw_tokens": [
+          {
+            "key": "PREABILITY",
+            "value": "1,CATEGORY=FEAT,Leadership"
+          },
+          {
+            "key": "PRESKILL",
+            "value": "2,Navigation=8,Piloting=8"
+          },
+          {
+            "key": "PRESTAT",
+            "value": "1,CHA=13"
+          }
+        ]
+      },
+      {
+        "line": 150,
+        "head": "CLASS:Captain",
+        "raw_tokens": [
+          {
+            "key": "STARTSKILLPTS",
+            "value": "2"
+          },
+          {
+            "key": "CSKILL",
+            "value": "Balance|Climb|Concentration|Intimidate|Intuit Direction|Jump|Listen|Navigation|Piloting|Search|Spot|Swim|Use Rope|Wilderness Lore"
+          }
+        ]
+      },
+      {
+        "line": 152,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "FEAT|AUTOMATIC|Captain Weapon Proficiencies|Firearms Proficiency"
+          }
+        ]
+      },
+      {
+        "line": 154,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "SAB",
+            "value": "Aura of Command (Su)"
+          }
+        ]
+      },
+      {
+        "line": 155,
+        "head": "2",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "ABILITYPOOL|Panache Feat|1"
+          }
+        ]
+      },
+      {
+        "line": 156,
+        "head": "3",
+        "raw_tokens": [
+          {
+            "key": "SAB",
+            "value": "Remove Fear (Su)"
+          }
+        ]
+      },
+      {
+        "line": 157,
+        "head": "4",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "ABILITYPOOL|Panache Feat|1"
+          }
+        ]
+      },
+      {
+        "line": 158,
+        "head": "5",
+        "raw_tokens": [
+          {
+            "key": "SAB",
+            "value": "Inspire to Greatness (Su)"
+          }
+        ]
+      },
+      {
+        "line": 159,
+        "head": "6",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "ABILITYPOOL|Panache Feat|1"
+          }
+        ]
+      },
+      {
+        "line": 160,
+        "head": "7",
+        "raw_tokens": [
+          {
+            "key": "SAB",
+            "value": "Aura of Fear (Su)"
+          }
+        ]
+      },
+      {
+        "line": 161,
+        "head": "8",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "ABILITYPOOL|Panache Feat|1"
+          }
+        ]
+      },
+      {
+        "line": 162,
+        "head": "9",
+        "raw_tokens": [
+          {
+            "key": "SAB",
+            "value": "Intuition (Sp)"
+          }
+        ]
+      },
+      {
+        "line": 163,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "ABILITYPOOL|Panache Feat|1"
+          }
+        ]
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/avalanche_press/black_flags/blackflags_classes.lst",
+    "sha256": "df1c418a9331da1e63c266d62adbff42e1fbe15112b97ac934b7e4ee7c4367dc",
+    "line": 146,
+    "record_key": "Captain"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

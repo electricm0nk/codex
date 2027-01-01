@@ -1,0 +1,256 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:30:12Z",
+  "data": {
+    "key": "Formian Queen",
+    "name": "Formian Queen",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "HD",
+        "value": "8"
+      },
+      {
+        "key": "TYPE",
+        "value": "Monster"
+      },
+      {
+        "key": "MAXLEVEL",
+        "value": "40"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "MonstersE-F"
+      },
+      {
+        "key": "BONUS",
+        "value": "COMBAT|BASEAB|classlevel()"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|BASE.Fortitude,BASE.Reflex,BASE.Will|classlevel()/2+2"
+      },
+      {
+        "key": "FACT",
+        "value": "ClassType|Monster"
+      }
+    ],
+    "class_lines": [
+      {
+        "line": 146,
+        "head": "CLASS:Formian Queen",
+        "raw_tokens": [
+          {
+            "key": "PRERACE",
+            "value": "1,Formian (Queen)"
+          },
+          {
+            "key": "PRERACETYPE",
+            "value": "Outsider"
+          }
+        ]
+      },
+      {
+        "line": 148,
+        "head": "CLASS:Formian Queen",
+        "raw_tokens": [
+          {
+            "key": "STARTSKILLPTS",
+            "value": "8"
+          },
+          {
+            "key": "MODTOSKILLS",
+            "value": "YES"
+          }
+        ]
+      },
+      {
+        "line": 149,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "ADD",
+            "value": "SPELLCASTER|Sorcerer"
+          }
+        ]
+      },
+      {
+        "line": 150,
+        "head": "2",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "PCLEVEL|Sorcerer|1"
+          }
+        ]
+      },
+      {
+        "line": 151,
+        "head": "3",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "PCLEVEL|Sorcerer|1"
+          }
+        ]
+      },
+      {
+        "line": 152,
+        "head": "4",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "PCLEVEL|Sorcerer|1"
+          }
+        ]
+      },
+      {
+        "line": 153,
+        "head": "5",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "PCLEVEL|Sorcerer|1"
+          }
+        ]
+      },
+      {
+        "line": 154,
+        "head": "7",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "PCLEVEL|Sorcerer|1"
+          }
+        ]
+      },
+      {
+        "line": 155,
+        "head": "8",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "PCLEVEL|Sorcerer|1"
+          }
+        ]
+      },
+      {
+        "line": 156,
+        "head": "9",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "PCLEVEL|Sorcerer|1"
+          }
+        ]
+      },
+      {
+        "line": 157,
+        "head": "10",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "PCLEVEL|Sorcerer|1"
+          }
+        ]
+      },
+      {
+        "line": 158,
+        "head": "11",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "PCLEVEL|Sorcerer|1"
+          }
+        ]
+      },
+      {
+        "line": 159,
+        "head": "13",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "PCLEVEL|Sorcerer|1"
+          }
+        ]
+      },
+      {
+        "line": 160,
+        "head": "14",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "PCLEVEL|Sorcerer|1"
+          }
+        ]
+      },
+      {
+        "line": 161,
+        "head": "15",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "PCLEVEL|Sorcerer|1"
+          }
+        ]
+      },
+      {
+        "line": 162,
+        "head": "16",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "PCLEVEL|Sorcerer|1"
+          }
+        ]
+      },
+      {
+        "line": 163,
+        "head": "17",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "PCLEVEL|Sorcerer|1"
+          }
+        ]
+      },
+      {
+        "line": 164,
+        "head": "19",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "PCLEVEL|Sorcerer|1"
+          }
+        ]
+      },
+      {
+        "line": 165,
+        "head": "20",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "PCLEVEL|Sorcerer|1"
+          }
+        ]
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/wizards_of_the_coast/rsrd/monsters/rsrd_classes_monsters_specific.lst",
+    "sha256": "20b8dfc1f80b59918109ceee4b2eb949cdaf735617357adb729692fc61988fb3",
+    "line": 144,
+    "record_key": "Formian Queen"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

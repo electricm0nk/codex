@@ -1,0 +1,26 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T06:45:11Z",
+  "data": {
+    "key": "Flame Blade (electrical variant)",
+    "school": "Evocation",
+    "level": null,
+    "description": "A 3-foot-long, blazing beam of crackling electricity springs forth from your hand."
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/divine_anthology/da_spells.lst",
+    "sha256": "aaff37b471f46ccebd18de31fe71653a869ce257c9e23f2fca339d0eb8a5979c",
+    "line": 22,
+    "record_key": "Flame Blade (electrical variant)"
+  },
+  "wiring_class": "derived",
+  "wiring_class_signals": [
+    "derived:prose_expr"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

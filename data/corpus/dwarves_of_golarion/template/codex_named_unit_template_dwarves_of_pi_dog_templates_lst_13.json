@@ -1,0 +1,38 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-24T01:09:19Z",
+  "data": {
+    "key": "Codex-Named Unit (template_dwarves_of_pi_dog_templates_lst_13)",
+    "name": "Codex-Named Unit (template_dwarves_of_pi_dog_templates_lst_13)",
+    "raw_tokens": [
+      {
+        "key": "VISIBLE",
+        "value": "NO"
+      },
+      {
+        "key": "REGION",
+        "value": "[redacted PI]"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/dwarves_of_golarion/dog_templates.lst",
+    "sha256": "21555285555d945e48839da89b295fa73f16f387f4718a3fa6d8c818cbcdbb61",
+    "line": 13,
+    "record_key": "Codex-Named Unit (template_dwarves_of_pi_dog_templates_lst_13)"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "PI-REDACTED",
+  "pi_field": "name,raw_tokens",
+  "pi_marker": "redacted",
+  "codex_generated_name": true,
+  "rename": {
+    "reason": "name_pi_blocked",
+    "coordinate": "dwarves_of_golarion:dog_templates.lst:13"
+  }
+}

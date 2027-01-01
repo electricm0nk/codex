@@ -1,0 +1,60 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T18:08:05Z",
+  "data": {
+    "key": "Merchant",
+    "name": "Merchant",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "Starting Occupation"
+      },
+      {
+        "key": "TYPE",
+        "value": "Occupation"
+      },
+      {
+        "key": "VISIBLE",
+        "value": "DISPLAY"
+      },
+      {
+        "key": "PRETEXT",
+        "value": "Age 20"
+      },
+      {
+        "key": "BONUS",
+        "value": "ABILITYPOOL|Merchant Occupation Skills|2"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|WealthBonus|3"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|Reputation|1"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.47"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "sidewinder/doghouse_rules/sidewinder_recoiled_rpg/sr_abilities_occupations.lst",
+    "sha256": "641391a6cae02c8a43a4fbf1a499a9282143968d161c3f3bbb146282821a30a3",
+    "line": 19,
+    "record_key": "Merchant"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

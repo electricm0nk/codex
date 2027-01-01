@@ -1,0 +1,28 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T03:04:07Z",
+  "data": {
+    "key": "Prestigious Spellcaster",
+    "category": "General",
+    "name": "Prestigious Spellcaster",
+    "description": "You gain 1 additional effective spellcaster level from your prestige class levels. [NOT IMPLEMENTED] The first time you gain a level in your favored prestige class and the spells per day class feature does not grant an increase in effective level for the purpose of casting spells, you gain new spells per day as if the prestige class did grant +1 level of spellcasting for that level. This effect is retroactive if you gain this feat at a level beyond the point where your favored prestige class would normally have not advanced your spellcasting. The Prestigious Spellcaster feat does not have any effect if your favored prestige class does not have the spells per day class feature, or if it does have the spells per day class feature but already grants a level increase for every level of the prestige class (as do the arcane trickster and loremaster prestige classes). [Special] You can select the Prestigious Spellcaster feat multiple times. Each time you select the Prestigious Spellcaster feat, your effective caster level increases by 1. However, regardless of the number of times you choose this feat, the total increase to your effective caster level cannot exceed your actual prestige class level. This feat also applies to prestige classes that grant extracts per day instead of spells per day.",
+    "prerequisites": [
+      "PREABILITY:1,CATEGORY=FEAT,Favored Prestige Class"
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/paths_of_the_righteous/pathr_feats.lst",
+    "sha256": "df66703f20c4239e6300f1006076b2dc4eb44d5104faa918542433dc0fd7844f",
+    "line": 10,
+    "record_key": "Prestigious Spellcaster"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

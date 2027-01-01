@@ -1,0 +1,52 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-15T17:53:56Z",
+  "data": {
+    "key": "Spiritslayer ~ Ghost Slayer",
+    "name": "Ghost Slayer",
+    "class": "Slayer",
+    "description": "Whenever a spiritslayer makes an outsider or undead creature with the incorporeal subtype his studied target, his attacks count as magic for the purpose of striking that creature (though this doesn’t give his attacks an enhancement bonus) and he can deal precision-based damage to such creatures (though his precision damage is reduced by 50%% unless he has a means to bypass the creature’s reduction in damage from corporeal sources, such as a ghost touch weapon). The spiritslayer’s attacks against outsiders or undead creatures with the incorporeal subtype ignore the 50%% reduction in damage from magical corporeal sources that such creatures have and can deal precision-based damage to incorporeal creatures.|PRECLASS:1,Slayer=14",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Spiritslayer ~ Ghost Slayer"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Slayer Class Feature.SpiritslayerClassFeatures.SpecialQuality.Extraordinary"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.15"
+      },
+      {
+        "key": "DESC",
+        "value": "Whenever a spiritslayer makes an outsider or undead creature with the incorporeal subtype his studied target, his attacks count as magic for the purpose of striking that creature (though this doesn’t give his attacks an enhancement bonus) and he can deal precision-based damage to such creatures (though his precision damage is reduced by 50%% unless he has a means to bypass the creature’s reduction in damage from corporeal sources, such as a ghost touch weapon)."
+      },
+      {
+        "key": "DESC",
+        "value": "The spiritslayer’s attacks against outsiders or undead creatures with the incorporeal subtype ignore the 50%% reduction in damage from magical corporeal sources that such creatures have and can deal precision-based damage to incorporeal creatures.|PRECLASS:1,Slayer=14"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/haunted_heroes_handbook/hhh_abilities_class.lst",
+    "sha256": "702536dc1341f2a4f0c4f2640dcad73cbad4271d36f094dbb7a3097c2e7ee93e",
+    "line": 145,
+    "record_key": "Spiritslayer ~ Ghost Slayer"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

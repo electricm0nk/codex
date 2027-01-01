@@ -1,0 +1,324 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-26T22:39:15Z",
+  "data": {
+    "key": "Physical Adept",
+    "name": "Physical Adept",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "HD",
+        "value": "10"
+      },
+      {
+        "key": "TYPE",
+        "value": "Base.PC"
+      },
+      {
+        "key": "MAXLEVEL",
+        "value": "20"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.189"
+      },
+      {
+        "key": "BONUS",
+        "value": "COMBAT|BASEAB|(classlevel(\"APPLIEDAS=NONEPIC\")*3)/4|TYPE=Base.REPLACE"
+      },
+      {
+        "key": "BONUS",
+        "value": "COMBAT|AC|(((CL+4)*3)/5)-2|TYPE=ClassDefense.REPLACE"
+      },
+      {
+        "key": "BONUS",
+        "value": "COMBAT|INITIATIVE|(floor((CL*3)/5))-(floor(CL/5))"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|BASE.Fortitude,BASE.Will|(classlevel(\"APPLIEDAS=NONEPIC\")+4)/2"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|BASE.Reflex|classlevel(\"APPLIEDAS=NONEPIC\")/3"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|BUDGETPOINTS|CL*2"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|GADGETPOINTS|(CL*3)/4"
+      },
+      {
+        "key": "FACT",
+        "value": "Abb|Phy"
+      }
+    ],
+    "class_lines": [
+      {
+        "line": 132,
+        "head": "CLASS:Physical Adept",
+        "raw_tokens": [
+          {
+            "key": "STARTSKILLPTS",
+            "value": "6"
+          },
+          {
+            "key": "CSKILL",
+            "value": "Balance|Climb|Concentration|TYPE=Craft|Driver|Handle Animal|TYPE=Hobby|Intimidate|Jump|TYPE=Knowledge|Move Silently|TYPE=Profession|Sense Motive|TYPE=Sport|Swim"
+          }
+        ]
+      },
+      {
+        "line": 133,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "ABILITYPOOL|Physical Adept Feat|1"
+          },
+          {
+            "key": "BONUS",
+            "value": "VAR|PSIONLEVEL|CL"
+          },
+          {
+            "key": "ABILITY",
+            "value": "FEAT|AUTOMATIC|Armor Proficiency (Light)|Armor Proficiency (Medium)|Weapon Group Proficiency (Exotic/Archaic)|Weapon Group Proficiency (Handgun)|Weapon Group Proficiency (Hurled)|Weapon Group Proficiency (Rifle)"
+          },
+          {
+            "key": "TEMPLATE",
+            "value": "Psion Class Core Ability"
+          }
+        ]
+      },
+      {
+        "line": 134,
+        "head": "2",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "VAR|PhySuperhuman|1+(CL>=11)+(CL>=19)"
+          },
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Superhuman ~ Physical Adept"
+          }
+        ]
+      },
+      {
+        "line": 135,
+        "head": "3",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "ABILITYPOOL|Physical Adept Psi Mastery|1"
+          }
+        ]
+      },
+      {
+        "line": 136,
+        "head": "4",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "ABILITYPOOL|Physical Adept Feat|1"
+          }
+        ]
+      },
+      {
+        "line": 137,
+        "head": "5",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "ABILITYPOOL|Physical Adept Psi Mastery|1"
+          }
+        ]
+      },
+      {
+        "line": 138,
+        "head": "6",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "ABILITYPOOL|Physical Adept Ability Bonus|1"
+          }
+        ]
+      },
+      {
+        "line": 139,
+        "head": "7",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "ABILITYPOOL|Physical Adept Psi Mastery|1"
+          }
+        ]
+      },
+      {
+        "line": 140,
+        "head": "8",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "ABILITYPOOL|Physical Adept Feat|1"
+          }
+        ]
+      },
+      {
+        "line": 141,
+        "head": "9",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "ABILITYPOOL|Physical Adept Psi Mastery|1"
+          },
+          {
+            "key": "BONUS",
+            "value": "ABILITYPOOL|Physical Adept Ability Bonus|1"
+          }
+        ]
+      },
+      {
+        "line": 142,
+        "head": "10",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "VAR|CompleteFocus|CL/10"
+          },
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Complete Focus ~ Physical Adept"
+          }
+        ]
+      },
+      {
+        "line": 143,
+        "head": "11",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "ABILITYPOOL|Physical Adept Psi Mastery|1"
+          }
+        ]
+      },
+      {
+        "line": 144,
+        "head": "12",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "ABILITYPOOL|Physical Adept Feat|1"
+          },
+          {
+            "key": "BONUS",
+            "value": "ABILITYPOOL|Physical Adept Ability Bonus|1"
+          }
+        ]
+      },
+      {
+        "line": 145,
+        "head": "13",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "ABILITYPOOL|Physical Adept Psi Mastery|1"
+          }
+        ]
+      },
+      {
+        "line": 146,
+        "head": "14",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Reduced Vitality Cost ~ Physical Adept"
+          }
+        ]
+      },
+      {
+        "line": 147,
+        "head": "15",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "ABILITYPOOL|Physical Adept Psi Mastery|1"
+          },
+          {
+            "key": "BONUS",
+            "value": "ABILITYPOOL|Physical Adept Ability Bonus|1"
+          }
+        ]
+      },
+      {
+        "line": 148,
+        "head": "16",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "ABILITYPOOL|Physical Adept Feat|1"
+          }
+        ]
+      },
+      {
+        "line": 149,
+        "head": "17",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "ABILITYPOOL|Physical Adept Psi Mastery|1"
+          }
+        ]
+      },
+      {
+        "line": 150,
+        "head": "18",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "ABILITYPOOL|Physical Adept Ability Bonus|1"
+          }
+        ]
+      },
+      {
+        "line": 151,
+        "head": "19",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "ABILITYPOOL|Physical Adept Psi Mastery|1"
+          }
+        ]
+      },
+      {
+        "line": 152,
+        "head": "20",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "ABILITYPOOL|Physical Adept Feat|1"
+          }
+        ]
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "spycraft/crafty_games/spycraft/shadowforce_archer/shadowforce_archer_classes.lst",
+    "sha256": "1a0ba0ecc04a05770378afa1f6b159a972d7695270d5a03fc6a33aa898240963",
+    "line": 130,
+    "record_key": "Physical Adept"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

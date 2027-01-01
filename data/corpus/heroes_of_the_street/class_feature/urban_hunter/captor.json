@@ -1,0 +1,69 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T06:47:31Z",
+  "data": {
+    "key": "Urban Hunter ~ Captor",
+    "name": "Captor",
+    "class": "Hunter",
+    "description": "An urban hunter and her animal companion take no penalties when dealing nonlethal damage with weapons or natural attacks. At 6th level and every 3 levels thereafter, the urban hunter selects a bonus feat to be gained by both the hunter and her animal companion. Neither the hunter nor her animal companion needs to meet the prerequisites for these bonus feats.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Urban Hunter ~ Captor"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Hunter Class Features.UrbanHunterClassFeatures.SpecialQuality.Extraordinary"
+      },
+      {
+        "key": "DESC",
+        "value": "An urban hunter and her animal companion take no penalties when dealing nonlethal damage with weapons or natural attacks. At 6th level and every 3 levels thereafter, the urban hunter selects a bonus feat to be gained by both the hunter and her animal companion. Neither the hunter nor her animal companion needs to meet the prerequisites for these bonus feats."
+      },
+      {
+        "key": "BONUS",
+        "value": "ABILITYPOOL|Urban Hunter Bonus Feat|1|PRECLASS:1,Hunter=6"
+      },
+      {
+        "key": "BONUS",
+        "value": "ABILITYPOOL|Urban Hunter Bonus Feat|1|PRECLASS:1,Hunter=9"
+      },
+      {
+        "key": "BONUS",
+        "value": "ABILITYPOOL|Urban Hunter Advanced Bonus Feat|1|PRECLASS:1,Hunter=12"
+      },
+      {
+        "key": "BONUS",
+        "value": "ABILITYPOOL|Urban Hunter Advanced Bonus Feat|1|PRECLASS:1,Hunter=15"
+      },
+      {
+        "key": "BONUS",
+        "value": "ABILITYPOOL|Urban Hunter Advanced Bonus Feat|1|PRECLASS:1,Hunter=18"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.25"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/heroes_of_the_street/hots_abilities_class.lst",
+    "sha256": "80a96127ce8866c27d5a11e67f0bfb3644ba3ede42ca96853f59339f7a0bae3c",
+    "line": 87,
+    "record_key": "Urban Hunter ~ Captor"
+  },
+  "wiring_class": "computed",
+  "wiring_class_signals": [
+    "ambiguous:prose_scaling_phrase",
+    "computed:pre_guard"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

@@ -1,0 +1,208 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:28:13Z",
+  "data": {
+    "key": "Lotus Warrior",
+    "name": "Lotus Warrior",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "HD",
+        "value": "8"
+      },
+      {
+        "key": "TYPE",
+        "value": "PC.Prestige"
+      },
+      {
+        "key": "MAXLEVEL",
+        "value": "10"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.22"
+      },
+      {
+        "key": "BONUS",
+        "value": "COMBAT|BASEAB|classlevel(\"APPLIEDAS=NONEPIC\")|TYPE=Base.REPLACE"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|BASE.Fortitude,BASE.Will|classlevel(\"APPLIEDAS=NONEPIC\")/2+2"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|BASE.Reflex|classlevel(\"APPLIEDAS=NONEPIC\")/3"
+      }
+    ],
+    "class_lines": [
+      {
+        "line": 58,
+        "head": "CLASS:Lotus Warrior",
+        "raw_tokens": [
+          {
+            "key": "PREABILITY",
+            "value": "3,CATEGORY=FEAT,Improved Initiative,Iron Will,Weapon Focus"
+          },
+          {
+            "key": "PREALIGN",
+            "value": "LN,TN,LE,NE"
+          },
+          {
+            "key": "PRESKILL",
+            "value": "4,Hide=9,Move Silently=9,Intimidate=5,Knowledge (Arcana)=5"
+          },
+          {
+            "key": "PRETOTALAB",
+            "value": "6"
+          }
+        ]
+      },
+      {
+        "line": 60,
+        "head": "CLASS:Lotus Warrior",
+        "raw_tokens": [
+          {
+            "key": "STARTSKILLPTS",
+            "value": "4"
+          },
+          {
+            "key": "CSKILL",
+            "value": "Balance|Bluff|Climb|TYPE=Craft|Escape Artist|Hide|Jump|Knowledge (arcana)|Listen|Move Silently|Ride|Search|Sense Motive|Sleight of Hand|Spot|Swim|Tumble|Use Magic Device|Use Rope"
+          }
+        ]
+      },
+      {
+        "line": 62,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "ABILITYPOOL|Lotus Warrior Proficiencies|3"
+          },
+          {
+            "key": "ABILITY",
+            "value": "FEAT|AUTOMATIC|Simple Weapon Proficiency"
+          }
+        ]
+      },
+      {
+        "line": 64,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "UDAM|CLASS.Monk|CL"
+          },
+          {
+            "key": "BONUS",
+            "value": "VAR|MonkLVL|CL"
+          }
+        ]
+      },
+      {
+        "line": 65,
+        "head": "2",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "VAR|DevilSkin|(CL+1)/3"
+          },
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Devil Skin"
+          }
+        ]
+      },
+      {
+        "line": 66,
+        "head": "3",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Tiger Roar"
+          }
+        ]
+      },
+      {
+        "line": 67,
+        "head": "4",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Beast Fang"
+          }
+        ]
+      },
+      {
+        "line": 68,
+        "head": "6",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "VAR|WeapSpecQualify,GreatWeapFocusQualify,GreatWeapSpecQualify|1|TYPE=Base"
+          },
+          {
+            "key": "DEFINE",
+            "value": "WeapSpecQualify|0"
+          },
+          {
+            "key": "DEFINE",
+            "value": "GreatWeapFocusQualify|0"
+          },
+          {
+            "key": "DEFINE",
+            "value": "GreatWeapSpecQualify|0"
+          }
+        ]
+      },
+      {
+        "line": 69,
+        "head": "6:REPEATLEVEL:3",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "ABILITYPOOL|Lotus Warrior Feat|1"
+          }
+        ]
+      },
+      {
+        "line": 70,
+        "head": "7",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Fiery Tiger Roar"
+          }
+        ]
+      },
+      {
+        "line": 71,
+        "head": "10",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Shadow and Smoke"
+          }
+        ]
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/secular_games/shadows_of_shinobi/shadows_of_shinobi_class.lst",
+    "sha256": "8f140f75253d5cfc3a9aa3a9cde9b3f35012bf49a08c0630a989678cc9206f03",
+    "line": 56,
+    "record_key": "Lotus Warrior"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

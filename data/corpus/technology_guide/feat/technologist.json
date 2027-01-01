@@ -1,0 +1,26 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-14T11:43:21Z",
+  "data": {
+    "key": "Technologist",
+    "category": "General",
+    "name": "Technologist",
+    "description": "You are familiar with the basic mechanics of technology. You are considered to be trained in any skill used against a technology-based subject. If the skill in question requires training to use even against non-technological subjects, you must still have ranks in that skill in order to gain the benefit ofTechnologist. Normal: You treat all skill checks made against technology as if they were untrained skill checks. This may mean that you cannot attempt certain skill checks, even if you possess ranks in the skill in question.",
+    "prerequisites": null
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/campaign_setting/technology_guide/tg_abilities_feat.lst",
+    "sha256": "b1d78f38cdb3d6e90a324ddb548ca9e7b9700c57a4a1314d13ddce480135ef82",
+    "line": 11,
+    "record_key": "Technologist"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

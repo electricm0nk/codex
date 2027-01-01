@@ -1,0 +1,76 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T18:02:58Z",
+  "data": {
+    "key": "Twin thunder machine gun",
+    "name": "Twin thunder machine gun",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "PROFICIENCY",
+        "value": "WEAPON|Twin thunder machine gun"
+      },
+      {
+        "key": "TYPE",
+        "value": "Weapon.Ranged.Standard.Firearm.Ballistic.Personal.Automatic.Projectile"
+      },
+      {
+        "key": "COST",
+        "value": "22"
+      },
+      {
+        "key": "WT",
+        "value": "42"
+      },
+      {
+        "key": "CRITMULT",
+        "value": "x2"
+      },
+      {
+        "key": "CRITRANGE",
+        "value": "1"
+      },
+      {
+        "key": "DAMAGE",
+        "value": "2d10"
+      },
+      {
+        "key": "RANGE",
+        "value": "100"
+      },
+      {
+        "key": "SIZE",
+        "value": "H"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "FutureEquipment"
+      },
+      {
+        "key": "SPROP",
+        "value": "Linked Ammo ,Mil(+3)"
+      },
+      {
+        "key": "FACT",
+        "value": "RateOfFire|A"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "modern/wizards_of_the_coast/msrd/future/future_equipment/futureequipment_weapons_ranged.lst",
+    "sha256": "900cd87458f6a2466e78ee79eb7327ff9a59c4c7735c5b8c0b58d76179b6d881",
+    "line": 10,
+    "record_key": "Twin thunder machine gun"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

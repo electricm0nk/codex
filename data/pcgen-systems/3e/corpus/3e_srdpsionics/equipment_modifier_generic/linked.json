@@ -1,0 +1,60 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:57:34Z",
+  "data": {
+    "key": "LINKED",
+    "name": "Linked",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "LINKED"
+      },
+      {
+        "key": "TYPE",
+        "value": "Armor.Shield"
+      },
+      {
+        "key": "PLUS",
+        "value": "3"
+      },
+      {
+        "key": "VISIBLE",
+        "value": "QUALIFY"
+      },
+      {
+        "key": "ITYPE",
+        "value": "Psionic"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "srdpsionicitems"
+      },
+      {
+        "key": "PRETYPE",
+        "value": "1,Enhancement"
+      },
+      {
+        "key": "SPROP",
+        "value": "Bearer has mindlink with bearers of other linked shields/armor within 10 miles."
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/wizards_of_the_coast/srd/psionics/srd_equipmods_psionic.lst",
+    "sha256": "fe229099e4a2433adb770433f1e24e34b536845b9ab08fc179571b5e2cc978e4",
+    "line": 21,
+    "record_key": "LINKED"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

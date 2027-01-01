@@ -1,0 +1,107 @@
+[
+  {
+    "key": "Abendego Diver ~ Aquatic Adaptation",
+    "class": "Ranger",
+    "level": 7,
+    "level_explicit": true,
+    "gate": "preclass",
+    "granted_via_archetype": true,
+    "corpus_record_exists": true,
+    "source": {
+      "kind": "class_feature_grant",
+      "path": "pathfinder/paizo/player_companion/elemental_masters_handbook/emh_abilities_class.lst",
+      "sha256": "ba9afb047cece05f5a5c4e31b6173fdd3593f563fd2f5d315fccde12f8a99b05",
+      "line": 198
+    }
+  },
+  {
+    "key": "Abendego Diver ~ Aquatic Terrain",
+    "class": "Ranger",
+    "level": 3,
+    "level_explicit": true,
+    "gate": "preclass",
+    "granted_via_archetype": true,
+    "corpus_record_exists": true,
+    "source": {
+      "kind": "class_feature_grant",
+      "path": "pathfinder/paizo/player_companion/elemental_masters_handbook/emh_abilities_class.lst",
+      "sha256": "ba9afb047cece05f5a5c4e31b6173fdd3593f563fd2f5d315fccde12f8a99b05",
+      "line": 198
+    }
+  },
+  {
+    "key": "Abendego Diver ~ Deep Diver",
+    "class": "Ranger",
+    "level": 1,
+    "level_explicit": true,
+    "gate": "preclass",
+    "granted_via_archetype": true,
+    "corpus_record_exists": true,
+    "source": {
+      "kind": "class_feature_grant",
+      "path": "pathfinder/paizo/player_companion/elemental_masters_handbook/emh_abilities_class.lst",
+      "sha256": "ba9afb047cece05f5a5c4e31b6173fdd3593f563fd2f5d315fccde12f8a99b05",
+      "line": 198
+    }
+  },
+  {
+    "key": "Abendego Diver ~ Killer of the Deep",
+    "class": "Ranger",
+    "level": 20,
+    "level_explicit": true,
+    "gate": "preclass",
+    "granted_via_archetype": true,
+    "corpus_record_exists": true,
+    "source": {
+      "kind": "class_feature_grant",
+      "path": "pathfinder/paizo/player_companion/elemental_masters_handbook/emh_abilities_class.lst",
+      "sha256": "ba9afb047cece05f5a5c4e31b6173fdd3593f563fd2f5d315fccde12f8a99b05",
+      "line": 198
+    }
+  },
+  {
+    "key": "Abendego Diver ~ Ocean's Blessing",
+    "class": "Ranger",
+    "level": 1,
+    "level_explicit": true,
+    "gate": "preclass",
+    "granted_via_archetype": true,
+    "corpus_record_exists": true,
+    "source": {
+      "kind": "class_feature_grant",
+      "path": "pathfinder/paizo/player_companion/elemental_masters_handbook/emh_abilities_class.lst",
+      "sha256": "ba9afb047cece05f5a5c4e31b6173fdd3593f563fd2f5d315fccde12f8a99b05",
+      "line": 198
+    }
+  },
+  {
+    "key": "Abendego Diver ~ Shark Sense",
+    "class": "Ranger",
+    "level": 8,
+    "level_explicit": true,
+    "gate": "preclass",
+    "granted_via_archetype": true,
+    "corpus_record_exists": true,
+    "source": {
+      "kind": "class_feature_grant",
+      "path": "pathfinder/paizo/player_companion/elemental_masters_handbook/emh_abilities_class.lst",
+      "sha256": "ba9afb047cece05f5a5c4e31b6173fdd3593f563fd2f5d315fccde12f8a99b05",
+      "line": 198
+    }
+  },
+  {
+    "key": "Abendego Diver ~ Weapon and Armor Proficiency",
+    "class": "Ranger",
+    "level": 1,
+    "level_explicit": true,
+    "gate": "preclass",
+    "granted_via_archetype": true,
+    "corpus_record_exists": true,
+    "source": {
+      "kind": "class_feature_grant",
+      "path": "pathfinder/paizo/player_companion/elemental_masters_handbook/emh_abilities_class.lst",
+      "sha256": "ba9afb047cece05f5a5c4e31b6173fdd3593f563fd2f5d315fccde12f8a99b05",
+      "line": 198
+    }
+  }
+]

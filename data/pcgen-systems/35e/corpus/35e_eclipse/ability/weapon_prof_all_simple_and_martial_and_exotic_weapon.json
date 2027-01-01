@@ -1,0 +1,56 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:22:14Z",
+  "data": {
+    "key": "Weapon Prof ~ All Simple and Martial and Exotic Weapon",
+    "name": "Weapon Prof ~ All Simple and Martial and Exotic Weapon",
+    "description": "Grants Proficiency with selected weapons.",
+    "raw_tokens": [
+      {
+        "key": "OUTPUTNAME",
+        "value": "Weapon Proficiency (All Simple, Martial and Exotic Weapons)"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Proficiencies.SpecialQuality"
+      },
+      {
+        "key": "DESC",
+        "value": "Grants Proficiency with selected weapons."
+      },
+      {
+        "key": "AUTO",
+        "value": "WEAPONPROF|TYPE=Simple|TYPE=Martial|TYPE=Exotic"
+      },
+      {
+        "key": "COST",
+        "value": "15"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.49"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/distant_horizons_games/eclipse_d20_classless/eclipse_abilities_proficiencies.lst",
+    "sha256": "752f1aa4f3e9fb2066dffc8a99adef121c8b2b75dc9a2fb48593348741572b19",
+    "line": 36,
+    "record_key": "Weapon Prof ~ All Simple and Martial and Exotic Weapon"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

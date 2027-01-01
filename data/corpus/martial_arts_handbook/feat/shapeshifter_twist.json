@@ -1,0 +1,31 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-15T10:00:48Z",
+  "data": {
+    "key": "Shapeshifter Twist",
+    "category": "Combat",
+    "name": "Shapeshifter Twist",
+    "description": "Your form flexes and contorts in unexpected ways, making it difficult for enemies to move you against your will. While you are using Shapeshifter Style, you gain a +2 bonus to your CMD versus bull rush, drag, grapple, overrun, reposition, and trip combat maneuvers. If you begin your turn with the grappled condition, you can attempt a combat maneuver check or an Escape Artist check as a move action to attempt to break the grapple.",
+    "prerequisites": [
+      "PREABILITY:1,CATEGORY=FEAT,Shapeshifter Style",
+      "PRETOTALAB:5",
+      "PREMULT:1,[PREABILITY:1,CATEGORY=Special Ability,Wild Shape],[PRERACE:1,RACESUBTYPE=Shapechanger]",
+      "PRETEXT:Change Shape ability (or wild shape)"
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/martial_arts_handbook/mah_feats.lst",
+    "sha256": "327d88e8a1264556afc8f72d08d8a4ee8b243c1897b46752abc9d77ca765f51d",
+    "line": 32,
+    "record_key": "Shapeshifter Twist"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

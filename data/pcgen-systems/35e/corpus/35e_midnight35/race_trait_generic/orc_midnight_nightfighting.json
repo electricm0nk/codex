@@ -1,0 +1,58 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-26T22:38:44Z",
+  "data": {
+    "key": "Orc Midnight ~ Nightfighting",
+    "name": "Nightfighting",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Orc Midnight ~ Nightfighting"
+      },
+      {
+        "key": "SORTKEY",
+        "value": "Racial_OrcMidnight"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "RacialTraits.SpecialQuality.OrcRacialAbilities"
+      },
+      {
+        "key": "VISIBLE",
+        "value": "YES"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Darkvision"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "48"
+      },
+      {
+        "key": "ASPECT",
+        "value": "CombatBonus|+1 racial bonus to attack rolls when fighting in complete darkness"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/fantasy_flight_games/midnight_campaign/campaign_setting/midnight_abilities_racial.lst",
+    "sha256": "cf0da9581433b980a620340c0c7921089030f5e3d2542d45b6c8dd043f05fbf0",
+    "line": 201,
+    "record_key": "Orc Midnight ~ Nightfighting"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

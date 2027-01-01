@@ -1,0 +1,56 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T18:01:40Z",
+  "data": {
+    "key": "Bullet AET (7.62x45mm)",
+    "name": "Bullet AET (7.62x45mm)",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "OUTPUTNAME",
+        "value": "7.62x45mm AET Bullet"
+      },
+      {
+        "key": "TYPE",
+        "value": "Ammunition.Standard.Metal.Bullet.Individual.AET"
+      },
+      {
+        "key": "COST",
+        "value": "9.00"
+      },
+      {
+        "key": "WT",
+        "value": "0.05"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.9"
+      },
+      {
+        "key": "SPROP",
+        "value": "Damage +1"
+      },
+      {
+        "key": "SPROP",
+        "value": "Weapon is Unreliable Fumble increases 5%"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "modern/wizards_of_the_coast/d20_modern_weapons_locker/weaponslocker_equip_weap_ammo.lst",
+    "sha256": "926f5f0e368946ae8f205b461c3983c644a0dbff65c94b5b16419a82f6bd401b",
+    "line": 972,
+    "record_key": "Bullet AET (7.62x45mm)"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

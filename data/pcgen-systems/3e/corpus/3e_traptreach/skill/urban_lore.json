@@ -1,0 +1,48 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:54:02Z",
+  "data": {
+    "key": "Urban Lore",
+    "name": "Urban Lore",
+    "raw_tokens": [
+      {
+        "key": "KEYSTAT",
+        "value": "WIS"
+      },
+      {
+        "key": "CLASSES",
+        "value": "Bard|Rogue"
+      },
+      {
+        "key": "TYPE",
+        "value": "Wisdom"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.34"
+      },
+      {
+        "key": "BONUS",
+        "value": "SKILL|Urban Lore|SynergyBonus|PRESKILL:1,Gather Information=5|TYPE=Synergy.STACK"
+      }
+    ],
+    "description": null
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/fantasy_flight_games/legends_and_lairs/traps_and_treachery/traptreach_skills.lst",
+    "sha256": "4e3a9763374b6b48dd450144a8e638ba20143ef8ad44717624cb38f4d4229da6",
+    "line": 9,
+    "record_key": "Urban Lore"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:simple_filename_kind_ingest"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

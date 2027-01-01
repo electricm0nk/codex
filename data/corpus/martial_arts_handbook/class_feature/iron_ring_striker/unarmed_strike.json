@@ -1,0 +1,60 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-15T10:06:43Z",
+  "data": {
+    "key": "Iron-Ring Striker ~ Unarmed Strike",
+    "name": "Unarmed Strike",
+    "class": "Magus",
+    "description": "An iron-ring striker gains Improved Unarmed Strike as a bonus feat. He deals unarmed strike damage as per a monk of his level. For the purpose of determining damage, these levels stack with levels from any other class that grants increased damage to unarmed strikes.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Iron-Ring Striker ~ Unarmed Strike"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "MagusClassFeatures.IronRingStrikerClassFeatures.SpecialAttack.Extraordinary"
+      },
+      {
+        "key": "DESC",
+        "value": "An iron-ring striker gains Improved Unarmed Strike as a bonus feat. He deals unarmed strike damage as per a monk of his level. For the purpose of determining damage, these levels stack with levels from any other class that grants increased damage to unarmed strikes."
+      },
+      {
+        "key": "ABILITY",
+        "value": "FEAT|AUTOMATIC|Improved Unarmed Strike"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Internal|AUTOMATIC|Monk ~ Unarmed Damage"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|MonkUnarmedDamageLVL|MagusLVL"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.5"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/martial_arts_handbook/mah_abilities_class.lst",
+    "sha256": "e49667178a3dca3680cdb8e95392216fb7eecfe1311aca4a24cde568ed69f925",
+    "line": 31,
+    "record_key": "Iron-Ring Striker ~ Unarmed Strike"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:literal_magnitudes_only"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

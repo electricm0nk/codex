@@ -1,0 +1,29 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T03:04:07Z",
+  "data": {
+    "key": "Stag Submission",
+    "category": "Combat,Style",
+    "name": "Stag Submission",
+    "description": "You can quickly subdue an opponent you've charged using a special submission hold. When you are in Charging Stag Style and succeed at a combat maneuver check to pin a foe, you can choose to also knock the foe prone or to deal your unarmed attack damage to the foe.",
+    "prerequisites": [
+      "PREABILITY:5,CATEGORY=FEAT,Charging Stag Style,Dodge,Improved Unarmed Strike,Mobility,Stag Horns",
+      "PRETEXT:Charging Stag Style, Dodge, Improved Unarmed Strike, Mobility, Stag Horns."
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/heroes_of_the_wild/hotw_feats.lst",
+    "sha256": "79bbe813d42825c80cefb2f7ad5df444a0a5d89a01b08ad8982d7547e7aa95bd",
+    "line": 27,
+    "record_key": "Stag Submission"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

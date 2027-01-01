@@ -1,0 +1,48 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:28:22Z",
+  "data": {
+    "key": "Humming Rat Poison",
+    "name": "Humming Rat Poison",
+    "description": "Fortitude, DC 13, initial and secondary damage 1d4 Charisma",
+    "raw_tokens": [
+      {
+        "key": "OUTPUTNAME",
+        "value": "Poison"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "SpecialAttack.Extraordinary"
+      },
+      {
+        "key": "DESC",
+        "value": "Fortitude, DC 13, initial and secondary damage 1d4 Charisma"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.121"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/skirmisher_publishing/nuisances/nuisances_abilities.lst",
+    "sha256": "bc199ee7a18fd66efa7fe44b1239f56479737b37ec576773d43fc1c07f802b93",
+    "line": 23,
+    "record_key": "Humming Rat Poison"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

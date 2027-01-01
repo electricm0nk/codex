@@ -1,0 +1,50 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-23T09:30:16Z",
+  "data": {
+    "key": "Codex-Named Unit (template_guide_to_the_river_kingdoms_gttrk_templates_lst_19)",
+    "name": "Codex-Named Unit (template_guide_to_the_river_kingdoms_gttrk_templates_lst_19)",
+    "raw_tokens": [
+      {
+        "key": "NAMEISPI",
+        "value": "YES"
+      },
+      {
+        "key": "VISIBLE",
+        "value": "NO"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.34"
+      },
+      {
+        "key": "REGION",
+        "value": "The River Kingdoms"
+      },
+      {
+        "key": "SUBREGION",
+        "value": "Outsea"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/campaign_setting/guide_to_the_river_kingdoms/gttrk_templates.lst",
+    "sha256": "8d4af99d4a65c3e698196735b7f702a61c0ad836f0a9b7223f9daeb6b7c08bbf",
+    "line": 19,
+    "record_key": "Codex-Named Unit (template_guide_to_the_river_kingdoms_gttrk_templates_lst_19)"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:simple_filename_kind_ingest"
+  ],
+  "license": "PI-REDACTED",
+  "pi_field": "name",
+  "pi_marker": "redacted",
+  "codex_generated_name": true,
+  "rename": {
+    "reason": "name_pi_blocked",
+    "coordinate": "guide_to_the_river_kingdoms:gttrk_templates.lst:19"
+  }
+}

@@ -6,6 +6,7 @@
 //! `market_price_census.rs` does); the shown side is the app's own `list_market`. Their own
 //! `#[cfg(test)]` suites compile here too; `cargo test --test market_counts market_counts` runs
 //! only this one.
+#![recursion_limit = "512"] // the per-book spell row chains of the catalog modules compiled in by path
 #![allow(dead_code, unused_imports)]
 
 #[path = "../src/authoring_workbench.rs"]
@@ -30,7 +31,7 @@ use std::collections::{BTreeMap, HashSet};
 use std::path::{Path, PathBuf};
 
 use equipment_catalog::{
-    built_catalog, list_market, market_category_of, EquipmentCatalogEntryDto, MarketCategory, MarketFilter,
+    built_catalog, is_template, list_market, market_category_of, EquipmentCatalogEntryDto, MarketCategory, MarketFilter,
 };
 use serde_json::json;
 
@@ -59,7 +60,7 @@ fn reason(entry: &EquipmentCatalogEntryDto, first_of_key: bool) -> Option<&'stat
     if entry.key.ends_with(".FORGET") {
         return Some("forget_directive");
     }
-    if entry.cost_gp.is_none() && entry.name == format!("{} (Base)", entry.key) {
+    if is_template(entry) {
         return Some("template");
     }
     if entry.name.starts_with("Codex-Named Unit") {
@@ -134,13 +135,31 @@ fn market_counts() {
     println!("sum of sources {total} = built_catalog().entries.len() {}", catalog.entries.len());
     assert_eq!(total, catalog.entries.len());
 
-    // The operator's screen figures (Q-11.1), and the exact values the screen did not give.
-    assert_eq!(shown["Magic"], 3680);
-    assert_eq!(shown["Gear"], 1624);
-    assert_eq!(shown["Weapons"], 480);
-    assert_eq!(shown["Armor"], 63);
-    assert_eq!(shown["Shields"], 31);
+    // The operator's screen figures (Q-11.1), and the exact values the screen did not give. Moved with the two
+    // newest books' equipment (172 + 92 equipment sheet rules): shown + 226, dropped 38 (the 226 is Magic +53, Gear +116,
+    // Weapons +49, Armor +5, Shields +3; the old values were 3680, 1624, 480, 63, 31).
     println!("Magic {} Gear {} Weapons {} Armor {} Shields {}", shown["Magic"], shown["Gear"], shown["Weapons"], shown["Armor"], shown["Shields"]);
+    // monster_hunters_handbook's 140 items: Magic +84, Gear +56 (3733, 2030 before; this test's own print).
+    // animal_archive's 133 items: Magic +12, Gear +121 (3817, 2086 before; this test's own print).
+    // martial_arts_handbook's 13 items: Magic +2, Gear +7, Weapons +4 (3829, 2207, 585 before; this test's own print).
+    // advanced_class_origins's 37 items: Magic +31 (3831 before; this test's own print); the other 6 are the book's
+    // product-identity items, kept as `Codex-Named Unit (...)` records and dropped with reason `codex_named_unit`.
+    // occult_origins's 1 item (Scarab of the Second Throne): Magic +1 (3862 before; this test's own print).
+    // haunted_heroes_handbook's 13 items: Magic +5, Gear +7, Weapons +1 (3863, 2214, 589 before; this test's own print).
+    // heroes_of_golarion's 8 items: Magic +1, Weapons +7 (3868, 590 before; this test's own print).
+    // STC-50 batch 1 (J1): Magic 3869 -> 4094, Gear 2221 -> 2276 (this test's own print).
+    // STC-50 batch 2 (J2): Magic 4094 -> 4226, Gear 2276 -> 2382 (this test's own print).
+    // Batch 3 (J3): Magic 4226 -> 4296, Gear 2382 -> 2429, Armor 75 -> 78, Shields 35 -> 36 (this test's own print).
+    // Batch 4 (J4): Magic 4296 -> 4380, Gear 2429 -> 2497, Weapons 653 -> 660 (this test's own print).
+    // The land (batches 1 to 13): Magic 4380 -> 4900, Gear 2497 -> 2787, Weapons 660 -> 744, Armor 78 -> 81,
+    // Shields 36 -> 37 (this test's own print).
+    assert_eq!(shown["Magic"], 4900);
+    // adventurers_armory's equipment: Gear +90, Weapons +24, Armor +2 (1740, 529, 68 before).
+    // technology_guide's 238 items: Gear +200, Weapons +32, Armor +5, Shields +1 (1830, 553, 70, 34 before).
+    assert_eq!(shown["Gear"], 2787);
+    assert_eq!(shown["Weapons"], 744); // + 56 with STC-50 batch 2 (J2, this test's own print), + 7 batch 4 (J4)
+    assert_eq!(shown["Armor"], 81);
+    assert_eq!(shown["Shields"], 37);
 
     let out = repo_root().join("tests/fixtures/market/market-counts.json");
     std::fs::create_dir_all(out.parent().unwrap()).unwrap();

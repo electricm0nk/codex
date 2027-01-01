@@ -1,0 +1,28 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-23T10:32:29Z",
+  "data": {
+    "key": "Master Delver",
+    "category": "General",
+    "name": "Master Delver",
+    "description": "[redacted PI]",
+    "prerequisites": [
+      "PRETEXT:Explored part of Cassomir's locker."
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/campaign_setting/cities_of_golarion/cog_feats.lst",
+    "sha256": "a7dd91467ce352b77f795fc20bcfab9f9430b016682065c3561608b2d53dbdfe",
+    "line": 16,
+    "record_key": "Master Delver"
+  },
+  "wiring_class": "computed",
+  "wiring_class_signals": [
+    "computed:pre_guard"
+  ],
+  "license": "PI-REDACTED",
+  "pi_field": "description",
+  "pi_marker": "redacted"
+}

@@ -1,0 +1,32 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T03:04:07Z",
+  "data": {
+    "key": "Kobold Confidence",
+    "category": "General",
+    "name": "Kobold Confidence",
+    "description": "Your cunning, confidence, or faith in the draconic power in your blood allows you to overcome your physical frailty. You use your Charisma, Intelligence, or Wisdom in place of Constitution to determine your bonus to Fortitude saves and your maximum negative hit points before death. Once this choice has been made, it can't be changed.",
+    "prerequisites": [
+      "PREFACT:1,TEMPLATES,IsKobold=true",
+      "PRESTAT:1,CHA=13",
+      "PRETEXT:Charisma 13, kobold."
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/kobolds_of_golarion/kog_feats.lst",
+    "sha256": "afe76b184a08ba8386e58a7b0d7b959eeea86d7bb9e387c8a0cf2d54a6041e3d",
+    "line": 15,
+    "record_key": "Kobold Confidence"
+  },
+  "wiring_class": "computed",
+  "wiring_class_signals": [
+    "computed:choice",
+    "computed:pre_guard",
+    "derived:bonus"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

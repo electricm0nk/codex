@@ -1,0 +1,108 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:57:12Z",
+  "data": {
+    "key": "Wild Shape (Weasel)",
+    "name": "Wild Shape (Weasel)",
+    "raw_tokens": [
+      {
+        "key": "SIZE",
+        "value": "T"
+      },
+      {
+        "key": "FACE",
+        "value": "2.5,2.5"
+      },
+      {
+        "key": "REACH",
+        "value": "0"
+      },
+      {
+        "key": "LEGS",
+        "value": "4"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "srdmonstersanimals"
+      },
+      {
+        "key": "PREVARGTEQ",
+        "value": "WildShapeProgression,3,DruidWildShape,1"
+      },
+      {
+        "key": "BONUS",
+        "value": "COMBAT|AC|2|TYPE=NaturalArmor.STACK"
+      },
+      {
+        "key": "BONUS",
+        "value": "MOVEADD|TYPE.Walk|20-MOVEBASE"
+      },
+      {
+        "key": "BONUS",
+        "value": "SKILL|Move Silently|4|TYPE=Racial|PRERULE:1,SYS_DWS_RACIAL"
+      },
+      {
+        "key": "BONUS",
+        "value": "SKILL|Balance|8|TYPE=Racial|PRERULE:1,SYS_DWS_RACIAL"
+      },
+      {
+        "key": "BONUS",
+        "value": "SKILL|Climb|DEX-STR|PRERULE:1,SYS_DWS_RACIAL"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|STR|3-STRSCORE.BASE"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|DEX|15-DEXSCORE.BASE"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|CON|10-CONSCORE.BASE"
+      },
+      {
+        "key": "BONUS",
+        "value": "WEAPONPROF=Bite|DAMAGE|max(0,(STR/2))"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Attach|Scent|PRERULE:1,SYS_DWS_EXTRA"
+      },
+      {
+        "key": "ABILITY",
+        "value": "FEAT|VIRTUAL|Weapon Finesse(Bite)"
+      },
+      {
+        "key": "MOVE",
+        "value": "Climb,20"
+      },
+      {
+        "key": "VISION",
+        "value": "Low-Light Vision"
+      },
+      {
+        "key": "NATURALATTACKS",
+        "value": "Bite,Weapon.Natural.Melee.Bludgeoning.Piercing.Slashing,*1,1d3"
+      }
+    ],
+    "description": null
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/wizards_of_the_coast/srd/basics/srd_templates_tempmods.lst",
+    "sha256": "712416457b7343199526dd054e6618e637968218dd063c3f60117a3cf3b5b50c",
+    "line": 69,
+    "record_key": "Wild Shape (Weasel)"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:simple_filename_kind_ingest"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

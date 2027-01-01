@@ -1,0 +1,52 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:41:07Z",
+  "data": {
+    "key": "Half-Dragon Claws",
+    "name": "Half-Dragon Claws",
+    "description": "%1d%2+%3",
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "SpecialAttack"
+      },
+      {
+        "key": "DEFINE",
+        "value": "ClawDice|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "ClawDieSize|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "ClawBonusDamage|0"
+      },
+      {
+        "key": "DESC",
+        "value": "%1d%2+%3|ClawDice|ClawDieSize|ClawBonusDamage"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/nitehawk_interactive/outcastia_campaign_setting/players_guidebook/ocs_book_2_abilities_racial.lst",
+    "sha256": "282b80aaf5db2f5f1e5f03f51e78fe6f3dc1c0d7b2ab390d20ed1431e6d157ef",
+    "line": 19,
+    "record_key": "Half-Dragon Claws"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

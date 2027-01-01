@@ -1,0 +1,60 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:53:09Z",
+  "data": {
+    "key": "Worldly Knowledge",
+    "name": "Worldly Knowledge",
+    "description": "You are wizened to the world and have the knack for picking up various facts and stories.",
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "FEAT"
+      },
+      {
+        "key": "TYPE",
+        "value": "General"
+      },
+      {
+        "key": "PREPCLEVEL",
+        "value": "MAX=1"
+      },
+      {
+        "key": "PRESA",
+        "value": "1,Bardic knowledge"
+      },
+      {
+        "key": "DESC",
+        "value": "You are wizened to the world and have the knack for picking up various facts and stories."
+      },
+      {
+        "key": "BONUS",
+        "value": "SKILL|Gather Information|2|TYPE=Circumstance"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|BardicKnowledge|2|TYPE=Circumstance"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.83"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/fantasy_flight_games/legends_and_lairs/path_of_magic/pathmagic_feats.lst",
+    "sha256": "9a18e109446c0850ab413b9a6e58bceddd6582bdc78c0cdeea14071cc2b4b0c1",
+    "line": 43,
+    "record_key": "Worldly Knowledge"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

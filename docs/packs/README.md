@@ -2,23 +2,27 @@
 
 A **rule pack** is a game system that does not ship with the app. It is one file, `<pack_id>-<version>.codexpack`,
 published as a GitHub repo's release or handed over as a file. Anyone may write a pack, give it away or sell it;
-the app itself is always free. A pack is **data only**: records, a sheet layout and images, never
+the app itself is always free. A pack is **data only**: records, a sheet layout, a sheet form and images, never
 code ([safety.md](safety.md)).
 
-These pages are the rules a pack follows, **rules 1.0**. The rules are JSON Schema (2020-12) files under
+These pages are the rules a pack follows, **rules 1.1**. The rules are JSON Schema (2020-12) files under
 [schema/](schema); the pages explain them. One checker, the crate `crates/codex-pack`, holds a pack to them: the same
 answer for a pack maker and for the app.
 
 ## The three layers
 
 1. **The file** — a gzip tar with `MANIFEST.json`, one `<kind>.json` array per kind of record, an optional
-   `layout/sheet.json`, optional PNG or JPEG images, and a SHA-256 list of its members (`SHA256SUMS`).
+   `layout/sheet.json`, an optional sheet form (`form/sheet.pdf`, one PDF, with its field map `form/fields.json`),
+   optional PNG or JPEG images, and a SHA-256 list of its members (`SHA256SUMS`).
 2. **The records** — every record shares one envelope ([schema/record.schema.json](schema/record.schema.json):
    `kind`, `name`, `source_page`, `text`, `choices`, `effects`, pointers to other records). The kinds the engine
    reads have their own schema under [schema/kinds/](schema/kinds); any other kind is carried as text.
 3. **The sheet** — numbers come from formulas the `formula-sheet` engine computes ([formulas.md](formulas.md));
    build steps become the screens that make a character ([build-steps.md](build-steps.md)); the layout places
-   pieces on the printed sheet ([sheet-layout.md](sheet-layout.md)).
+   pieces on the printed sheet ([sheet-layout.md](sheet-layout.md)). A pack that carries a sheet form prints by
+   filling the form instead: a map fills text fields, may name one widget of a field, and fills check boxes and groups of
+   check boxes up to a number. The [example pack](example) has a small form with one check box and one group, built by
+   `scripts/build_example_form.py`.
 
 ## The three kinds of pack maker
 

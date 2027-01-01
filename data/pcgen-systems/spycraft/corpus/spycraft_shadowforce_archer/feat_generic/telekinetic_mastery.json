@@ -1,0 +1,64 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-26T22:39:15Z",
+  "data": {
+    "key": "Telekinetic Mastery",
+    "name": "Telekinetic Mastery",
+    "description": "You have spent a great deal of time and effort perfecting your telekinetic psion skills",
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "FEAT"
+      },
+      {
+        "key": "TYPE",
+        "value": "MentalPsion"
+      },
+      {
+        "key": "PREABILITY",
+        "value": "1,CATEGORY=FEAT,Telekinetic Basics"
+      },
+      {
+        "key": "PRECLASS",
+        "value": "1,Mentalist=1"
+      },
+      {
+        "key": "PREVARGTEQ",
+        "value": "PSIONLEVEL,6"
+      },
+      {
+        "key": "DEFINE",
+        "value": "EvolvedMindMentalistLevel|0"
+      },
+      {
+        "key": "DESC",
+        "value": "You have spent a great deal of time and effort perfecting your telekinetic psion skills"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|EvolvedMindMentalistLevel|var(\"CL=Mentalist\")"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.183"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "spycraft/crafty_games/spycraft/shadowforce_archer/shadowforce_archer_feats.lst",
+    "sha256": "e1ece9d00fd2e7cbf2c280265c5a42d5c4ed52bd1fe4460e04e8685075a1914e",
+    "line": 34,
+    "record_key": "Telekinetic Mastery"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

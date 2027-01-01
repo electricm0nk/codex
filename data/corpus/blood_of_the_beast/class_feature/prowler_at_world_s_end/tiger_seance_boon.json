@@ -1,0 +1,56 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-16T00:51:41Z",
+  "data": {
+    "key": "Prowler at World's End ~ Tiger Seance Boon",
+    "name": "Tiger Seance Boon",
+    "class": "Bloodrager",
+    "description": "You gain a +2 bonus on all non-spell damage rolls.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Prowler at World's End ~ Tiger Seance Boon"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Bloodrager Class Feature.SpecialQuality.Supernatural.ProwlerSeanceBoonSeanceBoon"
+      },
+      {
+        "key": "DESC",
+        "value": "You gain a +2 bonus on all non-spell damage rolls."
+      },
+      {
+        "key": "BONUS",
+        "value": "COMBAT|DAMAGE.Melee,DAMAGE.Ranged|2"
+      },
+      {
+        "key": "TYPE",
+        "value": "PFSLegal"
+      },
+      {
+        "key": "PRETYPE",
+        "value": "1,PFSLegal"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/blood_of_the_beast/botb_abilities_class.lst",
+    "sha256": "d2d24209b4a19a9f3fa7171cd3f015de0fe07c16a9dfeb9ebfa9a54b44707cc6",
+    "line": 204,
+    "record_key": "Prowler at World's End ~ Tiger Seance Boon"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:literal_magnitudes_only"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

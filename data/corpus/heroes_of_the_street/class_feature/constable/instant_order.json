@@ -1,0 +1,56 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T06:47:31Z",
+  "data": {
+    "key": "Constable ~ Instant Order",
+    "name": "Instant Order",
+    "class": "Cavalier",
+    "description": "A constable can bark an order to an ally within 30 feet as a standard action. |!PRECLASS:1,Cavalier=20 A constable can bark an order to an ally within 30 feet as a move action, but no more than once per round. |PRECLASS:1,Cavalier=20 That ally can instantly take a single move or standard action to comply with the order. Taking the action dazes the ally for 1 round afterward.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Constable ~ Instant Order"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Cavalier Class Features.ConstableClassFeatures.SpecialQuality.Extraordinary"
+      },
+      {
+        "key": "DESC",
+        "value": "A constable can bark an order to an ally within 30 feet as a standard action. |!PRECLASS:1,Cavalier=20"
+      },
+      {
+        "key": "DESC",
+        "value": "A constable can bark an order to an ally within 30 feet as a move action, but no more than once per round. |PRECLASS:1,Cavalier=20"
+      },
+      {
+        "key": "DESC",
+        "value": "That ally can instantly take a single move or standard action to comply with the order. Taking the action dazes the ally for 1 round afterward."
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.16"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/heroes_of_the_street/hots_abilities_class.lst",
+    "sha256": "80a96127ce8866c27d5a11e67f0bfb3644ba3ede42ca96853f59339f7a0bae3c",
+    "line": 61,
+    "record_key": "Constable ~ Instant Order"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

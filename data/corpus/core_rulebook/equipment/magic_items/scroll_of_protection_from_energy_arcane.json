@@ -5,7 +5,7 @@
     "cost_gp": 375.0,
     "description": "Absorbs 12 points/level of damage from one kind of energy.",
     "key": "Scroll of Protection from Energy (Arcane)",
-    "name": "Scroll",
+    "name": "Scroll of Protection from Energy (Arcane)",
     "raw_bonus_chains": [],
     "raw_tokens": [
       {

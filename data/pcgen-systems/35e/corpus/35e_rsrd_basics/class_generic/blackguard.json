@@ -1,0 +1,386 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:42:38Z",
+  "data": {
+    "key": "Blackguard",
+    "name": "Blackguard",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "HD",
+        "value": "10"
+      },
+      {
+        "key": "TYPE",
+        "value": "PC.Prestige"
+      },
+      {
+        "key": "MAXLEVEL",
+        "value": "10"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "PrestigeClasses"
+      },
+      {
+        "key": "DEFINE",
+        "value": "BlackguardLVL|0"
+      },
+      {
+        "key": "BONUS",
+        "value": "COMBAT|BASEAB|classlevel(\"APPLIEDAS=NONEPIC\")|TYPE=Base.REPLACE"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|BASE.Fortitude|classlevel(\"APPLIEDAS=NONEPIC\")/2+2"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|BASE.Reflex,BASE.Will|classlevel(\"APPLIEDAS=NONEPIC\")/3"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|BlackguardLVL|CL"
+      },
+      {
+        "key": "EXCHANGELEVEL",
+        "value": "Ex Paladin|11|10|1"
+      },
+      {
+        "key": "FACT",
+        "value": "ClassType|Prestige"
+      },
+      {
+        "key": "FACT",
+        "value": "Abb|Bgd"
+      },
+      {
+        "key": "FACT",
+        "value": "SpellType|Divine"
+      }
+    ],
+    "class_lines": [
+      {
+        "line": 590,
+        "head": "CLASS:Blackguard",
+        "raw_tokens": [
+          {
+            "key": "PREABILITY",
+            "value": "3,CATEGORY=FEAT,Cleave,Improved Sunder,Power Attack"
+          },
+          {
+            "key": "PREALIGN",
+            "value": "LE,NE,CE"
+          },
+          {
+            "key": "PRESKILL",
+            "value": "2,Hide=5,Knowledge (Religion)=2"
+          },
+          {
+            "key": "PRETOTALAB",
+            "value": "6"
+          }
+        ]
+      },
+      {
+        "line": 592,
+        "head": "CLASS:Blackguard",
+        "raw_tokens": [
+          {
+            "key": "STARTSKILLPTS",
+            "value": "2"
+          },
+          {
+            "key": "CSKILL",
+            "value": "Concentration|TYPE=Craft|Diplomacy|Handle Animal|Heal|Hide|Intimidate|Knowledge (Religion)|TYPE=Profession|Ride"
+          }
+        ]
+      },
+      {
+        "line": 594,
+        "head": "CLASS:Blackguard",
+        "raw_tokens": [
+          {
+            "key": "SPELLSTAT",
+            "value": "WIS"
+          },
+          {
+            "key": "KNOWNSPELLS",
+            "value": "LEVEL=0|LEVEL=1|LEVEL=2|LEVEL=3|LEVEL=4"
+          },
+          {
+            "key": "BONUS",
+            "value": "CASTERLEVEL|Blackguard|CL"
+          }
+        ]
+      },
+      {
+        "line": 596,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "0,0"
+          }
+        ]
+      },
+      {
+        "line": 597,
+        "head": "2",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "0,1"
+          }
+        ]
+      },
+      {
+        "line": 598,
+        "head": "3",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "0,1,0"
+          }
+        ]
+      },
+      {
+        "line": 599,
+        "head": "4",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "0,1,1"
+          }
+        ]
+      },
+      {
+        "line": 600,
+        "head": "5",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "0,1,1,0"
+          }
+        ]
+      },
+      {
+        "line": 601,
+        "head": "6",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "0,1,1,1"
+          }
+        ]
+      },
+      {
+        "line": 602,
+        "head": "7",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "0,2,1,1,0"
+          }
+        ]
+      },
+      {
+        "line": 603,
+        "head": "8",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "0,2,1,1,1"
+          }
+        ]
+      },
+      {
+        "line": 604,
+        "head": "9",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "0,2,2,1,1"
+          }
+        ]
+      },
+      {
+        "line": 605,
+        "head": "10",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "0,2,2,2,1"
+          }
+        ]
+      },
+      {
+        "line": 607,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Blackguard Class Feature|AUTOMATIC|Blackguard ~ Weapon and Armor Proficiency"
+          }
+        ]
+      },
+      {
+        "line": 608,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Blackguard Class Feature|AUTOMATIC|Blackguard ~ Aura of Evil"
+          }
+        ]
+      },
+      {
+        "line": 609,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Blackguard Class Feature|AUTOMATIC|Blackguard ~ Detect Good"
+          }
+        ]
+      },
+      {
+        "line": 610,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Blackguard Class Feature|AUTOMATIC|Blackguard ~ Poison Use"
+          }
+        ]
+      },
+      {
+        "line": 611,
+        "head": "2",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Blackguard Class Feature|AUTOMATIC|Blackguard ~ Dark Blessing"
+          }
+        ]
+      },
+      {
+        "line": 612,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Blackguard Class Feature|AUTOMATIC|Blackguard ~ Spells"
+          }
+        ]
+      },
+      {
+        "line": 613,
+        "head": "2",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Blackguard Class Feature|AUTOMATIC|Blackguard ~ Smite Good"
+          }
+        ]
+      },
+      {
+        "line": 614,
+        "head": "3",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Blackguard Class Feature|AUTOMATIC|Blackguard ~ Aura of Despair"
+          }
+        ]
+      },
+      {
+        "line": 615,
+        "head": "3",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Blackguard Class Feature|AUTOMATIC|Blackguard ~ Command Undead"
+          }
+        ]
+      },
+      {
+        "line": 616,
+        "head": "4",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Blackguard Class Feature|AUTOMATIC|Blackguard ~ Sneak Attack"
+          }
+        ]
+      },
+      {
+        "line": 617,
+        "head": "5",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Blackguard Class Feature|AUTOMATIC|Blackguard ~ Fiendish Servant"
+          }
+        ]
+      },
+      {
+        "line": 619,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Blackguard Class Feature|AUTOMATIC|Blackguard ~ Lay on Hands|PRECLASS:1,Ex Paladin=3"
+          }
+        ]
+      },
+      {
+        "line": 620,
+        "head": "5",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Blackguard Class Feature|AUTOMATIC|Blackguard ~ Fiendish Summoning|PRECLASS:1,Ex Paladin=7"
+          }
+        ]
+      },
+      {
+        "line": 621,
+        "head": "5",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Blackguard Class Feature|AUTOMATIC|Blackguard ~ Undead Companion|PRECLASS:1,Ex Paladin=9"
+          }
+        ]
+      },
+      {
+        "line": 623,
+        "head": "11",
+        "raw_tokens": [
+          {
+            "key": "PREPCLEVEL",
+            "value": "MIN=20"
+          }
+        ]
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/wizards_of_the_coast/rsrd/basics/rsrd_classes.lst",
+    "sha256": "8080038038100f7326f4b23b2dfb30082e436a7a079f6be3e936a98b2306a6ca",
+    "line": 588,
+    "record_key": "Blackguard"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

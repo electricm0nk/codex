@@ -1,0 +1,120 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-15T10:06:43Z",
+  "data": {
+    "key": "Occultist Archetype ~ Extemporaneous Channeler",
+    "name": "Extemporaneous Channeler",
+    "class": "Occultist Archetype",
+    "description": "Extemporaneous channelers study the power of transformation and use items in unintended ways to awaken their potential.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Occultist Archetype ~ Extemporaneous Channeler"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Archetype"
+      },
+      {
+        "key": "TYPE",
+        "value": "Archetype.OccultistArchetype"
+      },
+      {
+        "key": "PRECLASS",
+        "value": "1,Occultist=1"
+      },
+      {
+        "key": "PREMULT",
+        "value": "1,[PREABILITY:1,CATEGORY=Archetype,Occultist Archetype ~ Extemporaneous Channeler],[!PREFACT:1,ABILITIES,Occultist_Archetype_WeaponandArmorProficiency=True,Occultist_Archetype_MentalFocus=True,Occultist_Archetype_ShiftFocus=True,Occultist_Archetype_MagicCircles=True,Occultist_Archetype_OutsideContact=True,Occultist_Archetype_BindingCircles=True,Occultist_Archetype_FastCircles=True]"
+      },
+      {
+        "key": "DESC",
+        "value": "Extemporaneous channelers study the power of transformation and use items in unintended ways to awaken their potential."
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Extemporaneous Channeler ~ Weapon Proficiency|Extemporaneous Channeler ~ Improvisational Combatant|Extemporaneous Channeler ~ Fleeting Focus|Extemporaneous Channeler ~ Transformative Resonance|PRECLASS:1,Occultist=1"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Extemporaneous Channeler ~ Withdraw Focus|PRECLASS:1,Occultist=4"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Extemporaneous Channeler ~ Improvised Spell|PRECLASS:1,Occultist=8"
+      },
+      {
+        "key": "COST",
+        "value": "0"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.8"
+      },
+      {
+        "key": "FACT",
+        "value": "Occultist_Archetype_WeaponandArmorProficiency|true"
+      },
+      {
+        "key": "FACT",
+        "value": "Occultist_Archetype_MentalFocus|true"
+      },
+      {
+        "key": "FACT",
+        "value": "Occultist_Archetype_ShiftFocus|true"
+      },
+      {
+        "key": "FACT",
+        "value": "Occultist_Archetype_MagicCircles|true"
+      },
+      {
+        "key": "FACT",
+        "value": "Occultist_Archetype_OutsideContact|true"
+      },
+      {
+        "key": "FACT",
+        "value": "Occultist_Archetype_BindingCircles|true"
+      },
+      {
+        "key": "FACT",
+        "value": "Occultist_Archetype_FastCircles|true"
+      },
+      {
+        "key": "FACT",
+        "value": "Occultist_CF_WeaponandArmorProficiency|true"
+      },
+      {
+        "key": "FACT",
+        "value": "Occultist_CF_MagicCircles|true"
+      },
+      {
+        "key": "FACT",
+        "value": "Occultist_CF_OutsideContact|true"
+      },
+      {
+        "key": "FACT",
+        "value": "Occultist_CF_BindingCircles|true"
+      },
+      {
+        "key": "FACT",
+        "value": "Occultist_CF_FastCircles|true"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/martial_arts_handbook/support/mah_abilities_class_oa.lst",
+    "sha256": "acdd548e33e67b68c66a0d9551eb4bcaaa6f231b51eb49a50e1ead226e314e6d",
+    "line": 73,
+    "record_key": "Occultist Archetype ~ Extemporaneous Channeler"
+  },
+  "wiring_class": "computed",
+  "wiring_class_signals": [
+    "computed:pre_guard"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

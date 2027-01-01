@@ -1,0 +1,60 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:22:14Z",
+  "data": {
+    "key": "Create Item ~ Additional",
+    "name": "Create Item / Additional",
+    "description": "(+6 CP) gives you a bonus item slot. Provided that it's physically practical, the user can wear one extra magic item and have it work. For example, he or she could wear a headband and spectacles or an extra ring. This is often Specialized in particular item slots, such as \"rings.\"",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Create Item ~ Additional"
+      },
+      {
+        "key": "SORTKEY",
+        "value": "Create Item_1c"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "General.EclipseAbilityOutput.Abilities.Corruptable"
+      },
+      {
+        "key": "PREABILITY",
+        "value": "1,CATEGORY=Special Ability,Create Item"
+      },
+      {
+        "key": "DESC",
+        "value": "(+6 CP) gives you a bonus item slot. Provided that it's physically practical, the user can wear one extra magic item and have it work. For example, he or she could wear a headband and spectacles or an extra ring. This is often Specialized in particular item slots, such as \"rings.\""
+      },
+      {
+        "key": "COST",
+        "value": "6"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.29"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/distant_horizons_games/eclipse_d20_classless/eclipse_abilities.lst",
+    "sha256": "21e88645f8d6f1ba5d17efb01ba03ddfb8704cd56abbc8052133373690a6652c",
+    "line": 192,
+    "record_key": "Create Item ~ Additional"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

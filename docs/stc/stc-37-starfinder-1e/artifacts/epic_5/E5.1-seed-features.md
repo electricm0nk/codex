@@ -116,6 +116,7 @@ pool_option / template, `pool` not `weapon`. Oracle SHA 7f818006e371188e5717fd18
 | SF-Envoy-3 | `core:ability:envoy_class_feature_weapon_specialization` | Weapon Specialization | Class envoy 3 |
 | SF-Envoy-3 | `core:ability:icon` | Icon | seed root |
 | SF-Envoy-3 | `core:ability:icon_theme_benefit_theme_knowledge` | THEME KNOWLEDGE (icon profession picks) | Rule core:ability:icon |
+| SF-Envoy-3 | `core:ability:skill_expertise` | Skill Expertise | Rule core:ability:envoy_class_feature_expertise |
 | SF-Envoy-3 | `core:ability:weapon_prof_basic_melee_weapons` | Weapon Prof ~ Basic Melee Weapons | Rule core:ability:envoy; Rule core:ability:mechanic |
 | SF-Envoy-3 | `core:ability:weapon_prof_grenades` | Weapon Prof ~ Grenades | Rule core:ability:envoy; Rule core:ability:mechanic |
 | SF-Envoy-3 | `core:ability:weapon_prof_small_arms` | Weapon Prof ~ Small Arms | Rule core:ability:envoy; Rule core:ability:mechanic |

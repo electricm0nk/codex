@@ -1,0 +1,69 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-24T03:04:53Z",
+  "data": {
+    "ability_keys": [
+      "second_darkness_ap15:monster_ability:aerial_pounce",
+      "second_darkness_ap15:monster_ability:paired_weapons",
+      "second_darkness_ap15:monster_ability:raptor_dive",
+      "second_darkness_ap15:monster_ability:runic_tattoos"
+    ],
+    "challenge_rating": "6",
+    "corpus_key": "Maftet",
+    "external_ability_refs": [
+      "Flight Maneuverability"
+    ],
+    "has_spell_like_abilities": false,
+    "key": "second_darkness_ap15:monster:maftet",
+    "monster_class": "Monstrous Humanoid:9",
+    "name": "Maftet",
+    "natural_attacks": [],
+    "race_subtype": null,
+    "race_type": "Monstrous Humanoid",
+    "size": "M",
+    "source_page": "p.88",
+    "speeds": [
+      {
+        "feet": 40,
+        "mode": "Walk"
+      },
+      {
+        "feet": 60,
+        "mode": "Fly"
+      }
+    ],
+    "stat_adjustments": [
+      {
+        "ability": "STR",
+        "amount": 4
+      },
+      {
+        "ability": "CON",
+        "amount": 4
+      },
+      {
+        "ability": "WIS",
+        "amount": 4
+      },
+      {
+        "ability": "DEX",
+        "amount": -4
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/adventure_path/second_darkness/ap15/ap15_races.lst",
+    "sha256": "0b09670420779df838143434ef661252475c3ebce86f4abd249caeaa4462743f",
+    "line": 10,
+    "record_key": "Maftet"
+  },
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "wiring_class": "derived",
+  "wiring_class_signals": [
+    "derived:spells"
+  ]
+}

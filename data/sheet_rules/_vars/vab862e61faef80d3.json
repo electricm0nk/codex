@@ -1,1 +1,1 @@
-{"var":"vab862e61faef80d3","label":"Half Orc Brawler Fav Class Bonus","declared_by":[],"contributions":[],"provenance":{"outside_corpus_rows":["pathfinder/paizo/roleplaying_game/advanced_class_guide/acg_abilities_race.lst:225"]}}
+{"var":"vab862e61faef80d3","label":"Half Orc Brawler Fav Class Bonus","declared_by":["advanced_class_guide:race_trait:half_orc_favored_class_bonus_enarmed_strike_damage"],"contributions":[{"rule_id":"advanced_class_guide:race_trait:half_orc_favored_class_bonus_enarmed_strike_damage","expr":{"Const":1},"when":"Always"}],"provenance":{}}

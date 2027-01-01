@@ -14,7 +14,8 @@ Command: `cargo test --locked -j 8 --lib every_census_class_has_a_known_proficie
 2026-09-25 on sd36/epic-f2-f3 after the F3c5 converter step (Internal natural-attack helper rows
 convert as `Fact::NaturalAttack` on the granting rule; package `--check` exit 0, records 49,450).
 Result: 1 passed; `census classes: 137; with a static row: 42; walked by the reader: 95; Known at
-every level: 92; Unknown: 3`.
+every level: 92; Unknown: 3`. Re-measured 2026-12-11 by the same command: `Known at every level: 93;
+Unknown: 2`.
 
 Per-class evidence is re-derived from the committed package, read-only, with
 `python3 docs/stc/stc-36-consolidation/artifacts/epic-f/scripts/closure_defects.py <slug>...`
@@ -27,11 +28,18 @@ the F1c-3 table it listed 45 rows; F3b2 closed 33 of them.
 
 ## Measured
 
+- **2026-12-24 (STC-50, 128 lane books):** `census classes: 171; with a static row: 42; walked by the reader: 129;
+  Known at every level: 124; Unknown: 5` (`cargo test --locked -p codex --lib -- --ignored --exact --nocapture
+  rules_core::rules_catalog::crb::weapon_tables::class_weapon_proficiency_tests::every_census_class_has_a_known_proficiency_answer`).
+  devoted_muse, lion_blade and stargazer join the remainder; evidence by `closure_defects.py devoted_muse lion_blade
+  stargazer`. The figures below are the earlier measures.
 - Census classes: **137** (63 non-prestige + 74 prestige; F2a added the two APG Ex-* ids). With a
   static row: **42** (all non-prestige). Walked by the reader: **95** (21 non-prestige + 74 prestige).
-- Known at every level: **92 of 95** (21 of the 21 non-prestige; 71 of the 74 prestige).
-- Unknown: **3 of 95** -- **0 non-prestige** and **3 prestige** (a prestige class alone is Blocked
+- Known at every level: **93 of 95** (21 of the 21 non-prestige; 72 of the 74 prestige).
+- Unknown: **2 of 95** -- **0 non-prestige** and **2 prestige** (a prestige class alone is Blocked
   regardless -- census `prestige_alone_blocked` = 74 of 74).
+- **2026-12-11 moved it 3 -> 2.** exalted answers Known at every level once the converter regenerated
+  the package; its G-O row left the table.
 - **F3c5 (2026-09-25) moved it 4 -> 3.** Mechanism G-N closed without a new record: a
   `CATEGORY:Internal` natural-attack helper row no inventory unit stands for (`Bite`,
   `ce_abilities_race.lst:249`; `ABILITYCATEGORY:Internal VISIBLE:NO EDITABLE:NO`,
@@ -164,7 +172,7 @@ G sub-mechanisms (F3b2 re-trace against the pinned oracle, `7f818006e3`):
   *option-carrying reference needs an option-carrying `Holdable`*; package-wide 203 of 7,119
   `unresolved-references` rows carry a nested parameter (`forward-scope-register.md` FS-14, with
   the re-derive command). Closes in: an option-carrying `Holdable` (schema).
-- **G-K, a key no record declares** (rivethun_emissary): `FEAT|Spirit Beacon` in the class's
+- **G-K, a key no record declares** (the `ag_classes.lst:360` prestige class, id `codex_named_unit_class_adventurers_guide_ag_classes_lst_360` since its name is product identity): `FEAT|Spirit Beacon` in the class's
   `PREABILITY` (`ag_classes.lst:362`). The oracle declares only `Spirit Beacon (Fey)`,
   `(Undead)`, `(Outsiders)` (`ag_feats.lst:60-62`), and PCGen's own `PREABILITY` test compares the
   exact key (`PrerequisiteUtilities.passesAbilityTest`), so the oracle's prerequisite can never pass
@@ -196,5 +204,7 @@ None of the remainder is closed by a per-class special case in live code or a ne
 | class | family | mechanism | evidence |
 |---|---|---|---|
 | class:diabolist | prestige | G-U: target declared nowhere in the pinned tree | `unresolved-references`: `diabolist_imp_companion` names `Special Ability\|Hunter's Bond ~ Companion` |
-| class:exalted | prestige | G-O: option-carrying reference needs an option-carrying `Holdable` | `unresolved-references` `FEAT\|skill focus (knowledge (religion))` on the class record (`isg_classes.lst:27`, its `PREABILITY`); F3b2 measured the naive split as a wrong number (FS-14) |
-| class:rivethun_emissary | prestige | G-K: a key no record declares | `unresolved-references`: `FEAT\|Spirit Beacon` on the class record (`ag_classes.lst:362`) |
+| class:codex_named_unit_class_adventurers_guide_ag_classes_lst_360 | prestige | G-K: a key no record declares | `unresolved-references`: `FEAT\|Spirit Beacon` on the class record (`ag_classes.lst:362`) |
+| class:devoted_muse | prestige | G-K: a reference the converter does not resolve (STC-50 land) | `unresolved-references`: `FEAT\|Weapon Finesse` on `paths_of_the_righteous:class:devoted_muse` |
+| class:lion_blade | prestige | G-A: a category target two printings declare (STC-50 land; `inner_sea_intrigue` over `taldor_echoes_of_glory`) | `ambiguous-parent-category-target`, 10 rows: `Lion Blade Class Feature\|Lion Blade ~ <feature>` on `taldor_echoes_of_glory:class:lion_blade` |
+| class:stargazer | prestige | G-U: target declared nowhere in the pinned tree (STC-50 land) | `unresolved-references`: `bestiary_4:domain:stars_subdomain` names `Internal\|DisableDomainLVL1 (Void)` |

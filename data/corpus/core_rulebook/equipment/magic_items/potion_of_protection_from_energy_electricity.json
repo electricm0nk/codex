@@ -5,7 +5,7 @@
     "cost_gp": 750.0,
     "description": "Grants immunity to electricity for 50 minutes or until 60 points of electricity damage have been prevented",
     "key": "Potion of Protection from Energy (Electricity)",
-    "name": "Potion",
+    "name": "Potion of Protection from Electricity",
     "raw_bonus_chains": [],
     "raw_tokens": [
       {

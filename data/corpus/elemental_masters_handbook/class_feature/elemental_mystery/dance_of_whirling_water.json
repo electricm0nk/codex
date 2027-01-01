@@ -1,0 +1,57 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T06:47:31Z",
+  "data": {
+    "key": "Elemental Mystery ~ Dance of Whirling Water",
+    "name": "Dance of Whirling Water",
+    "class": "Oracle",
+    "description": "You dance through the battlefield with all the grace and power of the waves, sweeping up enemies and tossing them away with the powers of air and water entwined. Whenever you succeed at an Acrobatics check to move through an enemy's square, you gain a +%1 competence bonus on trip combat maneuvers against that creature until the start of your next turn.|max(1,OracleLVL/2) You gain Whirlwind Attack as a bonus feat, and you can make bull rush combat maneuvers in place of any of the attacks granted by Whirlwind Attack; you cannot move with enemies bull rushed this way.|PRECLASS:1,Oracle=11",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Elemental Mystery ~ Dance of Whirling Water"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "OracleClassFeatures.SpecialQuality.OracleRevelation.ElementalRevelation.Extraordinary"
+      },
+      {
+        "key": "DESC",
+        "value": "You dance through the battlefield with all the grace and power of the waves, sweeping up enemies and tossing them away with the powers of air and water entwined. Whenever you succeed at an Acrobatics check to move through an enemy's square, you gain a +%1 competence bonus on trip combat maneuvers against that creature until the start of your next turn.|max(1,OracleLVL/2)"
+      },
+      {
+        "key": "DESC",
+        "value": "You gain Whirlwind Attack as a bonus feat, and you can make bull rush combat maneuvers in place of any of the attacks granted by Whirlwind Attack; you cannot move with enemies bull rushed this way.|PRECLASS:1,Oracle=11"
+      },
+      {
+        "key": "ABILITY",
+        "value": "FEAT|VIRTUAL|Whirlwind Attack"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.28"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/elemental_masters_handbook/emh_abilities_class.lst",
+    "sha256": "ba9afb047cece05f5a5c4e31b6173fdd3593f563fd2f5d315fccde12f8a99b05",
+    "line": 172,
+    "record_key": "Elemental Mystery ~ Dance of Whirling Water"
+  },
+  "wiring_class": "derived",
+  "wiring_class_signals": [
+    "derived:prose_formula_segment",
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

@@ -1,0 +1,150 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:42:39Z",
+  "data": {
+    "key": "Limited Wish",
+    "name": "Limited Wish",
+    "description": "Alters reality-within spell limits.",
+    "raw_tokens": [
+      {
+        "key": "TYPE",
+        "value": "Arcane"
+      },
+      {
+        "key": "CLASSES",
+        "value": "Sorcerer,Wizard=7"
+      },
+      {
+        "key": "SCHOOL",
+        "value": "Universal"
+      },
+      {
+        "key": "COMPS",
+        "value": "V, S, XP"
+      },
+      {
+        "key": "CASTTIME",
+        "value": "1 standard action"
+      },
+      {
+        "key": "RANGE",
+        "value": "See text"
+      },
+      {
+        "key": "TARGETAREA",
+        "value": "See text"
+      },
+      {
+        "key": "DURATION",
+        "value": "See text"
+      },
+      {
+        "key": "SAVEINFO",
+        "value": "None; see text"
+      },
+      {
+        "key": "SPELLRES",
+        "value": "Yes"
+      },
+      {
+        "key": "XPCOST",
+        "value": "300"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "SpellsH-L"
+      },
+      {
+        "key": "DESC",
+        "value": "Alters reality-within spell limits.|!PRERULE:1,DisplayFullSpell"
+      }
+    ],
+    "mods": [
+      {
+        "path": "35e/wizards_of_the_coast/rsrd/basics/rsrd_spells.lst",
+        "line": 1066,
+        "raw_tokens": [
+          {
+            "key": "DESC",
+            "value": "A limited wish lets you create nearly any type of effect. For example, a limited wish can do any of the following things. . Duplicate any sorcerer/wizard spell of 6th level or lower, provided the spell is not of a school prohibited to you. . Duplicate any other spell of 5th level or lower, provided the spell is not of a school prohibited to you. . Duplicate any sorcerer/wizard spell of 5th level or lower, even if it's of a prohibited school. . Duplicate any other spell of 4th level or lower, even if it's of a prohibited school. . Undo the harmful effects of many spells, such as geas/quest or insanity. . Produce any other effect whose power level is in line with the above effects, such as a single creature automatically hitting on its next attack or taking a -7 penalty on its next saving throw. A duplicated spell allows saving throws and spell resistance as normal [but the save DC is for a 7th-level spell]. When a limited wish duplicates a spell that has an XP cost, you must pay that cost or 300 XP, whichever is more. When a limited wish spell duplicates a spell with a material component that costs more than 1,000 gp, you must provide that component. XP Cost: 300 XP or more [see above].|PRERULE:1,DisplayFullSpell"
+          }
+        ]
+      }
+    ],
+    "effective_tokens": [
+      {
+        "key": "TYPE",
+        "value": "Arcane"
+      },
+      {
+        "key": "CLASSES",
+        "value": "Sorcerer,Wizard=7"
+      },
+      {
+        "key": "SCHOOL",
+        "value": "Universal"
+      },
+      {
+        "key": "COMPS",
+        "value": "V, S, XP"
+      },
+      {
+        "key": "CASTTIME",
+        "value": "1 standard action"
+      },
+      {
+        "key": "RANGE",
+        "value": "See text"
+      },
+      {
+        "key": "TARGETAREA",
+        "value": "See text"
+      },
+      {
+        "key": "DURATION",
+        "value": "See text"
+      },
+      {
+        "key": "SAVEINFO",
+        "value": "None; see text"
+      },
+      {
+        "key": "SPELLRES",
+        "value": "Yes"
+      },
+      {
+        "key": "XPCOST",
+        "value": "300"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "SpellsH-L"
+      },
+      {
+        "key": "DESC",
+        "value": "Alters reality-within spell limits.|!PRERULE:1,DisplayFullSpell"
+      },
+      {
+        "key": "DESC",
+        "value": "A limited wish lets you create nearly any type of effect. For example, a limited wish can do any of the following things. . Duplicate any sorcerer/wizard spell of 6th level or lower, provided the spell is not of a school prohibited to you. . Duplicate any other spell of 5th level or lower, provided the spell is not of a school prohibited to you. . Duplicate any sorcerer/wizard spell of 5th level or lower, even if it's of a prohibited school. . Duplicate any other spell of 4th level or lower, even if it's of a prohibited school. . Undo the harmful effects of many spells, such as geas/quest or insanity. . Produce any other effect whose power level is in line with the above effects, such as a single creature automatically hitting on its next attack or taking a -7 penalty on its next saving throw. A duplicated spell allows saving throws and spell resistance as normal [but the save DC is for a 7th-level spell]. When a limited wish duplicates a spell that has an XP cost, you must pay that cost or 300 XP, whichever is more. When a limited wish spell duplicates a spell with a material component that costs more than 1,000 gp, you must provide that component. XP Cost: 300 XP or more [see above].|PRERULE:1,DisplayFullSpell"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/wizards_of_the_coast/rsrd/basics/rsrd_spells.lst",
+    "sha256": "3abaea061bdf4de70b8b2bfc4b6578f1ac5e34cc32d4abe31a891d87a0cd7b4e",
+    "line": 321,
+    "record_key": "Limited Wish"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

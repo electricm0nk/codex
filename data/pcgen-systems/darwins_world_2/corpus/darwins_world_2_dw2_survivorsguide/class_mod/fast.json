@@ -1,0 +1,43 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "data": {
+    "key": "Fast",
+    "name": "Fast",
+    "description": null,
+    "mod_of": {
+      "kind": "class",
+      "key": "Fast",
+      "category": null
+    },
+    "raw_tokens": [],
+    "class_lines": [
+      {
+        "line": 25,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Wealth|AUTOMATIC|.CLEAR.Starting Wealth"
+          },
+          {
+            "key": "TEMPLATE",
+            "value": "Starting Background|FastSkills"
+          }
+        ]
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "darwins_world_2/rpg_objects/darwins_world_2/survivors_guide/dw2sg_classes.lst",
+    "sha256": "f82ee99b1f66db75d87163f00ee36bb0fac51b3be20188693f528a7a432e7b41",
+    "line": 24,
+    "record_key": "CLASS:Fast.MOD"
+  },
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

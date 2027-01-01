@@ -1,0 +1,60 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T18:01:41Z",
+  "data": {
+    "key": "SPPRSS_MPI69",
+    "name": "Steyr MPi69 Suppressor",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "SPPRSS_MPI69"
+      },
+      {
+        "key": "NAMEOPT",
+        "value": "TEXT=Conversion Kit: Steyr MPi69 Suppressor"
+      },
+      {
+        "key": "TYPE",
+        "value": "Longarm"
+      },
+      {
+        "key": "COST",
+        "value": "0"
+      },
+      {
+        "key": "VISIBLE",
+        "value": "QUALIFY"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.138"
+      },
+      {
+        "key": "PRETYPE",
+        "value": "1,MPI69"
+      },
+      {
+        "key": "SPROP",
+        "value": "Suppressor Puchase DC 17,Mil(+3)"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "modern/wizards_of_the_coast/d20_modern_weapons_locker/weaponslocker_equipmods.lst",
+    "sha256": "f50bb2c4dd76af4ffb9b123cc5ada354dbca27b63fbc37933261ae4a9558989a",
+    "line": 11,
+    "record_key": "SPPRSS_MPI69"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

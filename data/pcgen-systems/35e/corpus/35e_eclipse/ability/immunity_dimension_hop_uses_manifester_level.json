@@ -1,0 +1,48 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:22:14Z",
+  "data": {
+    "key": "Immunity ~ Dimension Hop",
+    "name": "Immunity / Dimension Hop uses manifester level",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Immunity ~ Dimension Hop"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Abilities.EclipseAbilityOutput"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|DimensionHopRange|10*(TL-1)"
+      },
+      {
+        "key": "COST",
+        "value": "12"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/distant_horizons_games/eclipse_d20_classless/eclipse_abilities_misc.lst",
+    "sha256": "150c30fea0b5abc3eb8e5d9d6e0fb71f4ebe4c7019691b81b8e265d015b554d8",
+    "line": 295,
+    "record_key": "Immunity ~ Dimension Hop"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

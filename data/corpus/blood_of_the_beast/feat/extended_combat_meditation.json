@@ -1,0 +1,32 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-16T00:51:06Z",
+  "data": {
+    "key": "Extended Combat Meditation",
+    "category": "Combat",
+    "name": "Extended Combat Meditation",
+    "description": "You are able to glean insight from your momentary meditation for longer than most can. Add your Wisdom bonus (if any) to the number of rounds that you gain the benefits of your meditation feats when using Combat Meditation.",
+    "prerequisites": [
+      "PREABILITY:2,CATEGORY=FEAT,Combat Meditation,Meditation Master",
+      "PRELEVEL:MIN=9",
+      "PRETEXT:Wis 13, Combat Meditation, Meditation Master, character level 9th.",
+      "PREVARGTEQ:PreStatScore_WIS,13"
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/blood_of_the_beast/support/botb_feats_fap.lst",
+    "sha256": "acf862fd348ce16d257c258b90076fb050f3809b49c1cdcb1f4d42af4b19b52a",
+    "line": 12,
+    "record_key": "Extended Combat Meditation"
+  },
+  "wiring_class": "ambiguous",
+  "wiring_class_signals": [
+    "ambiguous:prose_ability_scaling",
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

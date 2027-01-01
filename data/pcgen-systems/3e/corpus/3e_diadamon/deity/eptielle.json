@@ -1,0 +1,64 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:52:32Z",
+  "data": {
+    "key": "Eptielle",
+    "name": "Eptielle",
+    "raw_tokens": [
+      {
+        "key": "DOMAINS",
+        "value": "Chaos,Emotion,Healing|PREALIGN:CG,CN,CE"
+      },
+      {
+        "key": "DESC",
+        "value": "Intermediate Deity"
+      },
+      {
+        "key": "FACT",
+        "value": "Symbol|Vanity mirror, flowers, or caged songbird."
+      },
+      {
+        "key": "FACT",
+        "value": "Title|Golden Goddess."
+      },
+      {
+        "key": "FACT",
+        "value": "Worshippers|Lovers, dancers, and romantics."
+      },
+      {
+        "key": "FACTSET",
+        "value": "Pantheon|Diadamon"
+      },
+      {
+        "key": "DEITYWEAP",
+        "value": "Dagger"
+      },
+      {
+        "key": "ALIGN",
+        "value": "CN"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.34"
+      }
+    ],
+    "description": "Intermediate Deity"
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/fantasy_community_council/diadamon_pantheon/diadamon_deity.lst",
+    "sha256": "19b0d2a507d7d28c4248b8432920d39c304f90d8569efee5a8bfccc0716f05f5",
+    "line": 20,
+    "record_key": "Eptielle"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:simple_filename_kind_ingest"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

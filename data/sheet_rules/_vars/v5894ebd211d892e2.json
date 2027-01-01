@@ -1,0 +1,1 @@
+{"var":"v5894ebd211d892e2","label":"Allow Companion Feat Improved Iron Will","declared_by":["animal_archive:class_feature:charger_animal_feats"],"contributions":[{"rule_id":"animal_archive:class_feature:charger_animal_feats","expr":{"Const":1},"when":"Always"}],"provenance":{}}

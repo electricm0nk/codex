@@ -1,0 +1,28 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T03:04:07Z",
+  "data": {
+    "key": "Blood Vengeance",
+    "category": "General",
+    "name": "Blood Vengeance",
+    "description": "Seeing an ally fall in combat fills you with a murderous fury. Whenever one of your worthy allies is brought to negative hit points or killed, you may enter a state similar to but less powerfull than a barbarian's rage as a free action on your turn. If you have the rage class feature and are already raging, your morale bonuses to Strength and Constitution increate by +2 for the duration of your rage. If you do not have the rage class feature, or you have no more rage rounds left, this weaker rage gives you all the benefits and penalties of a rage, except your morale bonus to Strength and Constitution is only +2, and this state lasts for 4 rounds. As with a barbarian's rage, when this weaker rage ends, you are fatigued; if another ally falls before this duration ends, the weaker rage lasts for 4 more rounds after that. This feat does not allow you to enter a rage if you are fatigued. You may only use this feat if the fallen ally had at least as many Hit Dice as you.",
+    "prerequisites": [
+      "PREFACT:1,TEMPLATES,IsOrc=true"
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/orcs_of_golarion/oog_feats.lst",
+    "sha256": "4ef80e84e20ff26d7c796a1c1d27cfafcbef170d3b1bff35fc55f318d3cd98e3",
+    "line": 8,
+    "record_key": "Blood Vengeance"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

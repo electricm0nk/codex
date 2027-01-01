@@ -1,0 +1,88 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:54:08Z",
+  "data": {
+    "key": "Turn Animal",
+    "name": "Turn Animal",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "SpecialAbility.Turning.TurnAnimal"
+      },
+      {
+        "key": "SAB",
+        "value": "Turn Animals (Su) %/day (turn level %) (turn damage %d%+%)|TurnTimesAnimals|TurnLevelAnimals|TurnDiceAnimals|TurnDieSizeAnimals|TurnDamagePlusAnimals"
+      },
+      {
+        "key": "DEFINE",
+        "value": "TurnTimesAnimals|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "TurnLevelAnimals|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "TurnDiceAnimals|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "TurnDieSizeAnimals|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "TurnDamagePlusAnimals|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "TurnCheckAnimals|0"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|TurnTimesAnimals|TurnTimesBase"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|TurnLevelAnimals|TurnLevelBase"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|TurnDiceAnimals|TurnDiceBase"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|TurnDieSizeAnimals|TurnDieSizeBase"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|TurnDamagePlusAnimals|TurnDamagePlusBase"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|TurnCheckAnimals|TurnCheckBase"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/fantasy_flight_games/midnight_campaign/against_the_shadow/ats_abilities.lst",
+    "sha256": "a6a493173173d278271834a11fdc90cf05298f585a73adbdcd7f4a4c7e3b36e1",
+    "line": 189,
+    "record_key": "Turn Animal"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

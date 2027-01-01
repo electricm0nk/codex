@@ -94,6 +94,55 @@ class NamedCharacters(unittest.TestCase):
                 self.assertEqual(len(hits), 1, f"{row['slug']}: one note line for {choice!r}")
 
 
+_PCGEN = os.path.join(os.environ.get("PCGEN_CORPUS_ROOT", "/nonexistent"), "pathfinder")
+
+
+@unittest.skipUnless(os.path.isdir(_PCGEN), "PCGEN_CORPUS_ROOT unset: eval \"$(bash scripts/fetch-pcgen-oracle.sh --check --quiet)\"")
+class SelectionsPcgenRequires(unittest.TestCase):
+    """PCGen drops a feat or a race trait the .pcg does not select the way PCGen writes it: a multiple feat carries
+    `APPLIEDTO:` (empty when PCGen asks for no choice), and a planetouched race holds its default subrace."""
+
+    @classmethod
+    def setUpClass(cls):
+        cls.resolver = M.Resolver(M.Index(os.environ["PCGEN_CORPUS_ROOT"]), M.read_names())
+
+    def test_a_multiple_feat_with_no_choice_is_written_with_an_empty_applied_to(self):
+        for feat in ("Extra Rage Power", "Psionic Talent", "Extra Hex"):
+            self.assertTrue(self.resolver.feat(feat).endswith("|APPLIEDTO:"), feat)
+
+    def test_a_chosen_target_is_written(self):
+        self.assertTrue(self.resolver.feat("Weapon Focus (Greataxe)").endswith("|APPLIEDTO:Greataxe"))
+
+    def test_a_chooser_feat_with_no_named_choice_gets_the_listed_default(self):
+        self.assertTrue(self.resolver.feat("Slashing Grace").endswith("|APPLIEDTO:Longsword"))
+
+    def test_a_feat_that_is_not_multiple_has_no_applied_to(self):
+        self.assertNotIn("APPLIEDTO", self.resolver.feat("Toughness"))
+
+    def test_a_chooser_feat_with_no_choice_and_no_default_fails_loudly(self):
+        r = M.Resolver(self.resolver.ix, {})
+        with self.assertRaises(M.Missing):
+            r.feat("Slashing Grace")
+
+    def test_a_planetouched_race_holds_its_default_subrace(self):
+        rows = {r["slug"]: r for r in _rows()}
+        for slug, subrace in (("alchemist", "Tiefling ~ Default"), ("oracle", "Aasimar ~ Default")):
+            pcg, _ = M.build_pcg(rows[slug], self.resolver)
+            self.assertIn(f"ABILITY:Special Ability|TYPE:NORMAL|CATEGORY:Special Ability|KEY:{subrace}", pcg.splitlines())
+
+    def test_a_race_with_no_subrace_choice_gets_no_subrace_line(self):
+        for r in _rows():
+            pcg, _ = M.build_pcg(r, self.resolver)
+            self.assertEqual("CATEGORY:Special Ability" in pcg, r["race"] in ("Tiefling", "Aasimar"), r["slug"])
+
+    def test_a_small_wielders_one_handed_weapon_beside_a_shield_is_sized_small(self):
+        rows = {r["slug"]: r for r in _rows()}
+        pcg, _ = M.build_pcg(rows["druid"], self.resolver)
+        self.assertRegex(pcg, r"DATA:NAME=\+3 scimitar\$SIZE=S\$EQMOD=")
+        pcg, _ = M.build_pcg(rows["cleric"], self.resolver)  # a dwarf is Medium
+        self.assertNotIn("$SIZE=", pcg)
+
+
 class LoadCheck(unittest.TestCase):
     CLEAN = (
         "2026-12-04T00:17:34 LSTERROR main LstUtils:145 Illegal FACT subtoken 'IsOrc' 'True'\n"

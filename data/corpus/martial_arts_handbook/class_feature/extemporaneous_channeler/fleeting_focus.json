@@ -1,0 +1,50 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-15T10:06:43Z",
+  "data": {
+    "key": "Extemporaneous Channeler ~ Fleeting Focus",
+    "name": "Fleeting Focus",
+    "class": "Extemporaneous Channeler",
+    "description": "An extemporaneous channeler's studies of the changing nature of objects give her more mental focus, which she learns to quickly invest in her implements throughout the day, but which she struggles to maintain. When an extemporaneous channeler refreshes her mental focus, she must spend 1 hour preparing her implements for spellcasting but does not immediately invest them with her generic focus, which is equal to %1. At any point during the day, she can shift any amount of her generic focus to any number of her implements by concentrating for 1 round while touching her implements. After every 10 minutes, her invested implements each lose 1 point of mental focus, as if it had been expended on a focus power. If the extemporaneous channeler uses her withdraw focus ability (see below) to remove focus before a full 10-minute increment has elapsed, each implement still loses 1 point of mental focus as if it had been invested for that entire increment. This alters mental focus.|OccultistLVL+(INT*2)",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Extemporaneous Channeler ~ Fleeting Focus"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "OccultistClassFeatures.ExtemporaneousChannelerClassFeatures.SpecialQuality.Supernatural"
+      },
+      {
+        "key": "DESC",
+        "value": "An extemporaneous channeler's studies of the changing nature of objects give her more mental focus, which she learns to quickly invest in her implements throughout the day, but which she struggles to maintain. When an extemporaneous channeler refreshes her mental focus, she must spend 1 hour preparing her implements for spellcasting but does not immediately invest them with her generic focus, which is equal to %1. At any point during the day, she can shift any amount of her generic focus to any number of her implements by concentrating for 1 round while touching her implements. After every 10 minutes, her invested implements each lose 1 point of mental focus, as if it had been expended on a focus power. If the extemporaneous channeler uses her withdraw focus ability (see below) to remove focus before a full 10-minute increment has elapsed, each implement still loses 1 point of mental focus as if it had been invested for that entire increment. This alters mental focus.|OccultistLVL+(INT*2)"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.8"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/martial_arts_handbook/support/mah_abilities_class_oa.lst",
+    "sha256": "acdd548e33e67b68c66a0d9551eb4bcaaa6f231b51eb49a50e1ead226e314e6d",
+    "line": 77,
+    "record_key": "Extemporaneous Channeler ~ Fleeting Focus"
+  },
+  "wiring_class": "derived",
+  "wiring_class_signals": [
+    "derived:prose_expr",
+    "derived:prose_formula_segment",
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

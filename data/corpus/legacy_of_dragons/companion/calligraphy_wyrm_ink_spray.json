@@ -1,0 +1,43 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T03:05:11Z",
+  "data": {
+    "corpus_key": "Calligraphy Wyrm ~ Ink Spray",
+    "delivery": "Extraordinary",
+    "description": "As a standard action every 2d4 rounds, a calligraphy wyrm can sneeze a 10-foot cone of ink. Creatures must succeed at a DC %1 Reflex save or be covered in ink. Affected creatures are treated as though they had failed a saving throw against glitterdust, except that affected creatures don't take a penalty on Stealth checks, and can remove the blinded condition automatically as a standard action.",
+    "description_variables": [
+      "CHA+11"
+    ],
+    "description_variants": [],
+    "facet": "SpecialAttack",
+    "key": "legacy_of_dragons:companion:calligraphy_wyrm_ink_spray",
+    "name": "Ink Spray",
+    "owners": [
+      "legacy_of_dragons:companion:calligraphy_wyrm",
+      "legacy_of_dragons:companion:familiar_calligraphy_wyrm"
+    ],
+    "record_type": "ability",
+    "source_page": "p.26",
+    "stat_adjustments": [],
+    "type_segments": [
+      "SpecialAttack",
+      "Extraordinary"
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/legacy_of_dragons/lod_abilities_companion.lst",
+    "sha256": "96568643f02b9f109e3b4e85e3eeb9b5630a3e0b085dea88325dfbcfcfb6c7fc",
+    "line": 55,
+    "record_key": "Calligraphy Wyrm ~ Ink Spray"
+  },
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "wiring_class": "derived",
+  "wiring_class_signals": [
+    "derived:prose_formula_segment",
+    "display:no_magnitude_token"
+  ]
+}

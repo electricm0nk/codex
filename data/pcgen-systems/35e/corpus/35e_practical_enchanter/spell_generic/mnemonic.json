@@ -1,0 +1,76 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:22:50Z",
+  "data": {
+    "key": "Mnemonic",
+    "name": "Mnemonic",
+    "description": "Mnemonic allows the target to briefly study a scene or document, listen to a speech or directions, or otherwise pay close attention to his or her sensory impressions during it's three-minute duration, and then recall them in exacting detail for up to a week afterwards. Even after the immediate impression fades, the user will enjoy a +5 bonus on any rolls needed to recall details afterwards. While this is useful to any student, adventurers tend to use it to memorize secret documents, listen to battle plans, recall routes through labyrinths, and for similar daring undertakings.",
+    "raw_tokens": [
+      {
+        "key": "CLASSES",
+        "value": "ALL=0"
+      },
+      {
+        "key": "SCHOOL",
+        "value": "Universal"
+      },
+      {
+        "key": "COMPS",
+        "value": "V, S"
+      },
+      {
+        "key": "CASTTIME",
+        "value": "One Standard Action"
+      },
+      {
+        "key": "RANGE",
+        "value": "Touch"
+      },
+      {
+        "key": "TARGETAREA",
+        "value": "Creature Touched"
+      },
+      {
+        "key": "DURATION",
+        "value": "Three Minutes/Special."
+      },
+      {
+        "key": "SAVEINFO",
+        "value": "Will Negates"
+      },
+      {
+        "key": "SPELLRES",
+        "value": "Yes (Harmless)"
+      },
+      {
+        "key": "PRETEMPLATE",
+        "value": "1,01 - Allow Hedge Magic Spells for non-feat users"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.132"
+      },
+      {
+        "key": "DESC",
+        "value": "Mnemonic allows the target to briefly study a scene or document, listen to a speech or directions, or otherwise pay close attention to his or her sensory impressions during it's three-minute duration, and then recall them in exacting detail for up to a week afterwards. Even after the immediate impression fades, the user will enjoy a +5 bonus on any rolls needed to recall details afterwards. While this is useful to any student, adventurers tend to use it to memorize secret documents, listen to battle plans, recall routes through labyrinths, and for similar daring undertakings."
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/distant_horizons_games/the_practical_enchanter/practical_enchanter_spells.lst",
+    "sha256": "246d323484d4d225c6b33012838872f113a5f2c3df1cf0f4e942293d6bf84778",
+    "line": 640,
+    "record_key": "Mnemonic"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

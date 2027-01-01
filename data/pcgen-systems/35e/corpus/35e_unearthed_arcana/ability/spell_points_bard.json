@@ -1,0 +1,120 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:30:32Z",
+  "data": {
+    "key": "Spell Points ~ Bard",
+    "name": "Spell Points ~ Bard",
+    "description": "Spell points %1",
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "SpecialQuality"
+      },
+      {
+        "key": "DEFINE",
+        "value": "Spell_Points_Bard|0"
+      },
+      {
+        "key": "DESC",
+        "value": "Spell points %1|Spell_Points_Bard"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Internal|AUTOMATIC|Bonus Spell Points (Bard)"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|Spell_Points_Bard|1|TYPE=Base|PRECLASS:1,Bard=3"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|Spell_Points_Bard|5|TYPE=Base|PRECLASS:1,Bard=4"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|Spell_Points_Bard|6|TYPE=Base|PRECLASS:1,Bard=5"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|Spell_Points_Bard|9|TYPE=Base|PRECLASS:1,Bard=6"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|Spell_Points_Bard|14|TYPE=Base|PRECLASS:1,Bard=7"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|Spell_Points_Bard|17|TYPE=Base|PRECLASS:1,Bard=8"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|Spell_Points_Bard|22|TYPE=Base|PRECLASS:1,Bard=9"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|Spell_Points_Bard|29|TYPE=Base|PRECLASS:1,Bard=10"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|Spell_Points_Bard|34|TYPE=Base|PRECLASS:1,Bard=11"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|Spell_Points_Bard|41|TYPE=Base|PRECLASS:1,Bard=12"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|Spell_Points_Bard|50|TYPE=Base|PRECLASS:1,Bard=13"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|Spell_Points_Bard|57|TYPE=Base|PRECLASS:1,Bard=14"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|Spell_Points_Bard|67|TYPE=Base|PRECLASS:1,Bard=15"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|Spell_Points_Bard|81|TYPE=Base|PRECLASS:1,Bard=16"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|Spell_Points_Bard|95|TYPE=Base|PRECLASS:1,Bard=17"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|Spell_Points_Bard|113|TYPE=Base|PRECLASS:1,Bard=18"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|Spell_Points_Bard|133|TYPE=Base|PRECLASS:1,Bard=19"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|Spell_Points_Bard|144|TYPE=Base|PRECLASS:1,Bard=20"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/wizards_of_the_coast/unearthed_arcana/ua_abilities.lst",
+    "sha256": "1bc02a89fbfa8806d9bdd110914cd369f00521a34e8f40efb6a1f2305fdab340",
+    "line": 97,
+    "record_key": "Spell Points ~ Bard"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

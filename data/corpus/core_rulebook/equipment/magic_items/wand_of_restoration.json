@@ -5,7 +5,7 @@
     "cost_gp": 21000.0,
     "description": "Restores level and ability score drains.",
     "key": "Wand of Restoration",
-    "name": "Wand",
+    "name": "Wand of Restoration",
     "raw_bonus_chains": [],
     "raw_tokens": [
       {

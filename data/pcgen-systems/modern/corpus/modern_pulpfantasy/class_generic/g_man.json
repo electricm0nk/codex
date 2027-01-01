@@ -1,0 +1,178 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:58:56Z",
+  "data": {
+    "key": "G-Man",
+    "name": "G-Man",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "HD",
+        "value": "6"
+      },
+      {
+        "key": "TYPE",
+        "value": "Advanced.PC"
+      },
+      {
+        "key": "MAXLEVEL",
+        "value": "10"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.102"
+      },
+      {
+        "key": "BONUS",
+        "value": "COMBAT|BASEAB|(classlevel(\"APPLIEDAS=NONEPIC\")+2)*7/10-1"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|BASE.Fortitude,BASE.Reflex|classlevel(\"APPLIEDAS=NONEPIC\")/3"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|BASE.Will|classlevel(\"APPLIEDAS=NONEPIC\")/2+2"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|ClassDefense|(CL+1)/2"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|Reputation|(CL-1)/2"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|Action|CL*6"
+      },
+      {
+        "key": "FACT",
+        "value": "Abb|GMan"
+      }
+    ],
+    "class_lines": [
+      {
+        "line": 115,
+        "head": "CLASS:G-Man",
+        "raw_tokens": [
+          {
+            "key": "PRESKILL",
+            "value": "2,Speak Language=1,Research=1"
+          },
+          {
+            "key": "PRESTAT",
+            "value": "2,INT=13,CHA=11"
+          },
+          {
+            "key": "PRETEXT",
+            "value": "Must have an allegiance to the USA"
+          },
+          {
+            "key": "PRETOTALAB",
+            "value": "2"
+          }
+        ]
+      },
+      {
+        "line": 117,
+        "head": "CLASS:G-Man",
+        "raw_tokens": [
+          {
+            "key": "STARTSKILLPTS",
+            "value": "4"
+          },
+          {
+            "key": "CSKILL",
+            "value": "Bluff|Concentration|Decipher Script|Demolitions|Diplomacy|Disable Device|Disguise|Drive|Forgery|Gather Information|Hide|Intimidate|Investigate|Knowledge (Behavioral Sciences)|Knowledge (Civics)|Listen|Move Silently|Profession|READ/WRITE LANGUAGE|Repair|Research|Search|Sense Motive|SPEAK LANGUAGE|Spot|Swim|Treat Injury"
+          }
+        ]
+      },
+      {
+        "line": 118,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "FEAT|AUTOMATIC|Jurisdiction|Only the Best"
+          }
+        ]
+      },
+      {
+        "line": 119,
+        "head": "2",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "FEAT|AUTOMATIC|Big Brother"
+          }
+        ]
+      },
+      {
+        "line": 120,
+        "head": "3",
+        "raw_tokens": [
+          {
+            "key": "ADD",
+            "value": "ABILITY|FEAT|NORMAL|TYPE=G_Man"
+          }
+        ]
+      },
+      {
+        "line": 121,
+        "head": "5",
+        "raw_tokens": [
+          {
+            "key": "ADD",
+            "value": "ABILITY|FEAT|NORMAL|Signature Kit"
+          },
+          {
+            "key": "ABILITY",
+            "value": "FEAT|AUTOMATIC|Team Effort"
+          }
+        ]
+      },
+      {
+        "line": 122,
+        "head": "6",
+        "raw_tokens": [
+          {
+            "key": "ADD",
+            "value": "ABILITY|FEAT|NORMAL|TYPE=G_Man"
+          },
+          {
+            "key": "ABILITY",
+            "value": "FEAT|AUTOMATIC|Safe House"
+          }
+        ]
+      },
+      {
+        "line": 123,
+        "head": "8",
+        "raw_tokens": [
+          {
+            "key": "ADD",
+            "value": "ABILITY|FEAT|NORMAL|TYPE=G_Man"
+          }
+        ]
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "modern/battlefield_press/pulp_fantasy/pulp_fantasy_rpg/pulpfantasy_classes_advanced.lst",
+    "sha256": "f8af54a93c910787b32fb901af297fe8cb912293dac3f16c960f68893846ebc1",
+    "line": 113,
+    "record_key": "G-Man"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

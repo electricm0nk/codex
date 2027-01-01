@@ -1,0 +1,68 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:22:14Z",
+  "data": {
+    "key": "Reflex Training ~ Improved",
+    "name": "Reflex Training / Improved",
+    "description": "(+6 CP) allows you to take as many actions as you can trigger. The circumstances must be extremely narrow. Extra Standard Actions require Bonus Uses. You may take this ability multiple times to gain actions under multiple circumstances. Upgrades do not carry over.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Reflex Training ~ Improved"
+      },
+      {
+        "key": "OUTPUTNAME",
+        "value": "Reflex Training / Improved"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "General.EclipseAbilityOutput.Abilities.Corruptable"
+      },
+      {
+        "key": "PREABILITY",
+        "value": "1,CATEGORY=Special Ability,Reflex Training,Reflex Training ~ 3 day"
+      },
+      {
+        "key": "DESC",
+        "value": "(+6 CP) allows you to take as many actions as you can trigger. The circumstances must be extremely narrow. Extra Standard Actions require Bonus Uses. You may take this ability multiple times to gain actions under multiple circumstances. Upgrades do not carry over."
+      },
+      {
+        "key": "MULT",
+        "value": "YES"
+      },
+      {
+        "key": "CHOOSE",
+        "value": "USERINPUT|TITLE=Improved Reflex Training"
+      },
+      {
+        "key": "COST",
+        "value": "6"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.40"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/distant_horizons_games/eclipse_d20_classless/eclipse_abilities.lst",
+    "sha256": "21e88645f8d6f1ba5d17efb01ba03ddfb8704cd56abbc8052133373690a6652c",
+    "line": 651,
+    "record_key": "Reflex Training ~ Improved"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

@@ -1,0 +1,32 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-23T16:39:31Z",
+  "data": {
+    "key": "Surface Scout",
+    "category": "General",
+    "name": "Surface Scout",
+    "description": "You were trained from youth to infiltrate and ambush aboveground settlements. You can use fear the sun and ignoble form each once per day as a spell-like ability. Your caster level is .",
+    "prerequisites": [
+      "PREABILITY:1,CATEGORY=Special Ability,Drow ~ Spell-Like Abilities",
+      "PREFACT:1,TEMPLATES,IsDrow=true",
+      "PRETEXT:Drow, spell-like abilities drow racial trait."
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/blood_of_shadows/bos_feats.lst",
+    "sha256": "83ca7c2a06fb0b54c4a6becca508de3fdb0bab555a21ed7fc89d5e0fd1b8cdb2",
+    "line": 34,
+    "record_key": "Surface Scout"
+  },
+  "wiring_class": "computed",
+  "wiring_class_signals": [
+    "computed:pre_guard",
+    "derived:prose_formula_segment",
+    "derived:spells"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

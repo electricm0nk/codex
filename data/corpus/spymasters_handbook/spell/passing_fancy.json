@@ -1,0 +1,26 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T02:23:27Z",
+  "data": {
+    "key": "Passing Fancy",
+    "school": "Enchantment",
+    "level": 2,
+    "description": "When you cast the spell, you dictate one specific topic or recent event and instill a magical obsession with that subject within the target. An affected creature becomes fascinated by the topic, and becomes completely focused on discussing the event with anyone nearby, possibly wandering off or distracting unaffected creatures. Passing fancy has no effect on a creature with an Intelligence of 2 or less. Because the target talks and interacts with its usual cadence, onlookers take a -10 penalty on Sense Motive checks to notice that anything is amiss with the target's behavior."
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/spymasters_handbook/smh_spells.lst",
+    "sha256": "b94157c05fb95d1b60c1486936cff42e99a04863b174eed14b9920b95444d86a",
+    "line": 10,
+    "record_key": "Passing Fancy"
+  },
+  "wiring_class": "derived",
+  "wiring_class_signals": [
+    "derived:range_keyword"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

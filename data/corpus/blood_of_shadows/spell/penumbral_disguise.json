@@ -1,0 +1,27 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T06:45:11Z",
+  "data": {
+    "key": "Penumbral Disguise",
+    "school": "Conjuration",
+    "level": 3,
+    "description": "You mask your features with shadowy illumination, gaining a +%1 competence bonus on Disguise checks and Stealth checks attempted while in normal light, dim light, or darkness. In addition, creatures that see you while you are in dim light or darkness are unable to discern any but the most general information about your appearance or actions. For example, they can determine your general shape (such as humanoid), as well as the gist of your actions (such as, \"She was trying to break into the store\"), but cannot determine your precise actions, your appearance, or any identifying information about you. In bright light, your normal appearance is revealed."
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/blood_of_shadows/bos_spells.lst",
+    "sha256": "b67055b690af7489af658dd3756377529b7311e3915432cfc3e856af6bfc85b3",
+    "line": 22,
+    "record_key": "Penumbral Disguise"
+  },
+  "wiring_class": "derived",
+  "wiring_class_signals": [
+    "derived:prose_expr",
+    "derived:prose_formula_segment"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

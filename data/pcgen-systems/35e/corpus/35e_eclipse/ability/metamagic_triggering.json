@@ -1,0 +1,60 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:22:14Z",
+  "data": {
+    "key": "Metamagic ~ Triggering",
+    "name": "Metamagic / Triggering",
+    "description": "You can set up delays or activation conditions and program your spells to choose between options on their own. (6 CP).  Triggering options normally persist for 24 hours, except where noted otherwise. &nl; Holding keeps a touch spell ready while you do something else for up to 10 minutes. This costs no spell levels, although spontaneous casters do have the casting time extended as usual. &nl; Simple Conditions (+1 SL) or a time delay costs +1 spell level. This includes 'Activate on command,' 'Wait ten minutes,' and 'When the next group of people come by.' &nl; Complex Conditions (+2 SL) allow the caster to use multiple Simple triggers at once. &nl; Programmed Conditions (+3 SL) allow the caster to set up contingent effects (or several contingent effects) with a specified target, such as 'Activate when I reach half my hit points.' &nl; Mobile Focus (+1 SL) allows the spell to locate and select targets on its own initiative. These spells have a +0 ranged attack bonus, should it matter. This includes 'Fire yourself at my enemies chasing after me past the obelisk.' Also, this anchors the spell to a physical item which can be moved or left behind, whereas the previous versions either kept the spell near the caster or at a specific location.! Clockwise (+1 SL) adds to the time limit. Casters may relax the limit by an additional 24 hours with Extension. This doesn't increase the spell's duration, but will allow a trigger to remain active for longer. The caster may stack as many of these as he or she can afford.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Metamagic ~ Triggering"
+      },
+      {
+        "key": "SORTKEY",
+        "value": "Metamagic_1_Triggering"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "EclipseAbilityOutput.Metamagical.Corruptable.Streamline"
+      },
+      {
+        "key": "DESC",
+        "value": "You can set up delays or activation conditions and program your spells to choose between options on their own."
+      },
+      {
+        "key": "DESC",
+        "value": "(6 CP).  Triggering options normally persist for 24 hours, except where noted otherwise. &nl; Holding keeps a touch spell ready while you do something else for up to 10 minutes. This costs no spell levels, although spontaneous casters do have the casting time extended as usual. &nl; Simple Conditions (+1 SL) or a time delay costs +1 spell level. This includes 'Activate on command,' 'Wait ten minutes,' and 'When the next group of people come by.' &nl; Complex Conditions (+2 SL) allow the caster to use multiple Simple triggers at once. &nl; Programmed Conditions (+3 SL) allow the caster to set up contingent effects (or several contingent effects) with a specified target, such as 'Activate when I reach half my hit points.' &nl; Mobile Focus (+1 SL) allows the spell to locate and select targets on its own initiative. These spells have a +0 ranged attack bonus, should it matter. This includes 'Fire yourself at my enemies chasing after me past the obelisk.' Also, this anchors the spell to a physical item which can be moved or left behind, whereas the previous versions either kept the spell near the caster or at a specific location.! Clockwise (+1 SL) adds to the time limit. Casters may relax the limit by an additional 24 hours with Extension. This doesn't increase the spell's duration, but will allow a trigger to remain active for longer. The caster may stack as many of these as he or she can afford."
+      },
+      {
+        "key": "COST",
+        "value": "6"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.60"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/distant_horizons_games/eclipse_d20_classless/eclipse_abilities_metamagic.lst",
+    "sha256": "8781b6cfb57834890f609cb39e3c135338aaf6845abd93e335acd35b23d80a17",
+    "line": 19,
+    "record_key": "Metamagic ~ Triggering"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

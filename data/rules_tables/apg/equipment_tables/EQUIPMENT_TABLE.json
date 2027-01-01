@@ -924,7 +924,7 @@
     {
       "key": "Giant Hide (Ogre)",
       "category": "ArmsArmor",
-      "name": "[NAME]-hide",
+      "name": "Giant Hide (Ogre)",
       "cost_gp": 15.0,
       "weight": 25.0,
       "description": "A +3 hide armor that lets the wearer transform, once per day, into the matching giant's form for up to 15 minutes."
@@ -932,7 +932,7 @@
     {
       "key": "Giant Hide (Hill)",
       "category": "ArmsArmor",
-      "name": "[NAME] Giant-hide",
+      "name": "Giant Hide (Hill)",
       "cost_gp": 15.0,
       "weight": 25.0,
       "description": "A +3 hide armor that lets the wearer transform, once per day, into a hill giant's form for up to 15 minutes."
@@ -940,7 +940,7 @@
     {
       "key": "Giant Hide (Stone)",
       "category": "ArmsArmor",
-      "name": "[NAME] Giant-hide",
+      "name": "Giant Hide (Stone)",
       "cost_gp": 15.0,
       "weight": 25.0,
       "description": "A +3 hide armor that lets the wearer transform, once per day, into a stone giant's form for up to 15 minutes."
@@ -948,7 +948,7 @@
     {
       "key": "Giant Hide (Fire)",
       "category": "ArmsArmor",
-      "name": "[NAME] Giant-hide",
+      "name": "Giant Hide (Fire)",
       "cost_gp": 15.0,
       "weight": 25.0,
       "description": "A +3 hide armor that lets the wearer transform, once per day, into a fire giant's form for up to 15 minutes."
@@ -956,7 +956,7 @@
     {
       "key": "Giant Hide (Frost)",
       "category": "ArmsArmor",
-      "name": "[NAME] Giant-hide",
+      "name": "Giant Hide (Frost)",
       "cost_gp": 15.0,
       "weight": 25.0,
       "description": "A +3 hide armor that lets the wearer transform, once per day, into a frost giant's form for up to 15 minutes."
@@ -964,7 +964,7 @@
     {
       "key": "Giant Hide (Troll)",
       "category": "ArmsArmor",
-      "name": "[NAME]-hide",
+      "name": "Giant Hide (Troll)",
       "cost_gp": 15.0,
       "weight": 25.0,
       "description": "A +3 hide armor that lets the wearer transform, once per day, into a troll's form for up to 15 minutes."
@@ -972,7 +972,7 @@
     {
       "key": "Giant Hide (Cloud)",
       "category": "ArmsArmor",
-      "name": "[NAME] Giant-hide",
+      "name": "Giant Hide (Cloud)",
       "cost_gp": 15.0,
       "weight": 25.0,
       "description": "A +3 hide armor that lets the wearer transform, once per day, into a cloud giant's form for up to 15 minutes."
@@ -980,7 +980,7 @@
     {
       "key": "Giant Hide (Storm)",
       "category": "ArmsArmor",
-      "name": "[NAME] Giant-hide",
+      "name": "Giant Hide (Storm)",
       "cost_gp": 15.0,
       "weight": 25.0,
       "description": "A +3 hide armor that lets the wearer transform, once per day, into a storm giant's form for up to 15 minutes."
@@ -1308,7 +1308,7 @@
     {
       "key": "Crossbow (Double)",
       "category": "ArmsArmor",
-      "name": "Crossbow, [NAME]",
+      "name": "Crossbow (Double)",
       "cost_gp": 300.0,
       "weight": 18.0,
       "description": "A heavy crossbow that fires a pair of iron-tipped bolts with a single trigger pull; imposes a -4 penalty if proficient (-8 if not), and only the first bolt can score a critical hit or sneak attack."
@@ -1580,7 +1580,7 @@
     {
       "key": "Rod (Bouncing/Lesser)",
       "category": "MagicItems",
-      "name": "Metamagic Rod of [NAME]",
+      "name": "Rod (Bouncing/Lesser)",
       "cost_gp": 3000.0,
       "weight": 5.0,
       "description": "A metamagic rod letting its wielder cast up to three spells per day that bounce, as though using the Bouncing Spell feat."
@@ -1588,7 +1588,7 @@
     {
       "key": "Rod (Bouncing/Normal)",
       "category": "MagicItems",
-      "name": "Metamagic Rod of [NAME]",
+      "name": "Rod (Bouncing/Normal)",
       "cost_gp": 11000.0,
       "weight": 5.0,
       "description": "A metamagic rod letting its wielder cast up to three spells per day that bounce, as though using the Bouncing Spell feat."
@@ -1596,7 +1596,7 @@
     {
       "key": "Rod (Bouncing/Greater)",
       "category": "MagicItems",
-      "name": "Metamagic Rod of [NAME]",
+      "name": "Rod (Bouncing/Greater)",
       "cost_gp": 24500.0,
       "weight": 5.0,
       "description": "A metamagic rod letting its wielder cast up to three spells per day that bounce, as though using the Bouncing Spell feat."
@@ -1604,7 +1604,7 @@
     {
       "key": "Rod (Dazing/Lesser)",
       "category": "MagicItems",
-      "name": "Metamagic Rod of [NAME]",
+      "name": "Rod (Dazing/Lesser)",
       "cost_gp": 14000.0,
       "weight": 5.0,
       "description": "A metamagic rod letting its wielder cast up to three spells per day that daze affected creatures, as though using the Dazing Spell feat."
@@ -1612,7 +1612,7 @@
     {
       "key": "Rod (Dazing/Normal)",
       "category": "MagicItems",
-      "name": "Metamagic Rod of [NAME]",
+      "name": "Rod (Dazing/Normal)",
       "cost_gp": 54000.0,
       "weight": 5.0,
       "description": "A metamagic rod letting its wielder cast up to three spells per day that daze affected creatures, as though using the Dazing Spell feat."
@@ -1620,7 +1620,7 @@
     {
       "key": "Rod (Dazing/Greater)",
       "category": "MagicItems",
-      "name": "Metamagic Rod of [NAME]",
+      "name": "Rod (Dazing/Greater)",
       "cost_gp": 121500.0,
       "weight": 5.0,
       "description": "A metamagic rod letting its wielder cast up to three spells per day that daze affected creatures, as though using the Dazing Spell feat."
@@ -1628,7 +1628,7 @@
     {
       "key": "Rod (Disruptive/Lesser)",
       "category": "MagicItems",
-      "name": "Metamagic Rod of [NAME]",
+      "name": "Rod (Disruptive/Lesser)",
       "cost_gp": 3000.0,
       "weight": 5.0,
       "description": "A metamagic rod letting its wielder cast up to three spells per day that are disruptive, as though using the Disruptive Spell feat."
@@ -1636,7 +1636,7 @@
     {
       "key": "Rod (Disruptive/Normal)",
       "category": "MagicItems",
-      "name": "Metamagic Rod of [NAME]",
+      "name": "Rod (Disruptive/Normal)",
       "cost_gp": 11000.0,
       "weight": 5.0,
       "description": "A metamagic rod letting its wielder cast up to three spells per day that are disruptive, as though using the Disruptive Spell feat."
@@ -1644,7 +1644,7 @@
     {
       "key": "Rod (Disruptive/Greater)",
       "category": "MagicItems",
-      "name": "Metamagic Rod of [NAME]",
+      "name": "Rod (Disruptive/Greater)",
       "cost_gp": 24500.0,
       "weight": 5.0,
       "description": "A metamagic rod letting its wielder cast up to three spells per day that are disruptive, as though using the Disruptive Spell feat."
@@ -1652,7 +1652,7 @@
     {
       "key": "Rod (Ectoplasmic/Lesser)",
       "category": "MagicItems",
-      "name": "Metamagic Rod of [NAME]",
+      "name": "Rod (Ectoplasmic/Lesser)",
       "cost_gp": 3000.0,
       "weight": 5.0,
       "description": "A metamagic rod letting its wielder cast up to three spells per day that have full effect against incorporeal creatures, as though using the Ectoplasmic Spell feat."
@@ -1660,7 +1660,7 @@
     {
       "key": "Rod (Ectoplasmic/Normal)",
       "category": "MagicItems",
-      "name": "Metamagic Rod of [NAME]",
+      "name": "Rod (Ectoplasmic/Normal)",
       "cost_gp": 11000.0,
       "weight": 5.0,
       "description": "A metamagic rod letting its wielder cast up to three spells per day that have full effect against incorporeal creatures, as though using the Ectoplasmic Spell feat."
@@ -1668,7 +1668,7 @@
     {
       "key": "Rod (Ectoplasmic/Greater)",
       "category": "MagicItems",
-      "name": "Metamagic Rod of [NAME]",
+      "name": "Rod (Ectoplasmic/Greater)",
       "cost_gp": 24500.0,
       "weight": 5.0,
       "description": "A metamagic rod letting its wielder cast up to three spells per day that have full effect against incorporeal creatures, as though using the Ectoplasmic Spell feat."
@@ -1676,7 +1676,7 @@
     {
       "key": "Rod (Elemental Acid/Lesser)",
       "category": "MagicItems",
-      "name": "Metamagic Rod of [NAME]",
+      "name": "Rod (Elemental Acid/Lesser)",
       "cost_gp": 3000.0,
       "weight": 5.0,
       "description": "A metamagic rod letting its wielder cast up to three spells per day with their damage type changed to acid, as though using the Elemental Spell (acid) feat."
@@ -1684,7 +1684,7 @@
     {
       "key": "Rod (Elemental Acid/Normal)",
       "category": "MagicItems",
-      "name": "Metamagic Rod of [NAME]",
+      "name": "Rod (Elemental Acid/Normal)",
       "cost_gp": 11000.0,
       "weight": 5.0,
       "description": "A metamagic rod letting its wielder cast up to three spells per day with their damage type changed to acid, as though using the Elemental Spell (acid) feat."
@@ -1692,7 +1692,7 @@
     {
       "key": "Rod (Elemental Acid/Greater)",
       "category": "MagicItems",
-      "name": "Metamagic Rod of [NAME]",
+      "name": "Rod (Elemental Acid/Greater)",
       "cost_gp": 24500.0,
       "weight": 5.0,
       "description": "A metamagic rod letting its wielder cast up to three spells per day with their damage type changed to acid, as though using the Elemental Spell (acid) feat."
@@ -1700,7 +1700,7 @@
     {
       "key": "Rod (Elemental Cold/Lesser)",
       "category": "MagicItems",
-      "name": "Metamagic Rod of [NAME]",
+      "name": "Rod (Elemental Cold/Lesser)",
       "cost_gp": 3000.0,
       "weight": 5.0,
       "description": "A metamagic rod letting its wielder cast up to three spells per day with their damage type changed to cold, as though using the Elemental Spell (cold) feat."
@@ -1708,7 +1708,7 @@
     {
       "key": "Rod (Elemental Cold/Normal)",
       "category": "MagicItems",
-      "name": "Metamagic Rod of [NAME]",
+      "name": "Rod (Elemental Cold/Normal)",
       "cost_gp": 11000.0,
       "weight": 5.0,
       "description": "A metamagic rod letting its wielder cast up to three spells per day with their damage type changed to cold, as though using the Elemental Spell (cold) feat."
@@ -1716,7 +1716,7 @@
     {
       "key": "Rod (Elemental Cold/Greater)",
       "category": "MagicItems",
-      "name": "Metamagic Rod of [NAME]",
+      "name": "Rod (Elemental Cold/Greater)",
       "cost_gp": 24500.0,
       "weight": 5.0,
       "description": "A metamagic rod letting its wielder cast up to three spells per day with their damage type changed to cold, as though using the Elemental Spell (cold) feat."
@@ -1724,7 +1724,7 @@
     {
       "key": "Rod (Elemental Electricity/Lesser)",
       "category": "MagicItems",
-      "name": "Metamagic Rod of [NAME]",
+      "name": "Rod (Elemental Electricity/Lesser)",
       "cost_gp": 3000.0,
       "weight": 5.0,
       "description": "A metamagic rod letting its wielder cast up to three spells per day with their damage type changed to electricity, as though using the Elemental Spell (electricity) feat."
@@ -1732,7 +1732,7 @@
     {
       "key": "Rod (Elemental Electricity/Normal)",
       "category": "MagicItems",
-      "name": "Metamagic Rod of [NAME]",
+      "name": "Rod (Elemental Electricity/Normal)",
       "cost_gp": 11000.0,
       "weight": 5.0,
       "description": "A metamagic rod letting its wielder cast up to three spells per day with their damage type changed to electricity, as though using the Elemental Spell (electricity) feat."
@@ -1740,7 +1740,7 @@
     {
       "key": "Rod (Elemental Electricity/Greater)",
       "category": "MagicItems",
-      "name": "Metamagic Rod of [NAME]",
+      "name": "Rod (Elemental Electricity/Greater)",
       "cost_gp": 24500.0,
       "weight": 5.0,
       "description": "A metamagic rod letting its wielder cast up to three spells per day with their damage type changed to electricity, as though using the Elemental Spell (electricity) feat."
@@ -1748,7 +1748,7 @@
     {
       "key": "Rod (Elemental Fire/Lesser)",
       "category": "MagicItems",
-      "name": "Metamagic Rod of [NAME]",
+      "name": "Rod (Elemental Fire/Lesser)",
       "cost_gp": 3000.0,
       "weight": 5.0,
       "description": "A metamagic rod letting its wielder cast up to three spells per day with their damage type changed to fire, as though using the Elemental Spell (fire) feat."
@@ -1756,7 +1756,7 @@
     {
       "key": "Rod (Elemental Fire/Normal)",
       "category": "MagicItems",
-      "name": "Metamagic Rod of [NAME]",
+      "name": "Rod (Elemental Fire/Normal)",
       "cost_gp": 11000.0,
       "weight": 5.0,
       "description": "A metamagic rod letting its wielder cast up to three spells per day with their damage type changed to fire, as though using the Elemental Spell (fire) feat."
@@ -1764,7 +1764,7 @@
     {
       "key": "Rod (Elemental Fire/Greater)",
       "category": "MagicItems",
-      "name": "Metamagic Rod of [NAME]",
+      "name": "Rod (Elemental Fire/Greater)",
       "cost_gp": 24500.0,
       "weight": 5.0,
       "description": "A metamagic rod letting its wielder cast up to three spells per day with their damage type changed to fire, as though using the Elemental Spell (fire) feat."
@@ -1772,7 +1772,7 @@
     {
       "key": "Rod (Focused/Lesser)",
       "category": "MagicItems",
-      "name": "Metamagic Rod of [NAME]",
+      "name": "Rod (Focused/Lesser)",
       "cost_gp": 3000.0,
       "weight": 5.0,
       "description": "A metamagic rod letting its wielder cast up to three spells per day that are focused, as though using the Focused Spell feat."
@@ -1780,7 +1780,7 @@
     {
       "key": "Rod (Focused/Normal)",
       "category": "MagicItems",
-      "name": "Metamagic Rod of [NAME]",
+      "name": "Rod (Focused/Normal)",
       "cost_gp": 11000.0,
       "weight": 5.0,
       "description": "A metamagic rod letting its wielder cast up to three spells per day that are focused, as though using the Focused Spell feat."
@@ -1788,7 +1788,7 @@
     {
       "key": "Rod (Focused/Greater)",
       "category": "MagicItems",
-      "name": "Metamagic Rod of [NAME]",
+      "name": "Rod (Focused/Greater)",
       "cost_gp": 24500.0,
       "weight": 5.0,
       "description": "A metamagic rod letting its wielder cast up to three spells per day that are focused, as though using the Focused Spell feat."
@@ -1796,7 +1796,7 @@
     {
       "key": "Rod (Intensified/Lesser)",
       "category": "MagicItems",
-      "name": "Metamagic Rod of [NAME]",
+      "name": "Rod (Intensified/Lesser)",
       "cost_gp": 3000.0,
       "weight": 5.0,
       "description": "A metamagic rod letting its wielder cast up to three spells per day that are intensified, as though using the Intensified Spell feat."
@@ -1804,7 +1804,7 @@
     {
       "key": "Rod (Intensified/Normal)",
       "category": "MagicItems",
-      "name": "Metamagic Rod of [NAME]",
+      "name": "Rod (Intensified/Normal)",
       "cost_gp": 11000.0,
       "weight": 5.0,
       "description": "A metamagic rod letting its wielder cast up to three spells per day that are intensified, as though using the Intensified Spell feat."
@@ -1812,7 +1812,7 @@
     {
       "key": "Rod (Intensified/Greater)",
       "category": "MagicItems",
-      "name": "Metamagic Rod of [NAME]",
+      "name": "Rod (Intensified/Greater)",
       "cost_gp": 24500.0,
       "weight": 5.0,
       "description": "A metamagic rod letting its wielder cast up to three spells per day that are intensified, as though using the Intensified Spell feat."
@@ -1820,7 +1820,7 @@
     {
       "key": "Rod (Lingering/Lesser)",
       "category": "MagicItems",
-      "name": "Metamagic Rod of [NAME]",
+      "name": "Rod (Lingering/Lesser)",
       "cost_gp": 3000.0,
       "weight": 5.0,
       "description": "A metamagic rod letting its wielder cast up to three spells per day that linger for 1 round, as though using the Lingering Spell feat."
@@ -1828,7 +1828,7 @@
     {
       "key": "Rod (Lingering/Normal)",
       "category": "MagicItems",
-      "name": "Metamagic Rod of [NAME]",
+      "name": "Rod (Lingering/Normal)",
       "cost_gp": 11000.0,
       "weight": 5.0,
       "description": "A metamagic rod letting its wielder cast up to three spells per day that linger for 1 round, as though using the Lingering Spell feat."
@@ -1836,7 +1836,7 @@
     {
       "key": "Rod (Lingering/Greater)",
       "category": "MagicItems",
-      "name": "Metamagic Rod of [NAME]",
+      "name": "Rod (Lingering/Greater)",
       "cost_gp": 24500.0,
       "weight": 5.0,
       "description": "A metamagic rod letting its wielder cast up to three spells per day that linger for 1 round, as though using the Lingering Spell feat."
@@ -1844,7 +1844,7 @@
     {
       "key": "Rod (Merciful/Lesser)",
       "category": "MagicItems",
-      "name": "Metamagic Rod of [NAME]",
+      "name": "Rod (Merciful/Lesser)",
       "cost_gp": 1500.0,
       "weight": 5.0,
       "description": "A metamagic rod letting its wielder cast up to three spells per day that deal nonlethal damage, as though using the Merciful Spell feat."
@@ -1852,7 +1852,7 @@
     {
       "key": "Rod (Merciful/Normal)",
       "category": "MagicItems",
-      "name": "Metamagic Rod of [NAME]",
+      "name": "Rod (Merciful/Normal)",
       "cost_gp": 5500.0,
       "weight": 5.0,
       "description": "A metamagic rod letting its wielder cast up to three spells per day that deal nonlethal damage, as though using the Merciful Spell feat."
@@ -1860,7 +1860,7 @@
     {
       "key": "Rod (Merciful/Greater)",
       "category": "MagicItems",
-      "name": "Metamagic Rod of [NAME]",
+      "name": "Rod (Merciful/Greater)",
       "cost_gp": 12250.0,
       "weight": 5.0,
       "description": "A metamagic rod letting its wielder cast up to three spells per day that deal nonlethal damage, as though using the Merciful Spell feat."
@@ -1868,7 +1868,7 @@
     {
       "key": "Rod (Persistent/Lesser)",
       "category": "MagicItems",
-      "name": "Metamagic Rod of [NAME]",
+      "name": "Rod (Persistent/Lesser)",
       "cost_gp": 9000.0,
       "weight": 5.0,
       "description": "A metamagic rod letting its wielder cast up to three spells per day as though using the Persistent Spell feat."
@@ -1876,7 +1876,7 @@
     {
       "key": "Rod (Persistent/Normal)",
       "category": "MagicItems",
-      "name": "Metamagic Rod of [NAME]",
+      "name": "Rod (Persistent/Normal)",
       "cost_gp": 32500.0,
       "weight": 5.0,
       "description": "A metamagic rod letting its wielder cast up to three spells per day as though using the Persistent Spell feat."
@@ -1884,7 +1884,7 @@
     {
       "key": "Rod (Persistent/Greater)",
       "category": "MagicItems",
-      "name": "Metamagic Rod of [NAME]",
+      "name": "Rod (Persistent/Greater)",
       "cost_gp": 73000.0,
       "weight": 5.0,
       "description": "A metamagic rod letting its wielder cast up to three spells per day as though using the Persistent Spell feat."
@@ -1892,7 +1892,7 @@
     {
       "key": "Rod (Reach/Lesser)",
       "category": "MagicItems",
-      "name": "Metamagic Rod of [NAME]",
+      "name": "Rod (Reach/Lesser)",
       "cost_gp": 3000.0,
       "weight": 5.0,
       "description": "A metamagic rod letting its wielder cast up to three spells per day with a one-step increase to their range category, as though using the Reach Spell feat."
@@ -1900,7 +1900,7 @@
     {
       "key": "Rod (Reach/Normal)",
       "category": "MagicItems",
-      "name": "Metamagic Rod of [NAME]",
+      "name": "Rod (Reach/Normal)",
       "cost_gp": 11000.0,
       "weight": 5.0,
       "description": "A metamagic rod letting its wielder cast up to three spells per day with a one-step increase to their range category, as though using the Reach Spell feat."
@@ -1908,7 +1908,7 @@
     {
       "key": "Rod (Reach/Greater)",
       "category": "MagicItems",
-      "name": "Metamagic Rod of [NAME]",
+      "name": "Rod (Reach/Greater)",
       "cost_gp": 24500.0,
       "weight": 5.0,
       "description": "A metamagic rod letting its wielder cast up to three spells per day with a one-step increase to their range category, as though using the Reach Spell feat."
@@ -1916,7 +1916,7 @@
     {
       "key": "Rod (Selective/Lesser)",
       "category": "MagicItems",
-      "name": "Metamagic Rod of [NAME]",
+      "name": "Rod (Selective/Lesser)",
       "cost_gp": 3000.0,
       "weight": 5.0,
       "description": "A metamagic rod letting its wielder cast up to three spells per day while excluding up to four chosen creatures in the area, as though using the Selective Spell feat."
@@ -1924,7 +1924,7 @@
     {
       "key": "Rod (Selective/Normal)",
       "category": "MagicItems",
-      "name": "Metamagic Rod of [NAME]",
+      "name": "Rod (Selective/Normal)",
       "cost_gp": 11000.0,
       "weight": 5.0,
       "description": "A metamagic rod letting its wielder cast up to three spells per day while excluding up to four chosen creatures in the area, as though using the Selective Spell feat."
@@ -1932,7 +1932,7 @@
     {
       "key": "Rod (Selective/Greater)",
       "category": "MagicItems",
-      "name": "Metamagic Rod of [NAME]",
+      "name": "Rod (Selective/Greater)",
       "cost_gp": 24500.0,
       "weight": 5.0,
       "description": "A metamagic rod letting its wielder cast up to three spells per day while excluding up to four chosen creatures in the area, as though using the Selective Spell feat."
@@ -1940,7 +1940,7 @@
     {
       "key": "Rod (Sickening/Lesser)",
       "category": "MagicItems",
-      "name": "Metamagic Rod of [NAME]",
+      "name": "Rod (Sickening/Lesser)",
       "cost_gp": 9000.0,
       "weight": 5.0,
       "description": "A metamagic rod letting its wielder cast up to three spells per day that sicken affected creatures, as though using the Sickening Spell feat."
@@ -1948,7 +1948,7 @@
     {
       "key": "Rod (Sickening/Normal)",
       "category": "MagicItems",
-      "name": "Metamagic Rod of [NAME]",
+      "name": "Rod (Sickening/Normal)",
       "cost_gp": 32500.0,
       "weight": 5.0,
       "description": "A metamagic rod letting its wielder cast up to three spells per day that sicken affected creatures, as though using the Sickening Spell feat."
@@ -1956,7 +1956,7 @@
     {
       "key": "Rod (Sickening/Greater)",
       "category": "MagicItems",
-      "name": "Metamagic Rod of [NAME]",
+      "name": "Rod (Sickening/Greater)",
       "cost_gp": 73000.0,
       "weight": 5.0,
       "description": "A metamagic rod letting its wielder cast up to three spells per day that sicken affected creatures, as though using the Sickening Spell feat."
@@ -1964,7 +1964,7 @@
     {
       "key": "Rod (Thundering/Lesser)",
       "category": "MagicItems",
-      "name": "Metamagic Rod of [NAME]",
+      "name": "Rod (Thundering/Lesser)",
       "cost_gp": 9000.0,
       "weight": 5.0,
       "description": "A metamagic rod letting its wielder cast up to three spells per day that deafen affected creatures, as though using the Thundering Spell feat."
@@ -1972,7 +1972,7 @@
     {
       "key": "Rod (Thundering/Normal)",
       "category": "MagicItems",
-      "name": "Metamagic Rod of [NAME]",
+      "name": "Rod (Thundering/Normal)",
       "cost_gp": 32500.0,
       "weight": 5.0,
       "description": "A metamagic rod letting its wielder cast up to three spells per day that deafen affected creatures, as though using the Thundering Spell feat."
@@ -1980,7 +1980,7 @@
     {
       "key": "Rod (Thundering/Greater)",
       "category": "MagicItems",
-      "name": "Metamagic Rod of [NAME]",
+      "name": "Rod (Thundering/Greater)",
       "cost_gp": 73000.0,
       "weight": 5.0,
       "description": "A metamagic rod letting its wielder cast up to three spells per day that deafen affected creatures, as though using the Thundering Spell feat."

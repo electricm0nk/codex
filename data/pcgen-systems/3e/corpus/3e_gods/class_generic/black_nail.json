@@ -1,0 +1,198 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-26T22:39:05Z",
+  "data": {
+    "key": "Black Nail",
+    "name": "Black Nail",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "HD",
+        "value": "10"
+      },
+      {
+        "key": "TYPE",
+        "value": "PC.Prestige"
+      },
+      {
+        "key": "MAXLEVEL",
+        "value": "5"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.102"
+      },
+      {
+        "key": "BONUS",
+        "value": "COMBAT|BASEAB|classlevel(\"APPLIEDAS=NONEPIC\")"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|Fortitude,Will|classlevel(\"APPLIEDAS=NONEPIC\")/2+2"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|Reflex|classlevel(\"APPLIEDAS=NONEPIC\")/3"
+      },
+      {
+        "key": "FACT",
+        "value": "Abb|BlkNl"
+      }
+    ],
+    "class_lines": [
+      {
+        "line": 335,
+        "head": "CLASS:Black Nail",
+        "raw_tokens": [
+          {
+            "key": "PREABILITY",
+            "value": "4,CATEGORY=FEAT,Cleave,Improved Initiative,Power Attack,Toughness"
+          },
+          {
+            "key": "PREALIGN",
+            "value": "LE,NE,CE"
+          },
+          {
+            "key": "PRERACE",
+            "value": "1,Ogre,Ogre Mage"
+          },
+          {
+            "key": "PRESKILL",
+            "value": "1,Intimidate=6"
+          },
+          {
+            "key": "PRETOTALAB",
+            "value": "6"
+          }
+        ]
+      },
+      {
+        "line": 337,
+        "head": "CLASS:Black Nail",
+        "raw_tokens": [
+          {
+            "key": "STARTSKILLPTS",
+            "value": "2"
+          },
+          {
+            "key": "CSKILL",
+            "value": "Balance|Climb|Intimidate|Intuit Direction|Jump|TYPE=Knowledge|Listen|Move Silently|Search|Sense Motive|Spot"
+          }
+        ]
+      },
+      {
+        "line": 340,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Internal|AUTOMATIC|TYPE=WeaponProfMartial"
+          }
+        ]
+      },
+      {
+        "line": 341,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "FEAT|AUTOMATIC|Armor Proficiency (Heavy)|Armor Proficiency (Light)|Armor Proficiency (Medium)"
+          }
+        ]
+      },
+      {
+        "line": 342,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "FEAT|AUTOMATIC|Shield Proficiency"
+          }
+        ]
+      },
+      {
+        "line": 344,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "SAB",
+            "value": "Thick Hide"
+          },
+          {
+            "key": "BONUS",
+            "value": "COMBAT|AC|1|TYPE=NaturalArmor"
+          }
+        ]
+      },
+      {
+        "line": 345,
+        "head": "2",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "COMBAT|AC|1|TYPE=NaturalArmor"
+          }
+        ]
+      },
+      {
+        "line": 346,
+        "head": "3",
+        "raw_tokens": [
+          {
+            "key": "SAB",
+            "value": "Battle Cry|Formation Fighting"
+          },
+          {
+            "key": "BONUS",
+            "value": "COMBAT|AC|1|TYPE=NaturalArmor"
+          }
+        ]
+      },
+      {
+        "line": 347,
+        "head": "4",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "ABILITYPOOL|Fighter Feat|1"
+          },
+          {
+            "key": "BONUS",
+            "value": "COMBAT|AC|1|TYPE=NaturalArmor"
+          }
+        ]
+      },
+      {
+        "line": 348,
+        "head": "5",
+        "raw_tokens": [
+          {
+            "key": "SAB",
+            "value": "Great Leadership"
+          },
+          {
+            "key": "BONUS",
+            "value": "COMBAT|AC|1|TYPE=NaturalArmor"
+          }
+        ]
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/alderac_entertainment_group/gods/aeg_gods_classes_prestige.lst",
+    "sha256": "dfd00e2f7ee736f97cda8a9bf8b3fb5cb08cabc7a765460c4c5f4b0576946572",
+    "line": 333,
+    "record_key": "Black Nail"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

@@ -1,0 +1,48 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:24:53Z",
+  "data": {
+    "key": "Chaos Magic Casting ~ Chaos Mage",
+    "name": "Chaos Magic Casting",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Chaos Magic Casting ~ Chaos Mage"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "SpecialQuality"
+      },
+      {
+        "key": "DEFINE",
+        "value": "ChaosCasting|0"
+      },
+      {
+        "key": "DESC",
+        "value": " +%1|ChaosCasting"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/mongoose_publishing/encyclopaedia_arcane/chaos_magic/chaosmagic_abilities_class.lst",
+    "sha256": "4031d5f63213379bc5bdb7457a17840e9e1269b9d9898672103dc7d7d55acf35",
+    "line": 6,
+    "record_key": "Chaos Magic Casting ~ Chaos Mage"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

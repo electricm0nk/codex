@@ -5,10 +5,16 @@
   "data": {
     "key": "Dragonhide Plate",
     "category": "arms_armor",
-    "name": "Full Plate (Base)",
+    "name": "Dragonhide Plate",
     "cost_gp": 3300.0,
     "weight_lbs": null,
-    "description": "This suit of full plate is made of dragonhide, rather than metal, so druids can wear it. It is otherwise identical to masterwork full plate."
+    "description": "This suit of full plate is made of dragonhide, rather than metal, so druids can wear it. It is otherwise identical to masterwork full plate.",
+    "raw_tokens": [
+      {
+        "key": "BASEITEM",
+        "value": "Full Plate (Base)"
+      }
+    ]
   },
   "source": {
     "kind": "lst_corrected_ingest",

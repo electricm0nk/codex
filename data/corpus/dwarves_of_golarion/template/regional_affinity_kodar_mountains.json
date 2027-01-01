@@ -1,0 +1,35 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-23T09:39:47Z",
+  "data": {
+    "key": "Regional Affinity (Kodar Mountains)",
+    "name": "Regional Affinity (Kodar Mountains)",
+    "raw_tokens": [
+      {
+        "key": "VISIBLE",
+        "value": "NO"
+      },
+      {
+        "key": "REGION",
+        "value": "Kodar Mountains"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/dwarves_of_golarion/dog_templates.lst",
+    "sha256": "21555285555d945e48839da89b295fa73f16f387f4718a3fa6d8c818cbcdbb61",
+    "line": 10,
+    "record_key": "Regional Affinity (Kodar Mountains)"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

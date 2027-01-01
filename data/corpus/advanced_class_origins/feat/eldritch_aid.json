@@ -1,0 +1,27 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-15T11:50:55Z",
+  "data": {
+    "key": "Eldritch Aid",
+    "category": "General",
+    "name": "Eldritch Aid",
+    "description": "You have been trained to expend your own spell energy to boost the effects of an ally's spell. As a standard action, you can expend a 1st-level or higher prepared spell or spell slot to grant additional magic energy to an allied spellcaster within close range ( ft.). If that ally casts an instantaneous spell of an equal or lower level before the beginning of your next turn, all level-dependent calculations and caster level checks the spell requires are made as if the ally's caster level were 2 higher. If the prepared spell or spell slot you expended is at least twice the level of the spell your ally casts, your ally's caster level is treated as 4 higher instead. If your ally is able to cast more than one spell before the beginning of your next turn, only the first spell cast gains this bonus.",
+    "prerequisites": null
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/advanced_class_origins/aco_feats.lst",
+    "sha256": "05639be80fa7583c9c8554b29eaddffae9714f2c0bb23ae23b53303fbffb4751",
+    "line": 9,
+    "record_key": "Eldritch Aid"
+  },
+  "wiring_class": "derived",
+  "wiring_class_signals": [
+    "derived:prose_formula_segment",
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

@@ -1,0 +1,60 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:22:14Z",
+  "data": {
+    "key": "The Path of Light ~ Sanctify",
+    "name": "Path of Light / Sanctify",
+    "description": "Sanctify allows the Witch to imbue an area with holy light, warding off evil beings and protecting those inside. A quick ward can be used by adventuring Witches or those in a fight to grant a +2 bonus to saving throws, AC, and attack rolls against devils, demons, undead, and any other creature the GM feels fits the definition of \"evil entity.\" This costs 5 Power, covers a 40' radius, and lasts for 1 hour. More lasting wards cost less Power but must be powered each day. These cost 2 Power, but increase the above effect to a +4 bonus. For an additional 1 Power each day, the site so sanctified has a cumulative +2 bonus or 10%% chance each day of negating most curses or induced disorders, such as blindness caused by the Blindness/Deafness spell. These sites purify food and water on the grounds.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "The Path of Light ~ Sanctify"
+      },
+      {
+        "key": "SORTKEY",
+        "value": "Witchcraft_6r"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Paths.WitchcraftOutput.WitchcraftAdvancedAbilities"
+      },
+      {
+        "key": "PREABILITY",
+        "value": "2,CATEGORY=Special Ability,Witchcraft"
+      },
+      {
+        "key": "DESC",
+        "value": "Sanctify allows the Witch to imbue an area with holy light, warding off evil beings and protecting those inside. A quick ward can be used by adventuring Witches or those in a fight to grant a +2 bonus to saving throws, AC, and attack rolls against devils, demons, undead, and any other creature the GM feels fits the definition of \"evil entity.\" This costs 5 Power, covers a 40' radius, and lasts for 1 hour. More lasting wards cost less Power but must be powered each day. These cost 2 Power, but increase the above effect to a +4 bonus. For an additional 1 Power each day, the site so sanctified has a cumulative +2 bonus or 10%% chance each day of negating most curses or induced disorders, such as blindness caused by the Blindness/Deafness spell. These sites purify food and water on the grounds."
+      },
+      {
+        "key": "COST",
+        "value": "6"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.121"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/distant_horizons_games/eclipse_d20_classless/eclipse_abilities_paths.lst",
+    "sha256": "3f67f3883b6c75ba41ab60f4619ac522fd536197d3783e68a97c1a082beb50d5",
+    "line": 726,
+    "record_key": "The Path of Light ~ Sanctify"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

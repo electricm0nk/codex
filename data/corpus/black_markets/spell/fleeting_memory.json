@@ -1,0 +1,27 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T06:45:11Z",
+  "data": {
+    "key": "Fleeting Memory",
+    "school": "Enchantment",
+    "level": 2,
+    "description": "You create a gap in the target’s memory, preventing the target from remembering anything that happens from the moment you cast this spell until the moment its complete duration ends. Fleeting memory doesn’t wipe out its target’s memories until the end of its duration, so the target can remember the preceding rounds until the spell’s duration ends. If the spell ends prematurely, either because you dismiss it or because it is dispelled, it disperses without affecting its target’s memory. Whether or not the target’s save is successful, the target forgets that you cast a spell."
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/black_markets/bm_spells.lst",
+    "sha256": "f64b6da4775990e66288b992be600e8483e295e872843661a9ca0e635a5af9df",
+    "line": 14,
+    "record_key": "Fleeting Memory"
+  },
+  "wiring_class": "derived",
+  "wiring_class_signals": [
+    "derived:prose_expr",
+    "derived:range_keyword"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

@@ -1,0 +1,29 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-23T12:44:46Z",
+  "data": {
+    "key": "Let Them Come",
+    "category": "Combat",
+    "name": "Let Them Come",
+    "description": "You have trained to fight onrushing enemy hordes. With a carefully timed strike you ensure that their reckless charge will be their undoing. You treat all one- or two-handed melee weapons as if they had the brace special feature.",
+    "prerequisites": [
+      "PREFACT:1,TEMPLATES,IsDwarf=true",
+      "PRETEXT:Dwarf, Ninth Battalion TPA 25."
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/campaign_setting/faction_guide/pcfg_feats.lst",
+    "sha256": "0665b07b05c3a26e24010e5d3d15bd33e0870ee2e41137356f346ce9a6e88728",
+    "line": 22,
+    "record_key": "Let Them Come"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

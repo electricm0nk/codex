@@ -1,0 +1,76 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:22:50Z",
+  "data": {
+    "key": "Scarecrow",
+    "name": "Scarecrow",
+    "description": "Scarecrow is basically a specialized variant of Unseen Servant; unlike the basic spell, it can be left unattended, and will continue to perform it's particular task - chasing pests out of a field - for a full day. Like an Unseen Servant, it can only \"take 10\" on tasks. Related variants perform other specific tasks - harvesting fruit, hauling water to irrigate plants, tending a boiler or a blacksmith's fire, or cleaning floors. While each such variant is a specific spell, they're so much alike that anyone who leans one variant can be presumed to have also mastered four others.",
+    "raw_tokens": [
+      {
+        "key": "CLASSES",
+        "value": "ALL=1"
+      },
+      {
+        "key": "SCHOOL",
+        "value": "Conjuration"
+      },
+      {
+        "key": "COMPS",
+        "value": "V, S"
+      },
+      {
+        "key": "CASTTIME",
+        "value": "One Standard Action"
+      },
+      {
+        "key": "RANGE",
+        "value": "Close"
+      },
+      {
+        "key": "TARGETAREA",
+        "value": "Special"
+      },
+      {
+        "key": "DURATION",
+        "value": "twenty-four hours."
+      },
+      {
+        "key": "SAVEINFO",
+        "value": "Will Negates"
+      },
+      {
+        "key": "SPELLRES",
+        "value": "Yes (Harmless)"
+      },
+      {
+        "key": "PRETEMPLATE",
+        "value": "1,01 - Allow Hedge Magic Spells for non-feat users"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.132"
+      },
+      {
+        "key": "DESC",
+        "value": "Scarecrow is basically a specialized variant of Unseen Servant; unlike the basic spell, it can be left unattended, and will continue to perform it's particular task - chasing pests out of a field - for a full day. Like an Unseen Servant, it can only \"take 10\" on tasks. Related variants perform other specific tasks - harvesting fruit, hauling water to irrigate plants, tending a boiler or a blacksmith's fire, or cleaning floors. While each such variant is a specific spell, they're so much alike that anyone who leans one variant can be presumed to have also mastered four others."
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/distant_horizons_games/the_practical_enchanter/practical_enchanter_spells.lst",
+    "sha256": "246d323484d4d225c6b33012838872f113a5f2c3df1cf0f4e942293d6bf84778",
+    "line": 648,
+    "record_key": "Scarecrow"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

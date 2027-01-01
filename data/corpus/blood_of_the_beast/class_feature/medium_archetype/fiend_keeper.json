@@ -1,0 +1,120 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-16T00:51:41Z",
+  "data": {
+    "key": "Medium Archetype ~ Fiend Keeper",
+    "name": "Fiend Keeper",
+    "class": "Medium Archetype",
+    "description": "A fiend keeper is a vessel to contain one of the world's evil spirits so that it cannot inflict further harm. As the host performs goodly acts, he slowly cleanses the spirit, continuing this process over many generations, until the entity's vileness is no more. In turn, the spirit tempts the fiend keeper with blasphemous power that a cautious medium can direct toward righteous ends.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Medium Archetype ~ Fiend Keeper"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Archetype"
+      },
+      {
+        "key": "TYPE",
+        "value": "Archetype.MediumArchetype"
+      },
+      {
+        "key": "!PREALIGN",
+        "value": "LE,NE,CE"
+      },
+      {
+        "key": "PRECLASS",
+        "value": "1,Medium=1"
+      },
+      {
+        "key": "PREMULT",
+        "value": "1,[PREABILITY:1,CATEGORY=Archetype,Medium Archetype ~ Fiend Keeper],[!PREFACT:1,ABILITIES,Medium_Archetype_Spirit=True,Medium_Archetype_HauntChanneler=True,Medium_Archetype_LocationChannel=True,Medium_Archetype_ConnectionChannel=True,Medium_Archetype_AskTheSpirits=True]"
+      },
+      {
+        "key": "DESC",
+        "value": "A fiend keeper is a vessel to contain one of the world's evil spirits so that it cannot inflict further harm. As the host performs goodly acts, he slowly cleanses the spirit, continuing this process over many generations, until the entity's vileness is no more. In turn, the spirit tempts the fiend keeper with blasphemous power that a cautious medium can direct toward righteous ends."
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Fiend Keeper ~ Evil Spirit|PRECLASS:1,Medium=1"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Fiend Keeper ~ Dark Communion|PRECLASS:1,Medium=3"
+      },
+      {
+        "key": "COST",
+        "value": "0"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.8"
+      },
+      {
+        "key": "FACT",
+        "value": "Medium_Archetype_Spirit|true"
+      },
+      {
+        "key": "FACT",
+        "value": "Medium_Archetype_HauntChanneler|true"
+      },
+      {
+        "key": "FACT",
+        "value": "Medium_Archetype_LocationChannel|true"
+      },
+      {
+        "key": "FACT",
+        "value": "Medium_Archetype_ConnectionChannel|true"
+      },
+      {
+        "key": "FACT",
+        "value": "Medium_Archetype_AskTheSpirits|true"
+      },
+      {
+        "key": "FACT",
+        "value": "Medium_CF_HauntChanneler|true"
+      },
+      {
+        "key": "FACT",
+        "value": "Medium_CF_LocationChannel|true"
+      },
+      {
+        "key": "FACT",
+        "value": "Medium_CF_ConnectionChannel|true"
+      },
+      {
+        "key": "FACT",
+        "value": "Medium_CF_AskTheSpirits|true"
+      },
+      {
+        "key": "TYPE",
+        "value": "PFSLegal"
+      },
+      {
+        "key": "PRETYPE",
+        "value": "1,PFSLegal"
+      },
+      {
+        "key": "PREFACT",
+        "value": "1,TEMPLATES,IsGrippli=true"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/blood_of_the_beast/botb_abilities_class.lst",
+    "sha256": "d2d24209b4a19a9f3fa7171cd3f015de0fe07c16a9dfeb9ebfa9a54b44707cc6",
+    "line": 641,
+    "record_key": "Medium Archetype ~ Fiend Keeper"
+  },
+  "wiring_class": "computed",
+  "wiring_class_signals": [
+    "computed:pre_guard"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

@@ -1,0 +1,60 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:22:14Z",
+  "data": {
+    "key": "The Path of Earth ~ Longevity",
+    "name": "Path of Earth / Longevity",
+    "description": "Add 2d6x10 years to the duration of each of the Witch's age categories. Adding 6 CP to this ability allows users to modify their apparent age and any physical details of their appearance at will.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "The Path of Earth ~ Longevity"
+      },
+      {
+        "key": "SORTKEY",
+        "value": "Witchcraft_5m"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Paths.WitchcraftOutput.WitchcraftAdvancedAbilities"
+      },
+      {
+        "key": "PREABILITY",
+        "value": "2,CATEGORY=Special Ability,Witchcraft"
+      },
+      {
+        "key": "DESC",
+        "value": "Add 2d6x10 years to the duration of each of the Witch's age categories. Adding 6 CP to this ability allows users to modify their apparent age and any physical details of their appearance at will."
+      },
+      {
+        "key": "COST",
+        "value": "6"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.119"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/distant_horizons_games/eclipse_d20_classless/eclipse_abilities_paths.lst",
+    "sha256": "3f67f3883b6c75ba41ab60f4619ac522fd536197d3783e68a97c1a082beb50d5",
+    "line": 694,
+    "record_key": "The Path of Earth ~ Longevity"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

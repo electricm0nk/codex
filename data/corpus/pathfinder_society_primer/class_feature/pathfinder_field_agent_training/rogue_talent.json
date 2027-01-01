@@ -1,0 +1,60 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T06:47:31Z",
+  "data": {
+    "key": "Pathfinder Field Agent Training ~ Rogue Talent",
+    "name": "Rogue Talent",
+    "class": "Pathfinder Field Agent",
+    "description": "The Pathfinder field agent can select any rogue talent for which she qualifies.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Pathfinder Field Agent Training ~ Rogue Talent"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Pathfinder Field Agent Training.SpecialQuality"
+      },
+      {
+        "key": "VISIBLE",
+        "value": "DISPLAY"
+      },
+      {
+        "key": "DEFINE",
+        "value": "RogueTalentLVL|0"
+      },
+      {
+        "key": "DESC",
+        "value": "The Pathfinder field agent can select any rogue talent for which she qualifies."
+      },
+      {
+        "key": "BONUS",
+        "value": "ABILITYPOOL|Rogue Talent|1"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|RogueTalentLVL|PathfinderFieldAgentLVL"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/pathfinder_society_primer/pfsp_abilities_class.lst",
+    "sha256": "d3370606e8a9daa497193f55bcee0dad143c7dd46881e086a1c9bed99c155251",
+    "line": 28,
+    "record_key": "Pathfinder Field Agent Training ~ Rogue Talent"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:literal_magnitudes_only"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

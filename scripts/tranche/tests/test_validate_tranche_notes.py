@@ -4,7 +4,7 @@ Tests for the tranche release-notes mechanical validator.
 Doctrine (programs/codex/requirements/SD-16-feedback-loop-and-self-update-hardening):
 
   - Each tranche has a release manifest that explicitly binds:
-        tranche_id          (e.g. "tranche-2.5")
+        tranche_id          (e.g. "2.5")
         release_notes_path  (repo-relative path to release-notes.md)
         channel             (alpha | beta | stable)
   - The release-notes.md at that path must contain every required section
@@ -168,14 +168,7 @@ class ManifestValidationTest(unittest.TestCase):
         with tempfile.TemporaryDirectory() as td:
             ws = _Workspace(Path(td))
             manifest = ws.write_manifest()
-            spec_dir = (
-                Path(td)
-                / "programs"
-                / "codex"
-                / "requirements"
-                / "feedback-loop-and-self-update-hardening"
-                / "tranche-2.5"
-            )
+            spec_dir = manifest.parent
             _write_release_notes(spec_dir / "release-notes.md", bad_body)
             proc = _run_validator("--manifest", str(manifest), cwd=Path(td))
             self.assertNotEqual(proc.returncode, 0)
@@ -196,14 +189,7 @@ class ManifestValidationTest(unittest.TestCase):
         with tempfile.TemporaryDirectory() as td:
             ws = _Workspace(Path(td))
             manifest = ws.write_manifest()
-            spec_dir = (
-                Path(td)
-                / "programs"
-                / "codex"
-                / "requirements"
-                / "feedback-loop-and-self-update-hardening"
-                / "tranche-2.5"
-            )
+            spec_dir = manifest.parent
             _write_release_notes(spec_dir / "release-notes.md", bad_body)
             proc = _run_validator("--manifest", str(manifest), cwd=Path(td))
             self.assertNotEqual(proc.returncode, 0)
@@ -236,14 +222,7 @@ class ManifestValidationTest(unittest.TestCase):
 
     def test_manifest_tranche_id_must_match_directory(self) -> None:
         with tempfile.TemporaryDirectory() as td:
-            bad_dir = (
-                Path(td)
-                / "programs"
-                / "codex"
-                / "requirements"
-                / "feedback-loop-and-self-update-hardening"
-                / "tranche-2.5"
-            )
+            bad_dir = _Workspace(Path(td)).write_manifest().parent
             bad_dir.mkdir(parents=True, exist_ok=True)
             bad_manifest = bad_dir / "manifest.yaml"
             bad_manifest.write_text(
@@ -313,14 +292,7 @@ class ManifestValidationTest(unittest.TestCase):
         with tempfile.TemporaryDirectory() as td:
             ws = _Workspace(Path(td))
             manifest = ws.write_manifest()
-            spec_dir = (
-                Path(td)
-                / "programs"
-                / "codex"
-                / "requirements"
-                / "feedback-loop-and-self-update-hardening"
-                / "tranche-2.5"
-            )
+            spec_dir = manifest.parent
             _write_release_notes(spec_dir / "release-notes.md", bad_body)
             proc = _run_validator("--manifest", str(manifest), cwd=Path(td))
             self.assertNotEqual(proc.returncode, 0)

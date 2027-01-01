@@ -1,0 +1,40 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "data": {
+    "key": "Human",
+    "name": "Human",
+    "description": null,
+    "mod_of": {
+      "kind": "race",
+      "key": "Human",
+      "category": null
+    },
+    "raw_tokens": [
+      {
+        "key": "OUTPUTNAME",
+        "value": "Human(DS)"
+      },
+      {
+        "key": "TEMPLATE",
+        "value": "DS Regions"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.24"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/fantasy_flight_games/dragonstar/starfarers_handbook/starfarershb_races.lst",
+    "sha256": "8fee75693e58a6c677744b8baea192cdf1a4983d781594a28a99ad570f5f2172",
+    "line": 5,
+    "record_key": "Human.MOD"
+  },
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

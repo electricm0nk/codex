@@ -1,0 +1,136 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:30:12Z",
+  "data": {
+    "key": "Roper",
+    "name": "Roper",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "STARTFEATS",
+        "value": "1"
+      },
+      {
+        "key": "SIZE",
+        "value": "L"
+      },
+      {
+        "key": "MOVE",
+        "value": "Walk,10"
+      },
+      {
+        "key": "FACE",
+        "value": "10"
+      },
+      {
+        "key": "REACH",
+        "value": "10"
+      },
+      {
+        "key": "BONUS",
+        "value": "COMBAT|AC|14|TYPE=NaturalArmor"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|STR|8"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|DEX,INT,CHA|2"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|CON,WIS|6"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|DarkvisionRange|60|TYPE=Base"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|ColdResistanceBonus|10"
+      },
+      {
+        "key": "BONUS",
+        "value": "WEAPONPROF=Bite|DAMAGE|max(0,(STR/2))"
+      },
+      {
+        "key": "BONUS",
+        "value": "WEAPONPROF=Strand|DAMAGE|-STR"
+      },
+      {
+        "key": "MONCSKILL",
+        "value": "Climb|Hide|Listen|Spot"
+      },
+      {
+        "key": "AUTO",
+        "value": "LANG|Terran|Undercommon"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Internal|AUTOMATIC|Race Traits ~ Roper"
+      },
+      {
+        "key": "LEGS",
+        "value": "1"
+      },
+      {
+        "key": "HANDS",
+        "value": "7"
+      },
+      {
+        "key": "NATURALATTACKS",
+        "value": "Bite,Weapon.Natural.Melee.Finesseable.Slashing,*1,2d6"
+      },
+      {
+        "key": "NATURALATTACKS",
+        "value": "Strand,Weapon.Natural.Ranged.Touch.Drag.Reach,*6,0"
+      },
+      {
+        "key": "SR",
+        "value": "30"
+      },
+      {
+        "key": "MONSTERCLASS",
+        "value": "Magical Beast:10"
+      },
+      {
+        "key": "RACETYPE",
+        "value": "Magical Beast"
+      },
+      {
+        "key": "TYPE",
+        "value": "Magical Beast"
+      },
+      {
+        "key": "HITDICEADVANCEMENT",
+        "value": "15,30"
+      },
+      {
+        "key": "CR",
+        "value": "12"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "MonstersO-R"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/wizards_of_the_coast/rsrd/monsters/rsrd_races.lst",
+    "sha256": "44bf16650025d90f31d7d606f40d4d855757e33b37e42ee5131ff00302fd1699",
+    "line": 352,
+    "record_key": "Roper"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

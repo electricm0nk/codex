@@ -1,0 +1,50 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:57:12Z",
+  "data": {
+    "key": "Halfling Morale",
+    "name": "+2 morale bonus on saving throws against fear",
+    "description": "+2 morale bonus on saving throws against fear",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Halfling Morale"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "HalflingRacialTrait"
+      },
+      {
+        "key": "VISIBLE",
+        "value": "YES"
+      },
+      {
+        "key": "DESC",
+        "value": "+2 morale bonus on saving throws against fear"
+      },
+      {
+        "key": "ASPECT",
+        "value": "SaveBonus|+2 morale bonus on saving throws against fear"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/wizards_of_the_coast/srd/basics/srd_abilities_racial.lst",
+    "sha256": "fa5fcdf1a0b86012798192eca7bdfef22f2218ae0ec97dadf792ba86ea840aa5",
+    "line": 226,
+    "record_key": "Halfling Morale"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

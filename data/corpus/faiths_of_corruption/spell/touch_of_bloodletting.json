@@ -1,0 +1,26 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T02:23:27Z",
+  "data": {
+    "key": "Touch of Bloodletting",
+    "school": "Necromancy",
+    "level": 1,
+    "description": "Causes existing wounds to bleed profusely."
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/faiths_of_corruption/foc_spells.lst",
+    "sha256": "f6f7ddac086589dfaf27611ec3de4f6be2fbf76b184cc5eaeb488cdd06aa92ea",
+    "line": 14,
+    "record_key": "Touch of Bloodletting"
+  },
+  "wiring_class": "derived",
+  "wiring_class_signals": [
+    "derived:prose_expr"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

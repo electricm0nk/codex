@@ -1,0 +1,60 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T06:47:31Z",
+  "data": {
+    "key": "Busker Stunt ~ Suggestion",
+    "name": "Suggestion",
+    "class": "Busker Stunt",
+    "description": "A busker can use this stunt to make a Suggestion (as per the spell) to a creature he has already fascinated. Using this ability does not disrupt the Fascinate effect, but it does require a standard action to activate (in addition to the free action to continue the Fascinate effect). The busker can use this ability more than once against an individual creature during an individual performance. Making a Suggestion does not count against the daily use of Busker Stunts. A Will saving throw (DC %1) negates the effect. This ability affects only a single creature. Suggestion is an enchantment (compulsion), mind affecting, language-dependent ability and relies on audible components.|SuggestionDC",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Busker Stunt ~ Suggestion"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "BardClassFeatures.SpecialAttack.SpellLike.BardicPerformance.Bardic Performance"
+      },
+      {
+        "key": "DEFINE",
+        "value": "SuggestionDC|0"
+      },
+      {
+        "key": "DESC",
+        "value": "A busker can use this stunt to make a Suggestion (as per the spell) to a creature he has already fascinated. Using this ability does not disrupt the Fascinate effect, but it does require a standard action to activate (in addition to the free action to continue the Fascinate effect). The busker can use this ability more than once against an individual creature during an individual performance. Making a Suggestion does not count against the daily use of Busker Stunts. A Will saving throw (DC %1) negates the effect. This ability affects only a single creature. Suggestion is an enchantment (compulsion), mind affecting, language-dependent ability and relies on audible components.|SuggestionDC"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|SuggestionDC|10+(BardicPerformanceLVL/2)+CHA"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.27"
+      },
+      {
+        "key": "ASPECT",
+        "value": "ChildAbility|Busker Stunts"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/heroes_of_the_street/hots_abilities_class.lst",
+    "sha256": "80a96127ce8866c27d5a11e67f0bfb3644ba3ede42ca96853f59339f7a0bae3c",
+    "line": 20,
+    "record_key": "Busker Stunt ~ Suggestion"
+  },
+  "wiring_class": "derived",
+  "wiring_class_signals": [
+    "derived:bonus"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

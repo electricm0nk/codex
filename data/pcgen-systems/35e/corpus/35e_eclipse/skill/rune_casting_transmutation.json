@@ -1,0 +1,56 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:22:14Z",
+  "data": {
+    "key": "Rune Casting (Transmutation)",
+    "name": "Rune Casting (Transmutation)",
+    "raw_tokens": [
+      {
+        "key": "SORTKEY",
+        "value": "z_r"
+      },
+      {
+        "key": "USEUNTRAINED",
+        "value": "NO"
+      },
+      {
+        "key": "ACHECK",
+        "value": "YES"
+      },
+      {
+        "key": "TYPE",
+        "value": "AdeptChoice.RuneCasting.NormalSkill"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.97"
+      },
+      {
+        "key": "ABILITY",
+        "value": "FEAT|VIRTUAL|Rune Casting Activated|PRESKILL:1,TYPE.RuneCasting=1"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|VIRTUAL|Rune Casting (Transmutation)|PRESKILL:1,Rune Casting (Transmutation)=1,Rune Mastery (Transmutation)=1"
+      }
+    ],
+    "description": null
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/distant_horizons_games/eclipse_d20_classless/eclipse_skills.lst",
+    "sha256": "ed4096f6b34752f9dda099425ebbe2bc09d51fbe948150dcee9b6ba97c6a2483",
+    "line": 46,
+    "record_key": "Rune Casting (Transmutation)"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:simple_filename_kind_ingest"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

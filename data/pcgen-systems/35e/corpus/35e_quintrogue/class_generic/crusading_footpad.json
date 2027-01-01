@@ -1,0 +1,269 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:24:45Z",
+  "data": {
+    "key": "Crusading Footpad",
+    "name": "Crusading Footpad",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "HD",
+        "value": "6"
+      },
+      {
+        "key": "TYPE",
+        "value": "PC.Prestige"
+      },
+      {
+        "key": "MAXLEVEL",
+        "value": "10"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.24-26"
+      },
+      {
+        "key": "BONUS",
+        "value": "COMBAT|BASEAB|classlevel(\"APPLIEDAS=NONEPIC\")*3/4|TYPE=Base.REPLACE|PREVAREQ:UseFractionalBAB,0"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|BASE.Fortitude,BASE.Will|classlevel(\"APPLIEDAS=NONEPIC\")/3"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|BASE.Reflex|classlevel(\"APPLIEDAS=NONEPIC\")/2+2"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|ClassBABModerate|classlevel(\"APPLIEDAS=NONEPIC\")|PREVAREQ:UseFractionalBAB,1"
+      },
+      {
+        "key": "FACT",
+        "value": "Abb|CrF"
+      }
+    ],
+    "mods": [
+      {
+        "path": "35e/mongoose_publishing/collectors_series/quintessential_rogue/quintessentialrogue_35e/quintrogueclasses_35e.lst",
+        "line": 11,
+        "raw_tokens": [
+          {
+            "key": "CSKILL",
+            "value": ".CLEAR.Innuendo"
+          },
+          {
+            "key": "CSKILL",
+            "value": ".CLEAR.Intuit Direction"
+          },
+          {
+            "key": "CSKILL",
+            "value": ".CLEAR.Perform"
+          },
+          {
+            "key": "CSKILL",
+            "value": ".CLEAR.Pick Pocket"
+          },
+          {
+            "key": "CSKILL",
+            "value": ".CLEAR.Read Lips"
+          },
+          {
+            "key": "CSKILL",
+            "value": "Survival|Sleight of Hand"
+          }
+        ],
+        "class_lines": []
+      }
+    ],
+    "effective_tokens": [
+      {
+        "key": "HD",
+        "value": "6"
+      },
+      {
+        "key": "TYPE",
+        "value": "PC.Prestige"
+      },
+      {
+        "key": "MAXLEVEL",
+        "value": "10"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.24-26"
+      },
+      {
+        "key": "BONUS",
+        "value": "COMBAT|BASEAB|classlevel(\"APPLIEDAS=NONEPIC\")*3/4|TYPE=Base.REPLACE|PREVAREQ:UseFractionalBAB,0"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|BASE.Fortitude,BASE.Will|classlevel(\"APPLIEDAS=NONEPIC\")/3"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|BASE.Reflex|classlevel(\"APPLIEDAS=NONEPIC\")/2+2"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|ClassBABModerate|classlevel(\"APPLIEDAS=NONEPIC\")|PREVAREQ:UseFractionalBAB,1"
+      },
+      {
+        "key": "FACT",
+        "value": "Abb|CrF"
+      },
+      {
+        "key": "CSKILL",
+        "value": "Survival|Sleight of Hand"
+      }
+    ],
+    "class_lines": [
+      {
+        "line": 42,
+        "head": "CLASS:Crusading Footpad",
+        "raw_tokens": [
+          {
+            "key": "PREABILITY",
+            "value": "2,CATEGORY=FEAT,Dodge,Iron Will"
+          },
+          {
+            "key": "PREALIGN",
+            "value": "LG,NG,CG"
+          },
+          {
+            "key": "PRESKILL",
+            "value": "1,Knowledge (Religion)=4"
+          },
+          {
+            "key": "PRESPELLTYPE",
+            "value": "1,Divine=0"
+          },
+          {
+            "key": "PRETOTALAB",
+            "value": "4"
+          }
+        ]
+      },
+      {
+        "line": 44,
+        "head": "CLASS:Crusading Footpad",
+        "raw_tokens": [
+          {
+            "key": "STARTSKILLPTS",
+            "value": "8"
+          },
+          {
+            "key": "CSKILL",
+            "value": "Appraise|Balance|Bluff|Climb|TYPE=Craft|Decipher Script|Diplomacy|Disable Device|Disguise|Escape Artist|Forgery|Gather Information|Hide|Innuendo|Intimidate|Intuit Direction|Jump|Knowledge (religion)|Listen|Move Silently|Open Lock|Perform|Pick Pocket|TYPE=Profession|Read Lips|Search|Sense Motive|Spot|Swim|Tumble|Use Magic Device|Use Rope"
+          }
+        ]
+      },
+      {
+        "line": 45,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Divine Companion ~ Crusading Footpad"
+          },
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Divine Luck ~ Crusading Footpad"
+          }
+        ]
+      },
+      {
+        "line": 47,
+        "head": "2",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "VAR|SmiteUndead|CL/2"
+          },
+          {
+            "key": "BONUS",
+            "value": "VAR|SmiteUndeadDie|6"
+          },
+          {
+            "key": "DEFINE",
+            "value": "SmiteUndeadDie|0"
+          },
+          {
+            "key": "DEFINE",
+            "value": "SmiteUndead|0"
+          },
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Smite Undead ~ Crusading Footpad"
+          }
+        ]
+      },
+      {
+        "line": 48,
+        "head": "3",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Detect Undead ~ Crusading Footpad"
+          },
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Detect Evil ~ Crusading Footpad"
+          }
+        ]
+      },
+      {
+        "line": 49,
+        "head": "5",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Mask Alignment ~ Crusading Footpad"
+          }
+        ]
+      },
+      {
+        "line": 50,
+        "head": "7",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Divine Shield ~ Crusading Footpad"
+          }
+        ]
+      },
+      {
+        "line": 51,
+        "head": "9",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "SKILL|Disable Device,Search|2|TYPE=Divine"
+          },
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Sense Guards and Wards ~ Crusading Footpad"
+          }
+        ]
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/mongoose_publishing/collectors_series/quintessential_rogue/quintrogueclasses.lst",
+    "sha256": "759f6060307e3ecd554d6dcfbff52e8c9f46d8d5f8473c826afb3211fc36bbcb",
+    "line": 40,
+    "record_key": "Crusading Footpad"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

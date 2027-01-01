@@ -1,0 +1,48 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-24T06:47:31Z",
+  "data": {
+    "key": "Core Domain ~ Hubris Subdomain (Nobility)",
+    "name": "Hubris Subdomain (Nobility)",
+    "class": "Cleric",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Core Domain ~ Hubris Subdomain (Nobility)"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Internal"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Domain Power ~ Inspiring Word|!PREABILITY:1,CATEGORY=Internal,DisableDomainLVL1 (Nobility)|PREVARGTEQ:DomainNobilityAbilityTriggerLVL,1"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Domain Power ~ Divine Demand Nobility|PREVARGTEQ:DomainNobilityAbilityTriggerLVL,6"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Internal|AUTOMATIC|Domain Base ~ Nobility"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/divine_anthology/support/da_abilities_class_ui.lst",
+    "sha256": "60d2add9e7c3db50da62b2f70ac028cc4c35762ba23c8ca3d667f30081d25edf",
+    "line": 10,
+    "record_key": "Core Domain ~ Hubris Subdomain (Nobility)"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

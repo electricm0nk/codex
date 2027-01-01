@@ -68,9 +68,10 @@ mod multiclass_bab_save_stacking_generalization_tests {
     /// like an unrecognized single class does.
     ///
     /// Fighter 3 (Full BAB): 3. Rogue 3 (3/4 BAB): floor(3*3/4) = 2. Summed: 5.
-    /// Fortitude: Fighter3 good (3/2+2=3.5) + Rogue3 poor (3/3=1.0) = 4.5 -> 4.
-    /// Reflex: Fighter3 poor (3/3=1.0) + Rogue3 good (3/2+2=3.5) = 4.5 -> 4.
-    /// Will: Fighter3 poor (3/3=1.0) + Rogue3 poor (3/3=1.0) = 2.0 -> 2.
+    /// Each class's save rounds down, then the classes add (STC-47 ruling Q-5b, decisions §7.6):
+    /// Fortitude: Fighter3 good (3/2+2 -> 3) + Rogue3 poor (3/3 = 1) = 4.
+    /// Reflex: Fighter3 poor (3/3 = 1) + Rogue3 good (3/2+2 -> 3) = 4.
+    /// Will: Fighter3 poor (3/3 = 1) + Rogue3 poor (3/3 = 1) = 2.
     #[test]
     fn fighter3_rogue3_base_attack_bonus_and_saves_are_genuinely_computed() {
         let input = multiclass(FIGHTER_CLASS_ID, 3, ROGUE_CLASS_ID, 3);
@@ -90,8 +91,8 @@ mod multiclass_bab_save_stacking_generalization_tests {
         assert_eq!(
             computation.base_saves,
             BaseSaves { fortitude: 4, reflex: 4, will: 2 },
-            "Fighter 3 / Rogue 3 base saves must use PF1's sum-fractions-then-round-down-once \
-             multiclass rule: {computation:?}"
+            "Fighter 3 / Rogue 3 base saves round each class down, then add (ruling Q-5b): \
+             {computation:?}"
         );
     }
 
@@ -102,9 +103,10 @@ mod multiclass_bab_save_stacking_generalization_tests {
     /// Fighter special case.
     ///
     /// Wizard 4 (1/2 BAB): 4/2 = 2. Rogue 2 (3/4 BAB): floor(2*3/4) = 1. Summed: 3.
-    /// Fortitude: Wizard4 poor (4/3=1.333) + Rogue2 poor (2/3=0.667) = 2.0 -> 2.
-    /// Reflex: Wizard4 poor (4/3=1.333) + Rogue2 good (2/2+2=3.0) = 4.333 -> 4.
-    /// Will: Wizard4 good (4/2+2=4.0) + Rogue2 poor (2/3=0.667) = 4.667 -> 4.
+    /// Each class's save rounds down, then the classes add (STC-47 ruling Q-5b, decisions §7.6):
+    /// Fortitude: Wizard4 poor (4/3 -> 1) + Rogue2 poor (2/3 -> 0) = 1.
+    /// Reflex: Wizard4 poor (4/3 -> 1) + Rogue2 good (2/2+2 = 3) = 4.
+    /// Will: Wizard4 good (4/2+2 = 4) + Rogue2 poor (2/3 -> 0) = 4.
     #[test]
     fn wizard4_rogue2_base_attack_bonus_and_saves_are_genuinely_computed() {
         let input = multiclass(WIZARD_CLASS_ID, 4, ROGUE_CLASS_ID, 2);
@@ -120,7 +122,7 @@ mod multiclass_bab_save_stacking_generalization_tests {
         assert_eq!(computation.base_attack_bonus, 3, "{computation:?}");
         assert_eq!(
             computation.base_saves,
-            BaseSaves { fortitude: 2, reflex: 4, will: 4 },
+            BaseSaves { fortitude: 1, reflex: 4, will: 4 },
             "{computation:?}"
         );
     }
@@ -314,8 +316,8 @@ mod apg_class_chassis_dispatch_tests {
 
         assert_eq!(
             receipt.status,
-            HeadlessReceiptStatus::Blocked,
-            "Cavalier must stay Blocked on its other-features-deferred posture alone: {:?}",
+            HeadlessReceiptStatus::Computed,
+            "a Cavalier with a blank Order slot computes: {:?}",
             receipt.computation.diagnostics
         );
         assert!(
@@ -333,7 +335,7 @@ mod apg_class_chassis_dispatch_tests {
                 .diagnostics
                 .iter()
                 .any(|d| d.id == "class_feature.apg.cavalier.other_features_deferred.unsupported"
-                    && d.claim_blocking),
+                    && !d.claim_blocking),
             "expected the new narrower other_features_deferred diagnostic: {:?}",
             receipt.computation.diagnostics
         );
@@ -368,8 +370,8 @@ mod apg_class_chassis_dispatch_tests {
 
         assert_eq!(
             receipt.status,
-            HeadlessReceiptStatus::Blocked,
-            "Alchemist must stay Blocked on its deferred other-features posture alone: {:?}",
+            HeadlessReceiptStatus::Computed,
+            "an Alchemist with a blank Discovery slot and an empty formula book computes: {:?}",
             receipt.computation.diagnostics
         );
         assert!(
@@ -387,7 +389,7 @@ mod apg_class_chassis_dispatch_tests {
                 .diagnostics
                 .iter()
                 .any(|d| d.id == "class_feature.apg.alchemist.other_features_deferred.unsupported"
-                    && d.claim_blocking),
+                    && !d.claim_blocking),
             "expected the new narrower other_features_deferred diagnostic: {:?}",
             receipt.computation.diagnostics
         );
@@ -795,7 +797,8 @@ mod apg_class_chassis_dispatch_tests {
                 computed.push(class_id);
             }
         }
-        assert_eq!(computed, Vec::<&str>::new(), "the classes that compute alone at 4 on this fixture");
+        // The Alchemist and the Cavalier compute with a blank Discovery / Order slot.
+        assert_eq!(computed, ["class:alchemist", "class:cavalier"], "the classes that compute alone at 4 on this fixture");
     }
 
     /// A level beyond an APG class's real `MAXLEVEL:20` ceiling stays
@@ -1039,8 +1042,8 @@ mod acg_class_chassis_dispatch_tests {
 
         assert_eq!(
             receipt.status,
-            HeadlessReceiptStatus::Blocked,
-            "Bloodrager must stay Blocked on its deferred spellcasting posture alone: {:?}",
+            HeadlessReceiptStatus::Computed,
+            "a Bloodrager with a blank Bloodline slot computes: {:?}",
             receipt.computation.diagnostics
         );
         assert!(
@@ -1062,7 +1065,7 @@ mod acg_class_chassis_dispatch_tests {
                 .iter()
                 .any(|d| d.id
                     == "class_feature.acg.bloodrager.other_features_deferred.unsupported"
-                    && d.claim_blocking),
+                    && !d.claim_blocking),
             "expected the narrower other_features_deferred diagnostic: {:?}",
             receipt.computation.diagnostics
         );
@@ -1256,14 +1259,12 @@ mod acg_class_chassis_dispatch_tests {
             receipt.computation.diagnostics
         );
         assert!(
-            receipt
+            !receipt
                 .computation
                 .diagnostics
                 .iter()
-                .any(|d| d.id == "class_spell.acg.arcanist.prepared_spellbook.unsupported"
-                    && d.claim_blocking),
-            "a bare Arcanist with no recorded spells is a genuinely valid but incomplete \
-             posture, mirroring Wizard's own pre-bootstrap-fix shape: {:?}",
+                .any(|d| d.id == "class_spell.acg.arcanist.prepared_spellbook.unsupported"),
+            "a bare Arcanist with no recorded spells has blank spell lines, not a refusal: {:?}",
             receipt.computation.diagnostics
         );
 
@@ -1339,14 +1340,12 @@ mod acg_class_chassis_dispatch_tests {
             receipt.computation.diagnostics
         );
         assert!(
-            receipt
+            !receipt
                 .computation
                 .diagnostics
                 .iter()
-                .any(|d| d.id == "class_spell.acg.warpriest.prepared_spellbook.unsupported"
-                    && d.claim_blocking),
-            "a bare Warpriest with no recorded spells is a genuinely valid but incomplete \
-             posture: {:?}",
+                .any(|d| d.id == "class_spell.acg.warpriest.prepared_spellbook.unsupported"),
+            "a bare Warpriest with no recorded spells has blank spell lines, not a refusal: {:?}",
             receipt.computation.diagnostics
         );
 
@@ -2224,7 +2223,8 @@ mod acg_class_chassis_dispatch_tests {
                 computed.push(class_id);
             }
         }
-        assert_eq!(computed, vec!["class:brawler", "class:hunter", "class:skald", "class:slayer", "class:swashbuckler"], "the classes that compute alone at 4 on this fixture");
+        assert_eq!(computed, // The Bloodrager computes with a blank Bloodline slot.
+        vec!["class:bloodrager", "class:brawler", "class:hunter", "class:skald", "class:slayer", "class:swashbuckler"], "the classes that compute alone at 4 on this fixture");
     }
 
     /// A level beyond an ACG class's real `MAXLEVEL:20` ceiling stays
@@ -2405,13 +2405,10 @@ mod apg_canonical_choice_path_a_tests {
     #[ignore = "slow"]
     fn without_the_canonical_choice_every_original_blocker_still_fires() {
         for (class_id, want) in [
-            (
-                CAVALIER_CLASS_ID,
-                vec![
-                    "class_feature.apg.cavalier.order_powers.unsupported",
-                    "class_feature.apg.cavalier.other_features_deferred.unsupported",
-                ],
-            ),
+            // E7.3 (`1b1b72b812`): a blank Order slot is a sheet with no Order printed, not a
+            // refusal, so a Cavalier without its canonical choice has no claim-blocking row
+            // (`apg_class_chassis_dispatch_tests` pins the same: it computes).
+            (CAVALIER_CLASS_ID, vec![]),
             (
                 INQUISITOR_CLASS_ID,
                 vec![

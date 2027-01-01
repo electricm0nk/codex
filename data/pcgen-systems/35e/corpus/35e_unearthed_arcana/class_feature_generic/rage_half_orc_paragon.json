@@ -1,0 +1,52 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:30:33Z",
+  "data": {
+    "key": "Rage ~ Half-Orc Paragon",
+    "name": "Rage (Ex)",
+    "description": "At 2nd level, a half-orc paragon comes to understand and draw upon the natural ferocity that courses through his blood. He gains the ability to fly into a screaming blood frenzy once per day (or one additional time per day, if he already has a rage ability). The effect of this ability is identical with the effect of a barbarian's rage (see page 25 of the Player's Handbook). If a half-orc paragon has improved rage abilities (such as the barbarian class features greater rage, indomitable will, tireless rage, or mighty rage), those improvements apply to the rage ability granted by the half-orc paragon class as well.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Rage ~ Half-Orc Paragon"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "SpecialQuality.Extraordinary"
+      },
+      {
+        "key": "DESC",
+        "value": "At 2nd level, a half-orc paragon comes to understand and draw upon the natural ferocity that courses through his blood. He gains the ability to fly into a screaming blood frenzy once per day (or one additional time per day, if he already has a rage ability). The effect of this ability is identical with the effect of a barbarian's rage (see page 25 of the Player's Handbook). If a half-orc paragon has improved rage abilities (such as the barbarian class features greater rage, indomitable will, tireless rage, or mighty rage), those improvements apply to the rage ability granted by the half-orc paragon class as well."
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|RageTimes|1"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.42"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/wizards_of_the_coast/unearthed_arcana/ua_abilities_class.lst",
+    "sha256": "879da9ab9dad462548fe120ed788dd1e5e70ddcc61cbfeaffc36cfa0bc9aa7db",
+    "line": 330,
+    "record_key": "Rage ~ Half-Orc Paragon"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

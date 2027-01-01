@@ -1,0 +1,186 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:40:57Z",
+  "data": {
+    "key": "Master Chef",
+    "name": "Master Chef",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "HD",
+        "value": "6"
+      },
+      {
+        "key": "TYPE",
+        "value": "PC.Prestige"
+      },
+      {
+        "key": "MAXLEVEL",
+        "value": "10"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.132"
+      },
+      {
+        "key": "BONUS",
+        "value": "COMBAT|BASEAB|max(0,classlevel(\"APPLIEDAS=NONEPIC\")-1)|TYPE=Base.REPLACE"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|BASE.Fortitude,BASE.Reflex|(classlevel(\"APPLIEDAS=NONEPIC\")+1)/2-1"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|BASE.Will|max(classlevel(\"APPLIEDAS=NONEPIC\")-3,0)+1"
+      }
+    ],
+    "class_lines": [
+      {
+        "line": 29,
+        "head": "CLASS:Master Chef",
+        "raw_tokens": [
+          {
+            "key": "PRESKILL",
+            "value": "1,Craft (Cooking)=4"
+          },
+          {
+            "key": "PRESKILL",
+            "value": "2,Knowledge (Agriculture)=2,Knowledge (Spices and Herbs)=2"
+          },
+          {
+            "key": "PRETEXT",
+            "value": "To become a master chef, the character must have trained under a chef or cook for 10 years."
+          },
+          {
+            "key": "PRETOTALAB",
+            "value": "1"
+          }
+        ]
+      },
+      {
+        "line": 31,
+        "head": "CLASS:Master Chef",
+        "raw_tokens": [
+          {
+            "key": "STARTSKILLPTS",
+            "value": "2"
+          },
+          {
+            "key": "CSKILL",
+            "value": "Craft (Alchemy)|Craft (Cooking)|Knowledge (Agriculture)|Knowledge (Food Preparation)|Knowledge (Seas and Oceans)|Knowledge (Spices and Herbs)|Knowledge (any specific foods)|TYPE=Perform|Profession (Chef)"
+          }
+        ]
+      },
+      {
+        "line": 33,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "FEAT|AUTOMATIC|Simple Weapon Proficiency"
+          }
+        ]
+      },
+      {
+        "line": 34,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "AUTO",
+            "value": "ARMORPROF|Leather|Padded"
+          }
+        ]
+      },
+      {
+        "line": 36,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "SKILL|Craft (Cooking)|min((CL+1)/2,5)"
+          },
+          {
+            "key": "BONUS",
+            "value": "VAR|SauceMaker|(floor(CL/4)+1)*22"
+          },
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Identify Food|Sauce Maker"
+          }
+        ]
+      },
+      {
+        "line": 37,
+        "head": "2",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "VAR|PoliticalMeal|CL/2"
+          },
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Political Meal"
+          }
+        ]
+      },
+      {
+        "line": 38,
+        "head": "3",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "FEAT|AUTOMATIC|Alertness"
+          }
+        ]
+      },
+      {
+        "line": 39,
+        "head": "5",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Handle Innards"
+          }
+        ]
+      },
+      {
+        "line": 40,
+        "head": "9",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Master Chef Cure"
+          }
+        ]
+      },
+      {
+        "line": 41,
+        "head": "10",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Master Chef Purify Food and Drink"
+          }
+        ]
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/nitehawk_interactive/adventurers_handbook/ahb_classes_prestige.lst",
+    "sha256": "5cebf78b5b1d456e9bda45fbc60e1dbf192c1c942d394244fa94497486f5cf6f",
+    "line": 27,
+    "record_key": "Master Chef"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

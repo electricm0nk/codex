@@ -1,0 +1,40 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T18:13:41Z",
+  "data": {
+    "key": "Survival",
+    "name": "Survival",
+    "raw_tokens": [
+      {
+        "key": "KEYSTAT",
+        "value": "WIS"
+      },
+      {
+        "key": "TYPE",
+        "value": "Wisdom.Class.Default.Base"
+      },
+      {
+        "key": "DESC",
+        "value": "Track, Forage, Hunt, Start Fire, Fletch, Skin, Set Snares, Fish, Identify Edible Foods & Herbs, Locate Potable Water, Detect Poison, etc."
+      }
+    ],
+    "description": "Track, Forage, Hunt, Start Fire, Fletch, Skin, Set Snares, Fish, Identify Edible Foods & Herbs, Locate Potable Water, Detect Poison, etc."
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "sagaborn_rpg/lone_wanderer_entertainment/campaign/srs_skills.lst",
+    "sha256": "d4fd1f39ef266bff3ed72f0a21d4a15b25d921de1733f721967b3481136be709",
+    "line": 11,
+    "record_key": "Survival"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:simple_filename_kind_ingest"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

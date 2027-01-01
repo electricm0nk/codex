@@ -8,6 +8,7 @@
 //! |---|---|---|
 //! | starting credits | Table 11-5 at the character's level, or the credits the build states | [`money::starting_wealth`] (SRD <https://www.aonsrd.com/Rules.aspx?ID=230>) |
 //! | credits spent | each carried item's price × quantity | the item's `StatBlock "Price"` row (oracle `COST:`) |
+//! | credits spent | an item no record prices, and a stack's pieces past its one selection: the credits the save states for it | the save's `market.priced_item` row (an import writes the file's `COST`) |
 //! | credits remaining | starting credits − credits spent | system arithmetic |
 //! | bulk | each item's numeric bulk × quantity; light items ÷ 10, rounded down; negligible items 0 | the item's `StatBlock "Quality"` `Bulk: <n\|L\|->` row (oracle `QUALITY:Bulk`); [`encumbrance::bulk_terms`] (SRD Item Bulk) |
 //! | credits spent, bulk | each applied `equipment_modifier` (upgrade, fusion, special material): its price, and its bulk when it states one | the modifier's `StatBlock "Price"` row (oracle `COST:`) and `Bulk:` row (oracle `SPROP:Bulk=`); SD-37 `decisions.md §20` |
@@ -43,6 +44,10 @@ pub struct SfLoadout {
     /// Credits beyond what the items' prices explain: the Market's price modes (a sale that returned
     /// half, an item added without charge). 0 for a character that never used them.
     pub credits_adjustment: i64,
+    /// `(label, credits)` spent on what no record prices: an item the package holds no record of
+    /// (an imported own item) and a stack's pieces past its one selection (the save's
+    /// [`PRICED_ITEM_CHOICE`] rows). Each adds its credits to credits spent and no bulk.
+    pub priced: Vec<(String, i64)>,
 }
 
 /// The credits and bulk totals of one Starfinder character.
@@ -64,6 +69,14 @@ pub const REFUSED_ITEM_PRICE: &str = "sf_loadout.item_price";
 pub const REFUSED_ITEM_BULK: &str = "sf_loadout.item_bulk";
 pub const REFUSED_NO_WEALTH_ROW: &str = "sf_loadout.no_wealth_row";
 pub const REFUSED_OVER_BUDGET: &str = "sf_loadout.over_budget";
+pub const REFUSED_PRICED_ITEM: &str = "sf_adapter.priced_item";
+/// The `selected_choices` set holding one [`SfLoadout::priced`] term, as `<credits>;<label>`.
+pub const PRICED_ITEM_CHOICE: &str = "market.priced_item";
+/// Between a [`PRICED_ITEM_CHOICE`] row's credits and label. Not `|`: a saved choice is written on a
+/// `rule_choice=<set>|<selection>` line, which a `|` in the selection would break.
+pub const PRICED_ITEM_SEPARATOR: char = ';';
+/// The source a [`SfLoadout::priced`] term prints.
+pub const PRICED_SOURCE: &str = "the item's own price (no record prices it)";
 
 /// The tags that make an equipment record an augmentation (the oracle's `TYPE:` heads).
 pub const AUGMENTATION_KINDS: [&str; 5] = ["Cybernetic", "Bio-Tech", "Magitech", "Necrograft", "Personal Upgrade"];
@@ -200,6 +213,7 @@ pub fn compute(package: &SheetRulePackage, build: &SfBuild, loadout: &SfLoadout)
             source: SRD_BULK.into(),
         });
     }
+    spent.extend(loadout.priced.iter().map(|(label, credits)| SfTerm { label: label.clone(), value: *credits, source: PRICED_SOURCE.into() }));
     let credits_spent = total(spent);
     let available = starting.value + loadout.credits_adjustment;
     if available - credits_spent.total < 0 {
@@ -263,11 +277,16 @@ pub fn build_from_input(
     let mut key_ability_choice = None;
     let mut choices: std::collections::BTreeMap<String, Vec<String>> = Default::default();
     let mut credits_adjustment = 0_i64;
+    let mut priced = Vec::new();
     for choice in &chosen.selected_choices {
         if choice.choice_set_id == MARKET_CREDITS_CHOICE {
             credits_adjustment += choice.selection_id.parse::<i64>().map_err(|_| {
                 refuse(REFUSED_MARKET_CREDITS, format!("{MARKET_CREDITS_CHOICE}: {:?} is not a number", choice.selection_id))
             })?;
+        } else if choice.choice_set_id == PRICED_ITEM_CHOICE {
+            priced.push(parse_priced(&choice.selection_id).ok_or_else(|| {
+                refuse(REFUSED_PRICED_ITEM, format!("{PRICED_ITEM_CHOICE}: {:?} is not <credits>;<label>", choice.selection_id))
+            })?);
         } else if classes.iter().any(|(class, _)| *class == choice.choice_set_id) {
             let ability = parse_ability(&choice.selection_id).ok_or_else(|| {
                 refuse(
@@ -350,7 +369,13 @@ pub fn build_from_input(
             .collect(),
         choices,
     };
-    Ok((build, SfLoadout { starting_credits: None, carried, applied, credits_adjustment }))
+    Ok((build, SfLoadout { starting_credits: None, carried, applied, credits_adjustment, priced }))
+}
+
+/// A [`PRICED_ITEM_CHOICE`] row's `<credits>;<label>` -> `(label, credits)`.
+pub fn parse_priced(selection: &str) -> Option<(String, i64)> {
+    let (credits, label) = selection.split_once(PRICED_ITEM_SEPARATOR)?;
+    Some((label.to_owned(), credits.trim().parse().ok()?))
 }
 
 /// Test support: the four seeds' loadouts (`seed-builds.md` §1–§4 "Armour and weapons" and
@@ -365,6 +390,7 @@ pub(crate) mod seed_loadouts {
             carried: items.iter().map(|(id, q)| (format!("core:equipment:{id}"), *q)).collect(),
             applied: Vec::new(),
             credits_adjustment: 0,
+            priced: Vec::new(),
         };
         vec![
             ("SF-Soldier-3", l(&[("laser_rifle_azimuth", 1), ("baton_tactical", 1), ("battery", 2), ("serum_of_healing_mk_1", 2)])),
@@ -445,9 +471,9 @@ mod sf_seed {
     #[test]
     fn sf_seed_ten_light_items_add_one_bulk() {
         let soldier = seed_build("SF-Soldier-3");
-        let base = compute(package(), &soldier, &SfLoadout { starting_credits: Some(100_000), carried: vec![], applied: vec![], credits_adjustment: 0 }).unwrap().bulk.total;
+        let base = compute(package(), &soldier, &SfLoadout { starting_credits: Some(100_000), carried: vec![], applied: vec![], credits_adjustment: 0, priced: vec![] }).unwrap().bulk.total;
         for (n, extra) in [(9, 0), (10, 1), (19, 1), (20, 2)] {
-            let loadout = SfLoadout { starting_credits: Some(100_000), carried: vec![("core:equipment:serum_of_healing_mk_1".into(), n)], applied: vec![], credits_adjustment: 0 };
+            let loadout = SfLoadout { starting_credits: Some(100_000), carried: vec![("core:equipment:serum_of_healing_mk_1".into(), n)], applied: vec![], credits_adjustment: 0, priced: vec![] };
             assert_eq!(compute(package(), &soldier, &loadout).unwrap().bulk.total, base + extra, "{n} light items");
         }
     }
@@ -458,7 +484,7 @@ mod sf_seed {
     fn sf_seed_bulk_over_the_limits_gives_the_condition() {
         let envoy = seed_build("SF-Envoy-3");
         let with = |n: u32| {
-            let loadout = SfLoadout { starting_credits: Some(100_000), carried: vec![("core:equipment:medkit_basic".into(), n)], applied: vec![], credits_adjustment: 0 };
+            let loadout = SfLoadout { starting_credits: Some(100_000), carried: vec![("core:equipment:medkit_basic".into(), n)], applied: vec![], credits_adjustment: 0, priced: vec![] };
             compute(package(), &envoy, &loadout).unwrap()
         };
         assert_eq!(with(3).condition, BulkCondition::Unencumbered);
@@ -520,14 +546,33 @@ mod sf_seed {
         assert_eq!(compute(package(), &soldier, &not_modifier).unwrap_err().id, REFUSED_NOT_EQUIPMENT);
     }
 
+    /// An item no record prices (an imported own item: a configured Computer) and a stack's pieces
+    /// past its one selection: each saved price ([`SfLoadout::priced`]) is a credits spent term by
+    /// its label, and adds no bulk.
+    #[test]
+    fn sf_a_saved_price_with_no_record_adds_to_credits_spent() {
+        let soldier = seed_build("SF-Soldier-3");
+        let (_, mut base) = loadouts().into_iter().find(|(s, _)| *s == "SF-Soldier-3").unwrap();
+        base.starting_credits = Some(100_000);
+        let before = compute(package(), &soldier, &base).unwrap();
+        let mut with = base.clone();
+        with.priced = vec![("Computer (Tier 2)".into(), 2_000), ("Battery × 3 more".into(), 180)];
+        let after = compute(package(), &soldier, &with).unwrap_or_else(|r| panic!("a priced item computes: {r:?}"));
+        assert_eq!(after.credits_spent.total, before.credits_spent.total + 2_180, "{:?}", after.credits_spent);
+        assert_eq!(after.credits_remaining.total, before.credits_remaining.total - 2_180);
+        assert_eq!(after.bulk.total, before.bulk.total);
+        let term = after.credits_spent.terms.iter().find(|t| t.label == "Computer (Tier 2)").expect("the priced item's term prints by its label");
+        assert_eq!((term.value, term.source.as_str()), (2_000, PRICED_SOURCE), "{term:?}");
+    }
+
     #[test]
     fn sf_seed_unresolvable_items_and_budgets_are_refused_by_name() {
         let soldier = seed_build("SF-Soldier-3");
-        let one = |id: &str| SfLoadout { starting_credits: None, carried: vec![(id.to_string(), 1)], applied: vec![], credits_adjustment: 0 };
+        let one = |id: &str| SfLoadout { starting_credits: None, carried: vec![(id.to_string(), 1)], applied: vec![], credits_adjustment: 0, priced: vec![] };
         assert_eq!(compute(package(), &soldier, &one("core:class:soldier")).unwrap_err().id, REFUSED_NOT_EQUIPMENT);
         assert_eq!(compute(package(), &soldier, &one("core:equipment:no_such_item")).unwrap_err().id, REFUSED_NOT_HELD);
         assert_eq!(compute(package(), &soldier, &one("armory:equipment:musical_instrument_basic")).unwrap_err().id, REFUSED_ITEM_BULK);
-        let broke = SfLoadout { starting_credits: Some(100), carried: vec![], applied: vec![], credits_adjustment: 0 };
+        let broke = SfLoadout { starting_credits: Some(100), carried: vec![], applied: vec![], credits_adjustment: 0, priced: vec![] };
         assert_eq!(compute(package(), &soldier, &broke).unwrap_err().id, REFUSED_OVER_BUDGET);
         let mut level_21 = soldier.clone();
         level_21.chassis.classes = vec![("core:class:soldier".into(), 21)];

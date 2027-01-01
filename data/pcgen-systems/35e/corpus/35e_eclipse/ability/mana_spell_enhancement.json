@@ -1,0 +1,56 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:22:14Z",
+  "data": {
+    "key": "Mana ~ Spell Enhancement",
+    "name": "Mana / Spell Enhancement",
+    "description": "You may spend up to three points of personal Mana to enhance a spell. Each point may be used to reduce the effective level of a spell (for casting purposes only) by 1, to add 1 level's worth of known metamagic to it, or to increase the effective Caster Level by +2.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Mana ~ Spell Enhancement"
+      },
+      {
+        "key": "SORTKEY",
+        "value": "Mana_2c"
+      },
+      {
+        "key": "OUTPUTNAME",
+        "value": "Spell Enhancement"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "NaturalMagicChoice.EclipseAbilityOutput"
+      },
+      {
+        "key": "DESC",
+        "value": "You may spend up to three points of personal Mana to enhance a spell. Each point may be used to reduce the effective level of a spell (for casting purposes only) by 1, to add 1 level's worth of known metamagic to it, or to increase the effective Caster Level by +2."
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.36"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/distant_horizons_games/eclipse_d20_classless/eclipse_abilities.lst",
+    "sha256": "21e88645f8d6f1ba5d17efb01ba03ddfb8704cd56abbc8052133373690a6652c",
+    "line": 569,
+    "record_key": "Mana ~ Spell Enhancement"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

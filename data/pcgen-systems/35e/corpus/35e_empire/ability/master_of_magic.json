@@ -1,0 +1,44 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:20:42Z",
+  "data": {
+    "key": "Master of Magic",
+    "name": "Master of Magic",
+    "description": "The wizard gains control of a small unit of outsiders that serve in his army.  These outsiders may not have a CR or total level greater than 4.",
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "SpecialQuality"
+      },
+      {
+        "key": "VISIBLE",
+        "value": "YES"
+      },
+      {
+        "key": "DESC",
+        "value": "The wizard gains control of a small unit of outsiders that serve in his army.  These outsiders may not have a CR or total level greater than 4."
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/alderac_entertainment_group/empire/empire_abilities.lst",
+    "sha256": "2308d513d54606d1dd0c98bb5a660db9a0729da3ab1014ddb0e4d073e574b7cd",
+    "line": 94,
+    "record_key": "Master of Magic"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

@@ -1,0 +1,92 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-23T09:36:13Z",
+  "data": {
+    "key": "Shadow Subdomain (Death)",
+    "name": "Shadow Subdomain (Death)",
+    "raw_tokens": [
+      {
+        "key": "PREMULT",
+        "value": "1,[PREDOMAIN:1,Shadow Subdomain (Death)],[PREVARLT:DeathDomain,1]"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Domain Power ~ Whispering Shadows|PREVARGTEQ:DomainDeathAbilityTriggerLVL,1"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Domain Power ~ Death's Embrace|PREVARGTEQ:DomainDeathAbilityTriggerLVL,8"
+      },
+      {
+        "key": "DEFINE",
+        "value": "DeathDomain|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "DomainDeathLVL|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "DomainDeathDC|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "DomainDeathTimes|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "DomainDeathAbilityTriggerLVL|0"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|DeathDomain|1"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|DomainDeathLVL|DomainLVL"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|DomainDeathDC|10+(DomainDeathLVL/2)+CHA"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|DomainDeathTimes|DomainPowerTimes"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|DomainDeathAbilityTriggerLVL|DomainAbilityTriggerLVL"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.17"
+      },
+      {
+        "key": "SPELLLEVEL",
+        "value": "DOMAIN|Shadow Subdomain (Death)=1|Ray of Enfeeblement|Shadow Subdomain (Death)=2|Death Knell|Shadow Subdomain (Death)=3|Animate Dead|Shadow Subdomain (Death)=4|Phantasmal Killer|Shadow Subdomain (Death)=5|Slay Living|Shadow Subdomain (Death)=6|Create Undead|Shadow Subdomain (Death)=7|Destruction|Shadow Subdomain (Death)=8|Orb of the Void|Shadow Subdomain (Death)=9|Wail of the Banshee"
+      },
+      {
+        "key": "FACT",
+        "value": "Domain|Death"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/blood_of_shadows/bos_domains.lst",
+    "sha256": "e7d2929f6708dcd0e889e3fe41a4e95bcdc716cb5fa514f89d3be153a6454b54",
+    "line": 13,
+    "record_key": "Shadow Subdomain (Death)"
+  },
+  "wiring_class": "computed",
+  "wiring_class_signals": [
+    "computed:pre_guard",
+    "derived:bonus"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

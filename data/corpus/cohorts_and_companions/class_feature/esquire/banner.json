@@ -1,0 +1,48 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T06:47:31Z",
+  "data": {
+    "key": "Esquire ~ Banner",
+    "name": "Banner",
+    "class": "Cavalier",
+    "description": "An aide-de-camp can carry an esquire's banner for him and still grant allies within range the banner's bonuses. While doing so the aide-de-camp gains double the normal morale bonuses provided by the banner. This ability modifies banner.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Esquire ~ Banner"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Cavalier Class Feature.EsquireClassFeatures.SpecialQuality.Extraordinary"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.31"
+      },
+      {
+        "key": "DESC",
+        "value": "An aide-de-camp can carry an esquire's banner for him and still grant allies within range the banner's bonuses. While doing so the aide-de-camp gains double the normal morale bonuses provided by the banner. This ability modifies banner."
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/cohorts_and_companions/cac_abilities_class.lst",
+    "sha256": "f111ca0b7a9ba2483010743dd96db4dfa75b79d81fac760d54373ec7240fc664",
+    "line": 37,
+    "record_key": "Esquire ~ Banner"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

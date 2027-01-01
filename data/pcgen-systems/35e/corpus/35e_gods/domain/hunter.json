@@ -1,0 +1,70 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-26T22:38:24Z",
+  "data": {
+    "key": "Hunter",
+    "name": "Hunter",
+    "raw_tokens": [
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.16"
+      },
+      {
+        "key": "DESC",
+        "value": "You receive a +3 divine bonus to all Move Silently checks."
+      },
+      {
+        "key": "SPELLLEVEL",
+        "value": "DOMAIN|Hunter=1|Deathwatch|Hunter=2|Silence|Hunter=3|Deeper Darkness|Hunter=4|Status|Hunter=5|Slay Living|Hunter=6|Find the Path|Hunter=7|Summon Monster VII|Hunter=8|Discern Location|Hunter=9|Power Word (Kill)"
+      }
+    ],
+    "mods": [
+      {
+        "path": "35e/alderac_entertainment_group/gods/gods_35e/aeg_gods_domains_35e.lst",
+        "line": 15,
+        "raw_tokens": [
+          {
+            "key": "SPELLLEVEL",
+            "value": "DOMAIN|Hunter=9|Power Word Kill"
+          }
+        ]
+      }
+    ],
+    "effective_tokens": [
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.16"
+      },
+      {
+        "key": "DESC",
+        "value": "You receive a +3 divine bonus to all Move Silently checks."
+      },
+      {
+        "key": "SPELLLEVEL",
+        "value": "DOMAIN|Hunter=1|Deathwatch|Hunter=2|Silence|Hunter=3|Deeper Darkness|Hunter=4|Status|Hunter=5|Slay Living|Hunter=6|Find the Path|Hunter=7|Summon Monster VII|Hunter=8|Discern Location|Hunter=9|Power Word (Kill)"
+      },
+      {
+        "key": "SPELLLEVEL",
+        "value": "DOMAIN|Hunter=9|Power Word Kill"
+      }
+    ],
+    "description": "You receive a +3 divine bonus to all Move Silently checks."
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/alderac_entertainment_group/gods/aeg_gods_domains.lst",
+    "sha256": "8405028dd58a7d5ca36dbd516931ae466c5321dbd8ff34d117cffe594d132e89",
+    "line": 27,
+    "record_key": "Hunter"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:simple_filename_kind_ingest"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

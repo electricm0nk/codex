@@ -1,0 +1,29 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T03:04:07Z",
+  "data": {
+    "key": "Cornugon Shield",
+    "category": "Combat",
+    "name": "Cornugon Shield",
+    "description": "You can use your spiked chain as both armor and weapon.",
+    "prerequisites": [
+      "PREABILITY:1,CATEGORY=FEAT,Weapon Focus (Chain (Spiked))",
+      "PREMULT:1,[PREVARGTEQ:PreStatScore_DEX,15],[PREVARGTEQ:FeatDexRequirement,15]"
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/cheliax_empire_of_devils/ceod_feats.lst",
+    "sha256": "af1881fb06744584d01557c864452018486fee41d801f1bd5f240a39cb66ab73",
+    "line": 10,
+    "record_key": "Cornugon Shield"
+  },
+  "wiring_class": "computed",
+  "wiring_class_signals": [
+    "computed:pre_guard"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

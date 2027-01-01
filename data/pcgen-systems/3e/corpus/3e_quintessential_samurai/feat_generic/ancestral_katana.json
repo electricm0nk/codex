@@ -1,0 +1,48 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:54:39Z",
+  "data": {
+    "key": "Ancestral Katana",
+    "name": "Ancestral Katana",
+    "description": "Your katana has been handed down for generations, travelling through the hands of one samurai after another, all striving to honour the family name. Though you may not have known it at the time you began your career, taking this feat awakens the ancestors within the blade, allowing you to enhance the weapon as you gain experience.",
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "FEAT"
+      },
+      {
+        "key": "TYPE",
+        "value": "Samurai"
+      },
+      {
+        "key": "PRETOTALAB",
+        "value": "4"
+      },
+      {
+        "key": "DESC",
+        "value": "Your katana has been handed down for generations, travelling through the hands of one samurai after another, all striving to honour the family name. Though you may not have known it at the time you began your career, taking this feat awakens the ancestors within the blade, allowing you to enhance the weapon as you gain experience."
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.28"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/mongoose_publishing/collectors_series/quintessential_samurai/mpgqs_feats.lst",
+    "sha256": "462e939b7c0dfac71975b066718dd97f6f8e48908db74f33057fad47fae5fd5f",
+    "line": 9,
+    "record_key": "Ancestral Katana"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

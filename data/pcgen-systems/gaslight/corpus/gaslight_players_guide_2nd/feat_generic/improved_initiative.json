@@ -1,0 +1,140 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T18:11:24Z",
+  "data": {
+    "member_types": [
+      "Acolyte",
+      "Everyman",
+      "Investigator",
+      "Scholar"
+    ],
+    "key": "Improved Initiative",
+    "name": "Improved Initiative",
+    "description": "See text",
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "FEAT"
+      },
+      {
+        "key": "TYPE",
+        "value": "General.Investigative"
+      },
+      {
+        "key": "DESC",
+        "value": "See text"
+      },
+      {
+        "key": "BONUS",
+        "value": "COMBAT|INITIATIVE|4|TYPE=Circumstance"
+      }
+    ],
+    "mods": [
+      {
+        "path": "gaslight/battlefield_press/gaslight/gaslight_players_guide_2nd/gaslight_feats_mods.lst",
+        "line": 117,
+        "raw_tokens": [
+          {
+            "key": "SOURCEPAGE",
+            "value": "p.178"
+          }
+        ]
+      },
+      {
+        "path": "gaslight/battlefield_press/gaslight/gaslight_players_guide_2nd/gaslight_feats_mods.lst",
+        "line": 229,
+        "raw_tokens": [
+          {
+            "key": "TYPE",
+            "value": "Acolyte"
+          }
+        ]
+      },
+      {
+        "path": "gaslight/battlefield_press/gaslight/gaslight_players_guide_2nd/gaslight_feats_mods.lst",
+        "line": 240,
+        "raw_tokens": [
+          {
+            "key": "TYPE",
+            "value": "Everyman"
+          }
+        ]
+      },
+      {
+        "path": "gaslight/battlefield_press/gaslight/gaslight_players_guide_2nd/gaslight_feats_mods.lst",
+        "line": 257,
+        "raw_tokens": [
+          {
+            "key": "TYPE",
+            "value": "Investigator"
+          }
+        ]
+      },
+      {
+        "path": "gaslight/battlefield_press/gaslight/gaslight_players_guide_2nd/gaslight_feats_mods.lst",
+        "line": 267,
+        "raw_tokens": [
+          {
+            "key": "TYPE",
+            "value": "Scholar"
+          }
+        ]
+      }
+    ],
+    "effective_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "FEAT"
+      },
+      {
+        "key": "TYPE",
+        "value": "General.Investigative"
+      },
+      {
+        "key": "DESC",
+        "value": "See text"
+      },
+      {
+        "key": "BONUS",
+        "value": "COMBAT|INITIATIVE|4|TYPE=Circumstance"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.178"
+      },
+      {
+        "key": "TYPE",
+        "value": "Acolyte"
+      },
+      {
+        "key": "TYPE",
+        "value": "Everyman"
+      },
+      {
+        "key": "TYPE",
+        "value": "Investigator"
+      },
+      {
+        "key": "TYPE",
+        "value": "Scholar"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "gaslight/battlefield_press/gaslight/gaslight_players_guide_2nd/gaslight_feats.lst",
+    "sha256": "9345f80152d109e6bd503baabf732ade0601fc26d53d52cb90e5ed6771a9d375",
+    "line": 147,
+    "record_key": "Improved Initiative"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

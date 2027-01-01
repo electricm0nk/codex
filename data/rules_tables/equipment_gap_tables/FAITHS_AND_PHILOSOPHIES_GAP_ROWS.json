@@ -1,0 +1,156 @@
+{
+  "format": "codex.rules_tables/1",
+  "table": "equipment_gap_tables/FAITHS_AND_PHILOSOPHIES_GAP_ROWS",
+  "licence": {
+    "license": "OGL",
+    "book": "equipment_gap_tables",
+    "screen": "pi_screening::classify_field",
+    "pi_hits": [],
+    "redacted": []
+  },
+  "rows": [
+    {
+      "book": "FAP",
+      "key": "Gloves of Personal Purity",
+      "name": "Gloves of Personal Purity",
+      "category": "General",
+      "cost_gp": 1000.0,
+      "weight_lbs": null,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "FAP",
+      "key": "Hand Wraps of Blinding Ki",
+      "name": "Hand Wraps of Blinding Ki",
+      "category": "General",
+      "cost_gp": 10000.0,
+      "weight_lbs": 1.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "FAP",
+      "key": "Codex-Named Unit (equipment_faiths_and_philosophies_fap_equip_general_lst_14)",
+      "name": "Codex-Named Unit (equipment_faiths_and_philosophies_fap_equip_general_lst_14)",
+      "category": "General",
+      "cost_gp": 1100.0,
+      "weight_lbs": null,
+      "description": null,
+      "name_pi_citation": [
+        "fap_equip_general",
+        14
+      ]
+    },
+    {
+      "book": "FAP",
+      "key": "Leshy Mulch Manual (Fungus)",
+      "name": "Leshy Mulch Manual (Fungus)",
+      "category": "General",
+      "cost_gp": 1875.0,
+      "weight_lbs": 5.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "FAP",
+      "key": "Leshy Mulch Manual (Gourd)",
+      "name": "Leshy Mulch Manual (Gourd)",
+      "category": "General",
+      "cost_gp": 1125.0,
+      "weight_lbs": 5.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "FAP",
+      "key": "Leshy Mulch Manual (Leaf)",
+      "name": "Leshy Mulch Manual (Leaf)",
+      "category": "General",
+      "cost_gp": 800.0,
+      "weight_lbs": 5.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "FAP",
+      "key": "Leshy Mulch Manual (Seaweed)",
+      "name": "Leshy Mulch Manual (Seaweed)",
+      "category": "General",
+      "cost_gp": 3600.0,
+      "weight_lbs": 5.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "FAP",
+      "key": "Pantheistic Clasp",
+      "name": "Pantheistic Clasp",
+      "category": "General",
+      "cost_gp": 3000.0,
+      "weight_lbs": 1.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "FAP",
+      "key": "Prophetic Paraphernalia",
+      "name": "Prophetic Paraphernalia",
+      "category": "General",
+      "cost_gp": 2000.0,
+      "weight_lbs": 3.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "FAP",
+      "key": "Propitious Metumbe",
+      "name": "Propitious Metumbe",
+      "category": "General",
+      "cost_gp": 8000.0,
+      "weight_lbs": 1.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "FAP",
+      "key": "Tome of Heretical Revelation",
+      "name": "Tome of Heretical Revelation",
+      "category": "General",
+      "cost_gp": 0.0,
+      "weight_lbs": 5.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "FAP",
+      "key": "Vest of Shed Servitude",
+      "name": "Vest of Shed Servitude",
+      "category": "General",
+      "cost_gp": 4000.0,
+      "weight_lbs": 2.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "FAP",
+      "key": "Shield of Countless Causes",
+      "name": "Shield of Countless Causes",
+      "category": "General",
+      "cost_gp": 7.0,
+      "weight_lbs": 10.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "FAP",
+      "key": "Warden's Cudgel",
+      "name": "Warden's Cudgel",
+      "category": "General",
+      "cost_gp": 0.0,
+      "weight_lbs": 3.0,
+      "description": null,
+      "name_pi_citation": null
+    }
+  ]
+}

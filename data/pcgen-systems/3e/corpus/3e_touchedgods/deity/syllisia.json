@@ -1,0 +1,56 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:51:21Z",
+  "data": {
+    "key": "Syllisia",
+    "name": "Syllisia",
+    "raw_tokens": [
+      {
+        "key": "DOMAINS",
+        "value": "Destruction,Earth,Plant|PREALIGN:NE,CN,CE"
+      },
+      {
+        "key": "DESC",
+        "value": "Lady of the Conquering Root"
+      },
+      {
+        "key": "FACT",
+        "value": "Symbol|A crumbling tower embraced by a green root"
+      },
+      {
+        "key": "FACTSET",
+        "value": "Pantheon|Penumbra"
+      },
+      {
+        "key": "DEITYWEAP",
+        "value": "Club"
+      },
+      {
+        "key": "ALIGN",
+        "value": "CN"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.74"
+      }
+    ],
+    "description": "Lady of the Conquering Root"
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/atlas_games/penumbra/touched_by_the_gods/touchedgodsdeities.lst",
+    "sha256": "cdcc35a964dd6c2baba282c7c8e20bb3ea07ac4711506836b93e4724a730608e",
+    "line": 8,
+    "record_key": "Syllisia"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:simple_filename_kind_ingest"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

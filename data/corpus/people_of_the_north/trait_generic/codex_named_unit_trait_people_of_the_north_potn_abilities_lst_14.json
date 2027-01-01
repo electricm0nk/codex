@@ -1,0 +1,71 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T01:07:17Z",
+  "data": {
+    "key": "Codex-Named Unit (trait_people_of_the_north_potn_abilities_lst_14)",
+    "name": "Codex-Named Unit (trait_people_of_the_north_potn_abilities_lst_14)",
+    "description": "You have a gift for poetic turns of phrase and vicious streams ofinsults. You gain a +1 trait bonus on Charisma-based skill checks made to impress or persuade other Ulfen (or, at the GM's option, other poetically-minded people), and a +2 trait bonus on Intimidate checks.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "[redacted PI]"
+      },
+      {
+        "key": "NAMEISPI",
+        "value": "YES"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Trait.BasicTrait.RaceTrait.Human Race Trait"
+      },
+      {
+        "key": "PREMULT",
+        "value": "[redacted PI]"
+      },
+      {
+        "key": "PREMULT",
+        "value": "1,[PREFACT:1,TEMPLATES,IsHuman=true],[PREABILITY:1,CATEGORY=Special Ability,Adoptive Race ~ Human]"
+      },
+      {
+        "key": "PRETEMPLATE",
+        "value": "1,Human Ethnicity (Ulfen)"
+      },
+      {
+        "key": "DESC",
+        "value": "You have a gift for poetic turns of phrase and vicious streams ofinsults. You gain a +1 trait bonus on Charisma-based skill checks made to impress or persuade other Ulfen (or, at the GM's option, other poetically-minded people), and a +2 trait bonus on Intimidate checks."
+      },
+      {
+        "key": "BONUS",
+        "value": "SKILL|Intimidate|2|TYPE=Trait"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.10"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/people_of_the_north/potn_abilities.lst",
+    "sha256": "4c6384f504aeba948462bae361eeec665b086c0799fb8708db70d3c806a7edbc",
+    "line": 14,
+    "record_key": "Codex-Named Unit (trait_people_of_the_north_potn_abilities_lst_14)"
+  },
+  "wiring_class": "computed",
+  "wiring_class_signals": [
+    "computed:pre_guard"
+  ],
+  "license": "PI-REDACTED",
+  "pi_field": "name,raw_tokens",
+  "pi_marker": "redacted",
+  "codex_generated_name": true,
+  "rename": {
+    "reason": "name_pi_blocked",
+    "coordinate": "people_of_the_north:potn_abilities.lst:14"
+  }
+}

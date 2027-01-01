@@ -1,0 +1,80 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:42:38Z",
+  "data": {
+    "key": "Shadowdancer ~ Shadow Jump",
+    "name": "Shadow Jump",
+    "description": "%1 ft",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Shadowdancer ~ Shadow Jump"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "ClassFeatures.ShadowdancerClassFeatures.SpecialQuality.Supernatural"
+      },
+      {
+        "key": "VISIBLE",
+        "value": "YES"
+      },
+      {
+        "key": "DEFINE",
+        "value": "ShadowJumpRange|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "ShadowJumpProgression|0"
+      },
+      {
+        "key": "DESC",
+        "value": "%1 ft|ShadowJumpRange"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|ShadowJumpRange|20|PREVARGTEQ:ShadowdancerLVL,4"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|ShadowJumpRange|20|PREVARGTEQ:ShadowdancerLVL,6"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|ShadowJumpRange|40|PREVARGTEQ:ShadowdancerLVL,8"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|ShadowJumpRange|80|PREVARGTEQ:ShadowdancerLVL,10"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "PrestigeClasses"
+      },
+      {
+        "key": "BENEFIT",
+        "value": "At 4th level, a shadowdancer gains the ability to travel between shadows as if by means of a dimension door spell. The limitation is that the magical transport must begin and end in an area with at least some shadow. A shadowdancer can jump up to a total of 20 feet each day in this way; this may be a single jump of 20 feet or two jumps of 10 feet each. Every two levels higher than 4th, the distance a shadowdancer can jump each day doubles (40 feet at 6th, 80 feet at 8th, and 160 feet at 10th). This amount can be split among many jumps, but each one, no matter how small, counts as a 10-foot increment."
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/wizards_of_the_coast/rsrd/basics/rsrd_abilities_class.lst",
+    "sha256": "ca0bef1fcc6708cfcef9840bf114c26eae5b37fb0d5bf5c81e6b4e1cb7b31677",
+    "line": 840,
+    "record_key": "Shadowdancer ~ Shadow Jump"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

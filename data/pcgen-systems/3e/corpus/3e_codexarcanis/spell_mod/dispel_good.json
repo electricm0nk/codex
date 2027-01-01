@@ -1,0 +1,32 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "data": {
+    "key": "Dispel Good",
+    "name": "Dispel Good",
+    "description": null,
+    "mod_of": {
+      "kind": "spell",
+      "key": "Dispel Good",
+      "category": null
+    },
+    "raw_tokens": [
+      {
+        "key": "DOMAINS",
+        "value": "Holy=5"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/paradigm_concepts/arcanis/codex_arcanis/codexarcanis_spells.lst",
+    "sha256": "c5ce6354bc6b1c4fc23bf0106828da32f17c566d4d93dd64e10e3fbf79e80564",
+    "line": 110,
+    "record_key": "Dispel Good.MOD"
+  },
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

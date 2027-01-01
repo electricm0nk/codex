@@ -1,0 +1,48 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-15T10:06:43Z",
+  "data": {
+    "key": "Ki Power ~ Adder Strike",
+    "name": "Adder Strike",
+    "class": "Ki Power",
+    "description": "Spend 1 ki point and as a swift action apply one dose of a contact or injury poison to two body parts that you use for unarmed strikes. This does not make you immune to the effects of the poison.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Ki Power ~ Adder Strike"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "SpecialQuality.KiPower"
+      },
+      {
+        "key": "PRECLASS",
+        "value": "1,Monk=4"
+      },
+      {
+        "key": "DESC",
+        "value": "Spend 1 ki point and as a swift action apply one dose of a contact or injury poison to two body parts that you use for unarmed strikes. This does not make you immune to the effects of the poison."
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/martial_arts_handbook/mah_abilities_class.lst",
+    "sha256": "e49667178a3dca3680cdb8e95392216fb7eecfe1311aca4a24cde568ed69f925",
+    "line": 185,
+    "record_key": "Ki Power ~ Adder Strike"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

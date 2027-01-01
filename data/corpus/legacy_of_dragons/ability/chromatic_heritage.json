@@ -1,0 +1,57 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-23T09:45:33Z",
+  "data": {
+    "key": "Draconic Heritage ~ Chromatic",
+    "name": "Chromatic Heritage",
+    "description": "Choose acid, cold, electricity or fire when you take this feat; the choice cannot be changed once made. As a swift action, you can shroud your arms in your chosen element for 1 round. Unarmed strikes with your arms or hands (or attacks with weapons held in those hands) deal an additional 1d6 points of energy damage of the appropriate type. You can use this ability %1 times per day.|3+CHA",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Draconic Heritage ~ Chromatic"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "SpecialQuality.DraconicHeritage"
+      },
+      {
+        "key": "DESC",
+        "value": "Choose acid, cold, electricity or fire when you take this feat; the choice cannot be changed once made. As a swift action, you can shroud your arms in your chosen element for 1 round. Unarmed strikes with your arms or hands (or attacks with weapons held in those hands) deal an additional 1d6 points of energy damage of the appropriate type. You can use this ability %1 times per day.|3+CHA"
+      },
+      {
+        "key": "STACK",
+        "value": "NO"
+      },
+      {
+        "key": "MULT",
+        "value": "YES"
+      },
+      {
+        "key": "CHOOSE",
+        "value": "STRING|Air|Earth|Fire|Water"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/legacy_of_dragons/lod_abilities.lst",
+    "sha256": "4f6faf5d16ae90a204e19f6b72710e2117e1f5a243598b6c2dd49be3f8594071",
+    "line": 34,
+    "record_key": "Draconic Heritage ~ Chromatic"
+  },
+  "wiring_class": "derived",
+  "wiring_class_signals": [
+    "derived:prose_formula_segment",
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

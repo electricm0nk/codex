@@ -1,0 +1,64 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:52:07Z",
+  "data": {
+    "key": "Wire (Strangling)",
+    "name": "Wire (Strangling)",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "OUTPUTNAME",
+        "value": "[NAME] Wire"
+      },
+      {
+        "key": "PROFICIENCY",
+        "value": "WEAPON|Wire (Strangling)"
+      },
+      {
+        "key": "TYPE",
+        "value": "Weapon.Simple.Melee.Slashing.Standard.Metal"
+      },
+      {
+        "key": "COST",
+        "value": "0.2"
+      },
+      {
+        "key": "WT",
+        "value": "0.25"
+      },
+      {
+        "key": "DAMAGE",
+        "value": "1d2"
+      },
+      {
+        "key": "REACH",
+        "value": "5"
+      },
+      {
+        "key": "SIZE",
+        "value": "T"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.22"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/dragonwing_games/bastion_press/arms_and_armor/arms_equip_weap_melee.lst",
+    "sha256": "5ddce16f9cee35ab2309f70dbff984417ddd6a303d9f52a57860d99fd202d854",
+    "line": 19,
+    "record_key": "Wire (Strangling)"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

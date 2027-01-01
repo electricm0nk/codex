@@ -1,0 +1,68 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:22:14Z",
+  "data": {
+    "key": "Rapid Strike",
+    "name": "Rapid Strike",
+    "description": "(6 CP). Normally, characters attack every 5 BAB steps. With Rapid Strike, they may select one specific weapon type (or unarmed attacks), and use that attack every 4 steps instead. (BAB +20/16/12/8/4)",
+    "raw_tokens": [
+      {
+        "key": "SORTKEY",
+        "value": "Rapid Strike_1a"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "EclipseAbilityOutput.CombatEnhancements.Corruptable"
+      },
+      {
+        "key": "DEFINE",
+        "value": "RapidStrike|0"
+      },
+      {
+        "key": "DESC",
+        "value": "(6 CP). Normally, characters attack every 5 BAB steps. With Rapid Strike, they may select one specific weapon type (or unarmed attacks), and use that attack every 4 steps instead. (BAB +20/16/12/8/4)"
+      },
+      {
+        "key": "MULT",
+        "value": "YES"
+      },
+      {
+        "key": "CHOOSE",
+        "value": "WEAPONPROFICIENCY|PC"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|RapidStrike|1"
+      },
+      {
+        "key": "COST",
+        "value": "6"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.54"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/distant_horizons_games/eclipse_d20_classless/eclipse_abilities_combat_enhancements.lst",
+    "sha256": "636b07f45ec6835e97baf5c1063d1ac7733d6aa5b3f024f0afd82d4ef3a66644",
+    "line": 231,
+    "record_key": "Rapid Strike"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

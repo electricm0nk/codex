@@ -1,0 +1,190 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-27T01:05:02Z",
+  "data": {
+    "key": "Barbarian",
+    "name": "Barbarian",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "HD",
+        "value": "12"
+      },
+      {
+        "key": "TYPE",
+        "value": "PC.BASE"
+      },
+      {
+        "key": "MAXLEVEL",
+        "value": "20"
+      },
+      {
+        "key": "DEFINE",
+        "value": "BarbarianLVL|0"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|BarbarianLVL|CL"
+      }
+    ],
+    "class_lines": [
+      {
+        "line": 10,
+        "head": "CLASS:Barbarian",
+        "raw_tokens": [
+          {
+            "key": "PREMULT",
+            "value": "1,[!PRETEMPLATE:1,First Level],[PREABILITY:1,CATEGORY=Internal,Multiclass Allowed ~ Barbarian],[PRECLASS:1,Barbarian=1]"
+          }
+        ]
+      },
+      {
+        "line": 12,
+        "head": "1:REPEATLEVEL:1",
+        "raw_tokens": [
+          {
+            "key": "DONOTADD",
+            "value": "SKILLPOINTS"
+          }
+        ]
+      },
+      {
+        "line": 14,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Class|AUTOMATIC|Barbarian"
+          }
+        ]
+      },
+      {
+        "line": 16,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Barbarian Class Feature|AUTOMATIC|Barbarian ~ Rage|Barbarian ~ Unarmored Defense"
+          }
+        ]
+      },
+      {
+        "line": 17,
+        "head": "2",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Barbarian Class Feature|AUTOMATIC|Barbarian ~ Danger Sense|Barbarian ~ Reckless Attack"
+          }
+        ]
+      },
+      {
+        "line": 18,
+        "head": "3",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Barbarian Class Feature|AUTOMATIC|Barbarian ~ Primal Path"
+          }
+        ]
+      },
+      {
+        "line": 19,
+        "head": "4",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Barbarian Class Feature|AUTOMATIC|Barbarian ~ Ability Score Improvement"
+          }
+        ]
+      },
+      {
+        "line": 20,
+        "head": "5",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Barbarian Class Feature|AUTOMATIC|Barbarian ~ Extra Attack|Barbarian ~ Fast Movement"
+          }
+        ]
+      },
+      {
+        "line": 21,
+        "head": "7",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Barbarian Class Feature|AUTOMATIC|Barbarian ~ Feral Instinct"
+          }
+        ]
+      },
+      {
+        "line": 22,
+        "head": "9",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Barbarian Class Feature|AUTOMATIC|Barbarian ~ Brutal Critical"
+          }
+        ]
+      },
+      {
+        "line": 23,
+        "head": "11",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Barbarian Class Feature|AUTOMATIC|Barbarian ~ Relentless Rage"
+          }
+        ]
+      },
+      {
+        "line": 24,
+        "head": "15",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Barbarian Class Feature|AUTOMATIC|Barbarian ~ Persistent Rage"
+          }
+        ]
+      },
+      {
+        "line": 25,
+        "head": "18",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Barbarian Class Feature|AUTOMATIC|Barbarian ~ Indomitable Might"
+          }
+        ]
+      },
+      {
+        "line": 26,
+        "head": "20",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Barbarian Class Feature|AUTOMATIC|Barbarian ~ Primal Champion"
+          }
+        ]
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "5e/wizards_of_the_coast/srd5/srd5_classes.lst",
+    "sha256": "b77e4d31afd6a5707174e80b8ff8059a02aa84ea39deee5b75dbccac265904e6",
+    "line": 8,
+    "record_key": "Barbarian"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

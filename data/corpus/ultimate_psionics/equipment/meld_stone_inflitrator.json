@@ -5,7 +5,7 @@
     "cost_gp": 3040.0,
     "description": "+8 to Bluff, +6 to Disguise and Forgery, +4 to Gather Information, if set in a Synaptic Mask",
     "key": "Meld Stone (Inflitrator)",
-    "name": "Meld Stone of the [NAME]",
+    "name": "Meld Stone (Inflitrator)",
     "raw_bonus_chains": [
       {
         "qualifiers": [

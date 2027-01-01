@@ -1,0 +1,30 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-23T16:39:31Z",
+  "data": {
+    "key": "Sahir-Afiyun",
+    "category": "General",
+    "name": "Sahir-Afiyun",
+    "description": "You have intertwined your familiarities with pesh and magic to unlock strange powers. When you consume pesh, you take 1 fewer point of Constitution or Wisdom damage (your choice). In addition, you add spells from the sahir-afiyun spells listed below to your own class spell list or list of spells known. You can add one spell from the highest level you can cast; you can instead add two spells to your list of spells known, but both of these spells must be at least 1 level lower than the highest-level spell you can cast for that class. If you have more than one spellcasting class, choose one and add the sahir-afiyun spell or spells to that class’s spell list or list of spells known. All sahir-afiyun spells require 1 dose of pesh as a material component, either replacing the existing material component, or as part of the material component if the existing component costs more. [Special] You can gain this feat multiple times. Its effects do not stack. Each time you take the feat, add one or more sahir-afiyun spells to your spell list.",
+    "prerequisites": [
+      "PREABILITY:1,CATEGORY=FEAT,Spell Focus",
+      "PRESPELLTYPE:1,Arcane=2,Divine=2,Pychic=2"
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/black_markets/bm_feats.lst",
+    "sha256": "f23977e3470a42fdd507ebbf267b336174acae250117290531ba48050207cdbb",
+    "line": 10,
+    "record_key": "Sahir-Afiyun"
+  },
+  "wiring_class": "computed",
+  "wiring_class_signals": [
+    "computed:choice",
+    "computed:pre_guard"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

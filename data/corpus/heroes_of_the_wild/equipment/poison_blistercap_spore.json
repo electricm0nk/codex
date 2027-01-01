@@ -1,0 +1,51 @@
+{
+  "codex_generated_name": false,
+  "completeness": "full",
+  "data": {
+    "category": "General",
+    "cost_gp": 1125.0,
+    "description": "Contact; Fort DC 20; Freq 1 rnd (6); Effect 1d2 Dex, 1 Con drain/sickened for 1 min; Cure 2 saves",
+    "key": "Poison (Blistercap Spore)",
+    "name": "Poison (Blistercap Spore)",
+    "raw_bonus_chains": [],
+    "raw_tokens": [
+      {
+        "key": "TYPE",
+        "value": "Goods.Poison.Consumable"
+      },
+      {
+        "key": "COST",
+        "value": "1125"
+      },
+      {
+        "key": "WT",
+        "value": "1"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.20"
+      },
+      {
+        "key": "SPROP",
+        "value": "Contact; Fort DC 20; Freq 1 rnd (6); Effect 1d2 Dex, 1 Con drain/sickened for 1 min; Cure 2 saves"
+      }
+    ],
+    "weight_lbs": 1.0
+  },
+  "ingested_at": "2026-12-24T03:03:29Z",
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "population": "in_scope",
+  "source": {
+    "kind": "lst_token",
+    "line": 52,
+    "path": "pathfinder/paizo/player_companion/heroes_of_the_wild/hotw_equip_general.lst",
+    "record_key": "Poison (Blistercap Spore)",
+    "sha256": "b13484e9e4a935fa544fbd0f1b49334eded8edb05816784531c1726bee29b311"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:literal_magnitudes_only"
+  ]
+}

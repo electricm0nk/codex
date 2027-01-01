@@ -1,0 +1,150 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:57:34Z",
+  "data": {
+    "key": "Detect Psionics",
+    "name": "Detect Psionics",
+    "description": "Detect psionic auras",
+    "raw_tokens": [
+      {
+        "key": "TYPE",
+        "value": "Psionic"
+      },
+      {
+        "key": "CLASSES",
+        "value": "Psion,Psychic Warrior=0"
+      },
+      {
+        "key": "STAT",
+        "value": "WIS"
+      },
+      {
+        "key": "SCHOOL",
+        "value": "Clairsentience"
+      },
+      {
+        "key": "COMPS",
+        "value": "Vi, Au"
+      },
+      {
+        "key": "CASTTIME",
+        "value": "1 action"
+      },
+      {
+        "key": "RANGE",
+        "value": "60 ft"
+      },
+      {
+        "key": "TARGETAREA",
+        "value": "Quarter circle emanating from you to the extreme of the range"
+      },
+      {
+        "key": "DURATION",
+        "value": "Concentration up to (CASTERLEVEL) minutes [D]"
+      },
+      {
+        "key": "SAVEINFO",
+        "value": "None"
+      },
+      {
+        "key": "SPELLRES",
+        "value": "No"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "srdpsionicpowersdefgh"
+      },
+      {
+        "key": "DESC",
+        "value": "Detect psionic auras|!PRERULE:1,DisplayFullSpell"
+      }
+    ],
+    "mods": [
+      {
+        "path": "3e/wizards_of_the_coast/srd/psionics/srd_spells_psionic.lst",
+        "line": 403,
+        "raw_tokens": [
+          {
+            "key": "DESC",
+            "value": "The manifester detects psionic auras. The amount of information revealed depends on how long he or she studies a particular area or subject: 1st Round: Presence or absence of psionic auras. 2nd Round: Number of different psionic auras and the strength of the strongest aura.  An overwhelming aura stuns the manifester for 1 round and the power ends. 3rd Round: The strength and location of each aura. If the items or creatures bearing the auras are in line of sight, the manifester can make Psicraft checks to determine the discipline involved in each. (Make one check per aura; DC 15 + power level, or 15 + half manifester level for a nonpower effect.) Psionic areas, multiple disciplines, or strong local psionic emanations may confuse or conceal weaker auras. Aura Strength: An aura's psionic power and strength depend on a power's functioning power level or an item's manifester level. If an aura falls into more than one category, detect psionics indicates the stronger of the two. Time Aura Lingers: How long the aura lingers depends on its original strength: Note: Each round, the manifester can turn to detect things in a new area. The manifester can tell the difference between magical and psionic auras. The power can penetrate barriers, but 1 foot of stone, 1 inch of common metal, a thin sheet of lead, or 3 feet of wood or dirt blocks it.|PRERULE:1,DisplayFullSpell"
+          }
+        ]
+      }
+    ],
+    "effective_tokens": [
+      {
+        "key": "TYPE",
+        "value": "Psionic"
+      },
+      {
+        "key": "CLASSES",
+        "value": "Psion,Psychic Warrior=0"
+      },
+      {
+        "key": "STAT",
+        "value": "WIS"
+      },
+      {
+        "key": "SCHOOL",
+        "value": "Clairsentience"
+      },
+      {
+        "key": "COMPS",
+        "value": "Vi, Au"
+      },
+      {
+        "key": "CASTTIME",
+        "value": "1 action"
+      },
+      {
+        "key": "RANGE",
+        "value": "60 ft"
+      },
+      {
+        "key": "TARGETAREA",
+        "value": "Quarter circle emanating from you to the extreme of the range"
+      },
+      {
+        "key": "DURATION",
+        "value": "Concentration up to (CASTERLEVEL) minutes [D]"
+      },
+      {
+        "key": "SAVEINFO",
+        "value": "None"
+      },
+      {
+        "key": "SPELLRES",
+        "value": "No"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "srdpsionicpowersdefgh"
+      },
+      {
+        "key": "DESC",
+        "value": "Detect psionic auras|!PRERULE:1,DisplayFullSpell"
+      },
+      {
+        "key": "DESC",
+        "value": "The manifester detects psionic auras. The amount of information revealed depends on how long he or she studies a particular area or subject: 1st Round: Presence or absence of psionic auras. 2nd Round: Number of different psionic auras and the strength of the strongest aura.  An overwhelming aura stuns the manifester for 1 round and the power ends. 3rd Round: The strength and location of each aura. If the items or creatures bearing the auras are in line of sight, the manifester can make Psicraft checks to determine the discipline involved in each. (Make one check per aura; DC 15 + power level, or 15 + half manifester level for a nonpower effect.) Psionic areas, multiple disciplines, or strong local psionic emanations may confuse or conceal weaker auras. Aura Strength: An aura's psionic power and strength depend on a power's functioning power level or an item's manifester level. If an aura falls into more than one category, detect psionics indicates the stronger of the two. Time Aura Lingers: How long the aura lingers depends on its original strength: Note: Each round, the manifester can turn to detect things in a new area. The manifester can tell the difference between magical and psionic auras. The power can penetrate barriers, but 1 foot of stone, 1 inch of common metal, a thin sheet of lead, or 3 feet of wood or dirt blocks it.|PRERULE:1,DisplayFullSpell"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/wizards_of_the_coast/srd/psionics/srd_spells_psionic.lst",
+    "sha256": "ed72e3f02073614a34e6876366c9caf6a1d53798152b4cff66f823979b85a4b6",
+    "line": 88,
+    "record_key": "Detect Psionics"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

@@ -1,0 +1,1 @@
+{"var":"v706e11d8dea9f13b","label":"Arcanotoxin Consecutive Saves","declared_by":["black_markets:class_feature:arcanotoxin_consecutive_saves"],"contributions":[{"rule_id":"black_markets:class_feature:arcanotoxin_consecutive_saves","expr":{"Const":1},"when":"Always"}],"provenance":{}}

@@ -1,0 +1,128 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:58:56Z",
+  "data": {
+    "key": "Indian Hendee Special",
+    "name": "Indian Hendee Special",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "TYPE",
+        "value": "Goods.Transportation.Civilian.Motorcycle"
+      },
+      {
+        "key": "COST",
+        "value": "33"
+      },
+      {
+        "key": "DEFINE",
+        "value": "vcrew|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "vpass|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "vcargo|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "vinit|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "vmaneuver|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "vt_speed|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "vdefense|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "vhard|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "vhpee|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "vsize|0"
+      },
+      {
+        "key": "EQMOD",
+        "value": "AAVEHICLE"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.83"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|vcrew|1"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|vpass|1"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|vcargo|0"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|vinit|0"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|vmaneuver|2"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|vt_speed|185"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|vdefense|10"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|vhard|5"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|vhpee|34"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|vsize|7"
+      },
+      {
+        "key": "SPROP",
+        "value": "Lic(+1)"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "modern/battlefield_press/pulp_fantasy/pulp_fantasy_rpg/pulpfantasy_equip_vehicles.lst",
+    "sha256": "660793adadc7e69d59298c83a682ef850b22103b54ce20d6a8da9d68b6b87509",
+    "line": 22,
+    "record_key": "Indian Hendee Special"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

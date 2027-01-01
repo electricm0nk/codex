@@ -1,0 +1,48 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T06:47:31Z",
+  "data": {
+    "key": "Magus Arcana ~ Divinatory Strike",
+    "name": "Divinatory Strike",
+    "class": "Magus Arcana",
+    "description": "Whenever the magus scores a critical hit against an opponent with a melee attack, he can gain insight into his foe's strengths and weaknesses as though he had rolled a natural 20 on a Knowledge check to identify the creature struck. This ability works even if the magus has already attempted a Knowledge check to identify the creature.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Magus Arcana ~ Divinatory Strike"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "SpecialQuality.Supernatural.MagusArcana"
+      },
+      {
+        "key": "DESC",
+        "value": "Whenever the magus scores a critical hit against an opponent with a melee attack, he can gain insight into his foe's strengths and weaknesses as though he had rolled a natural 20 on a Knowledge check to identify the creature struck. This ability works even if the magus has already attempted a Knowledge check to identify the creature."
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.4"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/magical_marketplace/mm_abilities_class.lst",
+    "sha256": "846127760d48ac05a4f56b030eabb02cf15ddb6c81d750860ae52df90f052fa8",
+    "line": 35,
+    "record_key": "Magus Arcana ~ Divinatory Strike"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

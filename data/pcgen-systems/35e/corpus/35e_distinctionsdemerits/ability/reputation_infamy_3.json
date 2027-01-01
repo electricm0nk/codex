@@ -1,0 +1,64 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:22:05Z",
+  "data": {
+    "key": "Demerit_Infamy_3",
+    "name": "Reputation / Infamy / 3",
+    "description": "The Infamy demerit works similarly... It should be noted that a reputation may be good with some groups and bad with others; being a known slaughterer of the heathen is great in the church, and very bad in heathen territories. Reputations may involve awards, songs, embarrassments, the rumormill - or even wanted broadsheets - depending on what they're for, and on how they've been acquired.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Demerit_Infamy_3"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Demerits"
+      },
+      {
+        "key": "DESC",
+        "value": "The Infamy demerit works similarly... It should be noted that a reputation may be good with some groups and bad with others; being a known slaughterer of the heathen is great in the church, and very bad in heathen territories. Reputations may involve awards, songs, embarrassments, the rumormill - or even wanted broadsheets - depending on what they're for, and on how they've been acquired."
+      },
+      {
+        "key": "MULT",
+        "value": "YES"
+      },
+      {
+        "key": "CHOOSE",
+        "value": "USERINPUT|TITLE=Write-in your Selection"
+      },
+      {
+        "key": "COST",
+        "value": "3"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.8"
+      },
+      {
+        "key": "BENEFIT",
+        "value": "See Text."
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/distant_horizons_games/distinctions_and_demerits/distinctionsdemerits_abilities.lst",
+    "sha256": "2b2281d1a89ef593915f82fd044eb1af804ab9cc7aff7dbe84cf692cb3b98b4a",
+    "line": 291,
+    "record_key": "Demerit_Infamy_3"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

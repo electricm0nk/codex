@@ -1,0 +1,59 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-26T22:37:19Z",
+  "data": {
+    "key": "Codex-Named Unit (deity_35e_dragons_dragonsdeities_lst_4)",
+    "name": "Codex-Named Unit (deity_35e_dragons_dragonsdeities_lst_4)",
+    "raw_tokens": [
+      {
+        "key": "NAMEISPI",
+        "value": "YES"
+      },
+      {
+        "key": "DOMAINS",
+        "value": "Air,Good,Healing,Law,Protection,Sun|PREALIGN:LG,LN,NG"
+      },
+      {
+        "key": "DESC",
+        "value": "Queen of the Sky, Starry Oracle, Mother of Dragons"
+      },
+      {
+        "key": "FACT",
+        "value": "Symbol|None"
+      },
+      {
+        "key": "FACTSET",
+        "value": "Pantheon|Draconic"
+      },
+      {
+        "key": "ALIGN",
+        "value": "LG"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.18-19"
+      }
+    ],
+    "description": "Queen of the Sky, Starry Oracle, Mother of Dragons"
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/alderac_entertainment_group/dragons/dragonsdeities.lst",
+    "sha256": "ae9f9a4fcdbbdcd5fe15bd4d568ce560d4d4203e30d68b6dda14c83bedf0dbab",
+    "line": 4,
+    "record_key": "Codex-Named Unit (deity_35e_dragons_dragonsdeities_lst_4)"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:simple_filename_kind_ingest"
+  ],
+  "license": "PI-REDACTED",
+  "pi_field": "name",
+  "pi_marker": "redacted",
+  "codex_generated_name": true,
+  "rename": {
+    "reason": "name_pi_blocked",
+    "coordinate": "35e_dragons:dragonsdeities.lst:4"
+  }
+}

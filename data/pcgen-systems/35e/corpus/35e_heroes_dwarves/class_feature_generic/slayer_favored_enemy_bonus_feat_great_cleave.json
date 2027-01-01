@@ -1,0 +1,48 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:21:18Z",
+  "data": {
+    "key": "Slayer Favored Enemy Bonus Feat ~ Great Cleave",
+    "name": "Slayer Favored Enemy Bonus Feat ~ Great Cleave",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "ClassAbilitiesSlayer.SpecialQuality"
+      },
+      {
+        "key": "VISIBLE",
+        "value": "YES"
+      },
+      {
+        "key": "PREABILITY",
+        "value": "1,CATEGORY=Special Ability,Slayer Favored Enemy Bonus Feat ~ Cleave"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.46"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/badaxe_games/heroes_of_high_favor/dwarves/heroes_dwarves_abilities_classes.lst",
+    "sha256": "7203703846fa6f49db96600c948c17c6c663fdc86eae5a1eff0484b07432d3fb",
+    "line": 107,
+    "record_key": "Slayer Favored Enemy Bonus Feat ~ Great Cleave"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

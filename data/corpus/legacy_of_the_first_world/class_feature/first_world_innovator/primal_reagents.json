@@ -1,0 +1,53 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T06:47:31Z",
+  "data": {
+    "key": "First World Innovator ~ Primal Reagents",
+    "name": "Primal Reagents",
+    "class": "Alchemist",
+    "description": "By spending 10 minutes patrolling his surroundings after recovering his daily extract slots, a First World innovator can gather %1 doses of primal reagents. Primal reagents retain their potency until the next time the First World innovator regains his extract slots. As part of the same action used to consume an extract, imbibe a potion, throw a bomb, or drink his mutagen, the First World innovator can expend 1 dose of primal reagents for additional effects as described below.|AlchemistLVL/2+INT",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "First World Innovator ~ Primal Reagents"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Alchemist Class Features.FirstWorldInnovatorClassFeatures.SpecialQuality.Supernatural"
+      },
+      {
+        "key": "SORTKEY",
+        "value": "Primal_Reagent_1"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.6"
+      },
+      {
+        "key": "DESC",
+        "value": "By spending 10 minutes patrolling his surroundings after recovering his daily extract slots, a First World innovator can gather %1 doses of primal reagents. Primal reagents retain their potency until the next time the First World innovator regains his extract slots. As part of the same action used to consume an extract, imbibe a potion, throw a bomb, or drink his mutagen, the First World innovator can expend 1 dose of primal reagents for additional effects as described below.|AlchemistLVL/2+INT"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/legacy_of_the_first_world/lotfw_abilities_class.lst",
+    "sha256": "d2e269a039a461a6d3751aac19a275cd41fe8c4ed63d0f63d4e8bf972cabb05b",
+    "line": 9,
+    "record_key": "First World Innovator ~ Primal Reagents"
+  },
+  "wiring_class": "derived",
+  "wiring_class_signals": [
+    "derived:prose_formula_segment",
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

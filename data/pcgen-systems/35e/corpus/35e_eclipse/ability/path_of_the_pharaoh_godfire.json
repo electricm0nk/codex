@@ -1,0 +1,60 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:22:14Z",
+  "data": {
+    "key": "Path of the Pharaoh ~ Godfire",
+    "name": "Path of the Pharaoh / Godfire",
+    "description": "(+6 CP, requires Sphere of Influence). You gain the ability to hold, manipulate, and focus Godfire. This feat opens up a whole new chapter in your power and status. You are now considered a true god, if a minor one. See Godfire (page 76, below) for more details on this wonderful ability. Like Dominion, it usually takes special circumstances to gain Godfire, such as being initiated by another god, being infused with the power of an ancient relic, having divine blood, or some mighty ritual.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Path of the Pharaoh ~ Godfire"
+      },
+      {
+        "key": "SORTKEY",
+        "value": "Dominion_4c"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Paths.Dominion.PathOfThePharaoh"
+      },
+      {
+        "key": "PREABILITY",
+        "value": "1,CATEGORY=Special Ability,Path of the Pharaoh ~ Sphere of Influence"
+      },
+      {
+        "key": "DESC",
+        "value": "(+6 CP, requires Sphere of Influence). You gain the ability to hold, manipulate, and focus Godfire. This feat opens up a whole new chapter in your power and status. You are now considered a true god, if a minor one. See Godfire (page 76, below) for more details on this wonderful ability. Like Dominion, it usually takes special circumstances to gain Godfire, such as being initiated by another god, being infused with the power of an ancient relic, having divine blood, or some mighty ritual."
+      },
+      {
+        "key": "COST",
+        "value": "6"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.75"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/distant_horizons_games/eclipse_d20_classless/eclipse_abilities_paths.lst",
+    "sha256": "3f67f3883b6c75ba41ab60f4619ac522fd536197d3783e68a97c1a082beb50d5",
+    "line": 233,
+    "record_key": "Path of the Pharaoh ~ Godfire"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

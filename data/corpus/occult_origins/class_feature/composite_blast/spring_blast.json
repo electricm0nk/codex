@@ -1,0 +1,56 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-15T15:21:15Z",
+  "data": {
+    "key": "Composite Blast ~ Spring Blast",
+    "name": "Spring Blast",
+    "class": "Composite Blast",
+    "description": "Element air and wood; Type composite blast (Sp); Level ; Burn 2 &nl; Blast Type physical; Damage half bludgeoning and half slashing or piercing; Sharp blossoms and pummeling seeds buffet your foe.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Composite Blast ~ Spring Blast"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "SpecialAttack.Composite Blast"
+      },
+      {
+        "key": "PRETEXT",
+        "value": "Prerequisites air blast, wood blast"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.9"
+      },
+      {
+        "key": "DESC",
+        "value": "Element air and wood; Type composite blast (Sp); Level ; Burn 2"
+      },
+      {
+        "key": "DESC",
+        "value": "&nl; Blast Type physical; Damage half bludgeoning and half slashing or piercing; Sharp blossoms and pummeling seeds buffet your foe."
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/occult_origins/oo_abilities_class.lst",
+    "sha256": "3939510143ab2e494ca8048a7bc6a314a0c8f665271b64218ff5d6bf37f97a39",
+    "line": 33,
+    "record_key": "Composite Blast ~ Spring Blast"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

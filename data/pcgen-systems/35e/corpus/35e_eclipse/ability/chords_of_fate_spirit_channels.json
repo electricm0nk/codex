@@ -1,0 +1,60 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:22:14Z",
+  "data": {
+    "key": "Chords of Fate ~ Spirit Channels",
+    "name": "Chords of Fate / Spirit Channels",
+    "description": "(+6 CP, Requires Spirit Summons). You may create artistic works which can store one use of a spell, spell-like, or supernatural ability supplied by the artist or by some other, willing, entity. In the case of performance arts, the ability will be unleashed the next time the artist performs that piece (it's best to use minor variants for this to avoid accidentally triggering the ability). The user may store a maximum of (Wis Mod + 1, 1 minimum) such effects at any one time.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Chords of Fate ~ Spirit Channels"
+      },
+      {
+        "key": "SORTKEY",
+        "value": "Mystic Artist_7c"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Paths.MysticArtistOutput.MysticArtistSkillTotal.ChordsOfFate"
+      },
+      {
+        "key": "PREABILITY",
+        "value": "1,CATEGORY=Special Ability,Chords of Fate ~ Spirit Summons"
+      },
+      {
+        "key": "DESC",
+        "value": "(+6 CP, Requires Spirit Summons). You may create artistic works which can store one use of a spell, spell-like, or supernatural ability supplied by the artist or by some other, willing, entity. In the case of performance arts, the ability will be unleashed the next time the artist performs that piece (it's best to use minor variants for this to avoid accidentally triggering the ability). The user may store a maximum of (Wis Mod + 1, 1 minimum) such effects at any one time."
+      },
+      {
+        "key": "COST",
+        "value": "6"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.89"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/distant_horizons_games/eclipse_d20_classless/eclipse_abilities_paths.lst",
+    "sha256": "3f67f3883b6c75ba41ab60f4619ac522fd536197d3783e68a97c1a082beb50d5",
+    "line": 402,
+    "record_key": "Chords of Fate ~ Spirit Channels"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

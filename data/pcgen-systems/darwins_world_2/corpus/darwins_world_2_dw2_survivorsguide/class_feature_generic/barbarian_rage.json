@@ -1,0 +1,124 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T18:05:33Z",
+  "data": {
+    "key": "Barbarian ~ Rage",
+    "name": "Rage",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Barbarian ~ Rage"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "SpecialQuality.Class Feature.Barbarian Class Feature"
+      },
+      {
+        "key": "SAB",
+        "value": "Rage (Ex) % times/day (% rounds)|RageTimes|RageDuration"
+      },
+      {
+        "key": "SAB",
+        "value": "Bonuses when enraged (STR +%, CON +%, Will +%, AC -%, HP %)|RageStrBonus|RageConBonus|RageMorale|RageACPenalty|(RageConBonus/2)*(TL+HD)|PREVARNEQ:Enraged,1"
+      },
+      {
+        "key": "DEFINE",
+        "value": "RageDuration|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "RageConBonus|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "RageStrBonus|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "RageACPenalty|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "RageMorale|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "Enraged|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "RageBonus|0"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|RageBonus|4"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|RageDuration|CON+3+(RageConBonus/2)"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|RageConBonus|RageBonus"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|RageStrBonus|RageBonus"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|RageACPenalty|2"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|RageMorale|RageBonus/2"
+      },
+      {
+        "key": "TEMPBONUS",
+        "value": "PC|SAVE|Will|RageMorale"
+      },
+      {
+        "key": "TEMPBONUS",
+        "value": "PC|COMBAT|AC|-1*RageACPenalty"
+      },
+      {
+        "key": "TEMPBONUS",
+        "value": "PC|STAT|CON|RageConBonus"
+      },
+      {
+        "key": "TEMPBONUS",
+        "value": "PC|STAT|STR|RageStrBonus"
+      },
+      {
+        "key": "TEMPBONUS",
+        "value": "PC|VAR|RageDuration|-(RageConBonus/2)"
+      },
+      {
+        "key": "TEMPBONUS",
+        "value": "PC|VAR|Enraged|1"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "darwins_world_2/rpg_objects/darwins_world_2/survivors_guide/dw2sg_abilities_class.lst",
+    "sha256": "61759de7c7f3b1621ae1e8241cf187d918f3e3bf7547ba2aea58499cc5efce71",
+    "line": 101,
+    "record_key": "Barbarian ~ Rage"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

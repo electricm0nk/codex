@@ -1,0 +1,48 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:53:55Z",
+  "data": {
+    "key": "Craft Glyph Egg",
+    "name": "Craft Glyph Egg",
+    "description": "You can create Glyph Eggs.",
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "FEAT"
+      },
+      {
+        "key": "TYPE",
+        "value": "ItemCreation"
+      },
+      {
+        "key": "PRECLASS",
+        "value": "1,Spellcaster=3"
+      },
+      {
+        "key": "DESC",
+        "value": "You can create Glyph Eggs."
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.150"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/fantasy_flight_games/legends_and_lairs/spells_and_spellcraft/spellsspellcraft_feats.lst",
+    "sha256": "b9401c41785fccc319700115fc9c95b3b1703169f5437b9cb8f7fda7002b7764",
+    "line": 9,
+    "record_key": "Craft Glyph Egg"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

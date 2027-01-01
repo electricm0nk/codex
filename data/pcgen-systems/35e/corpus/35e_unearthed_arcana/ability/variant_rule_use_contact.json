@@ -1,0 +1,96 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:30:32Z",
+  "data": {
+    "key": "Variant Rule - Use Contact",
+    "name": "Variant Rule - Use Contact",
+    "description": "Keeps track of number and type of contacts",
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "AltRules.SpecialQuality"
+      },
+      {
+        "key": "DEFINE",
+        "value": "ContactCount|0"
+      },
+      {
+        "key": "DESC",
+        "value": "Keeps track of number and type of contacts"
+      },
+      {
+        "key": "BONUS",
+        "value": "ABILITYPOOL|Contact|ContactCount"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|ContactCount|(BardLVL/2)"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|ContactCount|(ClericLVL/3)"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|ContactCount|(PaladinLVL/3)"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|ContactCount|(RogueLVL/3)"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|ContactCount|(FighterLVL/4)"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|ContactCount|(SorcererLVL/4)"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|ContactCount|(BarbarianLVL/5)"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|ContactCount|(DruidLVL/5)"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|ContactCount|(MonkLVL/5)"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|ContactCount|(RangerLVL/5)"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|ContactCount|(WizardLVL/5)"
+      },
+      {
+        "key": "COST",
+        "value": "0"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/wizards_of_the_coast/unearthed_arcana/ua_abilities.lst",
+    "sha256": "1bc02a89fbfa8806d9bdd110914cd369f00521a34e8f40efb6a1f2305fdab340",
+    "line": 5,
+    "record_key": "Variant Rule - Use Contact"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

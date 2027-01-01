@@ -1,0 +1,120 @@
+{
+  "campaign": "TGM - Martial Arts Mayhem",
+  "files": {
+    "listed_but_absent": [],
+    "listed_from_other_books": [],
+    "not_enumerated": [
+      "martialmayhem_weaponprofs.lst"
+    ],
+    "not_ingested": {
+      "modern/the_game_mechanics/martial_arts_mayhem/martialmayhem_weaponprofs.lst": {
+        "rows": 126,
+        "tag": "WEAPONPROF"
+      }
+    },
+    "options_on_files_of_other_books": [],
+    "own": [
+      "modern/the_game_mechanics/martial_arts_mayhem/martialmayhem_classes_mods.lst",
+      "modern/the_game_mechanics/martial_arts_mayhem/martialmayhem_equip_shields.lst",
+      "modern/the_game_mechanics/martial_arts_mayhem/martialmayhem_equip_weap_melee.lst",
+      "modern/the_game_mechanics/martial_arts_mayhem/martialmayhem_equip_weap_ranged.lst",
+      "modern/the_game_mechanics/martial_arts_mayhem/martialmayhem_equipmods.lst",
+      "modern/the_game_mechanics/martial_arts_mayhem/martialmayhem_feats.lst",
+      "modern/the_game_mechanics/martial_arts_mayhem/martialmayhem_feats_psionic.lst",
+      "modern/the_game_mechanics/martial_arts_mayhem/martialmayhem_feats_hidden.lst",
+      "modern/the_game_mechanics/martial_arts_mayhem/martialmayhem_feats_mods.lst",
+      "modern/the_game_mechanics/martial_arts_mayhem/martialmayhem_feats_schools.lst",
+      "modern/the_game_mechanics/martial_arts_mayhem/martialmayhem_weaponprofs.lst"
+    ],
+    "read_as_windows_1252": []
+  },
+  "game_mode": "Modern",
+  "generated_by": "scripts/book_lane.py",
+  "id": "modern_martialmayhem",
+  "kinds": {
+    "equipment": {
+      "excluded": {},
+      "held": 129,
+      "pcgen": 129
+    },
+    "equipment_modifier": {
+      "excluded": {},
+      "held": 8,
+      "pcgen": 8
+    },
+    "feat": {
+      "excluded": {},
+      "held": 194,
+      "pcgen": 194
+    }
+  },
+  "license": {
+    "copyright_lines": 6,
+    "islicensed": null,
+    "isogl": true,
+    "license_lines": 0,
+    "license_lines_claiming_names": [],
+    "pi_names": 0,
+    "pi_review": "not needed",
+    "records_processed": 356,
+    "records_redacted": 0,
+    "third_party_copyright_lines": [
+      4
+    ]
+  },
+  "needs": [],
+  "oracle_sha": "7f818006e371188e5717fd18d74d18a420747fc6",
+  "pcgen_path": "modern/the_game_mechanics/martial_arts_mayhem/martialmayhem.pcc",
+  "rows": {
+    "mod_rows_as_records": 25,
+    "mod_rows_merged": 204,
+    "mod_rows_not_merged": [],
+    "not_units": {
+      "class level or SUBCLASS line under a class .MOD row (in data.mods[].class_lines of the class's record, or in data.class_lines of this book's class_mod record when the class is of another book)": [
+        "martialmayhem_classes_mods.lst:10",
+        "martialmayhem_classes_mods.lst:11",
+        "martialmayhem_classes_mods.lst:12",
+        "martialmayhem_classes_mods.lst:13",
+        "martialmayhem_classes_mods.lst:14",
+        "martialmayhem_classes_mods.lst:15",
+        "martialmayhem_classes_mods.lst:16",
+        "martialmayhem_classes_mods.lst:17",
+        "martialmayhem_classes_mods.lst:21",
+        "martialmayhem_classes_mods.lst:22",
+        "martialmayhem_classes_mods.lst:23",
+        "martialmayhem_classes_mods.lst:24",
+        "martialmayhem_classes_mods.lst:25",
+        "martialmayhem_classes_mods.lst:26",
+        "martialmayhem_classes_mods.lst:27",
+        "martialmayhem_classes_mods.lst:28",
+        "martialmayhem_classes_mods.lst:29",
+        "martialmayhem_classes_mods.lst:30",
+        "martialmayhem_classes_mods.lst:31",
+        "martialmayhem_classes_mods.lst:7",
+        "martialmayhem_classes_mods.lst:8",
+        "martialmayhem_classes_mods.lst:9"
+      ]
+    },
+    "pcc_rule_lines": [],
+    "source_rows": 560
+  },
+  "schema_version": 1,
+  "system": "modern",
+  "todo": [
+    {
+      "command": "grep -h '^COPYRIGHT:' \"$PCGEN_CORPUS_ROOT/modern/the_game_mechanics/martial_arts_mayhem/martialmayhem.pcc\"",
+      "what": "third-party COPYRIGHT line(s) [4] (1-based, among the COPYRIGHT: lines): review the units they name before records ship",
+      "where": "modern/the_game_mechanics/martial_arts_mayhem/martialmayhem.pcc"
+    },
+    {
+      "command": "grep -c -v -E '^(#|[[:space:]]*$|SOURCE[A-Z]*:)' \"$PCGEN_CORPUS_ROOT/modern/the_game_mechanics/martial_arts_mayhem/martialmayhem_weaponprofs.lst\"",
+      "what": "126 row(s) of 1 WEAPONPROF file(s) not ingested: no record shape for the kind (book.json files.not_ingested)",
+      "where": "modern/the_game_mechanics/martial_arts_mayhem/martialmayhem_weaponprofs.lst"
+    },
+    {
+      "command": "find data/pcgen-systems/modern/corpus/modern_martialmayhem -path '*_mod/*.json' | wc -l",
+      "what": "25 .MOD row(s) of another book's records held as <kind>_mod/ records of this book, not merged into the record they change (book.json rows.mod_rows_as_records)",
+      "where": "martialmayhem_classes_mods.lst"
+    }
+  ]
+}

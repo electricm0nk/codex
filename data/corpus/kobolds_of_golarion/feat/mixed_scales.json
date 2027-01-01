@@ -1,0 +1,30 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T03:04:07Z",
+  "data": {
+    "key": "Mixed Scales",
+    "category": "General",
+    "name": "Mixed Scales",
+    "description": "You have two colors of scales, which mark you as special. Choose an additional color for your Draconic Aspect feat or dragon-scaled racial trait. You gain the benefits of both this color and the color you originally chose. (If you have both Draconic Aspect and dragon-scaled, this benefit applies to both.) If you gain abilities that rely on scale color, choose which color gains the benefits.[CHOICE NOT IMPLEMENTED, Dragon Aspect color determines additional benefits]",
+    "prerequisites": [
+      "PREMULT:1,[PREABILITY:1,CATEGORY=FEAT,Draconic Aspect],[PREABILITY:1,CATEGORY=Special Ability,Kobold ~ Dragon-Scaled]",
+      "PREFACT:1,TEMPLATES,IsKobold=true",
+      "PRETEXT:Draconic Aspect or dragon-scaled racial trait, kobold."
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/kobolds_of_golarion/kog_feats.lst",
+    "sha256": "afe76b184a08ba8386e58a7b0d7b959eeea86d7bb9e387c8a0cf2d54a6041e3d",
+    "line": 18,
+    "record_key": "Mixed Scales"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

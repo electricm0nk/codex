@@ -1,0 +1,52 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:50:51Z",
+  "data": {
+    "key": "Machine Mastery",
+    "name": "Machine Mastery",
+    "description": "Your magic is crossed with energy derived from your knowledge of artificial and arcaneintelligence, allowing you to affectthem with enchantment spells.",
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "FEAT"
+      },
+      {
+        "key": "TYPE",
+        "value": "General"
+      },
+      {
+        "key": "PREABILITY",
+        "value": "1,CATEGORY=FEAT,Spell Focus (Enchantment)"
+      },
+      {
+        "key": "PRECLASS",
+        "value": "1,SPELLCASTER.Arcane=7"
+      },
+      {
+        "key": "DESC",
+        "value": "Your magic is crossed with energy derived from your knowledge of artificial and arcaneintelligence, allowing you to affectthem with enchantment spells."
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.118"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/alderac_entertainment_group/feats/aeg_feats_feats_magic.lst",
+    "sha256": "16305631731e6617148f3f29ee5512d3290f2e96f5fec6e935beb854035645c5",
+    "line": 175,
+    "record_key": "Machine Mastery"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

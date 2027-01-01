@@ -1,0 +1,28 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-15T01:31:35Z",
+  "data": {
+    "key": "Focused Construct Expertise",
+    "category": "Combat",
+    "name": "Focused Construct Expertise",
+    "description": "You are skilled at breaking the defenses of constructs and other creatures. Your weapon attacks ignore a number of points of damage reduction or hardness equal to half your favored enemy (construct) bonus. This feat allows you to only ignore damage reduction that is normally bypassed by adamantine, bludgeoning, piercing, and slashing weapons. Against constructs, the amount of damage reduction and hardness you ignore is equal to your full favored enemy bonus.",
+    "prerequisites": [
+      "PREABILITY:1,CATEGORY=Special Ability,Favored Enemy ~ Construct"
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/monster_hunters_handbook/mhh_feats.lst",
+    "sha256": "d53f15d515248e36d82b0213a832a1a791506f478f2c5985ad573942b076e2fc",
+    "line": 15,
+    "record_key": "Focused Construct Expertise"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

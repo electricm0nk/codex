@@ -1,0 +1,52 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T06:47:31Z",
+  "data": {
+    "key": "Order of the Green ~ Cut the Corruption",
+    "name": "Cut the Corruption",
+    "class": "Order of the Green",
+    "description": "An order of the Green cavalier can touch a weapon and enhance it with the raw power of the forces of nature as a free action. For 1 minute, the touched weapon glows with a deep green light and deals an additional 1d6 points of damage against aberrations and undead. This damage does not stack with the additional damage granted by the bane weapon special ability. The cavalier can use this ability",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Order of the Green ~ Cut the Corruption"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "CavalierOrderAbility.SpecialQuality.Supernatural"
+      },
+      {
+        "key": "DESC",
+        "value": "An order of the Green cavalier can touch a weapon and enhance it with the raw power of the forces of nature as a free action. For 1 minute, the touched weapon glows with a deep green light and deals an additional 1d6 points of damage against aberrations and undead. This damage does not stack with the additional damage granted by the bane weapon special ability. The cavalier can use this ability"
+      },
+      {
+        "key": "DESC",
+        "value": "once per day.|PREVARLT:CavalierLVL,16"
+      },
+      {
+        "key": "DESC",
+        "value": "twice a day.|PREVARGTEQ:CavalierLVL,16"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/heroes_of_the_wild/hotw_abilities_class.lst",
+    "sha256": "303ab8e203e396f23ff43a38e8c341fc97df07e0518204570c6c5025aa13b165",
+    "line": 41,
+    "record_key": "Order of the Green ~ Cut the Corruption"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

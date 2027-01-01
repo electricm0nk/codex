@@ -1,0 +1,40 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "data": {
+    "key": "Favor",
+    "name": "Favor",
+    "description": null,
+    "mod_of": {
+      "kind": "ability",
+      "key": "Favor",
+      "category": "Talent"
+    },
+    "raw_tokens": [
+      {
+        "key": "TYPE",
+        "value": "Efficacious"
+      },
+      {
+        "key": "PRE",
+        "value": ".CLEAR"
+      },
+      {
+        "key": "PREABILITY",
+        "value": "1,CATEGORY=Talent,Charm,Disarm"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "modern/bloodstone_press/22_talent_trees/22talenttrees_abilities_talents.lst",
+    "sha256": "f82c6ecdb7a2dd516c1c0c20bb29314f114daa7f282ce563df5aca4e050d45a4",
+    "line": 156,
+    "record_key": "CATEGORY=Talent|Favor.MOD"
+  },
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

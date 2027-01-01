@@ -1,0 +1,64 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:22:14Z",
+  "data": {
+    "key": "Innate Enchantment ~ L9 ~ Armor of Light",
+    "name": "Armor of Light",
+    "description": "+(Cha Mod) Sacred Bonus on all saving throws. (Only a level three spell, but - at this level of Charisma - it's far too useful to pass up. Wait! I can assume a more advanced version, which will also include the level one effects of Ward of Light and Wrath of Heaven. At caster level forty, those will have hit their limits of a +6 Sacred Bonus to Armor Class and a +6 Sacred Bonus to Attacks and Damage. That would still only be level five or six - but it's not quite so wasteful).",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Innate Enchantment ~ L9 ~ Armor of Light"
+      },
+      {
+        "key": "SORTKEY",
+        "value": "Innate Enchantment_Level_09_Armor of Light"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "InnateEnchantmentChoice.EclipseAbilityOutput"
+      },
+      {
+        "key": "DESC",
+        "value": " +(Cha Mod) Sacred Bonus on all saving throws. (Only a level three spell, but - at this level of Charisma - it's far too useful to pass up. Wait! I can assume a more advanced version, which will also include the level one effects of Ward of Light and Wrath of Heaven. At caster level forty, those will have hit their limits of a +6 Sacred Bonus to Armor Class and a +6 Sacred Bonus to Attacks and Damage. That would still only be level five or six - but it's not quite so wasteful)."
+      },
+      {
+        "key": "BONUS",
+        "value": "COMBAT|AC|6|TYPE=Sacred"
+      },
+      {
+        "key": "BONUS",
+        "value": "COMBAT|TOHIT|6|TYPE=Sacred"
+      },
+      {
+        "key": "BONUS",
+        "value": "COMBAT|DAMAGE|6|TYPE=Sacred"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|ALL|CHA|TYPE=Sacred"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/distant_horizons_games/eclipse_d20_classless/eclipse_abilities_enchantments.lst",
+    "sha256": "7be048264784687642fa58e7dd63baae2e98abc10fa6ec784fd9f54ef046bbf6",
+    "line": 229,
+    "record_key": "Innate Enchantment ~ L9 ~ Armor of Light"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

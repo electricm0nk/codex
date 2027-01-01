@@ -1,0 +1,64 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:30:33Z",
+  "data": {
+    "key": "Racial Trait ~ Fire",
+    "name": "General Fire Racial Trait",
+    "description": "Members of fire races are sensualists, existing to experience sensation of all sorts. They tend to be highly perceptive, and are often artists and artisans. Politically they disdain constraints on behavior, especially moral or religious inhibitions, or constraints imposed by conventional authority. Members of fire races often vary in appearance from their normal cousins. Common fire racial features include charcoal gray or deep red skin, red or orange hair that waves like flames, unusually warm skin, and large red teeth. All members of fire races have the following traits. &nl; +1 racial bonus on attack rolls against creatures of the water subtype, including extraplanar creatures from the Elemental Plane of Water. &nl; -2 penalty on all saving throws against spells, spell-like abilities, and supernatural abilities with the water or cold subtype or used by creatures of the water or cold subtype, including extraplanar creatures from the Elemental Plane of Water. &nl; Resistance to fire 5.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Racial Trait ~ Fire"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "SpecialQuality"
+      },
+      {
+        "key": "DESC",
+        "value": "Members of fire races are sensualists, existing to experience sensation of all sorts. They tend to be highly perceptive, and are often artists and artisans. Politically they disdain constraints on behavior, especially moral or religious inhibitions, or constraints imposed by conventional authority. Members of fire races often vary in appearance from their normal cousins. Common fire racial features include charcoal gray or deep red skin, red or orange hair that waves like flames, unusually warm skin, and large red teeth. All members of fire races have the following traits."
+      },
+      {
+        "key": "DESC",
+        "value": "&nl; +1 racial bonus on attack rolls against creatures of the water subtype, including extraplanar creatures from the Elemental Plane of Water."
+      },
+      {
+        "key": "DESC",
+        "value": "&nl; -2 penalty on all saving throws against spells, spell-like abilities, and supernatural abilities with the water or cold subtype or used by creatures of the water or cold subtype, including extraplanar creatures from the Elemental Plane of Water."
+      },
+      {
+        "key": "DESC",
+        "value": "&nl; Resistance to fire 5."
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Resistance To Fire"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|FireResistanceBonus|5|TYPE=Resistance"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/wizards_of_the_coast/unearthed_arcana/ua_abilities_race.lst",
+    "sha256": "2ac4b4d1a684faf5d0e0d939acfe9f6de6323ef5bc418cb59e698ca0641c9c12",
+    "line": 16,
+    "record_key": "Racial Trait ~ Fire"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

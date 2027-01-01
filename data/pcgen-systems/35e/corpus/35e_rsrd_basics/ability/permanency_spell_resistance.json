@@ -1,0 +1,72 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:42:35Z",
+  "data": {
+    "key": "Permanency Spell / Resistance",
+    "name": "Permanency Spell / Resistance",
+    "description": "(500XP), Caster Level %1. You imbue the subject with magical energy that protects it from harm, granting it a +1 resistance bonus on saves.",
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "SpecialQuality.PermanencySpell"
+      },
+      {
+        "key": "DEFINE",
+        "value": "PermanecyResistanceLVL|0"
+      },
+      {
+        "key": "SPELLS",
+        "value": "Permanency Spell|TIMES=ATWILL|CASTERLEVEL=PermanecyResistanceLVL|Resistance"
+      },
+      {
+        "key": "DESC",
+        "value": "(500XP), Caster Level %1.|%LIST"
+      },
+      {
+        "key": "DESC",
+        "value": "You imbue the subject with magical energy that protects it from harm, granting it a +1 resistance bonus on saves."
+      },
+      {
+        "key": "MULT",
+        "value": "YES"
+      },
+      {
+        "key": "CHOOSE",
+        "value": "NUMCHOICES=1|STRING|09|10|11|12|13|14|15|16|17|18|19|20"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|ALL|1|TYPE=Resistance"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|PermanecyResistanceLVL|%LIST"
+      },
+      {
+        "key": "COST",
+        "value": "0"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/wizards_of_the_coast/rsrd/basics/rsrd_abilities.lst",
+    "sha256": "2eb2274b5118721c17faa8d0d8a15eeb6bd20935369aa54bd57bbb149ad74c1f",
+    "line": 76,
+    "record_key": "Permanency Spell / Resistance"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

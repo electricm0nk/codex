@@ -1,0 +1,106 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T18:02:24Z",
+  "data": {
+    "key": "Undead",
+    "name": "Undead",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "HD",
+        "value": "12"
+      },
+      {
+        "key": "TYPE",
+        "value": "Monster"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "msrdcreaturetypes"
+      },
+      {
+        "key": "LEVELSPERFEAT",
+        "value": "4"
+      },
+      {
+        "key": "BONUS",
+        "value": "ABILITYPOOL|Undead Proficiency|1"
+      },
+      {
+        "key": "BONUS",
+        "value": "COMBAT|BASEAB|classlevel()/2|TYPE=Base.REPLACE"
+      },
+      {
+        "key": "BONUS",
+        "value": "FEAT|POOL|max(0,INT)"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|BASE.Fortitude,BASE.Reflex|classlevel()/3"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|BASE.Will|classlevel()/2+2"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|MonsterLevel|CL"
+      },
+      {
+        "key": "FACT",
+        "value": "ClassType|Monster"
+      }
+    ],
+    "class_lines": [
+      {
+        "line": 180,
+        "head": "CLASS:Undead",
+        "raw_tokens": [
+          {
+            "key": "!PRECLASS",
+            "value": "1,Undead (unintelligent)=1"
+          },
+          {
+            "key": "PRERACETYPE",
+            "value": "Undead"
+          }
+        ]
+      },
+      {
+        "line": 182,
+        "head": "CLASS:Undead",
+        "raw_tokens": [
+          {
+            "key": "STARTSKILLPTS",
+            "value": "2"
+          },
+          {
+            "key": "MODTOSKILLS",
+            "value": "NO"
+          },
+          {
+            "key": "MONSKILL",
+            "value": "3*INTSCORE"
+          }
+        ]
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "modern/wizards_of_the_coast/msrd/basics/modern_basics/modernbasics_classes_npc.lst",
+    "sha256": "2e3040965fafaed2efec18d5b0c1641c4dbfceadfb89db86964377deccc33ef1",
+    "line": 178,
+    "record_key": "Undead"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

@@ -1,0 +1,56 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T18:00:15Z",
+  "data": {
+    "key": "Miracle Worker",
+    "name": "Miracle Worker",
+    "description": "Your reputation for being a flawless doctor actually causes you to be a better doctor since your patients' faith in you enhances their bodies' ability to heal.",
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "FEAT"
+      },
+      {
+        "key": "TYPE",
+        "value": "General.Dedicated"
+      },
+      {
+        "key": "PRESKILL",
+        "value": "1,Treat Injury=6"
+      },
+      {
+        "key": "PREVARGTEQ",
+        "value": "Reputation,6"
+      },
+      {
+        "key": "DESC",
+        "value": "Your reputation for being a flawless doctor actually causes you to be a better doctor since your patients' faith in you enhances their bodies' ability to heal."
+      },
+      {
+        "key": "BONUS",
+        "value": "SKILL|Treat Injury|Reputation"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.3"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "modern/rpg_objects/modern_dispatch/009_talking_bout_my_reputation/moderndispatch009_feats.lst",
+    "sha256": "779e229dc50d542284402b9a2b8e829b2c7415114eebf756a06218053279e293",
+    "line": 10,
+    "record_key": "Miracle Worker"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

@@ -1,0 +1,48 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:56:56Z",
+  "data": {
+    "key": "Fast Healing ~ Razor Boar",
+    "name": "Fast Healing",
+    "description": "A razor boar regains lost hit points at the rate of 10 per round. Fast healing does not restore hit points lost from starvation, thirst, or suffocation, and it does not allow the razor boar to regrow or reattach lost body parts.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Fast Healing ~ Razor Boar"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "RazorBoarRaceAbility.RaceAbility.SpecialQuality.Extraordinary"
+      },
+      {
+        "key": "DESC",
+        "value": "A razor boar regains lost hit points at the rate of 10 per round. Fast healing does not restore hit points lost from starvation, thirst, or suffocation, and it does not allow the razor boar to regrow or reattach lost body parts."
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.221"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/wizards_of_the_coast/monster_manual_2/mm2_abilities.lst",
+    "sha256": "fc1c4a38227e3796e6e726683dbbfcf54a45fa773049de465cf17cd5b1242a76",
+    "line": 10,
+    "record_key": "Fast Healing ~ Razor Boar"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

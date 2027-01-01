@@ -1,0 +1,68 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T18:02:24Z",
+  "data": {
+    "key": "Pull-up Pouch Vest",
+    "name": "Pull-up Pouch Vest",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "PROFICIENCY",
+        "value": "ARMOR|Pull-up Pouch Vest"
+      },
+      {
+        "key": "TYPE",
+        "value": "Armor.Light.Suit.Concealable"
+      },
+      {
+        "key": "COST",
+        "value": "13"
+      },
+      {
+        "key": "WT",
+        "value": "2"
+      },
+      {
+        "key": "ACCHECK",
+        "value": "-1"
+      },
+      {
+        "key": "MAXDEX",
+        "value": "6"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "SOURCEPAGE:msrdequipmentweaponsandarmor"
+      },
+      {
+        "key": "BONUS",
+        "value": "COMBAT|AC|1|TYPE=Armor.STACK"
+      },
+      {
+        "key": "BONUS",
+        "value": "COMBAT|AC|1|PREABILITY:1,CATEGORY=FEAT,Armor Proficiency (Light)|TYPE=Armor.STACK"
+      },
+      {
+        "key": "SPROP",
+        "value": "Lic(+1)"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "modern/wizards_of_the_coast/msrd/basics/modern_basics/modernbasics_equip_armor.lst",
+    "sha256": "45ecad033566fe7cc8ec3bb733109525dca9660ea2dc9282a152a1c108268948",
+    "line": 11,
+    "record_key": "Pull-up Pouch Vest"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

@@ -1,0 +1,68 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-16T00:51:41Z",
+  "data": {
+    "key": "Ravener Hunter ~ Stone Mystery ~ Crystal Sight",
+    "name": "Crystal Sight",
+    "class": "Inquisitor",
+    "description": "You can see through stone, earth, or sand as easily as if it were transparent crystal. Your gaze can penetrate %1 feet, or %2 inches of metal. You can use this ability %3 round(s) per day, but these rounds do not need to be consecutive.|RavenerHunterCrystalSightPenetration|RavenerHunterCrystalSightPenetration|RavenerHunterCrystalSightDuration",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Ravener Hunter ~ Stone Mystery ~ Crystal Sight"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Inquisitor Class Feature.RavenerHunterRevelation.RavenerHunterStoneRevelation.SpecialQuality.Extraordinary"
+      },
+      {
+        "key": "DEFINE",
+        "value": "RavenerHunterCrystalSightPenetration|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "RavenerHunterCrystalSightDuration|0"
+      },
+      {
+        "key": "DESC",
+        "value": "You can see through stone, earth, or sand as easily as if it were transparent crystal. Your gaze can penetrate %1 feet, or %2 inches of metal. You can use this ability %3 round(s) per day, but these rounds do not need to be consecutive.|RavenerHunterCrystalSightPenetration|RavenerHunterCrystalSightPenetration|RavenerHunterCrystalSightDuration"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|RavenerHunterCrystalSightPenetration|InquisitorLVL"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|RavenerHunterCrystalSightDuration|InquisitorLVL"
+      },
+      {
+        "key": "TYPE",
+        "value": "PFSLegal"
+      },
+      {
+        "key": "PRETYPE",
+        "value": "1,PFSLegal"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/blood_of_the_beast/botb_abilities_class.lst",
+    "sha256": "d2d24209b4a19a9f3fa7171cd3f015de0fe07c16a9dfeb9ebfa9a54b44707cc6",
+    "line": 537,
+    "record_key": "Ravener Hunter ~ Stone Mystery ~ Crystal Sight"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:literal_magnitudes_only"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

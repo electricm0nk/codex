@@ -1,0 +1,76 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-16T00:51:41Z",
+  "data": {
+    "key": "Prowler at World's End ~ Tiger Spirit",
+    "name": "Tiger Spirit",
+    "class": "Bloodrager",
+    "description": "A tiger spirit is a paragon of skill at arms. Favored Locations: Altars, churches, sacred groves, and shrines. |PREVARLT:SpiritHideLocation,1 Influence Penalty: You are quick to violence and prefer a weapon to spells or contemplation. You take a -%1 penalty on Intelligence checks and Intelligence-based skill checks, and to your caster level (to a minimum of caster level 0); as usual, a reduced caster level may render you unable to cast spells. You can't benefit from effects that increase your caster level. Taboos: you must strongly revere nature and attempt to either destroy or incapacitate evil wherever you encounter it.|ProwlerSpiritBonus",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Prowler at World's End ~ Tiger Spirit"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Bloodrager Class Feature.SpecialQuality.ProwlerSpirit"
+      },
+      {
+        "key": "DESC",
+        "value": "A tiger spirit is a paragon of skill at arms."
+      },
+      {
+        "key": "DESC",
+        "value": "Favored Locations: Altars, churches, sacred groves, and shrines. |PREVARLT:SpiritHideLocation,1"
+      },
+      {
+        "key": "DESC",
+        "value": "Influence Penalty: You are quick to violence and prefer a weapon to spells or contemplation. You take a -%1 penalty on Intelligence checks and Intelligence-based skill checks, and to your caster level (to a minimum of caster level 0); as usual, a reduced caster level may render you unable to cast spells. You can't benefit from effects that increase your caster level. Taboos: you must strongly revere nature and attempt to either destroy or incapacitate evil wherever you encounter it.|ProwlerSpiritBonus"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Prowler at World's End ~ Tiger Spirit Bonus"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Prowler at World's End ~ Tiger Seance Boon|Prowler at World's End ~ Tiger's Prowess"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Prowler at World's End ~ Sudden Attack|PREVARGTEQ:BloodragerLVL,8"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Prowler at World's End ~ Fleet Charge|PREVARGTEQ:BloodragerLVL,16"
+      },
+      {
+        "key": "TYPE",
+        "value": "PFSLegal"
+      },
+      {
+        "key": "PRETYPE",
+        "value": "1,PFSLegal"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/blood_of_the_beast/botb_abilities_class.lst",
+    "sha256": "d2d24209b4a19a9f3fa7171cd3f015de0fe07c16a9dfeb9ebfa9a54b44707cc6",
+    "line": 197,
+    "record_key": "Prowler at World's End ~ Tiger Spirit"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

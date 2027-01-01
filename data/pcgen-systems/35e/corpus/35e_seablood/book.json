@@ -1,0 +1,191 @@
+{
+  "campaign": "Mongoose - Traveller's Tales - Seas of Blood - 3.5 Conversion",
+  "files": {
+    "listed_but_absent": [],
+    "listed_from_other_books": [],
+    "not_enumerated": [
+      "seablood_abilitycategories.lst",
+      "seabloodweapprofs.lst"
+    ],
+    "not_ingested": {
+      "35e/mongoose_publishing/travellers_tales/seas_of_blood/seablood_abilitycategories.lst": {
+        "rows": 1,
+        "tag": "ABILITYCATEGORY"
+      },
+      "35e/mongoose_publishing/travellers_tales/seas_of_blood/seabloodweapprofs.lst": {
+        "rows": 3,
+        "tag": "WEAPONPROF"
+      }
+    },
+    "options_on_files_of_other_books": [],
+    "own": [
+      "35e/mongoose_publishing/travellers_tales/seas_of_blood/seablood_abilities.lst",
+      "35e/mongoose_publishing/travellers_tales/seas_of_blood/seablood_abilitycategories.lst",
+      "35e/mongoose_publishing/travellers_tales/seas_of_blood/seabloodclasses.lst",
+      "35e/mongoose_publishing/travellers_tales/seas_of_blood/seabloodequip.lst",
+      "35e/mongoose_publishing/travellers_tales/seas_of_blood/seabloodequiprodstaffwands.lst",
+      "35e/mongoose_publishing/travellers_tales/seas_of_blood/seabloodequipwondrousitems.lst",
+      "35e/mongoose_publishing/travellers_tales/seas_of_blood/seabloodequipweapmelee.lst",
+      "35e/mongoose_publishing/travellers_tales/seas_of_blood/seabloodequipweapranged.lst",
+      "35e/mongoose_publishing/travellers_tales/seas_of_blood/seabloodequipweapammo.lst",
+      "35e/mongoose_publishing/travellers_tales/seas_of_blood/seabloodfeats.lst",
+      "35e/mongoose_publishing/travellers_tales/seas_of_blood/seabloodskills.lst",
+      "35e/mongoose_publishing/travellers_tales/seas_of_blood/seabloodspells.lst",
+      "35e/mongoose_publishing/travellers_tales/seas_of_blood/seabloodweapprofs.lst",
+      "35e/mongoose_publishing/travellers_tales/seas_of_blood/seasofblood_35e/seabloodclasses_35e.lst"
+    ],
+    "read_as_windows_1252": []
+  },
+  "game_mode": "35e",
+  "generated_by": "scripts/book_lane.py",
+  "id": "35e_seablood",
+  "kinds": {
+    "ability": {
+      "excluded": {},
+      "held": 26,
+      "pcgen": 26
+    },
+    "class": {
+      "excluded": {},
+      "held": 5,
+      "pcgen": 5
+    },
+    "equipment": {
+      "excluded": {},
+      "held": 42,
+      "pcgen": 42
+    },
+    "feat": {
+      "excluded": {},
+      "held": 13,
+      "pcgen": 13
+    },
+    "skill": {
+      "excluded": {},
+      "held": 3,
+      "pcgen": 3
+    },
+    "spell": {
+      "excluded": {},
+      "held": 22,
+      "pcgen": 22
+    }
+  },
+  "license": {
+    "copyright_lines": 5,
+    "islicensed": null,
+    "isogl": true,
+    "license_lines": 0,
+    "license_lines_claiming_names": [],
+    "pi_names": 0,
+    "pi_review": "not needed",
+    "records_processed": 111,
+    "records_redacted": 0,
+    "third_party_copyright_lines": [
+      2,
+      3,
+      5
+    ]
+  },
+  "needs": [],
+  "oracle_sha": "7f818006e371188e5717fd18d74d18a420747fc6",
+  "pcgen_path": "35e/mongoose_publishing/travellers_tales/seas_of_blood/seasofblood_35e/seablood_35e.pcc",
+  "rows": {
+    "mod_rows_as_records": 0,
+    "mod_rows_merged": 5,
+    "mod_rows_not_merged": [],
+    "not_units": {
+      "class level or SUBCLASS line (in its class record: data.class_lines)": [
+        "seabloodclasses.lst:100",
+        "seabloodclasses.lst:11",
+        "seabloodclasses.lst:12",
+        "seabloodclasses.lst:14",
+        "seabloodclasses.lst:15",
+        "seabloodclasses.lst:17",
+        "seabloodclasses.lst:18",
+        "seabloodclasses.lst:19",
+        "seabloodclasses.lst:20",
+        "seabloodclasses.lst:21",
+        "seabloodclasses.lst:22",
+        "seabloodclasses.lst:23",
+        "seabloodclasses.lst:31",
+        "seabloodclasses.lst:32",
+        "seabloodclasses.lst:33",
+        "seabloodclasses.lst:34",
+        "seabloodclasses.lst:35",
+        "seabloodclasses.lst:36",
+        "seabloodclasses.lst:37",
+        "seabloodclasses.lst:38",
+        "seabloodclasses.lst:39",
+        "seabloodclasses.lst:40",
+        "seabloodclasses.lst:49",
+        "seabloodclasses.lst:50",
+        "seabloodclasses.lst:51",
+        "seabloodclasses.lst:53",
+        "seabloodclasses.lst:54",
+        "seabloodclasses.lst:55",
+        "seabloodclasses.lst:56",
+        "seabloodclasses.lst:57",
+        "seabloodclasses.lst:58",
+        "seabloodclasses.lst:64",
+        "seabloodclasses.lst:65",
+        "seabloodclasses.lst:76",
+        "seabloodclasses.lst:77",
+        "seabloodclasses.lst:78",
+        "seabloodclasses.lst:80",
+        "seabloodclasses.lst:81",
+        "seabloodclasses.lst:82",
+        "seabloodclasses.lst:83",
+        "seabloodclasses.lst:84",
+        "seabloodclasses.lst:85",
+        "seabloodclasses.lst:86",
+        "seabloodclasses.lst:87",
+        "seabloodclasses.lst:88",
+        "seabloodclasses.lst:89",
+        "seabloodclasses.lst:90",
+        "seabloodclasses.lst:91",
+        "seabloodclasses.lst:92",
+        "seabloodclasses.lst:93",
+        "seabloodclasses.lst:94",
+        "seabloodclasses.lst:95",
+        "seabloodclasses.lst:96",
+        "seabloodclasses.lst:97",
+        "seabloodclasses.lst:98",
+        "seabloodclasses.lst:99"
+      ],
+      "further CLASS: line of the class above (in its class record: data.class_lines)": [
+        "seabloodclasses.lst:28",
+        "seabloodclasses.lst:30",
+        "seabloodclasses.lst:45",
+        "seabloodclasses.lst:47",
+        "seabloodclasses.lst:63",
+        "seabloodclasses.lst:7",
+        "seabloodclasses.lst:70",
+        "seabloodclasses.lst:72",
+        "seabloodclasses.lst:74",
+        "seabloodclasses.lst:9"
+      ]
+    },
+    "pcc_rule_lines": [],
+    "source_rows": 182
+  },
+  "schema_version": 1,
+  "system": "35e",
+  "todo": [
+    {
+      "command": "grep -h '^COPYRIGHT:' \"$PCGEN_CORPUS_ROOT/35e/mongoose_publishing/travellers_tales/seas_of_blood/seasofblood_35e/seablood_35e.pcc\"",
+      "what": "third-party COPYRIGHT line(s) [2, 3, 5] (1-based, among the COPYRIGHT: lines): review the units they name before records ship",
+      "where": "35e/mongoose_publishing/travellers_tales/seas_of_blood/seasofblood_35e/seablood_35e.pcc"
+    },
+    {
+      "command": "grep -c -v -E '^(#|[[:space:]]*$|SOURCE[A-Z]*:)' \"$PCGEN_CORPUS_ROOT/35e/mongoose_publishing/travellers_tales/seas_of_blood/seablood_abilitycategories.lst\"",
+      "what": "1 row(s) of 1 ABILITYCATEGORY file(s) not ingested: no record shape for the kind (book.json files.not_ingested)",
+      "where": "35e/mongoose_publishing/travellers_tales/seas_of_blood/seablood_abilitycategories.lst"
+    },
+    {
+      "command": "grep -c -v -E '^(#|[[:space:]]*$|SOURCE[A-Z]*:)' \"$PCGEN_CORPUS_ROOT/35e/mongoose_publishing/travellers_tales/seas_of_blood/seabloodweapprofs.lst\"",
+      "what": "3 row(s) of 1 WEAPONPROF file(s) not ingested: no record shape for the kind (book.json files.not_ingested)",
+      "where": "35e/mongoose_publishing/travellers_tales/seas_of_blood/seabloodweapprofs.lst"
+    }
+  ]
+}

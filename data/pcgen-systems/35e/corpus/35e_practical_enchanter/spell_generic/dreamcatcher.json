@@ -1,0 +1,76 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:22:50Z",
+  "data": {
+    "key": "Dreamcatcher",
+    "name": "Dreamcatcher",
+    "description": "Dreamcatcher grants a toy an illusion of life - a comforting mental presence that can whisper reassurance, provide sensible [if rather dim] advice, and which can chase away bad dreams. The effect is actually purely mental; the psychic construct is sustained by the spell recipients desire and needs. It can be temporarily dispelled - but will soon return unless the creature sustaining it is convinced that it has truly been destroyed and stays so convinced. Dreamcatchers are normally pretty ineffectual, but can manifest as fairly formidable guardians if someone ventures into their hosts mind- or dream-scape [either improvise - this would be a dream-scenario after all - or go ahead and use the Dreamspawn template to represent the thing].",
+    "raw_tokens": [
+      {
+        "key": "CLASSES",
+        "value": "ALL=2"
+      },
+      {
+        "key": "SCHOOL",
+        "value": "Illusion"
+      },
+      {
+        "key": "COMPS",
+        "value": "V, S, MF"
+      },
+      {
+        "key": "CASTTIME",
+        "value": "One Standard Action"
+      },
+      {
+        "key": "RANGE",
+        "value": "Touch"
+      },
+      {
+        "key": "TARGETAREA",
+        "value": "Creature Touched"
+      },
+      {
+        "key": "DURATION",
+        "value": "Special"
+      },
+      {
+        "key": "SAVEINFO",
+        "value": "Will Negates"
+      },
+      {
+        "key": "SPELLRES",
+        "value": "Yes (Harmless)"
+      },
+      {
+        "key": "PRETEMPLATE",
+        "value": "1,01 - Allow Hedge Magic Spells for non-feat users"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.132"
+      },
+      {
+        "key": "DESC",
+        "value": "Dreamcatcher grants a toy an illusion of life - a comforting mental presence that can whisper reassurance, provide sensible [if rather dim] advice, and which can chase away bad dreams. The effect is actually purely mental; the psychic construct is sustained by the spell recipients desire and needs. It can be temporarily dispelled - but will soon return unless the creature sustaining it is convinced that it has truly been destroyed and stays so convinced. Dreamcatchers are normally pretty ineffectual, but can manifest as fairly formidable guardians if someone ventures into their hosts mind- or dream-scape [either improvise - this would be a dream-scenario after all - or go ahead and use the Dreamspawn template to represent the thing]."
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/distant_horizons_games/the_practical_enchanter/practical_enchanter_spells.lst",
+    "sha256": "246d323484d4d225c6b33012838872f113a5f2c3df1cf0f4e942293d6bf84778",
+    "line": 676,
+    "record_key": "Dreamcatcher"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

@@ -1,0 +1,30 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T03:04:07Z",
+  "data": {
+    "key": "Bend with the Wind",
+    "category": "Meditation",
+    "name": "Bend with the Wind",
+    "description": "Meditation allows you to regulate your body temperature, heart rate, and other attributes to resist the elements. For 24 hours after you meditate, you gain cold resistance 5 and fire resistance 5.",
+    "prerequisites": [
+      "PREABILITY:3,CATEGORY=FEAT,Body Control,Endurance,Meditation Master",
+      "PRESTAT:1,WIS=15",
+      "PRETEXT:Wis 15, Body Control, Endurance, Meditation Master."
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/faiths_and_philosophies/fap_feats.lst",
+    "sha256": "b961fea1c827f2c38ab1b1820b746b0d8f54d1676503e9d0f11e812c1fde1a4c",
+    "line": 15,
+    "record_key": "Bend with the Wind"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

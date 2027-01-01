@@ -1,0 +1,76 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-15T11:51:14Z",
+  "data": {
+    "key": "Scarab Stalker Animal Focus ~ Jackal",
+    "name": "Jackal",
+    "class": "Hunter",
+    "description": "Get +%1 competence bonus on Survival checks.|HunterAnimalFocusJackalBonus",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Scarab Stalker Animal Focus ~ Jackal"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "HunterAnimalFocusAbility"
+      },
+      {
+        "key": "VISIBLE",
+        "value": "DISPLAY"
+      },
+      {
+        "key": "PREABILITY",
+        "value": "1,CATEGORY=Special Ability,Scarab Stalker ~ Sacred Animal Focus"
+      },
+      {
+        "key": "DEFINE",
+        "value": "HunterAnimalFocusJackalBonus|0"
+      },
+      {
+        "key": "DESC",
+        "value": "Get +%1 competence bonus on Survival checks.|HunterAnimalFocusJackalBonus"
+      },
+      {
+        "key": "BONUS",
+        "value": "SKILL|Survival|HunterAnimalFocusJackalBonus|TYPE=Competence"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|HunterAnimalFocusJackalBonus|2"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|HunterAnimalFocusJackalBonus|2|PREVARGTEQ:HunterAnimalFocusLVL,8"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|HunterAnimalFocusJackalBonus|2|PREVARGTEQ:HunterAnimalFocusLVL,15"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.13"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/advanced_class_origins/aco_abilities_class.lst",
+    "sha256": "774655ff930b470196459b838950bf0e7ec0a32ba615056e9608d2a13abd3f5a",
+    "line": 222,
+    "record_key": "Scarab Stalker Animal Focus ~ Jackal"
+  },
+  "wiring_class": "computed",
+  "wiring_class_signals": [
+    "computed:pre_guard"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

@@ -1,0 +1,44 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-24T06:47:31Z",
+  "data": {
+    "key": "Genie Binder ~ Spellcasting",
+    "name": "Spellcasting",
+    "class": "Genie Binder",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Genie Binder ~ Spellcasting"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Internal"
+      },
+      {
+        "key": "TYPE",
+        "value": "GenieMasteryChoice"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Internal|AUTOMATIC|Genie Binder ~ Spellcasting Bonus|PRECLASS:1,Genie Binder=3"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/elemental_masters_handbook/support/emh_abilities_class_pu.lst",
+    "sha256": "f5409c0a69e663532c605c71a6a48177d2a1b8698ff613d78ccf7bb52be85cf1",
+    "line": 18,
+    "record_key": "Genie Binder ~ Spellcasting"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

@@ -1,0 +1,64 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-26T22:38:44Z",
+  "data": {
+    "key": "Pureblood ~ Blood Of Kings ~ Hero Among Men",
+    "name": "Blood Of Kings ~ Hero Among Men",
+    "description": "The pureblood is a leader among men and a foe to be feared",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Pureblood ~ Blood Of Kings ~ Hero Among Men"
+      },
+      {
+        "key": "SORTKEY",
+        "value": "HeroicPath_Pureblood"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Extraordinary.SpecialQuality.HeroicPathAbilities.PurebloodAbilities.BloodOfKings"
+      },
+      {
+        "key": "VISIBLE",
+        "value": "YES"
+      },
+      {
+        "key": "DESC",
+        "value": "The pureblood is a leader among men and a foe to be feared"
+      },
+      {
+        "key": "BONUS",
+        "value": "SITUATION|Bluff=When interacting with enemies of the Shadow,Diplomacy=When interacting with enemies of the Shadow,Disguise=When interacting with enemies of the Shadow,Gather Information=When interacting with enemies of the Shadow,Handle Animal=When interacting with enemies of the Shadow,Perform (Untrained)=When interacting with enemies of the Shadow,Perform (Act)=When interacting with enemies of the Shadow,Perform (Comedy)=When interacting with enemies of the Shadow,Perform (Dance)=When interacting with enemies of the Shadow,Perform (Keyboard Instruments)=When interacting with enemies of the Shadow,Perform (Oratory)=When interacting with enemies of the Shadow,Perform (Percussion Instruments)=When interacting with enemies of the Shadow,Perform (String Instruments)=When interacting with enemies of the Shadow,Perform (Wind Instruments)=When interacting with enemies of the Shadow,Perform (Sing)=When interacting with enemies of the Shadow,Use Magic Device=When interacting with enemies of the Shadow|(((TL+3)/5)*2)"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "66"
+      },
+      {
+        "key": "ASPECT",
+        "value": "SkillBonus|+%1 bonus to any Charisma-based skill used when interacting with enemies of the Shadow|(((TL+3)/5)*2)"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/fantasy_flight_games/midnight_campaign/campaign_setting/midnight_abilities_heroic_path.lst",
+    "sha256": "328194ada675d2e3487a8e04aa536e4f149b6af0d3a6310e05e63cc064a606bd",
+    "line": 500,
+    "record_key": "Pureblood ~ Blood Of Kings ~ Hero Among Men"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

@@ -1,0 +1,29 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-23T12:44:46Z",
+  "data": {
+    "key": "Serpent Lash",
+    "category": "Combat",
+    "name": "Serpent Lash",
+    "description": "You are adept at vexing multiple foes with your whip. As a standard action, you can make a disarm or trip maneuver with your whip. If it succeeds, you can make an additional disarm or trip maneuver with the same bonus against a target adjacent to the first and also within your whip's reach. In addition, you can use your whip to perform reposition maneuvers, though you take a -4 penalty on your CMB and you may only move the target toward you from its original position.",
+    "prerequisites": [
+      "PREVAREQ:HasWeaponFinesseFeat,1",
+      "PREWEAPONPROF:1,Whip"
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/campaign_setting/rival_guide/rg_feats.lst",
+    "sha256": "d2977dcf3450c5502a2642fc99ab815a431a860123f87d757f1bce1e2f5d1cc3",
+    "line": 7,
+    "record_key": "Serpent Lash"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

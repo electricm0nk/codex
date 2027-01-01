@@ -1,0 +1,81 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T01:04:11Z",
+  "data": {
+    "key": "Trait ~ Nomadic",
+    "name": "Nomadic",
+    "description": "You have lived among the Bas'o and know Sargava well. You gain a +1 trait bonus on Knowledge (Geography) and Survival checks, and one of these skills (your choice) is always a class skill for you.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Trait ~ Nomadic"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Trait.RaceTrait"
+      },
+      {
+        "key": "PREABILITY",
+        "value": "1,CATEGORY=Background,Bas'o"
+      },
+      {
+        "key": "PREMULT",
+        "value": "1,[PREABILITY:1,CATEGORY=Special Ability,Nomadic],[PREVAREQ:BypassTraitRestriction,1],[!PREABILITY:1,CATEGORY=Special Ability,TYPE.RaceTrait]"
+      },
+      {
+        "key": "PREMULT",
+        "value": "1,[PREFACT:1,TEMPLATES,IsHuman=true],[PREABILITY:1,CATEGORY=Special Ability,Adoptive Race ~ Human]"
+      },
+      {
+        "key": "DESC",
+        "value": "You have lived among the Bas'o and know Sargava well. You gain a +1 trait bonus on Knowledge (Geography) and Survival checks, and one of these skills (your choice) is always a class skill for you."
+      },
+      {
+        "key": "STACK",
+        "value": "NO"
+      },
+      {
+        "key": "MULT",
+        "value": "YES"
+      },
+      {
+        "key": "CHOOSE",
+        "value": "NUMCHOICES=1|SKILL|Knowledge (Geography)|Survival"
+      },
+      {
+        "key": "BONUS",
+        "value": "SKILL|Knowledge (Geography),Survival|1|TYPE=Trait"
+      },
+      {
+        "key": "CSKILL",
+        "value": "LIST"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.23"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/sargava_the_lost_colony/stlc_abilities.lst",
+    "sha256": "bd5e2e27981c7ab0acad61d0e5a7f28bd11616a02e2f79e7a91295b0c7c1b3d2",
+    "line": 67,
+    "record_key": "Trait ~ Nomadic"
+  },
+  "wiring_class": "computed",
+  "wiring_class_signals": [
+    "computed:choice",
+    "computed:pre_guard"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

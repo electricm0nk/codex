@@ -1,0 +1,232 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:54:15Z",
+  "data": {
+    "key": "Freerider",
+    "name": "Freerider",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "HD",
+        "value": "10"
+      },
+      {
+        "key": "TYPE",
+        "value": "PC.Prestige"
+      },
+      {
+        "key": "MAXLEVEL",
+        "value": "10"
+      },
+      {
+        "key": "BONUS",
+        "value": "COMBAT|BASEAB|classlevel(\"APPLIEDAS=NONEPIC\")|TYPE=Base.REPLACE"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|BASE.Fortitude|classlevel(\"APPLIEDAS=NONEPIC\")/2+2"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|BASE.Reflex,BASE.Will|classlevel(\"APPLIEDAS=NONEPIC\")/3"
+      }
+    ],
+    "class_lines": [
+      {
+        "line": 153,
+        "head": "CLASS:Freerider",
+        "raw_tokens": [
+          {
+            "key": "PREABILITY",
+            "value": "2,CATEGORY=FEAT,Mounted Combat,Track"
+          },
+          {
+            "key": "PRERACE",
+            "value": "1,Human%"
+          },
+          {
+            "key": "PRESKILL",
+            "value": "2,Ride=8,Wilderness Lore=4"
+          },
+          {
+            "key": "PRETEXT",
+            "value": "The character must be human from Eredane and must be decended from either a noble or one who followed a freerider."
+          }
+        ]
+      },
+      {
+        "line": 155,
+        "head": "CLASS:Freerider",
+        "raw_tokens": [
+          {
+            "key": "STARTSKILLPTS",
+            "value": "4"
+          },
+          {
+            "key": "CSKILL",
+            "value": "Climb|TYPE=Craft|Handle Animal|Intuit Direction|Jump|Listen|TYPE=Profession|Ride|Spot|Swim|Wilderness Lore"
+          }
+        ]
+      },
+      {
+        "line": 157,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "FEAT|AUTOMATIC|Simple Weapon Proficiency"
+          }
+        ]
+      },
+      {
+        "line": 158,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|All Automatic Proficiencies|All Martial Weapon Proficiencies"
+          }
+        ]
+      },
+      {
+        "line": 159,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "FEAT|AUTOMATIC|Armor Proficiency (Heavy)|Armor Proficiency (Light)|Armor Proficiency (Medium)"
+          }
+        ]
+      },
+      {
+        "line": 160,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "FEAT|AUTOMATIC|Shield Proficiency"
+          }
+        ]
+      },
+      {
+        "line": 162,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "SAB",
+            "value": "Horse Lord"
+          },
+          {
+            "key": "ABILITY",
+            "value": "FEAT|AUTOMATIC|Leadership"
+          }
+        ]
+      },
+      {
+        "line": 163,
+        "head": "2",
+        "raw_tokens": [
+          {
+            "key": "SAB",
+            "value": "Loyal Companions"
+          }
+        ]
+      },
+      {
+        "line": 164,
+        "head": "3",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "ABILITYPOOL|Freerider Feat|1"
+          }
+        ]
+      },
+      {
+        "line": 165,
+        "head": "4",
+        "raw_tokens": [
+          {
+            "key": "SAB",
+            "value": "Inspiring Leader (Su) +%|InspiringLeader"
+          },
+          {
+            "key": "BONUS",
+            "value": "VAR|InspiringLeader|CL/4"
+          },
+          {
+            "key": "DEFINE",
+            "value": "InspiringLeader|0"
+          }
+        ]
+      },
+      {
+        "line": 166,
+        "head": "5",
+        "raw_tokens": [
+          {
+            "key": "SAB",
+            "value": "Whispering Step (Ex) (+5 DC)|PREVARLT:CL,10"
+          }
+        ]
+      },
+      {
+        "line": 167,
+        "head": "6",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "ABILITYPOOL|Freerider Feat|1"
+          }
+        ]
+      },
+      {
+        "line": 168,
+        "head": "7",
+        "raw_tokens": [
+          {
+            "key": "SAB",
+            "value": "Spur (Ex)"
+          }
+        ]
+      },
+      {
+        "line": 169,
+        "head": "9",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "ABILITYPOOL|Freerider Feat|1"
+          }
+        ]
+      },
+      {
+        "line": 170,
+        "head": "10",
+        "raw_tokens": [
+          {
+            "key": "SAB",
+            "value": "Whispering Step (Ex) (full speed)"
+          }
+        ]
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/fantasy_flight_games/midnight_campaign/campaign_setting/midnight_classes.lst",
+    "sha256": "4b401bec45a3aec705bd3f7642101d2f1cca3fe758fae9bdb74a8b5d2ae2a5e9",
+    "line": 151,
+    "record_key": "Freerider"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

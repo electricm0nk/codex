@@ -1,0 +1,44 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:59:42Z",
+  "data": {
+    "key": "Desk Jockey",
+    "name": "Desk Jockey",
+    "description": "You might not have seen a lot of combat (yet) but you file one mean SFU-69/KY in triplicate blind CC'd to 3rd parties on a strictly \"need to know\" basis.",
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "FEAT"
+      },
+      {
+        "key": "TYPE",
+        "value": "General.Smart"
+      },
+      {
+        "key": "DESC",
+        "value": "You might not have seen a lot of combat (yet) but you file one mean SFU-69/KY in triplicate blind CC'd to 3rd parties on a strictly \"need to know\" basis."
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.11"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "modern/rpg_objects/blood_and_space/high_flyers_and_ground_pounders/bns_hfngp_feats.lst",
+    "sha256": "e7c1cc0ed690dd2f1185cb24dd4f053ba1ebac2d69b8e2c5c02074dc45e02e66",
+    "line": 9,
+    "record_key": "Desk Jockey"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

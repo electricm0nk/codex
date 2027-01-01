@@ -1,0 +1,32 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "data": {
+    "key": "Alertness",
+    "name": "Alertness",
+    "description": null,
+    "mod_of": {
+      "kind": "feat",
+      "key": "Alertness",
+      "category": "FEAT"
+    },
+    "raw_tokens": [
+      {
+        "key": "TYPE",
+        "value": "Watcher"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "modern/rpg_objects/modern_dispatch/090_the_watchers/moderndispatch090_feats_mod.lst",
+    "sha256": "ac514683ef1e3a12d76689533c2b21b82d1e72d04ddca67a5dc01f7fe22f4442",
+    "line": 8,
+    "record_key": "CATEGORY=FEAT|Alertness.MOD"
+  },
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

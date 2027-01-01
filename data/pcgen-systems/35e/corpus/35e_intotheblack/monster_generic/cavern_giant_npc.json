@@ -1,0 +1,112 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:23:00Z",
+  "data": {
+    "key": "Cavern Giant (NPC)",
+    "name": "Cavern Giant (NPC)",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "STARTFEATS",
+        "value": "1"
+      },
+      {
+        "key": "SIZE",
+        "value": "L"
+      },
+      {
+        "key": "MOVE",
+        "value": "Walk,30"
+      },
+      {
+        "key": "FACE",
+        "value": "10,10"
+      },
+      {
+        "key": "REACH",
+        "value": "10"
+      },
+      {
+        "key": "VISION",
+        "value": "Darkvision (60')"
+      },
+      {
+        "key": "BONUS",
+        "value": "COMBAT|AC|8|TYPE=NaturalArmor"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|STR|12"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|DEX|6"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|CON|8"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|INT|2"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|WIS|4"
+      },
+      {
+        "key": "MONCSKILL",
+        "value": "Climb|Hide|Intimidate|Listen|Spot"
+      },
+      {
+        "key": "AUTO",
+        "value": "WEAPONPROF|Stalactite"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Armtwist|Backbreaker|Great Hug|Improved Grab|Throw Stalactites"
+      },
+      {
+        "key": "NATURALATTACKS",
+        "value": "Unarmed Strike,Weapon.Natural.Melee,*1,1d4"
+      },
+      {
+        "key": "MONSTERCLASS",
+        "value": "Giant:8"
+      },
+      {
+        "key": "RACETYPE",
+        "value": "Giant"
+      },
+      {
+        "key": "LEVELADJUSTMENT",
+        "value": "10"
+      },
+      {
+        "key": "CR",
+        "value": "7"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.20"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/dragonwing_games/bastion_press/into_the_black/intotheblack_races.lst",
+    "sha256": "bf5c21010b45734c2dc7af5b204110b940a615eae40338a09a248e1736956432",
+    "line": 10,
+    "record_key": "Cavern Giant (NPC)"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

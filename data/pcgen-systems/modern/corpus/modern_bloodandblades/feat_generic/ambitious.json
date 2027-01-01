@@ -1,0 +1,52 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:59:20Z",
+  "data": {
+    "key": "Ambitious",
+    "name": "Ambitious",
+    "description": "You crave power. Money is nice, but being in charge of other people is your favorite thing. You are likely to be brought down by attempting a risky grab for power and failing.",
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "FEAT"
+      },
+      {
+        "key": "TYPE",
+        "value": "Flaws"
+      },
+      {
+        "key": "!PREABILITY",
+        "value": "1,CATEGORY=FEAT,TYPE=Flaws"
+      },
+      {
+        "key": "DESC",
+        "value": "You crave power. Money is nice, but being in charge of other people is your favorite thing. You are likely to be brought down by attempting a risky grab for power and failing."
+      },
+      {
+        "key": "COST",
+        "value": "-1"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.17"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "modern/rpg_objects/blood_and_blades/bloodandblades_feats_flaws.lst",
+    "sha256": "50d1823de1732373641d950180a74a63a8df5738cbf9ca22e159e35ff2bcab54",
+    "line": 7,
+    "record_key": "Ambitious"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

@@ -1,0 +1,72 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:54:15Z",
+  "data": {
+    "key": "Covenant Item (The Helm of the Horseman)",
+    "name": "Covenant Item (The Helm of the Horseman)",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "OUTPUTNAME",
+        "value": "The Helm of the Horseman"
+      },
+      {
+        "key": "TYPE",
+        "value": "Headgear.Magic"
+      },
+      {
+        "key": "COST",
+        "value": "0"
+      },
+      {
+        "key": "WT",
+        "value": "0"
+      },
+      {
+        "key": "MODS",
+        "value": "NO"
+      },
+      {
+        "key": "SIZE",
+        "value": "T"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.88"
+      },
+      {
+        "key": "SPELLS",
+        "value": "Magic Item|TIMES=1|CASTERLEVEL=9|Dominate Person,17|PREPCLEVEL:MIN=12"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|CHA|2|TYPE=Enhancement|PREPCLEVEL:MIN=6"
+      },
+      {
+        "key": "SPROP",
+        "value": "25 percent resistance to critical hits|PREPCLEVEL:MIN=3"
+      },
+      {
+        "key": "SPROP",
+        "value": "+4 bonus to Leadership score|PREPCLEVEL:MIN=9"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/fantasy_flight_games/midnight_campaign/campaign_setting/midnight_equip_magic_items.lst",
+    "sha256": "0e96480720e1e61d2c6a6838c24c5c464cba83ff9fe76628b78ba423ce305e58",
+    "line": 56,
+    "record_key": "Covenant Item (The Helm of the Horseman)"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

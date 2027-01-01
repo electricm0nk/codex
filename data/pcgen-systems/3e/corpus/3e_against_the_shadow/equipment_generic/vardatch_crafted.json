@@ -1,0 +1,72 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:54:08Z",
+  "data": {
+    "key": "Vardatch (Crafted)",
+    "name": "Vardatch (Crafted)",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "OUTPUTNAME",
+        "value": "Vardatch, [NAME]"
+      },
+      {
+        "key": "PROFICIENCY",
+        "value": "WEAPON|Vardatch (Crafted)"
+      },
+      {
+        "key": "TYPE",
+        "value": "Weapon.Exotic.Melee.Piercing.Slashing.Standard"
+      },
+      {
+        "key": "CRITMULT",
+        "value": "x2"
+      },
+      {
+        "key": "CRITRANGE",
+        "value": "2"
+      },
+      {
+        "key": "ALTCRITMULT",
+        "value": "x3"
+      },
+      {
+        "key": "ALTCRITRANGE",
+        "value": "1"
+      },
+      {
+        "key": "DAMAGE",
+        "value": "1d10"
+      },
+      {
+        "key": "EQMOD",
+        "value": "STEEL"
+      },
+      {
+        "key": "SIZE",
+        "value": "M"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.85"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/fantasy_flight_games/midnight_campaign/against_the_shadow/ats_equip_weap_melee.lst",
+    "sha256": "7d90e8006a1ddd28a8a5c596831968a634f0e100e9822c400532f3d437b86925",
+    "line": 24,
+    "record_key": "Vardatch (Crafted)"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

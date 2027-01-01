@@ -1,0 +1,94 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-15T20:51:08Z",
+  "data": {
+    "key": "Shifter Aspect ~ Peafowl ~ Major",
+    "name": "Major Aspect of the Peafowl",
+    "class": "Shifter Aspect",
+    "description": "Your shape changes to that of a Small peafowl. While in this form you gain low-light vision, a fly speed of 40 feet (clumsy), two talon attacks (1d3 damage), and a +4 racial bonus on Stealth checks. A peafowl canâ€™t use its fly speed to hover and must end any flying move action by landing or perching on a solid surface. A peafowl can perform a captivating dance targeting all creatures within a 15-foot cone. Each creature in the cone that can see your dance must succeed at a Will save (DC %1) or be stunned for 1 round.|10+(classlevel(\"Shifter\")/2)+CHA",
+    "raw_tokens": [
+      {
+        "key": "SORTKEY",
+        "value": "Aspect_of_the_Peafowl_3"
+      },
+      {
+        "key": "KEY",
+        "value": "Shifter Aspect ~ Peafowl ~ Major"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "SpecialQuality.Supernatural"
+      },
+      {
+        "key": "DEFINE",
+        "value": "ShifterPeafowlMajor|0"
+      },
+      {
+        "key": "DESC",
+        "value": "Your shape changes to that of a Small peafowl. While in this form you gain low-light vision, a fly speed of 40 feet (clumsy), two talon attacks (1d3 damage), and a +4 racial bonus on Stealth checks. A peafowl canâ€™t use its fly speed to hover and must end any flying move action by landing or perching on a solid surface. A peafowl can perform a captivating dance targeting all creatures within a 15-foot cone. Each creature in the cone that can see your dance must succeed at a Will save (DC %1) or be stunned for 1 round.|10+(classlevel(\"Shifter\")/2)+CHA"
+      },
+      {
+        "key": "DESC",
+        "value": "At 8th level, the stunned effect lasts for 2 rounds.|PREMULT:2,[PREVARGTEQ:ShifterPeafowlAspectLVL,8],[PREVARLT:ShifterPeafowlAspectLVL,15]"
+      },
+      {
+        "key": "DESC",
+        "value": "At 15th level the duration increases to 4 rounds.|PREVARGTEQ:ShifterPeafowlAspectLVL,15"
+      },
+      {
+        "key": "DESC",
+        "value": "Whether or not it succeeds at the initial save, a creature cannot be affected by this ability again for 24 hours."
+      },
+      {
+        "key": "MOVE",
+        "value": "Fly,0"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Low-Light Vision|PREVAREQ:ShifterPeafowlMajor,1"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Internal|AUTOMATIC|Peafowl Shifter Aspect ~ Natural Attack|PREVAREQ:ShifterPeafowlMajor,1"
+      },
+      {
+        "key": "TEMPBONUS",
+        "value": "PC|VAR|ShifterPeafowlMajor|1"
+      },
+      {
+        "key": "TEMPBONUS",
+        "value": "PC|MOVEADD|TYPE.Fly|40"
+      },
+      {
+        "key": "TEMPBONUS",
+        "value": "PC|VAR|Maneuverability|1"
+      },
+      {
+        "key": "TEMPBONUS",
+        "value": "PC|SKILL|Stealth|4|TYPE=Racial"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/heroes_of_golarion/heog_abilities_class.lst",
+    "sha256": "dd1cf1089516e3f51a57c06da70954c3cf2a4c255ab95ce00245c90d81d0aeac",
+    "line": 327,
+    "record_key": "Shifter Aspect ~ Peafowl ~ Major"
+  },
+  "wiring_class": "computed",
+  "wiring_class_signals": [
+    "computed:pre_guard",
+    "computed:tempbonus",
+    "derived:prose_formula_segment"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

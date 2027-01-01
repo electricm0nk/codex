@@ -1,0 +1,72 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-15T17:53:56Z",
+  "data": {
+    "key": "Wendo Domain ~ Erosion",
+    "name": "Erosion Domain",
+    "class": "Cleric",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Wendo Domain ~ Erosion"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "WendoDomainChoice"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Domain Power ~ Rusting Touch"
+      },
+      {
+        "key": "DEFINE",
+        "value": "DomainErosionLVL|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "DomainErosionDC|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "DomainErosionTimes|0"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|DomainErosionLVL|DomainLVL|TYPE=Domain"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|DomainErosionDC|10+(DomainErosionLVL/2)+WIS|TYPE=Domain"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|DomainErosionTimes|DomainPowerTimes|TYPE=Domain"
+      },
+      {
+        "key": "SPELLLEVEL",
+        "value": "CLASS|Medium=1|Expeditious Excavation|Medium=2|Soften Earth and Stone|Medium=3|Disable Construct|Medium=4|Rusting Grasp|Medium=5|Transmute Rock to Mud|Medium=6|Sympathetic Vibration"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/haunted_heroes_handbook/support/hhh_abilities_class_uw.lst",
+    "sha256": "f438dc7e8c85a8eff60f0ca2796cfb0df096dfa43c3a7a13e65a8fe122a7668a",
+    "line": 12,
+    "record_key": "Wendo Domain ~ Erosion"
+  },
+  "wiring_class": "derived",
+  "wiring_class_signals": [
+    "derived:bonus"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

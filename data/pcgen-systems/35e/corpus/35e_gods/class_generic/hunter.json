@@ -1,0 +1,302 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-26T22:38:24Z",
+  "data": {
+    "key": "Hunter",
+    "name": "Hunter",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "HD",
+        "value": "8"
+      },
+      {
+        "key": "TYPE",
+        "value": "PC.Prestige"
+      },
+      {
+        "key": "MAXLEVEL",
+        "value": "10"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.16"
+      },
+      {
+        "key": "BONUS",
+        "value": "COMBAT|BASEAB|(classlevel(\"APPLIEDAS=NONEPIC\")-1)/4+(classlevel(\"APPLIEDAS=NONEPIC\")-1)"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|Fortitude,Will|(classlevel(\"APPLIEDAS=NONEPIC\")/3)"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|Reflex|(classlevel(\"APPLIEDAS=NONEPIC\")/2+1)"
+      },
+      {
+        "key": "FACT",
+        "value": "Abb|Hntr"
+      }
+    ],
+    "mods": [
+      {
+        "path": "35e/alderac_entertainment_group/gods/gods_35e/aeg_gods_classes_prestige_35e.lst",
+        "line": 10,
+        "raw_tokens": [
+          {
+            "key": "PRE",
+            "value": ".CLEAR"
+          },
+          {
+            "key": "PREABILITY",
+            "value": "2,CATEGORY=FEAT,Track,Weapon Focus (TYPE=Ranged)"
+          },
+          {
+            "key": "PRESKILL",
+            "value": "4,Hide=6,Move Silently=6,Spot=6,Survival=4"
+          },
+          {
+            "key": "PRETEXT",
+            "value": "Must have a +6 or greater total attack bonus with at least one ranged weapon and +2 or higher racial modifier to Move Silent checks."
+          }
+        ],
+        "class_lines": []
+      },
+      {
+        "path": "35e/alderac_entertainment_group/gods/gods_35e/aeg_gods_classes_prestige_35e.lst",
+        "line": 12,
+        "raw_tokens": [
+          {
+            "key": "CSKILL",
+            "value": ".CLEAR"
+          },
+          {
+            "key": "CSKILL",
+            "value": "Climb|Hide|Jump|Listen|Move Silently|Search|Spot|Survival|Use Rope"
+          }
+        ],
+        "class_lines": []
+      }
+    ],
+    "effective_tokens": [
+      {
+        "key": "HD",
+        "value": "8"
+      },
+      {
+        "key": "TYPE",
+        "value": "PC.Prestige"
+      },
+      {
+        "key": "MAXLEVEL",
+        "value": "10"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.16"
+      },
+      {
+        "key": "BONUS",
+        "value": "COMBAT|BASEAB|(classlevel(\"APPLIEDAS=NONEPIC\")-1)/4+(classlevel(\"APPLIEDAS=NONEPIC\")-1)"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|Fortitude,Will|(classlevel(\"APPLIEDAS=NONEPIC\")/3)"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|Reflex|(classlevel(\"APPLIEDAS=NONEPIC\")/2+1)"
+      },
+      {
+        "key": "FACT",
+        "value": "Abb|Hntr"
+      },
+      {
+        "key": "PREABILITY",
+        "value": "2,CATEGORY=FEAT,Track,Weapon Focus (TYPE=Ranged)"
+      },
+      {
+        "key": "PRESKILL",
+        "value": "4,Hide=6,Move Silently=6,Spot=6,Survival=4"
+      },
+      {
+        "key": "PRETEXT",
+        "value": "Must have a +6 or greater total attack bonus with at least one ranged weapon and +2 or higher racial modifier to Move Silent checks."
+      },
+      {
+        "key": "CSKILL",
+        "value": "Climb|Hide|Jump|Listen|Move Silently|Search|Spot|Survival|Use Rope"
+      }
+    ],
+    "class_lines": [
+      {
+        "line": 47,
+        "head": "CLASS:Hunter",
+        "raw_tokens": [
+          {
+            "key": "PREABILITY",
+            "value": "2,CATEGORY=FEAT,Track,Weapon Focus (TYPE=Ranged)"
+          },
+          {
+            "key": "PRESKILL",
+            "value": "4,Hide=6,Move Silently=6,Spot=6,Survival=4"
+          },
+          {
+            "key": "PRETEXT",
+            "value": "Must have a +6 or greater total attack bonus with at least one ranged weapon and +2 or higher racial modifier to Move Silent checks."
+          }
+        ]
+      },
+      {
+        "line": 49,
+        "head": "CLASS:Hunter",
+        "raw_tokens": [
+          {
+            "key": "STARTSKILLPTS",
+            "value": "4"
+          },
+          {
+            "key": "CSKILL",
+            "value": "Climb|Hide|Jump|Listen|Move Silently|Search|Spot|Use Rope|Survival"
+          }
+        ]
+      },
+      {
+        "line": 51,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Internal|AUTOMATIC|TYPE=WeaponProfMartial"
+          }
+        ]
+      },
+      {
+        "line": 52,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "FEAT|AUTOMATIC|Armor Proficiency (Light)"
+          }
+        ]
+      },
+      {
+        "line": 54,
+        "head": "1:REPEATLEVEL:3",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "ABILITYPOOL|Hunter Feat|1"
+          }
+        ]
+      },
+      {
+        "line": 55,
+        "head": "2",
+        "raw_tokens": [
+          {
+            "key": "SAB",
+            "value": "Crack Shot"
+          },
+          {
+            "key": "BONUS",
+            "value": "VAR|CrackShotMult|1"
+          }
+        ]
+      },
+      {
+        "line": 56,
+        "head": "3",
+        "raw_tokens": [
+          {
+            "key": "SAB",
+            "value": "Vital Shot"
+          },
+          {
+            "key": "BONUS",
+            "value": "VAR|VitalShotCritRangeBonusedWeapons|1"
+          }
+        ]
+      },
+      {
+        "line": 57,
+        "head": "5",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "VAR|VitalShotCritRangeBonusedWeapons|1"
+          }
+        ]
+      },
+      {
+        "line": 58,
+        "head": "6",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "VAR|CrackShotMult|1"
+          }
+        ]
+      },
+      {
+        "line": 59,
+        "head": "7",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "VAR|VitalShotCritRangeBonusedWeapons|1"
+          }
+        ]
+      },
+      {
+        "line": 60,
+        "head": "8",
+        "raw_tokens": [
+          {
+            "key": "SAB",
+            "value": "Arrow of Death"
+          }
+        ]
+      },
+      {
+        "line": 61,
+        "head": "9",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "VAR|VitalShotCritRangeBonusedWeapons|1"
+          }
+        ]
+      },
+      {
+        "line": 62,
+        "head": "10",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "VAR|CrackShotMult|1"
+          }
+        ]
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/alderac_entertainment_group/gods/aeg_gods_classes_prestige.lst",
+    "sha256": "e02b9231594a0e07cde4e510fbda1370e9a4b3b1ab09136810022f8484e5e5d0",
+    "line": 45,
+    "record_key": "Hunter"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

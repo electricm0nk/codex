@@ -1,0 +1,67 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T06:22:29Z",
+  "data": {
+    "key": "Codex-Named Unit (trait_divine_anthology_da_abilities_lst_70)",
+    "name": "Codex-Named Unit (trait_divine_anthology_da_abilities_lst_70)",
+    "description": "You add the following spells to the paladin spell list at the indicated levels: command (1st), forbid action APG (1st), suggestion (to fulfill a prior promise only; 2nd), lesser geas (3rd), geas/quest (4th).",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "[redacted PI]"
+      },
+      {
+        "key": "NAMEISPI",
+        "value": "YES"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Trait.ReligionTrait"
+      },
+      {
+        "key": "PREDEITY",
+        "value": "1,Kols"
+      },
+      {
+        "key": "PREMULT",
+        "value": "[redacted PI]"
+      },
+      {
+        "key": "DESC",
+        "value": "You add the following spells to the paladin spell list at the indicated levels: command (1st), forbid action APG (1st), suggestion (to fulfill a prior promise only; 2nd), lesser geas (3rd), geas/quest (4th)."
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.18"
+      },
+      {
+        "key": "SPELLLEVEL",
+        "value": "CLASS|Paladin=1|Command,Forbid Action|Paladin=2|Suggestion (to fulfill a prior promise only)|Paladin=3|Geas (Lesser)|Paladin=4|Geas/Quest"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/divine_anthology/da_abilities.lst",
+    "sha256": "db33b6dcf7b49a80984bfb5e7351274f23544dab2ca230ceaf4685a4e64f85b0",
+    "line": 70,
+    "record_key": "Codex-Named Unit (trait_divine_anthology_da_abilities_lst_70)"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "PI-REDACTED",
+  "pi_field": "name,raw_tokens",
+  "pi_marker": "redacted",
+  "codex_generated_name": true,
+  "rename": {
+    "reason": "name_pi_blocked",
+    "coordinate": "divine_anthology:da_abilities.lst:70"
+  }
+}

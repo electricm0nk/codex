@@ -1,0 +1,56 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-11T22:27:09Z",
+  "data": {
+    "key": "Makeshift Scrapper ~ Improvised Weapons",
+    "name": "Improvised Weapons",
+    "class": "Rogue",
+    "description": "A makeshift scrapper gains Catch Off-Guard and Throw Anything as bonus feats.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Makeshift Scrapper ~ Improvised Weapons"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Rogue Class Feature.ArchetypeAbility.SpecialQuality.Extraordinary.RogueTrapfinding"
+      },
+      {
+        "key": "DESC",
+        "value": "A makeshift scrapper gains Catch Off-Guard and Throw Anything as bonus feats."
+      },
+      {
+        "key": "ABILITY",
+        "value": "FEAT|AUTOMATIC|Catch Off-Guard"
+      },
+      {
+        "key": "ABILITY",
+        "value": "FEAT|AUTOMATIC|Throw Anything"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.15"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/melee_tactics_toolbox/mtt_abilities_class.lst",
+    "sha256": "e34778d22f859f1d8526b7d5c06ed2528032f7ca0a304c5338a5e6d8e2585181",
+    "line": 54,
+    "record_key": "Makeshift Scrapper ~ Improvised Weapons"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

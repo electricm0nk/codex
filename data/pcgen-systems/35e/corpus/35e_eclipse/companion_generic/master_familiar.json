@@ -1,0 +1,56 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:22:16Z",
+  "data": {
+    "key": "Master ~ Familiar",
+    "name": "Familiar",
+    "description": "You have a familiar companion",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Master ~ Familiar"
+      },
+      {
+        "key": "SORTKEY",
+        "value": "Companion_2_b"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "DEFINE",
+        "value": "FamiliarLvl|0"
+      },
+      {
+        "key": "DESC",
+        "value": "You have a familiar companion"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|MasterFamiliarLvl|BaseCompanionLvl|TYPE=Companion"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.27"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/distant_horizons_games/eclipse_d20_classless/eclipse_abilities_companion.lst",
+    "sha256": "17e5ca8ebb10edbb8f8287a641faad96f95ab112322b6dff2fab4526a53d33fd",
+    "line": 15,
+    "record_key": "Master ~ Familiar"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

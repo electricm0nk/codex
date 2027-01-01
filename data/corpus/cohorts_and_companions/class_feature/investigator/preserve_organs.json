@@ -1,0 +1,73 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T06:47:31Z",
+  "data": {
+    "key": "Investigator ~ Discovery ~ Preserve Organs",
+    "name": "Preserve Organs",
+    "class": "Investigator",
+    "description": "You learn how to preserve and protect your vital organs, reducing the chance of a mortal wound. When a critical hit or sneak attack is scored on you, there is a %1%% chance that the critical hit or sneak attack is negated and damage is instead rolled normally. This does not stack with similar abilities that negate critical hits and sneak attacks (such as fortification armor).|25*count(\"ABILITIES\",\"CATEGORY=Special Ability\",\"NAME=Preserve Organs\")",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Investigator ~ Discovery ~ Preserve Organs"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "InvestigatorAlchemistDiscovery.SpecialQuality.Extraordinary"
+      },
+      {
+        "key": "PREABILITY",
+        "value": "1,CATEGORY=Archetype,Investigator Archetype ~ Dread Investigator"
+      },
+      {
+        "key": "SOURCELONG",
+        "value": "Ultimate Magic"
+      },
+      {
+        "key": "SOURCESHORT",
+        "value": "UM"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.17"
+      },
+      {
+        "key": "DESC",
+        "value": "You learn how to preserve and protect your vital organs, reducing the chance of a mortal wound. When a critical hit or sneak attack is scored on you, there is a %1%% chance that the critical hit or sneak attack is negated and damage is instead rolled normally. This does not stack with similar abilities that negate critical hits and sneak attacks (such as fortification armor).|25*count(\"ABILITIES\",\"CATEGORY=Special Ability\",\"NAME=Preserve Organs\")"
+      },
+      {
+        "key": "STACK",
+        "value": "YES"
+      },
+      {
+        "key": "MULT",
+        "value": "YES"
+      },
+      {
+        "key": "CHOOSE",
+        "value": "NUMCHOICES=3|NOCHOICE"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/cohorts_and_companions/cac_abilities_class.lst",
+    "sha256": "f111ca0b7a9ba2483010743dd96db4dfa75b79d81fac760d54373ec7240fc664",
+    "line": 54,
+    "record_key": "Investigator ~ Discovery ~ Preserve Organs"
+  },
+  "wiring_class": "derived",
+  "wiring_class_signals": [
+    "derived:prose_formula_segment",
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

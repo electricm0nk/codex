@@ -1,0 +1,60 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T18:03:18Z",
+  "data": {
+    "key": "SKILLCHIP2",
+    "name": "Skill Software",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "SKILLCHIP2"
+      },
+      {
+        "key": "NAMEOPT",
+        "value": "NONAME"
+      },
+      {
+        "key": "TYPE",
+        "value": "SkillChipSoftware2"
+      },
+      {
+        "key": "COST",
+        "value": "0"
+      },
+      {
+        "key": "VISIBLE",
+        "value": "QUALIFY"
+      },
+      {
+        "key": "!PRETYPE",
+        "value": "1,EQMODTYPE=SkillChipSoftware2"
+      },
+      {
+        "key": "BONUS",
+        "value": "SKILLRANK|%CHOICE|2|PRERACE:1,TYPE=Robot"
+      },
+      {
+        "key": "CHOOSE",
+        "value": "SKILL|Computer Use|Demolitions|Disable Device|Listen|Repair|Search|Spot|TITLE=Skill Chip"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "modern/wizards_of_the_coast/msrd/future/future_robots/futurerobots_equipmods.lst",
+    "sha256": "735f3d8765ba85018b728cf824685b679fdb321fd510b24a62eeedb0b40b627e",
+    "line": 32,
+    "record_key": "SKILLCHIP2"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

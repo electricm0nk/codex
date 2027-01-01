@@ -1,0 +1,230 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:51:38Z",
+  "data": {
+    "key": "Cardinal",
+    "name": "Cardinal",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "NAMEISPI",
+        "value": "NO"
+      },
+      {
+        "key": "HD",
+        "value": "6"
+      },
+      {
+        "key": "TYPE",
+        "value": "Prestige.PC"
+      },
+      {
+        "key": "MAXLEVEL",
+        "value": "10"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.43"
+      },
+      {
+        "key": "BONUS",
+        "value": "COMBAT|BASEAB|classlevel(\"APPLIEDAS=NONEPIC\")/2|TYPE=Base.REPLACE"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|BASE.Fortitude,BASE.Reflex|classlevel(\"APPLIEDAS=NONEPIC\")/3"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|BASE.Will|classlevel(\"APPLIEDAS=NONEPIC\")/2+2"
+      },
+      {
+        "key": "FACT",
+        "value": "Abb|Cnl"
+      }
+    ],
+    "class_lines": [
+      {
+        "line": 168,
+        "head": "CLASS:Cardinal",
+        "raw_tokens": [
+          {
+            "key": "PREABILITY",
+            "value": "1,CATEGORY=FEAT,Leadership"
+          },
+          {
+            "key": "PRECLASS",
+            "value": "1,Priest=7"
+          },
+          {
+            "key": "PRESKILL",
+            "value": "1,Diplomacy=12"
+          },
+          {
+            "key": "PRESTAT",
+            "value": "1,CHA=13"
+          },
+          {
+            "key": "PRETEXT",
+            "value": "Must have been promoted to Bishop."
+          }
+        ]
+      },
+      {
+        "line": 170,
+        "head": "CLASS:Cardinal",
+        "raw_tokens": [
+          {
+            "key": "STARTSKILLPTS",
+            "value": "4"
+          },
+          {
+            "key": "CSKILL",
+            "value": "Appraise|Bluff|Concentration|Decipher Script|Diplomacy|Forgery|Gather Information|Heal|Innuendo|Intimidate|TYPE=Knowledge|Listen|Read Lips|Ride|Sense Motive|Speak Language|Spot"
+          }
+        ]
+      },
+      {
+        "line": 171,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "SAB",
+            "value": "Entourage"
+          },
+          {
+            "key": "SAB",
+            "value": "Guard"
+          },
+          {
+            "key": "SAB",
+            "value": "Social Standing % (Ex)|BFSocialStanding"
+          },
+          {
+            "key": "SAB",
+            "value": "Theological Wisdom (Ex)"
+          },
+          {
+            "key": "BONUS",
+            "value": "VAR|BFSocialStanding|4"
+          },
+          {
+            "key": "DEFINE",
+            "value": "BFSocialStanding|0"
+          }
+        ]
+      },
+      {
+        "line": 172,
+        "head": "2",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "VAR|BFLayHands|1"
+          },
+          {
+            "key": "BONUS",
+            "value": "VAR|BFAuraFear|1"
+          }
+        ]
+      },
+      {
+        "line": 173,
+        "head": "3",
+        "raw_tokens": [
+          {
+            "key": "SAB",
+            "value": "Remove Curse (Sp)"
+          }
+        ]
+      },
+      {
+        "line": 174,
+        "head": "4",
+        "raw_tokens": [
+          {
+            "key": "SAB",
+            "value": "Remove Blindness/Deafness (Sp)"
+          }
+        ]
+      },
+      {
+        "line": 175,
+        "head": "5",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "ABILITYPOOL|FEAT|1"
+          }
+        ]
+      },
+      {
+        "line": 176,
+        "head": "6",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "VAR|BFLayHands|1"
+          }
+        ]
+      },
+      {
+        "line": 177,
+        "head": "7",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "VAR|BFSocialStanding|1"
+          }
+        ]
+      },
+      {
+        "line": 178,
+        "head": "8",
+        "raw_tokens": [
+          {
+            "key": "SAB",
+            "value": "Divination (Sp)"
+          }
+        ]
+      },
+      {
+        "line": 179,
+        "head": "9",
+        "raw_tokens": [
+          {
+            "key": "SAB",
+            "value": "Divine Power (Sp)"
+          }
+        ]
+      },
+      {
+        "line": 180,
+        "head": "10",
+        "raw_tokens": [
+          {
+            "key": "SAB",
+            "value": "Excommunicate (Su)"
+          }
+        ]
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/avalanche_press/black_flags/blackflags_classes.lst",
+    "sha256": "df1c418a9331da1e63c266d62adbff42e1fbe15112b97ac934b7e4ee7c4367dc",
+    "line": 166,
+    "record_key": "Cardinal"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

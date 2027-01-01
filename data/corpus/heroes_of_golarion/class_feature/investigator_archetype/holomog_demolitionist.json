@@ -1,0 +1,112 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-15T20:51:08Z",
+  "data": {
+    "key": "Investigator Archetype ~ Holomog Demolitionist",
+    "name": "Holomog Demolitionist",
+    "class": "Investigator Archetype",
+    "description": "Holomog is an ancient nation built on even more ancient ruins. Its renowned civil engineers develop skills that allow them to take full advantage of their environments.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Investigator Archetype ~ Holomog Demolitionist"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.18"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Archetype"
+      },
+      {
+        "key": "TYPE",
+        "value": "Archetype.InvestigatorArchetype"
+      },
+      {
+        "key": "PRECLASS",
+        "value": "1,Investigator=1"
+      },
+      {
+        "key": "PREMULT",
+        "value": "1,[PREABILITY:1,CATEGORY=Archetype,Investigator Archetype ~ Holomog Demolitionist],[!PREFACT:1,ABILITIES,Investigator_Archetype_PoisonLore=True,Investigator_Archetype_PoisonResistance=True,Investigator_Archetype_Talent3=True,Investigator_Archetype_Talent9=True]"
+      },
+      {
+        "key": "DESC",
+        "value": "Holomog is an ancient nation built on even more ancient ruins. Its renowned civil engineers develop skills that allow them to take full advantage of their environments."
+      },
+      {
+        "key": "ABILITY",
+        "value": "Investigator Class Feature|AUTOMATIC|Holomog Demolitionist ~ Structural Knowledge|PRECLASS:1,Investigator=2"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Investigator Class Feature|AUTOMATIC|Holomog Demolitionist ~ Structural Insight|PRECLASS:1,Investigator=2"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Investigator Class Feature|AUTOMATIC|Holomog Demolitionist ~ Ricochet|PRECLASS:1,Investigator=3"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Investigator Class Feature|AUTOMATIC|Holomog Demolitionist ~ Battlefield Preparation|PRECLASS:1,Investigator=6"
+      },
+      {
+        "key": "COST",
+        "value": "0"
+      },
+      {
+        "key": "FACT",
+        "value": "Investigator_Archetype_PoisonLore|True"
+      },
+      {
+        "key": "FACT",
+        "value": "Investigator_Archetype_PoisonResistance|True"
+      },
+      {
+        "key": "FACT",
+        "value": "Investigator_Archetype_Talent3|True"
+      },
+      {
+        "key": "FACT",
+        "value": "Investigator_Archetype_Talent9|True"
+      },
+      {
+        "key": "FACT",
+        "value": "Investigator_CF_PoisonLore|True"
+      },
+      {
+        "key": "FACT",
+        "value": "Investigator_CF_PoisonResistance|True"
+      },
+      {
+        "key": "FACT",
+        "value": "Investigator_CF_Talent3|True"
+      },
+      {
+        "key": "FACT",
+        "value": "Investigator_CF_Talent9|True"
+      },
+      {
+        "key": "ASPECT",
+        "value": "Archetype Base Class|Investigator"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/heroes_of_golarion/heog_abilities_class.lst",
+    "sha256": "dd1cf1089516e3f51a57c06da70954c3cf2a4c255ab95ce00245c90d81d0aeac",
+    "line": 11,
+    "record_key": "Investigator Archetype ~ Holomog Demolitionist"
+  },
+  "wiring_class": "computed",
+  "wiring_class_signals": [
+    "computed:pre_guard"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

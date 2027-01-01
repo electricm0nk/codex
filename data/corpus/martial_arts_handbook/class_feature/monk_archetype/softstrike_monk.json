@@ -1,0 +1,124 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-15T10:06:43Z",
+  "data": {
+    "key": "Monk Archetype ~ Softstrike Monk ",
+    "name": "Softstrike Monk",
+    "class": "Monk Archetype",
+    "description": "The practices of softstrike monks date back to the peaceful eras of Imperial Lung Wa. Still common among warriors today, softstrike monks employ a nonlethal but effective form of combat.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Monk Archetype ~ Softstrike Monk "
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Archetype"
+      },
+      {
+        "key": "TYPE",
+        "value": "Archetype.MonkArchetype.Unchained Monk Archetype"
+      },
+      {
+        "key": "PRECLASS",
+        "value": "1,Monk=1"
+      },
+      {
+        "key": "PREMULT",
+        "value": "1,[PREABILITY:1,CATEGORY=Archetype,Monk Archetype ~ Softstrike Monk],[!PREFACT:1,ABILITIES,Monk_Archetype_Proficiencies=True,Monk_Archetype_UnarmedStrike=True,Monk_Archetype_BonusFeat6=True,Monk_Archetype_BonusFeat10=True,Monk_Archetype_WholenessOfBody=True,Monk_Archetype_QuiveringPalm=True,Monk_Archetype_EmptyBody=True]"
+      },
+      {
+        "key": "DESC",
+        "value": "The practices of softstrike monks date back to the peaceful eras of Imperial Lung Wa. Still common among warriors today, softstrike monks employ a nonlethal but effective form of combat."
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Softstrike Monk ~ Weapon Proficiency|Softstrike Monk ~ Feather Touch|Softstrike Monk ~ Nonlethal Strikes|Softstrike Monk ~ Tenet of Life|PRECLASS:1,Monk=1"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Softstrike Monk ~ Life-Giving Blows|PRECLASS:1,Monk=6"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Softstrike Monk ~ Wholeness of Body and Spirit|PRECLASS:1,Monk=7"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Softstrike Monk ~ Incapacitating Palm|PRECLASS:1,Monk=15"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Softstrike Monk ~ Resilient Body|PRECLASS:1,Monk=19"
+      },
+      {
+        "key": "COST",
+        "value": "0"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.6"
+      },
+      {
+        "key": "FACT",
+        "value": "Monk_Archetype_Proficiencies|true"
+      },
+      {
+        "key": "FACT",
+        "value": "Monk_Archetype_UnarmedStrike|true"
+      },
+      {
+        "key": "FACT",
+        "value": "Monk_Archetype_BonusFeat6|true"
+      },
+      {
+        "key": "FACT",
+        "value": "Monk_Archetype_BonusFeat10|true"
+      },
+      {
+        "key": "FACT",
+        "value": "Monk_Archetype_WholenessOfBody|true"
+      },
+      {
+        "key": "FACT",
+        "value": "Monk_Archetype_QuiveringPalm|true"
+      },
+      {
+        "key": "FACT",
+        "value": "Monk_Archetype_EmptyBody|true"
+      },
+      {
+        "key": "FACT",
+        "value": "Monk_CF_Proficiencies|true"
+      },
+      {
+        "key": "FACT",
+        "value": "Monk_CF_BonusFeat6|true"
+      },
+      {
+        "key": "FACT",
+        "value": "Monk_CF_BonusFeat10|true"
+      },
+      {
+        "key": "FACT",
+        "value": "Monk_CF_EmptyBody|true"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/martial_arts_handbook/mah_abilities_class.lst",
+    "sha256": "e49667178a3dca3680cdb8e95392216fb7eecfe1311aca4a24cde568ed69f925",
+    "line": 49,
+    "record_key": "Monk Archetype ~ Softstrike Monk "
+  },
+  "wiring_class": "computed",
+  "wiring_class_signals": [
+    "computed:pre_guard"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

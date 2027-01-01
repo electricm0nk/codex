@@ -1,0 +1,76 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T18:02:03Z",
+  "data": {
+    "key": "Riot Shield of Fear +1",
+    "name": "Riot Shield of Fear +1",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "TYPE",
+        "value": "FX.Shield.Heavy.Specific"
+      },
+      {
+        "key": "COST",
+        "value": "18"
+      },
+      {
+        "key": "WT",
+        "value": "6"
+      },
+      {
+        "key": "ACCHECK",
+        "value": "0"
+      },
+      {
+        "key": "BASEITEM",
+        "value": "Shield (Riot)"
+      },
+      {
+        "key": "EQMOD",
+        "value": "PLUS1S"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "ArcanaFXItems"
+      },
+      {
+        "key": "SPELLFAILURE",
+        "value": "30"
+      },
+      {
+        "key": "SPELLS",
+        "value": "Magic Item|TIMES=3|CASTERLEVEL=3|Cause Fear,11"
+      },
+      {
+        "key": "BONUS",
+        "value": "COMBAT|AC|2|PREABILITY:1,CATEGORY=FEAT,Armor Proficiency (Medium)|TYPE=Equipment.REPLACE"
+      },
+      {
+        "key": "SPROP",
+        "value": "Res(+2)"
+      },
+      {
+        "key": "SPROP",
+        "value": "Transparent plastic, not hindering sight"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "modern/wizards_of_the_coast/msrd/arcana/basics/arcanabasics_equip_fx.lst",
+    "sha256": "ee06518ae09f169cad042f602f835c791d24bb5a8df5f288b10d287bc9774797",
+    "line": 7,
+    "record_key": "Riot Shield of Fear +1"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

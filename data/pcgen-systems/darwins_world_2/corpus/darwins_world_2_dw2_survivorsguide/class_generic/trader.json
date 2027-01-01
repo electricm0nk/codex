@@ -1,0 +1,198 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T18:05:33Z",
+  "data": {
+    "key": "Trader",
+    "name": "Trader",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "HD",
+        "value": "6"
+      },
+      {
+        "key": "TYPE",
+        "value": "Base.Advanced"
+      },
+      {
+        "key": "MAXLEVEL",
+        "value": "10"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.104"
+      },
+      {
+        "key": "DEFINE",
+        "value": "Reputation|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "Wealth|0"
+      },
+      {
+        "key": "BONUS",
+        "value": "COMBAT|BASEAB|(classlevel(\"APPLIEDAS=NONEPIC\")/2)"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|BASE.Fortitude|classlevel(\"APPLIEDAS=NONEPIC\")/3"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|BASE.Reflex|classlevel(\"APPLIEDAS=NONEPIC\")/3"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|BASE.Will|(classlevel(\"APPLIEDAS=NONEPIC\")+3)*2/5"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|ClassDefense|(CL+1)/2"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|Reputation|1+((CL-1)/3)"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|ActionLVL|CL"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|Action|6+(CL/2)"
+      },
+      {
+        "key": "FACT",
+        "value": "Abb|Tra"
+      }
+    ],
+    "class_lines": [
+      {
+        "line": 285,
+        "head": "CLASS:Trader",
+        "raw_tokens": [
+          {
+            "key": "PRESKILL",
+            "value": "2,Diplomacy=6,Gather Information=3"
+          },
+          {
+            "key": "PRETOTALAB",
+            "value": "1"
+          }
+        ]
+      },
+      {
+        "line": 287,
+        "head": "CLASS:Trader",
+        "raw_tokens": [
+          {
+            "key": "STARTSKILLPTS",
+            "value": "7"
+          },
+          {
+            "key": "CSKILL",
+            "value": "Bluff|Drive|Diplomacy|Forgery|Gather Information|Handle Animal|Intimidate|Knowledge (Business)|Knowledge (Current Events)|Navigate|Ride|Search|Sense Motive|Speak Language|Spot"
+          }
+        ]
+      },
+      {
+        "line": 288,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "ABILITYPOOL|Trader Feat|(CL/3)"
+          }
+        ]
+      },
+      {
+        "line": 290,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Trader Class Feature|AUTOMATIC|Trader ~ Ear to the Ground"
+          }
+        ]
+      },
+      {
+        "line": 291,
+        "head": "2",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Trader Class Feature|AUTOMATIC|Trader ~ Money Talks"
+          }
+        ]
+      },
+      {
+        "line": 292,
+        "head": "4",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Trader Class Feature|AUTOMATIC|Trader ~ Going Once Going Twice"
+          }
+        ]
+      },
+      {
+        "line": 293,
+        "head": "5",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Trader Class Feature|AUTOMATIC|Trader ~ Read the Signs"
+          }
+        ]
+      },
+      {
+        "line": 294,
+        "head": "7",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Trader Class Feature|AUTOMATIC|Trader ~ Sucker Born Every Minute"
+          }
+        ]
+      },
+      {
+        "line": 295,
+        "head": "8",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Trader Class Feature|AUTOMATIC|Trader ~ Leadership"
+          }
+        ]
+      },
+      {
+        "line": 296,
+        "head": "10",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Trader Class Feature|AUTOMATIC|Trader ~ Professional Courtesy"
+          }
+        ]
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "darwins_world_2/rpg_objects/darwins_world_2/survivors_guide/dw2sg_classes.lst",
+    "sha256": "f82ee99b1f66db75d87163f00ee36bb0fac51b3be20188693f528a7a432e7b41",
+    "line": 283,
+    "record_key": "Trader"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

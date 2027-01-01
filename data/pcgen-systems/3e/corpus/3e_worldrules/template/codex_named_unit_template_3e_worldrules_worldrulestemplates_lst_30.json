@@ -1,0 +1,83 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:56:39Z",
+  "data": {
+    "key": "Codex-Named Unit (template_3e_worldrules_worldrulestemplates_lst_30)",
+    "name": "Codex-Named Unit (template_3e_worldrules_worldrulestemplates_lst_30)",
+    "raw_tokens": [
+      {
+        "key": "NAMEISPI",
+        "value": "YES"
+      },
+      {
+        "key": "LEVELADJUSTMENT",
+        "value": "RacialAdjust+1"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.14-15"
+      },
+      {
+        "key": "PRERACE",
+        "value": "1,1st Generation Mutant,2nd Generation Mutant,3rd Generation Mutant"
+      },
+      {
+        "key": "!PRETEMPLATE",
+        "value": "1,[redacted PI],[redacted PI],[redacted PI],Guardian,[redacted PI],[redacted PI],Radical,[redacted PI],[redacted PI],[redacted PI]"
+      },
+      {
+        "key": "BONUS",
+        "value": "SKILL|Craft (Tinker)|2|TYPE=Racial"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|INT|2"
+      },
+      {
+        "key": "FAVOREDCLASS",
+        "value": "Thinker"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Internal|AUTOMATIC|TYPE=WeaponProfMartial"
+      },
+      {
+        "key": "AUTO",
+        "value": "LANG|Unislang"
+      },
+      {
+        "key": "LANGBONUS",
+        "value": "Gutter Talk,Trade"
+      },
+      {
+        "key": "REMOVABLE",
+        "value": "NO"
+      },
+      {
+        "key": "SUBRACE",
+        "value": "[redacted PI]"
+      }
+    ],
+    "description": null
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/rpg_objects/darwins_world/world_rules/worldrulestemplates.lst",
+    "sha256": "5b1902a4263db9ee1d49d716984348d0755ec2573f113e60cca724374512ab2e",
+    "line": 30,
+    "record_key": "Codex-Named Unit (template_3e_worldrules_worldrulestemplates_lst_30)"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:simple_filename_kind_ingest"
+  ],
+  "license": "PI-REDACTED",
+  "pi_field": "name,raw_tokens",
+  "pi_marker": "redacted",
+  "codex_generated_name": true,
+  "rename": {
+    "reason": "name_pi_blocked",
+    "coordinate": "3e_worldrules:worldrulestemplates.lst:30"
+  }
+}

@@ -1,0 +1,98 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T18:03:18Z",
+  "data": {
+    "key": "Robot",
+    "name": "Robot",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "HD",
+        "value": "10"
+      },
+      {
+        "key": "TYPE",
+        "value": "Monster"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "FutureRobots"
+      },
+      {
+        "key": "BONUS",
+        "value": "COMBAT|BASEAB|classlevel(\"APPLIEDAS=NONEPIC\")*3/4|TYPE=Base.REPLACE"
+      },
+      {
+        "key": "BONUS",
+        "value": "FEAT|POOL|-1*floor(TL/3)|!PREEQUIP:1,Robot Software (Feat Web)"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|BASE.Will,BASE.Fortitude,BASE.Reflex|classlevel(\"APPLIEDAS=NONEPIC\")/3"
+      },
+      {
+        "key": "FACT",
+        "value": "ClassType|Monster"
+      }
+    ],
+    "class_lines": [
+      {
+        "line": 9,
+        "head": "CLASS:Robot",
+        "raw_tokens": [
+          {
+            "key": "PRERACETYPE",
+            "value": "Robot"
+          }
+        ]
+      },
+      {
+        "line": 11,
+        "head": "CLASS:Robot",
+        "raw_tokens": [
+          {
+            "key": "MODTOSKILLS",
+            "value": "NO"
+          }
+        ]
+      },
+      {
+        "line": 12,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "SKILLPOOL|NUMBER|(1+INT)*4|PREEQUIP:1,Robot Software (Skill Web)"
+          }
+        ]
+      },
+      {
+        "line": 13,
+        "head": "2:REPEATLEVEL:1",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "SKILLPOOL|NUMBER|1+INT|PREEQUIP:1,Robot Software (Skill Web)"
+          }
+        ]
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "modern/wizards_of_the_coast/msrd/future/future_robots/futurerobots_classes.lst",
+    "sha256": "6e0e698435718fa0dc71e2f208b988e785e6b287b0ac18a533bfc1b79a72054e",
+    "line": 7,
+    "record_key": "Robot"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

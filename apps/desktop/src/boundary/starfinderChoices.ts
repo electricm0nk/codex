@@ -3,6 +3,7 @@ import { formatError, hasTauriRuntime } from './runtime';
 import type { DiagnosticDto } from './loadCreateCharacter';
 import type { ExplanationDto } from './loadSavedCharacterDetail';
 import type { SfCreateResponse, SfCreationSlotDto, SfOptionDto, SfPickDto } from './starfinderCreation';
+import type { SfSkillRanksDto } from './starfinderLevelUp';
 
 /**
  * Desktop boundary over a Starfinder 1e character's feats, spells known and gear (SD-37 E6.5a):
@@ -36,6 +37,38 @@ export interface SfChoicesDto {
    * creation form, the level-up) keeps the saved picks.
    */
   classPicks?: SfPickDto[] | null;
+  /**
+   * The ranks in every skill, the creation form's ranks step and the sheet's "Skill ranks" dialog;
+   * absent (the level-up, which adds its own) keeps the saved ranks.
+   */
+  skillRanks?: SfSkillRanksDto[] | null;
+  /**
+   * The four abilities each ability increase raised, by character level, the sheet dialog's
+   * "Ability increases"; absent (the creation form, the level-up) keeps the saved ones. A changed
+   * level is undone with every later level's and replayed by the engine.
+   */
+  abilityIncreases?: SfIncreaseDto[] | null;
+}
+
+/** The four different abilities (`STR`) the increase at character level `level` raises. */
+export interface SfIncreaseDto {
+  level: number;
+  abilities: string[];
+}
+
+/** One increase the character has reached; `recorded: false` is a file saved before the record. */
+export interface SfIncreaseRowDto {
+  level: number;
+  recorded: boolean;
+}
+
+/** One skill: the ranks held, the most one skill may hold (the character level), the engine's class-skill verdict. */
+export interface SfSkillRowDto {
+  skill: string;
+  label: string;
+  ranks: number;
+  maxRanks: number;
+  classSkill: boolean;
 }
 
 export interface SfFeatOptionDto {
@@ -85,6 +118,14 @@ export interface SfChoicesPreviewDto {
   gear: SfGearLineDto[];
   totals: ExplanationDto[];
   problems: DiagnosticDto[];
+  /** Every skill with its ranks; the backend refuses ranks above `maxRanks`. */
+  skills: SfSkillRowDto[];
+  /** Each class's printed `Skill ranks per level` row and the per-skill maximum. */
+  skillLines: string[];
+  /** Every ability increase the character level has reached, and whether it is recorded. */
+  increases: SfIncreaseRowDto[];
+  /** The six final ability scores, the engine's rows. */
+  abilityScores: ExplanationDto[];
 }
 
 export interface SfChoicesRequest {

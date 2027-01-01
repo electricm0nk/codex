@@ -1,0 +1,30 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T02:23:27Z",
+  "data": {
+    "key": "Codex-Named Unit (spell_reign_of_winter_ap67_ap67_spells_lst_9)",
+    "school": "Divination",
+    "level": 3,
+    "description": "Look into a mirror and see an image reflected in another mirror chosen by you."
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/adventure_path/reign_of_winter/ap67/ap67_spells.lst",
+    "sha256": "2aaab40135c42935adfa19612846998994557afdec7a6797d4fe17cb10e5e302",
+    "line": 9,
+    "record_key": "Codex-Named Unit (spell_reign_of_winter_ap67_ap67_spells_lst_9)"
+  },
+  "wiring_class": "derived",
+  "wiring_class_signals": [
+    "derived:prose_expr"
+  ],
+  "license": "PI-REDACTED",
+  "pi_field": "name",
+  "pi_marker": "redacted",
+  "codex_generated_name": true,
+  "rename": {
+    "reason": "name_pi_blocked",
+    "coordinate": "reign_of_winter_ap67:ap67_spells.lst:9"
+  }
+}

@@ -1,0 +1,30 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T03:04:07Z",
+  "data": {
+    "key": "Flight Mastery",
+    "category": "Item Mastery",
+    "name": "Flight Mastery",
+    "description": "You can coax the magic of flight from transmutation magic items. You can cause an item that has a transmutation spell of 2nd level or higher listed in its construction requirements to cast fly. If the item is a suit of armor you are wearing, you can use the item's enhancement bonus in place of your Dexterity modifier on Fly skill checks while the spell lasts. You can use this feat once per day, plus an additional time per day at base Fortitude save bonus +9 and +12.",
+    "prerequisites": [
+      "PRECHECKBASE:1,Fortitude=6",
+      "PRESKILL:1,Use Magic Device=3",
+      "PRETEXT:Prerequisites: Use Magic Device 3 ranks, base Fortitude save bonus +6."
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/weapon_masters_handbook/wmh_feats.lst",
+    "sha256": "09993336f753ecfa0092c4f4595d6959af673c5939f1f0dbc5679b16083189ce",
+    "line": 94,
+    "record_key": "Flight Mastery"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

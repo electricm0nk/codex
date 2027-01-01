@@ -1,0 +1,52 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:30:33Z",
+  "data": {
+    "key": "Craft Expertise ~ Dwarf Paragon",
+    "name": "Craft Expertise",
+    "description": "A dwarf paragon may add his class level as a racial bonus on all Craft checks related to stone or metal items.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Craft Expertise ~ Dwarf Paragon"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "SpecialQuality.Extraordinary"
+      },
+      {
+        "key": "DESC",
+        "value": "A dwarf paragon may add his class level as a racial bonus on all Craft checks related to stone or metal items."
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|DwarfCraftSkillBonus|DwarfParagonLVL"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.35"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/wizards_of_the_coast/unearthed_arcana/ua_abilities_class.lst",
+    "sha256": "879da9ab9dad462548fe120ed788dd1e5e70ddcc61cbfeaffc36cfa0bc9aa7db",
+    "line": 279,
+    "record_key": "Craft Expertise ~ Dwarf Paragon"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

@@ -1,0 +1,26 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-15T01:31:41Z",
+  "data": {
+    "key": "Guarding Knowledge",
+    "school": "Abjuration",
+    "level": 2,
+    "description": "Upon casting this spell, choose a specific variety of monster (red dragon rather than dragon) and one of its special attacks that you have successfully identified with a Knowledge check or otherwise researched, such as a cockatrice's petrification ability or a spider swarm's poison. You gain a +4 insight bonus on saving throws against the selected special attack. The bonus does not apply to saves against other monsters' abilities of the same name, spell-like abilities, or special attacks derived from class levels or equipment. If you use a trophy from a monster of the exact same variety as an optional material component, the bonus increases to +6."
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/monster_hunters_handbook/mhh_spells.lst",
+    "sha256": "86f7bcc7c44625f0fe5a978c1a453e71c52d5bfd8b11564dbe42c292d75d4d67",
+    "line": 4,
+    "record_key": "Guarding Knowledge"
+  },
+  "wiring_class": "derived",
+  "wiring_class_signals": [
+    "derived:prose_expr"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

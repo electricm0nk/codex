@@ -1,0 +1,60 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:22:34Z",
+  "data": {
+    "key": "Innate Enchantment ~ L1 ~ Aura of Favor",
+    "name": "Innate Enchantment / Aura of Favor",
+    "description": "+1 luck bonus on attack and damage rolls &nl;+1 Luck bonus to attack and damage.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Innate Enchantment ~ L1 ~ Aura of Favor"
+      },
+      {
+        "key": "SORTKEY",
+        "value": "Innate Enchantment_Level_01_Aura of Favor"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "InnateEnchantmentChoice.EclipseAbilityOutput"
+      },
+      {
+        "key": "DESC",
+        "value": "+1 luck bonus on attack and damage rolls"
+      },
+      {
+        "key": "DESC",
+        "value": " &nl;+1 Luck bonus to attack and damage."
+      },
+      {
+        "key": "BONUS",
+        "value": "COMBAT|TOHIT,DAMAGE|1|TYPE=Luck"
+      },
+      {
+        "key": "COST",
+        "value": "2000"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/distant_horizons_games/eclipse_d20_classless/rsrd_support/eclipse_rsrd_abilities.lst",
+    "sha256": "09ccac10be0baf88a7a0b369685871a52cc91669c77b2c11374b8948e2004599",
+    "line": 334,
+    "record_key": "Innate Enchantment ~ L1 ~ Aura of Favor"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

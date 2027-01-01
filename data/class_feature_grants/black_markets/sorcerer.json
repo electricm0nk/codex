@@ -1,0 +1,47 @@
+[
+  {
+    "key": "Sorcerer of Sleep ~ Pesh Expert",
+    "class": "Sorcerer",
+    "level": 1,
+    "level_explicit": true,
+    "gate": "preclass",
+    "granted_via_archetype": true,
+    "corpus_record_exists": true,
+    "source": {
+      "kind": "class_feature_grant",
+      "path": "pathfinder/paizo/player_companion/black_markets/bm_abilities_class.lst",
+      "sha256": "22856b15c397986c64d7245d36c5b71e56f089944d2e921a482a90df46eabb97",
+      "line": 110
+    }
+  },
+  {
+    "key": "Sorcerer of Sleep ~ Pesh Touch",
+    "class": "Sorcerer",
+    "level": 1,
+    "level_explicit": true,
+    "gate": "preclass",
+    "granted_via_archetype": true,
+    "corpus_record_exists": true,
+    "source": {
+      "kind": "class_feature_grant",
+      "path": "pathfinder/paizo/player_companion/black_markets/bm_abilities_class.lst",
+      "sha256": "22856b15c397986c64d7245d36c5b71e56f089944d2e921a482a90df46eabb97",
+      "line": 110
+    }
+  },
+  {
+    "key": "Sorcerer of Sleep ~ Sahir-Afiyun",
+    "class": "Sorcerer",
+    "level": 1,
+    "level_explicit": true,
+    "gate": "preclass",
+    "granted_via_archetype": true,
+    "corpus_record_exists": true,
+    "source": {
+      "kind": "class_feature_grant",
+      "path": "pathfinder/paizo/player_companion/black_markets/bm_abilities_class.lst",
+      "sha256": "22856b15c397986c64d7245d36c5b71e56f089944d2e921a482a90df46eabb97",
+      "line": 110
+    }
+  }
+]

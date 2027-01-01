@@ -1,0 +1,48 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:30:32Z",
+  "data": {
+    "key": "Item Familiar Special Ability ~ Greater Power",
+    "name": "Greater Power",
+    "description": "An item familiar empowered with this special ability gains any single greater power listed on the Intelligent Item Greater Powers table, page 270 of the Dungeon Master's Guide. The item uses this power as described, at the master's command. A character may select this special ability multiple times, each time applying it to a different greater power. Prerequisite: An item must have at least one lesser power (see below) for every greater power it is given. The master must spend the amount of gold pieces given in the Base Price Modifier column of the Intelligent Item Greater Powers table to purchase the greater power. The process of empowering an item in this way takes 24 hours.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Item Familiar Special Ability ~ Greater Power"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Item Familiar Special Ability.SpecialQuality"
+      },
+      {
+        "key": "DESC",
+        "value": "An item familiar empowered with this special ability gains any single greater power listed on the Intelligent Item Greater Powers table, page 270 of the Dungeon Master's Guide. The item uses this power as described, at the master's command. A character may select this special ability multiple times, each time applying it to a different greater power. Prerequisite: An item must have at least one lesser power (see below) for every greater power it is given. The master must spend the amount of gold pieces given in the Base Price Modifier column of the Intelligent Item Greater Powers table to purchase the greater power. The process of empowering an item in this way takes 24 hours."
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.172"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/wizards_of_the_coast/unearthed_arcana/ua_abilities.lst",
+    "sha256": "1bc02a89fbfa8806d9bdd110914cd369f00521a34e8f40efb6a1f2305fdab340",
+    "line": 329,
+    "record_key": "Item Familiar Special Ability ~ Greater Power"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

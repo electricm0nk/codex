@@ -1,0 +1,35 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T06:52:54Z",
+  "data": {
+    "codex_generated_name": false,
+    "corpus_key": "Shadow ~ Unchained Eidolon LVL12",
+    "delivery": null,
+    "description": "At 12th level, shadow eidolons lose the ability to cast darkness as a spell-like ability and instead gain the ability to cast deeper darkness as a spell-like ability three times per day. In addition, they gain the see in darkness universal monster ability.",
+    "description_variables": [],
+    "facet": "SpecialQuality",
+    "key": "blood_of_shadows:monster_ability:shadow_unchained_eidolon_lvl12",
+    "name": "Eidolon Progession Lv.12",
+    "owners": [],
+    "rename": null,
+    "source_page": null,
+    "traits": [
+      "ShadowLVL12"
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/blood_of_shadows/support/bos_abilities_race_pu.lst",
+    "sha256": "877ef35262b2dc0ea9e1f686fda7cb633ddf4f2660ea798abac75cab0ba3ae10",
+    "line": 21,
+    "record_key": "Shadow ~ Unchained Eidolon LVL12"
+  },
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "wiring_class": "derived",
+  "wiring_class_signals": [
+    "derived:spells"
+  ]
+}

@@ -1,0 +1,175 @@
+{
+  "campaign": "FFG - Traps and Treachery - Source Book",
+  "files": {
+    "listed_but_absent": [],
+    "listed_from_other_books": [],
+    "not_enumerated": [
+      "tt_abilitycategories.lst"
+    ],
+    "not_ingested": {
+      "3e/fantasy_flight_games/legends_and_lairs/traps_and_treachery/tt_abilitycategories.lst": {
+        "rows": 2,
+        "tag": "ABILITYCATEGORY"
+      }
+    },
+    "options_on_files_of_other_books": [],
+    "own": [
+      "3e/fantasy_flight_games/legends_and_lairs/traps_and_treachery/tt_abilitycategories.lst",
+      "3e/fantasy_flight_games/legends_and_lairs/traps_and_treachery/tt_abilities.lst",
+      "3e/fantasy_flight_games/legends_and_lairs/traps_and_treachery/traptreach_skills.lst",
+      "3e/fantasy_flight_games/legends_and_lairs/traps_and_treachery/traptreach_classes.lst",
+      "3e/fantasy_flight_games/legends_and_lairs/traps_and_treachery/traptreach_feats.lst",
+      "3e/fantasy_flight_games/legends_and_lairs/traps_and_treachery/traptreach_spells.lst",
+      "3e/fantasy_flight_games/legends_and_lairs/traps_and_treachery/traptreach_domains.lst",
+      "3e/fantasy_flight_games/legends_and_lairs/traps_and_treachery/traptreach_equip.lst",
+      "3e/fantasy_flight_games/legends_and_lairs/traps_and_treachery/traptreach_equip_rings.lst",
+      "3e/fantasy_flight_games/legends_and_lairs/traps_and_treachery/traptreach_equip_poisons.lst",
+      "3e/fantasy_flight_games/legends_and_lairs/traps_and_treachery/traptreach_equip_wondrousitems.lst",
+      "3e/fantasy_flight_games/legends_and_lairs/traps_and_treachery/traptreach_equip_weap_melee.lst",
+      "3e/fantasy_flight_games/legends_and_lairs/traps_and_treachery/traptreach_equip_potionsscrolls.lst",
+      "3e/fantasy_flight_games/legends_and_lairs/traps_and_treachery/traptreach_equip_rodsstaffswands.lst"
+    ],
+    "read_as_windows_1252": []
+  },
+  "game_mode": "3e",
+  "generated_by": "scripts/book_lane.py",
+  "id": "3e_traptreach",
+  "kinds": {
+    "ability": {
+      "excluded": {},
+      "held": 7,
+      "pcgen": 7
+    },
+    "class": {
+      "excluded": {},
+      "held": 5,
+      "pcgen": 5
+    },
+    "domain": {
+      "excluded": {},
+      "held": 1,
+      "pcgen": 1
+    },
+    "equipment": {
+      "excluded": {},
+      "held": 63,
+      "pcgen": 63
+    },
+    "feat": {
+      "excluded": {},
+      "held": 20,
+      "pcgen": 20
+    },
+    "skill": {
+      "excluded": {},
+      "held": 9,
+      "pcgen": 9
+    },
+    "spell": {
+      "excluded": {},
+      "held": 9,
+      "pcgen": 9
+    }
+  },
+  "license": {
+    "copyright_lines": 4,
+    "islicensed": null,
+    "isogl": true,
+    "license_lines": 0,
+    "license_lines_claiming_names": [],
+    "pi_names": 0,
+    "pi_review": "not needed",
+    "records_processed": 115,
+    "records_redacted": 0,
+    "third_party_copyright_lines": [
+      3
+    ]
+  },
+  "needs": [],
+  "oracle_sha": "7f818006e371188e5717fd18d74d18a420747fc6",
+  "pcgen_path": "3e/fantasy_flight_games/legends_and_lairs/traps_and_treachery/traptreach.pcc",
+  "rows": {
+    "mod_rows_as_records": 1,
+    "mod_rows_merged": 0,
+    "mod_rows_not_merged": [],
+    "not_units": {
+      "class level or SUBCLASS line (in its class record: data.class_lines)": [
+        "traptreach_classes.lst:12",
+        "traptreach_classes.lst:13",
+        "traptreach_classes.lst:14",
+        "traptreach_classes.lst:15",
+        "traptreach_classes.lst:24",
+        "traptreach_classes.lst:25",
+        "traptreach_classes.lst:27",
+        "traptreach_classes.lst:28",
+        "traptreach_classes.lst:29",
+        "traptreach_classes.lst:30",
+        "traptreach_classes.lst:31",
+        "traptreach_classes.lst:40",
+        "traptreach_classes.lst:41",
+        "traptreach_classes.lst:43",
+        "traptreach_classes.lst:44",
+        "traptreach_classes.lst:45",
+        "traptreach_classes.lst:46",
+        "traptreach_classes.lst:47",
+        "traptreach_classes.lst:58",
+        "traptreach_classes.lst:59",
+        "traptreach_classes.lst:60",
+        "traptreach_classes.lst:62",
+        "traptreach_classes.lst:63",
+        "traptreach_classes.lst:65",
+        "traptreach_classes.lst:66",
+        "traptreach_classes.lst:67",
+        "traptreach_classes.lst:68",
+        "traptreach_classes.lst:69",
+        "traptreach_classes.lst:70",
+        "traptreach_classes.lst:71",
+        "traptreach_classes.lst:72",
+        "traptreach_classes.lst:73",
+        "traptreach_classes.lst:74",
+        "traptreach_classes.lst:81",
+        "traptreach_classes.lst:82",
+        "traptreach_classes.lst:84",
+        "traptreach_classes.lst:85",
+        "traptreach_classes.lst:86",
+        "traptreach_classes.lst:87"
+      ],
+      "class level or SUBCLASS line under a class .MOD row (in data.mods[].class_lines of the class's record, or in data.class_lines of this book's class_mod record when the class is of another book)": [
+        "traptreach_classes.lst:93"
+      ],
+      "further CLASS: line of the class above (in its class record: data.class_lines)": [
+        "traptreach_classes.lst:11",
+        "traptreach_classes.lst:20",
+        "traptreach_classes.lst:22",
+        "traptreach_classes.lst:36",
+        "traptreach_classes.lst:38",
+        "traptreach_classes.lst:52",
+        "traptreach_classes.lst:54",
+        "traptreach_classes.lst:56",
+        "traptreach_classes.lst:79",
+        "traptreach_classes.lst:9"
+      ]
+    },
+    "pcc_rule_lines": [],
+    "source_rows": 165
+  },
+  "schema_version": 1,
+  "system": "3e",
+  "todo": [
+    {
+      "command": "grep -h '^COPYRIGHT:' \"$PCGEN_CORPUS_ROOT/3e/fantasy_flight_games/legends_and_lairs/traps_and_treachery/traptreach.pcc\"",
+      "what": "third-party COPYRIGHT line(s) [3] (1-based, among the COPYRIGHT: lines): review the units they name before records ship",
+      "where": "3e/fantasy_flight_games/legends_and_lairs/traps_and_treachery/traptreach.pcc"
+    },
+    {
+      "command": "grep -c -v -E '^(#|[[:space:]]*$|SOURCE[A-Z]*:)' \"$PCGEN_CORPUS_ROOT/3e/fantasy_flight_games/legends_and_lairs/traps_and_treachery/tt_abilitycategories.lst\"",
+      "what": "2 row(s) of 1 ABILITYCATEGORY file(s) not ingested: no record shape for the kind (book.json files.not_ingested)",
+      "where": "3e/fantasy_flight_games/legends_and_lairs/traps_and_treachery/tt_abilitycategories.lst"
+    },
+    {
+      "command": "find data/pcgen-systems/3e/corpus/3e_traptreach -path '*_mod/*.json' | wc -l",
+      "what": "1 .MOD row(s) of another book's records held as <kind>_mod/ records of this book, not merged into the record they change (book.json rows.mod_rows_as_records)",
+      "where": "traptreach_classes.lst"
+    }
+  ]
+}

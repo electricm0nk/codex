@@ -1,0 +1,52 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:30:33Z",
+  "data": {
+    "key": "Conductivity",
+    "name": "Conductivity",
+    "description": "[Not Implemented] You have crude control over electricity effects near you.",
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "FEAT"
+      },
+      {
+        "key": "TYPE",
+        "value": "Spelltouched"
+      },
+      {
+        "key": "PRETEXT",
+        "value": "Prerequisite: Exposure to call lightning, lightning bolt, or chain lightning spell."
+      },
+      {
+        "key": "DESC",
+        "value": "[Not Implemented] You have crude control over electricity effects near you."
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.92"
+      },
+      {
+        "key": "BENEFIT",
+        "value": "Whenever you take damage from an electricity effect, you may send a line of electricity arcing from your body at any single target within 30 feet. This bolt deals half the damage you just took; a Reflex save (DC 16 + your Cha modifier) halves this damage."
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/wizards_of_the_coast/unearthed_arcana/ua_feats.lst",
+    "sha256": "a603b20ecd9b1ce419b2face7d8632614347c904d30818fefb2acb25cbc37aba",
+    "line": 24,
+    "record_key": "Conductivity"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

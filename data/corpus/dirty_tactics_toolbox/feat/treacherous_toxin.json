@@ -1,0 +1,32 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-23T19:29:33Z",
+  "data": {
+    "key": "Treacherous Toxin",
+    "category": "General",
+    "name": "Treacherous Toxin",
+    "description": "You twist a blade to force more of the poison on it into an enemy's bloodstream. When you make a sneak attack with a poisoned weapon, you can forgo some of your sneak attack damage to increase the save DC of your poison, increasing the poison's save DC by 1 for every 1d6 points of sneak attack damage you forgo. This can't cause the save DC to exceed .",
+    "prerequisites": [
+      "PREABILITY:1,CATEGORY=Special Ability,TYPE.Sneak Attack",
+      "PRETEXT:Base attack bonus +5, sneak attack class feature.",
+      "PRETOTALAB:5"
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/dirty_tactics_toolbox/dtt_feats.lst",
+    "sha256": "c4d300c257737d06ce1ca1a668c5404b4bb7db4e6a804cabc1139b8a83d18b23",
+    "line": 46,
+    "record_key": "Treacherous Toxin"
+  },
+  "wiring_class": "derived",
+  "wiring_class_signals": [
+    "derived:prose_expr",
+    "derived:prose_formula_segment",
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

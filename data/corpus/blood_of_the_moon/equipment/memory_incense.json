@@ -1,0 +1,51 @@
+{
+  "codex_generated_name": false,
+  "completeness": "full",
+  "data": {
+    "category": "General",
+    "cost_gp": 50.0,
+    "description": "A creature that sleeps for at least 1 hour within 10 feet of burning memory incense retains any memories accrued within the next 24 hours.  The creature gains a +4 alchemical bonus on saving throws against effects that modify or erase memories. A single stick can burn for 4 hours.",
+    "key": "Memory Incense",
+    "name": "Memory Incense",
+    "raw_bonus_chains": [],
+    "raw_tokens": [
+      {
+        "key": "TYPE",
+        "value": "Goods.Alchemical.Consumable"
+      },
+      {
+        "key": "COST",
+        "value": "50"
+      },
+      {
+        "key": "WT",
+        "value": "1"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.30"
+      },
+      {
+        "key": "SPROP",
+        "value": "A creature that sleeps for at least 1 hour within 10 feet of burning memory incense retains any memories accrued within the next 24 hours.  The creature gains a +4 alchemical bonus on saving throws against effects that modify or erase memories. A single stick can burn for 4 hours."
+      }
+    ],
+    "weight_lbs": 1.0
+  },
+  "ingested_at": "2026-12-23T16:39:11Z",
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "population": "in_scope",
+  "source": {
+    "kind": "lst_token",
+    "line": 9,
+    "path": "pathfinder/paizo/player_companion/blood_of_the_moon/botm_equip_general.lst",
+    "record_key": "Memory Incense",
+    "sha256": "799deba7702a6b50bafcb10667c1ababd408502d47477be45d4297ba2abd840f"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:literal_magnitudes_only"
+  ]
+}

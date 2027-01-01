@@ -1,0 +1,63 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-26T22:37:19Z",
+  "data": {
+    "key": "Codex-Named Unit (equipment_modifier_35e_dragons_dragonsequipmods_lst_5)",
+    "name": "Codex-Named Unit (equipment_modifier_35e_dragons_dragonsequipmods_lst_5)",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "NAMEISPI",
+        "value": "YES"
+      },
+      {
+        "key": "TYPE",
+        "value": "Weapon"
+      },
+      {
+        "key": "PLUS",
+        "value": "4"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.67"
+      },
+      {
+        "key": "PRETYPE",
+        "value": "1,EQMODTYPE=MagicalEnhancement"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|NegLevels|1|PREALIGN:LE,NE,CE"
+      },
+      {
+        "key": "SPROP",
+        "value": "Any promise made while touching weapon becomes geas, those touching can not lie, +2d6 lawful damage vs. chaos"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Negative Levels"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/alderac_entertainment_group/dragons/dragonsequipmods.lst",
+    "sha256": "d0a23e15e98d848d3185cb0c96a7d0fd26be8b4bd00bb9f6206a723289ec408d",
+    "line": 5,
+    "record_key": "Codex-Named Unit (equipment_modifier_35e_dragons_dragonsequipmods_lst_5)"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "PI-REDACTED",
+  "pi_field": "name",
+  "pi_marker": "redacted",
+  "codex_generated_name": true,
+  "rename": {
+    "reason": "name_pi_blocked",
+    "coordinate": "35e_dragons:dragonsequipmods.lst:5"
+  }
+}

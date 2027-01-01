@@ -385,7 +385,8 @@ fn multiclass_ranger_level11_is_not_promoted_by_this_slice() {
         !computation
             .explanations
             .iter()
-            .any(|e| (e.id.starts_with("class_chassis.ranger.")
+            .any(|e| !crate::common::is_held_casting_block_id(&e.id)
+                && (e.id.starts_with("class_chassis.ranger.")
                 || e.id.starts_with("class_feature.ranger."))
                 // SD-34 wave 34 lane A (`docs/stc/stc-34-book-completion/artifacts/
                 // bucket-d-mining/wave34_laneA_weapon_and_armor_proficiency_cycle_

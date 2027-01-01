@@ -1,0 +1,52 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T19:26:29Z",
+  "data": {
+    "key": "Defect Bonus Feats",
+    "name": "Defect Bonus Feats",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "Internal"
+      },
+      {
+        "key": "DEFINE",
+        "value": "DefectCount|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "TotalFeats|0"
+      },
+      {
+        "key": "BONUS",
+        "value": "FEAT|POOL|min(DefectCount,TotalFeats)"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|TotalFeats|floor((TL+3)/3)"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|TotalFeats|1|PRERACE:1,Human"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/skirmisher_publishing/nuisances/nuisances_feats_defects.lst",
+    "sha256": "9f59fee8efaa4aefb58e822f820366d6f9e9eecf100cdf7b3a4d89387e5c52a8",
+    "line": 5,
+    "record_key": "Defect Bonus Feats"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

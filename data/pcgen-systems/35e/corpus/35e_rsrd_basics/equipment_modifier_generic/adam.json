@@ -1,0 +1,100 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:42:42Z",
+  "data": {
+    "key": "ADAM",
+    "name": "Adamantine",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "ADAM"
+      },
+      {
+        "key": "COST",
+        "value": "0"
+      },
+      {
+        "key": "VISIBLE",
+        "value": "QUALIFY"
+      },
+      {
+        "key": "ITYPE",
+        "value": "Metal.Adamantine.Masterwork"
+      },
+      {
+        "key": "REPLACES",
+        "value": "STEEL"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "RSRD SpecialMaterials"
+      },
+      {
+        "key": "PRETYPE",
+        "value": "1,Metal"
+      },
+      {
+        "key": "!PRETYPE",
+        "value": "1,Masterwork"
+      },
+      {
+        "key": "BONUS",
+        "value": "EQMARMOR|ACCHECK|1|TYPE=Enhancement|PRETYPE:1,Armor"
+      },
+      {
+        "key": "BONUS",
+        "value": "ITEMCOST|TYPE.Ammunition|60"
+      },
+      {
+        "key": "BONUS",
+        "value": "ITEMCOST|TYPE.Weapon|3000"
+      },
+      {
+        "key": "BONUS",
+        "value": "ITEMCOST|TYPE.Armor.Light|5000"
+      },
+      {
+        "key": "BONUS",
+        "value": "ITEMCOST|TYPE.Armor.Medium|10000"
+      },
+      {
+        "key": "BONUS",
+        "value": "ITEMCOST|TYPE.TYPE.Armor.Heavy|15000"
+      },
+      {
+        "key": "BONUS",
+        "value": "ITEMCOST|TYPE.Shield|0"
+      },
+      {
+        "key": "BONUS",
+        "value": "WEAPON|TOHIT|1|TYPE=Enhancement|PRETYPE:1,Weapon"
+      },
+      {
+        "key": "SPROP",
+        "value": "Weapon=ignore 20 hardness;Armor=40hp/inch and 20 hardness"
+      },
+      {
+        "key": "ASSIGNTOALL",
+        "value": "NO"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/wizards_of_the_coast/rsrd/basics/rsrd_equipmods.lst",
+    "sha256": "edf47287537460ced8cee63e0d2794266fb0644109ed7f56b61d2bc398890474",
+    "line": 900,
+    "record_key": "ADAM"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

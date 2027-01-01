@@ -1,0 +1,48 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:22:50Z",
+  "data": {
+    "key": "Enchantment ~ Artificer",
+    "name": "Enchantment / Artificer",
+    "description": "You may reduce the GP or XP cost of making devices of this type by 50%%. The time required does not change.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Enchantment ~ Artificer"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "SpecialQuality.EnchantmentFeatChoice"
+      },
+      {
+        "key": "DESC",
+        "value": "You may reduce the GP or XP cost of making devices of this type by 50%%. The time required does not change."
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.131"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/distant_horizons_games/the_practical_enchanter/practical_enchanter_abilities.lst",
+    "sha256": "1eef29cb1bff86fa4f870bd157adc605646ad9202fb589604366903eb5849226",
+    "line": 168,
+    "record_key": "Enchantment ~ Artificer"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

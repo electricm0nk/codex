@@ -1,0 +1,446 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:54:15Z",
+  "data": {
+    "key": "Channeler",
+    "name": "Channeler",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "HD",
+        "value": "6"
+      },
+      {
+        "key": "TYPE",
+        "value": "PC.Base"
+      },
+      {
+        "key": "MAXLEVEL",
+        "value": "20"
+      },
+      {
+        "key": "ALLOWBASECLASS",
+        "value": "NO"
+      },
+      {
+        "key": "BONUS",
+        "value": "COMBAT|BASEAB|classlevel(\"APPLIEDAS=NONEPIC\")*3/4|TYPE=Base.REPLACE"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|BASE.Fortitude,BASE.Reflex|classlevel(\"APPLIEDAS=NONEPIC\")/3"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|BASE.Will|classlevel(\"APPLIEDAS=NONEPIC\")/2+2"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|MaximumSpellLevelBonus|1"
+      },
+      {
+        "key": "TEMPLATE",
+        "value": "Maximum Spell Level"
+      },
+      {
+        "key": "FACT",
+        "value": "SpellType|Arcane"
+      }
+    ],
+    "class_lines": [
+      {
+        "line": 8,
+        "head": "CLASS:Channeler",
+        "raw_tokens": [
+          {
+            "key": "STARTSKILLPTS",
+            "value": "6"
+          },
+          {
+            "key": "CSKILL",
+            "value": "Alchemy|Animal Empathy|Bluff|Concentration|TYPE=Craft|Diplomacy|Handle Animal|Heal|Intimidate|TYPE=Knowledge|TYPE=Profession|Scry|Sense Motive|Spellcraft|Wilderness Lore"
+          }
+        ]
+      },
+      {
+        "line": 10,
+        "head": "CLASS:Channeler",
+        "raw_tokens": [
+          {
+            "key": "SPELLBOOK",
+            "value": "YES"
+          },
+          {
+            "key": "BONUS",
+            "value": "CASTERLEVEL|Channeler|CL"
+          }
+        ]
+      },
+      {
+        "line": 12,
+        "head": "SUBCLASS:Hermetic Channeler",
+        "raw_tokens": [
+          {
+            "key": "COST",
+            "value": "0"
+          },
+          {
+            "key": "SPELLSTAT",
+            "value": "INT"
+          }
+        ]
+      },
+      {
+        "line": 13,
+        "head": "SUBCLASSLEVEL:1",
+        "raw_tokens": [
+          {
+            "key": "SAB",
+            "value": "Lorebook +% (% pages)|LorebookCheck|LorebookPages"
+          },
+          {
+            "key": "BONUS",
+            "value": "VAR|LorebookCheck|CL+INT"
+          },
+          {
+            "key": "BONUS",
+            "value": "VAR|LorebookPages|max(INT,0)*5*(CL)"
+          },
+          {
+            "key": "ABILITY",
+            "value": "FEAT|AUTOMATIC|Magecraft (Hermetic)"
+          },
+          {
+            "key": "DEFINE",
+            "value": "LorebookCheck|0"
+          },
+          {
+            "key": "DEFINE",
+            "value": "LorebookPages|0"
+          }
+        ]
+      },
+      {
+        "line": 14,
+        "head": "SUBCLASS:Spiritual Channeler",
+        "raw_tokens": [
+          {
+            "key": "COST",
+            "value": "0"
+          },
+          {
+            "key": "SPELLSTAT",
+            "value": "WIS"
+          }
+        ]
+      },
+      {
+        "line": 15,
+        "head": "SUBCLASSLEVEL:1",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "FEAT|AUTOMATIC|Magecraft (Spiritual)"
+          }
+        ]
+      },
+      {
+        "line": 16,
+        "head": "SUBCLASS:Charismatic Channeler",
+        "raw_tokens": [
+          {
+            "key": "COST",
+            "value": "0"
+          },
+          {
+            "key": "SPELLSTAT",
+            "value": "CHA"
+          }
+        ]
+      },
+      {
+        "line": 17,
+        "head": "SUBCLASSLEVEL:1",
+        "raw_tokens": [
+          {
+            "key": "SAB",
+            "value": "Force of Personality (+% up to % rounds)|ForcePersonality|PersonalityRounds"
+          },
+          {
+            "key": "BONUS",
+            "value": "VAR|ForcePersonality|CL+CHA"
+          },
+          {
+            "key": "BONUS",
+            "value": "VAR|PersonalityRounds|CL+3"
+          },
+          {
+            "key": "ABILITY",
+            "value": "FEAT|AUTOMATIC|Magecraft (Charismatic)"
+          },
+          {
+            "key": "DEFINE",
+            "value": "PersonalityRounds|0"
+          },
+          {
+            "key": "DEFINE",
+            "value": "ForcePersonality|0"
+          }
+        ]
+      },
+      {
+        "line": 18,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "1,1"
+          },
+          {
+            "key": "BONUS",
+            "value": "ABILITYPOOL|Spellcasting Feat|1"
+          },
+          {
+            "key": "ABILITY",
+            "value": "FEAT|AUTOMATIC|Spellcasting (Transmutation)"
+          }
+        ]
+      },
+      {
+        "line": 19,
+        "head": "2",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "1,1"
+          },
+          {
+            "key": "BONUS",
+            "value": "VAR|FamiliarLVL|CL"
+          },
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Summon Familiar"
+          }
+        ]
+      },
+      {
+        "line": 20,
+        "head": "3",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "1,1,1"
+          }
+        ]
+      },
+      {
+        "line": 21,
+        "head": "4",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "1,1,1"
+          },
+          {
+            "key": "BONUS",
+            "value": "ABILITYPOOL|Spellcasting Feat|1"
+          }
+        ]
+      },
+      {
+        "line": 22,
+        "head": "5",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "1,1,1,1"
+          }
+        ]
+      },
+      {
+        "line": 23,
+        "head": "6",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "1,1,1,1"
+          }
+        ]
+      },
+      {
+        "line": 24,
+        "head": "7",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "1,1,1,1,1"
+          }
+        ]
+      },
+      {
+        "line": 25,
+        "head": "8",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "1,1,1,1,1"
+          },
+          {
+            "key": "BONUS",
+            "value": "ABILITYPOOL|Spellcasting Feat|1"
+          }
+        ]
+      },
+      {
+        "line": 26,
+        "head": "9",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "1,1,1,1,1,1"
+          }
+        ]
+      },
+      {
+        "line": 27,
+        "head": "10",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "1,1,1,1,1,1"
+          }
+        ]
+      },
+      {
+        "line": 28,
+        "head": "11",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "1,1,1,1,1,1,1"
+          }
+        ]
+      },
+      {
+        "line": 29,
+        "head": "12",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "1,1,1,1,1,1,1"
+          },
+          {
+            "key": "BONUS",
+            "value": "ABILITYPOOL|Spellcasting Feat|1"
+          }
+        ]
+      },
+      {
+        "line": 30,
+        "head": "13",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "1,1,1,1,1,1,1,1"
+          }
+        ]
+      },
+      {
+        "line": 31,
+        "head": "14",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "1,1,1,1,1,1,1,1"
+          }
+        ]
+      },
+      {
+        "line": 32,
+        "head": "15",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "1,1,1,1,1,1,1,1,1"
+          }
+        ]
+      },
+      {
+        "line": 33,
+        "head": "16",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "1,1,1,1,1,1,1,1,1"
+          },
+          {
+            "key": "BONUS",
+            "value": "ABILITYPOOL|Spellcasting Feat|1"
+          }
+        ]
+      },
+      {
+        "line": 34,
+        "head": "17",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "1,1,1,1,1,1,1,1,1,1"
+          }
+        ]
+      },
+      {
+        "line": 35,
+        "head": "18",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "1,1,1,1,1,1,1,1,1,1"
+          }
+        ]
+      },
+      {
+        "line": 36,
+        "head": "19",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "1,1,1,1,1,1,1,1,1,1"
+          }
+        ]
+      },
+      {
+        "line": 37,
+        "head": "20",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "1,1,1,1,1,1,1,1,1,1"
+          },
+          {
+            "key": "BONUS",
+            "value": "ABILITYPOOL|Spellcasting Feat|1"
+          }
+        ]
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/fantasy_flight_games/midnight_campaign/campaign_setting/midnight_classes.lst",
+    "sha256": "4b401bec45a3aec705bd3f7642101d2f1cca3fe758fae9bdb74a8b5d2ae2a5e9",
+    "line": 6,
+    "record_key": "Channeler"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

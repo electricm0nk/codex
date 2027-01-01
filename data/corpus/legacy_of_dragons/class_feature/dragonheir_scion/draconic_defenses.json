@@ -1,0 +1,121 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T06:47:31Z",
+  "data": {
+    "key": "Dragonheir Scion ~ Draconic Defenses",
+    "name": "Draconic Defenses",
+    "class": "Fighter",
+    "description": "You gain a +%1 natural armor bonus and energy resistance %2 against acid.|DragonheirScionDefenseBonus|DragonheirScionResistanceBonus|PREVAREQ:DragonheirScion_Acid,1",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Dragonheir Scion ~ Draconic Defenses"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Fighter Class Features.DragonheirScionClassFeatures.SpecialQuality.Supernatural"
+      },
+      {
+        "key": "DEFINE",
+        "value": "DragonheirScionDefenseBonus|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "DragonheirScionResistanceBonus|0"
+      },
+      {
+        "key": "DESC",
+        "value": "You gain a +%1 natural armor bonus and energy resistance %2 against acid.|DragonheirScionDefenseBonus|DragonheirScionResistanceBonus|PREVAREQ:DragonheirScion_Acid,1"
+      },
+      {
+        "key": "DESC",
+        "value": "You gain a +%1 natural armor bonus and energy resistance %2 against cold.|DragonheirScionDefenseBonus|DragonheirScionResistanceBonus|PREVAREQ:DragonheirScion_Cold,1"
+      },
+      {
+        "key": "DESC",
+        "value": "You gain a +%1 natural armor bonus and energy resistance %2 against electricity.|DragonheirScionDefenseBonus|DragonheirScionResistanceBonus|PREVAREQ:DragonheirScion_Electricity,1"
+      },
+      {
+        "key": "DESC",
+        "value": "You gain a +%1 natural armor bonus and energy resistance %2 against fire.|DragonheirScionDefenseBonus|DragonheirScionResistanceBonus|PREVAREQ:DragonheirScion_Fire,1"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Resistance to Acid|PREVARGTEQ:DragonheirScion_Acid,1"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Resistance to Cold|PREVARGTEQ:DragonheirScion_Cold,1"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Resistance to Electricity|PREVARGTEQ:DragonheirScion_Electricity,1"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Resistance to Fire|PREVARGTEQ:DragonheirScion_Fire,1"
+      },
+      {
+        "key": "BONUS",
+        "value": "COMBAT|AC|DragonheirScionDefenseBonus|TYPE=NaturalArmor.STACK"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|AcidResistanceBonus|DragonheirScionResistanceBonus|TYPE=Resistance|PREVARGTEQ:DragonheirScion_Acid,1|!PRECLASS:1,Fighter=20"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|ColdResistanceBonus|DragonheirScionResistanceBonus|TYPE=Resistance|PREVARGTEQ:DragonheirScion_Cold,1|!PRECLASS:1,Fighter=20"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|ElectricityResistanceBonus|DragonheirScionResistanceBonus|TYPE=Resistance|PREVARGTEQ:DragonheirScion_Electricity,1|!PRECLASS:1,Fighter=20"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|FireResistanceBonus|DragonheirScionResistanceBonus|TYPE=Resistance|PREVARGTEQ:DragonheirScion_Fire,1|!PRECLASS:1,Fighter=20"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|DragonheirScionDefenseBonus|1+(FighterLVL>=7)+(FighterLVL>=13)"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|DragonheirScionResistanceBonus|5"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|DragonheirScionResistanceBonus|5|PRECLASS:1,Fighter=7"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|DragonheirScionResistanceBonus|10|PRECLASS:1,Fighter=13"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.13"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/legacy_of_dragons/lod_abilities_class.lst",
+    "sha256": "439b1aa76c4a30fba91ce4f719ed946d3163ebe5c0de69bed94c781ed23496a9",
+    "line": 254,
+    "record_key": "Dragonheir Scion ~ Draconic Defenses"
+  },
+  "wiring_class": "computed",
+  "wiring_class_signals": [
+    "computed:pre_guard",
+    "derived:bonus"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

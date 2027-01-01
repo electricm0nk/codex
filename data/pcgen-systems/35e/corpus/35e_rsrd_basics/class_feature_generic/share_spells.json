@@ -1,0 +1,44 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:42:38Z",
+  "data": {
+    "key": "Share Spells",
+    "name": "Share Spells",
+    "description": "At the character's option, she may have any spell (but not any spell-like ability) she casts upon herself also affect the companion. The companion must be within 5 feet of her at the time of casting to receive the benefit. If the spell or effect has a duration other than instantaneous, it stops affecting the companion if the companion moves farther than 5 feet away and will not affect the animal again, even if it returns to the character before the duration expires. Additionally, you may cast a spell with a target of \"You\" on your companion (as a touch range spell) instead of on herself. A character and her companion can share spells even if the spells normally do not affect creatures of the companion's type (animal).",
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "SpecialAttack.Extraordinary"
+      },
+      {
+        "key": "VISIBLE",
+        "value": "YES"
+      },
+      {
+        "key": "DESC",
+        "value": "At the character's option, she may have any spell (but not any spell-like ability) she casts upon herself also affect the companion. The companion must be within 5 feet of her at the time of casting to receive the benefit. If the spell or effect has a duration other than instantaneous, it stops affecting the companion if the companion moves farther than 5 feet away and will not affect the animal again, even if it returns to the character before the duration expires. Additionally, you may cast a spell with a target of \"You\" on your companion (as a touch range spell) instead of on herself. A character and her companion can share spells even if the spells normally do not affect creatures of the companion's type (animal)."
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/wizards_of_the_coast/rsrd/basics/rsrd_abilities_class.lst",
+    "sha256": "ca0bef1fcc6708cfcef9840bf114c26eae5b37fb0d5bf5c81e6b4e1cb7b31677",
+    "line": 876,
+    "record_key": "Share Spells"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

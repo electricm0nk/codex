@@ -1,0 +1,40 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-26T22:39:05Z",
+  "data": {
+    "key": "Foraging",
+    "name": "Foraging",
+    "raw_tokens": [
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.85"
+      },
+      {
+        "key": "DESC",
+        "value": "You may Track as if you possess the Track Feat. If you do not have at least 4 skill ranks in Wilderness Lore, you Track as if you do."
+      },
+      {
+        "key": "SPELLLEVEL",
+        "value": "DOMAIN|Foraging=1|Endure Elements|Foraging=2|Find Traps|Foraging=3|Create Food and Water|Foraging=4|Divination|Foraging=5|True Seeing|Foraging=6|Forge Rock|Foraging=7|Refuge|Foraging=8|Discern Location|Foraging=9|Gate"
+      }
+    ],
+    "description": "You may Track as if you possess the Track Feat. If you do not have at least 4 skill ranks in Wilderness Lore, you Track as if you do."
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/alderac_entertainment_group/gods/aeg_gods_domains.lst",
+    "sha256": "77d232cf27b7f554100ee088905d49fee7b27cebfd3d55afc16b29c07605788f",
+    "line": 22,
+    "record_key": "Foraging"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:simple_filename_kind_ingest"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

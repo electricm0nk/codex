@@ -1,0 +1,278 @@
+{
+  "campaign": "Shadowforce Archer",
+  "files": {
+    "listed_but_absent": [],
+    "listed_from_other_books": [],
+    "not_enumerated": [
+      "shadowforce_archer_abilitycategory.lst",
+      "shadowforce_archer_weaponprofs.lst"
+    ],
+    "not_ingested": {
+      "spycraft/crafty_games/spycraft/shadowforce_archer/shadowforce_archer_abilitycategory.lst": {
+        "rows": 14,
+        "tag": "ABILITYCATEGORY"
+      },
+      "spycraft/crafty_games/spycraft/shadowforce_archer/shadowforce_archer_weaponprofs.lst": {
+        "rows": 5,
+        "tag": "WEAPONPROF"
+      }
+    },
+    "options_on_files_of_other_books": [],
+    "own": [
+      "spycraft/crafty_games/spycraft/shadowforce_archer/shadowforce_archer_abilitycategory.lst",
+      "spycraft/crafty_games/spycraft/shadowforce_archer/shadowforce_archer_abilities_class.lst",
+      "spycraft/crafty_games/spycraft/shadowforce_archer/shadowforce_archer_classes.lst",
+      "spycraft/crafty_games/spycraft/shadowforce_archer/shadowforce_archer_feats.lst",
+      "spycraft/crafty_games/spycraft/shadowforce_archer/shadowforce_archer_gadget_mods.lst",
+      "spycraft/crafty_games/spycraft/shadowforce_archer/shadowforce_archer_gadgets_psionic.lst",
+      "spycraft/crafty_games/spycraft/shadowforce_archer/shadowforce_archer_gear_mystic.lst",
+      "spycraft/crafty_games/spycraft/shadowforce_archer/shadowforce_archer_psionic_attacks.lst",
+      "spycraft/crafty_games/spycraft/shadowforce_archer/shadowforce_archer_skills.lst",
+      "spycraft/crafty_games/spycraft/shadowforce_archer/shadowforce_archer_template.lst",
+      "spycraft/crafty_games/spycraft/shadowforce_archer/shadowforce_archer_weaponprofs.lst"
+    ],
+    "read_as_windows_1252": []
+  },
+  "game_mode": "Spycraft",
+  "generated_by": "scripts/book_lane.py",
+  "id": "spycraft_shadowforce_archer",
+  "kinds": {
+    "class": {
+      "excluded": {},
+      "held": 8,
+      "pcgen": 8
+    },
+    "class_feature": {
+      "excluded": {},
+      "held": 76,
+      "pcgen": 76
+    },
+    "equipment": {
+      "excluded": {},
+      "held": 85,
+      "pcgen": 85
+    },
+    "equipment_modifier": {
+      "excluded": {},
+      "held": 19,
+      "pcgen": 19
+    },
+    "feat": {
+      "excluded": {},
+      "held": 70,
+      "pcgen": 70
+    },
+    "skill": {
+      "excluded": {},
+      "held": 55,
+      "pcgen": 55
+    },
+    "template": {
+      "excluded": {},
+      "held": 31,
+      "pcgen": 31
+    }
+  },
+  "license": {
+    "copyright_lines": 6,
+    "islicensed": null,
+    "isogl": true,
+    "license_lines": 0,
+    "license_lines_claiming_names": [],
+    "pi_names": 365,
+    "pi_review": "needed",
+    "pi_review_note": "operator ruling 2026-12-26: the book is written; its 14 marked name(s) that are also rules words of the system are hidden in their own record only (name, key, description, file name), never inside tokens; pi_review stays needed",
+    "pi_rules_word_hashes": [
+      "072a626e",
+      "12d264de",
+      "16b97458",
+      "17b0659b",
+      "5f00368a",
+      "5f4f045d",
+      "73c46de9",
+      "a7dcd489",
+      "aa0f89b7",
+      "d0b3cba7",
+      "e904883f",
+      "e983594f",
+      "e99f7ff1",
+      "f6579668"
+    ],
+    "pi_rules_words_count": 14,
+    "records_processed": 344,
+    "records_redacted": 119,
+    "third_party_copyright_lines": [
+      2,
+      3,
+      4,
+      6
+    ]
+  },
+  "needs": [
+    {
+      "campaign": "Spycraft Espionage Handbook",
+      "path": "spycraft/crafty_games/spycraft/spycraft/spycraft.pcc",
+      "status": "held:spycraft_book"
+    }
+  ],
+  "oracle_sha": "7f818006e371188e5717fd18d74d18a420747fc6",
+  "pcgen_path": "spycraft/crafty_games/spycraft/shadowforce_archer/shadowforce_archer.pcc",
+  "rows": {
+    "mod_rows_as_records": 0,
+    "mod_rows_merged": 0,
+    "mod_rows_not_merged": [],
+    "not_units": {
+      "class level or SUBCLASS line (in its class record: data.class_lines)": [
+        "shadowforce_archer_classes.lst:108",
+        "shadowforce_archer_classes.lst:109",
+        "shadowforce_archer_classes.lst:110",
+        "shadowforce_archer_classes.lst:111",
+        "shadowforce_archer_classes.lst:112",
+        "shadowforce_archer_classes.lst:113",
+        "shadowforce_archer_classes.lst:114",
+        "shadowforce_archer_classes.lst:115",
+        "shadowforce_archer_classes.lst:116",
+        "shadowforce_archer_classes.lst:117",
+        "shadowforce_archer_classes.lst:118",
+        "shadowforce_archer_classes.lst:119",
+        "shadowforce_archer_classes.lst:120",
+        "shadowforce_archer_classes.lst:121",
+        "shadowforce_archer_classes.lst:122",
+        "shadowforce_archer_classes.lst:123",
+        "shadowforce_archer_classes.lst:124",
+        "shadowforce_archer_classes.lst:125",
+        "shadowforce_archer_classes.lst:126",
+        "shadowforce_archer_classes.lst:127",
+        "shadowforce_archer_classes.lst:133",
+        "shadowforce_archer_classes.lst:134",
+        "shadowforce_archer_classes.lst:135",
+        "shadowforce_archer_classes.lst:136",
+        "shadowforce_archer_classes.lst:137",
+        "shadowforce_archer_classes.lst:138",
+        "shadowforce_archer_classes.lst:139",
+        "shadowforce_archer_classes.lst:140",
+        "shadowforce_archer_classes.lst:141",
+        "shadowforce_archer_classes.lst:142",
+        "shadowforce_archer_classes.lst:143",
+        "shadowforce_archer_classes.lst:144",
+        "shadowforce_archer_classes.lst:145",
+        "shadowforce_archer_classes.lst:146",
+        "shadowforce_archer_classes.lst:147",
+        "shadowforce_archer_classes.lst:148",
+        "shadowforce_archer_classes.lst:149",
+        "shadowforce_archer_classes.lst:150",
+        "shadowforce_archer_classes.lst:151",
+        "shadowforce_archer_classes.lst:152",
+        "shadowforce_archer_classes.lst:158",
+        "shadowforce_archer_classes.lst:159",
+        "shadowforce_archer_classes.lst:160",
+        "shadowforce_archer_classes.lst:161",
+        "shadowforce_archer_classes.lst:162",
+        "shadowforce_archer_classes.lst:163",
+        "shadowforce_archer_classes.lst:164",
+        "shadowforce_archer_classes.lst:165",
+        "shadowforce_archer_classes.lst:166",
+        "shadowforce_archer_classes.lst:167",
+        "shadowforce_archer_classes.lst:168",
+        "shadowforce_archer_classes.lst:169",
+        "shadowforce_archer_classes.lst:17",
+        "shadowforce_archer_classes.lst:170",
+        "shadowforce_archer_classes.lst:171",
+        "shadowforce_archer_classes.lst:172",
+        "shadowforce_archer_classes.lst:173",
+        "shadowforce_archer_classes.lst:174",
+        "shadowforce_archer_classes.lst:175",
+        "shadowforce_archer_classes.lst:176",
+        "shadowforce_archer_classes.lst:18",
+        "shadowforce_archer_classes.lst:19",
+        "shadowforce_archer_classes.lst:20",
+        "shadowforce_archer_classes.lst:21",
+        "shadowforce_archer_classes.lst:22",
+        "shadowforce_archer_classes.lst:23",
+        "shadowforce_archer_classes.lst:24",
+        "shadowforce_archer_classes.lst:25",
+        "shadowforce_archer_classes.lst:34",
+        "shadowforce_archer_classes.lst:35",
+        "shadowforce_archer_classes.lst:36",
+        "shadowforce_archer_classes.lst:37",
+        "shadowforce_archer_classes.lst:38",
+        "shadowforce_archer_classes.lst:39",
+        "shadowforce_archer_classes.lst:40",
+        "shadowforce_archer_classes.lst:41",
+        "shadowforce_archer_classes.lst:42",
+        "shadowforce_archer_classes.lst:43",
+        "shadowforce_archer_classes.lst:52",
+        "shadowforce_archer_classes.lst:53",
+        "shadowforce_archer_classes.lst:54",
+        "shadowforce_archer_classes.lst:55",
+        "shadowforce_archer_classes.lst:56",
+        "shadowforce_archer_classes.lst:57",
+        "shadowforce_archer_classes.lst:58",
+        "shadowforce_archer_classes.lst:59",
+        "shadowforce_archer_classes.lst:60",
+        "shadowforce_archer_classes.lst:61",
+        "shadowforce_archer_classes.lst:70",
+        "shadowforce_archer_classes.lst:71",
+        "shadowforce_archer_classes.lst:72",
+        "shadowforce_archer_classes.lst:73",
+        "shadowforce_archer_classes.lst:74",
+        "shadowforce_archer_classes.lst:75",
+        "shadowforce_archer_classes.lst:76",
+        "shadowforce_archer_classes.lst:77",
+        "shadowforce_archer_classes.lst:78",
+        "shadowforce_archer_classes.lst:79",
+        "shadowforce_archer_classes.lst:90",
+        "shadowforce_archer_classes.lst:91",
+        "shadowforce_archer_classes.lst:92",
+        "shadowforce_archer_classes.lst:93",
+        "shadowforce_archer_classes.lst:94",
+        "shadowforce_archer_classes.lst:95",
+        "shadowforce_archer_classes.lst:96",
+        "shadowforce_archer_classes.lst:97",
+        "shadowforce_archer_classes.lst:98",
+        "shadowforce_archer_classes.lst:99"
+      ],
+      "further CLASS: line of the class above (in its class record: data.class_lines)": [
+        "shadowforce_archer_classes.lst:107",
+        "shadowforce_archer_classes.lst:13",
+        "shadowforce_archer_classes.lst:132",
+        "shadowforce_archer_classes.lst:15",
+        "shadowforce_archer_classes.lst:157",
+        "shadowforce_archer_classes.lst:31",
+        "shadowforce_archer_classes.lst:33",
+        "shadowforce_archer_classes.lst:49",
+        "shadowforce_archer_classes.lst:51",
+        "shadowforce_archer_classes.lst:67",
+        "shadowforce_archer_classes.lst:69",
+        "shadowforce_archer_classes.lst:87",
+        "shadowforce_archer_classes.lst:89"
+      ]
+    },
+    "pcc_rule_lines": [],
+    "source_rows": 465
+  },
+  "schema_version": 1,
+  "system": "spycraft",
+  "todo": [
+    {
+      "command": "grep -h '^COPYRIGHT:' \"$PCGEN_CORPUS_ROOT/spycraft/crafty_games/spycraft/shadowforce_archer/shadowforce_archer.pcc\"",
+      "what": "third-party COPYRIGHT line(s) [2, 3, 4, 6] (1-based, among the COPYRIGHT: lines): review the units they name before records ship",
+      "where": "spycraft/crafty_games/spycraft/shadowforce_archer/shadowforce_archer.pcc"
+    },
+    {
+      "command": "grep -rn 'NAMEISPI:YES' \"$PCGEN_CORPUS_ROOT/spycraft/crafty_games/spycraft/shadowforce_archer\"",
+      "what": "PI review needed: 14 marked name(s) are also rules words of the system (a TYPE value, token key or row name of the open SRD books), redacted only in the name, key, description and file name of the marked record, never inside tokens; by the 8 hex of the SHA-256 of the name (`book_lane.name_hash`): 072a626e, 12d264de, 16b97458, 17b0659b, 5f00368a, 5f4f045d, 73c46de9, a7dcd489, aa0f89b7, d0b3cba7, e904883f, e983594f, e99f7ff1, f6579668",
+      "where": "spycraft/crafty_games/spycraft/shadowforce_archer/shadowforce_archer.pcc"
+    },
+    {
+      "command": "grep -c -v -E '^(#|[[:space:]]*$|SOURCE[A-Z]*:)' \"$PCGEN_CORPUS_ROOT/spycraft/crafty_games/spycraft/shadowforce_archer/shadowforce_archer_abilitycategory.lst\"",
+      "what": "14 row(s) of 1 ABILITYCATEGORY file(s) not ingested: no record shape for the kind (book.json files.not_ingested)",
+      "where": "spycraft/crafty_games/spycraft/shadowforce_archer/shadowforce_archer_abilitycategory.lst"
+    },
+    {
+      "command": "grep -c -v -E '^(#|[[:space:]]*$|SOURCE[A-Z]*:)' \"$PCGEN_CORPUS_ROOT/spycraft/crafty_games/spycraft/shadowforce_archer/shadowforce_archer_weaponprofs.lst\"",
+      "what": "5 row(s) of 1 WEAPONPROF file(s) not ingested: no record shape for the kind (book.json files.not_ingested)",
+      "where": "spycraft/crafty_games/spycraft/shadowforce_archer/shadowforce_archer_weaponprofs.lst"
+    }
+  ]
+}

@@ -1,0 +1,68 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T06:47:31Z",
+  "data": {
+    "key": "Dread Investigator ~ Negative Energy Resistance",
+    "name": "Negative Energy Resistance",
+    "class": "Alchemist",
+    "description": "A dread investigator gains a +%1 bonus on saving throws against death effects, energy drain, and negative energy.|DreadInvestigatorResistance Effects created by undead that inflict ability drain, ability damage, or energy drain have only half their normal effect on a dread investigator (minimum 1 point of ability damage or ability drain, or 1 negative level).|PRECLASS:1,Investigator=11",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Dread Investigator ~ Negative Energy Resistance"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Investigator Class Feature.DreadInvestigatorClassFeatures.SpecialQuality.Extraordinary"
+      },
+      {
+        "key": "DEFINE",
+        "value": "DreadInvestigatorResistance|0"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.14"
+      },
+      {
+        "key": "DESC",
+        "value": "A dread investigator gains a +%1 bonus on saving throws against death effects, energy drain, and negative energy.|DreadInvestigatorResistance"
+      },
+      {
+        "key": "DESC",
+        "value": "Effects created by undead that inflict ability drain, ability damage, or energy drain have only half their normal effect on a dread investigator (minimum 1 point of ability damage or ability drain, or 1 negative level).|PRECLASS:1,Investigator=11"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|DreadInvestigatorResistance|2"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|DreadInvestigatorResistance|2|PRECLASS:1,Investigator=5"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|DreadInvestigatorResistance|2|PRECLASS:1,Investigator=8"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/cohorts_and_companions/cac_abilities_class.lst",
+    "sha256": "f111ca0b7a9ba2483010743dd96db4dfa75b79d81fac760d54373ec7240fc664",
+    "line": 49,
+    "record_key": "Dread Investigator ~ Negative Energy Resistance"
+  },
+  "wiring_class": "computed",
+  "wiring_class_signals": [
+    "computed:pre_guard"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

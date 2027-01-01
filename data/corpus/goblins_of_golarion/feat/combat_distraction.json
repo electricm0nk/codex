@@ -1,0 +1,29 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T03:04:07Z",
+  "data": {
+    "key": "Combat Distraction",
+    "category": "General",
+    "name": "Combat Distraction",
+    "description": "Anyone who attacks you while you act like a lunatic exposes themselves to brutal counterattacks from your allies. As a full-round action, you can choose to do something that seems to serve no useful purpose. Example actions could include laughing at another creature's misfortune, rooting in your pockets for a snack, bending over to pick up what looks like a weird bug, or trying to fly into the air by flapping your arms like a sea gull.Although you're acting like a lunatic, your unpredictable actions are distracting. Any creature other than a goblin within 5 feet of you takes a -2 penalty on Perception checks and concentration checks for as long as you continue to be a distraction and remain in range. This penalty stacks with other goblins performing combat distractions, as long as you're both adjacent to the distracted target.",
+    "prerequisites": [
+      "PREFACT:1,TEMPLATES,IsGoblin=true",
+      "PRESKILL:2,Acrobatics=1,Escape Artist=1"
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/goblins_of_golarion/goog_feats.lst",
+    "sha256": "ef4b8f54744e29d5425a73f32464d508940ae6d8e09668c6a31a551a78514f10",
+    "line": 16,
+    "record_key": "Combat Distraction"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

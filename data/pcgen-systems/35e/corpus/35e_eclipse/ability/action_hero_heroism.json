@@ -1,0 +1,48 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:22:14Z",
+  "data": {
+    "key": "Action Hero ~ Heroism",
+    "name": "Action Hero / Heroism",
+    "description": "allows you to spend one Action Point per round to improve a single character-action roll (NOT a hit point or other character development check) by 1d6. At level 8+ roll 2d6 and apply the best one, at 15+ roll 3d6 and apply the best one, and at 22+ roll 4d6 and apply the best one. Totaled multipledie rolls, such as the damage from a Fireball or a highlevel rogue's Sneak Attack, may add the total instead of keeping only the best die. An Action Point may be spent on Heroism after the roll is made, but must be spent before the Game Master announces the result. Action Points cannot be used if you're \"Taking 10\" or \"Taking 20.\"",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Action Hero ~ Heroism"
+      },
+      {
+        "key": "SORTKEY",
+        "value": "Action Hero_1b"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "EclipseAbilityOutput.ActionHeroChoice"
+      },
+      {
+        "key": "DESC",
+        "value": "allows you to spend one Action Point per round to improve a single character-action roll (NOT a hit point or other character development check) by 1d6. At level 8+ roll 2d6 and apply the best one, at 15+ roll 3d6 and apply the best one, and at 22+ roll 4d6 and apply the best one. Totaled multipledie rolls, such as the damage from a Fireball or a highlevel rogue's Sneak Attack, may add the total instead of keeping only the best die. An Action Point may be spent on Heroism after the roll is made, but must be spent before the Game Master announces the result. Action Points cannot be used if you're \"Taking 10\" or \"Taking 20.\""
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/distant_horizons_games/eclipse_d20_classless/eclipse_abilities.lst",
+    "sha256": "21e88645f8d6f1ba5d17efb01ba03ddfb8704cd56abbc8052133373690a6652c",
+    "line": 87,
+    "record_key": "Action Hero ~ Heroism"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

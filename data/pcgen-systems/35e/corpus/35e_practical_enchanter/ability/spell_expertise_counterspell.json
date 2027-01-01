@@ -1,0 +1,56 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:22:50Z",
+  "data": {
+    "key": "Spell Expertise ~ Counterspell",
+    "name": "Spell Expertise / Counterspell",
+    "description": "You automatically recognize the spell in question when it is being cast and can attempt to counterspell it without using a spell of your own as a swift action with a DC 18 will check.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Spell Expertise ~ Counterspell"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "SpecialQuality.SpellExpertiseFeatChoice"
+      },
+      {
+        "key": "DESC",
+        "value": "You automatically recognize the spell in question when it is being cast and can attempt to counterspell it without using a spell of your own as a swift action with a DC 18 will check."
+      },
+      {
+        "key": "MULT",
+        "value": "YES"
+      },
+      {
+        "key": "CHOOSE",
+        "value": "SPELLS|ALL[KNOWN=YES]"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.140"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/distant_horizons_games/the_practical_enchanter/practical_enchanter_abilities.lst",
+    "sha256": "1eef29cb1bff86fa4f870bd157adc605646ad9202fb589604366903eb5849226",
+    "line": 215,
+    "record_key": "Spell Expertise ~ Counterspell"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

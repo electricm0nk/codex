@@ -1,0 +1,51 @@
+{
+  "codex_generated_name": false,
+  "completeness": "full",
+  "data": {
+    "category": "General",
+    "cost_gp": 215.0,
+    "description": "This kit includes a block and tackle, 50 feet of chain, a climber's kit, a crowbar, and a pole.",
+    "key": "Giant Lair Infiltrator's Kit",
+    "name": "Giant Lair Infiltrator's Kit",
+    "raw_bonus_chains": [],
+    "raw_tokens": [
+      {
+        "key": "TYPE",
+        "value": "Kit"
+      },
+      {
+        "key": "COST",
+        "value": "215"
+      },
+      {
+        "key": "WT",
+        "value": "33"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.24"
+      },
+      {
+        "key": "SPROP",
+        "value": "This kit includes a block and tackle, 50 feet of chain, a climber's kit, a crowbar, and a pole."
+      }
+    ],
+    "weight_lbs": 33.0
+  },
+  "ingested_at": "2026-12-24T03:03:29Z",
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "population": "in_scope",
+  "source": {
+    "kind": "lst_token",
+    "line": 24,
+    "path": "pathfinder/paizo/player_companion/giant_hunters_handbook/ghh_equip_general.lst",
+    "record_key": "Giant Lair Infiltrator's Kit",
+    "sha256": "4582c5eb4e433e62196e21f63a59fce981121af708d180b3f6f42b482a26d212"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:literal_magnitudes_only"
+  ]
+}

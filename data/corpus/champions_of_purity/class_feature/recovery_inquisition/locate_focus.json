@@ -1,0 +1,49 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T06:47:31Z",
+  "data": {
+    "key": "Recovery Inquisition ~ Locate Focus",
+    "name": "Locate Focus",
+    "class": "Inquisitor",
+    "description": "At 8th level, once per day you may use either locate creature or locate object as a spell-like ability using your current focus as the target. The range of this effect is 1 mile per level.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Recovery Inquisition ~ Locate Focus"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Recovery Inquisition.SpecialQuality.SpellLike"
+      },
+      {
+        "key": "DESC",
+        "value": "At 8th level, once per day you may use either locate creature or locate object as a spell-like ability using your current focus as the target. The range of this effect is 1 mile per level."
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p."
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/champions_of_purity/cop_abilities_class.lst",
+    "sha256": "d0b571d6765b2455ccd038a6096114b9c926d10d58f9d43c8c1acd60aeb7b212",
+    "line": 46,
+    "record_key": "Recovery Inquisition ~ Locate Focus"
+  },
+  "wiring_class": "ambiguous",
+  "wiring_class_signals": [
+    "ambiguous:prose_scaling_phrase",
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

@@ -1,0 +1,88 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:54:08Z",
+  "data": {
+    "key": "Heroic Path (Hunter)",
+    "name": "Heroic Path (Hunter)",
+    "raw_tokens": [
+      {
+        "key": "OUTPUTNAME",
+        "value": "Hunter Heroic Path"
+      },
+      {
+        "key": "VISIBLE",
+        "value": "YES"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.26"
+      },
+      {
+        "key": "DEFINE",
+        "value": "HeroicPath|0"
+      },
+      {
+        "key": "PREVAREQ",
+        "value": "HeroicPath,0"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|HeroicPath|1"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Feral Tracker|PREPCLEVEL:MIN=1"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Scentless|PREPCLEVEL:MIN=1"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Determined Hunter|PREPCLEVEL:MIN=2"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Wolf's Pace|PREPCLEVEL:MIN=4"
+      },
+      {
+        "key": "SPELLS",
+        "value": "Innate|TIMES=1|CASTERLEVEL=var(\"TL\")|Detect Animals or Plants|PREPCLEVEL:MIN=3"
+      },
+      {
+        "key": "SPELLS",
+        "value": "Innate|TIMES=1|CASTERLEVEL=var(\"TL\")|Speak with Animals or Plants|PREPCLEVEL:MIN=7"
+      },
+      {
+        "key": "SPELLS",
+        "value": "Innate|TIMES=1|CASTERLEVEL=var(\"TL\")|Neutralize Poison|PREPCLEVEL:MIN=11"
+      },
+      {
+        "key": "SPELLS",
+        "value": "Innate|TIMES=1|CASTERLEVEL=var(\"TL\")|Freedom of Movement|PREPCLEVEL:MIN=15"
+      },
+      {
+        "key": "SPELLS",
+        "value": "Innate|TIMES=1|CASTERLEVEL=var(\"TL\")|Commune with Nature|PREPCLEVEL:MIN=19"
+      }
+    ],
+    "description": null
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/fantasy_flight_games/midnight_campaign/against_the_shadow/ats_templates_heroic_paths.lst",
+    "sha256": "bcae331a5e6e7c1bce0e1b05fd64746a272658245047c589a3dcdba601c6110e",
+    "line": 48,
+    "record_key": "Heroic Path (Hunter)"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:simple_filename_kind_ingest"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

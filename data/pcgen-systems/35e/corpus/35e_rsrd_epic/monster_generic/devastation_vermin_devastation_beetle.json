@@ -1,0 +1,132 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:43:29Z",
+  "data": {
+    "key": "Devastation Vermin (Devastation Beetle)",
+    "name": "Devastation Vermin (Devastation Beetle)",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "OUTPUTNAME",
+        "value": "[NAME]"
+      },
+      {
+        "key": "SIZE",
+        "value": "C"
+      },
+      {
+        "key": "MOVE",
+        "value": "Walk,70"
+      },
+      {
+        "key": "FACE",
+        "value": "50"
+      },
+      {
+        "key": "REACH",
+        "value": "40"
+      },
+      {
+        "key": "PREALIGN",
+        "value": "TN"
+      },
+      {
+        "key": "BONUS",
+        "value": "COMBAT|AC|60|TYPE=NaturalArmor"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|STR|32"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|DEX|20"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|CON|36"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|CHA|-2"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|DarkvisionRange|300|TYPE=Base"
+      },
+      {
+        "key": "BONUS",
+        "value": "WEAPONPROF=Bite|DAMAGE|(STR/2)"
+      },
+      {
+        "key": "MONCSKILL",
+        "value": "Jump|Listen|Spot"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Acid Cloud|Trample"
+      },
+      {
+        "key": "LEGS",
+        "value": "6"
+      },
+      {
+        "key": "NATURALATTACKS",
+        "value": "Bite,Weapon.Natural.Melee.Finesseable.Bludgeoning.Piercing.Slashing,*1,25d10"
+      },
+      {
+        "key": "DEFINESTAT",
+        "value": "NONSTAT|INT"
+      },
+      {
+        "key": "SR",
+        "value": "60"
+      },
+      {
+        "key": "DR",
+        "value": "20/-"
+      },
+      {
+        "key": "MONSTERCLASS",
+        "value": "Vermin:128"
+      },
+      {
+        "key": "RACETYPE",
+        "value": "Vermin"
+      },
+      {
+        "key": "TYPE",
+        "value": "Vermin"
+      },
+      {
+        "key": "TEMPLATE",
+        "value": "Vermin|Mindless"
+      },
+      {
+        "key": "CR",
+        "value": "50"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": " EpicMonsters(A-E)"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/wizards_of_the_coast/rsrd/epic/rsrd_races_epic.lst",
+    "sha256": "a190592b33d3a882cecb9ad3c78924a5a67f628fdd8dd13198144717b5d0dd3c",
+    "line": 37,
+    "record_key": "Devastation Vermin (Devastation Beetle)"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

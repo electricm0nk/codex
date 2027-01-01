@@ -1,0 +1,92 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:22:14Z",
+  "data": {
+    "key": "Half-Dragon ~ Resistances",
+    "name": "Half-Dragon ~ Resistances",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Internal"
+      },
+      {
+        "key": "VISIBLE",
+        "value": "NO"
+      },
+      {
+        "key": "DEFINE",
+        "value": "DragonResistanceAC|0"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Half-Dragon ~ Resistances (Black)|PREABILITY:1,CATEGORY=Special Ability,Half-Dragon ~ Eclipse (Black)"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Half-Dragon ~ Resistances (Blue)|PREABILITY:1,CATEGORY=Special Ability,Half-Dragon ~ Eclipse (Blue)"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Half-Dragon ~ Resistances (Green)|PREABILITY:1,CATEGORY=Special Ability,Half-Dragon ~ Eclipse (Green)"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Half-Dragon ~ Resistances (Red)|PREABILITY:1,CATEGORY=Special Ability,Half-Dragon ~ Eclipse (Red)"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Half-Dragon ~ Resistances (White)|PREABILITY:1,CATEGORY=Special Ability,Half-Dragon ~ Eclipse (White)"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Half-Dragon ~ Resistances (Brass)|PREABILITY:1,CATEGORY=Special Ability,Half-Dragon ~ Eclipse (Brass)"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Half-Dragon ~ Resistances (Bronze)|PREABILITY:1,CATEGORY=Special Ability,Half-Dragon ~ Eclipse (Bronze)"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Half-Dragon ~ Resistances (Copper)|PREABILITY:1,CATEGORY=Special Ability,Half-Dragon ~ Eclipse (Copper)"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Half-Dragon ~ Resistances (Gold)|PREABILITY:1,CATEGORY=Special Ability,Half-Dragon ~ Eclipse (Gold)"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Half-Dragon ~ Resistances (Silver)|PREABILITY:1,CATEGORY=Special Ability,Half-Dragon ~ Eclipse (Silver)"
+      },
+      {
+        "key": "BONUS",
+        "value": "COMBAT|AC|DragonResistanceAC|TYPE=NaturalArmor.STACK"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|DragonResistanceAC|4"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/distant_horizons_games/eclipse_d20_classless/eclipse_abilities.lst",
+    "sha256": "21e88645f8d6f1ba5d17efb01ba03ddfb8704cd56abbc8052133373690a6652c",
+    "line": 894,
+    "record_key": "Half-Dragon ~ Resistances"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

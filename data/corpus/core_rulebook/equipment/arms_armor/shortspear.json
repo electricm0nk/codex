@@ -5,10 +5,16 @@
   "data": {
     "key": "Shortspear",
     "category": "arms_armor",
-    "name": "Shortspear (Base)",
+    "name": "Shortspear",
     "cost_gp": 1.0,
     "weight_lbs": null,
-    "description": "A shortspear is about 3 feet in length, making it a suitable thrown weapon."
+    "description": "A shortspear is about 3 feet in length, making it a suitable thrown weapon.",
+    "raw_tokens": [
+      {
+        "key": "BASEITEM",
+        "value": "Shortspear (Base)"
+      }
+    ]
   },
   "source": {
     "kind": "lst_inherited_copy",

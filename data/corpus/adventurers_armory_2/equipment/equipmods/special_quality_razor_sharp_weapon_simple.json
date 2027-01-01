@@ -1,0 +1,71 @@
+{
+  "codex_generated_name": false,
+  "completeness": "full",
+  "data": {
+    "category": "Equipmods",
+    "cost_gp": 1000.0,
+    "description": "A razor-sharp weapon gains a +1 bonus on weapon damage rolls for % attacks each day.|3+BAB",
+    "key": "Special Quality ~ Razor Sharp ~ Weapon / Simple",
+    "name": "Razor Sharp",
+    "raw_bonus_chains": [],
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Special Quality ~ Razor Sharp ~ Weapon / Simple"
+      },
+      {
+        "key": "TYPE",
+        "value": "Weapon.Simple.Melee.Ammunition.Piercing.Slashing"
+      },
+      {
+        "key": "COST",
+        "value": "1000"
+      },
+      {
+        "key": "VISIBLE",
+        "value": "QUALIFY"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.10"
+      },
+      {
+        "key": "PRETYPE",
+        "value": "1,Simple"
+      },
+      {
+        "key": "PRETYPE",
+        "value": "1,Weapon,Ammunition"
+      },
+      {
+        "key": "PRETYPE",
+        "value": "1,Piercing,Slashing"
+      },
+      {
+        "key": "SPROP",
+        "value": "A razor-sharp weapon gains a +1 bonus on weapon damage rolls for % attacks each day.|3+BAB"
+      },
+      {
+        "key": "SPROP",
+        "value": "Treat as a martial weapon, rather than as a simple weapon.|PREVAREQ:RazorSharpDrawback,0"
+      }
+    ],
+    "weight_lbs": null
+  },
+  "ingested_at": "2026-12-11T22:10:55Z",
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "population": "in_scope",
+  "source": {
+    "kind": "lst_token",
+    "line": 50,
+    "path": "pathfinder/paizo/player_companion/adventurers_armory_2/aa2_equipmods.lst",
+    "record_key": "Special Quality ~ Razor Sharp ~ Weapon / Simple",
+    "sha256": "994aac3d25e9c3cd0c0e351237f31a16226d25cd035fa734da4f77925d1a0f47"
+  },
+  "wiring_class": "computed",
+  "wiring_class_signals": [
+    "computed:pre_guard"
+  ]
+}

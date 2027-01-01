@@ -1,0 +1,60 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T06:47:31Z",
+  "data": {
+    "key": "Totem Channeler ~ Totem's Guidance",
+    "name": "Totem's Guidance",
+    "class": "Skald",
+    "description": "The totem channeler can draw strength and protection from his totem powers when he wades into battle with song on his lips. When he adds a totem rage power to his inspired rage, he and his allies gain a +%1 insight bonus to AC and on saving throws for the duration of the totem channeler's raging song. This bonus applies only to the first totem rage power he applies to his inspired rage.|TotemGuidanceBonus",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Totem Channeler ~ Totem's Guidance"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "SkaldClassFeatures.TotemChannelerClassFeatures.SpecialQuality.Supernatural"
+      },
+      {
+        "key": "DEFINE",
+        "value": "TotemGuidanceBonus|0"
+      },
+      {
+        "key": "DESC",
+        "value": "The totem channeler can draw strength and protection from his totem powers when he wades into battle with song on his lips. When he adds a totem rage power to his inspired rage, he and his allies gain a +%1 insight bonus to AC and on saving throws for the duration of the totem channeler's raging song. This bonus applies only to the first totem rage power he applies to his inspired rage.|TotemGuidanceBonus"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|TotemGuidanceBonus|1"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|TotemGuidanceBonus|1|PREVARGTEQ:SkaldLvl,14"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.25"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/disciples_doctrine/dd_abilities_class.lst",
+    "sha256": "e78d5da087d6d6c954c72a2f70acdfe74aa9a94d9d04a4e40a1495feb6f29ab1",
+    "line": 81,
+    "record_key": "Totem Channeler ~ Totem's Guidance"
+  },
+  "wiring_class": "computed",
+  "wiring_class_signals": [
+    "computed:pre_guard"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

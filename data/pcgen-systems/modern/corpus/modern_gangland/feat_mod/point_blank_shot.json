@@ -1,0 +1,32 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "data": {
+    "key": "Point Blank Shot",
+    "name": "Point Blank Shot",
+    "description": null,
+    "mod_of": {
+      "kind": "feat",
+      "key": "Point Blank Shot",
+      "category": "FEAT"
+    },
+    "raw_tokens": [
+      {
+        "key": "TYPE",
+        "value": "Hitman.Vigilante"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "modern/rpg_objects/modern_system/gangland/gangland_feats.lst",
+    "sha256": "0119f97889af6c63b49364bbfc6514e923fc277937d1febd59439b47b62cecf4",
+    "line": 39,
+    "record_key": "CATEGORY=FEAT|Point Blank Shot.MOD"
+  },
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

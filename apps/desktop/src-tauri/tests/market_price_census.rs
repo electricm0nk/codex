@@ -7,6 +7,7 @@
 //! by path: the census reads the Market through the app's own `list_market`, not a copy of its
 //! filter. Their own `#[cfg(test)]` suites compile here too; run this file's tests with the
 //! `market_price` name filter (`cargo test --test market_price_census market_price`).
+#![recursion_limit = "512"] // the per-book spell row chains of the catalog modules compiled in by path
 #![allow(dead_code, unused_imports)]
 
 #[path = "../src/authoring_workbench.rs"]

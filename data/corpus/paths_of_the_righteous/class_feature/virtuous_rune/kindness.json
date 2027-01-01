@@ -1,0 +1,48 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T06:47:31Z",
+  "data": {
+    "key": "Virtuous Rune ~ Kindness",
+    "name": "Kindness",
+    "class": "Virtuous Rune",
+    "description": "When using the Heal skill to treat deadly wounds, the runeguard can call upon the rune of kindness to restore double the normal amount of hit points he otherwise would have healed by treating deadly wounds. He need not expend uses from a healer’s kit when treating deadly wounds in this manner, and using this rune does not count against the total number of times a creature can benefit from heaving deadly wounds treated in a day.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Virtuous Rune ~ Kindness"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "VirtuousRune.SpecialQuality.Supernatural"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.22"
+      },
+      {
+        "key": "DESC",
+        "value": "When using the Heal skill to treat deadly wounds, the runeguard can call upon the rune of kindness to restore double the normal amount of hit points he otherwise would have healed by treating deadly wounds. He need not expend uses from a healer’s kit when treating deadly wounds in this manner, and using this rune does not count against the total number of times a creature can benefit from heaving deadly wounds treated in a day."
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/paths_of_the_righteous/support/pathr_abilities_class_ism.lst",
+    "sha256": "64a75dac80154fb6c198c1941bb3a32e39cd420fd67e8f396c3e5390eed0b3c3",
+    "line": 13,
+    "record_key": "Virtuous Rune ~ Kindness"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

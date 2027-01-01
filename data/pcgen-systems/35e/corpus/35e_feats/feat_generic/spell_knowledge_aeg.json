@@ -1,0 +1,68 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:20:49Z",
+  "data": {
+    "key": "Spell Knowledge ~ AEG",
+    "name": "Spell Knowledge",
+    "description": "You have been blessed with knowledge that few deity's would grant to their subjects.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Spell Knowledge ~ AEG"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "FEAT"
+      },
+      {
+        "key": "TYPE",
+        "value": "General"
+      },
+      {
+        "key": "PREABILITY",
+        "value": "3,CATEGORY=FEAT,TYPE.Metamagic"
+      },
+      {
+        "key": "PRECLASS",
+        "value": "1,SPELLCASTER.Divine=9"
+      },
+      {
+        "key": "PREDOMAIN",
+        "value": "1,Knowledge"
+      },
+      {
+        "key": "PRESKILL",
+        "value": "3,Knowledge (Religion)=15,Knowledge (Nature)=8,Knowledge (Arcana)=8"
+      },
+      {
+        "key": "PRESTAT",
+        "value": "6,STR=10,DEX=10,CON=10,INT=10,WIS=10,CHA=10"
+      },
+      {
+        "key": "DESC",
+        "value": "You have been blessed with knowledge that few deity's would grant to their subjects."
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.128"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/alderac_entertainment_group/feats/35e/aeg_feats_35e_feats_magic.lst",
+    "sha256": "11193149dcd201d574a1813b3dd5b4f38df2c6bcf86296554e5bedaac49c74f3",
+    "line": 260,
+    "record_key": "Spell Knowledge ~ AEG"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

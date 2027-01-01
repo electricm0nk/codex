@@ -1,0 +1,48 @@
+{
+  "card": "E6.4a",
+  "lens": "damage",
+  "stage": "refute-damage (read-only, no cargo)",
+  "read_at": {"origin/tranche-47": "a516dffeb3e40dda7f53a4163418251fb58592f1", "origin/stc47/e6.4a": "8814ddf8bb9be49d70621f87752f9efc254bb367"},
+  "refuted": true,
+  "points": [
+    {
+      "id": 1,
+      "severity": "defect (by code reading; not run: this stage runs no cargo)",
+      "claim": "Greater resistance is offered, saved and changed; 16 of 16 drone rows closed.",
+      "evidence": "Once greater resistance is picked, the drone mods slot no longer lists it, so the save refuses its own pick. Gate (data/starfinder-1e/sheet_rules/core/ability/drone_mod_greater_resistance.json): Compare vd79a53344db7e250 Lt vb99e6b6b34e5df99. Var vd79a53344db7e250 is declared_by [core:ability:default] and its one contribution is +1 from drone_mod_greater_resistance itself. discover_held (sf_creation.rs:606) filters slot options with offer_option_includes(package, &sf.held, ...). sf.held is the follower held set built from the saved picks, so it holds greater resistance itself (the new test's third case needs that to get the greater-resistance slot). HeldSet::holds_itself is true, so the new skip in Evaluator::var (sheet_rule.rs:2042) does not fire. The +1 counts, the gate reads 1 < 1, and the option drops out of core:companion_mod:drone#bonus3's options. pick_problems (sf_creation.rs:816-845) then pushes REFUSED_CHOICE_NOT_OFFERED '<slot>: core:ability:drone_mod_greater_resistance is not one of its options', which is claim_blocking (problem(), sf_creation.rs:275). It reaches creation (sf_creation.rs:917), level-up (sf_level_up.rs:585) and the choices dialog (sf_choices.rs:529). The receipt's B3 'Does not cover (2)' admits the re-check reads 1 < 1 and calls the save check 'not this rule'. But the card title and acceptance say 'saved and changed'. The Rules branch of discover_held, unlike the Skills branch (sf_creation.rs ~640: 'its own saved pick ... stays offered so the slot can be changed'), does not keep a held pick among its options.",
+      "command": "git show origin/stc47/e6.4a:data/starfinder-1e/sheet_rules/_vars/vd79a53344db7e250.json; git show origin/stc47/e6.4a:apps/desktop/src-tauri/src/sf_creation.rs | sed -n '600,610p;816,850p;910,920p'; git show origin/stc47/e6.4a:src/rules_core/sheet_rule.rs | sed -n '1785,1800p;2030,2046p;2729,2735p'",
+      "test_to_confirm": "preview(package, request with drone mods [resistance, greater_resistance] and the acid pick).problems contains REFUSED_CHOICE_NOT_OFFERED for drone_mod_greater_resistance; or assert mods(&with(&[\"resistance\",\"greater_resistance\"], true)) contains greater_resistance (expected to fail)"
+    },
+    {
+      "id": 2,
+      "severity": "proof gap",
+      "claim": "The census proves the 16th row closed (verdict ok, 'yes yes yes yes'); the new desktop test proves the pick.",
+      "evidence": "The census row for core:ability:drone_mod_greater_resistance (census3.log line 147) is the greater-resistance record's own energy choice, not the drone mods slot holding it. settle_at (sf_creation.rs:1763-1797) never calls pick_problems or preview, so a build whose pick the save refuses still counts as a build (refused counts only build_from_input/held failures: 2 before and after). The new test a_drone_with_resistance_is_offered_greater_resistance_to_its_energy, third case, asserts only the greater-resistance slot's options. It does not check that the mods slot still offers the held pick or that the request has no problems. So 'saved' and 'changed' for this row have no test.",
+      "command": "awk -F'\\t' '$1==\"census\" && $2 ~ /greater_resistance/' $HAND/logs/census3.log; git show origin/stc47/e6.4a:apps/desktop/src-tauri/src/sf_creation.rs | awk '/fn a_drone_with_resistance_is_offered/,/^    }$/'"
+    },
+    {
+      "id": 3,
+      "severity": "unmeasured movement in other systems",
+      "claim": "Receipt B3 'Does not cover (1)' and the lead's question 'nothing else moved': a Pathfinder option that needs its own contribution to a var another record declares 'would now close, and no suite shows one'; the comparison did not move.",
+      "evidence": "A static scan of the converted packages at 8814ddf8bb counted the rules whose own applies reads a var they contribute to but do not declare, i.e. the rules whose pre-check the change alters: Pathfinder 186 of 6350 var tables' contributions (ops on that var: Lt 75, Gte 50, Eq 14, Lte 2, nested/other 45). Starfinder: 4 (drone_mod_greater_resistance, armor_slot, extra_ammo, flight_system). Four of these go through the automatic grant path (Granter::Rule) with a 'var < 1' / '== 1' gate. advanced_class_guide maneuver_training_i_selection_overrun and _bull_rush are granted by ultimate_wilderness living_avalanche_landslide at brawler 3 and 7. _grapple is granted by verdant_grappler_green_grasp at brawler 3. Their vars ('<Maneuver> Maneuver Training') are declared by brawler_maneuver_training. Where that declarer is held, these went from never held (1 < 1) to held: a print:true line, plus contributions to the 'Bull Rush Maneuver Training Bonus'-style vars. slam_convert_x1's var has no declarer, so it does not move. A passing suite or census only shows no committed build covers these shapes. It is not a before/after diff of held sets or offered options over the Pathfinder population, and none was run. The direction likely matches the oracle (gate read before the pick), but no test shows it, and the twin surfaces (sheet, print, comparison) for these lines were not read.",
+      "command": "python3 -I $HAND/scan.py $HAND/scan > $HAND/logs/scan.log; python3 -I $HAND/scan2.py $HAND/scan > $HAND/logs/scan2.log (input: git archive origin/stc47/e6.4a data/sheet_rules data/starfinder-1e/sheet_rules | tar -x -C $HAND/scan)"
+    },
+    {
+      "id": 4,
+      "severity": "TDD gap (stated by the receipt)",
+      "claim": "Desktop test a_drone_with_resistance_is_offered_greater_resistance_to_its_energy was written test-first.",
+      "evidence": "Receipt B3: 'its RED was not run separately'. verify.json has no RED row for it. Only greater.log (green, 1 passed) exists in $HAND/logs.",
+      "command": "ls $HAND/logs; git show origin/stc47/e6.4a:docs/stc/stc-47-pcgen-import/artifacts/epic_6/e6.4a/verify.json | grep -c a_drone_with_resistance"
+    }
+  ],
+  "checked_and_not_refuted": [
+    "Engine change is one guard in Evaluator::var. Because rule_counts_as_held must already be true and holds_itself false, it fires only for the evaluating_self candidate, so held rules and the always-held base read as before. offer_open evaluates with evaluating(chooser), and the chooser is held, so it is unaffected.",
+    "Fences: the net diff vs origin/tranche-47 touches only sf_creation.rs, sf_drone_print.rs, sheet_rule.rs (D-36, classcore) and own docs/retro files. No NEVER-WRITE file.",
+    "Name gate: git diff origin/tranche-47...origin/stc47/e6.4a | name_term_guard --scan-stdin --token-shapes -> 0 hits (2017 lines); git diff origin/develop...origin/stc47/e6.4a -> 0 hits (47315 lines).",
+    "Root sweep log: awk '/^test result:/' root.log -> 17 lines, 6970 passed, 0 failed; FAILED lines 0. Crates: 180 lines, 1881 passed, 0 failed, 84 ignored.",
+    "Census: awk -F'\\t' '$1==\"census\" && $10==\"cannot pick\"' census3.log -> 0 rows.",
+    "E5.1 overlap: git merge-tree origin/stc47/e5.1 origin/stc47/e6.4a -> clean (E5.1 adds a constant near line 641 only).",
+    "No saved shape changed: picks stay selected_choices rows."
+  ],
+  "not_covered_by_this_refutation": "Nothing was compiled or run (read-only stage). Points 1 and 3 are from reading code and data, not from execution. The static scan reads only direct Compare leaves and direct Var references in a rule's own applies. It does not follow vars that feed other vars."
+}

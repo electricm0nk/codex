@@ -5,7 +5,7 @@
     "cost_gp": 100.0,
     "description": "Restores level and ability score drains.",
     "key": "Scroll of Restoration",
-    "name": "Scroll",
+    "name": "Scroll of Restoration",
     "raw_bonus_chains": [],
     "raw_tokens": [
       {

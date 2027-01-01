@@ -6,7 +6,10 @@
 //
 // Usage:
 //   RUN_DESKTOP_AGENT=<unique> node scripts/ui-smoke/run.mjs [--only <id>[,<id>...]]
-//     [--from <id>] [--out <dir>] [--keep] [--keep-data]
+//     [--from <id>] [--out <dir>] [--keep] [--keep-data] [--spec <file>]
+//
+// `--spec` names the row file, relative to this folder or absolute (default spec.json); tab-timing.json
+// holds the timed tab rows (`op: 'timeTab'`, lib/tabTiming.mjs).
 //
 // The app ALWAYS runs against an isolated, per-run app-data root (SD-36 F6d):
 // a fresh mkdtemp dir under os.tmpdir() handed to driver.sh as
@@ -53,16 +56,18 @@ import {
   findTarget,
   pollForFreshProbe,
   readProbeFile,
+  layoutProblems,
   screenContains,
   sleepMs,
 } from './lib/probe.mjs';
 import { applyResult, buildResumeState, buildSkeleton, hasNotRun, summaryLine } from './lib/resultsSkeleton.mjs';
 import { selectRows } from './lib/rowSelection.mjs';
+import { expandSamples, formatTiming, judgedTimings, judgeTabLimits, SAMPLE_DIR_VAR, quietBetween, samplesIn, splitTabTiming, tabSettled } from './lib/tabTiming.mjs';
 
 const HERE = dirname(fileURLToPath(import.meta.url));
 // A stray folder is removed only when everything in it is newer than this (lib/folderPickGuard.mjs).
 const RUN_START_MS = Date.now();
-const SPEC_PATH = join(HERE, 'spec.json');
+let SPEC_PATH = join(HERE, 'spec.json');
 
 // Applied to EVERY row on top of its own `forbid` list (spec.json's own
 // top-level "$comment" documents this same list so it doesn't drift silently
@@ -93,7 +98,7 @@ const LANDING_TARGET_NAMES = ['New\nCharacter', 'Load\nCharacter'];
 const LANDING_MARKER_PREFIX = 'Browse ';
 
 function parseArgs(argv) {
-  const args = { only: null, from: null, out: null, keep: false, keepData: false, xdotool: false, resume: false };
+  const args = { only: null, from: null, out: null, keep: false, keepData: false, xdotool: false, resume: false, spec: null };
   for (let i = 0; i < argv.length; i += 1) {
     const arg = argv[i];
     if (arg === '--only') {
@@ -102,6 +107,8 @@ function parseArgs(argv) {
       args.from = argv[++i];
     } else if (arg === '--out') {
       args.out = argv[++i];
+    } else if (arg === '--spec') {
+      args.spec = argv[++i];
     } else if (arg === '--keep') {
       args.keep = true;
     } else if (arg === '--keep-data') {
@@ -132,7 +139,7 @@ function parseArgs(argv) {
 function loadSpec() {
   const parsed = JSON.parse(readFileSync(SPEC_PATH, 'utf8'));
   const byId = new Map(parsed.rows.map((row) => [row.id, row]));
-  return { rows: parsed.rows, byId };
+  return { rows: parsed.rows, byId, limit: parsed.limit };
 }
 
 /**
@@ -282,18 +289,18 @@ class TargetNotFoundError extends Error {
  * a late-acknowledged `click Load` had already opened the sheet, and every
  * re-send then failed on the vanished button).
  */
-function clickByNameChannel(name, index, by) {
+function clickByNameChannel(name, index, by, waitMs = CLICK_TARGET_WAIT_MS) {
   // Re-sends only on a 'not there yet' answer; a late acknowledgement is waited for, never
   // answered with a second send (lib/commandChannel.mjs's sendUntilOk).
-  const result = sendUntilOk(cmdPath, probePath, { op: 'click', target: name, index, ...(by ? { by } : {}) }, { ackTimeoutMs: 2000, deadlineMs: CLICK_TARGET_WAIT_MS });
+  const result = sendUntilOk(cmdPath, probePath, { op: 'click', target: name, index, ...(by ? { by } : {}) }, { ackTimeoutMs: 2000, deadlineMs: waitMs });
   if (!result.ok) {
     throw new TargetNotFoundError(`${name}${result.error ? ` (${result.error})` : ''}`);
   }
 }
 
 /** Clicks the named target via xdotool, scrolling it into view first if the probe says it's below the fold. Only reached with --xdotool. */
-function clickByNameXdotool(name) {
-  const deadline = Date.now() + CLICK_TARGET_WAIT_MS;
+function clickByNameXdotool(name, waitMs = CLICK_TARGET_WAIT_MS) {
+  const deadline = Date.now() + waitMs;
   let snapshot;
   let target;
   for (;;) {
@@ -366,8 +373,9 @@ function clickAtOffset(name, offset) {
 
 // `by: 'label'` matches the aria-label or the enclosing <label> (uiProbe.ts's labelOf), the
 // channel only: xdotool reads the probe's names.
-function clickByName(name, index, by) {
-  return USE_XDOTOOL && !by ? clickByNameXdotool(name) : clickByNameChannel(name, index, by);
+// `waitMs`: a step's own wait for its target (a `click` step's `waitMs`), for a target that comes after slow work.
+function clickByName(name, index, by, waitMs = CLICK_TARGET_WAIT_MS) {
+  return USE_XDOTOOL && !by ? clickByNameXdotool(name, waitMs) : clickByNameChannel(name, index, by, waitMs);
 }
 
 /**
@@ -625,10 +633,123 @@ function buildExamplePack(xdgDataHome) {
   console.log(`Example pack built: ${out}`);
 }
 
+// How long the first probe report may take after the window appears (see main()'s note).
+const FIRST_PROBE_DEFAULT_MS = 900000;
+
+// `op: 'resize'` sets the app window to w x h (OS-level, xdotool); `restoreWindowSize` puts it back to the
+// whole display after the row, whatever the row's outcome, so a small-window row never leaks into the next.
+let windowResized = false;
+function windowXdotool(...args) {
+  const env = { ...process.env, DISPLAY: `:${driver.displayNum()}` };
+  return spawnSync('xdotool', args, { encoding: 'utf8', env });
+}
+function appWindowId() {
+  const state = existsSync(driver.stateFilePath()) ? readFileSync(driver.stateFilePath(), 'utf8') : '';
+  const id = /^WINDOW_ID=(\S+)/m.exec(state)?.[1];
+  if (!id) throw new Error('resize: no WINDOW_ID in the driver state file');
+  return id;
+}
+function resizeWindow(w, h) {
+  const result = windowXdotool('windowsize', appWindowId(), String(w), String(h));
+  if (result.status !== 0) throw new Error(`resize: xdotool windowsize failed: ${result.stderr.trim()}`);
+  windowResized = true;
+  sleepMs(1500); // the webview lays out again after the resize
+}
+function restoreWindowSize() {
+  if (!windowResized) return;
+  const [w, h] = windowXdotool('getdisplaygeometry').stdout.trim().split(/\s+/);
+  if (w && h) windowXdotool('windowsize', appWindowId(), w, h);
+  windowResized = false;
+  sleepMs(1500);
+}
+
+// The operator's samples, by place, from the folder $CODEX_TAB_TIMING_SAMPLE_DIR names (lib/tabTiming.mjs);
+// null when it is unset, and a row naming {SAMPLE_<n>} is then recorded 'manual' with a SKIPPED reason.
+const SAMPLES = samplesIn(process.env[SAMPLE_DIR_VAR]);
+
+// A timed tab: how long the screen may take to settle after the click (600 s: on a loaded host a sample's reload
+// ran past 180 s), and how long it must stay settled
+// (no new command, still no 'Loading') before the time is read, so a command a render starts late is counted.
+const TAB_SETTLE_WAIT_MS = 600000;
+const TAB_QUIET_MS = 1000;
+// The current row's id and its timed tabs, attached to its results.json entry (`timings`).
+let currentRowId = '';
+let rowTimings = [];
+
+/**
+ * `op: 'timeTab'`: clicks the tab `target` (through the command channel, like `click`), waits until the
+ * screen has settled (lib/tabTiming.mjs's tabSettled: the tab selected -- `tab`, else `target` -- no command
+ * pending, no 'Loading'), and prints the click-to-settled time split into command time and screen time,
+ * under `label` (else the tab).
+ * Not settled within the wait: the row fails, naming what did not hold.
+ */
+function timeTab(step) {
+  const tab = step.tab ?? step.target;
+  // The click waits as long as the switch may take: a sync command still running blocks the webview's ack.
+  const ack = sendUntilOk(cmdPath, probePath, { op: 'click', target: step.target, ...(step.index === undefined ? {} : { index: step.index }), ...(step.by ? { by: step.by } : {}) }, { ackTimeoutMs: 2000, deadlineMs: step.settleMs ?? TAB_SETTLE_WAIT_MS });
+  if (!ack.ok) {
+    throw new TargetNotFoundError(`${step.target}${ack.error ? ` (${ack.error})` : ''}`);
+  }
+  const deadline = Date.now() + (step.settleMs ?? TAB_SETTLE_WAIT_MS);
+  let why = [];
+  let last = null;
+  for (;;) {
+    const { snapshot } = latestSnapshot({ requireFresh: false, timeoutMs: 500 });
+    const state = tabSettled(snapshot, { tab, clickId: ack.id });
+    if (state.settled) {
+      // `quietMs` (a step's own quiet window) holds until a screen's own follow-up commands are done too.
+      sleepMs(step.quietMs ?? TAB_QUIET_MS);
+      const later = latestSnapshot({ requireFresh: false, timeoutMs: 500 }).snapshot;
+      if (tabSettled(later, { tab, clickId: ack.id }).settled && quietBetween(snapshot, later)) {
+        const split = splitTabTiming(later, later.lastCommand.at);
+        const label = step.label ?? tab;
+        rowTimings.push({ tab: label, ...split });
+        console.log(formatTiming(currentRowId, label, split));
+        return;
+      }
+    } else {
+      why = state.why;
+      last = snapshot;
+    }
+    if (Date.now() >= deadline) {
+      // The last records name what the screen waited on (or that no command was recorded since the click).
+      const tail = (last?.commands ?? []).slice(-4).map((c) => `${c.cmd} ${c.end == null ? 'pending' : `${c.end - c.start} ms`}${c.start < (last?.lastCommand?.at ?? 0) ? ' (before the click)' : ''}`);
+      throw new Error(`timeTab '${tab}': not settled ${step.settleMs ?? TAB_SETTLE_WAIT_MS} ms after the click: ${why.join('; ')}; last commands: ${tail.join(', ') || 'none'}`);
+    }
+    sleepMs(100);
+  }
+}
+
+/**
+ * A `limited` row (spec `limit: {ms, clicks}`): after its first pass, every timed tab is clicked again until it
+ * has been clicked `clicks` times (a step with `once` -- the open -- is not repeated), then the worst click of
+ * each tab must be at most `ms` (lib/tabTiming.mjs's judgeTabLimits). A tab over it fails the row.
+ */
+function judgeRowLimit(row, limit) {
+  const timed = (row.steps ?? []).filter((s) => s.op === 'timeTab');
+  for (const t of rowTimings) t.round = 1;
+  for (let round = 2; round <= limit.clicks; round += 1) {
+    for (const step of timed.filter((s) => !s.once)) {
+      const before = rowTimings.length;
+      timeTab(step);
+      for (const t of rowTimings.slice(before)) t.round = round;
+    }
+  }
+  const once = new Set(timed.filter((s) => s.once).map((s) => s.label ?? s.tab ?? s.target));
+  const exempt = new Set(timed.filter((s) => s.firstExempt).map((s) => s.label ?? s.tab ?? s.target));
+  const judged = judgedTimings(rowTimings, { once, firstExempt: exempt });
+  const verdict = judgeTabLimits(judged, { limitMs: limit.ms, clicks: limit.clicks });
+  console.log(`TAB-LIMIT ${row.id} | ${verdict.ok ? 'ok' : 'OVER'} | limit ${limit.ms} ms, ${limit.clicks} clicks, worst click decides${verdict.over.map((o) => ` | ${o.tab} ${o.worstMs} ms${o.clicks ? ` (${o.clicks} clicks)` : ''}`).join('')}`);
+  if (!verdict.ok) throw new Error(`tab switch over ${limit.ms} ms (worst of ${limit.clicks} clicks): ${verdict.over.map((o) => `${o.tab} ${o.worstMs} ms`).join(', ')}`);
+}
+
 function runStep(step) {
   switch (step.op) {
+    case 'resize':
+      resizeWindow(step.w, step.h);
+      break;
     case 'nativeFile':
-      if (chooseInNativeFileDialog(expandRunPaths(step.text, isolatedAppDataDir && dirname(isolatedAppDataDir), PCGEN_REPO_DIR)).startsWith('Create the campaign folder')) {
+      if (chooseInNativeFileDialog(expandSamples(expandRunPaths(step.text, isolatedAppDataDir && dirname(isolatedAppDataDir), PCGEN_REPO_DIR), SAMPLES)).startsWith('Create the campaign folder')) {
         checkCampaignFolderPick();
       }
       break;
@@ -636,8 +757,11 @@ function runStep(step) {
       if (step.offset) {
         clickAtOffset(step.target, step.offset);
       } else {
-        clickByName(step.target, step.index, step.by);
+        clickByName(expandSamples(step.target, SAMPLES), step.index, step.by, step.waitMs);
       }
+      break;
+    case 'timeTab':
+      timeTab(step);
       break;
     case 'type':
       typeText(expandRunPaths(step.text, isolatedAppDataDir && dirname(isolatedAppDataDir), PCGEN_REPO_DIR), step.keys === true);
@@ -754,6 +878,20 @@ function resetToLanding(maxAttempts = 6) {
         sleepMs(300);
       }
       ({ snapshot } = latestSnapshot({ requireFresh: false, timeoutMs: 2000 }));
+      continue;
+    }
+    // Back and Close can go round in a ring (a sheet opened from the sheet's own Open: Close goes to Load, whose
+    // Back goes to the sheet again), so from the fourth attempt the ☰ menu's Main menu is used, as a player would.
+    if (attempt >= 3 && findTarget(snapshot, '☰ Menu')) {
+      try {
+        clickByName('☰ Menu');
+        sleepMs(300);
+        clickByName('Main menu', 0);
+      } catch {
+        // fall through to the next attempt regardless
+      }
+      sleepMs(300);
+      ({ snapshot } = latestSnapshot({ requireFresh: true, timeoutMs: 2000 }));
       continue;
     }
     const clickName = RESET_CLICK_NAMES.find((name) => findTarget(snapshot, name));
@@ -892,6 +1030,8 @@ function assertRow(row, snapshot) {
   if (screenContains(snapshot, 'Loading')) {
     problems.push(`'Loading' still present after the row's wait budget`);
   }
+  // `fullyVisible` / `noScroll`: the probe's boxes and scroll state (lib/probe.mjs layoutProblems).
+  problems.push(...layoutProblems(snapshot, row));
   // `headingExact`: one rendered h1-h3 must read exactly this text (trimmed textContent, from the
   // probe's `headings`), so a stray prefix or suffix fails where a substring marker would pass.
   if (row.headingExact !== undefined && !(snapshot?.headings ?? []).includes(row.headingExact)) {
@@ -943,12 +1083,27 @@ function runRow(row, spec, outDir) {
     return { id: row.id, status: 'manual', screenshot: null, rendered_excerpt: null, reason: oracleSkip };
   }
 
+  // A row naming an operator sample skips loudly without the folder, as an oracle row does without PCGen.
+  if (!SAMPLES && [row, ...(row.setup ?? []).map((id) => spec.byId.get(id))].some((r) => /\{SAMPLE_\d+/.test(JSON.stringify(r ?? {})))) {
+    const reason = `SKIPPED: ${SAMPLE_DIR_VAR} is not set (the operator's samples stay on this host)`;
+    console.warn(`${row.id}: ${reason}`);
+    return { id: row.id, status: 'manual', screenshot: null, rendered_excerpt: null, reason };
+  }
+
   const landed = resetToLanding();
   if (!landed) {
+    // What the reset was stuck on: the screen, its dialogs and the click targets it could see.
+    const stuck = latestSnapshot({ requireFresh: false, timeoutMs: 2000 }).snapshot;
+    const stuckPath = join(outDir, `${slug}.BLOCKED.png`);
+    driver.screenshot(stuckPath);
+    writeFileSync(
+      join(outDir, `${slug}.blocked.txt`),
+      `dialogs: ${JSON.stringify(stuck?.dialogs ?? [])}\ntargets: ${JSON.stringify((stuck?.targets ?? []).map((t) => t.name))}\n\n${stuck?.bodyText ?? ''}`,
+    );
     return {
       id: row.id,
       status: 'blocked',
-      screenshot: null,
+      screenshot: existsSync(stuckPath) ? stuckPath : null,
       rendered_excerpt: null,
       reason: 'could not reach the landing screen within 6 reset attempts',
     };
@@ -967,13 +1122,17 @@ function runRow(row, spec, outDir) {
         };
       }
       runSteps(setupRow.steps ?? [], `setup ${setupId}`);
+      // A setup row that declares settleMs waits it out here too: after an app relaunch the first Create visit loads again.
+      if (setupRow.settleMs) waitForRowSettled(setupRow, setupRow.settleMs);
     }
     runSteps(row.steps ?? []);
+    if (row.limited) judgeRowLimit(row, spec.limit);
   } catch (cause) {
     if (cause instanceof TargetNotFoundError) {
-      const stalled = latestSnapshot();
+      const stalled = latestSnapshot().snapshot;
       const failedPath = join(outDir, `${slug}.FAILED.png`);
       driver.screenshot(failedPath);
+      writeFileSync(join(outDir, `${slug}.txt`), stalled?.bodyText ?? '');
       return {
         id: row.id,
         status: 'red',
@@ -985,11 +1144,14 @@ function runRow(row, spec, outDir) {
     throw cause;
   }
 
-  const snapshot = waitForRowSettled(row);
+  const snapshot = waitForRowSettled(row, row.settleMs);
   const problems = assertRow(row, snapshot);
   const renderedExcerpt = (snapshot?.bodyText ?? '').slice(0, 400);
 
   driver.screenshot(shotPath);
+  // The whole screen text beside the screenshot: a red row's expect strings are re-pinned from it.
+  writeFileSync(join(outDir, `${slug}.txt`), snapshot?.bodyText ?? '');
+  writeFileSync(join(outDir, `${slug}.testids.txt`), (snapshot?.boxes ?? []).map((b) => b.id).join('\n'));
 
   if (problems.length > 0) {
     const failedPath = join(outDir, `${slug}.FAILED.png`);
@@ -1005,6 +1167,9 @@ function runRow(row, spec, outDir) {
 // --------------------------------------------------------------------- main
 function main() {
   const args = parseArgs(process.argv.slice(2));
+  if (args.spec) {
+    SPEC_PATH = resolve(HERE, args.spec);
+  }
 
   const agent = process.env.RUN_DESKTOP_AGENT;
   if (!agent || agent === 'default') {
@@ -1151,13 +1316,18 @@ function main() {
     // appeared, on the very first launch of a session. Default here is
     // deliberately generous; override with RUN_DESKTOP_FIRST_PROBE_TIMEOUT_MS
     // if a slower box needs more.
-    const firstProbeTimeoutMs = Number(process.env.RUN_DESKTOP_FIRST_PROBE_TIMEOUT_MS) || 180000;
+    // The starter seeding runs in the app's setup, before its event loop (main.rs), so on a fresh data root the
+    // window stays black until it is done: 363 s on a 24-core box at load average 45-52 (2026-12-14, CODEX-73),
+    // where 180 s gave "no UI probe report". FIRST_PROBE_DEFAULT_MS covers that.
+    const firstProbeTimeoutMs = Number(process.env.RUN_DESKTOP_FIRST_PROBE_TIMEOUT_MS) || FIRST_PROBE_DEFAULT_MS;
     const { snapshot } = pollForFreshProbe(probePath, staleTs, firstProbeTimeoutMs, 250);
     if (!snapshot) {
       console.error(
         `run.mjs: app launched but no UI probe report arrived within ${firstProbeTimeoutMs}ms at ${probePath}. ` +
           `Either main.tsx's installUiProbe() call, ui_probe.rs's registration in generate_handler!, ` +
-          `or CODEX_UI_PROBE_FILE propagation into the tauri dev child process is broken.`,
+          `or CODEX_UI_PROBE_FILE propagation into the tauri dev child process is broken -- or the box is so loaded ` +
+          `that the starter seeding in the app's setup outlasts the wait (a black window; check the load average, ` +
+          `raise RUN_DESKTOP_FIRST_PROBE_TIMEOUT_MS).`,
       );
       driver.diagnose();
       if (!args.keep) driver.stop();
@@ -1201,6 +1371,8 @@ function main() {
   // with the app-data root it ran against.
   function executeRow(row) {
     const before = characterIds(isolatedAppDataDir);
+    currentRowId = row.id;
+    rowTimings = [];
     let result;
     try {
       result = runRow(row, spec, outDir);
@@ -1212,6 +1384,11 @@ function main() {
         rendered_excerpt: null,
         reason: `runner exception: ${cause instanceof Error ? cause.message : String(cause)}`,
       };
+    }
+    try {
+      restoreWindowSize();
+    } catch (cause) {
+      console.warn(`${row.id}: could not restore the window size: ${cause instanceof Error ? cause.message : String(cause)}`);
     }
     let cleanup;
     try {
@@ -1229,7 +1406,7 @@ function main() {
     if (cleanup.leftover.length > 0) {
       console.warn(`WARN  ${row.id}: cleanup left ${cleanup.leftover.join(', ')} in ${isolatedAppDataDir} (${JSON.stringify(cleanup.errors)})`);
     }
-    return { ...result, app_data_root: isolatedAppDataDir, cleanup };
+    return { ...result, ...(rowTimings.length > 0 ? { timings: rowTimings } : {}), app_data_root: isolatedAppDataDir, cleanup };
   }
 
   // Auto-recover: a "command-channel stall" is a row that never actually
@@ -1265,7 +1442,7 @@ function main() {
     driver.stop();
     const staleTs = readProbeFile(probePath)?.ts ?? 0;
     const launchResult = driver.launch(childEnv);
-    const firstProbeTimeoutMs = Number(process.env.RUN_DESKTOP_FIRST_PROBE_TIMEOUT_MS) || 180000;
+    const firstProbeTimeoutMs = Number(process.env.RUN_DESKTOP_FIRST_PROBE_TIMEOUT_MS) || FIRST_PROBE_DEFAULT_MS;
     const { snapshot } = launchResult.status === 0 ? pollForFreshProbe(probePath, staleTs, firstProbeTimeoutMs, 250) : {};
     const problem = snapshot ? liveIsolationProblem() : 'the app did not relaunch with a fresh probe report';
     if (problem) {
@@ -1299,7 +1476,7 @@ function main() {
       const staleTs = readProbeFile(probePath)?.ts ?? 0;
       const launchResult = driver.launch(childEnv);
       if (launchResult.status === 0) {
-        const firstProbeTimeoutMs = Number(process.env.RUN_DESKTOP_FIRST_PROBE_TIMEOUT_MS) || 180000;
+        const firstProbeTimeoutMs = Number(process.env.RUN_DESKTOP_FIRST_PROBE_TIMEOUT_MS) || FIRST_PROBE_DEFAULT_MS;
         const { snapshot } = pollForFreshProbe(probePath, staleTs, firstProbeTimeoutMs, 250);
         const relaunchIsolationProblem = snapshot ? liveIsolationProblem() : null;
         if (relaunchIsolationProblem) {

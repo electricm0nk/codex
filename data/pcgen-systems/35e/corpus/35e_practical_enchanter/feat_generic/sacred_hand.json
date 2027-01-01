@@ -1,0 +1,48 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:22:50Z",
+  "data": {
+    "key": "Sacred Hand",
+    "name": "Sacred Hand",
+    "description": "\"You become a living symbol of your god.\"",
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "FEAT"
+      },
+      {
+        "key": "TYPE",
+        "value": "Divine"
+      },
+      {
+        "key": "DESC",
+        "value": "\"You become a living symbol of your god.\""
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.46"
+      },
+      {
+        "key": "BENEFIT",
+        "value": "You are a living Holy or Unholy Symbol. You no longer require one as a focus and can inflict 1d4 damage by touch against appropriate targets."
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/distant_horizons_games/the_practical_enchanter/practical_enchanter_feats.lst",
+    "sha256": "d34be78e8406e77cb0a00c549c4a6d781614369e699b279bbb564ec54943e89a",
+    "line": 43,
+    "record_key": "Sacred Hand"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

@@ -1,0 +1,27 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T02:23:27Z",
+  "data": {
+    "key": "Resounding Clang",
+    "school": "Transmutation",
+    "level": 2,
+    "description": "You create a loud, resonating clangor that causes metallic objects to vibrate wildly. Affected creatures wielding metal weapons take a -%1 penalty on attack rolls, while creatures using metallic tools take a -%1 penalty on associated skill checks. Creatures wearing metal armor increase the armor check penalty of their armor by %1.  To be affected by the spell, an item must be composed primarily of metal. Nonmetallic objects with metal components (such as studded leather armor or padded armor with armor spikes) are not affected. Creatures made of metal take a -%1 penalty on attack rolls, damage rolls, skill checks, and Reflex saves."
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/people_of_the_river/potr_spells.lst",
+    "sha256": "4910ecae153a4f5cc7982b56325ad4fdab21514a43a22a892508dbe5ae570aff",
+    "line": 22,
+    "record_key": "Resounding Clang"
+  },
+  "wiring_class": "derived",
+  "wiring_class_signals": [
+    "derived:prose_expr",
+    "derived:prose_formula_segment"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

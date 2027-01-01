@@ -28,7 +28,7 @@
 //! the character level, a pick not offered, the level-20 cap, a build the engine refuses) is a
 //! named, blocking diagnostic and nothing is saved.
 
-use std::collections::BTreeSet;
+use std::collections::{BTreeMap, BTreeSet};
 use std::path::Path;
 
 use serde::{Deserialize, Serialize};
@@ -65,7 +65,7 @@ pub const REFUSED_NOT_COMPUTED: &str = "sf_level_up.current_character_not_comput
 pub const MAX_CHARACTER_LEVEL: u8 = 20;
 
 const SRD_ADVANCEMENT: &str = "SRD Table 2-4: Character Advancement (https://www.aonsrd.com/Rules.aspx?ID=56)";
-const SRD_ACQUIRING_SKILLS: &str = "SRD Acquiring Skills (https://www.aonsrd.com/Rules.aspx?ID=77)";
+pub(crate) const SRD_ACQUIRING_SKILLS: &str = "SRD Acquiring Skills (https://www.aonsrd.com/Rules.aspx?ID=77)";
 
 /// Ranks added to one skill at this level.
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
@@ -179,6 +179,34 @@ pub struct SfLevelUpPreviewDto {
     pub choices: Option<crate::sf_choices::SfChoicesPreviewDto>,
 }
 
+/// The `selected_choices` id of the increase taken at character level `level`: one entry per raised
+/// score under it, valued `<ability>+<step>` (`str+2`), so a later change undoes the exact step.
+pub(crate) fn increase_set_id(level: u8) -> String {
+    format!("{INCREASE_RECORD}.{level}")
+}
+
+pub(crate) const INCREASE_RECORD: &str = "sf.ability_increase";
+
+/// One recorded step: the raised ability and the step it took.
+pub(crate) fn increase_selection(ability: Ability, step: i64) -> String {
+    format!("{}+{step}", ability_code(ability).to_ascii_lowercase())
+}
+
+/// The increases a saved character records, by level (a file saved before the record has none).
+pub(crate) fn recorded_increases(input: &CharacterInput) -> BTreeMap<u8, Vec<(Ability, i64)>> {
+    let mut out: BTreeMap<u8, Vec<(Ability, i64)>> = BTreeMap::new();
+    for c in &input.chosen.selected_choices {
+        let Some(level) = c.choice_set_id.strip_prefix(INCREASE_RECORD).and_then(|r| r.strip_prefix('.')).and_then(|l| l.parse::<u8>().ok()) else {
+            continue;
+        };
+        let Some((ability, step)) = c.selection_id.split_once('+').and_then(|(a, s)| Some((parse_ability(a)?, s.parse::<i64>().ok()?))) else {
+            continue;
+        };
+        out.entry(level).or_default().push((ability, step));
+    }
+    out
+}
+
 fn problem(id: &str, message: impl Into<String>) -> DiagnosticDto {
     DiagnosticDto { id: id.to_owned(), message: message.into(), claim_blocking: true }
 }
@@ -187,11 +215,11 @@ fn refusal_problem(refusal: &SfChassisRefusal) -> DiagnosticDto {
     problem(refusal.id, refusal.message.clone())
 }
 
-fn character_level(input: &CharacterInput) -> u8 {
+pub(crate) fn character_level(input: &CharacterInput) -> u8 {
     input.chosen.class_levels.iter().map(|c| c.level).fold(0u8, u8::saturating_add)
 }
 
-fn finals(input: &CharacterInput) -> [i64; 6] {
+pub(crate) fn finals(input: &CharacterInput) -> [i64; 6] {
     let a = &input.chosen.ability_scores;
     [a.strength, a.dexterity, a.constitution, a.intelligence, a.wisdom, a.charisma].map(i64::from)
 }
@@ -229,7 +257,7 @@ fn class_options(package: &SheetRulePackage, input: &CharacterInput) -> Vec<SfLe
 
 /// The class record's printed stat-block rows, as the record states them (no hit die: a
 /// Starfinder class has none, `sf_sheet_print::HIT_DIE_ROW`).
-fn class_lines(package: &SheetRulePackage, class_id: &str) -> Vec<String> {
+pub(crate) fn class_lines(package: &SheetRulePackage, class_id: &str) -> Vec<String> {
     let Some(class) = package.rule(class_id) else { return Vec::new() };
     class
         .prose
@@ -277,6 +305,16 @@ fn compose(
             chosen.class_levels.push(CharacterClassLevel { class_id: class_id.to_owned(), level: 1 });
             if let Some(key) = key {
                 chosen.selected_choices.push(SelectedChoice { choice_set_id: class_id.to_owned(), selection_id: ability_code(key).to_owned() });
+            }
+        }
+    }
+    // The increase's record: each raised score's exact step (the change after the level-up undoes it).
+    let new_level = character_level(current) + 1;
+    if INCREASE_LEVELS.contains(&new_level) {
+        let before = finals(current);
+        for (i, (ability, _, _)) in ABILITIES.iter().enumerate() {
+            if scores[i] > before[i] {
+                chosen.selected_choices.push(SelectedChoice { choice_set_id: increase_set_id(new_level), selection_id: increase_selection(*ability, scores[i] - before[i]) });
             }
         }
     }

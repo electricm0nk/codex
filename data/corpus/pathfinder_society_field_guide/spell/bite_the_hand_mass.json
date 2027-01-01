@@ -1,0 +1,27 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-22T23:41:03Z",
+  "data": {
+    "key": "Bite the Hand (Mass)",
+    "school": "Enchantment",
+    "level": 6,
+    "description": "This spell functions like bite the hand, except as noted above. The target creatures do not need to have all been summoned by the same being."
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/campaign_setting/pathfinder_society_field_guide/pfsfg_spells.lst",
+    "sha256": "0f43b719868d068d0a1c5921f0893465aba0b76fc0267ef4a06ff4ca55e8302a",
+    "line": 13,
+    "record_key": "Bite the Hand (Mass)"
+  },
+  "wiring_class": "derived",
+  "wiring_class_signals": [
+    "derived:prose_expr",
+    "derived:range_keyword"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

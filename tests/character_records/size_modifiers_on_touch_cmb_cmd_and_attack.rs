@@ -79,11 +79,11 @@ const RACES: &[(&str, SizeCategory)] = &[
     ("Tiefling", SizeCategory::Medium),
 ];
 
-/// `BAB +1 + Strength +3 + Weapon Focus +1`, with no size term — the value
-/// every non-Human race produced before this cycle.
-const MELEE_BEFORE_SIZE: i16 = 5;
+/// `BAB +1 + Strength +3`, with no size term and no weapon term (the line holds no weapon): the
+/// value every non-Human race produced before the size modifier.
+const MELEE_BEFORE_SIZE: i16 = 4;
 /// Human's own, one point higher: its +2 racial Strength makes the modifier +4.
-const MELEE_BEFORE_SIZE_HUMAN: i16 = 6;
+const MELEE_BEFORE_SIZE_HUMAN: i16 = 5;
 
 /// `10 (base) + 2 (DEX, within the Chain Shirt's MAXDEX 4) + 1 (Dodge)` — the
 /// Armor Class with the armor bonus removed, which is what touch AC *is*.
@@ -94,9 +94,10 @@ const TOUCH_BEFORE_SIZE: i16 = 13;
 const CMB_BEFORE_SIZE: i16 = 4;
 const CMB_BEFORE_SIZE_HUMAN: i16 = 5;
 
-/// `10 + BAB +1 + Strength +3 + Dexterity +2`, with no special size term.
-const CMD_BEFORE_SIZE: i16 = 16;
-const CMD_BEFORE_SIZE_HUMAN: i16 = 17;
+/// `10 + BAB +1 + Strength +3 + Dexterity +2 + Dodge +1` (CMD adds the bonuses to Armor Class, and
+/// Dodge is one), with no special size term.
+const CMD_BEFORE_SIZE: i16 = 17;
+const CMD_BEFORE_SIZE_HUMAN: i16 = 18;
 
 /// The deterministic Fighter 1 fixture with only `race_id` changed.
 fn input_for_race(race: &str) -> CharacterInput {

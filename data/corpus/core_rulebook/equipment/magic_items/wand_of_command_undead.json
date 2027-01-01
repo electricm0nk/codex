@@ -5,7 +5,7 @@
     "cost_gp": 4500.0,
     "description": "This spell allows you a degree of control over an undead creature.",
     "key": "Wand of Command Undead",
-    "name": "Wand",
+    "name": "Wand of Command Undead",
     "raw_bonus_chains": [],
     "raw_tokens": [
       {

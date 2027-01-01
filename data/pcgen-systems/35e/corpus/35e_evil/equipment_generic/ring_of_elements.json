@@ -1,0 +1,48 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-26T22:38:18Z",
+  "data": {
+    "key": "Ring of Elements",
+    "name": "Ring of Elements",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "TYPE",
+        "value": "Magic.Ring.Artifact.Minor"
+      },
+      {
+        "key": "COST",
+        "value": "999999"
+      },
+      {
+        "key": "WT",
+        "value": "0"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.119-120"
+      },
+      {
+        "key": "SPROP",
+        "value": "See Text p.119-120"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/alderac_entertainment_group/evil/evil_equip_artifacts.lst",
+    "sha256": "c7e4cafa514b89ac07cfaea6e8dcb6ca31c5f57b00abc5708f78626c02d977cc",
+    "line": 7,
+    "record_key": "Ring of Elements"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

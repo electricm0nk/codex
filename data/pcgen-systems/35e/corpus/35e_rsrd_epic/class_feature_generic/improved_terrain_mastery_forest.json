@@ -1,0 +1,84 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:43:29Z",
+  "data": {
+    "key": "Improved Terrain Mastery ~ Forest",
+    "name": "Improved Forest Terrain",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Improved Terrain Mastery ~ Forest"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "SpecialQuality.ImprovedTerrain"
+      },
+      {
+        "key": "VISIBLE",
+        "value": "YES"
+      },
+      {
+        "key": "PREABILITY",
+        "value": "1,CATEGORY=Special Ability,Terrain Mastery ~ Forest"
+      },
+      {
+        "key": "PREVARLTEQ",
+        "value": "ImprovedForestTerrain,ceil((CL=Horizon Walker)/10)"
+      },
+      {
+        "key": "DEFINE",
+        "value": "ImprovedForestTerrain|0"
+      },
+      {
+        "key": "DESC",
+        "value": "+%1|ImprovedForestTerrain"
+      },
+      {
+        "key": "STACK",
+        "value": "YES"
+      },
+      {
+        "key": "MULT",
+        "value": "YES"
+      },
+      {
+        "key": "CHOOSE",
+        "value": "NOCHOICE"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|ImprovedForestTerrain|1"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|ImprovedForestTerrain|1"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "epicclasses"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/wizards_of_the_coast/rsrd/epic/rsrd_abilities_class_epic.lst",
+    "sha256": "6bd479d06a6adc88c04ddefdacb1abbb2a71f25303ea105be935654c556a9506",
+    "line": 9,
+    "record_key": "Improved Terrain Mastery ~ Forest"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

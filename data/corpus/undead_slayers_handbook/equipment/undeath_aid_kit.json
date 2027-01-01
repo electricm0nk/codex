@@ -1,0 +1,51 @@
+{
+  "codex_generated_name": false,
+  "completeness": "full",
+  "data": {
+    "category": "General",
+    "cost_gp": 500.0,
+    "description": "This small leather satchel contains 1 dose of each of antiplague, antitoxin, padzahr, soul stimulant, and twitch tonic·",
+    "key": "Undeath Aid Kit",
+    "name": "Undeath Aid Kit",
+    "raw_bonus_chains": [],
+    "raw_tokens": [
+      {
+        "key": "TYPE",
+        "value": "Kit"
+      },
+      {
+        "key": "COST",
+        "value": "500"
+      },
+      {
+        "key": "WT",
+        "value": "0.5"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.9"
+      },
+      {
+        "key": "SPROP",
+        "value": "This small leather satchel contains 1 dose of each of antiplague, antitoxin, padzahr, soul stimulant, and twitch tonic·"
+      }
+    ],
+    "weight_lbs": 0.5
+  },
+  "ingested_at": "2026-12-24T03:03:29Z",
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "population": "in_scope",
+  "source": {
+    "kind": "lst_token",
+    "line": 26,
+    "path": "pathfinder/paizo/player_companion/undead_slayers_handbook/ush_equip_general.lst",
+    "record_key": "Undeath Aid Kit",
+    "sha256": "d73384e8548168ceffd65276b5f594333cf4bb9970d45e16a158f7080f01c346"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:literal_magnitudes_only"
+  ]
+}

@@ -1,0 +1,56 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-15T15:21:15Z",
+  "data": {
+    "key": "Wild Talent ~ Forest Siege",
+    "name": "Forest Siege",
+    "class": "Wild Talent",
+    "description": "Element wood; Type utility (Sp); Level 9; Burn 0 &nl; You can transform available plant life into a besieging army. This functions as greater siege of trees (UC), except you need to concentrate or the effect ends, and you can change targets as a free action. If you accept 1 point of burn, you can prolong the effect without the need for concentration until the next time you recover burn, but you need to spend a standard action to change targets.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Wild Talent ~ Forest Siege"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "SpecialQuality.Wild Talent.Utility Wild Talent.Utility Wild Talent Wood"
+      },
+      {
+        "key": "PREVARGTEQ",
+        "value": "KineticistLVL_Wood,18"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.8"
+      },
+      {
+        "key": "DESC",
+        "value": "Element wood; Type utility (Sp); Level 9; Burn 0"
+      },
+      {
+        "key": "DESC",
+        "value": "&nl; You can transform available plant life into a besieging army. This functions as greater siege of trees (UC), except you need to concentrate or the effect ends, and you can change targets as a free action. If you accept 1 point of burn, you can prolong the effect without the need for concentration until the next time you recover burn, but you need to spend a standard action to change targets."
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/occult_origins/oo_abilities_class.lst",
+    "sha256": "3939510143ab2e494ca8048a7bc6a314a0c8f665271b64218ff5d6bf37f97a39",
+    "line": 54,
+    "record_key": "Wild Talent ~ Forest Siege"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

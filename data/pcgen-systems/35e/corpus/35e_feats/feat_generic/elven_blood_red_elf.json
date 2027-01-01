@@ -1,0 +1,64 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:20:49Z",
+  "data": {
+    "key": "Elven Blood Red Elf",
+    "name": "Elven Blood Red Elf",
+    "description": "Your blood is strong but among the rarest of elven lines.",
+    "raw_tokens": [
+      {
+        "key": "OUTPUTNAME",
+        "value": "Elven Blood, Red Elf"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "FEAT"
+      },
+      {
+        "key": "TYPE",
+        "value": "Bloodgift"
+      },
+      {
+        "key": "PREPCLEVEL",
+        "value": "MAX=1"
+      },
+      {
+        "key": "PRERACE",
+        "value": "1,Elf%"
+      },
+      {
+        "key": "PRESTAT",
+        "value": "1,CON=17"
+      },
+      {
+        "key": "DESC",
+        "value": "Your blood is strong but among the rarest of elven lines."
+      },
+      {
+        "key": "BONUS",
+        "value": "HP|CURRENTMAX|2"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.10"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/alderac_entertainment_group/feats/35e/aeg_feats_35e_feats_background.lst",
+    "sha256": "41ef274bdf85d5c06cd748a1c395091cfd0c83131d8eebd663b292836e532edc",
+    "line": 62,
+    "record_key": "Elven Blood Red Elf"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

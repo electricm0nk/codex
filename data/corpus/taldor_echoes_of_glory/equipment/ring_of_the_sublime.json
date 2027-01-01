@@ -1,0 +1,59 @@
+{
+  "codex_generated_name": false,
+  "completeness": "full",
+  "data": {
+    "category": "General",
+    "cost_gp": 2000.0,
+    "description": "the ring of the sublime protects its wearer from fear effects as if constantly under the effects of remove fear.",
+    "key": "Ring of the Sublime",
+    "name": "Ring of the Sublime",
+    "raw_bonus_chains": [],
+    "raw_tokens": [
+      {
+        "key": "TYPE",
+        "value": "Slot_ring.Magic.Ring"
+      },
+      {
+        "key": "COST",
+        "value": "2000"
+      },
+      {
+        "key": "WT",
+        "value": "0"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.27"
+      },
+      {
+        "key": "QUALITY",
+        "value": "Aura|faint abjuration"
+      },
+      {
+        "key": "QUALITY",
+        "value": "CasterLevel|1st"
+      },
+      {
+        "key": "SPROP",
+        "value": "the ring of the sublime protects its wearer from fear effects as if constantly under the effects of remove fear."
+      }
+    ],
+    "weight_lbs": 0.0
+  },
+  "ingested_at": "2026-12-24T03:03:29Z",
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "population": "in_scope",
+  "source": {
+    "kind": "lst_token",
+    "line": 12,
+    "path": "pathfinder/paizo/player_companion/taldor_echoes_of_glory/teog_equip.lst",
+    "record_key": "Ring of the Sublime",
+    "sha256": "2ac8e1d4e4d27fe3124706bdfe17f964644115a326c7c47be6eaca4270038cb8"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:literal_magnitudes_only"
+  ]
+}

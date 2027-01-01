@@ -1,0 +1,108 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-26T22:38:44Z",
+  "data": {
+    "key": "Heroic Path ~ Beast",
+    "name": "Heroic Path ~ Beast",
+    "raw_tokens": [
+      {
+        "key": "OUTPUTNAME",
+        "value": "Beast Heroic Path"
+      },
+      {
+        "key": "VISIBLE",
+        "value": "YES"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.53"
+      },
+      {
+        "key": "BONUS",
+        "value": "ABILITYPOOL|Beast Wildsense Choice|1+(TL>=16)"
+      },
+      {
+        "key": "BONUS",
+        "value": "ABILITYPOOL|Beast Str Con Bonus|(TL+5)/10"
+      },
+      {
+        "key": "BONUS",
+        "value": "ABILITYPOOL|Beast Dex Wis Bonus|(TL)/10"
+      },
+      {
+        "key": "BONUS",
+        "value": "SKILL|Handle Animal|-10|PREPCLEVEL:MIN=3"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|RageTimes|1|PREPCLEVEL:MIN=7"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|RageTimes|1|PREPCLEVEL:MIN=17"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|HeroicPath|1"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Beast ~ Viscious Assault ~ Medium|PRESIZEEQ:M"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Beast ~ Viscious Assault ~ Small|PRESIZEEQ:S"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Beast ~ Beastial Aura|PREVARGTEQ:TL,2|PREVARLT:TL,12"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Beast ~ Rage|PRELEVEL:MIN=7"
+      },
+      {
+        "key": "SPELLS",
+        "value": "Innate|TIMES=1+(TL>=13)|CASTERLEVEL=TL|Magic Fang|PREPCLEVEL:MIN=3"
+      },
+      {
+        "key": "SPELLS",
+        "value": "Innate|TIMES=1|CASTERLEVEL=TL|Bear's Endurance|PREPCLEVEL:MIN=4"
+      },
+      {
+        "key": "SPELLS",
+        "value": "Innate|TIMES=1+(TL>=18)|CASTERLEVEL=TL|Magic Fang (Greater)|PREPCLEVEL:MIN=8"
+      },
+      {
+        "key": "SPELLS",
+        "value": "Innate|TIMES=1|CASTERLEVEL=TL|Cat's Grace|PREPCLEVEL:MIN=9"
+      },
+      {
+        "key": "SPELLS",
+        "value": "Innate|TIMES=1|CASTERLEVEL=TL|Bull's Strength|PREPCLEVEL:MIN=14"
+      },
+      {
+        "key": "SPELLS",
+        "value": "Innate|TIMES=1|CASTERLEVEL=TL|Freedom of Movement|PREPCLEVEL:MIN=19"
+      }
+    ],
+    "description": null
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/fantasy_flight_games/midnight_campaign/campaign_setting/midnight_templates.lst",
+    "sha256": "9756aae6261895b11b90229dd6cc9ac554c3ed315c8ed0be5eb0e5e2e8fbc76a",
+    "line": 11,
+    "record_key": "Heroic Path ~ Beast"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:simple_filename_kind_ingest"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

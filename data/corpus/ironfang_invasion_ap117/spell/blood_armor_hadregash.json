@@ -1,0 +1,27 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T02:23:27Z",
+  "data": {
+    "key": "Blood Armor (Hadregash)",
+    "school": "Transmutation",
+    "level": 2,
+    "description": "Your blood hardens when you are wounded, increasing your AC."
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/adventure_path/ironfang_invasion/ap117/ap117_spells.lst",
+    "sha256": "3ef4886c6e2f61df9fffe5484084484ce976f04de9e72e5ea881d762e81436bc",
+    "line": 17,
+    "record_key": "Blood Armor (Hadregash)"
+  },
+  "wiring_class": "computed",
+  "wiring_class_signals": [
+    "computed:pre_guard",
+    "derived:prose_expr"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

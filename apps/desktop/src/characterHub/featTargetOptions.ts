@@ -1,4 +1,6 @@
 import type { WeaponTargetDto } from '../boundary/listWeaponTargets';
+import type { ChosenFeatTargetsDto } from '../boundary/loadSavedCharacterDetail';
+import type { SpellCatalogEntryDto } from '../boundary/loadSpellCatalog';
 import type { ItemPickerEntry } from './ItemPickerModal';
 import { SKILLS } from './skillsModel';
 
@@ -34,6 +36,28 @@ export function weaponTargetOptions(weapons: WeaponTargetDto[]): ItemPickerEntry
   return weapons.map((weapon) => ({ key: weapon.key, name: weapon.key, detail: weapon.detail }));
 }
 
+/** The feat id folded the way the engine folds it: `feat:exotic_weapon_proficiency` = `Exotic Weapon Proficiency`. */
+function foldFeatId(featId: string): string {
+  return featId.replace(/^feat:/, '').toLowerCase().replace(/[^a-z0-9]/g, '');
+}
+
+/** The weapons of the character's Exotic Weapon Proficiency picks, which a weapon feat's list reads. */
+export function exoticWeaponPicks(chosen: readonly ChosenFeatTargetsDto[]): string[] {
+  return chosen.filter((entry) => foldFeatId(entry.featId) === 'exoticweaponproficiency').flatMap((entry) => entry.targets);
+}
+
+/**
+ * The chosen feats that name a weapon and have none yet (creation): the save refuses a weapon feat
+ * with no weapon, so the form asks for each. `kindOf` is the engine's target kind for a feat id.
+ */
+export function missingWeaponTargets(
+  featIds: readonly string[],
+  targets: Readonly<Record<string, string>>,
+  kindOf: (featId: string) => string | null
+): string[] {
+  return featIds.filter((featId) => kindOf(featId) === 'Weapon' && !targets[featId]);
+}
+
 export function skillTargetOptions(): ItemPickerEntry[] {
   return SKILLS.map((skill) => ({
     key: skill.name,
@@ -44,6 +68,13 @@ export function skillTargetOptions(): ItemPickerEntry[] {
 
 export function spellSchoolTargetOptions(): ItemPickerEntry[] {
   return SPELL_SCHOOLS.map((school) => ({ key: school, name: school, detail: 'School of magic' }));
+}
+
+/** The powers of the spell catalog (book `UP`), the targets of a feat that adds a power (Expanded Knowledge). */
+export function powerTargetOptions(entries: SpellCatalogEntryDto[]): ItemPickerEntry[] {
+  return entries
+    .filter((entry) => entry.book === 'UP')
+    .map((entry) => ({ key: entry.key, name: entry.key, detail: entry.school ?? 'Power' }));
 }
 
 /**
@@ -58,6 +89,8 @@ export function featTargetPickerTitle(featName: string, targetKind: string): str
       return `${featName} — choose a skill`;
     case 'SpellSchool':
       return `${featName} — choose a school`;
+    case 'Power':
+      return `${featName} — choose a power`;
     default:
       return `${featName} — choose a target`;
   }

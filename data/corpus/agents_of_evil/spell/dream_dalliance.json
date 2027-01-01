@@ -1,0 +1,26 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T06:45:11Z",
+  "data": {
+    "key": "Dream Dalliance",
+    "school": "Illusion",
+    "level": 3,
+    "description": "You create a comforting phantasm, which leeches onto the psyche of a nearby target. The creature can attempt a Will saving throw to prevent the phantasm from entering its psyche, but otherwise it takes up permanent residence in the creature’s mind. The phantasm fills its target’s dreams with happy visions, comforting manifestations of loved ones, and incredible vistas, feeding the target a perfect fantasy life it never wishes to leave. After the target’s next night’s sleep, the target must succeed at a Will saving throw to wake up; otherwise, it remains asleep for the rest of the day and following night. Each night it must succeed at a new saving throw or remain asleep for days or weeks on end as it slowly starves to death (presuming it normally needs to eat to survive). Loud noises, jostling, and even pain won’t rouse the slumbering target. Dealing 1 point of damage per the target’s Hit Die awakens the target, but it awakens fatigued and takes a –2 penalty on all saving throws against spells and effects that may put it back to sleep until the phantasm has been banished. The phantasm remains in its host’s mind indefinitely, requiring a new Will saving throw to wake up every time the target rests, until it is removed via break enchantment, greater restoration, or miracle. Alternatively, the phantasm can be confronted in its host’s mindscape (Pathfinder RPG Occult Adventures 202), where it manifests as a slothful duplicate of its host with identical abilities, skills, and attributes."
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/agents_of_evil/aoe_spells.lst",
+    "sha256": "455685e4a4b03ad7b85a3f3e8e58744822d2d2df585ed3d560943d7391a9e383",
+    "line": 8,
+    "record_key": "Dream Dalliance"
+  },
+  "wiring_class": "derived",
+  "wiring_class_signals": [
+    "derived:range_keyword"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

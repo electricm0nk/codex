@@ -1,0 +1,375 @@
+{
+  "campaign": "Elemental Master's Handbook",
+  "generated_by": "scripts/book_lane.py",
+  "id": "elemental_masters_handbook",
+  "kinds": {
+    "ability": {
+      "excluded": {},
+      "files": [
+        "emh_abilities.lst"
+      ],
+      "held": 2,
+      "pcgen": 2
+    },
+    "class": {
+      "excluded": {
+        "third-party COPYRIGHT line of the .pcc names it": [
+          "elemental_masters_handbook:class:genie_binder"
+        ]
+      },
+      "files": [
+        "support/emh_classes_pu.lst"
+      ],
+      "held": 0,
+      "pcgen": 1
+    },
+    "class_feature": {
+      "excluded": {},
+      "files": [
+        "emh_abilities_class.lst",
+        "support/emh_abilities_class_pu.lst"
+      ],
+      "held": 166,
+      "pcgen": 166
+    },
+    "equipment": {
+      "excluded": {},
+      "files": [
+        "emh_equip_arms_armor.lst",
+        "emh_equip_general.lst",
+        "emh_equip_magic_items.lst"
+      ],
+      "held": 23,
+      "pcgen": 23
+    },
+    "feat": {
+      "excluded": {
+        "join: made by the whole-tree generators at the batch join (workflow-instruction.md 4.1)": [
+          "elemental_masters_handbook:feat:kraggodan_s_stance"
+        ]
+      },
+      "files": [
+        "emh_feats.lst"
+      ],
+      "held": 18,
+      "pcgen": 19
+    },
+    "monster_ability": {
+      "excluded": {},
+      "files": [
+        "support/emh_abilities_race_pu.lst"
+      ],
+      "held": 6,
+      "pcgen": 6
+    },
+    "race_trait": {
+      "excluded": {},
+      "files": [
+        "emh_abilities_race.lst",
+        "support/emh_abilities_race_pu.lst"
+      ],
+      "held": 21,
+      "pcgen": 21
+    },
+    "spell": {
+      "excluded": {},
+      "files": [
+        "emh_spells.lst"
+      ],
+      "held": 14,
+      "pcgen": 14
+    },
+    "template": {
+      "excluded": {},
+      "files": [
+        "emh_templates.lst"
+      ],
+      "held": 2,
+      "pcgen": 2
+    },
+    "trait": {
+      "excluded": {},
+      "files": [
+        "emh_abilities.lst"
+      ],
+      "held": 4,
+      "pcgen": 4
+    }
+  },
+  "license": {
+    "copyright_lines": 5,
+    "isogl": true,
+    "records_processed": 256,
+    "records_redacted": 17,
+    "third_party_copyright_lines": [
+      3
+    ]
+  },
+  "needs": [
+    {
+      "campaign": "Bestiary",
+      "path": "pathfinder/paizo/roleplaying_game/bestiary",
+      "status": "held:bestiary"
+    },
+    {
+      "campaign": "Advanced Player's Guide",
+      "path": "pathfinder/paizo/roleplaying_game/advanced_players_guide",
+      "status": "held:advanced_players_guide"
+    },
+    {
+      "campaign": "Ultimate Magic",
+      "path": "pathfinder/paizo/roleplaying_game/ultimate_magic",
+      "status": "held:ultimate_magic"
+    },
+    {
+      "campaign": "Ultimate Combat",
+      "path": "pathfinder/paizo/roleplaying_game/ultimate_combat",
+      "status": "held:ultimate_combat"
+    },
+    {
+      "campaign": "Ultimate Intrigue",
+      "path": "pathfinder/paizo/roleplaying_game/ultimate_intrigue",
+      "status": "held:ultimate_intrigue"
+    },
+    {
+      "campaign": "Advanced Race Guide",
+      "path": "pathfinder/paizo/roleplaying_game/advanced_race_guide",
+      "status": "held:advanced_race_guide"
+    },
+    {
+      "campaign": "Advanced Class Guide",
+      "path": "pathfinder/paizo/roleplaying_game/advanced_class_guide",
+      "status": "held:advanced_class_guide"
+    },
+    {
+      "campaign": "Occult Adventures",
+      "path": "pathfinder/paizo/roleplaying_game/occult_adventures",
+      "status": "held:occult_adventures"
+    },
+    {
+      "campaign": "Pathfinder Unchained",
+      "path": "pathfinder/paizo/roleplaying_game/pathfinder_unchained",
+      "status": "held:pathfinder_unchained"
+    }
+  ],
+  "oracle_sha": "7f818006e371188e5717fd18d74d18a420747fc6",
+  "pcgen_path": "pathfinder/paizo/player_companion/elemental_masters_handbook",
+  "registry": {
+    "book_dirs": [
+      {}
+    ],
+    "book_source_dates": [
+      {
+        "at": 105,
+        "date": "2017-08"
+      }
+    ],
+    "catalog_module": [
+      {
+        "at": 64,
+        "module": "elemental_masters_handbook"
+      }
+    ],
+    "class_family_books": [
+      {
+        "at": 25
+      }
+    ],
+    "class_feature_primary_files": [
+      {
+        "at": 49,
+        "file": "emh_abilities_class.lst"
+      }
+    ],
+    "equipment_catalog_book": [
+      {
+        "at": 73,
+        "code": "EMH"
+      }
+    ],
+    "equipment_gap_chain": [
+      {
+        "at": 83
+      }
+    ],
+    "equipment_gap_package": [
+      {
+        "at": 83
+      }
+    ],
+    "equipment_gap_replaced": [
+      {
+        "at": 83
+      }
+    ],
+    "equipment_gap_routing": [
+      {
+        "at": 83,
+        "code": "EMH"
+      }
+    ],
+    "equipment_gap_static": [
+      {
+        "at": 83
+      }
+    ],
+    "equipment_raw_token_books": [
+      {
+        "at": 79
+      }
+    ],
+    "feat_gap_arm": [
+      {
+        "at": 59,
+        "variant": "ElementalMastersHandbook"
+      }
+    ],
+    "feat_gap_package": [
+      {
+        "at": 59
+      }
+    ],
+    "feat_gap_replaced": [
+      {
+        "at": 59
+      }
+    ],
+    "feat_gap_static": [
+      {
+        "at": 59
+      }
+    ],
+    "ingest_diagnostic_book": [
+      {
+        "at": 19
+      }
+    ],
+    "ingest_diagnostic_order": [
+      {
+        "at": 19
+      }
+    ],
+    "monster_data_package": [
+      {
+        "at": 18
+      }
+    ],
+    "monster_data_replaced": [
+      {
+        "at": 18
+      }
+    ],
+    "monster_display_name": [
+      {
+        "at": 40,
+        "monster_name": "Elemental Master's Handbook"
+      }
+    ],
+    "monster_screen_label": [
+      {
+        "at": 40,
+        "code": "EMH",
+        "label": "Elemental Master's Handbook",
+        "shape": 1
+      }
+    ],
+    "monster_wire_code": [
+      {
+        "at": 40,
+        "code": "EMH"
+      }
+    ],
+    "rule_set_book_content_dump": [
+      {
+        "at": 76,
+        "variant": "ElementalMastersHandbook"
+      }
+    ],
+    "rule_set_book_feat_catalog": [
+      {
+        "at": 76,
+        "variant": "ElementalMastersHandbook"
+      }
+    ],
+    "rule_set_variant": [
+      {
+        "at": 76,
+        "variant": "ElementalMastersHandbook"
+      }
+    ],
+    "spell_catalog_book": [
+      {
+        "at": 55,
+        "code": "EMH"
+      }
+    ],
+    "spell_catalog_expected": [
+      {
+        "at": 19,
+        "code": "EMH"
+      }
+    ],
+    "spell_catalog_known_book": [
+      {
+        "at": 19,
+        "code": "EMH"
+      }
+    ],
+    "spell_ingest_books": [
+      {
+        "already_ingested": "None",
+        "at": 49,
+        "copy_variants": "false",
+        "dedup_within_book": "false",
+        "display_name": "Elemental Master's Handbook",
+        "lst_rel": "pathfinder/paizo/player_companion/elemental_masters_handbook/emh_spells.lst",
+        "spell_id": "elemental_masters_handbook",
+        "table_id": "elemental_masters_handbook/spell_list/SPELL_LIST"
+      }
+    ],
+    "spell_ingest_ids": [
+      {
+        "at": 19,
+        "spell_id": "elemental_masters_handbook"
+      }
+    ],
+    "spell_lane_books": [
+      {
+        "at": 19,
+        "spell_file": "emh_spells.lst"
+      }
+    ],
+    "spell_list_package": [
+      {
+        "at": 19
+      }
+    ],
+    "spell_list_replaced": [
+      {
+        "at": 19
+      }
+    ],
+    "spell_module": [
+      {}
+    ],
+    "spell_resolver_rows": [
+      {
+        "at": 19,
+        "code": "EMH"
+      }
+    ]
+  },
+  "schema_version": 1,
+  "todo": [
+    {
+      "command": "python3 scripts/book_lane.py run --id elemental_masters_handbook --pcgen-path pathfinder/paizo/player_companion/elemental_masters_handbook (after the join's generators), then check",
+      "what": "feat: 1 unit(s) not made in the lane",
+      "where": "data/corpus/elemental_masters_handbook/feat/"
+    },
+    {
+      "command": "grep -h '^COPYRIGHT:' \"$PCGEN_CORPUS_ROOT/pathfinder/paizo/player_companion/elemental_masters_handbook\"/*.pcc",
+      "what": "third-party COPYRIGHT line(s) [3] (1-based, among the COPYRIGHT: lines): review the units they name before records ship",
+      "where": "pathfinder/paizo/player_companion/elemental_masters_handbook/*.pcc"
+    }
+  ]
+}

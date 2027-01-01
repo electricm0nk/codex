@@ -1,0 +1,55 @@
+{
+  "codex_generated_name": false,
+  "completeness": "full",
+  "data": {
+    "category": "General",
+    "cost_gp": 2200.0,
+    "description": "Level 3 Universalist",
+    "key": "Arrowsong's Sorrow",
+    "name": "Arrowsong's Sorrow",
+    "raw_bonus_chains": [],
+    "raw_tokens": [
+      {
+        "key": "COST",
+        "value": "2200"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.30"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Preparation Ritual ~ Disruption Master"
+      },
+      {
+        "key": "SPROP",
+        "value": "Level 3 Universalist"
+      },
+      {
+        "key": "SPROP",
+        "value": "Spells - 3.contingent action, cloak of winds, fireball, lightning bolt; 2.acid arrow, arrow eruption, protection from arrows, scorching ray, stone call; 1.blend, gravity bow, identify, longshot, magic missile, shield, true strike"
+      },
+      {
+        "key": "SPROP",
+        "value": "Preparation Ritual - Disruption Master"
+      }
+    ],
+    "weight_lbs": null
+  },
+  "ingested_at": "2026-12-23T16:39:11Z",
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "population": "in_scope",
+  "source": {
+    "kind": "lst_token",
+    "line": 11,
+    "path": "pathfinder/paizo/player_companion/arcane_anthology/arca_equip_general.lst",
+    "record_key": "Arrowsong's Sorrow",
+    "sha256": "75b51f8531c5cb866ca67ecb39448402ada0ca0607a3a7abb67c66a0ea1bcc35"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:literal_magnitudes_only"
+  ]
+}

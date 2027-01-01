@@ -1,0 +1,40 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:51:00Z",
+  "data": {
+    "key": "Immobilizing Shot ~ Sharpshooter",
+    "name": "Immobilizing Shot",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Immobilizing Shot ~ Sharpshooter"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "SpecialQuality"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/alderac_entertainment_group/war/war_abilities_class.lst",
+    "sha256": "e108b093512492da0ead7f01f95ad569c13dffa2daf38ea71f0409b84d1a9805",
+    "line": 92,
+    "record_key": "Immobilizing Shot ~ Sharpshooter"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

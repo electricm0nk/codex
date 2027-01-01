@@ -1,0 +1,56 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T01:08:42Z",
+  "data": {
+    "key": "Trait ~ Defensive Strategist",
+    "name": "Defensive Strategist",
+    "description": "Your knowledge of dwarven history and religion gives you an excellent mind for defensive strategy and tactics. You are not flat-footed when you are an unaware combatant. This includes a surprise round that you don't get to act in, and before you get to act at the start of a battle.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Trait ~ Defensive Strategist"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Trait.ReligionTrait"
+      },
+      {
+        "key": "PREDEITY",
+        "value": "[redacted PI]"
+      },
+      {
+        "key": "PREMULT",
+        "value": "1,[PREABILITY:1,CATEGORY=Special Ability,Trait ~ Defensive Strategist],[PREVAREQ:BypassTraitRestriction,1],[!PREABILITY:1,CATEGORY=Special Ability,TYPE.ReligionTrait]"
+      },
+      {
+        "key": "DESC",
+        "value": "Your knowledge of dwarven history and religion gives you an excellent mind for defensive strategy and tactics. You are not flat-footed when you are an unaware combatant. This includes a surprise round that you don't get to act in, and before you get to act at the start of a battle."
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.17"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/faiths_of_purity/fop_abilities.lst",
+    "sha256": "296ad1cb242fbbbc4c7e47176a3fdfdac717751609cce6d0c7dfff59debc4c96",
+    "line": 30,
+    "record_key": "Trait ~ Defensive Strategist"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "PI-REDACTED",
+  "pi_field": "raw_tokens",
+  "pi_marker": "redacted",
+  "codex_generated_name": false,
+  "rename": null
+}

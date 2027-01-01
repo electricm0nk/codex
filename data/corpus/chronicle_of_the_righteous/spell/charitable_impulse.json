@@ -1,0 +1,27 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T06:45:11Z",
+  "data": {
+    "key": "Charitable Impulse",
+    "school": "Enchantment",
+    "level": 2,
+    "description": "An affected creature practices nonviolent combat behaviors according to the following list of priorities, beginning with the first priority. The subject continues to perform a priority until he can no longer fulfill its demands (at which point he moves to the next priority) or until the spell ends, whichever comes first. 1st Priority: Heal injured creatures within 30 feet. 2nd Priority: The subject gives his weapon away to the nearest creature within 30 feet. 3rd Priority: Cast beneficial spells and/or use beneficial magic items on creatures within 30 feet, starting with the closest creatures. 4th Priority: The subject gives away his non-worn possessions-the contents of a backpack or similar item count as one item each, as does the container itself-to creatures within 30 feet. 5th Priority: The subject gives away his remaining possessions to creatures within 30 feet. If the subject fulfills all five priorities, the spell effect ends. The subject cannot attack or take attacks of opportunity, but can defend himself as normal. If the subject is attacked, the spell's effect immediately ends."
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/campaign_setting/chronicle_of_the_righteous/cotr_spells.lst",
+    "sha256": "171cb3e4d277ffb781e9b02cf4b1d8ba588bbcd7566c283d40d3b6d44ea7b2ee",
+    "line": 13,
+    "record_key": "Charitable Impulse"
+  },
+  "wiring_class": "derived",
+  "wiring_class_signals": [
+    "derived:prose_expr",
+    "derived:range_keyword"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

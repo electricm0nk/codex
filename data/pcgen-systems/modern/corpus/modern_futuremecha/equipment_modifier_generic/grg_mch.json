@@ -1,0 +1,140 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T18:03:05Z",
+  "data": {
+    "key": "GRG_MCH",
+    "name": "Gargantuan Mecha",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "GRG_MCH"
+      },
+      {
+        "key": "TYPE",
+        "value": "Superstructure"
+      },
+      {
+        "key": "COST",
+        "value": "0"
+      },
+      {
+        "key": "VISIBLE",
+        "value": "QUALIFY"
+      },
+      {
+        "key": "ITYPE",
+        "value": "Gargantuan"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "FutureMecha"
+      },
+      {
+        "key": "!PRETYPE",
+        "value": "1,Large,Huge,Colossal"
+      },
+      {
+        "key": "BONUS",
+        "value": "HP|CURRENTMAX|m_hp|TYPE=Equipment"
+      },
+      {
+        "key": "BONUS",
+        "value": "SKILL|Balance,Climb,Drive,Escape Artist,Hide,Move Silently,Pilot,Tumble|-4|!PREABILITY:1,CATEGORY=FEAT,Mecha Operation"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|STR|24|TYPE=Equipment"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|DEX|-2|TYPE=Equipment"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|SzMdfr|-4"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|M_Slots|17"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|M_hp|400"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|M_BaseSpeed|50"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|FightingSpace|20"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|M_Reach|15"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|M_BasePurchaseDC|48"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|MchArmrPnlt|2|PREABILITY:1,CATEGORY=FEAT,Advanced Mecha Operation (Gargantuan)"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|Crush_Num|4"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|Crush_Dice|6"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|Sweep_Num|2"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|Sweep_Dice|6"
+      },
+      {
+        "key": "DEFINE",
+        "value": "Crush_Num|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "Crush_Dice|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "Sweep_Num|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "Sweep_Dice|0"
+      },
+      {
+        "key": "AUTO",
+        "value": "EQUIP|Gargantuan Mecha Slam Attack"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "modern/wizards_of_the_coast/msrd/future/future_mecha/futuremecha_equipmods.lst",
+    "sha256": "988df935f2628fdf07a37d82560692ac5206e1c2b93bc15fc91c71f9fb0f7561",
+    "line": 28,
+    "record_key": "GRG_MCH"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

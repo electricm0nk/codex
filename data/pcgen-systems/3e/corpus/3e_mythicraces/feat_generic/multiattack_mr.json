@@ -1,0 +1,56 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:53:03Z",
+  "data": {
+    "key": "Multiattack (MR)",
+    "name": "Multiattack (MR)",
+    "description": "A creatire with this feat is adept at using all its natural weapons at once.",
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "FEAT"
+      },
+      {
+        "key": "TYPE",
+        "value": "Mhuinntir"
+      },
+      {
+        "key": "PREHANDSGT",
+        "value": "2"
+      },
+      {
+        "key": "PRERACE",
+        "value": "1,Mhuinntir"
+      },
+      {
+        "key": "DESC",
+        "value": "A creatire with this feat is adept at using all its natural weapons at once."
+      },
+      {
+        "key": "BONUS",
+        "value": "COMBAT|TOHIT-SECONDARY|2"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.77"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/fantasy_flight_games/legends_and_lairs/mythic_races/mythicracesfeats.lst",
+    "sha256": "2314467c8b618fa075b7ba6bb250bcdd9d154af8c675a6ce300023871345d8a0",
+    "line": 14,
+    "record_key": "Multiattack (MR)"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

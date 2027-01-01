@@ -1,0 +1,36 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "data": {
+    "key": "Halfling",
+    "name": "Halfling",
+    "description": null,
+    "mod_of": {
+      "kind": "language",
+      "key": "Halfling",
+      "category": null
+    },
+    "raw_tokens": [
+      {
+        "key": "TYPE",
+        "value": "Spoken.Midnight.Unrestricted.Fluent.Halfling"
+      },
+      {
+        "key": "PRELANG",
+        "value": "1,Halfling (1)"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/fantasy_flight_games/midnight_campaign/campaign_setting/midnight_languages.lst",
+    "sha256": "961704757257b9f15568ca8f4d0f5034c4767f9249a6f8a3ec65fa596ecc63d7",
+    "line": 23,
+    "record_key": "Halfling.MOD"
+  },
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

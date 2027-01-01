@@ -1,0 +1,52 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-15T20:51:08Z",
+  "data": {
+    "key": "Priest of the Fallen ~ Phantom Call",
+    "name": "Phantom Call",
+    "class": "Priest of the Fallen",
+    "description": "At 6th level, once per day, a priest of the fallen can summon a fully manifested hero-god phantom from the Ethereal Plane as a standard action. If she already has a hero-god phantom manifested, that phantom vanishes back to the Ethereal Plane. &nl; This replaces phantom recall.|!PREABILITY:1,CATEGORY=Archetype,Spiritualist Archetype ~ Priest of the Fallen",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Priest of the Fallen ~ Phantom Call"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.17"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Spiritualist Class Feature.SpecialQuality.Supernatural"
+      },
+      {
+        "key": "DESC",
+        "value": "At 6th level, once per day, a priest of the fallen can summon a fully manifested hero-god phantom from the Ethereal Plane as a standard action. If she already has a hero-god phantom manifested, that phantom vanishes back to the Ethereal Plane."
+      },
+      {
+        "key": "DESC",
+        "value": "&nl; This replaces phantom recall.|!PREABILITY:1,CATEGORY=Archetype,Spiritualist Archetype ~ Priest of the Fallen"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/heroes_of_golarion/support/heog_abilities_class_oa.lst",
+    "sha256": "3301fdc67b9822636b0342fccb1593cb2e99ce456f484e5e26518d406c8e1feb",
+    "line": 32,
+    "record_key": "Priest of the Fallen ~ Phantom Call"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

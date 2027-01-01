@@ -30,13 +30,15 @@
 //! adapter and a Starfinder one as a held record (E6.4, [`add_starfinder_pick_at_root`]); they refuse another
 //! system's character by name ([`pathfinder_character`]).
 
+use std::collections::BTreeMap;
 use std::path::Path;
 
 use codex::rules_core::ability_budget::{
-    ability_budget, ability_budget_in, ability_options, ability_options_in, creation_choice_picks, creation_choice_picks_in, creation_choice_swap, favored_class_budget, favored_next_level, favored_pick_of, pick_option_id, split_target, AbilityOption,
+    ability_budget, ability_budget_in, ability_options, award_target, ability_options_in, creation_choice_picks, creation_choice_picks_in, creation_choice_swap, favored_class_budget, favored_next_level, favored_pick_of, pick_option_id, split_target, target_label, AbilityOption,
     SubTab, FAVORED_BONUS_POOL, FAVORED_CLASS_CHOICE_ID, FAVORED_CLASS_POOL,
 };
 use codex::rules_core::ability_prereqs;
+use codex::rules_core::sheet_rule::SheetRulePackage;
 use codex::rules_core::archetype_resolver::ARCHETYPE_CHOICE_ID;
 use codex::rules_core::character_input::AbilitySelection;
 use codex::rules_core::game_system::GameSystem;
@@ -66,6 +68,10 @@ fn racial_options(input: &CharacterInput) -> Result<(Vec<AbilityOptionDto>, Vec<
     let held = read_alternate_trait_keys(input);
     let resolution =
         build_race_selection(&RaceSelectionRequest { race_key: input.chosen.race_id.clone(), selected_alternate_keys: held.clone() });
+    // A monster race is no race-corpus record: it has no alternate racial traits to list.
+    if !resolution.errors.is_empty() && codex::rules_core::race_resolver::monster_race_row(&input.chosen.race_id).is_some() {
+        return Ok((Vec::new(), held));
+    }
     if !resolution.errors.is_empty() {
         return Err(resolution.errors.join("; "));
     }
@@ -259,15 +265,58 @@ pub struct AbilityOptionsDto {
     pub options: Vec<AbilityOptionDto>,
     /// The option ids the character holds, in saved order (Class Features: `<pool>:<record id>`).
     pub selected: Vec<String>,
+    /// The words each held id reads by on the Selected list and on the printed sheet, one source for both
+    /// ([`held_labels`]): `+1 Skill Rank (Bluff)`, never the saved id.
+    pub held_labels: BTreeMap<String, String>,
 }
 
-#[tauri::command]
+/// The words each held pick reads by: its option's label, with the printed name of the target it names
+/// (`+1 Skill Rank (Bluff)`: a skill by its skill record's name, a language or a class feature's parameter as saved) or
+/// the level a favored class bonus is charged to. A pick whose record or target the loaded rules no longer list says so.
+pub(crate) fn held_labels(package: Option<&SheetRulePackage>, options: &[AbilityOptionDto], selected: &[String]) -> BTreeMap<String, String> {
+    let label_of = |id: &str| options.iter().find(|option| option.id == id).map(|option| option.label.clone());
+    let words = |id: &str| -> String {
+        if let Some(label) = label_of(id) {
+            return label;
+        }
+        if let Some(label) = favored_pick_of(id).and_then(|(record, level)| Some(format!("{} (level {level})", label_of(&format!("{FAVORED_BONUS_POOL}:{record}"))?))) {
+            return label;
+        }
+        let (base, target) = split_target(id);
+        match (label_of(base), target) {
+            (Some(name), Some(target)) => match package.map_or_else(|| Some(target.to_owned()), |package| target_label(package, target)) {
+                Some(target) => format!("{name} ({target})"),
+                None => format!("{name} ({target}, not in the loaded rules)"),
+            },
+            _ => format!("{id} (no longer in the loaded rules)"),
+        }
+    };
+    selected.iter().map(|id| (id.clone(), words(id))).collect()
+}
+
+#[tauri::command(async)]
 pub fn list_ability_options(app: tauri::AppHandle, request: ListAbilityOptionsRequest) -> Result<AbilityOptionsDto, String> {
+    let _files = crate::character_hub::lock_character_files();
     let root = resolve_character_root(&app, &request.character_id)?;
     list_ability_options_at_root(&root, &request.subtab)
 }
 
+/// A sub-tab's options, computed once per saved state (`sheet_compute_cache`).
 pub(crate) fn list_ability_options_at_root(root: &Path, subtab: &str) -> Result<AbilityOptionsDto, String> {
+    crate::sheet_compute_cache::kept_answer(root, &format!("ability_options:{subtab}"), || compute_ability_options_at_root(root, subtab))
+}
+
+/// The sub-tab ids `list_ability_options` answers for the character at `root`: Racial Abilities and the engine's
+/// sub-tabs for a Pathfinder character, the engine's sub-tabs of its system for another.
+pub(crate) fn ability_subtabs_at_root(root: &Path) -> Vec<&'static str> {
+    let Ok(system) = system_at_root(root) else { return Vec::new() };
+    let racial = (system == GameSystem::Pathfinder1e).then_some(RACIAL_ABILITIES);
+    racial.into_iter().chain(SubTab::of_system(system).iter().map(|subtab| subtab.id())).collect()
+}
+
+fn compute_ability_options_at_root(root: &Path, subtab: &str) -> Result<AbilityOptionsDto, String> {
+    #[cfg(test)]
+    crate::sheet_compute_cache::note_compute();
     let system = system_at_root(root)?;
     if subtab == RACIAL_ABILITIES {
         if system != GameSystem::Pathfinder1e {
@@ -275,7 +324,8 @@ pub(crate) fn list_ability_options_at_root(root: &Path, subtab: &str) -> Result<
         }
         let input = SavedCharacterStore::load(root).map_err(|err| err.message)?.character_input;
         let (options, selected) = racial_options(&input)?;
-        return Ok(AbilityOptionsDto { budget: Vec::new(), options, selected });
+        let held_labels = held_labels(None, &options, &selected);
+        return Ok(AbilityOptionsDto { budget: Vec::new(), options, selected, held_labels });
     }
     let subtab = subtab_of(subtab)?;
     let package = package(system)?;
@@ -302,7 +352,8 @@ pub(crate) fn list_ability_options_at_root(root: &Path, subtab: &str) -> Result<
         }
         selected.extend(chosen);
     }
-    Ok(AbilityOptionsDto { budget: map_explanations_dto(&budget.explanation_rows()), options, selected })
+    let held_labels = held_labels(Some(package), &options, &selected);
+    Ok(AbilityOptionsDto { budget: map_explanations_dto(&budget.explanation_rows()), options, selected, held_labels })
 }
 
 #[derive(Debug, Clone, Deserialize)]
@@ -317,8 +368,9 @@ pub struct AbilitySelectionRequest {
 
 /// Adds the pick when the engine's budget has room and the character qualifies; otherwise `Err`
 /// with the engine's reason, leaving the saved character untouched.
-#[tauri::command]
+#[tauri::command(async)]
 pub fn add_ability_selection(app: tauri::AppHandle, request: AbilitySelectionRequest) -> Result<CreateCharacterResponse, String> {
+    let _files = crate::character_hub::lock_character_files();
     let root = resolve_character_root(&app, &request.character_id)?;
     add_ability_selection_at_root(&root, &request.subtab, &request.option_id, &request.saved_at)
 }
@@ -348,8 +400,9 @@ pub(crate) fn add_ability_selection_at_root(
         return Err(refusal);
     }
     let base = compute_pilot_base_chassis(&input);
-    // A Class Features option that takes a parameter (E3.26) arrives as `<id>|<value>`.
-    let (base_id, target) = if subtab == SubTab::ClassFeatures { split_target(option_id) } else { (option_id, None) };
+    // A Class Features option that takes a parameter (E3.26), or a GM award that takes a target, arrives as `<id>|<value>`.
+    let (base_id, target) =
+        if matches!(subtab, SubTab::ClassFeatures | SubTab::Background | SubTab::Misc) { split_target(option_id) } else { (option_id, None) };
     let option = ability_options(package, &input, &base, subtab)
         .into_iter()
         .find(|option| option.id == base_id)
@@ -392,9 +445,26 @@ pub(crate) fn add_ability_selection_at_root(
             mutate_saved_character_admitting_at_root(root, saved_at, admit(option_id), |input| input.chosen.ability_selections.push(pick))
         }
         SubTab::Background | SubTab::Misc => {
-            let (pool, record_key) = option_id.split_once(':').ok_or_else(|| format!("'{option_id}' names no {} pool", subtab.id()))?;
-            let pick = AbilitySelection { subtab: subtab.id().to_owned(), pool: pool.to_owned(), record_key: record_key.to_owned(), level: character_level, target: None };
-            mutate_saved_character_admitting_at_root(root, saved_at, admit(option_id), |input| input.chosen.ability_selections.push(pick))
+            let (pool, record_key) = base_id.split_once(':').ok_or_else(|| format!("'{option_id}' names no {} pool", subtab.id()))?;
+            // A GM award's target saves as the import saves it: a skill as its skill id, a language as its name.
+            let target = match target {
+                Some(value) => Some(award_target(package, record_key, &value).ok_or_else(|| format!("'{value}' is not a choice of {}", option.label))?),
+                None => None,
+            };
+            let pick = AbilitySelection { subtab: subtab.id().to_owned(), pool: pool.to_owned(), record_key: record_key.to_owned(), level: character_level, target };
+            let language = awarded_language(package, &pick).map(str::to_owned);
+            let mut languages = known_languages_at_root(root)?;
+            if let Some(language) = &language {
+                if languages.iter().any(|known| known.eq_ignore_ascii_case(language)) {
+                    return Err(format!("This character already knows {language}."));
+                }
+            }
+            let response = mutate_saved_character_admitting_at_root(root, saved_at, admit(option_id), |input| input.chosen.ability_selections.push(pick))?;
+            if let Some(language) = language {
+                languages.push(language);
+                save_languages_at_root(root, languages)?;
+            }
+            Ok(response)
         }
         SubTab::Archetype => {
             let choice = SelectedChoice { choice_set_id: ARCHETYPE_CHOICE_ID.to_owned(), selection_id: option_id.to_owned() };
@@ -414,6 +484,23 @@ pub(crate) fn add_ability_selection_at_root(
             None => Err(format!("'{option_id}' names no favored class pool")),
         },
     }
+}
+
+/// The language a saved GM award pick adds (`Add Language`, its target), if it is one.
+fn awarded_language<'a>(package: &codex::rules_core::sheet_rule::SheetRulePackage, pick: &'a AbilitySelection) -> Option<&'a str> {
+    let offer = package.rule(&pick.record_key)?.offers.as_ref()?;
+    matches!(offer.from, codex::rules_core::sheet_rule::OptionSet::Languages(_)).then_some(pick.target.as_deref()?)
+}
+
+/// The languages the character knows, as the sheet reads them: the bio's Languages, else the default (Common).
+fn known_languages_at_root(root: &Path) -> Result<Vec<String>, String> {
+    let stored = crate::character_hub::load_character_bio_at_root(root)?.languages;
+    Ok(if stored.is_empty() { crate::character_hub::known_languages().known } else { stored })
+}
+
+fn save_languages_at_root(root: &Path, languages: Vec<String>) -> Result<(), String> {
+    let bio = crate::character_hub::load_character_bio_at_root(root)?;
+    crate::character_hub::save_character_bio_at_root(root, &crate::character_hub::CharacterBioDto { languages, ..bio })
 }
 
 /// A Starfinder pool pick (STC-45 E6.4): the engine's budget refuses one past the pool's count (a Custom tab
@@ -489,8 +576,9 @@ fn admitted_rows(id: &str, flags: &[OverrideFlag]) -> Vec<AdmittedRecordDto> {
 }
 
 /// Removes a held pick; `Err` when the character does not hold it.
-#[tauri::command]
+#[tauri::command(async)]
 pub fn remove_ability_selection(app: tauri::AppHandle, request: AbilitySelectionRequest) -> Result<CreateCharacterResponse, String> {
+    let _files = crate::character_hub::lock_character_files();
     let root = resolve_character_root(&app, &request.character_id)?;
     remove_ability_selection_at_root(&root, &request.subtab, &request.option_id, &request.saved_at)
 }
@@ -519,9 +607,19 @@ pub(crate) fn remove_ability_selection_at_root(
                 let (_, choice) = chosen.into_iter().find(|(id, _)| id == option_id).ok_or_else(|| format!("This character does not hold '{option_id}'."))?;
                 return mutate_saved_character_at_root(root, saved_at, |input| input.chosen.selected_choices.retain(|c| *c != choice));
             };
-            mutate_saved_character_at_root(root, saved_at, |input| {
+            let language = awarded_language(package(GameSystem::Pathfinder1e)?, &input.chosen.ability_selections[at]).map(str::to_owned);
+            let response = mutate_saved_character_at_root(root, saved_at, |input| {
                 input.chosen.ability_selections.remove(at);
-            })
+            })?;
+            // The language an Add Language pick added leaves with it.
+            if let Some(language) = language {
+                let mut languages = known_languages_at_root(root)?;
+                if let Some(known) = languages.iter().position(|known| known.eq_ignore_ascii_case(&language)) {
+                    languages.remove(known);
+                    save_languages_at_root(root, languages)?;
+                }
+            }
+            Ok(response)
         }
         SubTab::Archetype => {
             let input = SavedCharacterStore::load(root).map_err(|err| err.message)?.character_input;
@@ -800,9 +898,46 @@ mod tests {
         assert!(list_ability_options_at_root(&root, "background").expect("options").selected.is_empty());
 
         let misc = list_ability_options_at_root(&root, "misc").expect("misc options");
-        let award = misc.options.iter().find(|o| o.pool == "gm_awards" && o.qualified).expect("a GM award");
+        let award = misc.options.iter().find(|o| o.pool == "gm_awards" && o.qualified && o.parameter.is_none()).expect("a GM award that takes no target");
         add_ability_selection_at_root(&root, "misc", &award.id, SAVED_AT).expect("a GM award (an editable pool)");
         assert_eq!(list_ability_options_at_root(&root, "misc").expect("misc").selected, std::slice::from_ref(&award.id));
+        std::fs::remove_dir_all(&root).ok();
+    }
+
+    /// A GM award that takes a target, added on the Misc sub-tab: with no target it is refused naming what to choose;
+    /// `+1 Skill Rank` with Bluff saves the pick the import saves (`gm_awards`, target `skill:bluff`), which the rank
+    /// fold reads as one rank; `Add Language` with Elven saves its pick and adds Elven to the languages (Common kept),
+    /// refuses a language the character knows, and removing the pick takes the language away again.
+    #[test]
+    fn abilities_misc_a_gm_award_that_takes_a_target_saves_it_and_moves_the_sheet() {
+        const RANK: &str = "gm_awards:core_rulebook:ability:1_skill_rank__40f367562f28f03e";
+        const LANGUAGE: &str = "gm_awards:core_rulebook:ability:add_language";
+        let root = aldric_root("gm-award-target");
+        let refusal = add_ability_selection_at_root(&root, "misc", RANK, SAVED_AT).expect_err("no skill named");
+        assert!(refusal.starts_with("Choose ") && refusal.contains("+1 Skill Rank"), "{refusal}");
+        add_ability_selection_at_root(&root, "misc", &format!("{RANK}|Bluff"), SAVED_AT).expect("+1 Skill Rank in Bluff");
+        let input = SavedCharacterStore::load(&root).expect("reload").character_input;
+        let pick = input.chosen.ability_selections.iter().find(|p| p.subtab == "misc").expect("the award's pick");
+        assert_eq!((pick.pool.as_str(), pick.record_key.as_str(), pick.target.as_deref()), ("gm_awards", "core_rulebook:ability:1_skill_rank__40f367562f28f03e", Some("skill:bluff")));
+        let ranks = codex::rules_core::skill_allocation::misc_pick_skill_ranks(&input);
+        assert_eq!(ranks.get("skill:bluff"), Some(&1), "{ranks:?}");
+        let listed = list_ability_options_at_root(&root, "misc").expect("misc");
+        assert!(listed.selected.iter().any(|id| id == &format!("{RANK}|skill:bluff")));
+        // The held pick's words are served: the award's name with its skill's name, not the saved id.
+        assert_eq!(listed.held_labels.get(&format!("{RANK}|skill:bluff")).map(String::as_str), Some("+1 Skill Rank (Bluff)"));
+
+        let refusal = add_ability_selection_at_root(&root, "misc", LANGUAGE, SAVED_AT).expect_err("no language named");
+        assert!(refusal.starts_with("Choose ") && refusal.contains("Add Language"), "{refusal}");
+        add_ability_selection_at_root(&root, "misc", &format!("{LANGUAGE}|Elven"), SAVED_AT).expect("Add Language Elven");
+        let languages = crate::character_hub::load_character_bio_at_root(&root).expect("bio").languages;
+        assert!(languages.iter().any(|l| l == "Elven") && languages.iter().any(|l| l == "Common"), "{languages:?}");
+        let labels = list_ability_options_at_root(&root, "misc").expect("misc").held_labels;
+        assert_eq!(labels.get(&format!("{LANGUAGE}|Elven")).map(String::as_str), Some("Add Language (Elven)"), "{labels:?}");
+        let refusal = add_ability_selection_at_root(&root, "misc", &format!("{LANGUAGE}|Elven"), SAVED_AT).expect_err("Elven is known");
+        assert!(refusal.contains("already knows Elven"), "{refusal}");
+        remove_ability_selection_at_root(&root, "misc", &format!("{LANGUAGE}|Elven"), SAVED_AT).expect("remove the language award");
+        let languages = crate::character_hub::load_character_bio_at_root(&root).expect("bio").languages;
+        assert!(!languages.iter().any(|l| l == "Elven"), "{languages:?}");
         std::fs::remove_dir_all(&root).ok();
     }
 

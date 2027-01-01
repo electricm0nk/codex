@@ -1,0 +1,44 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T18:13:41Z",
+  "data": {
+    "key": "Archeon ~ Magebane",
+    "name": "Magebane",
+    "description": "An archeon may use his Magebane ability once per round against any creature or person using magic. He may roll two d20s during an attack and choose the highest roll. He may also use it during Heroic Actions.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Archeon ~ Magebane"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "SpecialQuality.Class Feature.Archeon Class Feature"
+      },
+      {
+        "key": "DESC",
+        "value": "An archeon may use his Magebane ability once per round against any creature or person using magic. He may roll two d20s during an attack and choose the highest roll. He may also use it during Heroic Actions."
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "sagaborn_rpg/lone_wanderer_entertainment/campaign/srs_abilities.lst",
+    "sha256": "edfacba0170dc0aeadd1a20817bf3b4326e6be6df34cdd43e4c7adfb56925be1",
+    "line": 163,
+    "record_key": "Archeon ~ Magebane"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

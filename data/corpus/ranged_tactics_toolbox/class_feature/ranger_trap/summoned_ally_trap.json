@@ -1,0 +1,64 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T06:47:31Z",
+  "data": {
+    "key": "Ranger Trap ~ Summoned Ally Trap",
+    "name": "Summoned Ally Trap",
+    "class": "Ranger Trap",
+    "description": "The trap summons a creature as summon nature's ally I|PREVARLT:RangerLVL,8",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Ranger Trap ~ Summoned Ally Trap"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "RangerClassFeatures.SpecialAttack.RangerTrap.Supernatural"
+      },
+      {
+        "key": "DESC",
+        "value": "The trap summons a creature as summon nature's ally I|PREVARLT:RangerLVL,8"
+      },
+      {
+        "key": "DESC",
+        "value": "The trap summons a creature as summon nature's ally I|PREVARGTEQ:xxxxLVL,8|PREVARLT:xxxxLVL,11"
+      },
+      {
+        "key": "DESC",
+        "value": "The trap summons a creature as summon nature's ally I|PREVARGTEQ:xxxxLVL,11|PREVARLT:xxxxLVL,14"
+      },
+      {
+        "key": "DESC",
+        "value": "The trap summons a creature as summon nature's ally I|PREVARGTEQ:xxxxLVL,14"
+      },
+      {
+        "key": "DESC",
+        "value": " with a caster level of %1. The summoned creature or creatures appear in a location within the trap's range designated when the trap is set; if it's not possible for the creatures to appear in that location, they appear in the nearest unoccupied space. The ranger can choose a command of no more than 25 words when the trap is created; the creature or creatures follow those instructions, or otherwise attack the creature that triggered the trap.|RangerLVL-3"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.15"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/ranged_tactics_toolbox/rtt_abilities_class.lst",
+    "sha256": "ca65a64845120d31eed72abc6388ac5321e0a4ee7bc5fa28bc96c8cb744cb89b",
+    "line": 25,
+    "record_key": "Ranger Trap ~ Summoned Ally Trap"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

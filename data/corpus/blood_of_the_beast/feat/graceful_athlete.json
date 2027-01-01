@@ -1,0 +1,32 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-16T00:51:06Z",
+  "data": {
+    "key": "Graceful Athlete",
+    "category": "General",
+    "name": "Graceful Athlete",
+    "description": "You can use your lean, agile body to scale tall heights. Add your Dexterity modifier instead of your Strength bonus to Climb and Swim checks. If you have a Strength penalty, you must apply both your Strength penalty and your Dexterity modifier. This feat grants no benefit to creatures that already add their Dexterity modifier to Climb and Swim checks (such as all Tiny or smaller creatures).",
+    "prerequisites": [
+      "PRESIZEGT:T",
+      "PRESKILL:2,Acrobatics=1,Climb=1",
+      "PRETEXT:Acrobatics 1 rank, Climb 1 rank, Swim 1 rank, racial bonus to Dexterity."
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/blood_of_the_beast/botb_feats.lst",
+    "sha256": "75613a886d39499ffe50f160d344fc57598034187463bfbc070dfa34393a3023",
+    "line": 17,
+    "record_key": "Graceful Athlete"
+  },
+  "wiring_class": "computed",
+  "wiring_class_signals": [
+    "ambiguous:prose_ability_scaling",
+    "computed:pre_guard",
+    "derived:bonus"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

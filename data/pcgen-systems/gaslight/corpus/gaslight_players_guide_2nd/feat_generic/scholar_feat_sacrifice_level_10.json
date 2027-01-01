@@ -1,0 +1,64 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T18:11:24Z",
+  "data": {
+    "key": "Scholar Feat Sacrifice Level 10",
+    "name": "Scholar Feat Sacrifice Level 10",
+    "description": "To get skill points for Feat Sacrifice you must level down and then level back up in order for PCGen to recalculate your skill points",
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "FEAT"
+      },
+      {
+        "key": "TYPE",
+        "value": "General"
+      },
+      {
+        "key": "VISIBLE",
+        "value": "DISPLAY"
+      },
+      {
+        "key": "PRECLASS",
+        "value": "1,Scholar=10"
+      },
+      {
+        "key": "DESC",
+        "value": "To get skill points for Feat Sacrifice you must level down and then level back up in order for PCGen to recalculate your skill points"
+      },
+      {
+        "key": "STACK",
+        "value": "YES"
+      },
+      {
+        "key": "MULT",
+        "value": "YES"
+      },
+      {
+        "key": "CHOOSE",
+        "value": "NOCHOICE"
+      },
+      {
+        "key": "BONUS",
+        "value": "SKILLPOOL|CLASS=Scholar;LEVEL=10|6+INT"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "gaslight/battlefield_press/gaslight/gaslight_players_guide_2nd/gaslight_feats_special.lst",
+    "sha256": "0e68d49f2591e0c38c542cf5cb1ac2b33b068978fc32c685e60adec8ca202c69",
+    "line": 27,
+    "record_key": "Scholar Feat Sacrifice Level 10"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

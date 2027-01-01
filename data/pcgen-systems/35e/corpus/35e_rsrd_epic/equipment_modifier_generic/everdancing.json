@@ -1,0 +1,64 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:43:29Z",
+  "data": {
+    "key": "EVERDANCING",
+    "name": "Everdancing",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "EVERDANCING"
+      },
+      {
+        "key": "TYPE",
+        "value": "Weapon.Melee"
+      },
+      {
+        "key": "PLUS",
+        "value": "8"
+      },
+      {
+        "key": "VISIBLE",
+        "value": "QUALIFY"
+      },
+      {
+        "key": "ITYPE",
+        "value": "Epic"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "EpicMagicItems"
+      },
+      {
+        "key": "PRETYPE",
+        "value": "3,Enhancement,Weapon,Melee"
+      },
+      {
+        "key": "SPROP",
+        "value": "can be loosed to attack on its own"
+      },
+      {
+        "key": "ASSIGNTOALL",
+        "value": "YES"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/wizards_of_the_coast/rsrd/epic/rsrd_equipmods_epic_enhancing.lst",
+    "sha256": "e5335cf0fcfcea092b1fe078190da050f7fa918013ff2523ecbf5660397aa615",
+    "line": 63,
+    "record_key": "EVERDANCING"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

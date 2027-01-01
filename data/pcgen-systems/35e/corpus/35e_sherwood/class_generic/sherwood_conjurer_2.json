@@ -1,0 +1,92 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:21:25Z",
+  "data": {
+    "key": "Sherwood Conjurer",
+    "name": "Sherwood Conjurer",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "STARTSKILLPTS",
+        "value": "5"
+      },
+      {
+        "key": "CSKILL",
+        "value": "Bluff|Concentration|TYPE=Craft|Diplomacy|Heal|Intimidate|TYPE=Knowledge|TYPE=Profession|Sense Motive|Survival"
+      }
+    ],
+    "class_lines": [
+      {
+        "line": 11,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|All Automatic Proficiencies"
+          },
+          {
+            "key": "ABILITY",
+            "value": "FEAT|AUTOMATIC|Simple Weapon Proficiency"
+          }
+        ]
+      },
+      {
+        "line": 13,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "ABILITYPOOL|Fires Burn and Cauldrons Bubble|(CL+1)/2"
+          },
+          {
+            "key": "BONUS",
+            "value": "VAR|SwashbucklingPointTotal|1"
+          },
+          {
+            "key": "BONUS",
+            "value": "VAR|FamiliarLVL|CL"
+          },
+          {
+            "key": "BONUS",
+            "value": "VAR|ConjurerAC|(CL+1)/2"
+          },
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Fires Burn and Cauldrons Bubble|Swashbuckling Points"
+          },
+          {
+            "key": "ABILITY",
+            "value": "Internal|AUTOMATIC|ConjurerDefense"
+          }
+        ]
+      },
+      {
+        "line": 14,
+        "head": "2",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "ABILITYPOOL|Conjurer Ability|CL/2"
+          }
+        ]
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/battlefield_press/sherwood/sherwood_class_mythic.lst",
+    "sha256": "8308d4a47e8cd4a51923ead8b9f720f40ccab2e33b197cc81d2762a179a3744d",
+    "line": 9,
+    "record_key": "Sherwood Conjurer"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

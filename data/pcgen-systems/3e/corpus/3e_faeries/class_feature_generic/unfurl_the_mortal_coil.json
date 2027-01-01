@@ -1,0 +1,48 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:52:20Z",
+  "data": {
+    "key": "Unfurl the Mortal Coil",
+    "name": "Unfurl the Mortal Coil",
+    "description": "DC %1, %2/week",
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "SpecialQuality.SpellLike"
+      },
+      {
+        "key": "DEFINE",
+        "value": "UnfurlMortalCoilDC|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "UnfurlMortalCoilTimes|0"
+      },
+      {
+        "key": "DESC",
+        "value": "DC %1, %2/week|UnfurlMortalCoilDC|UnfurlMortalCoilTimes"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/dragonwing_games/bastion_press/faeries/faeries_abilities_class.lst",
+    "sha256": "ecd4137668c6273b20ee04d6182bc95b65b72abcb8fcdfcb0020ebb9e2872281",
+    "line": 84,
+    "record_key": "Unfurl the Mortal Coil"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

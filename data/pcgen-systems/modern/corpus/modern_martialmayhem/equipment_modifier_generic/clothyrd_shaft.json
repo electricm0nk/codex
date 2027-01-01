@@ -1,0 +1,52 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T18:01:21Z",
+  "data": {
+    "key": "CLOTHYRD_SHAFT",
+    "name": "Clothyard Shaft",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "CLOTHYRD_SHAFT"
+      },
+      {
+        "key": "TYPE",
+        "value": "Weapon"
+      },
+      {
+        "key": "VISIBLE",
+        "value": "NO"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.11"
+      },
+      {
+        "key": "PRETYPE",
+        "value": "1,Ranged"
+      },
+      {
+        "key": "BONUS",
+        "value": "EQMWEAPON|RANGEADD|20|PREABILITY:1,CATEGORY=FEAT,3rd Degree Mastery - Clothyard Shaft"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "modern/the_game_mechanics/martial_arts_mayhem/martialmayhem_equipmods.lst",
+    "sha256": "85b2784c988c558dd6025f8ed6e1f5439f2b41b5603d45df1b490ecb835ce65b",
+    "line": 6,
+    "record_key": "CLOTHYRD_SHAFT"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

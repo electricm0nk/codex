@@ -1,0 +1,84 @@
+{
+  "codex_generated_name": false,
+  "completeness": "full",
+  "data": {
+    "category": "MagicItems",
+    "cost_gp": 3000.0,
+    "description": "These sleek gloves bear a faint scaled pattern and shimmer slightly, as if they were covered in ice crystals. While in cold or colder weather, rimeshaper gloves allow the wearer to solidify nearby snow or ice into a light or one-handed weapon of normal quality with a hardness of 2. Creating such a weapon takes the same amount of time that it would take to draw it from a sheath - a move action for most, but faster for a wearer with the Quick Draw feat or a similar ability, for example. These weapons evaporate if left unattended for 1 round; otherwise, they last for 1 minute, after which they melt into pure liquid. Alternatively, as a move action, the wearer can cause actual ice crystals to form over the gloves, causing them to act as masterwork spiked gauntlets that also grant a +2 competence bonus on Climb checks. This effect lasts until it is dismissed as a standard action. Finally, the gloves grant the wearer cold resistance 5.",
+    "key": "Rimeshaper Gloves",
+    "name": "Rimeshaper Gloves",
+    "raw_bonus_chains": [
+      {
+        "qualifiers": [
+          "VAR",
+          "ColdResistanceBonus",
+          "5",
+          "TYPE=Resistance"
+        ]
+      }
+    ],
+    "raw_tokens": [
+      {
+        "key": "TYPE",
+        "value": "Magic.Wondrous.Hands.Glove"
+      },
+      {
+        "key": "COST",
+        "value": "3000"
+      },
+      {
+        "key": "WT",
+        "value": "1"
+      },
+      {
+        "key": "SLOTS",
+        "value": "2"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.13"
+      },
+      {
+        "key": "QUALITY",
+        "value": "Aura|faint abjuration and transmutation"
+      },
+      {
+        "key": "QUALITY",
+        "value": "Caster Level|3rd"
+      },
+      {
+        "key": "QUALITY",
+        "value": "Slot|hands"
+      },
+      {
+        "key": "QUALITY",
+        "value": "Construction Cost|1,500 gp"
+      },
+      {
+        "key": "QUALITY",
+        "value": "Construction Requirements|Craft Wondrous Item, resist energy, chill metal or icicle dagger"
+      },
+      {
+        "key": "DESC",
+        "value": "These sleek gloves bear a faint scaled pattern and shimmer slightly, as if they were covered in ice crystals. While in cold or colder weather, rimeshaper gloves allow the wearer to solidify nearby snow or ice into a light or one-handed weapon of normal quality with a hardness of 2. Creating such a weapon takes the same amount of time that it would take to draw it from a sheath - a move action for most, but faster for a wearer with the Quick Draw feat or a similar ability, for example. These weapons evaporate if left unattended for 1 round; otherwise, they last for 1 minute, after which they melt into pure liquid. Alternatively, as a move action, the wearer can cause actual ice crystals to form over the gloves, causing them to act as masterwork spiked gauntlets that also grant a +2 competence bonus on Climb checks. This effect lasts until it is dismissed as a standard action. Finally, the gloves grant the wearer cold resistance 5."
+      }
+    ],
+    "weight_lbs": 1.0
+  },
+  "ingested_at": "2026-12-24T03:03:29Z",
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "population": "in_scope",
+  "source": {
+    "kind": "lst_token",
+    "line": 39,
+    "path": "pathfinder/paizo/player_companion/merchants_manifest/mmf_equip_magic_items.lst",
+    "record_key": "Rimeshaper Gloves",
+    "sha256": "c44eb5163022bfff9ce5eb161158be665edd1114864fabaa452a385fc0e222b7"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:literal_magnitudes_only"
+  ]
+}

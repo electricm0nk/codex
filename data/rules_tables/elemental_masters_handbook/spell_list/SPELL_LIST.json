@@ -1,0 +1,111 @@
+{
+  "format": "codex.rules_tables/1",
+  "table": "elemental_masters_handbook/spell_list/SPELL_LIST",
+  "licence": {
+    "license": "OGL",
+    "book": "elemental_masters_handbook",
+    "screen": "pi_screening::classify_field",
+    "pi_hits": [],
+    "redacted": []
+  },
+  "rows": [
+    {
+      "key": "Blast of Wind",
+      "name_pi_line": null,
+      "school": null,
+      "level": 4,
+      "description": "You create a brief but fierce blast of wind."
+    },
+    {
+      "key": "Carrying Wind",
+      "name_pi_line": null,
+      "school": null,
+      "level": 3,
+      "description": "You gain an enhancement bonus to your base speed and fly speed."
+    },
+    {
+      "key": "Expel Blood",
+      "name_pi_line": null,
+      "school": null,
+      "level": 6,
+      "description": "Create a fiendish water elemental from the target's blood, dealing Constitution damage to the target."
+    },
+    {
+      "key": "Lightning Conductor",
+      "name_pi_line": null,
+      "school": null,
+      "level": 2,
+      "description": "You become capable of absorbing electricity with your body."
+    },
+    {
+      "key": "Rising Water",
+      "name_pi_line": null,
+      "school": null,
+      "level": 3,
+      "description": "You conjure a cylinder of calm water on an area of solid ground or on top of a body of water."
+    },
+    {
+      "key": "Second Wind",
+      "name_pi_line": null,
+      "school": null,
+      "level": 3,
+      "description": "You heal 2d8+%1 points of damage."
+    },
+    {
+      "key": "Speak with Waves",
+      "name_pi_line": null,
+      "school": null,
+      "level": 6,
+      "description": "This spell functions as stone tell but allows conversations only with a body of standing or flowing fresh water at least as large as you are."
+    },
+    {
+      "key": "Spindrift Spritz",
+      "name_pi_line": null,
+      "school": null,
+      "level": 1,
+      "description": "Target takes the better of two rolls when attempting a saving throw against an effect that would cause the fatigued, shaken, sickened, or staggered conditions"
+    },
+    {
+      "key": "Spindrift Spritz (Mass)",
+      "name_pi_line": null,
+      "school": null,
+      "level": 3,
+      "description": "Targets take the better of two rolls when attempting a saving throw against an effect that would cause the fatigued, shaken, sickened, or staggered conditions"
+    },
+    {
+      "key": "Wall of Mist",
+      "name_pi_line": null,
+      "school": null,
+      "level": 3,
+      "description": "You conjure a stationary vertical wall of misty vapor."
+    },
+    {
+      "key": "Waterproof",
+      "name_pi_line": null,
+      "school": null,
+      "level": 1,
+      "description": "This spell renders a touched object-or the equipment of a touched creature-waterproof for the duration of the spell."
+    },
+    {
+      "key": "Masterpiece (Blazing Rondo)",
+      "name_pi_line": null,
+      "school": null,
+      "level": 3,
+      "description": null
+    },
+    {
+      "key": "Masterpiece (Dance of Captivating Desire)",
+      "name_pi_line": null,
+      "school": null,
+      "level": 2,
+      "description": null
+    },
+    {
+      "key": "Elemental Speech (water only)",
+      "name_pi_line": null,
+      "school": "Divination",
+      "level": null,
+      "description": "Enables you to speak to water elementals and some creatures."
+    }
+  ]
+}

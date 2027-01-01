@@ -1,0 +1,48 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T18:11:23Z",
+  "data": {
+    "key": "Community",
+    "name": "Community",
+    "raw_tokens": [
+      {
+        "key": "SPELLS",
+        "value": "Class|TIMES=1|Calm Emotions"
+      },
+      {
+        "key": "BONUS",
+        "value": "SITUATION|Persuasion=Diplomacy|2|TYPE=Competence"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.277"
+      },
+      {
+        "key": "DESC",
+        "value": "Use calm emotions as a spell-like ability once per day. Gain a +2 competence bonus on Diplomacy checks."
+      },
+      {
+        "key": "SPELLLEVEL",
+        "value": "DOMAIN|Community=1|Bless|Community=2|Shield Other|Community=3|Prayer|Community=4|Status|Community=5|Carillon"
+      }
+    ],
+    "description": "Use calm emotions as a spell-like ability once per day. Gain a +2 competence bonus on Diplomacy checks."
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "gaslight/battlefield_press/gaslight/gaslight_players_guide_2nd/gaslight_domains.lst",
+    "sha256": "bcd86ee44274503fbb6290e09d9bbd1828251d0bb55a338a7858c664c1b771e6",
+    "line": 8,
+    "record_key": "Community"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:simple_filename_kind_ingest"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

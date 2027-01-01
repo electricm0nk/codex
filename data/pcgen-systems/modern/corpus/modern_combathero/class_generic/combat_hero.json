@@ -1,0 +1,214 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T18:01:10Z",
+  "data": {
+    "key": "Combat Hero",
+    "name": "Combat Hero",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "HD",
+        "value": "10"
+      },
+      {
+        "key": "TYPE",
+        "value": "PC.Specialized"
+      },
+      {
+        "key": "MAXLEVEL",
+        "value": "10"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p."
+      },
+      {
+        "key": "BONUS",
+        "value": "COMBAT|BASEAB|classlevel(\"APPLIEDAS=NONEPIC\")|TYPE=Base.REPLACE"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|BASE.Fortitude|(classlevel(\"APPLIEDAS=NONEPIC\")+3)*2/5+1"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|BASE.Reflex|(classlevel(\"APPLIEDAS=NONEPIC\")+1)/3"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|BASE.Will|classlevel(\"APPLIEDAS=NONEPIC\")/3"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|ClassDefense|(CL+4)*2/5"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|Reputation|(CL+2)/5"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|Action|CL*6"
+      },
+      {
+        "key": "FACT",
+        "value": "Abb|Cmbt"
+      }
+    ],
+    "class_lines": [
+      {
+        "line": 8,
+        "head": "CLASS:Combat Hero",
+        "raw_tokens": [
+          {
+            "key": "PREABILITY",
+            "value": "1,CATEGORY=FEAT,Brawl,Combat Martial Arts,Defensive Martial Arts,Personal Firearms Proficiency"
+          },
+          {
+            "key": "PRETOTALAB",
+            "value": "1"
+          }
+        ]
+      },
+      {
+        "line": 10,
+        "head": "CLASS:Combat Hero",
+        "raw_tokens": [
+          {
+            "key": "STARTSKILLPTS",
+            "value": "4"
+          },
+          {
+            "key": "CSKILL",
+            "value": "Climb|Craft (Chemical)|Craft (Electronic)|Craft (Mechanical)|Craft (Structural)|Demolitions|Gather Information|Intimidate|Jump|READ/WRITE LANGUAGE|Ride|SPEAK LANGUAGE|Spot|Swim|Treat Injury|Tumble"
+          }
+        ]
+      },
+      {
+        "line": 11,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "ABILITYPOOL|Combat Hero Talent|1"
+          },
+          {
+            "key": "ADD",
+            "value": "ABILITY|FEAT|NORMAL|TYPE=CombatHero"
+          },
+          {
+            "key": "TEMPLATE",
+            "value": "Combat Hero Talent Qualification"
+          }
+        ]
+      },
+      {
+        "line": 12,
+        "head": "2",
+        "raw_tokens": [
+          {
+            "key": "ADD",
+            "value": "ABILITY|FEAT|NORMAL|TYPE=CombatHero"
+          }
+        ]
+      },
+      {
+        "line": 13,
+        "head": "3",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "ABILITYPOOL|Combat Hero Talent|1"
+          }
+        ]
+      },
+      {
+        "line": 14,
+        "head": "4",
+        "raw_tokens": [
+          {
+            "key": "ADD",
+            "value": "ABILITY|FEAT|NORMAL|TYPE=CombatHero"
+          }
+        ]
+      },
+      {
+        "line": 15,
+        "head": "5",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "ABILITYPOOL|Combat Hero Talent|1"
+          }
+        ]
+      },
+      {
+        "line": 16,
+        "head": "6",
+        "raw_tokens": [
+          {
+            "key": "ADD",
+            "value": "ABILITY|FEAT|NORMAL|TYPE=CombatHero"
+          }
+        ]
+      },
+      {
+        "line": 17,
+        "head": "7",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "ABILITYPOOL|Combat Hero Talent|1"
+          }
+        ]
+      },
+      {
+        "line": 18,
+        "head": "8",
+        "raw_tokens": [
+          {
+            "key": "ADD",
+            "value": "ABILITY|FEAT|NORMAL|TYPE=CombatHero"
+          }
+        ]
+      },
+      {
+        "line": 19,
+        "head": "9",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "ABILITYPOOL|Combat Hero Talent|1"
+          }
+        ]
+      },
+      {
+        "line": 20,
+        "head": "10",
+        "raw_tokens": [
+          {
+            "key": "ADD",
+            "value": "ABILITY|FEAT|NORMAL|TYPE=CombatHero"
+          }
+        ]
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "modern/swords_edge_publishing/roles_and_classes/combat_hero/combathero_class.lst",
+    "sha256": "9abbb95eddba6e7177e40b74d09217394914a910b61da848ae8be395dbf464e4",
+    "line": 6,
+    "record_key": "Combat Hero"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

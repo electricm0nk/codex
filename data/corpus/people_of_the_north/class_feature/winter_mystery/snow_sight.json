@@ -1,0 +1,60 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T06:47:31Z",
+  "data": {
+    "key": "Winter Mystery ~ Snow Sight",
+    "name": "Snow Sight",
+    "class": "Oracle",
+    "description": "You can see through falling snow and sleet without taking any penalties on Perception checks as long as there is enough light to allow you to see normally.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Winter Mystery ~ Snow Sight"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "OracleClassFeatures.SpecialQuality.OracleRevelation.WinterRevelation.Supernatural"
+      },
+      {
+        "key": "DESC",
+        "value": "You can see through falling snow and sleet without taking any penalties on Perception checks as long as there is enough light to allow you to see normally."
+      },
+      {
+        "key": "DESC",
+        "value": " In cold conditions or in icy or snowy terrain, you can learn about your surroundings as if using the commune with nature spell. You can use the commune with nature ability |PREVARGTEQ:OracleLVL,11"
+      },
+      {
+        "key": "DESC",
+        "value": "once per day.|PREVARGTEQ:OracleLVL,11|PREVARLT:OracleLVL,15"
+      },
+      {
+        "key": "DESC",
+        "value": "twice per day.|PREVARGTEQ:OracleLVL,15"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.27"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/people_of_the_north/potn_abilities_class.lst",
+    "sha256": "047d587c19d2ae9de6917e6f67cadc4e2ecce197dad2bb81a157d78bce93965d",
+    "line": 24,
+    "record_key": "Winter Mystery ~ Snow Sight"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

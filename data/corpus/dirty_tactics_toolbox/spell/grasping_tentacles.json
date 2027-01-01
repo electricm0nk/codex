@@ -1,0 +1,28 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T06:45:11Z",
+  "data": {
+    "key": "Grasping Tentacles",
+    "school": "Conjuration",
+    "level": 3,
+    "description": "This spell functions as black tentacles, except instead of grapple attempts, the tentacles attempt dirty trick combat maneuver checks (CMB = %1). Roll to determine the effect of a successful dirty trick combat maneuver check.  d%% Effect - 1-20 Blinded. 21-40 Deafened. 41-60 Entangled. 61-80 Shaken. 81-100 Sickened."
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/dirty_tactics_toolbox/dtt_spells.lst",
+    "sha256": "a1478cb284355453b224610c22003a73c6ce113378f562e7bf655b4b75afd5c6",
+    "line": 16,
+    "record_key": "Grasping Tentacles"
+  },
+  "wiring_class": "derived",
+  "wiring_class_signals": [
+    "derived:prose_expr",
+    "derived:prose_formula_segment",
+    "derived:range_keyword"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

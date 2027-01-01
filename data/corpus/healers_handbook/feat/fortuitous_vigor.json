@@ -1,0 +1,31 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T03:04:07Z",
+  "data": {
+    "key": "Fortuitous Vigor",
+    "category": "Combat",
+    "name": "Fortuitous Vigor",
+    "description": "Your determination and enthusiasm help you shake off the most grievous wounds and soldier on against your enemies. Your vigor pool gains 1 vigor point. Whenever you roll a natural 20 on an ability check, attack roll, saving throw, or skill check, and whenever you threaten a critical hit with an attack, you can spend 1 or more vigor points as a swift action to regain hit points as described in the Combat Vigor feat.",
+    "prerequisites": [
+      "PREVARGTEQ:PreStatScore_CON,13",
+      "PREABILITY:1,CATEGORY=FEAT,Combat Vigor",
+      "PRELEVEL:MIN=4",
+      "PRETEXT:Con 13, Combat Vigor, character level 4th."
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/healers_handbook/hhb_feats.lst",
+    "sha256": "d3fed3da033503d90e2afb6e1e732c322107a28df606678ef852e1229148b934",
+    "line": 19,
+    "record_key": "Fortuitous Vigor"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

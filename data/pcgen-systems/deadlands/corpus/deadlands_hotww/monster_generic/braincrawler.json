@@ -1,0 +1,100 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:47:47Z",
+  "data": {
+    "key": "Braincrawler",
+    "name": "Braincrawler",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "STARTFEATS",
+        "value": "1"
+      },
+      {
+        "key": "SIZE",
+        "value": "D"
+      },
+      {
+        "key": "MOVE",
+        "value": "Walk,30,Climb,15"
+      },
+      {
+        "key": "REACH",
+        "value": "0"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|STR|-5"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|CON|-5"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|INT|-1"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|WIS|7"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|CHA|5"
+      },
+      {
+        "key": "NATURALATTACKS",
+        "value": "Bite,Weapon.Natural.Melee.Piercing.Slashing,*1,1d3"
+      },
+      {
+        "key": "SAB",
+        "value": "Compulsion(Su)"
+      },
+      {
+        "key": "SAB",
+        "value": "Weaknesses(Ex)"
+      },
+      {
+        "key": "MONSTERCLASS",
+        "value": "Beast:4"
+      },
+      {
+        "key": "RACETYPE",
+        "value": "Beast"
+      },
+      {
+        "key": "HITDICEADVANCEMENT",
+        "value": "5,12"
+      },
+      {
+        "key": "CR",
+        "value": "1"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.14"
+      },
+      {
+        "key": "KIT",
+        "value": "1|CE"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "deadlands/pinnacle_entertainment/deadlands/horrors_o_the_weird_west/hotwwracesb.lst",
+    "sha256": "8017f96be01ce6bf06157b3efefbb11902c89ca2f83af5bc0457a213147fdffe",
+    "line": 10,
+    "record_key": "Braincrawler"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

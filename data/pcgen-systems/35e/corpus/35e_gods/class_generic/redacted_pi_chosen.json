@@ -1,0 +1,289 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-26T22:38:24Z",
+  "data": {
+    "key": "[redacted PI] Chosen",
+    "name": "[redacted PI] Chosen",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "OUTPUTNAME",
+        "value": "[redacted PI]'s Chosen"
+      },
+      {
+        "key": "HD",
+        "value": "8"
+      },
+      {
+        "key": "TYPE",
+        "value": "PC.Prestige"
+      },
+      {
+        "key": "MAXLEVEL",
+        "value": "10"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.137"
+      },
+      {
+        "key": "BONUS",
+        "value": "COMBAT|BASEAB|(classlevel(\"APPLIEDAS=NONEPIC\")-1)-(classlevel(\"APPLIEDAS=NONEPIC\")/5)-(classlevel(\"APPLIEDAS=NONEPIC\")/9)+(classlevel(\"APPLIEDAS=NONEPIC\")/10)"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|Fortitude,Will|classlevel(\"APPLIEDAS=NONEPIC\")/2+2"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|Reflex|classlevel(\"APPLIEDAS=NONEPIC\")/3"
+      },
+      {
+        "key": "FACT",
+        "value": "Abb|VndCh"
+      }
+    ],
+    "mods": [
+      {
+        "path": "35e/alderac_entertainment_group/gods/gods_35e/aeg_gods_classes_prestige_35e.lst",
+        "line": 71,
+        "raw_tokens": [
+          {
+            "key": "CSKILL",
+            "value": ".CLEAR"
+          },
+          {
+            "key": "CSKILL",
+            "value": "Climb|Concentration|TYPE=Craft|Intimidate|TYPE=Knowledge|Listen|Swim"
+          }
+        ],
+        "class_lines": []
+      }
+    ],
+    "effective_tokens": [
+      {
+        "key": "OUTPUTNAME",
+        "value": "[redacted PI]'s Chosen"
+      },
+      {
+        "key": "HD",
+        "value": "8"
+      },
+      {
+        "key": "TYPE",
+        "value": "PC.Prestige"
+      },
+      {
+        "key": "MAXLEVEL",
+        "value": "10"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.137"
+      },
+      {
+        "key": "BONUS",
+        "value": "COMBAT|BASEAB|(classlevel(\"APPLIEDAS=NONEPIC\")-1)-(classlevel(\"APPLIEDAS=NONEPIC\")/5)-(classlevel(\"APPLIEDAS=NONEPIC\")/9)+(classlevel(\"APPLIEDAS=NONEPIC\")/10)"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|Fortitude,Will|classlevel(\"APPLIEDAS=NONEPIC\")/2+2"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|Reflex|classlevel(\"APPLIEDAS=NONEPIC\")/3"
+      },
+      {
+        "key": "FACT",
+        "value": "Abb|VndCh"
+      },
+      {
+        "key": "CSKILL",
+        "value": "Climb|Concentration|TYPE=Craft|Intimidate|TYPE=Knowledge|Listen|Swim"
+      }
+    ],
+    "class_lines": [
+      {
+        "line": 492,
+        "head": "CLASS:[redacted PI] Chosen",
+        "raw_tokens": [
+          {
+            "key": "PREDOMAIN",
+            "value": "1,Troll Ancestry"
+          },
+          {
+            "key": "PRERACE",
+            "value": "1,Troll%"
+          },
+          {
+            "key": "PRESPELLTYPE",
+            "value": "1,Divine=3"
+          },
+          {
+            "key": "PRETEXT",
+            "value": "Defeat five other followers of [redacted PI]."
+          }
+        ]
+      },
+      {
+        "line": 494,
+        "head": "CLASS:[redacted PI] Chosen",
+        "raw_tokens": [
+          {
+            "key": "STARTSKILLPTS",
+            "value": "2"
+          },
+          {
+            "key": "CSKILL",
+            "value": "Alchemy|Climb|Concentration|TYPE=Craft|Intimidate|TYPE=Knowledge|Listen|Swim"
+          }
+        ]
+      },
+      {
+        "line": 497,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "SAB",
+            "value": "Ancestral Knowledge"
+          },
+          {
+            "key": "BONUS",
+            "value": "VAR|AncestralKnowledge|2"
+          }
+        ]
+      },
+      {
+        "line": 498,
+        "head": "2",
+        "raw_tokens": [
+          {
+            "key": "SAB",
+            "value": "Blessing of [redacted PI]"
+          },
+          {
+            "key": "BONUS",
+            "value": "ABILITYPOOL|Fighter Feat|1"
+          }
+        ]
+      },
+      {
+        "line": 499,
+        "head": "3",
+        "raw_tokens": [
+          {
+            "key": "SAB",
+            "value": "Improved Regeneration"
+          }
+        ]
+      },
+      {
+        "line": 500,
+        "head": "4",
+        "raw_tokens": [
+          {
+            "key": "SAB",
+            "value": "Song of [redacted PI]"
+          },
+          {
+            "key": "BONUS",
+            "value": "VAR|AncestralKnowledge|2"
+          }
+        ]
+      },
+      {
+        "line": 501,
+        "head": "5",
+        "raw_tokens": [
+          {
+            "key": "SAB",
+            "value": "Growth"
+          },
+          {
+            "key": "BONUS",
+            "value": "ABILITYPOOL|Fighter Feat|1"
+          },
+          {
+            "key": "BONUS",
+            "value": "VAR|GrowthBonus|1"
+          }
+        ]
+      },
+      {
+        "line": 502,
+        "head": "6",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Bounty of [redacted PI]"
+          }
+        ]
+      },
+      {
+        "line": 503,
+        "head": "7",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "ABILITYPOOL|Fighter Feat|1"
+          },
+          {
+            "key": "BONUS",
+            "value": "VAR|AncestralKnowledge|2"
+          }
+        ]
+      },
+      {
+        "line": 504,
+        "head": "8",
+        "raw_tokens": [
+          {
+            "key": "SAB",
+            "value": "Greater Regeneration"
+          }
+        ]
+      },
+      {
+        "line": 505,
+        "head": "9",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Voice of [redacted PI]"
+          }
+        ]
+      },
+      {
+        "line": 506,
+        "head": "10",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "VAR|AncestralKnowledge|2"
+          },
+          {
+            "key": "BONUS",
+            "value": "VAR|GrowthBonus|1"
+          }
+        ]
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/alderac_entertainment_group/gods/aeg_gods_classes_prestige.lst",
+    "sha256": "e02b9231594a0e07cde4e510fbda1370e9a4b3b1ab09136810022f8484e5e5d0",
+    "line": 490,
+    "record_key": "[redacted PI] Chosen"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "PI-REDACTED",
+  "pi_field": "class_lines,effective_tokens,key,name,raw_tokens",
+  "pi_marker": "redacted",
+  "codex_generated_name": false,
+  "rename": null
+}

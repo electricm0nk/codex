@@ -1,0 +1,64 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T18:02:03Z",
+  "data": {
+    "key": "Novitiate",
+    "name": "Novitiate",
+    "description": "Novitiates draw quiet strength from their belief in a greater power. They do not necessarily have ties to a specific religion or denomination, their faith is enough. Some novitiates are lay clergy, counselors, motivational speakers, social workers, or any other position involved with helping people who have lost hope and faith.",
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "Starting Occupation"
+      },
+      {
+        "key": "TYPE",
+        "value": "Occupation"
+      },
+      {
+        "key": "VISIBLE",
+        "value": "DISPLAY"
+      },
+      {
+        "key": "PRESTAT",
+        "value": "1,WIS=10"
+      },
+      {
+        "key": "DESC",
+        "value": "Novitiates draw quiet strength from their belief in a greater power. They do not necessarily have ties to a specific religion or denomination, their faith is enough. Some novitiates are lay clergy, counselors, motivational speakers, social workers, or any other position involved with helping people who have lost hope and faith."
+      },
+      {
+        "key": "BONUS",
+        "value": "ABILITYPOOL|Novitiate Feat|1"
+      },
+      {
+        "key": "BONUS",
+        "value": "ABILITYPOOL|Novitiate Occupation Skills|3"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|WealthBonus|2"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "ArcanaOccupationsandFeats"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "modern/wizards_of_the_coast/msrd/arcana/basics/arcanabasics_abilities_occupations.lst",
+    "sha256": "299f32794deef299f47444b066b17fb20c2c0ea8b1a9f1ae9491f6d0b1189a31",
+    "line": 8,
+    "record_key": "Novitiate"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

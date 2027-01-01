@@ -1,0 +1,29 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-23T10:32:29Z",
+  "data": {
+    "key": "Aquadynamic Shot",
+    "category": "Combat",
+    "name": "Aquadynamic Shot",
+    "description": "You use projectiles and special trick shots that lose less accuracy when underwater. Your projectile attacks take a -1 penalty per 5 feet of water between you and the target. You still can't use thrown weapons effectively underwater except in special circumstances (see Aquatic Adventures page 44).",
+    "prerequisites": [
+      "PREABILITY:2,CATEGORY=FEAT,Far Shot,Point Blank Shot",
+      "PRETOTALAB:4"
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/campaign_setting/aquatic_adventures/aqua_feats.lst",
+    "sha256": "42912bf3d86bceab1f9b5d9306e8e8dceec4139732c98fd4815ae199ace586f2",
+    "line": 9,
+    "record_key": "Aquadynamic Shot"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

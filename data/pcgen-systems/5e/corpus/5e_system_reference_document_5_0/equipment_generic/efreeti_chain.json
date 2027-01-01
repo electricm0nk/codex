@@ -1,0 +1,78 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-27T01:05:03Z",
+  "data": {
+    "key": "Efreeti Chain",
+    "name": "Efreeti Chain",
+    "description": null,
+    "raw_tokens": [],
+    "copy_of": {
+      "key": "Chain Mail",
+      "path": "5e/wizards_of_the_coast/srd5/srd5_equip_arms_armor.lst",
+      "line": 19
+    },
+    "effective_tokens": [
+      {
+        "key": "PROFICIENCY",
+        "value": "ARMOR|Chain Mail"
+      },
+      {
+        "key": "TYPE",
+        "value": "Armor.HeavyArmor.Chain Mail"
+      },
+      {
+        "key": "COST",
+        "value": "75"
+      },
+      {
+        "key": "WT",
+        "value": "55"
+      },
+      {
+        "key": "MAXDEX",
+        "value": "0"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Internal|AUTOMATIC|Unproficient Armor|!PREPROFWITHARMOR:1,TYPE.HeavyArmor"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Internal|AUTOMATIC|Skill Disadvantage ~ Stealth"
+      },
+      {
+        "key": "BONUS",
+        "value": "COMBAT|AC|6|TYPE=Armor"
+      },
+      {
+        "key": "BONUS",
+        "value": "MOVEADD|TYPE.Walk|-10|PREVARLT:STRSCORE,13"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|AC_Armor|6"
+      },
+      {
+        "key": "QUALITY",
+        "value": "Stealth|Disadvantage"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "5e/wizards_of_the_coast/srd5/srd5_equip_magic.lst",
+    "sha256": "818fb7ba08a116e02c191b61c97b24340cd5776c8f4562dde6a7a4b9c25a1fd2",
+    "line": 31,
+    "record_key": "Efreeti Chain"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

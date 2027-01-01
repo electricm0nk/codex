@@ -1,0 +1,56 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T18:00:37Z",
+  "data": {
+    "key": "Celestial Toughness II",
+    "name": "Celestial Toughness II",
+    "description": "The character gains damage reduction",
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "FEAT"
+      },
+      {
+        "key": "TYPE",
+        "value": "Watcher.Nephilim.Celestial"
+      },
+      {
+        "key": "PREABILITY",
+        "value": "1,CATEGORY=FEAT,Celestial Toughness I"
+      },
+      {
+        "key": "PRECLASS",
+        "value": "1,The Watcher=2"
+      },
+      {
+        "key": "DESC",
+        "value": "The character gains damage reduction"
+      },
+      {
+        "key": "BONUS",
+        "value": "DR|Iron|1"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.2"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "modern/rpg_objects/modern_dispatch/090_the_watchers/moderndispatch090_feats.lst",
+    "sha256": "9c08041d483dc1f74122a2d8ca620c1415aebeed90362abb40c17044798e780c",
+    "line": 11,
+    "record_key": "Celestial Toughness II"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

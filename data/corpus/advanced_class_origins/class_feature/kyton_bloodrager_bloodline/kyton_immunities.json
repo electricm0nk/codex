@@ -1,0 +1,72 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-15T11:51:14Z",
+  "data": {
+    "key": "Kyton Bloodrager Bloodline ~ Kyton Immunities",
+    "name": "Kyton Immunities",
+    "class": "Bloodrager",
+    "description": "You gain immunity to cold and DR 10/good and silver. You have this benefit constantly, even when not bloodraging.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Kyton Bloodrager Bloodline ~ Kyton Immunities"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Class Feature.Bloodrager Class Feature.Kyton Bloodrager Bloodline ~ Power LVL 20.Bloodrager Bloodline Power.SpecialQuality.Supernatural"
+      },
+      {
+        "key": "PREABILITY",
+        "value": "1,CATEGORY=Special Ability,Bloodrager Bloodline ~ Kyton"
+      },
+      {
+        "key": "PREVARGTEQ",
+        "value": "Bloodrager_Kyton_BloodlineProgressionLVL,20"
+      },
+      {
+        "key": "DEFINE",
+        "value": "Bloodrager_Kyton_BloodlinePower20LVL|0"
+      },
+      {
+        "key": "DESC",
+        "value": "You gain immunity to cold and DR 10/good and silver. You have this benefit constantly, even when not bloodraging."
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Immunity to Cold"
+      },
+      {
+        "key": "DR",
+        "value": "10/good and silver"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.9"
+      },
+      {
+        "key": "ASPECT",
+        "value": "ChildAbility|KytonBloodragerBloodlinePowers"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/advanced_class_origins/aco_abilities_class.lst",
+    "sha256": "774655ff930b470196459b838950bf0e7ec0a32ba615056e9608d2a13abd3f5a",
+    "line": 107,
+    "record_key": "Kyton Bloodrager Bloodline ~ Kyton Immunities"
+  },
+  "wiring_class": "computed",
+  "wiring_class_signals": [
+    "computed:pre_guard"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

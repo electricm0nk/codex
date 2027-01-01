@@ -1,0 +1,48 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:27:56Z",
+  "data": {
+    "key": "Quiver of Wanted Arrows",
+    "name": "Quiver of Wanted Arrows",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "TYPE",
+        "value": "Magic.Wondrous.Container"
+      },
+      {
+        "key": "CONTAINS",
+        "value": "*UNLIM|Ammunition=60|Thrown=18|Weapon=6"
+      },
+      {
+        "key": "COST",
+        "value": "5000"
+      },
+      {
+        "key": "EQMOD",
+        "value": "SPL_CHRG|CHARGES[50]"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.34"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/secular_games/arcane_archer/arcanearcher_equip.lst",
+    "sha256": "194294e0257cc0185bbef4553dcb15206b9045723a868c63c24e2977e579934b",
+    "line": 33,
+    "record_key": "Quiver of Wanted Arrows"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

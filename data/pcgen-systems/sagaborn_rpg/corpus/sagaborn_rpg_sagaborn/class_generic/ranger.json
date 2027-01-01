@@ -1,0 +1,212 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T18:13:41Z",
+  "data": {
+    "key": "Ranger",
+    "name": "Ranger",
+    "description": "A ranger may be a scout for a city guard, keeping the outer lands protected for his people. Or a ranger could be a loner who finds peace in the seclusion of the rugged, wild lands. No matter their story, a ranger has certain skills that benefit one who spends much of their time in the wilderness.",
+    "raw_tokens": [
+      {
+        "key": "HD",
+        "value": "8"
+      },
+      {
+        "key": "TYPE",
+        "value": "Base.PC"
+      },
+      {
+        "key": "MAXLEVEL",
+        "value": "8"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p."
+      },
+      {
+        "key": "DEFINE",
+        "value": "RangerLVL|0"
+      },
+      {
+        "key": "BONUS",
+        "value": "COMBAT|BASEAB|classlevel(\"APPLIEDAS=NONEPIC\")|TYPE=Base.REPLACE|PREVAREQ:UseAlternateBABProgression,0"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|BASE.Fortitude|classlevel(\"APPLIEDAS=NONEPIC\")/2+2|PREVAREQ:UseAlternateSaveProgression,0"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|BASE.Reflex|classlevel(\"APPLIEDAS=NONEPIC\")/2+2|PREVAREQ:UseAlternateSaveProgression,0"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|BASE.Will|classlevel(\"APPLIEDAS=NONEPIC\")/3|PREVAREQ:UseAlternateSaveProgression,0"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|RangerLVL|CL"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|ClassBABFull|classlevel(\"APPLIEDAS=NONEPIC\")|PREVAREQ:UseFractionalBAB,1"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|ClassSaveGood_Fortitude|classlevel()|PREVAREQ:UseFractionalSave,1"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|ClassSaveGood_Reflex|classlevel()|PREVAREQ:UseFractionalSave,1"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|ClassSavePoor_Will|classlevel()|PREVAREQ:UseFractionalSave,1"
+      },
+      {
+        "key": "DESC",
+        "value": "A ranger may be a scout for a city guard, keeping the outer lands protected for his people. Or a ranger could be a loner who finds peace in the seclusion of the rugged, wild lands. No matter their story, a ranger has certain skills that benefit one who spends much of their time in the wilderness."
+      },
+      {
+        "key": "FACT",
+        "value": "Abb|Rgr"
+      },
+      {
+        "key": "FACT",
+        "value": "ClassType|Scout"
+      }
+    ],
+    "class_lines": [
+      {
+        "line": 137,
+        "head": "CLASS:Ranger",
+        "raw_tokens": [
+          {
+            "key": "PREPCLEVEL",
+            "value": "MAX=8"
+          }
+        ]
+      },
+      {
+        "line": 139,
+        "head": "CLASS:Ranger",
+        "raw_tokens": [
+          {
+            "key": "STARTSKILLPTS",
+            "value": "1"
+          },
+          {
+            "key": "CSKILL",
+            "value": "TYPE=Class"
+          }
+        ]
+      },
+      {
+        "line": 140,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Ranger Class Feature|AUTOMATIC|Ranger ~ Favored Enemy|Ranger ~ Track"
+          }
+        ]
+      },
+      {
+        "line": 141,
+        "head": "3",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Ranger Class Feature|AUTOMATIC|Ranger ~ Favored Terrain"
+          }
+        ]
+      },
+      {
+        "line": 142,
+        "head": "4",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Ranger Class Feature|AUTOMATIC|Ranger ~ Hunter's Bond"
+          }
+        ]
+      },
+      {
+        "line": 143,
+        "head": "6",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Ranger Class Feature|AUTOMATIC|Ranger ~ Crippling Strike"
+          }
+        ]
+      },
+      {
+        "line": 144,
+        "head": "7",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Ranger Class Feature|AUTOMATIC|Ranger ~ Woodland Stride|Ranger ~ Stag's Reflexes"
+          }
+        ]
+      },
+      {
+        "line": 145,
+        "head": "8",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Ranger Class Feature|AUTOMATIC|Ranger ~ Swift Tracker"
+          }
+        ]
+      },
+      {
+        "line": 147,
+        "head": "2",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "VAR|Pool_Talent|1"
+          }
+        ]
+      },
+      {
+        "line": 148,
+        "head": "4",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "VAR|Pool_Ability_Point|1"
+          }
+        ]
+      },
+      {
+        "line": 149,
+        "head": "8",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "VAR|Pool_Ability_Point|1"
+          }
+        ]
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "sagaborn_rpg/lone_wanderer_entertainment/campaign/srs_classes.lst",
+    "sha256": "b7962d51cdf8a45317650dd8f8cba55b847a35cbc87a489373f01ea6627413a0",
+    "line": 135,
+    "record_key": "Ranger"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

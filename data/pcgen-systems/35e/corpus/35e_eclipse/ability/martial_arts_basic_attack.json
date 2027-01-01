@@ -1,0 +1,80 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:22:14Z",
+  "data": {
+    "key": "Martial Arts Skill ~ Attack",
+    "name": "Martial Arts Basic / Attack",
+    "description": "Gain additional +1 each time taken [currently +%1] bonus on rolls to Attack, Throw, Grapple, and Trip opponents.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Martial Arts Skill ~ Attack"
+      },
+      {
+        "key": "SORTKEY",
+        "value": "Martial Arts_1a"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "MartialArtsOutput.MartialArtsSkill.BasicTechnique.MartialArtsBasicTechnique"
+      },
+      {
+        "key": "!PREABILITY",
+        "value": "4,CATEGORY=Special Ability,Martial Arts Skill ~ Attack"
+      },
+      {
+        "key": "DEFINE",
+        "value": "MartialArtsAttack|0"
+      },
+      {
+        "key": "DESC",
+        "value": "Gain additional +1 each time taken [currently +%1] bonus on rolls to Attack, Throw, Grapple, and Trip opponents.|MartialArtsAttack"
+      },
+      {
+        "key": "STACK",
+        "value": "YES"
+      },
+      {
+        "key": "MULT",
+        "value": "YES"
+      },
+      {
+        "key": "CHOOSE",
+        "value": "NOCHOICE"
+      },
+      {
+        "key": "BONUS",
+        "value": "COMBAT|TOHIT|MartialArtsAttack|TYPE=MartialArts"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|MartialArtsAttack|1"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.81"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/distant_horizons_games/eclipse_d20_classless/eclipse_abilities_paths.lst",
+    "sha256": "3f67f3883b6c75ba41ab60f4619ac522fd536197d3783e68a97c1a082beb50d5",
+    "line": 269,
+    "record_key": "Martial Arts Skill ~ Attack"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

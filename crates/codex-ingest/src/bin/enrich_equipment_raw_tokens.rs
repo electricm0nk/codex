@@ -426,6 +426,16 @@ fn enrich_one(path: &Path, data_root: &Path) -> Outcome {
     }
 }
 
+/// `ENRICH_FORCE_MOD_REFRESH=1` over the whole corpus (no `ENRICH_TARGET_LIST`) re-applies every later
+/// closure rule to records enriched before it (371 held records take their `.COPY=` base's tokens), so
+/// a full forced sweep is refused: the mode is for a named list of records.
+fn forced_sweep_refusal(force: bool) -> Option<&'static str> {
+    force.then_some(
+        "REFUSED: ENRICH_FORCE_MOD_REFRESH=1 needs ENRICH_TARGET_LIST=<file of record paths>: a forced sweep of \
+         the whole corpus rewrites held records enriched before the .COPY= base fold (a join never sets it)",
+    )
+}
+
 fn main() {
     let data_root = pcgen_data_root();
 
@@ -494,15 +504,20 @@ fn main() {
         return;
     }
 
+    if let Some(refusal) = forced_sweep_refusal(env::var("ENRICH_FORCE_MOD_REFRESH").as_deref() == Ok("1")) {
+        eprintln!("{refusal}");
+        std::process::exit(2);
+    }
     let corpus_root = codex_ingest::repo_root().join("data/corpus");
     let books = [
+        // BEGIN GENERATED book_registry equipment_raw_token_books (scripts/book_registry.py --write; rows from data/corpus/*/book.json)
         "core_rulebook",
         "advanced_players_guide",
         "advanced_class_guide",
         "beastiary",
         "advanced_race_guide",
         "pathfinder_unchained",
-        // SD-31 SD31-E6-F5-001: Ultimate Equipment's cache
+        // Ultimate Equipment's cache
         // (`data/corpus/ultimate_equipment/equipment/*.json`,
         // `gen_cache_ultimate_equipment`) is real `lst_token` records now
         // and needs the same `raw_tokens`/`raw_bonus_chains` enrichment
@@ -512,7 +527,7 @@ fn main() {
         // `equipment_record_from_json`), never wiring a single
         // `BONUS:STAT` effect despite the cache existing on disk.
         "ultimate_equipment",
-        // SD-31 SD31-E6-F5-002: `gen_cache_equipment_gap` (`cache_gen::
+        // `gen_cache_equipment_gap` (`cache_gen::
         // equipment_gap`) landed real `lst_token` equipment/equipment_modifier
         // records for these 4 books' `engine-does-not-hold` gap residue this cycle --
         // same reasoning as the `ultimate_equipment` entry above, these need
@@ -522,17 +537,17 @@ fn main() {
         "ultimate_intrigue",
         "ultimate_psionics",
         "ultimate_wilderness",
-        // SD-31 SD31-E6-F5-003: `gen_cache_hand_authored_equipment`
+        // `gen_cache_hand_authored_equipment`
         // (`cache_gen::hand_authored_equipment`) landed 620 real
         // `lst_token` equipment records this cycle across Ultimate
         // Psionics/Combat/Intrigue/Magic's already-compiled but never-
         // dumped `equipment_tables()`. The first three books were already
         // in this list (their `equipmods` residue landed via
-        // `SD31-E6-F5-002`); Ultimate Magic was not -- add it now or its
+        // an earlier card); Ultimate Magic was not -- add it now or its
         // 18 new records stay at the thin KEY:-token-only fallback, same
         // reasoning as every entry above.
         "ultimate_magic",
-        // SD31-E6-F10-003: `gen_cache_equipment_gap` extended to 8 further
+        // `gen_cache_equipment_gap` extended to 8 further
         // already-compiled books this cycle (none has a hand-authored
         // `equipment_tables` module; every row comes from the gap lane,
         // same shape as the `ultimate_*` entries above) -- same reasoning:
@@ -548,7 +563,7 @@ fn main() {
         "bestiary_2",
         "bestiary_3",
         "bestiary_4",
-        // SD31-E6-F10-004: `gen_equipment_gap_tables` extended to 5 further
+        // `gen_equipment_gap_tables` extended to 5 further
         // already-compiled books this cycle (`OPEN-ISSUES.md` row 186's own
         // named follow-on -- a per-record blacklist pre-filter now reaches
         // them without weakening the whole-file hard stop). Same reasoning
@@ -560,6 +575,124 @@ fn main() {
         "inner_sea_combat",
         "inner_sea_intrigue",
         "book_of_the_damned_volume_2",
+        // The two Player Companion books added through the one book table: their records come from
+        // the gap lane, so they need the same pass.
+        "adventurers_armory_2",
+        "adventurers_armory",
+        "melee_tactics_toolbox",
+        "technology_guide",
+        "monster_hunters_handbook",
+        "animal_archive",
+        "martial_arts_handbook",
+        "advanced_class_origins",
+        "occult_origins",
+        "haunted_heroes_handbook",
+        "heroes_of_golarion",
+        "blood_of_the_beast",
+        "aquatic_adventures",
+        "artifacts_and_legends",
+        "chronicle_of_the_righteous",
+        "cities_of_golarion",
+        "city_of_strangers",
+        "classic_treasures_revisited",
+        "dark_markets",
+        "distant_worlds",
+        "pathfinder_society_field_guide",
+        "andoran_spirit_of_liberty",
+        "bastards_of_golarion",
+        "faction_guide",
+        "cheliax_empire_of_devils",
+        "guide_to_the_river_kingdoms",
+        "dungeons_of_golarion",
+        "heart_of_the_jungle",
+        "curse_of_the_crimson_throne_ap10",
+        "rival_guide",
+        "curse_of_the_crimson_throne_ap11",
+        "seekers_of_secrets",
+        "agents_of_evil",
+        "curse_of_the_crimson_throne_ap12",
+        "alchemy_manual",
+        "curse_of_the_crimson_throne_ap8",
+        "arcane_anthology",
+        "curse_of_the_crimson_throne_ap9",
+        "armor_masters_handbook",
+        "curse_of_the_crimson_throne_players_guide",
+        "legacy_of_fire_players_guide",
+        "black_markets",
+        "reign_of_winter_ap67",
+        "blood_of_shadows",
+        "reign_of_winter_players_guide",
+        "blood_of_the_elements",
+        "rise_of_the_runelords_rise_of_the_runelords_ae",
+        "blood_of_the_moon",
+        "second_darkness_ap13",
+        "blood_of_the_night",
+        "second_darkness_ap14",
+        "champions_of_balance",
+        "second_darkness_ap15",
+        "champions_of_corruption",
+        "second_darkness_ap16",
+        "champions_of_purity",
+        "second_darkness_ap17",
+        "cohorts_and_companions",
+        "second_darkness_ap18",
+        "demon_hunters_handbook",
+        "second_darkness_players_guide",
+        "dirty_tactics_toolbox",
+        "serpents_skull_players_guide",
+        "disciples_doctrine",
+        "ironfang_invasion_ap115",
+        "divine_anthology",
+        "ironfang_invasion_ap116",
+        "ironfang_invasion_ap117",
+        "ironfang_invasion_ap118",
+        "shattered_star_ap61",
+        "skull_and_shackles_ap55",
+        "wrath_of_the_righteous_ap73",
+        "dragonslayers_handbook",
+        "dungeoneers_handbook",
+        "dwarves_of_golarion",
+        "elemental_masters_handbook",
+        "elves_of_golarion",
+        "faiths_and_philosophies",
+        "faiths_of_balance",
+        "familiar_folio",
+        "giant_hunters_handbook",
+        "gnomes_of_golarion",
+        "goblins_of_golarion",
+        "halflings_of_golarion",
+        "harrow_handbook",
+        "healers_handbook",
+        "heroes_of_the_high_court",
+        "heroes_of_the_street",
+        "heroes_of_the_wild",
+        "inner_sea_primer",
+        "knights_of_the_inner_sea",
+        "kobolds_of_golarion",
+        "legacy_of_the_first_world",
+        "magic_tactics_toolbox",
+        "magical_marketplace",
+        "merchants_manifest",
+        "monster_summoners_handbook",
+        "mythic_origins",
+        "pathfinder_society_primer",
+        "paths_of_the_righteous",
+        "people_of_the_north",
+        "people_of_the_stars",
+        "pirates_of_the_inner_sea",
+        "qadira_gateway_to_the_east",
+        "quests_and_campaigns",
+        "ranged_tactics_toolbox",
+        "people_of_the_river",
+        "people_of_the_sands",
+        "sargava_the_lost_colony",
+        "spymasters_handbook",
+        "taldor_echoes_of_glory",
+        "undead_slayers_handbook",
+        "varisia_birthplace_of_legends",
+        "weapon_masters_handbook",
+        "shattered_star_shattered_star_players_guide",
+        // END GENERATED book_registry equipment_raw_token_books
     ];
 
     let mut total_enriched = 0u32;
@@ -636,6 +769,17 @@ fn main() {
         for d in &dropped_pi {
             eprintln!("  {d}");
         }
+    }
+}
+
+#[cfg(test)]
+mod forced_sweep_tests {
+    use super::*;
+
+    #[test]
+    fn a_forced_refresh_of_the_whole_corpus_is_refused() {
+        assert!(forced_sweep_refusal(true).is_some_and(|m| m.contains("ENRICH_TARGET_LIST")));
+        assert_eq!(forced_sweep_refusal(false), None, "a normal sweep runs");
     }
 }
 

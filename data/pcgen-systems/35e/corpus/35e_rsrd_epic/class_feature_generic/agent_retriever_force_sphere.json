@@ -1,0 +1,56 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:43:29Z",
+  "data": {
+    "key": "Agent Retriever ~ Force Sphere",
+    "name": "Force Sphere",
+    "description": "%1/day DC %2",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Agent Retriever ~ Force Sphere"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "SpecialAttack.SpellLike"
+      },
+      {
+        "key": "VISIBLE",
+        "value": "YES"
+      },
+      {
+        "key": "DEFINE",
+        "value": "ForceSphereTimes|0"
+      },
+      {
+        "key": "DESC",
+        "value": "%1/day DC %2|ForceSphereTimes|20+(CL/2)+DEX"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|ForceSphereTimes|(CL+2)/5"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/wizards_of_the_coast/rsrd/epic/rsrd_abilities_class_epic.lst",
+    "sha256": "6bd479d06a6adc88c04ddefdacb1abbb2a71f25303ea105be935654c556a9506",
+    "line": 45,
+    "record_key": "Agent Retriever ~ Force Sphere"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

@@ -1,0 +1,142 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:30:22Z",
+  "data": {
+    "key": "Astral Seed",
+    "name": "Astral Seed",
+    "description": "You create a storage for your mind in a crystal. When you die, your soul is transferred to this crystal, and you can create a new body.",
+    "raw_tokens": [
+      {
+        "key": "TYPE",
+        "value": "Psionic"
+      },
+      {
+        "key": "CLASSES",
+        "value": "Psion=8[PREVARGTEQ:PsionicShaper,1]"
+      },
+      {
+        "key": "SCHOOL",
+        "value": "Metacreativity"
+      },
+      {
+        "key": "COMPS",
+        "value": "Ma, see text"
+      },
+      {
+        "key": "CASTTIME",
+        "value": "10 minutes"
+      },
+      {
+        "key": "RANGE",
+        "value": "0 ft."
+      },
+      {
+        "key": "TARGETAREA",
+        "value": "One storage crystal"
+      },
+      {
+        "key": "DURATION",
+        "value": "Instantaneous"
+      },
+      {
+        "key": "SAVEINFO",
+        "value": "None"
+      },
+      {
+        "key": "SPELLRES",
+        "value": "No"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "PsionicPowersA-C"
+      },
+      {
+        "key": "DESC",
+        "value": "You create a storage for your mind in a crystal. When you die, your soul is transferred to this crystal, and you can create a new body.|!PRERULE:1,DisplayFullSpell"
+      }
+    ],
+    "mods": [
+      {
+        "path": "35e/wizards_of_the_coast/rsrd/psionics/rsrd_spells.lst",
+        "line": 338,
+        "raw_tokens": [
+          {
+            "key": "DESC",
+            "value": "This power weaves strands of astral ectoplasm into a crystal containing the seed of your living mind (hardness 1 and 1 hit point). You can have only one astral seed in existence at any one time. Until such time as you perish, the astral seed (also called the storage crystal) is utterly inert. If you are slain at some later date, your soul transfers into the storage crystal, which begins to dimly glow. Upon transference, your physical remains (should they still exist) become inert matter and cannot thereafter be restored to life. The transfer from the slain body to the astral seed works over any distance, physical or extradimensional. Once your body's physical demise activates the storage crystal, you have the abilities of a psicrystal of the appropriate level, plus all the powers you knew and the maximum power points you possessed when astral seed was manifested-but you also have a negative level that cannot be healed and that does not convert to real level loss in your current crystalline form. You have thirty days to grow an organic body, after which time your sentience fades and your soul passes on if it hasn't entered a new body. To grow a body, you (in the storage crystal) must spend ten days in uninterrupted solitude. The body's constituent parts are pulled as ectoplasm from the Astral Plane, then slowly molded and transformed into a living, breathing body that is an exact duplicate of your body at the time you manifested astral seed (the crystal itself breaks down and becomes a part of the new organic body). When the tenth day ends, you completely and totally inhabit the new body. You possess all the abilities you possessed when astral seed was manifested, at one level lower, but you have none of your equipment. If the body is struck for any amount of damage during the ten-day period when it is growing, it is destroyed and your soul passes on. Conceivably, you could manifest mind switch to utilize a temporary body, but only an evil creature would smash his own temporarily empty storage crystal to permanently usurp a subject's organic body (unless the subject is itself irredeemably evil).|PRERULE:1,DisplayFullSpell"
+          }
+        ]
+      }
+    ],
+    "effective_tokens": [
+      {
+        "key": "TYPE",
+        "value": "Psionic"
+      },
+      {
+        "key": "CLASSES",
+        "value": "Psion=8[PREVARGTEQ:PsionicShaper,1]"
+      },
+      {
+        "key": "SCHOOL",
+        "value": "Metacreativity"
+      },
+      {
+        "key": "COMPS",
+        "value": "Ma, see text"
+      },
+      {
+        "key": "CASTTIME",
+        "value": "10 minutes"
+      },
+      {
+        "key": "RANGE",
+        "value": "0 ft."
+      },
+      {
+        "key": "TARGETAREA",
+        "value": "One storage crystal"
+      },
+      {
+        "key": "DURATION",
+        "value": "Instantaneous"
+      },
+      {
+        "key": "SAVEINFO",
+        "value": "None"
+      },
+      {
+        "key": "SPELLRES",
+        "value": "No"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "PsionicPowersA-C"
+      },
+      {
+        "key": "DESC",
+        "value": "You create a storage for your mind in a crystal. When you die, your soul is transferred to this crystal, and you can create a new body.|!PRERULE:1,DisplayFullSpell"
+      },
+      {
+        "key": "DESC",
+        "value": "This power weaves strands of astral ectoplasm into a crystal containing the seed of your living mind (hardness 1 and 1 hit point). You can have only one astral seed in existence at any one time. Until such time as you perish, the astral seed (also called the storage crystal) is utterly inert. If you are slain at some later date, your soul transfers into the storage crystal, which begins to dimly glow. Upon transference, your physical remains (should they still exist) become inert matter and cannot thereafter be restored to life. The transfer from the slain body to the astral seed works over any distance, physical or extradimensional. Once your body's physical demise activates the storage crystal, you have the abilities of a psicrystal of the appropriate level, plus all the powers you knew and the maximum power points you possessed when astral seed was manifested-but you also have a negative level that cannot be healed and that does not convert to real level loss in your current crystalline form. You have thirty days to grow an organic body, after which time your sentience fades and your soul passes on if it hasn't entered a new body. To grow a body, you (in the storage crystal) must spend ten days in uninterrupted solitude. The body's constituent parts are pulled as ectoplasm from the Astral Plane, then slowly molded and transformed into a living, breathing body that is an exact duplicate of your body at the time you manifested astral seed (the crystal itself breaks down and becomes a part of the new organic body). When the tenth day ends, you completely and totally inhabit the new body. You possess all the abilities you possessed when astral seed was manifested, at one level lower, but you have none of your equipment. If the body is struck for any amount of damage during the ten-day period when it is growing, it is destroyed and your soul passes on. Conceivably, you could manifest mind switch to utilize a temporary body, but only an evil creature would smash his own temporarily empty storage crystal to permanently usurp a subject's organic body (unless the subject is itself irredeemably evil).|PRERULE:1,DisplayFullSpell"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/wizards_of_the_coast/rsrd/psionics/rsrd_spells.lst",
+    "sha256": "4adc47befb3a134768f74fac4dc093badb8dd11c1c9bfea8eada7d68db53131e",
+    "line": 16,
+    "record_key": "Astral Seed"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

@@ -1,0 +1,72 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:27:34Z",
+  "data": {
+    "key": "Sword (Unicorn Horn)",
+    "name": "Sword (Unicorn Horn)",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "OUTPUTNAME",
+        "value": "Unicorn Horn Sword"
+      },
+      {
+        "key": "PROFICIENCY",
+        "value": "WEAPON|Sword (Unicorn Horn)"
+      },
+      {
+        "key": "TYPE",
+        "value": "Weapon.Martial.Melee.Slashing.Rending"
+      },
+      {
+        "key": "COST",
+        "value": "8"
+      },
+      {
+        "key": "WT",
+        "value": "3"
+      },
+      {
+        "key": "CRITMULT",
+        "value": "x2"
+      },
+      {
+        "key": "CRITRANGE",
+        "value": "1"
+      },
+      {
+        "key": "DAMAGE",
+        "value": "1d6"
+      },
+      {
+        "key": "WIELD",
+        "value": "OneHanded"
+      },
+      {
+        "key": "SIZE",
+        "value": "M"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.15"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/reality_deviant/critical_feats/critical_feats_equipment_weapons.lst",
+    "sha256": "3e210540f5a4b34c3f0d8040c286b9bcea78869ea532c4836e46961c1dc688a0",
+    "line": 21,
+    "record_key": "Sword (Unicorn Horn)"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

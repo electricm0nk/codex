@@ -1,0 +1,134 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:56:40Z",
+  "data": {
+    "key": "Shieldbash (Light)",
+    "name": "Shieldbash (Light)",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "PROFICIENCY",
+        "value": "WEAPON|Shieldbash"
+      },
+      {
+        "key": "TYPE",
+        "value": "Weapon.Melee.Martial.Unarmed.Bludgeoning.Shieldbash"
+      },
+      {
+        "key": "COST",
+        "value": "0"
+      },
+      {
+        "key": "WT",
+        "value": "0"
+      },
+      {
+        "key": "CRITMULT",
+        "value": "x2"
+      },
+      {
+        "key": "CRITRANGE",
+        "value": "1"
+      },
+      {
+        "key": "DAMAGE",
+        "value": "1d3"
+      },
+      {
+        "key": "WIELD",
+        "value": "OneHanded"
+      },
+      {
+        "key": "SIZE",
+        "value": "T"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "SRDEquipmentI"
+      },
+      {
+        "key": "SPROP",
+        "value": "Shieldbash attacks are considered to be offhanded attacks"
+      }
+    ],
+    "mods": [
+      {
+        "path": "3e/rpg_objects/darwins_world/world_rules/worldrulesequipweapmelee.lst",
+        "line": 78,
+        "raw_tokens": [
+          {
+            "key": "TYPE",
+            "value": ".CLEAR"
+          },
+          {
+            "key": "TYPE",
+            "value": "Weapon.Melee.Simple.Unarmed.Bludgeoning.Shieldbash"
+          }
+        ]
+      }
+    ],
+    "effective_tokens": [
+      {
+        "key": "PROFICIENCY",
+        "value": "WEAPON|Shieldbash"
+      },
+      {
+        "key": "COST",
+        "value": "0"
+      },
+      {
+        "key": "WT",
+        "value": "0"
+      },
+      {
+        "key": "CRITMULT",
+        "value": "x2"
+      },
+      {
+        "key": "CRITRANGE",
+        "value": "1"
+      },
+      {
+        "key": "DAMAGE",
+        "value": "1d3"
+      },
+      {
+        "key": "WIELD",
+        "value": "OneHanded"
+      },
+      {
+        "key": "SIZE",
+        "value": "T"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "SRDEquipmentI"
+      },
+      {
+        "key": "SPROP",
+        "value": "Shieldbash attacks are considered to be offhanded attacks"
+      },
+      {
+        "key": "TYPE",
+        "value": "Weapon.Melee.Simple.Unarmed.Bludgeoning.Shieldbash"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/rpg_objects/darwins_world/world_rules/wr_equip_srd.lst",
+    "sha256": "1336091cecdfc0ffa20f1a70f6a36dc67adc4bd5f0c0c69ff8494347fae3f430",
+    "line": 97,
+    "record_key": "Shieldbash (Light)"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

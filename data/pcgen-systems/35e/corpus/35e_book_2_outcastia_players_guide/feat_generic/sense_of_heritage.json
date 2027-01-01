@@ -1,0 +1,52 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:41:07Z",
+  "data": {
+    "key": "Sense of Heritage",
+    "name": "Sense of Heritage",
+    "description": "You are a member of an influential family, and are able to capitalize on your family's social status.",
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "FEAT"
+      },
+      {
+        "key": "TYPE",
+        "value": "Background"
+      },
+      {
+        "key": "!PREABILITY",
+        "value": "1,CATEGORY=FEAT,[redacted PI],[redacted PI]"
+      },
+      {
+        "key": "DESC",
+        "value": "You are a member of an influential family, and are able to capitalize on your family's social status."
+      },
+      {
+        "key": "BONUS",
+        "value": "SKILL|Diplomacy,Gather Information,Intimidate|2|TYPE=Morale"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.164"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/nitehawk_interactive/outcastia_campaign_setting/players_guidebook/ocs_book_2_feats_background.lst",
+    "sha256": "564155b4d98b8e20c8bf535aa71842531886177fc51cd093eaa1ada637f31175",
+    "line": 13,
+    "record_key": "Sense of Heritage"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "PI-REDACTED",
+  "pi_field": "raw_tokens",
+  "pi_marker": "redacted",
+  "codex_generated_name": false,
+  "rename": null
+}

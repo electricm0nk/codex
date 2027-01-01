@@ -1,0 +1,29 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T03:04:07Z",
+  "data": {
+    "key": "Welcome Pain",
+    "category": "General",
+    "name": "Welcome Pain",
+    "description": "Your appreciation of pain grants you great stamina.",
+    "prerequisites": [
+      "PREABILITY:1,CATEGORY=FEAT,Iron Will",
+      "PREDEITY:[redacted PI]"
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/faiths_of_corruption/foc_feats.lst",
+    "sha256": "2262345ba38f8b3e8285916fcc7f77c1b9334c18018393a4eb2a98c5a330f5aa",
+    "line": 19,
+    "record_key": "Welcome Pain"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

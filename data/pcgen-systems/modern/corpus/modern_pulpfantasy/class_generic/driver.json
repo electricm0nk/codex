@@ -1,0 +1,222 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:58:56Z",
+  "data": {
+    "key": "Driver",
+    "name": "Driver",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "HD",
+        "value": "8"
+      },
+      {
+        "key": "TYPE",
+        "value": "Advanced.PC"
+      },
+      {
+        "key": "MAXLEVEL",
+        "value": "10"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.99"
+      },
+      {
+        "key": "BONUS",
+        "value": "COMBAT|BASEAB|classlevel(\"APPLIEDAS=NONEPIC\")*3/4"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|BASE.Fortitude,BASE.Will|classlevel(\"APPLIEDAS=NONEPIC\")/3"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|BASE.Reflex|(classlevel(\"APPLIEDAS=NONEPIC\")+2)/2"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|ClassDefense|(CL+1)/2"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|Reputation|CL/3"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|Action|CL*6"
+      },
+      {
+        "key": "FACT",
+        "value": "Abb|Drv"
+      }
+    ],
+    "class_lines": [
+      {
+        "line": 81,
+        "head": "CLASS:Driver",
+        "raw_tokens": [
+          {
+            "key": "PREABILITY",
+            "value": "1,CATEGORY=FEAT,Vehicle Expert"
+          },
+          {
+            "key": "PRECHECKBASE",
+            "value": "1,Reflex=2"
+          },
+          {
+            "key": "PRESKILL",
+            "value": "1,Drive=6"
+          }
+        ]
+      },
+      {
+        "line": 83,
+        "head": "CLASS:Driver",
+        "raw_tokens": [
+          {
+            "key": "STARTSKILLPTS",
+            "value": "5"
+          },
+          {
+            "key": "CSKILL",
+            "value": "Balance|Concentration|Craft (Electronic)|Craft (Mechanical)|Disable Device|Drive|Knowledge (Current Events)|Knowledge (Popular Culture)|Knowledge (Technology)|Listen|Profession|Navigate|Pilot|READ/WRITE LANGUAGE|Repair|SPEAK LANGUAGE|Tumble"
+          }
+        ]
+      },
+      {
+        "line": 84,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "ADD",
+            "value": "ABILITY|Talent|NORMAL|Uncanny Dodge I,Uncanny Dodge II"
+          },
+          {
+            "key": "QUALIFY",
+            "value": "ABILITY=Talent|Uncanny Dodge I|Uncanny Dodge II"
+          }
+        ]
+      },
+      {
+        "line": 85,
+        "head": "2",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "FEAT|AUTOMATIC|Hit the weak Spot"
+          }
+        ]
+      },
+      {
+        "line": 86,
+        "head": "3",
+        "raw_tokens": [
+          {
+            "key": "ADD",
+            "value": "ABILITY|FEAT|NORMAL|TYPE=Driver"
+          },
+          {
+            "key": "ABILITY",
+            "value": "FEAT|AUTOMATIC|Vehicle Empathy"
+          }
+        ]
+      },
+      {
+        "line": 87,
+        "head": "4",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "FEAT|AUTOMATIC|Need for Speed"
+          }
+        ]
+      },
+      {
+        "line": 88,
+        "head": "5",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "FEAT|AUTOMATIC|Nursing the Turns"
+          }
+        ]
+      },
+      {
+        "line": 89,
+        "head": "6",
+        "raw_tokens": [
+          {
+            "key": "ADD",
+            "value": "ABILITY|FEAT|NORMAL|TYPE=Driver"
+          },
+          {
+            "key": "ABILITY",
+            "value": "FEAT|AUTOMATIC|Commandeer"
+          }
+        ]
+      },
+      {
+        "line": 90,
+        "head": "7",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "FEAT|AUTOMATIC|Leadfoot"
+          }
+        ]
+      },
+      {
+        "line": 91,
+        "head": "8",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "FEAT|AUTOMATIC|Redlining the Needle"
+          }
+        ]
+      },
+      {
+        "line": 92,
+        "head": "9",
+        "raw_tokens": [
+          {
+            "key": "ADD",
+            "value": "ABILITY|FEAT|NORMAL|TYPE=Driver"
+          },
+          {
+            "key": "ABILITY",
+            "value": "FEAT|AUTOMATIC|Restore Vehicle"
+          }
+        ]
+      },
+      {
+        "line": 93,
+        "head": "10",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "FEAT|AUTOMATIC|One with the Vehicle"
+          }
+        ]
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "modern/battlefield_press/pulp_fantasy/pulp_fantasy_rpg/pulpfantasy_classes_advanced.lst",
+    "sha256": "f8af54a93c910787b32fb901af297fe8cb912293dac3f16c960f68893846ebc1",
+    "line": 79,
+    "record_key": "Driver"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

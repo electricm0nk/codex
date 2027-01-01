@@ -5,7 +5,7 @@
     "cost_gp": 130400.0,
     "description": "Power Points - 150; Manifester Level - 15; Powers - Psychokinetic Sphere, Telekinetic Force, Telekinetic Maneuver; Recharge Cost 15 pp, Gain 15 pp",
     "key": "Psicrown (Kinetic Control)",
-    "name": "True Psicrown of [NAME]",
+    "name": "Psicrown (Kinetic Control)",
     "raw_bonus_chains": [],
     "raw_tokens": [
       {

@@ -1,0 +1,60 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:22:14Z",
+  "data": {
+    "key": "Way of Omnipresence ~ Know the Flock",
+    "name": "Way of Omnipresence / Know the Flock",
+    "description": "(+6 CP, requires Multitasking). With Know the Flock, you automatically sense all major influences on your followers, including influential people and ideas. Furthermore, you know if any powerful or important magical item, sentient or otherwise, currently impacts your loyal subjects. You have a good idea of what your followers are doing. This can extend beyond your realm, but only where a large number of your subjects dwell.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Way of Omnipresence ~ Know the Flock"
+      },
+      {
+        "key": "SORTKEY",
+        "value": "Dominion_2d"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Paths.Dominion.WayOfOmnipresence"
+      },
+      {
+        "key": "PREABILITY",
+        "value": "1,CATEGORY=Special Ability,Way of Omnipresence ~ Multitasking"
+      },
+      {
+        "key": "DESC",
+        "value": "(+6 CP, requires Multitasking). With Know the Flock, you automatically sense all major influences on your followers, including influential people and ideas. Furthermore, you know if any powerful or important magical item, sentient or otherwise, currently impacts your loyal subjects. You have a good idea of what your followers are doing. This can extend beyond your realm, but only where a large number of your subjects dwell."
+      },
+      {
+        "key": "COST",
+        "value": "6"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.74"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/distant_horizons_games/eclipse_d20_classless/eclipse_abilities_paths.lst",
+    "sha256": "3f67f3883b6c75ba41ab60f4619ac522fd536197d3783e68a97c1a082beb50d5",
+    "line": 216,
+    "record_key": "Way of Omnipresence ~ Know the Flock"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

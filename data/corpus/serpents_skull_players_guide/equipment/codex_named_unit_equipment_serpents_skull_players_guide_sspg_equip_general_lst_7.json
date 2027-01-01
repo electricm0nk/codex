@@ -1,0 +1,55 @@
+{
+  "codex_generated_name": false,
+  "completeness": "full",
+  "data": {
+    "category": "General",
+    "cost_gp": 0.0,
+    "description": "[redacted PI]",
+    "key": "Codex-Named Unit (equipment_serpents_skull_players_guide_sspg_equip_general_lst_7)",
+    "name": "Codex-Named Unit (equipment_serpents_skull_players_guide_sspg_equip_general_lst_7)",
+    "raw_bonus_chains": [],
+    "raw_tokens": [
+      {
+        "key": "TYPE",
+        "value": "Goods.General"
+      },
+      {
+        "key": "COST",
+        "value": "0"
+      },
+      {
+        "key": "WT",
+        "value": "0"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.9"
+      },
+      {
+        "key": "SPROP",
+        "value": "[redacted PI]"
+      },
+      {
+        "key": "DESCISPI",
+        "value": "YES"
+      }
+    ],
+    "weight_lbs": 0.0
+  },
+  "ingested_at": "2026-12-24T03:03:29Z",
+  "license": "PI-REDACTED",
+  "pi_field": "description",
+  "pi_marker": "redacted",
+  "population": "in_scope",
+  "source": {
+    "kind": "lst_token",
+    "line": 7,
+    "path": "pathfinder/paizo/adventure_path/serpents_skull/players_guide/sspg_equip_general.lst",
+    "record_key": "Codex-Named Unit (equipment_serpents_skull_players_guide_sspg_equip_general_lst_7)",
+    "sha256": "89bb7d386f03dfa0a110ff3935954958b318d6017a496a51560599361a53fb7a"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:literal_magnitudes_only"
+  ]
+}

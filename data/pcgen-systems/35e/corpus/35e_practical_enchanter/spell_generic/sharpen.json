@@ -1,0 +1,76 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:22:50Z",
+  "data": {
+    "key": "Sharpen",
+    "name": "Sharpen",
+    "description": "Sharpen puts a fine edge on tools and weapons, saving a good deal of time with a sharpening stone or strop. Where this is relevant - such as for chefs, butchers, barners, woodcutters, and so on - possessing this spell is worth a +3 bonus on skill checks made to see how much money you make and to avoid accidents. While normal wear and tear - such as being sheathed and unsheathed - will swiftly reduce such a honed edge to normal sharpness, for the first few moments, a Sharpened edge is preternaturally keen. Piercing and cutting weapons so treated gain a +1 circumstance bonus to damage on their first hit against an opponent during the round in which they were sharpened.",
+    "raw_tokens": [
+      {
+        "key": "CLASSES",
+        "value": "ALL=0"
+      },
+      {
+        "key": "SCHOOL",
+        "value": "Transmutation"
+      },
+      {
+        "key": "COMPS",
+        "value": "V, S"
+      },
+      {
+        "key": "CASTTIME",
+        "value": "One Standard Action"
+      },
+      {
+        "key": "RANGE",
+        "value": "Close"
+      },
+      {
+        "key": "TARGETAREA",
+        "value": "Up to a dozen tools or weapons"
+      },
+      {
+        "key": "DURATION",
+        "value": "Instantaneous"
+      },
+      {
+        "key": "SAVEINFO",
+        "value": "Will Negates"
+      },
+      {
+        "key": "SPELLRES",
+        "value": "Yes (Harmless)"
+      },
+      {
+        "key": "PRETEMPLATE",
+        "value": "1,01 - Allow Hedge Magic Spells for non-feat users"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.132"
+      },
+      {
+        "key": "DESC",
+        "value": "Sharpen puts a fine edge on tools and weapons, saving a good deal of time with a sharpening stone or strop. Where this is relevant - such as for chefs, butchers, barners, woodcutters, and so on - possessing this spell is worth a +3 bonus on skill checks made to see how much money you make and to avoid accidents. While normal wear and tear - such as being sheathed and unsheathed - will swiftly reduce such a honed edge to normal sharpness, for the first few moments, a Sharpened edge is preternaturally keen. Piercing and cutting weapons so treated gain a +1 circumstance bonus to damage on their first hit against an opponent during the round in which they were sharpened."
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/distant_horizons_games/the_practical_enchanter/practical_enchanter_spells.lst",
+    "sha256": "246d323484d4d225c6b33012838872f113a5f2c3df1cf0f4e942293d6bf84778",
+    "line": 639,
+    "record_key": "Sharpen"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

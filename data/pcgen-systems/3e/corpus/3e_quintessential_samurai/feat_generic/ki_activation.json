@@ -1,0 +1,81 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:54:39Z",
+  "data": {
+    "member_types": [
+      "SamuraiFeat"
+    ],
+    "key": "Ki Activation",
+    "name": "Ki Activation",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "FEAT"
+      },
+      {
+        "key": "TYPE",
+        "value": "Samurai"
+      },
+      {
+        "key": "PRESKILL",
+        "value": "1,Heal=5"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.32"
+      }
+    ],
+    "mods": [
+      {
+        "path": "3e/mongoose_publishing/collectors_series/quintessential_samurai/mpgqs_feats.lst",
+        "line": 56,
+        "raw_tokens": [
+          {
+            "key": "TYPE",
+            "value": "SamuraiFeat"
+          }
+        ]
+      }
+    ],
+    "effective_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "FEAT"
+      },
+      {
+        "key": "TYPE",
+        "value": "Samurai"
+      },
+      {
+        "key": "PRESKILL",
+        "value": "1,Heal=5"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.32"
+      },
+      {
+        "key": "TYPE",
+        "value": "SamuraiFeat"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/mongoose_publishing/collectors_series/quintessential_samurai/mpgqs_feats.lst",
+    "sha256": "462e939b7c0dfac71975b066718dd97f6f8e48908db74f33057fad47fae5fd5f",
+    "line": 20,
+    "record_key": "Ki Activation"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

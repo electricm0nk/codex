@@ -1,0 +1,60 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:20:49Z",
+  "data": {
+    "key": "Elven Blood Death Elf",
+    "name": "Elven Blood Death Elf",
+    "description": "Your bloodline is difficult to extinguish.",
+    "raw_tokens": [
+      {
+        "key": "OUTPUTNAME",
+        "value": "Elven Blood, Death Elf"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "FEAT"
+      },
+      {
+        "key": "TYPE",
+        "value": "Bloodgift"
+      },
+      {
+        "key": "PREPCLEVEL",
+        "value": "MAX=1"
+      },
+      {
+        "key": "PRERACE",
+        "value": "1,Elf%"
+      },
+      {
+        "key": "PRESTAT",
+        "value": "1,CON=15"
+      },
+      {
+        "key": "DESC",
+        "value": "Your bloodline is difficult to extinguish."
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.9"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/alderac_entertainment_group/feats/35e/aeg_feats_35e_feats_background.lst",
+    "sha256": "41ef274bdf85d5c06cd748a1c395091cfd0c83131d8eebd663b292836e532edc",
+    "line": 49,
+    "record_key": "Elven Blood Death Elf"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

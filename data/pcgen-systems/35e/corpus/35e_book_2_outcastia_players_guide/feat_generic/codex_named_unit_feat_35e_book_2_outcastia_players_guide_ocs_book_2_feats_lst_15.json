@@ -1,0 +1,59 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:41:07Z",
+  "data": {
+    "key": "Codex-Named Unit (feat_35e_book_2_outcastia_players_guide_ocs_book_2_feats_lst_15)",
+    "name": "Codex-Named Unit (feat_35e_book_2_outcastia_players_guide_ocs_book_2_feats_lst_15)",
+    "description": "You have learned the basics of Dra-Di Ki and can use them in combat.",
+    "raw_tokens": [
+      {
+        "key": "NAMEISPI",
+        "value": "YES"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "FEAT"
+      },
+      {
+        "key": "TYPE",
+        "value": "General"
+      },
+      {
+        "key": "PREABILITY",
+        "value": "1,CATEGORY=FEAT,Improved Unarmed Strike"
+      },
+      {
+        "key": "PRETEXT",
+        "value": "train with a master."
+      },
+      {
+        "key": "DESC",
+        "value": "You have learned the basics of Dra-Di Ki and can use them in combat."
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.158"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/nitehawk_interactive/outcastia_campaign_setting/players_guidebook/ocs_book_2_feats.lst",
+    "sha256": "77d8f758d09848c497dbd50f909f28e651aed1e3dc3d4988d44cbab643a65cff",
+    "line": 15,
+    "record_key": "Codex-Named Unit (feat_35e_book_2_outcastia_players_guide_ocs_book_2_feats_lst_15)"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "PI-REDACTED",
+  "pi_field": "name",
+  "pi_marker": "redacted",
+  "codex_generated_name": true,
+  "rename": {
+    "reason": "name_pi_blocked",
+    "coordinate": "35e_book_2_outcastia_players_guide:ocs_book_2_feats.lst:15"
+  }
+}

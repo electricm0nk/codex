@@ -1,0 +1,36 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:28:51Z",
+  "data": {
+    "key": "Mount Trait (Hairline Fracture)",
+    "name": "Mount Trait (Hairline Fracture)",
+    "raw_tokens": [
+      {
+        "key": "OUTPUTNAME",
+        "value": "[NAME]"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.9"
+      }
+    ],
+    "description": null
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/vigilance_press/clash_of_arms_cavalry/clash_of_arms_cavalry_template.lst",
+    "sha256": "6252f3780455e33e7f5e899074b78643fbf4646d29758f0ab9ca68f643ae633e",
+    "line": 35,
+    "record_key": "Mount Trait (Hairline Fracture)"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:simple_filename_kind_ingest"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

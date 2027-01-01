@@ -1,0 +1,28 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T03:04:07Z",
+  "data": {
+    "key": "Self-Exiled Noble",
+    "category": "Story",
+    "name": "Self-Exiled Noble",
+    "description": "You chose to leave nobility behind. You gain a +2 bonus on Disguise checks, and Disguise is a class skill for you. You gain a +1 bonus on attack rolls and damage rolls against members of your former family. [Goal] Escape your former name by establishing your own noble legacy. In addition, you must decisively defeat a challenging foe from your former family who may wish to return you to your old home. [Completion Benefit] Your bonus on attack rolls and damage rolls from this feat increases to +2 and applies to anyone who threatens your allies or your new noble legacy.",
+    "prerequisites": [
+      "PRETEXT:You must have intentionally left your noble family and changed your name or appearance afterward."
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/heroes_of_the_high_court/hothc_feats.lst",
+    "sha256": "8ad4ab0d1554e07986a342bed5e483b93a7f14dde3a6c9d95193b88b83bfd469",
+    "line": 44,
+    "record_key": "Self-Exiled Noble"
+  },
+  "wiring_class": "computed",
+  "wiring_class_signals": [
+    "computed:pre_guard"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

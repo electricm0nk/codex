@@ -1,0 +1,77 @@
+[
+  {
+    "key": "Arrowsong Minstrel ~ Arcane Archery",
+    "class": "Bard",
+    "level": 1,
+    "level_explicit": true,
+    "gate": "preclass",
+    "granted_via_archetype": true,
+    "corpus_record_exists": true,
+    "source": {
+      "kind": "class_feature_grant",
+      "path": "pathfinder/paizo/player_companion/arcane_anthology/arca_abilities_class.lst",
+      "sha256": "88a20b18985fc8d38bfc04decd2d23343b430f4a588e1232d9c87589153062db",
+      "line": 8
+    }
+  },
+  {
+    "key": "Arrowsong Minstrel ~ Arrowsong Strike",
+    "class": "Bard",
+    "level": 6,
+    "level_explicit": true,
+    "gate": "preclass",
+    "granted_via_archetype": true,
+    "corpus_record_exists": true,
+    "source": {
+      "kind": "class_feature_grant",
+      "path": "pathfinder/paizo/player_companion/arcane_anthology/arca_abilities_class.lst",
+      "sha256": "88a20b18985fc8d38bfc04decd2d23343b430f4a588e1232d9c87589153062db",
+      "line": 8
+    }
+  },
+  {
+    "key": "Arrowsong Minstrel ~ Diminished Spellcasting",
+    "class": "Bard",
+    "level": 1,
+    "level_explicit": true,
+    "gate": "preclass",
+    "granted_via_archetype": true,
+    "corpus_record_exists": true,
+    "source": {
+      "kind": "class_feature_grant",
+      "path": "pathfinder/paizo/player_companion/arcane_anthology/arca_abilities_class.lst",
+      "sha256": "88a20b18985fc8d38bfc04decd2d23343b430f4a588e1232d9c87589153062db",
+      "line": 8
+    }
+  },
+  {
+    "key": "Arrowsong Minstrel ~ Precise Minstrel",
+    "class": "Bard",
+    "level": 2,
+    "level_explicit": true,
+    "gate": "preclass",
+    "granted_via_archetype": true,
+    "corpus_record_exists": true,
+    "source": {
+      "kind": "class_feature_grant",
+      "path": "pathfinder/paizo/player_companion/arcane_anthology/arca_abilities_class.lst",
+      "sha256": "88a20b18985fc8d38bfc04decd2d23343b430f4a588e1232d9c87589153062db",
+      "line": 8
+    }
+  },
+  {
+    "key": "Arrowsong Minstrel ~ Weapon Proficiency",
+    "class": "Bard",
+    "level": 1,
+    "level_explicit": true,
+    "gate": "preclass",
+    "granted_via_archetype": true,
+    "corpus_record_exists": true,
+    "source": {
+      "kind": "class_feature_grant",
+      "path": "pathfinder/paizo/player_companion/arcane_anthology/arca_abilities_class.lst",
+      "sha256": "88a20b18985fc8d38bfc04decd2d23343b430f4a588e1232d9c87589153062db",
+      "line": 8
+    }
+  }
+]

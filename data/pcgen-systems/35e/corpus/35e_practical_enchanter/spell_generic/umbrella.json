@@ -1,0 +1,76 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:22:50Z",
+  "data": {
+    "key": "Umbrella",
+    "name": "Umbrella",
+    "description": "Umbrella makes the creatures and items affected weakly water-repellant - enough to remain dry in a downpour or in a pond, to keep water from leaking into their boots, and to push back fog several feet. If the user is attacked by water or acid-based attacks during the duration, the spell will absorb three points of the damage before dissipating. Of course, it also keeps bowstring, scrolls, and bandages dry - which may sometimes be of vital necessity.",
+    "raw_tokens": [
+      {
+        "key": "CLASSES",
+        "value": "ALL=0"
+      },
+      {
+        "key": "SCHOOL",
+        "value": "Abjuration"
+      },
+      {
+        "key": "COMPS",
+        "value": "V, S"
+      },
+      {
+        "key": "CASTTIME",
+        "value": "One Standard Action"
+      },
+      {
+        "key": "RANGE",
+        "value": "Close"
+      },
+      {
+        "key": "TARGETAREA",
+        "value": "Creatures and objects in a five-foot radius burst"
+      },
+      {
+        "key": "DURATION",
+        "value": "(CASTERLEVEL+3) hours (D)."
+      },
+      {
+        "key": "SAVEINFO",
+        "value": "Will Negates"
+      },
+      {
+        "key": "SPELLRES",
+        "value": "Yes (Harmless)"
+      },
+      {
+        "key": "PRETEMPLATE",
+        "value": "1,01 - Allow Hedge Magic Spells for non-feat users"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.132"
+      },
+      {
+        "key": "DESC",
+        "value": "Umbrella makes the creatures and items affected weakly water-repellant - enough to remain dry in a downpour or in a pond, to keep water from leaking into their boots, and to push back fog several feet. If the user is attacked by water or acid-based attacks during the duration, the spell will absorb three points of the damage before dissipating. Of course, it also keeps bowstring, scrolls, and bandages dry - which may sometimes be of vital necessity."
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/distant_horizons_games/the_practical_enchanter/practical_enchanter_spells.lst",
+    "sha256": "246d323484d4d225c6b33012838872f113a5f2c3df1cf0f4e942293d6bf84778",
+    "line": 618,
+    "record_key": "Umbrella"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

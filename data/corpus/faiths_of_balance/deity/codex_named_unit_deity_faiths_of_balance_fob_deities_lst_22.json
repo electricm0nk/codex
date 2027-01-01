@@ -1,0 +1,58 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-23T09:41:00Z",
+  "data": {
+    "key": "Codex-Named Unit (deity_faiths_of_balance_fob_deities_lst_22)",
+    "name": "Codex-Named Unit (deity_faiths_of_balance_fob_deities_lst_22)",
+    "raw_tokens": [
+      {
+        "key": "NAMEISPI",
+        "value": "YES"
+      },
+      {
+        "key": "DOMAINS",
+        "value": "Knowledge,Law,Luck,Rune|PREALIGN:LG,LN,NG,TN"
+      },
+      {
+        "key": "DESC",
+        "value": "Eldest lord of complexity, fate, triplets"
+      },
+      {
+        "key": "FACTSET",
+        "value": "Pantheon|Eldest"
+      },
+      {
+        "key": "DEITYWEAP",
+        "value": "Scythe"
+      },
+      {
+        "key": "ALIGN",
+        "value": "LN"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.21"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/faiths_of_balance/fob_deities.lst",
+    "sha256": "e39653c862438c9722c13e463c343e1f89b6830e436fe90cf1b725d723b7d2a3",
+    "line": 22,
+    "record_key": "Codex-Named Unit (deity_faiths_of_balance_fob_deities_lst_22)"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "PI-REDACTED",
+  "pi_field": "name",
+  "pi_marker": "redacted",
+  "codex_generated_name": true,
+  "rename": {
+    "reason": "name_pi_blocked",
+    "coordinate": "faiths_of_balance:fob_deities.lst:22"
+  }
+}

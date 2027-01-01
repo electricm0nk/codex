@@ -1,0 +1,77 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T06:47:31Z",
+  "data": {
+    "key": "Harrow Bloodline ~ See It Coming",
+    "name": "See It Coming",
+    "class": "Sorcerer",
+    "description": "You gain a +%1 luck bonus on the saving throw type of your choice (Fortitude, Reflex, or Will). As a full-round action, you can change which saving throw your luck bonus applies to.|Sorcerer_HarrowSeeItComing_LuckBonus",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Harrow Bloodline ~ See It Coming"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Class Feature.Sorcerer Class Feature.Harrow Bloodline ~ Power LVL 03.Sorcerer Bloodline Power.SpecialQuality.Supernatural"
+      },
+      {
+        "key": "PREABILITY",
+        "value": "1,CATEGORY=Special Ability,Sorcerer Bloodline ~ Harrow"
+      },
+      {
+        "key": "PREVARGTEQ",
+        "value": "Sorcerer_Harrow_BloodlineProgressionLVL,3"
+      },
+      {
+        "key": "DEFINE",
+        "value": "Sorcerer_Harrow_BloodlinePower3LVL|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "Sorcerer_HarrowSeeItComing_LuckBonus|0"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|Sorcerer_HarrowSeeItComing_LuckBonus|min(5,(Sorcerer_Harrow_BloodlineProgressionLVL+1)/4)"
+      },
+      {
+        "key": "DESC",
+        "value": "You gain a +%1 luck bonus on the saving throw type of your choice (Fortitude, Reflex, or Will). As a full-round action, you can change which saving throw your luck bonus applies to.|Sorcerer_HarrowSeeItComing_LuckBonus"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.29"
+      },
+      {
+        "key": "ASPECT",
+        "value": "SaveBonus|+%1 luck bonus on the saving throw type of your choice|Sorcerer_HarrowSeeItComing_LuckBonus"
+      },
+      {
+        "key": "ASPECT",
+        "value": "ChildAbility|HarrowBloodlinePowers"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/harrow_handbook/hh_abilities_class.lst",
+    "sha256": "a61c68708612ffabed931e701f599ffbb3691976ff50eff45ebdb0e030fcd1e8",
+    "line": 158,
+    "record_key": "Harrow Bloodline ~ See It Coming"
+  },
+  "wiring_class": "computed",
+  "wiring_class_signals": [
+    "computed:pre_guard",
+    "derived:bonus"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

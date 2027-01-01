@@ -1,0 +1,56 @@
+{
+  "campaign": "Necromancer Games - Original Spell Name Compendium",
+  "files": {
+    "listed_but_absent": [],
+    "listed_from_other_books": [],
+    "not_enumerated": [],
+    "not_ingested": {},
+    "options_on_files_of_other_books": [],
+    "own": [
+      "35e/necromancer_games/original_spell_name_compendium/originalspellname_spells.lst"
+    ],
+    "read_as_windows_1252": []
+  },
+  "game_mode": "35e",
+  "generated_by": "scripts/book_lane.py",
+  "id": "35e_originalspellname",
+  "kinds": {
+    "spell": {
+      "excluded": {},
+      "held": 1,
+      "pcgen": 1
+    }
+  },
+  "license": {
+    "copyright_lines": 4,
+    "islicensed": null,
+    "isogl": true,
+    "license_lines": 0,
+    "license_lines_claiming_names": [],
+    "pi_names": 0,
+    "pi_review": "not needed",
+    "records_processed": 28,
+    "records_redacted": 0,
+    "third_party_copyright_lines": []
+  },
+  "needs": [],
+  "oracle_sha": "7f818006e371188e5717fd18d74d18a420747fc6",
+  "pcgen_path": "35e/necromancer_games/original_spell_name_compendium/originalspellname.pcc",
+  "rows": {
+    "mod_rows_as_records": 27,
+    "mod_rows_merged": 1,
+    "mod_rows_not_merged": [],
+    "not_units": {},
+    "pcc_rule_lines": [],
+    "source_rows": 29
+  },
+  "schema_version": 1,
+  "system": "35e",
+  "todo": [
+    {
+      "command": "find data/pcgen-systems/35e/corpus/35e_originalspellname -path '*_mod/*.json' | wc -l",
+      "what": "27 .MOD row(s) of another book's records held as <kind>_mod/ records of this book, not merged into the record they change (book.json rows.mod_rows_as_records)",
+      "where": "originalspellname_spells.lst"
+    }
+  ]
+}

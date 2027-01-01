@@ -1,0 +1,56 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:56:39Z",
+  "data": {
+    "key": "Bardic Countersong",
+    "name": "Bardic Countersong",
+    "description": "for %1 rounds you can use your music or poetics to counter magical effects that depend on sound",
+    "raw_tokens": [
+      {
+        "key": "OUTPUTNAME",
+        "value": "Countersong"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "SpecialQuality.Supernatural"
+      },
+      {
+        "key": "VISIBLE",
+        "value": "YES"
+      },
+      {
+        "key": "DEFINE",
+        "value": "CountersongDuration|0"
+      },
+      {
+        "key": "DESC",
+        "value": "for %1 rounds you can use your music or poetics to counter magical effects that depend on sound|CountersongDuration"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|CountersongDuration|10"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/rpg_objects/darwins_world/world_rules/wr_abilities_srd.lst",
+    "sha256": "e373cd0b91c239f9fbd09dcacedff8fc7ba82ea2aa83b8a387e44fc502d730f4",
+    "line": 371,
+    "record_key": "Bardic Countersong"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

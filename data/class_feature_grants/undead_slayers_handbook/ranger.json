@@ -1,0 +1,92 @@
+[
+  {
+    "key": "Corpse Hunter ~ Class Skills",
+    "class": "Ranger",
+    "level": 1,
+    "level_explicit": true,
+    "gate": "preclass",
+    "granted_via_archetype": true,
+    "corpus_record_exists": true,
+    "source": {
+      "kind": "class_feature_grant",
+      "path": "pathfinder/paizo/player_companion/undead_slayers_handbook/ush_abilities_class.lst",
+      "sha256": "0bdb4a98e733797fc91d13c8149710951eb368f6b51661b4a83a925a99fdf412",
+      "line": 52
+    }
+  },
+  {
+    "key": "Corpse Hunter ~ Disrupt Control",
+    "class": "Ranger",
+    "level": 5,
+    "level_explicit": true,
+    "gate": "preclass",
+    "granted_via_archetype": true,
+    "corpus_record_exists": true,
+    "source": {
+      "kind": "class_feature_grant",
+      "path": "pathfinder/paizo/player_companion/undead_slayers_handbook/ush_abilities_class.lst",
+      "sha256": "0bdb4a98e733797fc91d13c8149710951eb368f6b51661b4a83a925a99fdf412",
+      "line": 52
+    }
+  },
+  {
+    "key": "Corpse Hunter ~ Graveyard Stride",
+    "class": "Ranger",
+    "level": 7,
+    "level_explicit": true,
+    "gate": "preclass",
+    "granted_via_archetype": true,
+    "corpus_record_exists": true,
+    "source": {
+      "kind": "class_feature_grant",
+      "path": "pathfinder/paizo/player_companion/undead_slayers_handbook/ush_abilities_class.lst",
+      "sha256": "0bdb4a98e733797fc91d13c8149710951eb368f6b51661b4a83a925a99fdf412",
+      "line": 52
+    }
+  },
+  {
+    "key": "Corpse Hunter ~ Incorporeal Armament",
+    "class": "Ranger",
+    "level": 8,
+    "level_explicit": true,
+    "gate": "preclass",
+    "granted_via_archetype": true,
+    "corpus_record_exists": true,
+    "source": {
+      "kind": "class_feature_grant",
+      "path": "pathfinder/paizo/player_companion/undead_slayers_handbook/ush_abilities_class.lst",
+      "sha256": "0bdb4a98e733797fc91d13c8149710951eb368f6b51661b4a83a925a99fdf412",
+      "line": 52
+    }
+  },
+  {
+    "key": "Corpse Hunter ~ Spells",
+    "class": "Ranger",
+    "level": 1,
+    "level_explicit": true,
+    "gate": "preclass",
+    "granted_via_archetype": true,
+    "corpus_record_exists": true,
+    "source": {
+      "kind": "class_feature_grant",
+      "path": "pathfinder/paizo/player_companion/undead_slayers_handbook/ush_abilities_class.lst",
+      "sha256": "0bdb4a98e733797fc91d13c8149710951eb368f6b51661b4a83a925a99fdf412",
+      "line": 52
+    }
+  },
+  {
+    "key": "Corpse Hunter ~ Undead Exterminator",
+    "class": "Ranger",
+    "level": 1,
+    "level_explicit": true,
+    "gate": "preclass",
+    "granted_via_archetype": true,
+    "corpus_record_exists": true,
+    "source": {
+      "kind": "class_feature_grant",
+      "path": "pathfinder/paizo/player_companion/undead_slayers_handbook/ush_abilities_class.lst",
+      "sha256": "0bdb4a98e733797fc91d13c8149710951eb368f6b51661b4a83a925a99fdf412",
+      "line": 52
+    }
+  }
+]

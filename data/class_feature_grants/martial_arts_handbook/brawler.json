@@ -1,0 +1,137 @@
+[
+  {
+    "key": "Battle Dancer ~ Armor Proficiency",
+    "class": "Brawler",
+    "level": 1,
+    "level_explicit": true,
+    "gate": "preclass",
+    "granted_via_archetype": true,
+    "corpus_record_exists": true,
+    "source": {
+      "kind": "class_feature_grant",
+      "path": "pathfinder/paizo/player_companion/martial_arts_handbook/mah_abilities_class.lst",
+      "sha256": "e49667178a3dca3680cdb8e95392216fb7eecfe1311aca4a24cde568ed69f925",
+      "line": 10
+    }
+  },
+  {
+    "key": "Battle Dancer ~ Class Skills",
+    "class": "Brawler",
+    "level": 1,
+    "level_explicit": true,
+    "gate": "preclass",
+    "granted_via_archetype": true,
+    "corpus_record_exists": true,
+    "source": {
+      "kind": "class_feature_grant",
+      "path": "pathfinder/paizo/player_companion/martial_arts_handbook/mah_abilities_class.lst",
+      "sha256": "e49667178a3dca3680cdb8e95392216fb7eecfe1311aca4a24cde568ed69f925",
+      "line": 10
+    }
+  },
+  {
+    "key": "Battle Dancer ~ Dancer's Cunning",
+    "class": "Brawler",
+    "level": 1,
+    "level_explicit": true,
+    "gate": "preclass",
+    "granted_via_archetype": true,
+    "corpus_record_exists": true,
+    "source": {
+      "kind": "class_feature_grant",
+      "path": "pathfinder/paizo/player_companion/martial_arts_handbook/mah_abilities_class.lst",
+      "sha256": "e49667178a3dca3680cdb8e95392216fb7eecfe1311aca4a24cde568ed69f925",
+      "line": 10
+    }
+  },
+  {
+    "key": "Battle Dancer ~ Dancing Dodge",
+    "class": "Brawler",
+    "level": 4,
+    "level_explicit": true,
+    "gate": "preclass",
+    "granted_via_archetype": true,
+    "corpus_record_exists": true,
+    "source": {
+      "kind": "class_feature_grant",
+      "path": "pathfinder/paizo/player_companion/martial_arts_handbook/mah_abilities_class.lst",
+      "sha256": "e49667178a3dca3680cdb8e95392216fb7eecfe1311aca4a24cde568ed69f925",
+      "line": 10
+    }
+  },
+  {
+    "key": "Battle Dancer ~ Rolling Flurry",
+    "class": "Brawler",
+    "level": 2,
+    "level_explicit": true,
+    "gate": "preclass",
+    "granted_via_archetype": true,
+    "corpus_record_exists": true,
+    "source": {
+      "kind": "class_feature_grant",
+      "path": "pathfinder/paizo/player_companion/martial_arts_handbook/mah_abilities_class.lst",
+      "sha256": "e49667178a3dca3680cdb8e95392216fb7eecfe1311aca4a24cde568ed69f925",
+      "line": 10
+    }
+  },
+  {
+    "key": "Battle Dancer ~ Sparring Partners",
+    "class": "Brawler",
+    "level": 4,
+    "level_explicit": true,
+    "gate": "preclass",
+    "granted_via_archetype": true,
+    "corpus_record_exists": true,
+    "source": {
+      "kind": "class_feature_grant",
+      "path": "pathfinder/paizo/player_companion/martial_arts_handbook/mah_abilities_class.lst",
+      "sha256": "e49667178a3dca3680cdb8e95392216fb7eecfe1311aca4a24cde568ed69f925",
+      "line": 10
+    }
+  },
+  {
+    "key": "Strong-Side Boxer ~ Lead Leg",
+    "class": "Brawler",
+    "level": 5,
+    "level_explicit": true,
+    "gate": "preclass",
+    "granted_via_archetype": true,
+    "corpus_record_exists": true,
+    "source": {
+      "kind": "class_feature_grant",
+      "path": "pathfinder/paizo/player_companion/martial_arts_handbook/mah_abilities_class.lst",
+      "sha256": "e49667178a3dca3680cdb8e95392216fb7eecfe1311aca4a24cde568ed69f925",
+      "line": 127
+    }
+  },
+  {
+    "key": "Strong-Side Boxer ~ Shield Hand",
+    "class": "Brawler",
+    "level": 1,
+    "level_explicit": true,
+    "gate": "preclass",
+    "granted_via_archetype": true,
+    "corpus_record_exists": true,
+    "source": {
+      "kind": "class_feature_grant",
+      "path": "pathfinder/paizo/player_companion/martial_arts_handbook/mah_abilities_class.lst",
+      "sha256": "e49667178a3dca3680cdb8e95392216fb7eecfe1311aca4a24cde568ed69f925",
+      "line": 127
+    }
+  },
+  {
+    "key": "Strong-Side Boxer ~ Strong-Side Fist",
+    "class": "Brawler",
+    "level": 3,
+    "level_explicit": true,
+    "gate": "preclass",
+    "granted_via_archetype": true,
+    "corpus_record_exists": true,
+    "source": {
+      "kind": "class_feature_grant",
+      "path": "pathfinder/paizo/player_companion/martial_arts_handbook/mah_abilities_class.lst",
+      "sha256": "e49667178a3dca3680cdb8e95392216fb7eecfe1311aca4a24cde568ed69f925",
+      "line": 127
+    }
+  }
+]

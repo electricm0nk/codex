@@ -1,0 +1,96 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:42:38Z",
+  "data": {
+    "key": "Dwarven Defender ~ Defensive Stance",
+    "name": "Defensive Stance",
+    "description": "%1 times/day (%2 rounds)",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Dwarven Defender ~ Defensive Stance"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "ClassFeatures.Dwarven DefenderClassFeatures.SpecialQuality"
+      },
+      {
+        "key": "VISIBLE",
+        "value": "YES"
+      },
+      {
+        "key": "DEFINE",
+        "value": "DefensiveStanceTimes|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "DefensiveStanceDuration|0"
+      },
+      {
+        "key": "DESC",
+        "value": "%1 times/day (%2 rounds)|DefensiveStanceTimes|DefensiveStanceDuration|PREVARGTEQ:DefensiveStanceTimes,1"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|DefensiveStanceDuration|CON"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|DefensiveStanceTimes|(DwarvenDefenderLVL+1)/2"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|DefensiveStanceDuration|5"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "PrestigeClasses"
+      },
+      {
+        "key": "BENEFIT",
+        "value": "When he adopts a defensive stance, a defender gains phenomenal strength and durability, but he cannot move from the spot he is defending. He gains +2 to Strength, +4 to Constitution, a +2 resistance bonus on all saves, and a +4 dodge bonus to AC. The increase in Constitution increases the defender's hit points by 2 points per level, but these hit points go away at the end of the defensive stance when the Constitution score drops back 4 points. These extra hit points are not lost first the way temporary hit points are. While in a defensive stance, a defender cannot use skills or abilities that would require him to shift his position. A defensive stance lasts for a number of rounds equal to 3 + the character's (newly improved) Constitution modifier. A defender may end his defensive stance voluntarily prior to this limit. At the end of the defensive stance, the defender is winded and takes a -2 penalty to Strength for the duration of that encounter. A defender can only use his defensive stance a certain number of times per day as determined by his level (see Table: The Dwarven Defender). Using the defensive stance takes no time itself, but a defender can only do so during his action."
+      },
+      {
+        "key": "TEMPBONUS",
+        "value": "PC|SAVE|ALL|2|TYPE=Resistance"
+      },
+      {
+        "key": "TEMPBONUS",
+        "value": "PC|COMBAT|AC|4|TYPE=Dodge"
+      },
+      {
+        "key": "TEMPBONUS",
+        "value": "PC|STAT|STR|2"
+      },
+      {
+        "key": "TEMPBONUS",
+        "value": "PC|STAT|CON|4"
+      },
+      {
+        "key": "TEMPBONUS",
+        "value": "PC|VAR|DefensiveStanceDuration|-2"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/wizards_of_the_coast/rsrd/basics/rsrd_abilities_class.lst",
+    "sha256": "ca0bef1fcc6708cfcef9840bf114c26eae5b37fb0d5bf5c81e6b4e1cb7b31677",
+    "line": 739,
+    "record_key": "Dwarven Defender ~ Defensive Stance"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

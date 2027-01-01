@@ -1,0 +1,52 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T18:02:58Z",
+  "data": {
+    "key": "DFNS_STLTH_SCRN",
+    "name": "Stealth Screen",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "DFNS_STLTH_SCRN"
+      },
+      {
+        "key": "TYPE",
+        "value": "Transportation.Starship"
+      },
+      {
+        "key": "VISIBLE",
+        "value": "QUALIFY"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "FutureStarship"
+      },
+      {
+        "key": "PRETYPE",
+        "value": "1,PL6,PL7,PL8,PL9"
+      },
+      {
+        "key": "SPROP",
+        "value": "Defense (Stealth Screen, total concealment against all attacks), Mil(+3)"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "modern/wizards_of_the_coast/msrd/future/future_equipment/futureequipment_equipmods_starships.lst",
+    "sha256": "1f2fb2bf7d1b411090e20b3a19297ba48d56a1f96a50442fa9bdb3f584fd747c",
+    "line": 196,
+    "record_key": "DFNS_STLTH_SCRN"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

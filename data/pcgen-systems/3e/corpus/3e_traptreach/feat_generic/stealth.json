@@ -1,0 +1,48 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:54:02Z",
+  "data": {
+    "key": "Stealth",
+    "name": "Stealth",
+    "description": "+2 on Hide and Move Silently",
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "FEAT"
+      },
+      {
+        "key": "TYPE",
+        "value": "General"
+      },
+      {
+        "key": "DESC",
+        "value": "+2 on Hide and Move Silently"
+      },
+      {
+        "key": "BONUS",
+        "value": "SKILL|Hide,Move Silently|2"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.39"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/fantasy_flight_games/legends_and_lairs/traps_and_treachery/traptreach_feats.lst",
+    "sha256": "b88ef6292165d6536e4a09cdacfd925c4bcc2aa49eae9e5357d5ad79b06dfda3",
+    "line": 24,
+    "record_key": "Stealth"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

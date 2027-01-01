@@ -1,0 +1,49 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T06:47:31Z",
+  "data": {
+    "key": "Order of the Green ~ Challenge",
+    "name": "Challenge",
+    "class": "Order of the Green",
+    "description": "An order of the Green cavalier can't issue a challenge against any creature of the animal or plant type. Whenever  he  does  issue  a challenge, he receives a +%1 morale bonus on attack rolls against the target of his challenge. If the target of his challenge is of the aberration or undead type, he can roll his first attack roll each round against the target creature twice and take either result.|1+CavalierLVL/4",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Order of the Green ~ Challenge"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "CavalierOrderAbility.SpecialQuality"
+      },
+      {
+        "key": "DESC",
+        "value": "An order of the Green cavalier can't issue a challenge against any creature of the animal or plant type. Whenever  he  does  issue  a challenge, he receives a +%1 morale bonus on attack rolls against the target of his challenge. If the target of his challenge is of the aberration or undead type, he can roll his first attack roll each round against the target creature twice and take either result.|1+CavalierLVL/4"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.13"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/heroes_of_the_wild/hotw_abilities_class.lst",
+    "sha256": "303ab8e203e396f23ff43a38e8c341fc97df07e0518204570c6c5025aa13b165",
+    "line": 37,
+    "record_key": "Order of the Green ~ Challenge"
+  },
+  "wiring_class": "derived",
+  "wiring_class_signals": [
+    "derived:prose_formula_segment",
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

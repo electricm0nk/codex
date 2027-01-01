@@ -1,0 +1,63 @@
+{
+  "codex_generated_name": false,
+  "completeness": "full",
+  "data": {
+    "category": "Equipmods",
+    "cost_gp": null,
+    "description": "On a critical threat, wielder can spend 1 panache point as an immediate action to automatically confirm the critical hit. May not regain panache for this critical, but may if attack is killing blow.",
+    "key": "Special Ability ~ Skewering ~ Melee",
+    "name": "Skewering",
+    "raw_bonus_chains": [],
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Special Ability ~ Skewering ~ Melee"
+      },
+      {
+        "key": "TYPE",
+        "value": "Weapon.Melee.Piercing.Light.OneHanded"
+      },
+      {
+        "key": "PLUS",
+        "value": "1"
+      },
+      {
+        "key": "VISIBLE",
+        "value": "QUALIFY"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.28"
+      },
+      {
+        "key": "PRETYPE",
+        "value": "1,Light,OneHanded"
+      },
+      {
+        "key": "PRETYPE",
+        "value": "4,WeaponEnhancement,Weapon,Melee,Piercing"
+      },
+      {
+        "key": "SPROP",
+        "value": "On a critical threat, wielder can spend 1 panache point as an immediate action to automatically confirm the critical hit. May not regain panache for this critical, but may if attack is killing blow."
+      }
+    ],
+    "weight_lbs": null
+  },
+  "ingested_at": "2026-12-15T11:50:43Z",
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "population": "in_scope",
+  "source": {
+    "kind": "lst_token",
+    "line": 17,
+    "path": "pathfinder/paizo/player_companion/advanced_class_origins/aco_equipmods.lst",
+    "record_key": "Special Ability ~ Skewering ~ Melee",
+    "sha256": "6ae4e73b714d4a019af046630e545e120bcc48f20aa37369f9f5186fc0ab7435"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ]
+}

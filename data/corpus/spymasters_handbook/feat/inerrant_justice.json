@@ -1,0 +1,28 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T03:04:07Z",
+  "data": {
+    "key": "Inerrant Justice",
+    "category": "Story",
+    "name": "Inerrant Justice",
+    "description": "You will punish the guilty without letting any innocents be harmed as a result. Once per day, you can choose to take the maximum possible weapon damage die roll rather than rolling when you hit a foe that is unaware of you or considers you an ally. Bonus dice, including from sneak attack, surprise attack, and Vital Strike, are rolled normally. [Goal] Decisively defeat or slay the offender without killing any innocents in the process. You can complete the goal after killing innocents if you receive an atonement spell. [Completion Benefit] You can use this feat's benefit once per combat.",
+    "prerequisites": [
+      "PRETEXT:Must have witnessed or suffered a grave injustice that went unpunished, or have the An Eye for an Eye or the Raiders background (Ultimate Campaign pages 38 and 24, respectively). If the offender is not a challenging foe, it either advances to become one or allies with one or more creatures who are."
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/spymasters_handbook/smh_feats.lst",
+    "sha256": "24a22a40566dda1b4b2e9097e94df41e0be76a51ef47414e585eb474f0368286",
+    "line": 8,
+    "record_key": "Inerrant Justice"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

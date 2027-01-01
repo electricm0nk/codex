@@ -1,0 +1,60 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:22:14Z",
+  "data": {
+    "key": "The Path of Coven Mastery ~ Master the Elements",
+    "name": "Path of Coven Mastery / Master the Elements",
+    "description": "The Witch may enter a trance and travel the spirit realms to seek out a particular spirit and either request a favor or do battle. For example, when confronted with a severe drought a Witch could either seek out and battle/defeat in a contest/appease/ negotiate with/command the Drought Spirit responsible, attempt to get a Rain Spirit to bring rain, or seek a patron's advice on how to deal with the situation. Such advice may range from the eminently practical ~ \"build a dam across the stream and irrigate\"] on through the utterly mystical ~ \"when mourns the tribe with the mother of thunder, the skies too shall weep\"]. Either way, this allows the user to personify abstract problems. Regardless of how long a quest appears to the Witch, it actually requires [1d8x1d8] hours. It generally takes a fair amount of time to prepare for another such quest after the first one is complete, hence a character cannot undertake more than ~ Cha Mod spirit quests per month.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "The Path of Coven Mastery ~ Master the Elements"
+      },
+      {
+        "key": "SORTKEY",
+        "value": "Witchcraft_4e"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Paths.WitchcraftOutput.WitchcraftAdvancedAbilities"
+      },
+      {
+        "key": "PREABILITY",
+        "value": "2,CATEGORY=Special Ability,Witchcraft"
+      },
+      {
+        "key": "DESC",
+        "value": "The Witch may enter a trance and travel the spirit realms to seek out a particular spirit and either request a favor or do battle. For example, when confronted with a severe drought a Witch could either seek out and battle/defeat in a contest/appease/ negotiate with/command the Drought Spirit responsible, attempt to get a Rain Spirit to bring rain, or seek a patron's advice on how to deal with the situation. Such advice may range from the eminently practical ~ \"build a dam across the stream and irrigate\"] on through the utterly mystical ~ \"when mourns the tribe with the mother of thunder, the skies too shall weep\"]. Either way, this allows the user to personify abstract problems. Regardless of how long a quest appears to the Witch, it actually requires [1d8x1d8] hours. It generally takes a fair amount of time to prepare for another such quest after the first one is complete, hence a character cannot undertake more than ~ Cha Mod spirit quests per month."
+      },
+      {
+        "key": "COST",
+        "value": "6"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.115"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/distant_horizons_games/eclipse_d20_classless/eclipse_abilities_paths.lst",
+    "sha256": "3f67f3883b6c75ba41ab60f4619ac522fd536197d3783e68a97c1a082beb50d5",
+    "line": 656,
+    "record_key": "The Path of Coven Mastery ~ Master the Elements"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

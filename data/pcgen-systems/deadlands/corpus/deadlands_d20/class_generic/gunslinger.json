@@ -1,0 +1,232 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:47:34Z",
+  "data": {
+    "key": "Gunslinger",
+    "name": "Gunslinger",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "HD",
+        "value": "10"
+      },
+      {
+        "key": "TYPE",
+        "value": "PC"
+      },
+      {
+        "key": "MAXLEVEL",
+        "value": "20"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.28"
+      },
+      {
+        "key": "BONUS",
+        "value": "COMBAT|BASEAB|classlevel(\"APPLIEDAS=NONEPIC\")|TYPE=Base.REPLACE"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|BASE.Fortitude|1+floor(classlevel(\"APPLIEDAS=NONEPIC\")/5)+floor((classlevel(\"APPLIEDAS=NONEPIC\")+3)/5)"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|BASE.Reflex|classlevel(\"APPLIEDAS=NONEPIC\")/2+2"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|BASE.Will|classlevel(\"APPLIEDAS=NONEPIC\")/3"
+      },
+      {
+        "key": "FACT",
+        "value": "Abb|Gns"
+      }
+    ],
+    "class_lines": [
+      {
+        "line": 107,
+        "head": "CLASS:Gunslinger",
+        "raw_tokens": [
+          {
+            "key": "STARTSKILLPTS",
+            "value": "2"
+          },
+          {
+            "key": "CSKILL",
+            "value": "Bluff|Climb|TYPE=Craft|Demolitions|Gamblin'|Gunplay|Holdout|Intimidate|Knowledge (Local)|TYPE=Profession|Ride|Ridicule|Sense Motive|TYPE=Language|Speed Load|Spot|Use Rope"
+          }
+        ]
+      },
+      {
+        "line": 108,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "FEAT|AUTOMATIC|Simple Weapon Proficiency"
+          },
+          {
+            "key": "AUTO",
+            "value": "WEAPONPROF|TYPE=Simple|TYPE=Pistol|TYPE=Rifle|TYPE=Shotgun"
+          }
+        ]
+      },
+      {
+        "line": 110,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "ABILITYPOOL|Gunslinger Feat|1"
+          }
+        ]
+      },
+      {
+        "line": 111,
+        "head": "2",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "VAR|GreaseLightning|2"
+          }
+        ]
+      },
+      {
+        "line": 112,
+        "head": "4",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "ABILITYPOOL|Gunslinger Feat|1"
+          },
+          {
+            "key": "BONUS",
+            "value": "VAR|WeapSpecQualify|1"
+          },
+          {
+            "key": "DEFINE",
+            "value": "WeapSpecQualify|0"
+          }
+        ]
+      },
+      {
+        "line": 113,
+        "head": "5",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "VAR|GreaseLightning|1"
+          }
+        ]
+      },
+      {
+        "line": 114,
+        "head": "6",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "FEAT|AUTOMATIC|Dead Eye"
+          }
+        ]
+      },
+      {
+        "line": 115,
+        "head": "7",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "ABILITYPOOL|Gunslinger Feat|1"
+          }
+        ]
+      },
+      {
+        "line": 116,
+        "head": "8",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "VAR|GreaseLightning|1"
+          }
+        ]
+      },
+      {
+        "line": 117,
+        "head": "10",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "ABILITYPOOL|Gunslinger Feat|1"
+          }
+        ]
+      },
+      {
+        "line": 118,
+        "head": "13",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "ABILITYPOOL|Gunslinger Feat|1"
+          }
+        ]
+      },
+      {
+        "line": 119,
+        "head": "14",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "VAR|GreaseLightning|1"
+          }
+        ]
+      },
+      {
+        "line": 120,
+        "head": "16",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "ABILITYPOOL|Gunslinger Feat|1"
+          }
+        ]
+      },
+      {
+        "line": 121,
+        "head": "17",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "VAR|GreaseLightning|1"
+          }
+        ]
+      },
+      {
+        "line": 122,
+        "head": "19",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "ABILITYPOOL|Gunslinger Feat|1"
+          }
+        ]
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "deadlands/pinnacle_entertainment/deadlands/deadlands_d20/deadlands_classes.lst",
+    "sha256": "b6af4995d08f11391b8e301594c003f3f2e2b258dcae9f784a7c5f020f12f80c",
+    "line": 105,
+    "record_key": "Gunslinger"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

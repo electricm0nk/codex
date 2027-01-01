@@ -1,0 +1,52 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:22:34Z",
+  "data": {
+    "key": "MA ~ Crane Style Kung Fu ~ BC",
+    "name": "Crane Style Kung Fu Basic Chooser",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "MA ~ Crane Style Kung Fu ~ BC"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "MA ~ Crane Style Kung Fu"
+      },
+      {
+        "key": "MULT",
+        "value": "YES"
+      },
+      {
+        "key": "CHOOSE",
+        "value": "ABILITY|Martial Arts|Defenses 1|Defenses 2|Defenses 3|Power 1|Power 2|Power 3|Strike|Synergy (Balance)|Toughness 1"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|MartialArtsDisplay(%LIST)"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/distant_horizons_games/eclipse_d20_classless/rsrd_support/eclipse_rsrd_abilities_ma.lst",
+    "sha256": "4ea04d288134325cef9575bdc608162666291474dd823cb47f819bd5865ac447",
+    "line": 44,
+    "record_key": "MA ~ Crane Style Kung Fu ~ BC"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

@@ -1,0 +1,64 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:22:14Z",
+  "data": {
+    "key": "The Boundless Realms ~ Weakness",
+    "name": "Boundless Realms / Weakness",
+    "description": "(6 CP). You may expend a Channeling attempt to provide +2 Positive Levels (with negative energy to undead, page 86) or to inflict 2 negative levels (negative energy versus normal creatures) on up to (Magnitude) allies OR enemies (not both) within your Circle of Power. No single target can have its effective level increased above (Intensity). Unfortunately the effect fades after %1 (Cha Mod) rounds.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "The Boundless Realms ~ Weakness"
+      },
+      {
+        "key": "SORTKEY",
+        "value": "Channel_Path_9j_4"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Paths.Channeling.ChannelingOutput.TheBoundlessRealms"
+      },
+      {
+        "key": "PREABILITY",
+        "value": "1,CATEGORY=Special Ability,TYPE.ChannelingBase"
+      },
+      {
+        "key": "PREABILITY",
+        "value": "1,CATEGORY=Special Ability,The Boundless Realms ~ Lord of Darkness"
+      },
+      {
+        "key": "DESC",
+        "value": "(6 CP). You may expend a Channeling attempt to provide +2 Positive Levels (with negative energy to undead, page 86) or to inflict 2 negative levels (negative energy versus normal creatures) on up to (Magnitude) allies OR enemies (not both) within your Circle of Power. No single target can have its effective level increased above (Intensity). Unfortunately the effect fades after %1 (Cha Mod) rounds.|CHA"
+      },
+      {
+        "key": "COST",
+        "value": "6"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.71"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/distant_horizons_games/eclipse_d20_classless/eclipse_abilities_paths.lst",
+    "sha256": "3f67f3883b6c75ba41ab60f4619ac522fd536197d3783e68a97c1a082beb50d5",
+    "line": 193,
+    "record_key": "The Boundless Realms ~ Weakness"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

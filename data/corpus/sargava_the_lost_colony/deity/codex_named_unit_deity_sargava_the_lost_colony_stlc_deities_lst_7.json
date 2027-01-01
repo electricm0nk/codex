@@ -1,0 +1,42 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-23T09:48:51Z",
+  "data": {
+    "key": "Codex-Named Unit (deity_sargava_the_lost_colony_stlc_deities_lst_7)",
+    "name": "Codex-Named Unit (deity_sargava_the_lost_colony_stlc_deities_lst_7)",
+    "raw_tokens": [
+      {
+        "key": "NAMEISPI",
+        "value": "YES"
+      },
+      {
+        "key": "DESC",
+        "value": "Dead God"
+      },
+      {
+        "key": "FACTSET",
+        "value": "Pantheon|Pathfinder Chronicles"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/sargava_the_lost_colony/stlc_deities.lst",
+    "sha256": "1b24b3236bdd9cc2a12ce425ad3babde0d1083de5edbea0862a9e0bbc92e77c5",
+    "line": 7,
+    "record_key": "Codex-Named Unit (deity_sargava_the_lost_colony_stlc_deities_lst_7)"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "PI-REDACTED",
+  "pi_field": "name",
+  "pi_marker": "redacted",
+  "codex_generated_name": true,
+  "rename": {
+    "reason": "name_pi_blocked",
+    "coordinate": "sargava_the_lost_colony:stlc_deities.lst:7"
+  }
+}

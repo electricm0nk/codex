@@ -1,0 +1,56 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:22:14Z",
+  "data": {
+    "key": "Occult Combat ~ Entrap",
+    "name": "Occult Combat / Entrap",
+    "description": "(+6 CP) requires Drain and pulls 1d2 spell levels (1d4 with Improved) or 1d8 Power (1d10 with Improved) from a successful attacker using Occult Combat. It is otherwise like Drain.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Occult Combat ~ Entrap"
+      },
+      {
+        "key": "SORTKEY",
+        "value": "Occult Combat_1f_Entrap"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "EclipseAbilityOutput.CombatEnhancements.Corruptable"
+      },
+      {
+        "key": "DESC",
+        "value": "(+6 CP) requires Drain and pulls 1d2 spell levels (1d4 with Improved) or 1d8 Power (1d10 with Improved) from a successful attacker using Occult Combat. It is otherwise like Drain."
+      },
+      {
+        "key": "COST",
+        "value": "6"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.54"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/distant_horizons_games/eclipse_d20_classless/eclipse_abilities_combat_enhancements.lst",
+    "sha256": "636b07f45ec6835e97baf5c1063d1ac7733d6aa5b3f024f0afd82d4ef3a66644",
+    "line": 222,
+    "record_key": "Occult Combat ~ Entrap"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

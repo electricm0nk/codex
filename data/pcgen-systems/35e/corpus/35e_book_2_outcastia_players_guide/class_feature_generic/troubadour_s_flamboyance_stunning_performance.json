@@ -1,0 +1,48 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:41:07Z",
+  "data": {
+    "key": "Troubadour's Flamboyance ~ Stunning Performance",
+    "name": "Stunning Performance",
+    "description": "Stun onlookers with Fort save with a DC %1 or be stunned for 1d4 rounds. May be used %2/day",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Troubadour's Flamboyance ~ Stunning Performance"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "SpecialQuality.SpellLike"
+      },
+      {
+        "key": "DESC",
+        "value": "Stun onlookers with Fort save with a DC %1 or be stunned for 1d4 rounds. May be used %2/day|10+TroubadourLvl+CHA|CHA"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.138"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/nitehawk_interactive/outcastia_campaign_setting/players_guidebook/ocs_book_2_abilities_class_prestige.lst",
+    "sha256": "dddff8fa7364f47afa665a64e26cdd6698a520298fcac8e41d31b40491968a7a",
+    "line": 341,
+    "record_key": "Troubadour's Flamboyance ~ Stunning Performance"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

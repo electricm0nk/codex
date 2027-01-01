@@ -1,0 +1,56 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:59:20Z",
+  "data": {
+    "key": "Two-Weapon Rend",
+    "name": "Two-Weapon Rend",
+    "description": "Sometimes, two weapons are better than one. Who are we kidding, two weapons are always better!",
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "FEAT"
+      },
+      {
+        "key": "TYPE",
+        "value": "Stalker"
+      },
+      {
+        "key": "PREABILITY",
+        "value": "2,CATEGORY=FEAT,Improved Two-Weapon Fighting,Two-Weapon Fighting"
+      },
+      {
+        "key": "PRESTAT",
+        "value": "1,DEX=15"
+      },
+      {
+        "key": "PRETOTALAB",
+        "value": "9"
+      },
+      {
+        "key": "DESC",
+        "value": "Sometimes, two weapons are better than one. Who are we kidding, two weapons are always better!"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.55"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "modern/rpg_objects/blood_and_blades/bloodandblades_feats.lst",
+    "sha256": "d41ae2a7a0b83a8a6bcf67f9de79c8f50bacb1f70212eabf4df081ac9547ceeb",
+    "line": 34,
+    "record_key": "Two-Weapon Rend"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

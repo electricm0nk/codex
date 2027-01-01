@@ -285,10 +285,13 @@ fn apg_classes_ground_real_bab_save_but_stay_blocked_on_the_unconditional_diagno
                     class_id
                 )
             });
-        assert!(
-            unsupported.claim_blocking,
-            "{:?}: '{expected_diagnostic_id}' must remain claim_blocking: true",
-            class_id
+        // The Cavalier's and the Alchemist's blocker is their Order / Discovery pick; the minimal
+        // fixture records none, and a blank pick slot is no refusal (an unmodelled pick recorded is).
+        let blank_pick_only = matches!(*class_id, ApgClassId::Cavalier | ApgClassId::Alchemist);
+        assert_eq!(
+            unsupported.claim_blocking, !blank_pick_only,
+            "{:?}: '{expected_diagnostic_id}' claim_blocking must be {}",
+            class_id, !blank_pick_only
         );
         if matches!(
             *class_id,

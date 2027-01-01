@@ -1,0 +1,60 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T18:08:05Z",
+  "data": {
+    "key": "LNGBRL_L",
+    "name": "Lengthened Barrel",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "LNGBRL_L"
+      },
+      {
+        "key": "TYPE",
+        "value": "Longarm"
+      },
+      {
+        "key": "COST",
+        "value": "3*BASECOST"
+      },
+      {
+        "key": "VISIBLE",
+        "value": "QUALIFY"
+      },
+      {
+        "key": "REPLACES",
+        "value": "SHTBRL_L,SAWBRL"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.147"
+      },
+      {
+        "key": "BONUS",
+        "value": "EQM|WEIGHTADD|2"
+      },
+      {
+        "key": "SPROP",
+        "value": "-2 Penalty to Fast Draw Initiative checks, +10 feet range increment"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "sidewinder/doghouse_rules/sidewinder_recoiled_rpg/sr_equipmods.lst",
+    "sha256": "0f78490e7095a35f55d29c138752981edfbcfd251bc59dfade4642a664fab271",
+    "line": 16,
+    "record_key": "LNGBRL_L"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

@@ -1,0 +1,139 @@
+{
+  "format": "codex.rules_tables/1",
+  "table": "feat_gap_tables/FAITHS_AND_PHILOSOPHIES_FEAT_GAP_ROWS",
+  "licence": {
+    "license": "OGL",
+    "book": "feat_gap_tables",
+    "screen": "pi_screening::classify_field",
+    "pi_hits": [],
+    "redacted": []
+  },
+  "rows": [
+    {
+      "key": "Animal Ally",
+      "category": "General",
+      "name": "Animal Ally",
+      "description": "Your respect for nature is so great that you can form a deep and lasting friendship with an animal. You gain an animal companion as if you were a druid of your character level -3 from the following list: badger, bird, camel, cat (small), dire rat, dog, horse, pony, snake (viper), or wolf. If you later gain an animal companion through another source (such as the Animal domain, divine bond, hunter's bond, mount, or nature bond class features), the effective druid level granted by this feat stacks with that granted by other sources."
+    },
+    {
+      "key": "Atheist Abjurations",
+      "category": "General",
+      "name": "Atheist Abjurations",
+      "description": "Your critical attitude toward the divine allows you to determine the best ways to remove divine influence. You gain a +2 bonus to your caster level whenever you use an abjuration spell to dispel or counter a divine spell, or send an extraplanar outsider summoned or called by a divine caster back to its home plane."
+    },
+    {
+      "key": "Body Control",
+      "category": "Meditation",
+      "name": "Body Control",
+      "description": "You can directly manipulate your autonomic functions. For 24 hours after you meditate, you gain a +1 bonus on Fortitude saving throws against poison, disease, starvation, and effects that would make you fatigued or exhausted. You need only half as much food to avoid starvation, half as much water to avoid dehydration, and half as much sleep to heal injuries, avoid fatigue or exhaustion, and prepare spells."
+    },
+    {
+      "key": "Bend with the Wind",
+      "category": "Meditation",
+      "name": "Bend with the Wind",
+      "description": "Meditation allows you to regulate your body temperature, heart rate, and other attributes to resist the elements. For 24 hours after you meditate, you gain cold resistance 5 and fire resistance 5."
+    },
+    {
+      "key": "Body Mastery",
+      "category": "Meditation",
+      "name": "Body Mastery",
+      "description": "Meditation allows you to harden your body against physical attacks. For 24 hours after you meditate, you gain damage reduction 2/-."
+    },
+    {
+      "key": "Combat Meditation",
+      "category": "Combat",
+      "name": "Combat Meditation",
+      "description": "Quick momentary meditation allows you to gain insight in combat. You can meditate as a full-round action. If you do, you gain all the benefits of your meditation feats, but they last for only rounds. Combat meditation allows you to expend the +1 insight bonus granted from the Meditation Master feat to instead roll twice when attempting an ability check, attack roll, saving throw, or skill check, taking the better of the two results. You must decide to use this ability before the initial roll is made. You may only use this alternate ability in place of bonuses granted by the Meditation Master feat. You can perform combat meditation times per day."
+    },
+    {
+      "key": "Divine Defiance",
+      "category": "General",
+      "name": "Divine Defiance",
+      "description": "You distrust, disrespect, or doubt the gods, which helps you fight off their power. You gain a +2 bonus on saving throws against divine spells and the spell-like abilities granted by levels in a divine casting class."
+    },
+    {
+      "key": "Divine Denouncer",
+      "category": "General",
+      "name": "Divine Denouncer",
+      "description": "You choose to resist rather than serve the gods. You gain a +2 insight bonus on Bluff, Diplomacy, Intimidate, Knowledge, Perform (oratory), and Sense Motive checks involving any divine spellcaster or outsider that casts spells as a cleric."
+    },
+    {
+      "key": "Druidic Decoder",
+      "category": "General",
+      "name": "Druidic Decoder",
+      "description": "You have a natural understanding of the Druidic language. You gain a +5 bonus on Linguistics checks made to decipher writings in the Druidic language. If you have 10 or more ranks in Linguistics, add Druidic to the list of bonus languages available to you."
+    },
+    {
+      "key": "Focused Disbelief",
+      "category": "General",
+      "name": "Focused Disbelief",
+      "description": "So certain is your disbelief in the authority of the gods that you can brush aside their spells without effort. You gain spell resistance equal to 11 + your character level. This spell resistance applies only against spells and spell-like abilities covered by the Divine Defiance feat. You can lower this resistance for 1 round as a standard action."
+    },
+    {
+      "key": "Friend to Animals",
+      "category": "General",
+      "name": "Friend to Animals",
+      "description": "You show great respect for all living things, and they sense and return the gesture. As a standard action you can require all animals within 30 feet to make a Will saving throw (DC ). Animals who fail the save cannot attack you unless you attack them or one of their allies first."
+    },
+    {
+      "key": "Iconoclast",
+      "category": "Combat",
+      "name": "Iconoclast",
+      "description": "You know how to turn a holy symbol into a weapon against her followers. When you succeed at a sunder combat maneuver against a holy or unholy symbol, you can attempt an Intimidate check to demoralize as a free action. This demoralization affects all followers of the deity or philosophy whose symbol you sundered who saw you sunder it and are within 30 feet. If you destroyed the symbol, you gain a +5 bonus on your Intimidate check. You can use this feat when sundering any physical holy symbol-it doesn't have to be the hand-held variety commonly used by clerics and other divine spellcasters."
+    },
+    {
+      "key": "Meditation Master",
+      "category": "Meditation",
+      "name": "Meditation Master",
+      "description": "When fully focused on your inner self, you can enter a deep meditative state that allows you a more perfect control over your mind and body. When you meditate for at least 1 hour after getting at least 8 hours of rest, you gain special insight into your situation that is nearly impartial, granting you the edge in whatever endeavor matters most during the day. After meditating, you gain a +1 insight bonus that you can apply to any d20 roll over the course of the next 24 hours without using an action. The bonus maybe applied after the roll is made, but must be applied before the results of the roll are determined. Once the bonus has been used for the day, you cannot use it again until after you meditate again after another 8 hours of rest. An unused bonus fades after 24 hours."
+    },
+    {
+      "key": "Meditative Concentration",
+      "category": "Meditation",
+      "name": "Meditative Concentration",
+      "description": "Meditation clears your mind, allowing you to concentrate on your spells as if not distracted. For rounds after you perform combat meditation, whenever you attempt a concentration check to avoid losing a spell or a Fortitude save to resist a distraction effect (such as the distraction ability of a swarm), you gain a +4 bonus on the check. If you choose to use the benefits of Combat Meditation on the check, the bonus applies to both die rolls."
+    },
+    {
+      "key": "Nature Soul",
+      "category": "General",
+      "name": "Nature Soul",
+      "description": "You are innately in tune with nature and venerate the power and mystery of the natural world. You get a +2 bonus on all Knowledge (nature) checks and Survival checks. If you have 10 or more ranks in one of these skills, the bonus increases to +4 for that skill."
+    },
+    {
+      "key": "Pantheistic Blessing",
+      "category": "General",
+      "name": "Pantheistic Blessing",
+      "description": "You are granted a small bit of divine power as a result of your veneration of a pantheon of deities. When taking this feat, select a pantheon. You gain the listed spell-like ability for your selected pantheon, usable once per day. If the granted spell allows a saving throw, the DC is . Special: If you act out of line with the tenets of your pantheon's beliefs, you lose the ability to cast the granted spell-like ability until you have received an atonement for your transgression (as a cleric restoring lost class abilities)."
+    },
+    {
+      "key": "Perfect Awareness",
+      "category": "Combat",
+      "name": "Perfect Awareness",
+      "description": "You can set aside all irrelevant sensory information to understand your surroundings perfectly for a moment. Once per day, you can take 20 on a Perception check as a move action."
+    },
+    {
+      "key": "Perfect Center",
+      "category": "Combat",
+      "name": "Perfect Center",
+      "description": "You can ignore almost any distraction. You can take 10 on any skill check or concentration check, even if it is not normally allowed due to strenuous circumstances."
+    },
+    {
+      "key": "Seeds of Doubt",
+      "category": "General",
+      "name": "Seeds of Doubt",
+      "description": "You have learned to plant the seeds of your own doubt in the minds of others by way of your hexes. As long as a creature is subject to one of your hexes, it gains a +1 luck bonus on Will saving throws and can't help but doubt and resist divine magic. Whenever an affected creature is subject to a divine spell or spelllike ability granted by a divine spellcasting class, that creature must attempt a saving throw if at all possible, even if the effect is harmless, cast by an ally, or cast by the creature itself."
+    },
+    {
+      "key": "Slow Time",
+      "category": "Combat",
+      "name": "Slow Time",
+      "description": "Meditation allows you to perceive time as if it were moving more slowly. Once per day, when you meditate as a full-round action using the Combat Meditation feat, you gain the effects of haste for rounds. These effects do not stack with the haste spell, the speed magic weapon special ability, or other effects granting the same result. This is an extraordinary ability."
+    },
+    {
+      "key": "Weather Eye",
+      "category": "General",
+      "name": "Weather Eye",
+      "description": "Your constant attention to the natural order and your place in it has given you a keen sense for the ebb and flow of the seasons. You gain a +4 bonus on Survival checks made to predict the weather. You gain a +1 bonus on saving throws to avoid the effects of extreme weather."
+    }
+  ]
+}

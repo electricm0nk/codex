@@ -1,0 +1,52 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:22:50Z",
+  "data": {
+    "key": "Searing Faith",
+    "name": "Searing Faith",
+    "description": "You may channel holy power through your turning attempts.",
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "FEAT"
+      },
+      {
+        "key": "TYPE",
+        "value": "Divine"
+      },
+      {
+        "key": "PREABILITY",
+        "value": "1,CATEGORY=Special Ability,Turn Undead"
+      },
+      {
+        "key": "PREPCLEVEL",
+        "value": "MIN=3"
+      },
+      {
+        "key": "DESC",
+        "value": "You may channel holy power through your turning attempts."
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.139"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/distant_horizons_games/the_practical_enchanter/practical_enchanter_feats.lst",
+    "sha256": "d34be78e8406e77cb0a00c549c4a6d781614369e699b279bbb564ec54943e89a",
+    "line": 46,
+    "record_key": "Searing Faith"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

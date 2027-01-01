@@ -1,0 +1,60 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-23T09:46:46Z",
+  "data": {
+    "key": "Mythic Path Ability ~ Remixer",
+    "name": "Remixer",
+    "description": "You can instantly remix any potion you touch to alter its effects. You can expend one use of mythic power to change the spell or formula contained in a potion or extract to that of any spell or extract you have prepared of the same spell level. The resulting potion uses the caster level of the original potion. The new spell contained in the potion or elixir must be one that could normally serve as a potion. If the effect you are trying to use requires expensive material components, you must provide them at the time of the change. The DC of a Perception check to successfully identify the powers of the potion (normally equal to 15 + the potion's caster level) increases by %1.|MythicLevel",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Mythic Path Ability ~ Remixer"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Mythic Path Ability.SpecialQuality.Extraordinary"
+      },
+      {
+        "key": "PREABILITY",
+        "value": "1,CATEGORY=Special Ability,Mythic Path ~ Archmage"
+      },
+      {
+        "key": "PREVARGTEQ",
+        "value": "MythicTierLevel,1"
+      },
+      {
+        "key": "DESC",
+        "value": "You can instantly remix any potion you touch to alter its effects. You can expend one use of mythic power to change the spell or formula contained in a potion or extract to that of any spell or extract you have prepared of the same spell level. The resulting potion uses the caster level of the original potion. The new spell contained in the potion or elixir must be one that could normally serve as a potion. If the effect you are trying to use requires expensive material components, you must provide them at the time of the change. The DC of a Perception check to successfully identify the powers of the potion (normally equal to 15 + the potion's caster level) increases by %1.|MythicLevel"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.20"
+      },
+      {
+        "key": "ASPECT",
+        "value": "ChildAbility|Mythic Power"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/mythic_origins/mo_abilities.lst",
+    "sha256": "60695fc871f5050f8804a61d3ffd1bb6259bc0706546199b8c0b8e51b06354eb",
+    "line": 36,
+    "record_key": "Mythic Path Ability ~ Remixer"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

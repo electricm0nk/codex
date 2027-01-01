@@ -1,0 +1,31 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T03:04:07Z",
+  "data": {
+    "key": "Falter",
+    "category": "Blood Hex",
+    "name": "Falter",
+    "description": "You curse the blood of your foes, forcing them to falter in their subsequent actions. As a standard action, you can curse an enemy you've dealt damage to since your last turn. That target must succeed at a Will save (DC ) or be unable to take a 5-foot step, delay an action, or ready an action for 1 round. You can target a creature with the same blood hex at most once every 24 hours, whether it is affected by the blood hex or not. You can use blood hexes per day. You can use the same blood hex multiple times, as long as you don't exceed your total uses of blood hexes for the day. [Special] A shaman or witch with this blood hex can use it against any creature she has dealt damage to in the past minute. A creature affected by this blood hex used by a shaman or witch also has its movement rate halved for the blood hex's duration. A shaman or witch can use blood hexes an unlimited number of times per day, but still cannot target the same creature with the same blood hex more than once every 24 hours. This hex can be extended normally using the cackle hex or the chant hex.",
+    "prerequisites": [
+      "PREVARGTEQ:PreStatScore_INT,15",
+      "PRESKILL:2,Spellcraft=5,Use Magic Device=5"
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/magic_tactics_toolbox/magtt_feats.lst",
+    "sha256": "f67788b5f4340cc66bd71a7f097386a4fd9dc96caf80741690918a5d05c6db7a",
+    "line": 32,
+    "record_key": "Falter"
+  },
+  "wiring_class": "derived",
+  "wiring_class_signals": [
+    "derived:prose_expr",
+    "derived:prose_formula_segment",
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

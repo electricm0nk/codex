@@ -1,0 +1,56 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:22:14Z",
+  "data": {
+    "key": "Metamagic ~ Glory",
+    "name": "Metamagic Upgrade / Glory",
+    "description": "(6 CP) Once Glory is applied to a metamagic theorem the character may use it spontaneously, adding up to + (%1) spell levels worth of the effect to a spell up to (%1) times per day. This boost doesn't allow any other metamagic feat, even if the character has more spell levels left over. Casters who prepare spells may still use this effect spontaneously, but the +(%1) must cover the whole cost of the metamagic that they wish to add unless they've prepared the spell in a higher-level (but insufficient) slot.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Metamagic ~ Glory"
+      },
+      {
+        "key": "SORTKEY",
+        "value": "Metamagic_2_Glory"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "EclipseAbilityOutput.Metamagical.Corruptable"
+      },
+      {
+        "key": "DESC",
+        "value": "(6 CP) Once Glory is applied to a metamagic theorem the character may use it spontaneously, adding up to + (%1) spell levels worth of the effect to a spell up to (%1) times per day. This boost doesn't allow any other metamagic feat, even if the character has more spell levels left over. Casters who prepare spells may still use this effect spontaneously, but the +(%1) must cover the whole cost of the metamagic that they wish to add unless they've prepared the spell in a higher-level (but insufficient) slot.|CON"
+      },
+      {
+        "key": "COST",
+        "value": "6"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.60"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/distant_horizons_games/eclipse_d20_classless/eclipse_abilities_metamagic.lst",
+    "sha256": "8781b6cfb57834890f609cb39e3c135338aaf6845abd93e335acd35b23d80a17",
+    "line": 27,
+    "record_key": "Metamagic ~ Glory"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

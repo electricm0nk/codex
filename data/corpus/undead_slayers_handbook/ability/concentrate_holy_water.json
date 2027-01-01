@@ -1,0 +1,49 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-23T09:49:31Z",
+  "data": {
+    "key": "Holy Water Assault ~ Concentrate Holy Water",
+    "name": "Concentrate Holy Water",
+    "description": "Through alchemical processes, you can refine multiple doses of holy water into a single hyper­potent dose. To do so, you must possess two or more flasks ofholy water and you must succeed at a Craft (alchemy) check that takes 10 minutes of uninterrupted time. The DC of the Craft (alchemy) check is 15 + 2x the number of doses you are combining. Success means you combine all of the doses into a single concentrated flask of holy water. The maximum number of doses of holy water you can combine is %1. A direct hit with a flask of concentrated holy water deals 2d4 points of damage + 2 points of damage x the number of doses of holy water used to an undead creature or an evil outsider. Undead creatures and evil outsiders within 5 feet of where the flask hits take 1 point of damage + 1 point of damage x the number of doses of holy water used.|floor((skillinfo(\"TOTALRANK\", \"Craft (Alchemy)\"))/2)",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Holy Water Assault ~ Concentrate Holy Water"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "SpecialQuality.Extraordinary"
+      },
+      {
+        "key": "DESC",
+        "value": "Through alchemical processes, you can refine multiple doses of holy water into a single hyper­potent dose. To do so, you must possess two or more flasks ofholy water and you must succeed at a Craft (alchemy) check that takes 10 minutes of uninterrupted time. The DC of the Craft (alchemy) check is 15 + 2x the number of doses you are combining. Success means you combine all of the doses into a single concentrated flask of holy water. The maximum number of doses of holy water you can combine is %1. A direct hit with a flask of concentrated holy water deals 2d4 points of damage + 2 points of damage x the number of doses of holy water used to an undead creature or an evil outsider. Undead creatures and evil outsiders within 5 feet of where the flask hits take 1 point of damage + 1 point of damage x the number of doses of holy water used.|floor((skillinfo(\"TOTALRANK\", \"Craft (Alchemy)\"))/2)"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "23"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/undead_slayers_handbook/ush_abilities.lst",
+    "sha256": "7b5f33309c787bbcc115431ddf22600ed80e34cda5762323ddacfbc540490054",
+    "line": 15,
+    "record_key": "Holy Water Assault ~ Concentrate Holy Water"
+  },
+  "wiring_class": "derived",
+  "wiring_class_signals": [
+    "derived:prose_formula_segment",
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

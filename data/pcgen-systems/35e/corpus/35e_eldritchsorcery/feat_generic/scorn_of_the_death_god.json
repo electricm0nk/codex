@@ -1,0 +1,60 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:26:34Z",
+  "data": {
+    "key": "Scorn of the Death God",
+    "name": "Scorn of the Death God",
+    "description": "You can channel energy to turn or rebuke creatures that have cheated death.",
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "FEAT"
+      },
+      {
+        "key": "TYPE",
+        "value": "General"
+      },
+      {
+        "key": "PREABILITY",
+        "value": "1,CATEGORY=Special Ability,Turn Undead,Rebuke Undead"
+      },
+      {
+        "key": "PRESPELLTYPE",
+        "value": "1,Divine=4"
+      },
+      {
+        "key": "PRESTAT",
+        "value": "1,CHA=13"
+      },
+      {
+        "key": "PRETEXT",
+        "value": "Worshipper of the god of death"
+      },
+      {
+        "key": "DESC",
+        "value": "You can channel energy to turn or rebuke creatures that have cheated death."
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.9"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/necromancer_games/eldritch_sorcery/eldritchsorcery_feats.lst",
+    "sha256": "604fd3169f4d07084b246656a629ea4f6757a1a2c2996246d362e6acf53751a4",
+    "line": 27,
+    "record_key": "Scorn of the Death God"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

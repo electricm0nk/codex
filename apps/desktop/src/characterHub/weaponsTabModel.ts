@@ -78,8 +78,12 @@ export interface WeaponRow {
   attacks: string;
   /** `'80 ft.'` from `combat.weapon_range_increment.<weapon>`, else its thrown line's (`<weapon>thrown`); the engine's 0 (not thrown or fired) shows as absent. */
   range: string;
-  /** `combat.weapon_range_band.<weapon>.<n>`, else its thrown line's: its reach and attacks as the engine's detail prints them. */
-  bands: { band: number; reach: string; attacks: string; touch: boolean }[];
+  /** What the Attack cell shows: every attack of the full attack (`attacks`), else the to-hit alone (`attack`); then, for a weapon of a two-weapon pair, the pair's attacks (`combat.two_weapon_attack.<weapon>.<n>`), `'+11/+6 (two-weapon +7/+2)'`. */
+  attackCell: string;
+  /** `combat.weapon_range_band.<weapon>.<n>`, else its thrown line's: the band's far distance and its own first-attack value. */
+  /** The thrown line's full attack (`combat.weapon_iterative_attack.<weapon>thrown.<n>`), `'+14/+9/+4'`, shown once beside the bands; absent when the bands are the weapon's own line's or no thrown rows exist. */
+  bandAttacks: string;
+  bands: { band: number; distance: string; value: string; touch: boolean }[];
   /** A firearm's misfire (as printed, `'1-2'`) and capacity rows; `null` when the engine filed neither. */
   firearm: { misfire: string; capacity: string } | null;
 }
@@ -130,7 +134,7 @@ function formatCritical(weapon: WeaponDamageDto): string {
 
 /**
  * Resolves a weapon's display name: the engine's own name for the row (a
- * copy's custom name, an alias's base name, SD-42 E4.21), else the
+ * copy's custom name, SD-42 E4.21), else the
  * corpus-resolved equipment the same response already carries, falling back to the engine's own record
  * key and then to the raw item id. Nothing here fabricates a name.
  */
@@ -185,33 +189,47 @@ function numbered(explanations: readonly ExplanationDto[], prefix: string, key: 
     .sort(([a], [b]) => a - b);
 }
 
+/** A line's thrown line: `dagger` -> `daggerthrown`, `dagger.1` -> `daggerthrown.1` (the copy's ordinal kept). */
+function thrownLineOf(line: string): string {
+  const dot = line.indexOf('.');
+  return dot < 0 ? `${line}thrown` : `${line.slice(0, dot)}thrown${line.slice(dot)}`;
+}
+
 /**
- * The engine rows behind the to-hit, attacks, range and firearm cells. A copy whose rows differ
- * reads its own (`<copy_row>`, E3.9); every other row, and a copy without its own, reads its kind's.
+ * The engine rows behind the to-hit, attacks, range and firearm cells: the weapon's own line's
+ * (`<copy_row>`: every copy is a line), else its kind's when the wire names no line.
  */
 function attackFacets(weapon: WeaponDamageDto, key: string, explanations: readonly ExplanationDto[]) {
-  const keys = weapon.copyRow ? [weapon.copyRow, key] : [key];
-  const one = (prefix: string) =>
-    keys.map((k) => explanations.find((row) => row.id === `${prefix}${k}`)).find((row) => row !== undefined) ?? null;
-  const many = (prefix: string) =>
-    keys.map((k) => numbered(explanations, prefix, k)).find((rows) => rows.length > 0) ?? [];
+  const line = weapon.copyRow ?? key;
+  const one = (prefix: string) => explanations.find((row) => row.id === `${prefix}${line}`) ?? null;
+  const many = (prefix: string) => numbered(explanations, prefix, line);
   const attackRow = one('combat.weapon_attack_bonus.');
   const iterative = many('combat.weapon_iterative_attack.');
   // A weapon swung reads range 0; thrown, its range and bands are its thrown line's (`<weapon>thrown`, E3.14).
-  const thrown = (prefix: string) => explanations.find((row) => row.id === `${prefix}${key}thrown`) ?? null;
+  const thrownLine = thrownLineOf(line);
+  const thrown = (prefix: string) => explanations.find((row) => row.id === `${prefix}${thrownLine}`) ?? null;
   const own = one('combat.weapon_range_increment.');
   const increment = own && own.value > 0 ? own : thrown('combat.weapon_range_increment.') ?? own;
   const bandRows = many('combat.weapon_range_band.');
   const misfire = one('combat.weapon_misfire.');
   const capacity = one('combat.weapon_capacity.');
+  const bandsFromThrown = bandRows.length === 0;
+  const thrownIterative = bandsFromThrown ? numbered(explanations, 'combat.weapon_iterative_attack.', thrownLine) : [];
+  const attacks = iterative.length === 0 ? ABSENT : iterative.map(([, row]) => signed(row.value)).join('/');
+  // A weapon of a two-weapon pair: the engine's pair attacks on its line, shown beside the single attack.
+  const pair = many('combat.two_weapon_attack.');
+  const single = attacks === ABSENT ? signed(attackRow?.value ?? null) : attacks;
   return {
     attack: signed(attackRow?.value ?? null),
-    attacks: iterative.length === 0 ? ABSENT : iterative.map(([, row]) => signed(row.value)).join('/'),
+    attacks,
+    attackCell: pair.length === 0 ? single : `${single} (two-weapon ${pair.map(([, row]) => signed(row.value)).join('/')})`,
+    bandAttacks: thrownIterative.length === 0 ? ABSENT : thrownIterative.map(([, row]) => signed(row.value)).join('/'),
     range: increment && increment.value > 0 ? `${increment.value} ft.` : ABSENT,
-    bands: (bandRows.length > 0 ? bandRows : numbered(explanations, 'combat.weapon_range_band.', `${key}thrown`)).map(([band, row]) => ({
+    bands: (bandRows.length > 0 ? bandRows : numbered(explanations, 'combat.weapon_range_band.', thrownLine)).map(([band, row]) => ({
       band,
-      reach: /\(([^)]*)\)/.exec(row.detail)?.[1] ?? ABSENT,
-      attacks: printed(row),
+      // The band's far end, as the engine's words give it: `up to 80 ft.` -> `80 ft.`, `81-160 ft.` -> `160 ft.`.
+      distance: /\((?:[^)]*?)(\d+ ft\.)\)/.exec(row.detail)?.[1] ?? ABSENT,
+      value: signed(row.value),
       touch: row.detail.includes('Against touch AC.'),
     })),
     firearm:

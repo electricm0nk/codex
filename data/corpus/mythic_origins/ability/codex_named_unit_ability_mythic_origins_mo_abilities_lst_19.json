@@ -1,0 +1,63 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-23T09:46:46Z",
+  "data": {
+    "key": "Codex-Named Unit (ability_mythic_origins_mo_abilities_lst_19)",
+    "name": "Codex-Named Unit (ability_mythic_origins_mo_abilities_lst_19)",
+    "description": "As a move action, you can expend one use of mythic power to surround yourself with wind or waves for 1 minute per tier. If you choose wind, swirling winds surround you, guarding you from ranged weapons as though you were protected by wind wall and increasing the effective caster level of any spells you cast that have the air descriptor by 2. If you choose waves, rippling water manifests and swirls around your body, giving melee attacks against you a 20%% miss chance, reducing any fire damage taken by 50%%, and making it impossible for you to catch on fire.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "[redacted PI]"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "[redacted PI]"
+      },
+      {
+        "key": "PREDEITY",
+        "value": "[redacted PI]"
+      },
+      {
+        "key": "PREVARGTEQ",
+        "value": "MythicTierLevel,1"
+      },
+      {
+        "key": "DESC",
+        "value": "As a move action, you can expend one use of mythic power to surround yourself with wind or waves for 1 minute per tier. If you choose wind, swirling winds surround you, guarding you from ranged weapons as though you were protected by wind wall and increasing the effective caster level of any spells you cast that have the air descriptor by 2. If you choose waves, rippling water manifests and swirls around your body, giving melee attacks against you a 20%% miss chance, reducing any fire damage taken by 50%%, and making it impossible for you to catch on fire."
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.9"
+      },
+      {
+        "key": "ASPECT",
+        "value": "ChildAbility|Mythic Power"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/mythic_origins/mo_abilities.lst",
+    "sha256": "60695fc871f5050f8804a61d3ffd1bb6259bc0706546199b8c0b8e51b06354eb",
+    "line": 19,
+    "record_key": "Codex-Named Unit (ability_mythic_origins_mo_abilities_lst_19)"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "PI-REDACTED",
+  "pi_field": "name,raw_tokens",
+  "pi_marker": "redacted",
+  "codex_generated_name": true,
+  "rename": {
+    "reason": "name_pi_blocked",
+    "coordinate": "mythic_origins:mo_abilities.lst:19"
+  }
+}

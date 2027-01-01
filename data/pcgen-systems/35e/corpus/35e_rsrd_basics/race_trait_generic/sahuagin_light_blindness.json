@@ -1,0 +1,46 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:42:35Z",
+  "data": {
+    "key": "Sahuagin ~ Light Blindness",
+    "name": "Light Blindness",
+    "description": "Abrupt exposure to bright light (such as sunlight or a daylight spell) blinds sahuagin for round. On subsequent rounds, they are dazzled while operating in bright light.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Sahuagin ~ Light Blindness"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "SahuaginRaceTrait.SpecialQuality.Extraordinary.Weakness"
+      },
+      {
+        "key": "VISIBLE",
+        "value": "YES"
+      },
+      {
+        "key": "DESC",
+        "value": "Abrupt exposure to bright light (such as sunlight or a daylight spell) blinds sahuagin for round. On subsequent rounds, they are dazzled while operating in bright light."
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/wizards_of_the_coast/rsrd/basics/rsrd_abilities_race.lst",
+    "sha256": "7de9eb26fecc48989a24b8ae1815a34795fa4bdd638078a45da02a3f654a8023",
+    "line": 2337,
+    "record_key": "Sahuagin ~ Light Blindness"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

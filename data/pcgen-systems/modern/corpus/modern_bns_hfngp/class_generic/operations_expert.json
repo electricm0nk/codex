@@ -1,0 +1,170 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:59:42Z",
+  "data": {
+    "key": "Operations Expert",
+    "name": "Operations Expert",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "HD",
+        "value": "6"
+      },
+      {
+        "key": "TYPE",
+        "value": "PC.Advanced"
+      },
+      {
+        "key": "MAXLEVEL",
+        "value": "10"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.4"
+      },
+      {
+        "key": "BONUS",
+        "value": "COMBAT|BASEAB|classlevel(\"APPLIEDAS=NONEPIC\")*3/4"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|BASE.Fortitude,BASE.Reflex|(classlevel(\"APPLIEDAS=NONEPIC\")+3)*2/5"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|BASE.Will|classlevel(\"APPLIEDAS=NONEPIC\")/3"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|ClassDefense|(CL+1)/3"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|Reputation|CL/3"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|Action|CL*6"
+      }
+    ],
+    "class_lines": [
+      {
+        "line": 7,
+        "head": "CLASS:Operations Expert",
+        "raw_tokens": [
+          {
+            "key": "PRESKILL",
+            "value": "4,Craft (Electronic)=1,Craft (Mechanical)=1,Craft (Structural)=1,Repair=1"
+          }
+        ]
+      },
+      {
+        "line": 9,
+        "head": "CLASS:Operations Expert",
+        "raw_tokens": [
+          {
+            "key": "STARTSKILLPTS",
+            "value": "6"
+          },
+          {
+            "key": "CSKILL",
+            "value": "Computer Use|Craft (Electronic)|Craft (Mechanical)|Craft (Structural)|Disable Device|Knowledge (Physical Sciences)|Knowledge (Technology)|Pilot|Repair"
+          }
+        ]
+      },
+      {
+        "line": 10,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "SAB",
+            "value": "Emergency Power +%|EmergencyPower"
+          },
+          {
+            "key": "BONUS",
+            "value": "VAR|EmergencyPower|(CL/4)+1"
+          },
+          {
+            "key": "DEFINE",
+            "value": "EmergencyPower|0"
+          }
+        ]
+      },
+      {
+        "line": 11,
+        "head": "2",
+        "raw_tokens": [
+          {
+            "key": "SAB",
+            "value": "Damage Control Coordination +%|DamageControlCoordination"
+          },
+          {
+            "key": "BONUS",
+            "value": "VAR|DamageControlCoordination|(CL+5)/5"
+          },
+          {
+            "key": "DEFINE",
+            "value": "DamageControlCoordination|0"
+          }
+        ]
+      },
+      {
+        "line": 12,
+        "head": "3",
+        "raw_tokens": [
+          {
+            "key": "ADD",
+            "value": "ABILITY|FEAT|NORMAL|TYPE=OperationsExpert"
+          }
+        ]
+      },
+      {
+        "line": 13,
+        "head": "6",
+        "raw_tokens": [
+          {
+            "key": "ADD",
+            "value": "ABILITY|FEAT|NORMAL|TYPE=OperationsExpert"
+          }
+        ]
+      },
+      {
+        "line": 14,
+        "head": "7",
+        "raw_tokens": [
+          {
+            "key": "SAB",
+            "value": "Reinforce Structural Integrity"
+          }
+        ]
+      },
+      {
+        "line": 15,
+        "head": "9",
+        "raw_tokens": [
+          {
+            "key": "ADD",
+            "value": "ABILITY|FEAT|NORMAL|TYPE=OperationsExpert"
+          }
+        ]
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "modern/rpg_objects/blood_and_space/high_flyers_and_ground_pounders/bns_hfngp_classes_advanced.lst",
+    "sha256": "ac996999e74765251a80642c0bb77ec318dbf078a991065ee65da395f70ff687",
+    "line": 5,
+    "record_key": "Operations Expert"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

@@ -1,0 +1,154 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:43:29Z",
+  "data": {
+    "key": "Epic Infiltrator",
+    "name": "Epic Infiltrator",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "HD",
+        "value": "6"
+      },
+      {
+        "key": "TYPE",
+        "value": "Prestige.Epic.PC"
+      },
+      {
+        "key": "MAXLEVEL",
+        "value": "NOLIMIT"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "epicprestiegclasses"
+      },
+      {
+        "key": "FACT",
+        "value": "ClassType|Prestige"
+      },
+      {
+        "key": "FACT",
+        "value": "Abb|Ein"
+      }
+    ],
+    "class_lines": [
+      {
+        "line": 50,
+        "head": "CLASS:Epic Infiltrator",
+        "raw_tokens": [
+          {
+            "key": "PREABILITY",
+            "value": "2,CATEGORY=FEAT,Alertness,Polyglot"
+          },
+          {
+            "key": "PREALIGN",
+            "value": "LG,LN,LE,NG,TN,NE"
+          },
+          {
+            "key": "PRELEVEL",
+            "value": "MIN=20"
+          },
+          {
+            "key": "PRESKILL",
+            "value": "4,Diplomacy=10,Spot=10,Bluff=24,Disguise=24"
+          }
+        ]
+      },
+      {
+        "line": 52,
+        "head": "CLASS:Epic Infiltrator",
+        "raw_tokens": [
+          {
+            "key": "STARTSKILLPTS",
+            "value": "8"
+          },
+          {
+            "key": "CSKILL",
+            "value": "Appraise|Balance|Bluff|Climb|Decipher Script|Diplomacy|Disable Device|Disguise|Escape Artist|Forgery|Gather Information|Hide|Intimidate|Jump|Listen|Move Silently|Open Lock|Sense Motive|Sleight of Hand|Spot|TYPE=Craft|TYPE=Profession"
+          }
+        ]
+      },
+      {
+        "line": 53,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "VAR|EICover|(2+ceil(CL/4))"
+          },
+          {
+            "key": "BONUS",
+            "value": "VAR|SneakAttackDice|ceil(CL/3)"
+          },
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Epic Infiltrator ~ Improved Cover Identity|Epic Infiltrator ~ Sneak Attack"
+          }
+        ]
+      },
+      {
+        "line": 54,
+        "head": "2:REPEATLEVEL:3",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "ABILITYPOOL|Infiltrator Specialist Training|1"
+          }
+        ]
+      },
+      {
+        "line": 55,
+        "head": "3",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "VAR|EIReadThoughts|((CL+1)/4)"
+          },
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Epic Infiltrator ~ Read Thoughts"
+          },
+          {
+            "key": "SPELLS",
+            "value": "Class|TIMES=((var(\"CL=Epic Infiltrator\")+5)/8)|CASTERLEVEL=15|Mind Blank,18+INT"
+          }
+        ]
+      },
+      {
+        "line": 56,
+        "head": "4",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "VAR|EIFarSenses|((CL+1)/4)"
+          },
+          {
+            "key": "BONUS",
+            "value": "VAR|FarSensesRange|20*(CL+1)"
+          },
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Epic Infiltrator ~ Far Senses"
+          }
+        ]
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/wizards_of_the_coast/rsrd/epic/rsrd_classes_epic.lst",
+    "sha256": "92c13bf1248b85d09984e0d8173d6731c30bb4804a6a742084e328a76c92cbe5",
+    "line": 48,
+    "record_key": "Epic Infiltrator"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

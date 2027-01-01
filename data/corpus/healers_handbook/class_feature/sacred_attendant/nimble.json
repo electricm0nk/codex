@@ -1,0 +1,60 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T06:47:31Z",
+  "data": {
+    "key": "Sacred Attendant ~ Nimble",
+    "name": "Nimble",
+    "class": "Cleric",
+    "description": "The sacred attendant gains a +%1 dodge bonus to AC and CMD when unarmored, unencumbered, and not denied her Dexterity bonus to AC (regardless of whether she has a Dexterity bonus).|NimbleBonus",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Sacred Attendant ~ Nimble"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Cleric Class Features.SacredAttendantClassFeatures.SpecialQuality.Extraordinary"
+      },
+      {
+        "key": "DEFINE",
+        "value": "NimbleBonus|0"
+      },
+      {
+        "key": "DESC",
+        "value": "The sacred attendant gains a +%1 dodge bonus to AC and CMD when unarmored, unencumbered, and not denied her Dexterity bonus to AC (regardless of whether she has a Dexterity bonus).|NimbleBonus"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.4"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|NimbleBonus|1+min((classlevel(\"Cleric\")-2)/4,5)"
+      },
+      {
+        "key": "BONUS",
+        "value": "COMBAT|AC|NimbleBonus|TYPE=Dodge"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/healers_handbook/hhb_abilities_class.lst",
+    "sha256": "c2cd39ed2ebcd5e9cf9e78e8c5e9f8cd8d4d1f395ccc992cb6d5bccee2c20801",
+    "line": 201,
+    "record_key": "Sacred Attendant ~ Nimble"
+  },
+  "wiring_class": "derived",
+  "wiring_class_signals": [
+    "derived:bonus"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

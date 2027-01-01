@@ -1,0 +1,48 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T18:02:03Z",
+  "data": {
+    "key": "Vivilor ~ Improved Ability Scores",
+    "name": "Improved Ability Scores",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Vivilor ~ Improved Ability Scores"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "VivA"
+      },
+      {
+        "key": "VISIBLE",
+        "value": "DISPLAY"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|STR,CON|2"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "modern/wizards_of_the_coast/msrd/arcana/basics/arcanabasics_abilities_monsters.lst",
+    "sha256": "8cf128ee5d6fd0ba144f69b7bb4cee8544e218ee12f109ebff4538c20805da62",
+    "line": 42,
+    "record_key": "Vivilor ~ Improved Ability Scores"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

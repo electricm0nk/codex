@@ -1,0 +1,49 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-15T11:51:14Z",
+  "data": {
+    "key": "Mammoth Spirit ~ Powerful Smash",
+    "name": "Powerful Smash",
+    "class": "Shaman",
+    "description": "As a standard action, the shaman can attack with unarmed strikes as if she had the Improved Unarmed Strike feat. If the shaman hits a creature in this way, that creature must succeed at a Fortitude save (DC %1) or be dazed for 1 round. The shaman can use this ability %2 times per day.|10+ShamanLVL/2+CHA|3+CHA",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Mammoth Spirit ~ Powerful Smash"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Shaman Class Feature.SpecialAttack.Extraordinary"
+      },
+      {
+        "key": "DESC",
+        "value": "As a standard action, the shaman can attack with unarmed strikes as if she had the Improved Unarmed Strike feat. If the shaman hits a creature in this way, that creature must succeed at a Fortitude save (DC %1) or be dazed for 1 round. The shaman can use this ability %2 times per day.|10+ShamanLVL/2+CHA|3+CHA"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.17"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/advanced_class_origins/aco_abilities_class.lst",
+    "sha256": "774655ff930b470196459b838950bf0e7ec0a32ba615056e9608d2a13abd3f5a",
+    "line": 294,
+    "record_key": "Mammoth Spirit ~ Powerful Smash"
+  },
+  "wiring_class": "derived",
+  "wiring_class_signals": [
+    "derived:prose_formula_segment",
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

@@ -1,0 +1,174 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:59:53Z",
+  "data": {
+    "key": "Astronomer",
+    "name": "Astronomer",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "XTRASKILLPTSPERLVL",
+        "value": "1"
+      },
+      {
+        "key": "STARTFEATS",
+        "value": "2"
+      },
+      {
+        "key": "SIZE",
+        "value": "M"
+      },
+      {
+        "key": "MOVE",
+        "value": "Walk,30"
+      },
+      {
+        "key": "FACE",
+        "value": "5"
+      },
+      {
+        "key": "REACH",
+        "value": "5"
+      },
+      {
+        "key": "VISION",
+        "value": "Darkvision (120')"
+      },
+      {
+        "key": "BONUS",
+        "value": "SKILL|Spot|4|TYPE=Racial"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|INT|4"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|STR,CHA|-2"
+      },
+      {
+        "key": "SAB",
+        "value": "Sharp Eyes"
+      },
+      {
+        "key": "RACETYPE",
+        "value": "Humanoid"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.4"
+      }
+    ],
+    "mods": [
+      {
+        "path": "modern/rpg_objects/blood_and_space/prometheus_rising/bns_pr_race.lst",
+        "line": 24,
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "ABILITYPOOL|Preferred Occupation Bonus|1|PREABILITY:1,CATEGORY=Starting Occupation,Academic,Doctor,Technician"
+          },
+          {
+            "key": "BONUS",
+            "value": "ABILITYPOOL|Academic Occupation Skills|1|PREABILITY:1,CATEGORY=Starting Occupation,Academic"
+          },
+          {
+            "key": "BONUS",
+            "value": "ABILITYPOOL|Doctor Occupation Skills|1|PREABILITY:1,CATEGORY=Starting Occupation,Doctor"
+          },
+          {
+            "key": "BONUS",
+            "value": "ABILITYPOOL|Technician Occupation Skills|1|PREABILITY:1,CATEGORY=Starting Occupation,Technician"
+          }
+        ]
+      }
+    ],
+    "effective_tokens": [
+      {
+        "key": "XTRASKILLPTSPERLVL",
+        "value": "1"
+      },
+      {
+        "key": "STARTFEATS",
+        "value": "2"
+      },
+      {
+        "key": "SIZE",
+        "value": "M"
+      },
+      {
+        "key": "MOVE",
+        "value": "Walk,30"
+      },
+      {
+        "key": "FACE",
+        "value": "5"
+      },
+      {
+        "key": "REACH",
+        "value": "5"
+      },
+      {
+        "key": "VISION",
+        "value": "Darkvision (120')"
+      },
+      {
+        "key": "BONUS",
+        "value": "SKILL|Spot|4|TYPE=Racial"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|INT|4"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|STR,CHA|-2"
+      },
+      {
+        "key": "SAB",
+        "value": "Sharp Eyes"
+      },
+      {
+        "key": "RACETYPE",
+        "value": "Humanoid"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.4"
+      },
+      {
+        "key": "BONUS",
+        "value": "ABILITYPOOL|Preferred Occupation Bonus|1|PREABILITY:1,CATEGORY=Starting Occupation,Academic,Doctor,Technician"
+      },
+      {
+        "key": "BONUS",
+        "value": "ABILITYPOOL|Academic Occupation Skills|1|PREABILITY:1,CATEGORY=Starting Occupation,Academic"
+      },
+      {
+        "key": "BONUS",
+        "value": "ABILITYPOOL|Doctor Occupation Skills|1|PREABILITY:1,CATEGORY=Starting Occupation,Doctor"
+      },
+      {
+        "key": "BONUS",
+        "value": "ABILITYPOOL|Technician Occupation Skills|1|PREABILITY:1,CATEGORY=Starting Occupation,Technician"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "modern/rpg_objects/blood_and_space/prometheus_rising/bns_pr_race.lst",
+    "sha256": "72391e59da7235b7dcc0681f42ebb8da6426c77b52ee86e7285e1487a305af5f",
+    "line": 7,
+    "record_key": "Astronomer"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

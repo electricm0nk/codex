@@ -1,0 +1,30 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T03:04:07Z",
+  "data": {
+    "key": "Extra Blood Hex",
+    "category": "General",
+    "name": "Extra Blood Hex",
+    "description": "Your ties to blood hexes are much stronger than those of most other practitioners. You can use blood hexes two additional times per day. [Special] You can take this feat more than once. Each time you do, you can use blood hexes two additional times per day. A character with this feat who takes levels in shaman or witch can immediately replace this feat with any blood feat for which she meets the prerequisites.",
+    "prerequisites": [
+      "PREVARGTEQ:count(\"ABILITIES\",\"CATEGORY=FEAT\",\"TYPE=Blood Hex\"),2",
+      "PREVARGTEQ:PreStatScore_INT,15",
+      "PRESKILL:2,Spellcraft=5,Use Magic Device=5"
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/magic_tactics_toolbox/magtt_feats.lst",
+    "sha256": "f67788b5f4340cc66bd71a7f097386a4fd9dc96caf80741690918a5d05c6db7a",
+    "line": 30,
+    "record_key": "Extra Blood Hex"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

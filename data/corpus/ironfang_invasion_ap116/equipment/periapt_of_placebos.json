@@ -1,0 +1,51 @@
+{
+  "codex_generated_name": false,
+  "completeness": "full",
+  "data": {
+    "category": "General",
+    "cost_gp": 3600.0,
+    "description": "What at first appears to be a fine gem dangling from a long, silver chain is in fact a cut and polished bezoar. This necklace-often mistaken for a periapt of health or a periapt of proof against poison-inspires its wearer with the utter conviction that he has been rendered immune to both disease and poison. While the necklace imparts no genuine protections, the strength of belief it imparts nonetheless grants its wearer a +2 morale bonus to all Fortitude saving throws against diseases and poisons. Unless the person identifying a periapt of placebos succeeds at her Spellcraft check by 5 or more, she mistakenly believes it to be a more powerful protective necklace rather than discerning its true nature.",
+    "key": "Periapt of Placebos",
+    "name": "Periapt of Placebos",
+    "raw_bonus_chains": [],
+    "raw_tokens": [
+      {
+        "key": "TYPE",
+        "value": "Wondrous.Magic"
+      },
+      {
+        "key": "COST",
+        "value": "3600"
+      },
+      {
+        "key": "WT",
+        "value": "1"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.44"
+      },
+      {
+        "key": "SPROP",
+        "value": "What at first appears to be a fine gem dangling from a long, silver chain is in fact a cut and polished bezoar. This necklace-often mistaken for a periapt of health or a periapt of proof against poison-inspires its wearer with the utter conviction that he has been rendered immune to both disease and poison. While the necklace imparts no genuine protections, the strength of belief it imparts nonetheless grants its wearer a +2 morale bonus to all Fortitude saving throws against diseases and poisons. Unless the person identifying a periapt of placebos succeeds at her Spellcraft check by 5 or more, she mistakenly believes it to be a more powerful protective necklace rather than discerning its true nature."
+      }
+    ],
+    "weight_lbs": 1.0
+  },
+  "ingested_at": "2026-12-24T03:03:29Z",
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "population": "in_scope",
+  "source": {
+    "kind": "lst_token",
+    "line": 14,
+    "path": "pathfinder/paizo/adventure_path/ironfang_invasion/ap116/ap116_equip.lst",
+    "record_key": "Periapt of Placebos",
+    "sha256": "f2ea2837b181e8ae76885eaf16dda13ee6879d2f2e7aabc3076c27182547bd2f"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:literal_magnitudes_only"
+  ]
+}

@@ -1,0 +1,48 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:22:14Z",
+  "data": {
+    "key": "Melding",
+    "name": "Melding",
+    "description": "(6 CP). A master of Melding adopts customs and accents instantly. He or she may thus fit into any social, ethnic, or religious group as if he or she had been a member for years, whether this involves an actual disguise or simply not offending the locals and picking up their etiquette. While most casual contact will not reveal the deception, the character also adds his or her Intelligence Modifier to any relevant rolls made to deceive others about the disguise. Melding grants no special language capability.",
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "General.EclipseAbilityOutput.Abilities.Corruptable"
+      },
+      {
+        "key": "DESC",
+        "value": "(6 CP). A master of Melding adopts customs and accents instantly. He or she may thus fit into any social, ethnic, or religious group as if he or she had been a member for years, whether this involves an actual disguise or simply not offending the locals and picking up their etiquette. While most casual contact will not reveal the deception, the character also adds his or her Intelligence Modifier to any relevant rolls made to deceive others about the disguise. Melding grants no special language capability."
+      },
+      {
+        "key": "COST",
+        "value": "6"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.37"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/distant_horizons_games/eclipse_d20_classless/eclipse_abilities.lst",
+    "sha256": "21e88645f8d6f1ba5d17efb01ba03ddfb8704cd56abbc8052133373690a6652c",
+    "line": 573,
+    "record_key": "Melding"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

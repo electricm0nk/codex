@@ -1,0 +1,120 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:57:25Z",
+  "data": {
+    "key": "Xorn (Average)",
+    "name": "Xorn (Average)",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "OUTPUTNAME",
+        "value": "[NAME] Xorn"
+      },
+      {
+        "key": "SIZE",
+        "value": "M"
+      },
+      {
+        "key": "MOVE",
+        "value": "Walk,20,Burrow,20"
+      },
+      {
+        "key": "FACE",
+        "value": "5,5"
+      },
+      {
+        "key": "REACH",
+        "value": "5"
+      },
+      {
+        "key": "VISION",
+        "value": "Darkvision (60')|Tremorsense (60')"
+      },
+      {
+        "key": "BONUS",
+        "value": "COMBAT|AC|2|TYPE=NaturalArmor"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|STR|6"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|CON|4"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|ElectricityResistanceBonus|10"
+      },
+      {
+        "key": "MONCSKILL",
+        "value": "Hide|Intuit Direction|Listen|Move Silently|Search|Spot"
+      },
+      {
+        "key": "AUTO",
+        "value": "LANG|Terran|Common"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|All-Around Vision|Half Damage from Slashing|Immunity To Cold|Immunity To Fire|Resistance To Electricity"
+      },
+      {
+        "key": "LEGS",
+        "value": "3"
+      },
+      {
+        "key": "HANDS",
+        "value": "4"
+      },
+      {
+        "key": "NATURALATTACKS",
+        "value": "Bite,Weapon.Natural.Melee.Bludgeoning.Piercing.Slashing,*1,4d6|Claw,Weapon.Natural.Melee.Piercing.Slashing,*3,1d4"
+      },
+      {
+        "key": "SKILLMULT",
+        "value": "1"
+      },
+      {
+        "key": "MONSTERCLASS",
+        "value": "Elemental (Earth):7"
+      },
+      {
+        "key": "RACETYPE",
+        "value": "Elemental(Earth)"
+      },
+      {
+        "key": "TEMPLATE",
+        "value": "Elemental"
+      },
+      {
+        "key": "HITDICEADVANCEMENT",
+        "value": "14"
+      },
+      {
+        "key": "CR",
+        "value": "6"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "srdmonstersxyz"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/wizards_of_the_coast/srd/monsters/srd_races_xyz.lst",
+    "sha256": "6e2f296271d1232c9ae5928b60bf2219331136e7d9ef35de3256e19bc6f27fa5",
+    "line": 8,
+    "record_key": "Xorn (Average)"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

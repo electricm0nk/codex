@@ -83,13 +83,6 @@
     ],
     "rules": []
   },
-  "mechanic_ai_level_divestment": {
-    "member_pool": "internal",
-    "any_tags": [
-      "Mechanic AI Level Divestment"
-    ],
-    "rules": []
-  },
   "operative_exploit": {
     "member_pool": "class_feature",
     "any_tags": [
@@ -104,13 +97,6 @@
     "rules": [
       "core\u003afeat\u003askill_focus"
     ]
-  },
-  "solarian_weapon_damage_type": {
-    "member_pool": "internal",
-    "any_tags": [
-      "Solarian Weapon Damage Type"
-    ],
-    "rules": []
   },
   "weapon_focus": {
     "member_pool": "feat",

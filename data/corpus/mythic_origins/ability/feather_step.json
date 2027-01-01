@@ -1,0 +1,60 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-23T09:46:46Z",
+  "data": {
+    "key": "Mythic Path Ability ~ Feather Step",
+    "name": "Feather Step",
+    "description": "Your steps are deft and always sure. You gain a +%1 bonus on Acrobatics checks. You can move at full speed across any narrow or uneven surface, and can run across fragile surfaces that can't hold your weight (including liquids) without peril as long as you end your turn on a solid surface. You leave no tracks (as Pass Without Trace), and ignore adverse effects from nonmagical difficult terrain and ground hazards, including caltrops. As an immediate action, you can expend one use of mythic power to balance on razor edges and pinpoints, allowing you to ignore damage from spiked pit traps and similar hazards for %1 rounds.|MythicLevel",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Mythic Path Ability ~ Feather Step"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Mythic Path Ability.SpecialQuality.Supernatural"
+      },
+      {
+        "key": "PREABILITY",
+        "value": "1,CATEGORY=Special Ability,Mythic Path ~ Trickster"
+      },
+      {
+        "key": "PREVARGTEQ",
+        "value": "MythicTierLevel,3"
+      },
+      {
+        "key": "DESC",
+        "value": "Your steps are deft and always sure. You gain a +%1 bonus on Acrobatics checks. You can move at full speed across any narrow or uneven surface, and can run across fragile surfaces that can't hold your weight (including liquids) without peril as long as you end your turn on a solid surface. You leave no tracks (as Pass Without Trace), and ignore adverse effects from nonmagical difficult terrain and ground hazards, including caltrops. As an immediate action, you can expend one use of mythic power to balance on razor edges and pinpoints, allowing you to ignore damage from spiked pit traps and similar hazards for %1 rounds.|MythicLevel"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.31"
+      },
+      {
+        "key": "ASPECT",
+        "value": "ChildAbility|Mythic Power"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/mythic_origins/mo_abilities.lst",
+    "sha256": "60695fc871f5050f8804a61d3ffd1bb6259bc0706546199b8c0b8e51b06354eb",
+    "line": 95,
+    "record_key": "Mythic Path Ability ~ Feather Step"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

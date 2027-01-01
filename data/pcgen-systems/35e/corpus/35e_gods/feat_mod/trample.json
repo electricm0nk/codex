@@ -1,0 +1,32 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "data": {
+    "key": "Trample",
+    "name": "Trample",
+    "description": null,
+    "mod_of": {
+      "kind": "feat",
+      "key": "Trample",
+      "category": "FEAT"
+    },
+    "raw_tokens": [
+      {
+        "key": "TYPE",
+        "value": "SpiderWarrior"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/alderac_entertainment_group/gods/gods_35e/aeg_gods_feats_35e.lst",
+    "sha256": "97399e3cd43c6f523c4a4b8ca6466262c0d6be17da83dbdbfe7ea3eb8454523e",
+    "line": 21,
+    "record_key": "CATEGORY=FEAT|Trample.MOD"
+  },
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

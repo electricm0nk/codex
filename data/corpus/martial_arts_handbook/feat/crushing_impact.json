@@ -1,0 +1,30 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-15T10:00:48Z",
+  "data": {
+    "key": "Crushing Impact",
+    "category": "Combat",
+    "name": "Crushing Impact",
+    "description": "You slam into your foes with brute strength as unyielding as a wall. Whenever you successfully bull rush an enemy and its movement is stopped by a solid object or barrier, you deal your unarmed strike damage to the foe, as long as it's within your threatened area. If you performed your bull rush as part of a charge, you gain a +2 bonus on your damage roll.",
+    "prerequisites": [
+      "PREABILITY:3,CATEGORY=FEAT,Improved Bull Rush,Improved Unarmed Strike,Power Attack",
+      "PRETEXT:Str 13",
+      "PREVARGTEQ:PreStatScore_STR,13"
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/martial_arts_handbook/mah_feats.lst",
+    "sha256": "327d88e8a1264556afc8f72d08d8a4ee8b243c1897b46752abc9d77ca765f51d",
+    "line": 58,
+    "record_key": "Crushing Impact"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

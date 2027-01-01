@@ -1,0 +1,180 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T18:11:23Z",
+  "data": {
+    "key": "Officer",
+    "name": "Officer",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "HD",
+        "value": "8"
+      },
+      {
+        "key": "TYPE",
+        "value": "Base.PC"
+      },
+      {
+        "key": "MAXLEVEL",
+        "value": "10"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.111"
+      },
+      {
+        "key": "DEFINE",
+        "value": "OfficerLVL|0"
+      },
+      {
+        "key": "BONUS",
+        "value": "COMBAT|BASEAB|classlevel()|TYPE=Base.REPLACE"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|BASE.Fortitude,BASE.Reflex|classlevel()/3"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|BASE.Will|classlevel()/2+2"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|ClassDefense|(OfficerLVL+1)/2"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|Reputation|(OfficerLVL+2)/3"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|OfficerLVL|CL"
+      },
+      {
+        "key": "FACT",
+        "value": "Abb|Offcr"
+      }
+    ],
+    "class_lines": [
+      {
+        "line": 311,
+        "head": "CLASS:Officer",
+        "raw_tokens": [
+          {
+            "key": "STARTSKILLPTS",
+            "value": "4"
+          },
+          {
+            "key": "CSKILL",
+            "value": "Demolitions|Athletics|Knowledge (Current Events)|Knowledge (History)|Knowledge (Military Science)|Notice|Navigate|TYPE=OperateVehicle|Persuasion|Profession|Read/Write Language|Speak Language|Survival"
+          }
+        ]
+      },
+      {
+        "line": 313,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Wealth|AUTOMATIC|Starting Wealth"
+          },
+          {
+            "key": "TEMPLATE",
+            "value": "Occupation|Starting Class"
+          }
+        ]
+      },
+      {
+        "line": 315,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|All Automatic Proficiencies"
+          },
+          {
+            "key": "ABILITY",
+            "value": "FEAT|AUTOMATIC|Archaic Weapons Proficiency|Personal Firearms Proficiency|Simple Weapons Proficiency"
+          }
+        ]
+      },
+      {
+        "line": 317,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "ABILITYPOOL|Officer Talent|1+(OfficerLVL>4)+(OfficerLVL>6)+(OfficerLVL>8)"
+          }
+        ]
+      },
+      {
+        "line": 318,
+        "head": "2",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "ABILITYPOOL|Officer Feat|1+(OfficerLVL>3)+(OfficerLVL>5)+(OfficerLVL>7)"
+          }
+        ]
+      },
+      {
+        "line": 320,
+        "head": "3",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Rallying Call"
+          }
+        ]
+      },
+      {
+        "line": 321,
+        "head": "6",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Way of Command"
+          }
+        ]
+      },
+      {
+        "line": 322,
+        "head": "8",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Branch Elite"
+          }
+        ]
+      },
+      {
+        "line": 323,
+        "head": "10",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Legendary Speech"
+          }
+        ]
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "gaslight/battlefield_press/gaslight/gaslight_players_guide_2nd/gaslight_class.lst",
+    "sha256": "afe3e60fb3bb0c399f75675108bdd75103f3a81a8acd2430baf62798999fb777",
+    "line": 309,
+    "record_key": "Officer"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

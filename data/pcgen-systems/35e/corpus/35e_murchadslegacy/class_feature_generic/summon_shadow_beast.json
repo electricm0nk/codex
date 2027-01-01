@@ -1,0 +1,48 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:27:19Z",
+  "data": {
+    "key": "Summon Shadow Beast",
+    "name": "Summon Shadow Beast",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "SpecialQuality.Special"
+      },
+      {
+        "key": "DEFINE",
+        "value": "ShadowBeast|0"
+      },
+      {
+        "key": "FOLLOWERS",
+        "value": "Shadow Beast|1"
+      },
+      {
+        "key": "COMPANIONLIST",
+        "value": "Shadow Beast|Baboon,Badger,Bat,Cat,Dog,Dog (Riding),Donkey,Eagle,Hawk,Hyena,Lizard,Monkey,Octopus,Owl,Pony,Pony (War),Porpoise,Rat,Raven,Snake (Viper/Medium),Snake (Viper/Small),Snake (Viper/Tiny),Toad,Weasel,Wolf,Wolverine"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/parents_basement_games/murchads_legacy/murchadslegacy_abilities_class.lst",
+    "sha256": "5b8ad6bb6af32f8910a63003266f1344c12dd8e3833bde08dc2144209afa1918",
+    "line": 159,
+    "record_key": "Summon Shadow Beast"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

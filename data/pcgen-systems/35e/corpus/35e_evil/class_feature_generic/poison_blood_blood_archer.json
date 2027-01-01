@@ -1,0 +1,40 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-26T22:38:18Z",
+  "data": {
+    "key": "Poison Blood ~ Blood Archer",
+    "name": "Poison Blood",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Poison Blood ~ Blood Archer"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "SpecialQuality"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/alderac_entertainment_group/evil/evil_abilities_class.lst",
+    "sha256": "d60ff82044fda7641aa0d2ebcee063eef0d1ebf076374c192a2762d53090e624",
+    "line": 19,
+    "record_key": "Poison Blood ~ Blood Archer"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

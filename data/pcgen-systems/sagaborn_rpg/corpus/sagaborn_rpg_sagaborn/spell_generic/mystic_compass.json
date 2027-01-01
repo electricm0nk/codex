@@ -1,0 +1,60 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T18:13:41Z",
+  "data": {
+    "key": "Mystic Compass",
+    "name": "Mystic Compass",
+    "description": "The spellcaster discerns which way is north. They see a faint blue glow in the direction north for the duration of the spell.",
+    "raw_tokens": [
+      {
+        "key": "CLASSES",
+        "value": "Mana=0"
+      },
+      {
+        "key": "CASTTIME",
+        "value": "1 standard action"
+      },
+      {
+        "key": "RANGE",
+        "value": "Touch"
+      },
+      {
+        "key": "TARGETAREA",
+        "value": "Self"
+      },
+      {
+        "key": "DURATION",
+        "value": "10 minutes"
+      },
+      {
+        "key": "SAVEINFO",
+        "value": "None"
+      },
+      {
+        "key": "DESC",
+        "value": "The spellcaster discerns which way is north. They see a faint blue glow in the direction north for the duration of the spell."
+      },
+      {
+        "key": "FACT",
+        "value": "MANA|0"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "sagaborn_rpg/lone_wanderer_entertainment/campaign/srs_spells.lst",
+    "sha256": "930a4475adeca2e0da1245f1cb5f70b29a74ae6e76149e08134a73feff9f1a39",
+    "line": 133,
+    "record_key": "Mystic Compass"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

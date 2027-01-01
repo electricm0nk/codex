@@ -23,14 +23,15 @@ mod tests {
 
     #[test]
     fn the_list_matches_the_verified_corpus_extraction() {
-        assert_eq!(BLOODRAGER_SPELL_LIST.len(), 200, "200 real Bloodrager spell records");
+        // STC-47 E4.1: the list carries every held book's rows (class/spell census), not only CRB/APG/ACG.
+        assert_eq!(BLOODRAGER_SPELL_LIST.len(), 241, "241 real Bloodrager spell records");
         for level in 1..=4u8 {
             let count = BLOODRAGER_SPELL_LIST.iter().filter(|(_, l)| *l == level).count();
             let expected = match level {
-                1 => 55,
-                2 => 49,
-                3 => 54,
-                _ => 42,
+                1 => 62,
+                2 => 62,
+                3 => 63,
+                _ => 54,
             };
             assert_eq!(count, expected, "spell level {level} count");
         }

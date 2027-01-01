@@ -1,0 +1,52 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:47:34Z",
+  "data": {
+    "key": "Evasion",
+    "name": "Evasion",
+    "description": "Evasion (Ex)",
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "ClassAbility.SpecialQuality"
+      },
+      {
+        "key": "DEFINE",
+        "value": "PHBFeatEvasion|0"
+      },
+      {
+        "key": "DESC",
+        "value": "Evasion (Ex)|PHBFeatEvasion"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|PHBFeatEvasion|var(\"COUNT[FEATNAME=Improved Evasion]\")-1"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "srdbasiccharacterclassesii"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "deadlands/pinnacle_entertainment/deadlands/deadlands_d20/dl_abilities_classes.lst",
+    "sha256": "1d15321ad87f0f59e710731996e3b6302aa1430db3840932eed8d10378dc917f",
+    "line": 139,
+    "record_key": "Evasion"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

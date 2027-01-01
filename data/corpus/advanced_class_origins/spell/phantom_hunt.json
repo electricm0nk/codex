@@ -1,0 +1,26 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-15T11:50:59Z",
+  "data": {
+    "key": "Phantom Hunt",
+    "school": "Transmutation",
+    "level": 4,
+    "description": "You affect yourself and a single animal companion within 30 feet of you. Both you and the animal companion gain darkvision to 100 feet, tremorsense to 20 feet, and a 40-foot enhancement bonus to movement. Furthermore, you can track while moving at full speed without taking any penalty. If you already have the ability to track at full speed, you gain a +4 bonus on Survival checks while tracking instead. The duration of this spell immediately ends if you or the animal companion attack another creature or are attacked by another creature."
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/advanced_class_origins/aco_spells.lst",
+    "sha256": "86617d505019b007e8cb35b6111cc23e670da4d5e4be279c72114894c727c748",
+    "line": 14,
+    "record_key": "Phantom Hunt"
+  },
+  "wiring_class": "derived",
+  "wiring_class_signals": [
+    "derived:prose_expr"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

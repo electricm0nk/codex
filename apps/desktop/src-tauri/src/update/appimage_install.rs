@@ -163,7 +163,7 @@ mod tests {
             "channel": "alpha",
             "version": "0.16.141",
             "tag": "alpha/v0.16.141-abcdef12",
-            "tranche_id": "STC-CODEX-SD-16",
+            "tranche_id": "codex-desktop",
             "source_commit": "a".repeat(40),
             "linux_appimage": {
                 "name": "Codex_0.16.141_amd64.AppImage",

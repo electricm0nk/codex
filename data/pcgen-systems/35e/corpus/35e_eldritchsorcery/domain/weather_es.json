@@ -1,0 +1,48 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:26:34Z",
+  "data": {
+    "key": "Weather (ES)",
+    "name": "Weather",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Weather (ES)"
+      },
+      {
+        "key": "CSKILL",
+        "value": "Knowledge (Nature)|Survival"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.20"
+      },
+      {
+        "key": "DESC",
+        "value": "Knowledge (nature) and Survival are class skills for you."
+      },
+      {
+        "key": "SPELLLEVEL",
+        "value": "DOMAIN|Weather (ES)=1|Endure Elements|Weather (ES)=2|Fog Cloud|Weather (ES)=3|Sleet Storm|Weather (ES)=4|Control Temperature|Weather (ES)=5|Control Winds|Weather (ES)=6|Call Lightning Storm|Weather (ES)=7|Control Weather|Weather (ES)=8|Whirlwind|Weather (ES)=9|Storm of Vengeance"
+      }
+    ],
+    "description": "Knowledge (nature) and Survival are class skills for you."
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/necromancer_games/eldritch_sorcery/eldritchsorcery_domains.lst",
+    "sha256": "6220ed6947010b6525073cf926ab11bccd9a41472dbcd19c5442a8f9b81c46e6",
+    "line": 34,
+    "record_key": "Weather (ES)"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:simple_filename_kind_ingest"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

@@ -1,0 +1,44 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T01:06:56Z",
+  "data": {
+    "key": "Cabbagehead's Deformities",
+    "name": "Cabbagehead's Deformities",
+    "description": "Cabbagehead's head is monstrously deformed and his skin is thick and blubbery.",
+    "raw_tokens": [
+      {
+        "key": "OUTPUTNAME",
+        "value": "Ogrekin Deformities"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "SpecialQuality.Extraordinary"
+      },
+      {
+        "key": "DESC",
+        "value": "Cabbagehead's head is monstrously deformed and his skin is thick and blubbery."
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/adventure_path/curse_of_the_crimson_throne/ap7/ap7_abilities.lst",
+    "sha256": "0c7cb923eea7cacd503f68482708554fd79369ccd89c6049e7cf29c0e9619007",
+    "line": 11,
+    "record_key": "Cabbagehead's Deformities"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

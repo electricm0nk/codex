@@ -1,0 +1,32 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "data": {
+    "key": "Blind-Fight",
+    "name": "Blind-Fight",
+    "description": null,
+    "mod_of": {
+      "kind": "feat",
+      "key": "Blind-Fight",
+      "category": "FEAT"
+    },
+    "raw_tokens": [
+      {
+        "key": "TYPE",
+        "value": "ArchaicWeaponmaster.Swashbuckler.Thrasher.PsionicAgent"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "modern/wizards_of_the_coast/msrd/arcana/basics/arcanabasics_feats_mod.lst",
+    "sha256": "8f8cbaac5118e7a85c51d0c131bfbe94f28d744d4724dba84344972904d848b3",
+    "line": 17,
+    "record_key": "CATEGORY=FEAT|Blind-Fight.MOD"
+  },
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

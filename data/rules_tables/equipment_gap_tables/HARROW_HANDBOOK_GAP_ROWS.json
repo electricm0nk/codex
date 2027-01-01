@@ -1,0 +1,133 @@
+{
+  "format": "codex.rules_tables/1",
+  "table": "equipment_gap_tables/HARROW_HANDBOOK_GAP_ROWS",
+  "licence": {
+    "license": "OGL",
+    "book": "equipment_gap_tables",
+    "screen": "pi_screening::classify_field",
+    "pi_hits": [],
+    "redacted": []
+  },
+  "rows": [
+    {
+      "book": "HH",
+      "key": "Harrow Carrying Case",
+      "name": "Harrow Carrying Case",
+      "category": "General",
+      "cost_gp": 10.0,
+      "weight_lbs": 2.0,
+      "description": "Protects cards against rips, tears, water damage, bending, and flames.",
+      "name_pi_citation": null
+    },
+    {
+      "book": "HH",
+      "key": "Harrow Mat",
+      "name": "Harrow Mat",
+      "category": "General",
+      "cost_gp": 80.0,
+      "weight_lbs": 1.0,
+      "description": "Gain a +4 circumstance bonus on Bluff or Diplomacy checks (harrower's choice) to convince the subjects of your harrowing that your words are true.",
+      "name_pi_citation": null
+    },
+    {
+      "book": "HH",
+      "key": "Backbiter's Focus",
+      "name": "Backbiter's Focus",
+      "category": "General",
+      "cost_gp": 78000.0,
+      "weight_lbs": 1.0,
+      "description": "Can curse a weapon to deal half damage for 7 rounds, magic weapons get a saving throw",
+      "name_pi_citation": null
+    },
+    {
+      "book": "HH",
+      "key": "Bastion Boots",
+      "name": "Bastion Boots",
+      "category": "General",
+      "cost_gp": 10500.0,
+      "weight_lbs": 4.0,
+      "description": "Can be used as an immovable rod, even when worn; grants wearer a +4 bonus to CMD against combat maneuvers to move them.",
+      "name_pi_citation": null
+    },
+    {
+      "book": "HH",
+      "key": "Fate-Reader's Lenses",
+      "name": "Fate-Reader's Lenses",
+      "category": "General",
+      "cost_gp": 11250.0,
+      "weight_lbs": null,
+      "description": "Two linked harrow decks allow user to look into a card and see through corresponding card from other deck",
+      "name_pi_citation": null
+    },
+    {
+      "book": "HH",
+      "key": "Medium's Harrow Mat",
+      "name": "Medium's Harrow Mat",
+      "category": "General",
+      "cost_gp": 2500.0,
+      "weight_lbs": 1.0,
+      "description": "If used as an additional focus while casting harrowing or greater harrowing, treat caster level as 1 higher; when used to perform a harrowing over a grave, for each card drawn related to the past, the harrower can draw twice and choose which card to place.",
+      "name_pi_citation": null
+    },
+    {
+      "book": "HH",
+      "key": "Mute Marionette",
+      "name": "Mute Marionette",
+      "category": "General",
+      "cost_gp": 16500.0,
+      "weight_lbs": 2.0,
+      "description": "Each marionette is attuned to a single creature type or subtype from the ranger's list of favored enemies; can be used to cause confusion or hamper spells and spell-like abilities of attuned creatures.",
+      "name_pi_citation": null
+    },
+    {
+      "book": "HH",
+      "key": "Traveler's Grandiose Carrying Case",
+      "name": "Traveler's Grandiose Carrying Case",
+      "category": "General",
+      "cost_gp": 1200.0,
+      "weight_lbs": 2.0,
+      "description": "Harrow deck stored in case gains a +2 bonus on saves against effects that specifically target the deck.",
+      "name_pi_citation": null
+    },
+    {
+      "book": "HH",
+      "key": "Deck of Slivering Fate",
+      "name": "Deck of Slivering Fate",
+      "category": "ArmsArmor",
+      "cost_gp": 13000.5,
+      "weight_lbs": null,
+      "description": "When this 54 card harrow deck's wielder uses the Deadly Dealer feat, the cards deal slashing damage instead of piercing,and the bonus damage from the Arcane Strike feat is doubled.",
+      "name_pi_citation": null
+    },
+    {
+      "book": "HH",
+      "key": "Rabbit's Blade",
+      "name": "Rabbit's Blade",
+      "category": "ArmsArmor",
+      "cost_gp": 22307.0,
+      "weight_lbs": null,
+      "description": "When wielder is threatening two or more strong foes and has no nearby allies, can gain use of Cleave or Great Cleave feats.",
+      "name_pi_citation": null
+    },
+    {
+      "book": "HH",
+      "key": "Snakebite Dagger",
+      "name": "Snakebite Dagger",
+      "category": "ArmsArmor",
+      "cost_gp": 9760.0,
+      "weight_lbs": null,
+      "description": "DC of any injury poison coating this blade increases by 2; 1/day wielder can cause the dagger to seep neurotoxin (DC 16 Will save or be affected by modify memory)",
+      "name_pi_citation": null
+    },
+    {
+      "book": "HH",
+      "key": "Man Mountain Armor",
+      "name": "Man Mountain Armor",
+      "category": "ArmsArmor",
+      "cost_gp": 44350.0,
+      "weight_lbs": null,
+      "description": "3 times/day, can turn area around wearer into difficult terrain when struck in melee combat, may knock adjacent opponents prone.",
+      "name_pi_citation": null
+    }
+  ]
+}

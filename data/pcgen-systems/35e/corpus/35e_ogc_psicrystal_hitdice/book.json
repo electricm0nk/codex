@@ -1,0 +1,102 @@
+{
+  "campaign": "PCGen Open Gaming Content - Psicrystal Hit Dice",
+  "files": {
+    "listed_but_absent": [],
+    "listed_from_other_books": [],
+    "not_enumerated": [
+      "pcgen_ogc_abilitycategories.lst",
+      "pcgen_ogc_companionmods_psicrystals.lst"
+    ],
+    "not_ingested": {
+      "35e/pcgen/psicrystal_hitdice/pcgen_ogc_abilitycategories.lst": {
+        "rows": 1,
+        "tag": "ABILITYCATEGORY"
+      },
+      "35e/pcgen/psicrystal_hitdice/pcgen_ogc_companionmods_psicrystals.lst": {
+        "rows": 19,
+        "tag": "COMPANIONMOD"
+      }
+    },
+    "options_on_files_of_other_books": [],
+    "own": [
+      "35e/pcgen/psicrystal_hitdice/pcgen_ogc_abilities.lst",
+      "35e/pcgen/psicrystal_hitdice/pcgen_ogc_abilitycategories.lst",
+      "35e/pcgen/psicrystal_hitdice/pcgen_ogc_classes_psicrystals.lst",
+      "35e/pcgen/psicrystal_hitdice/pcgen_ogc_companionmods_psicrystals.lst",
+      "35e/pcgen/psicrystal_hitdice/pcgen_ogc_races_psicrystals.lst",
+      "35e/pcgen/psicrystal_hitdice/pcgen_ogc_feats_hidden_psicrystal.lst",
+      "35e/pcgen/psicrystal_hitdice/pcgen_ogc_templates_psicrystals.lst"
+    ],
+    "read_as_windows_1252": []
+  },
+  "game_mode": "35e",
+  "generated_by": "scripts/book_lane.py",
+  "id": "35e_ogc_psicrystal_hitdice",
+  "kinds": {
+    "ability": {
+      "excluded": {},
+      "held": 3,
+      "pcgen": 3
+    },
+    "class": {
+      "excluded": {},
+      "held": 1,
+      "pcgen": 1
+    },
+    "template": {
+      "excluded": {},
+      "held": 4,
+      "pcgen": 4
+    }
+  },
+  "license": {
+    "copyright_lines": 3,
+    "islicensed": null,
+    "isogl": true,
+    "license_lines": 0,
+    "license_lines_claiming_names": [],
+    "pi_names": 0,
+    "pi_review": "not needed",
+    "records_processed": 23,
+    "records_redacted": 0,
+    "third_party_copyright_lines": []
+  },
+  "needs": [],
+  "oracle_sha": "7f818006e371188e5717fd18d74d18a420747fc6",
+  "pcgen_path": "35e/pcgen/psicrystal_hitdice/pcgen_ogc_psicrystal_hitdice.pcc",
+  "rows": {
+    "mod_rows_as_records": 15,
+    "mod_rows_merged": 0,
+    "mod_rows_not_merged": [],
+    "not_units": {
+      "class level or SUBCLASS line (in its class record: data.class_lines)": [
+        "pcgen_ogc_classes_psicrystals.lst:10"
+      ],
+      "further CLASS: line of the class above (in its class record: data.class_lines)": [
+        "pcgen_ogc_classes_psicrystals.lst:7",
+        "pcgen_ogc_classes_psicrystals.lst:9"
+      ]
+    },
+    "pcc_rule_lines": [],
+    "source_rows": 26
+  },
+  "schema_version": 1,
+  "system": "35e",
+  "todo": [
+    {
+      "command": "grep -c -v -E '^(#|[[:space:]]*$|SOURCE[A-Z]*:)' \"$PCGEN_CORPUS_ROOT/35e/pcgen/psicrystal_hitdice/pcgen_ogc_abilitycategories.lst\"",
+      "what": "1 row(s) of 1 ABILITYCATEGORY file(s) not ingested: no record shape for the kind (book.json files.not_ingested)",
+      "where": "35e/pcgen/psicrystal_hitdice/pcgen_ogc_abilitycategories.lst"
+    },
+    {
+      "command": "grep -c -v -E '^(#|[[:space:]]*$|SOURCE[A-Z]*:)' \"$PCGEN_CORPUS_ROOT/35e/pcgen/psicrystal_hitdice/pcgen_ogc_companionmods_psicrystals.lst\"",
+      "what": "19 row(s) of 1 COMPANIONMOD file(s) not ingested: no record shape for the kind (book.json files.not_ingested)",
+      "where": "35e/pcgen/psicrystal_hitdice/pcgen_ogc_companionmods_psicrystals.lst"
+    },
+    {
+      "command": "find data/pcgen-systems/35e/corpus/35e_ogc_psicrystal_hitdice -path '*_mod/*.json' | wc -l",
+      "what": "15 .MOD row(s) of another book's records held as <kind>_mod/ records of this book, not merged into the record they change (book.json rows.mod_rows_as_records)",
+      "where": "pcgen_ogc_races_psicrystals.lst"
+    }
+  ]
+}

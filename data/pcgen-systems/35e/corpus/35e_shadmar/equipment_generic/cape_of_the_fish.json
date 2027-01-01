@@ -1,0 +1,48 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-26T20:01:48Z",
+  "data": {
+    "key": "Cape of the Fish",
+    "name": "Cape of the Fish",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "TYPE",
+        "value": "Magic.Wondrous.Cape.Cloak.Cursed"
+      },
+      {
+        "key": "COST",
+        "value": "65000"
+      },
+      {
+        "key": "WT",
+        "value": "2"
+      },
+      {
+        "key": "MOVE",
+        "value": "Swim,30"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.6"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/nitehawk_interactive/shadmar/shadmar_equip.lst",
+    "sha256": "3919fb933135528a13e8e100e4ee5fba3a280ab9f639edee8119b735f5508e16",
+    "line": 20,
+    "record_key": "Cape of the Fish"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

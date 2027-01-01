@@ -1,0 +1,59 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:41:07Z",
+  "data": {
+    "key": "Codex-Named Unit (feat_35e_book_2_outcastia_players_guide_ocs_book_2_feats_lst_12)",
+    "name": "Codex-Named Unit (feat_35e_book_2_outcastia_players_guide_ocs_book_2_feats_lst_12)",
+    "description": "Your complete control of physical movement makes you extremely nimble and quick.",
+    "raw_tokens": [
+      {
+        "key": "NAMEISPI",
+        "value": "YES"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "FEAT"
+      },
+      {
+        "key": "TYPE",
+        "value": "General"
+      },
+      {
+        "key": "PREABILITY",
+        "value": "1,CATEGORY=FEAT,[redacted PI]"
+      },
+      {
+        "key": "PRETEXT",
+        "value": "train with a master."
+      },
+      {
+        "key": "DESC",
+        "value": "Your complete control of physical movement makes you extremely nimble and quick."
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.157"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/nitehawk_interactive/outcastia_campaign_setting/players_guidebook/ocs_book_2_feats.lst",
+    "sha256": "77d8f758d09848c497dbd50f909f28e651aed1e3dc3d4988d44cbab643a65cff",
+    "line": 12,
+    "record_key": "Codex-Named Unit (feat_35e_book_2_outcastia_players_guide_ocs_book_2_feats_lst_12)"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "PI-REDACTED",
+  "pi_field": "name,raw_tokens",
+  "pi_marker": "redacted",
+  "codex_generated_name": true,
+  "rename": {
+    "reason": "name_pi_blocked",
+    "coordinate": "35e_book_2_outcastia_players_guide:ocs_book_2_feats.lst:12"
+  }
+}

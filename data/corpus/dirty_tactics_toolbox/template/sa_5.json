@@ -1,0 +1,39 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-23T09:38:58Z",
+  "data": {
+    "key": "SA_5",
+    "name": "SA_5",
+    "raw_tokens": [
+      {
+        "key": "PREVAREQ",
+        "value": "SneakAttack,5"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|SneakAttackStatic|5"
+      },
+      {
+        "key": "TYPE",
+        "value": "SneakAttackCheck"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/dirty_tactics_toolbox/dtt_templates.lst",
+    "sha256": "919912904e8e1cc8d2a5560bec6a3255ebc8068d0ff5baf7f0f036584c809c60",
+    "line": 18,
+    "record_key": "SA_5"
+  },
+  "wiring_class": "computed",
+  "wiring_class_signals": [
+    "computed:pre_guard"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

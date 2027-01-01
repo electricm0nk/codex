@@ -1,0 +1,56 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T18:01:32Z",
+  "data": {
+    "key": "Credit Rating Adjustment",
+    "name": "Credit Rating Adjustment",
+    "raw_tokens": [
+      {
+        "key": "VISIBLE",
+        "value": "NO"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.10"
+      },
+      {
+        "key": "PRETEMPLATE",
+        "value": "1,Credit Rating (Optional Rule)"
+      },
+      {
+        "key": "REMOVABLE",
+        "value": "YES"
+      },
+      {
+        "key": "TEMPDESC",
+        "value": "Over the course of play, the hero's Credit Rating will decrease as the hero's Wealth becomes negative and increase as the hero receives a Wealth award greater than his Credit Rating."
+      },
+      {
+        "key": "TEMPBONUS",
+        "value": "ANYPC|VAR|CREDIT_RATING|%CHOICE"
+      },
+      {
+        "key": "TEMPVALUE",
+        "value": "MIN=-10|MAX=10|TITLE=Adjust Credit Rating Score by this much"
+      }
+    ],
+    "description": null
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "modern/the_game_mechanics/modern_players_companion/mpc_templates.lst",
+    "sha256": "4b77dfac0af3d97bb27a2e4e729ea2f87cc44b31bd22b92987fd4fb63a1faef4",
+    "line": 7,
+    "record_key": "Credit Rating Adjustment"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:simple_filename_kind_ingest"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

@@ -1,0 +1,76 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T06:47:31Z",
+  "data": {
+    "key": "Drakerider ~ Drake Mount",
+    "name": "Drake Mount",
+    "class": "Cavalier",
+    "description": "A drakerider gains a drake companion instead of a mount. She gains cavalier's charge at 9th level instead of 3rd.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Drakerider ~ Drake Mount"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "CavalierClassFeatures.SpecialQuality"
+      },
+      {
+        "key": "DEFINE",
+        "value": "DrakeCompanionLVL|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "DrakeCompanionChargeLVL|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "DrakeCompanionChargeLVL_Cavalier|0"
+      },
+      {
+        "key": "DESC",
+        "value": "A drakerider gains a drake companion instead of a mount. She gains cavalier's charge at 9th level instead of 3rd."
+      },
+      {
+        "key": "ABILITY",
+        "value": "Internal|AUTOMATIC|Companion ~ Drake Companion"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|DrakeCompanionChargeLVL|DrakeCompanionChargeLVL_Cavalier"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|DrakeCompanionChargeLVL_Cavalier|CavalierLVL"
+      },
+      {
+        "key": "COMPANIONLIST",
+        "value": "Drake Companion|RACESUBTYPE=DrakeCompanionBase"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.24"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/legacy_of_dragons/lod_abilities_class.lst",
+    "sha256": "439b1aa76c4a30fba91ce4f719ed946d3163ebe5c0de69bed94c781ed23496a9",
+    "line": 228,
+    "record_key": "Drakerider ~ Drake Mount"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:literal_magnitudes_only"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

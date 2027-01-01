@@ -7,7 +7,7 @@
     "category": "ArmsArmor",
     "name": "Codex-Named Unit (equipment_adventurers_guide_ag_equip_arms_armor_lst_19)",
     "cost_gp": 29015.0,
-    "weight_lbs": null,
+    "weight_lbs": 2.0,
     "description": null
   },
   "source": {

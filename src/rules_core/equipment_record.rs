@@ -191,6 +191,12 @@ pub struct CorpusEquipmentRecord {
     /// host item's weight -- Darkleaf Cloth's `2`. `None` for an item that
     /// states none.
     pub weight_divisor: Option<f32>,
+    /// Whether the item comes with a worn suit of medium or heavy armour other than a breastplate,
+    /// so it weighs nothing beside one (CRB Gauntlet: "Medium and heavy armors (except breastplate)
+    /// come with a gauntlet"; its weight cancelled under `PREEQUIP:1,TYPE.Medium,TYPE.Heavy`).
+    /// Omitted from the settled bundle when `false`.
+    #[serde(default, skip_serializing_if = "std::ops::Not::not")]
+    pub comes_with_a_suit: bool,
     /// Whether this item is one of PF1's natural attacks. The scope signal a
     /// `natural_attack_only` weapon enhancement (the Amulet of Mighty Fists
     /// family) is checked against before it may reach an ordinary weapon's
@@ -518,7 +524,7 @@ mod container_tests {
     }
 
     #[test]
-    fn container_tag_population_is_232_files_265_rows() {
+    fn container_tag_population_is_pinned() {
         let mut files = Vec::new();
         for book in std::fs::read_dir(repo().join("data/sheet_rules")).unwrap().flatten() {
             json_files(&book.path().join("equipment"), &mut files);
@@ -537,11 +543,17 @@ mod container_tests {
             tagged_rows += container_rows.len();
             weapon_rows += container_rows.iter().filter(|row| has(row, "Weapon")).count();
         }
-        assert_eq!((tagged_files, tagged_rows, weapon_rows), (232, 265, 123), "sheet-rule Container tag population");
+        // + adventurers_armory's equipment rules (15 files, 16 rows, 3 weapons): (243, 284, 126) -> (258, 300, 129).
+        // + technology_guide's equipment rules: (258, 300, 129) -> (260, 302, 130).
+        // + heroes_of_golarion's Air Repeater and Breech-Loader (two Container weapons): (260, 302, 130) -> (262, 304, 132).
+        // + STC-50 batch 1 (J1): (262, 304, 132) -> (279, 328, 133).
+        // + STC-50 batch 2 (J2): (279, 328, 133) -> (286, 343, 133).
+        // + batch 4 (J4): (286, 343, 133) -> (288, 345, 135) (this test's failing run).
+        assert_eq!((tagged_files, tagged_rows, weapon_rows), (330, 416, 165), "sheet-rule Container tag population");
     }
 
     #[test]
-    fn container_capacity_population_is_210_132_78() {
+    fn container_capacity_population_is_pinned() {
         // The source population: every corpus record with a CONTAINS token, by its first field.
         let maps = corpus_token_maps();
         // The weight flag (`*`, `N%`) is stripped first: the capacity stands behind it (SD-42 E4.7).
@@ -560,7 +572,14 @@ mod container_tests {
         let count = |rows: &[&str], kind: &str| rows.iter().filter(|k| **k == kind).count();
         assert_eq!(
             (contains.len(), count(&contains, "lb"), count(&contains, "unlim"), count(&contains, "unstated"), count(&contains, "other")),
-            (210, 132, 78, 0, 0),
+            // + adventurers_armory's 12 CONTAINS records (3 lb, 9 unlimited): (221, 132, 89) -> (233, 135, 98).
+            // + technology_guide's 1 CONTAINS record (unlimited): (233, 135, 98) -> (234, 135, 99).
+            // + heroes_of_golarion's 2 CONTAINS records (Air Repeater, Breech-Loader; `CONTAINS:1|FirearmCartridge=..`,
+            // a number first): (234, 135, 99) -> (236, 137, 99).
+            // + STC-50 batch 1 (J1): (236, 137, 99) -> (252, 147, 105).
+            // + STC-50 batch 2 (J2): (252, 147, 105) -> (259, 149, 110).
+            // + batch 4 (J4): (259, 149, 110) -> (261, 150, 111) (this test's failing run).
+            (305, 168, 137, 0, 0),
             "CONTAINS records by first field, behind the weight flag (the 49 `*` records were unstated)"
         );
 
@@ -590,7 +609,15 @@ mod container_tests {
             .collect();
         let tally = |rows: &[&str]| (rows.len(), count(rows, "lb"), count(rows, "unlim"), count(rows, "unstated"));
         assert_eq!(tally(&a), tally(&b), "settled containers agree with the source predicate");
-        assert_eq!(tally(&a), (130, 76, 54, 0), "settled containers: total, lb, unlimited, unstated (the Backpack: 60 lb, §32)");
+        // 130 -> 139 unlimited +9: the newest equipment book's sash, three hollow canes, four treasure
+        // chests and spring-loaded scroll case (1766d2d0c5).
+        // 139 -> 153: adventurers_armory's 14 containers, lb +2, unlimited +8, and 4 whose oracle row
+        // states no CONTAINS (False-Bottomed Chest, False-Bottomed Cup, Poison Pill Ring and its
+        // POISON_RING twin): unstated, as the source says.
+        // 153 -> 154: technology_guide's one container, unlimited +1.
+        // 154 -> 170: the STC-50 batch 1 containers, lb +10, unlimited +6 (J1, this test's failing run).
+        // 170 -> 177: the STC-50 batch 2 containers, lb +2, unlimited +5 (J2, this test's failing run).
+        assert_eq!(tally(&a), (199, 102, 90, 7), "settled containers: total, lb, unlimited, unstated (the Backpack: 60 lb)");
         // SD-42 E4.7: the weightless containers, settled (A) and by the source's flag (B).
         let flagged_a = settled.iter().filter(|(_, r)| r.is_container() && r.contents_weight_pct < 100).count();
         let flagged_b = maps
@@ -601,7 +628,10 @@ mod container_tests {
             })
             .filter(|m| m.get("CONTAINS").is_some_and(|v| v.starts_with('*') || v.split('|').next().is_some_and(|f| f.contains('%'))))
             .count();
-        assert_eq!((flagged_a, flagged_b), (48, 48), "weightless containers: settled, source");
+        // + 2 with adventurers_armory's Elephant and Pack Animal, Yak (CONTAINS:*690|Any; 48 before).
+        // 50 -> 58 with the STC-50 batch 1 containers (J1).
+        // 58 -> 60 with the STC-50 batch 2 containers (J2).
+        assert_eq!((flagged_a, flagged_b), (61, 61), "weightless containers: settled, source");
         assert!(
             settled.iter().all(|(_, r)| r.is_container() || r.capacity() == ContainerCapacity::Unstated),
             "capacity is settled only on containers"
@@ -611,7 +641,7 @@ mod container_tests {
     /// SD-41 E1.6 (`decisions.md §23, §31`): the settled ammunition fields agree with the source
     /// tokens: `Projectile` users, users naming a `CONTAINS` family, `Ammunition` items, `BASEQTY`.
     #[test]
-    fn ammunition_population_is_87_77_228_34() {
+    fn ammunition_population_is_pinned() {
         let settled = settled();
         let a = (
             settled.iter().filter(|(_, r)| r.uses_ammunition()).count(),
@@ -633,7 +663,15 @@ mod container_tests {
             maps.iter().filter(|m| m.get("BASEQTY").and_then(|q| q.parse::<u32>().ok()).is_some_and(|q| q > 0)).count(),
         );
         assert_eq!(a, b, "settled ammunition fields agree with the source tokens");
-        assert_eq!(a, (87, 77, 228, 34), "uses ammunition, names a family, is ammunition, states BASEQTY (30 + the 4 CRB inherited bundles, E1.13)");
+        // + adventurers_armory's records: (89, 78, 243, 38) -> (91, 80, 245, 41).
+        // + technology_guide's 3 Ammunition records: (91, 80, 245, 41) -> (91, 80, 248, 41).
+        // + heroes_of_golarion's 2 firearms (projectile, each naming its cartridge family) and 6 Ammunition
+        // records: (91, 80, 248, 41) -> (93, 82, 254, 41) (this test's failing-run output).
+        // + the two APG corrosive burst eqmods (`CRRSVE_BRST_M`, `_R`, `TYPE:Weapon.Ammunition`), whose raw tokens the
+        // equipment enricher wrote once (CODEX-105): (93, 82, 254, 41) -> (93, 82, 256, 41).
+        // + STC-50 batch 2 (J2): (93, 82, 256, 41) -> (93, 82, 296, 41).
+        // + batch 4 (J4): (93, 82, 296, 41) -> (95, 84, 300, 41) (this test's failing run).
+        assert_eq!(a, (119, 107, 346, 72), "uses ammunition, names a family, is ammunition, states BASEQTY");
     }
 
     #[test]

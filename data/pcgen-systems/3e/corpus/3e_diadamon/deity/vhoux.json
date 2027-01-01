@@ -1,0 +1,64 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:52:32Z",
+  "data": {
+    "key": "Vhoux",
+    "name": "Vhoux",
+    "raw_tokens": [
+      {
+        "key": "DOMAINS",
+        "value": "Chaos,Death,Evil|PREALIGN:NE,CN,CE"
+      },
+      {
+        "key": "DESC",
+        "value": "Greater Deity"
+      },
+      {
+        "key": "FACT",
+        "value": "Symbol|Horned star on an orange moon."
+      },
+      {
+        "key": "FACT",
+        "value": "Title|Cannibal of the Dead, Devourer of Souls, Wilding God."
+      },
+      {
+        "key": "FACT",
+        "value": "Worshippers|Rebels, anarchists, saboteurs, nihilists, disfigured or vengeful outcasts, cultists, cannibals, assassins, and murderers."
+      },
+      {
+        "key": "FACTSET",
+        "value": "Pantheon|Diadamon"
+      },
+      {
+        "key": "DEITYWEAP",
+        "value": "Falchion"
+      },
+      {
+        "key": "ALIGN",
+        "value": "CE"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.57"
+      }
+    ],
+    "description": "Greater Deity"
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/fantasy_community_council/diadamon_pantheon/diadamon_deity.lst",
+    "sha256": "19b0d2a507d7d28c4248b8432920d39c304f90d8569efee5a8bfccc0716f05f5",
+    "line": 34,
+    "record_key": "Vhoux"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:simple_filename_kind_ingest"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

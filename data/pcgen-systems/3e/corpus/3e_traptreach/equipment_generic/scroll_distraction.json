@@ -1,0 +1,48 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:54:02Z",
+  "data": {
+    "key": "Scroll (Distraction)",
+    "name": "Scroll (Distraction)",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "OUTPUTNAME",
+        "value": "Scroll of [NAME]"
+      },
+      {
+        "key": "TYPE",
+        "value": "Magic.Scroll.Consumable.Arcane"
+      },
+      {
+        "key": "COST",
+        "value": "12.5"
+      },
+      {
+        "key": "WT",
+        "value": "0.01"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.56"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/fantasy_flight_games/legends_and_lairs/traps_and_treachery/traptreach_equip_potionsscrolls.lst",
+    "sha256": "d6c0c0142f66b6a5cba3c12318f4b99fa31f15194d0f9200ba37776e722a57be",
+    "line": 17,
+    "record_key": "Scroll (Distraction)"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

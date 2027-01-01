@@ -126,5 +126,70 @@ class BookDirsRespectsPcgenCorpusRootEnvVar(unittest.TestCase):
         self.assertTrue(os.path.isdir(dirs["ultimate_psionics"]))
 
 
+class AnAddedBookHasCompanionUnits(unittest.TestCase):
+    """A book added through `docs/work-inventory.pathfinder-1e-added.json` is
+    typed by file name there, so its companion rows arrive as race, monster or
+    race-trait units. `companion_units` takes the rows of the files the book
+    names as companion files, and `book_dirs` resolves the book's own folder."""
+
+    def setUp(self) -> None:
+        self.scratch = tempfile.mkdtemp(prefix="companion_added_book_test_")
+        self.root = os.path.join(self.scratch, "data")
+        os.makedirs(os.path.join(self.root, "pathfinder", "paizo", "roleplaying_game"))
+        os.makedirs(os.path.join(self.root, "pathfinder", "paizo", "player_companion", "animal_archive"))
+        self._orig_cwd = os.getcwd()
+        os.chdir(self.scratch)
+        os.makedirs("docs")
+        with open("docs/work-inventory.json", "w", encoding="utf-8") as fh:
+            json.dump({"corpus_root": os.path.join(self.scratch, "old", "data", "pathfinder", "paizo", "roleplaying_game"), "units": []}, fh)
+
+        def unit(kind: str, source_file: str, key: str) -> dict:
+            return {"book": "animal_archive", "kind": kind, "source_file": source_file,
+                    "corpus_key": key, "name": key, "source_line": 1, "origin": "declared"}
+
+        with open("docs/work-inventory.pathfinder-1e-added.json", "w", encoding="utf-8") as fh:
+            json.dump(
+                {
+                    "books": [{"id": "animal_archive", "dir": "pathfinder/paizo/player_companion/animal_archive"}],
+                    "units": [
+                        unit("monster", "anar_races.lst", "Llama"),
+                        unit("race", "anar_races.lst", "Rabbit"),
+                        unit("race_trait", "anar_abilities_race.lst", "Llama ~ Spit"),
+                        unit("template", "anar_templates.lst", "Body Type"),
+                        unit("feat", "anar_feats.lst", "Familiar Focus"),
+                    ],
+                },
+                fh,
+            )
+        self._orig_env = os.environ.get("PCGEN_CORPUS_ROOT")
+        os.environ["PCGEN_CORPUS_ROOT"] = self.root
+        self.mod = _load_module()
+
+    def tearDown(self) -> None:
+        os.chdir(self._orig_cwd)
+        shutil.rmtree(self.scratch, ignore_errors=True)
+        if self._orig_env is None:
+            os.environ.pop("PCGEN_CORPUS_ROOT", None)
+        else:
+            os.environ["PCGEN_CORPUS_ROOT"] = self._orig_env
+
+    def test_the_added_book_folder_resolves(self) -> None:
+        self.assertEqual(
+            self.mod.book_dirs()["animal_archive"],
+            os.path.join(self.root, "pathfinder", "paizo", "player_companion", "animal_archive"),
+        )
+
+    def test_a_plain_races_file_holds_creatures(self) -> None:
+        self.assertEqual(self.mod.row_shape("anar_races.lst"), "creature")
+        self.assertEqual(self.mod.row_shape("anar_abilities_race.lst"), "ability")
+
+    def test_only_the_companion_files_rows_become_companion_units(self) -> None:
+        units = self.mod.companion_units("animal_archive")
+        self.assertEqual(
+            sorted((u["corpus_key"], u["kind"]) for u in units),
+            [("Llama", "companion"), ("Llama ~ Spit", "companion"), ("Rabbit", "companion")],
+        )
+
+
 if __name__ == "__main__":
     unittest.main()

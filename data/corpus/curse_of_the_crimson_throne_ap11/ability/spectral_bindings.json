@@ -1,0 +1,44 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T01:04:52Z",
+  "data": {
+    "key": "Spectral Bindings",
+    "name": "Spectral Bindings",
+    "description": "A chained spirit is extremely mobile with one major hindrance: no matter how far it moves on its turn, as long as it has at least one anchoring spirit, it automatically returns to its starting place when its turn is ended.",
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "SpecialQuality.Supernatural"
+      },
+      {
+        "key": "DESC",
+        "value": "A chained spirit is extremely mobile with one major hindrance: no matter how far it moves on its turn, as long as it has at least one anchoring spirit, it automatically returns to its starting place when its turn is ended."
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.79"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/adventure_path/curse_of_the_crimson_throne/ap11/ap11_abilities.lst",
+    "sha256": "0b357e3f029057480889535a758b8b5163bb54e7e8ffab7a49e57ed54c2e4312",
+    "line": 11,
+    "record_key": "Spectral Bindings"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

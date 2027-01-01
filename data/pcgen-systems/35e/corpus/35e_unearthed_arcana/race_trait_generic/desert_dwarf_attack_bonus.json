@@ -1,0 +1,46 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:30:33Z",
+  "data": {
+    "key": "Desert Dwarf ~ Attack Bonus",
+    "name": "Attack Bonus",
+    "description": "+1 racial bonus on attack rolls against humanoids of the reptilian subtype (including kobolds and lizardfolk) and dragons (including half-dragons): Desert dwarves are trained in special combat techniques that allow them to fight common enemies more effectively. This bonus replaces the normal dwarf's bonus against orcs and goblinoids.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Desert Dwarf ~ Attack Bonus"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "RaceTrait.DwarfRaceTrait.SpecialQuality"
+      },
+      {
+        "key": "DESC",
+        "value": "+1 racial bonus on attack rolls against humanoids of the reptilian subtype (including kobolds and lizardfolk) and dragons (including half-dragons): Desert dwarves are trained in special combat techniques that allow them to fight common enemies more effectively. This bonus replaces the normal dwarf's bonus against orcs and goblinoids."
+      },
+      {
+        "key": "ASPECT",
+        "value": "CombatBonus|+1 racial bonus on attack rolls against humanoids of the reptilian subtype (including kobolds and lizardfolk) and dragons (including half-dragons)"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/wizards_of_the_coast/unearthed_arcana/ua_abilities_race.lst",
+    "sha256": "2ac4b4d1a684faf5d0e0d939acfe9f6de6323ef5bc418cb59e698ca0641c9c12",
+    "line": 92,
+    "record_key": "Desert Dwarf ~ Attack Bonus"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

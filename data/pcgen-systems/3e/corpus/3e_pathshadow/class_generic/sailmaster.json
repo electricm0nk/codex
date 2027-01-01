@@ -1,0 +1,304 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:53:16Z",
+  "data": {
+    "key": "Sailmaster",
+    "name": "Sailmaster",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "HD",
+        "value": "8"
+      },
+      {
+        "key": "TYPE",
+        "value": "PC.Prestige"
+      },
+      {
+        "key": "MAXLEVEL",
+        "value": "10"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "Chap.1, Sailmaster"
+      },
+      {
+        "key": "BONUS",
+        "value": "COMBAT|BASEAB|classlevel(\"APPLIEDAS=NONEPIC\")*3/4"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|BASE.Fortitude,BASE.Reflex|classlevel(\"APPLIEDAS=NONEPIC\")/2+2"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|BASE.Will|classlevel(\"APPLIEDAS=NONEPIC\")/3"
+      },
+      {
+        "key": "FACT",
+        "value": "Abb|Sam"
+      },
+      {
+        "key": "FACT",
+        "value": "SpellType|Divine"
+      }
+    ],
+    "class_lines": [
+      {
+        "line": 310,
+        "head": "CLASS:Sailmaster",
+        "raw_tokens": [
+          {
+            "key": "PRESKILL",
+            "value": "4,Profession (Sailor)=8,Use Rope=8,Climb=6,Balance=6"
+          }
+        ]
+      },
+      {
+        "line": 312,
+        "head": "CLASS:Sailmaster",
+        "raw_tokens": [
+          {
+            "key": "STARTSKILLPTS",
+            "value": "6"
+          },
+          {
+            "key": "CSKILL",
+            "value": "Balance|Climb|TYPE=Craft|Escape Artist|Gather Information|Hide|Intuit Direction|Jump|TYPE=Knowledge|Move Silently|PROFESSION (SAILOR)|Spot|Swim|Tumble|Use Rope"
+          }
+        ]
+      },
+      {
+        "line": 314,
+        "head": "CLASS:Sailmaster",
+        "raw_tokens": [
+          {
+            "key": "SPELLSTAT",
+            "value": "WIS"
+          },
+          {
+            "key": "KNOWNSPELLS",
+            "value": "LEVEL=1|LEVEL=2|LEVEL=3|LEVEL=4"
+          },
+          {
+            "key": "BONUS",
+            "value": "CASTERLEVEL|Sailmaster|CL"
+          }
+        ]
+      },
+      {
+        "line": 316,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "SPELLLEVEL",
+            "value": "CLASS|Sailmaster=1|Animate Rope,Comprehend Languages,Create Water,Obscuring Mist"
+          }
+        ]
+      },
+      {
+        "line": 317,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "SPELLLEVEL",
+            "value": "CLASS|Sailmaster=2|Cat's Grace,Fog Cloud,Protection from Elements"
+          }
+        ]
+      },
+      {
+        "line": 318,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "SPELLLEVEL",
+            "value": "CLASS|Sailmaster=3|Remove Disease,Repel Vermin,Water Breathing"
+          }
+        ]
+      },
+      {
+        "line": 319,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "SPELLLEVEL",
+            "value": "CLASS|Sailmaster=4|Commune with Nature,Control Water,Control Winds,Quench"
+          }
+        ]
+      },
+      {
+        "line": 321,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Sailmaster Weapon Proficiencies"
+          }
+        ]
+      },
+      {
+        "line": 322,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "FEAT|AUTOMATIC|Armor Proficiency (Light)"
+          }
+        ]
+      },
+      {
+        "line": 324,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "0,0"
+          },
+          {
+            "key": "BONUS",
+            "value": "ABILITYPOOL|Sailmaster Feat|1"
+          }
+        ]
+      },
+      {
+        "line": 325,
+        "head": "2",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "0,1"
+          },
+          {
+            "key": "BONUS",
+            "value": "VAR|UncannyDodge|1"
+          },
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Uncanny Dodge"
+          }
+        ]
+      },
+      {
+        "line": 326,
+        "head": "3",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "0,1,0"
+          }
+        ]
+      },
+      {
+        "line": 327,
+        "head": "4",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "0,1,1"
+          },
+          {
+            "key": "BONUS",
+            "value": "ABILITYPOOL|Sailmaster Feat|1"
+          }
+        ]
+      },
+      {
+        "line": 328,
+        "head": "5",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "0,1,1,0"
+          }
+        ]
+      },
+      {
+        "line": 329,
+        "head": "6",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "0,1,1,1"
+          },
+          {
+            "key": "BONUS",
+            "value": "VAR|UncannyDodge|1"
+          }
+        ]
+      },
+      {
+        "line": 330,
+        "head": "7",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "0,2,1,1,0"
+          },
+          {
+            "key": "BONUS",
+            "value": "ABILITYPOOL|Sailmaster Feat|1"
+          }
+        ]
+      },
+      {
+        "line": 331,
+        "head": "8",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "0,2,1,1,1"
+          }
+        ]
+      },
+      {
+        "line": 332,
+        "head": "9",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "0,2,2,1,1"
+          },
+          {
+            "key": "BONUS",
+            "value": "ABILITYPOOL|Sailmaster Skill Mastery|1"
+          }
+        ]
+      },
+      {
+        "line": 333,
+        "head": "10",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "0,2,2,2,1"
+          },
+          {
+            "key": "BONUS",
+            "value": "ABILITYPOOL|Sailmaster Feat|1"
+          },
+          {
+            "key": "BONUS",
+            "value": "VAR|UncannyDodge|1"
+          }
+        ]
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/fantasy_flight_games/legends_and_lairs/path_of_shadow/pathshadow_classes_prestige.lst",
+    "sha256": "686bf9693e4f2913e34312e310e7fd81b1d9bff674b18be15022510bdf50f76a",
+    "line": 308,
+    "record_key": "Sailmaster"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

@@ -1,0 +1,48 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T06:47:31Z",
+  "data": {
+    "key": "Envoy of Balance ~ Retributive Symmetry",
+    "name": "Retributive Symmetry",
+    "class": "Envoy of Balance",
+    "description": "Once per day as an immediate action, an envoy of balance can cause a spell targeting her to affect both herself and the spell's caster at full effect, as if both creatures had spell turning cast on them and then rolled the appropriate result on that spell's table.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Envoy of Balance ~ Retributive Symmetry"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "ClassFeatures.EoBClassFeatures.SpecialQuality.Supernatural"
+      },
+      {
+        "key": "DESC",
+        "value": "Once per day as an immediate action, an envoy of balance can cause a spell targeting her to affect both herself and the spell's caster at full effect, as if both creatures had spell turning cast on them and then rolled the appropriate result on that spell's table."
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.31"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/champions_of_balance/cob_abilities_class.lst",
+    "sha256": "d0cbc6ef935740867c2adce8e959d99f7e3592b480a0c16c3f34a88b06c69e09",
+    "line": 64,
+    "record_key": "Envoy of Balance ~ Retributive Symmetry"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

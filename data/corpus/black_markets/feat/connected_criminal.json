@@ -1,0 +1,28 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-23T16:39:31Z",
+  "data": {
+    "key": "Connected Criminal",
+    "category": "General",
+    "name": "Connected Criminal",
+    "description": "You are a master of criminal commerce. Attempting a Diplomacy check to access a black market requires only 5d4 minutes of effort. You can apply the Crime modifier of a black market you have accessed to Bluff, Diplomacy, Profession, and Sleight of Hand checks to make money within the market itself. This bonus applies to skill checks to covertly perform downtime activities (Ultimate Campaign 84) and to checks to earn capital in black markets. You treat the capital spending limits of black markets as 5 higher than their listed value.",
+    "prerequisites": [
+      "PRESKILL:1,Knowledge (local)=5"
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/black_markets/bm_feats.lst",
+    "sha256": "f23977e3470a42fdd507ebbf267b336174acae250117290531ba48050207cdbb",
+    "line": 5,
+    "record_key": "Connected Criminal"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

@@ -1,0 +1,48 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:28:51Z",
+  "data": {
+    "key": "Cavalryman Level Adjuster",
+    "name": "Cavalryman Level Adjuster",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "VISIBLE",
+        "value": "NO"
+      },
+      {
+        "key": "TEMPDESC",
+        "value": "If the cavalrymans mount was not aquired at level 1 use this to set the level it was aquired and the benefits will be adjusted accordingly."
+      },
+      {
+        "key": "TEMPBONUS",
+        "value": "PC|VAR|CavalryMountLevel|-(%CHOICE)"
+      },
+      {
+        "key": "TEMPVALUE",
+        "value": "MIN=1|MAX=20|TITLE=Set the level at where the Mount was aquired"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/vigilance_press/clash_of_arms_cavalry/clash_of_arms_cavalry_ability_class.lst",
+    "sha256": "8469f1c9216a3ea05158449a861c29b7091d3412a73f1cfbd56e950371c4f4a5",
+    "line": 12,
+    "record_key": "Cavalryman Level Adjuster"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

@@ -1,0 +1,60 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T18:13:41Z",
+  "data": {
+    "key": "Flame Strike",
+    "name": "Flame Strike",
+    "description": "A flame strike produces a vertical column of divine fire roaring downward. The spell deals 8d6 points of damage. Half the damage is fire damage, but the other half is directly magic power and is therefore not subject to being reduced by resistance to fire-based attacks.",
+    "raw_tokens": [
+      {
+        "key": "CLASSES",
+        "value": "Mana=7"
+      },
+      {
+        "key": "CASTTIME",
+        "value": "1 standard action"
+      },
+      {
+        "key": "RANGE",
+        "value": "Medium (100') + 10' per level"
+      },
+      {
+        "key": "TARGETAREA",
+        "value": "Cylinder (10' radius, 40' high)"
+      },
+      {
+        "key": "DURATION",
+        "value": "Instantaneous"
+      },
+      {
+        "key": "SAVEINFO",
+        "value": "Reflex half"
+      },
+      {
+        "key": "DESC",
+        "value": "A flame strike produces a vertical column of divine fire roaring downward. The spell deals 8d6 points of damage. Half the damage is fire damage, but the other half is directly magic power and is therefore not subject to being reduced by resistance to fire-based attacks."
+      },
+      {
+        "key": "FACT",
+        "value": "MANA|7"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "sagaborn_rpg/lone_wanderer_entertainment/campaign/srs_spells.lst",
+    "sha256": "930a4475adeca2e0da1245f1cb5f70b29a74ae6e76149e08134a73feff9f1a39",
+    "line": 74,
+    "record_key": "Flame Strike"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

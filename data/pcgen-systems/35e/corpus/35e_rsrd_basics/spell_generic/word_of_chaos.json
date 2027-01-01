@@ -1,0 +1,158 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:42:39Z",
+  "data": {
+    "key": "Word of Chaos",
+    "name": "Word of Chaos",
+    "description": "Kills, confuses, stuns, or deafens nonchaotic subjects.",
+    "raw_tokens": [
+      {
+        "key": "TYPE",
+        "value": "Divine"
+      },
+      {
+        "key": "CLASSES",
+        "value": "Cleric=7"
+      },
+      {
+        "key": "DOMAINS",
+        "value": "Chaos=7"
+      },
+      {
+        "key": "SCHOOL",
+        "value": "Evocation"
+      },
+      {
+        "key": "DESCRIPTOR",
+        "value": "Chaotic|Sonic"
+      },
+      {
+        "key": "COMPS",
+        "value": "V"
+      },
+      {
+        "key": "CASTTIME",
+        "value": "1 standard action"
+      },
+      {
+        "key": "RANGE",
+        "value": "40 ft."
+      },
+      {
+        "key": "TARGETAREA",
+        "value": "Nonchaotic creatures in a 40-ft.- radius spread centered on you"
+      },
+      {
+        "key": "DURATION",
+        "value": "Instantaneous"
+      },
+      {
+        "key": "SAVEINFO",
+        "value": "None or Will negates; see text"
+      },
+      {
+        "key": "SPELLRES",
+        "value": "Yes"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "SpellsT-Z"
+      },
+      {
+        "key": "DESC",
+        "value": "Kills, confuses, stuns, or deafens nonchaotic subjects.|!PRERULE:1,DisplayFullSpell"
+      }
+    ],
+    "mods": [
+      {
+        "path": "35e/wizards_of_the_coast/rsrd/basics/rsrd_spells.lst",
+        "line": 1366,
+        "raw_tokens": [
+          {
+            "key": "DESC",
+            "value": "Any nonchaotic creature within the area who hears the word of chaos suffers the following ill effects. The effects are cumulative and concurrent. No saving throw is allowed against these effects. Deafened: The creature is deafened for 1d4 rounds. Stunned: The creature is stunned for 1 round. Confused: The creature is confused, as by the confusion spell, for 1d10 minutes. This is a mind-affecting enchantment effect. Killed: Living creatures die. Undead creatures are destroyed. &nl;HD Effect &nl;Equal to caster level Deafened &nl;Up to caster level -1 Stunned, deafened &nl;Up to caster level -5 Confused, stunned, deafened &nl;Up to caster level -10 Killed, confused, stunned, deafened &nl;Furthermore, if you are on your home plane when you cast this spell, nonchaotic extraplanar creatures within the area are instantly banished back to their home planes. Creatures so banished cannot return for at least 24 hours. This effect takes place regardless of whether the creatures hear the word of chaos. The banishment effect allows a Will save [at a -4 penalty] to negate. &nl;Creatures whose HD exceed your caster level are unaffected by word of chaos.|PRERULE:1,DisplayFullSpell"
+          }
+        ]
+      }
+    ],
+    "effective_tokens": [
+      {
+        "key": "TYPE",
+        "value": "Divine"
+      },
+      {
+        "key": "CLASSES",
+        "value": "Cleric=7"
+      },
+      {
+        "key": "DOMAINS",
+        "value": "Chaos=7"
+      },
+      {
+        "key": "SCHOOL",
+        "value": "Evocation"
+      },
+      {
+        "key": "DESCRIPTOR",
+        "value": "Chaotic|Sonic"
+      },
+      {
+        "key": "COMPS",
+        "value": "V"
+      },
+      {
+        "key": "CASTTIME",
+        "value": "1 standard action"
+      },
+      {
+        "key": "RANGE",
+        "value": "40 ft."
+      },
+      {
+        "key": "TARGETAREA",
+        "value": "Nonchaotic creatures in a 40-ft.- radius spread centered on you"
+      },
+      {
+        "key": "DURATION",
+        "value": "Instantaneous"
+      },
+      {
+        "key": "SAVEINFO",
+        "value": "None or Will negates; see text"
+      },
+      {
+        "key": "SPELLRES",
+        "value": "Yes"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "SpellsT-Z"
+      },
+      {
+        "key": "DESC",
+        "value": "Kills, confuses, stuns, or deafens nonchaotic subjects.|!PRERULE:1,DisplayFullSpell"
+      },
+      {
+        "key": "DESC",
+        "value": "Any nonchaotic creature within the area who hears the word of chaos suffers the following ill effects. The effects are cumulative and concurrent. No saving throw is allowed against these effects. Deafened: The creature is deafened for 1d4 rounds. Stunned: The creature is stunned for 1 round. Confused: The creature is confused, as by the confusion spell, for 1d10 minutes. This is a mind-affecting enchantment effect. Killed: Living creatures die. Undead creatures are destroyed. &nl;HD Effect &nl;Equal to caster level Deafened &nl;Up to caster level -1 Stunned, deafened &nl;Up to caster level -5 Confused, stunned, deafened &nl;Up to caster level -10 Killed, confused, stunned, deafened &nl;Furthermore, if you are on your home plane when you cast this spell, nonchaotic extraplanar creatures within the area are instantly banished back to their home planes. Creatures so banished cannot return for at least 24 hours. This effect takes place regardless of whether the creatures hear the word of chaos. The banishment effect allows a Will save [at a -4 penalty] to negate. &nl;Creatures whose HD exceed your caster level are unaffected by word of chaos.|PRERULE:1,DisplayFullSpell"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/wizards_of_the_coast/rsrd/basics/rsrd_spells.lst",
+    "sha256": "3abaea061bdf4de70b8b2bfc4b6578f1ac5e34cc32d4abe31a891d87a0cd7b4e",
+    "line": 624,
+    "record_key": "Word of Chaos"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

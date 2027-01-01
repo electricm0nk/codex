@@ -1,0 +1,140 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T18:02:38Z",
+  "data": {
+    "key": "Detect Magical Aura",
+    "name": "Detect Magical Aura",
+    "description": "Detects spells, magic items within 60 ft.",
+    "raw_tokens": [
+      {
+        "key": "TYPE",
+        "value": "Arcane.Divine"
+      },
+      {
+        "key": "CLASSES",
+        "value": "Acolyte,Mage=0"
+      },
+      {
+        "key": "SCHOOL",
+        "value": "Universal"
+      },
+      {
+        "key": "COMPS",
+        "value": "V,S"
+      },
+      {
+        "key": "CASTTIME",
+        "value": "Attack action"
+      },
+      {
+        "key": "RANGE",
+        "value": "60ft."
+      },
+      {
+        "key": "TARGETAREA",
+        "value": "Quarter-circle emanating from you to the extreme of the range"
+      },
+      {
+        "key": "DURATION",
+        "value": "Concentration, up to (CASTERLEVEL) minutes [D]"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "msrdspells"
+      },
+      {
+        "key": "DESC",
+        "value": "Detects spells, magic items within 60 ft."
+      }
+    ],
+    "mods": [
+      {
+        "path": "modern/wizards_of_the_coast/msrd/basics/modern_fx/modernfx_spells.lst",
+        "line": 174,
+        "raw_tokens": [
+          {
+            "key": "DESC",
+            "value": "Detects spells and magic items within 60 feet.|!PRERULE:1,DisplayFullSpell"
+          }
+        ]
+      },
+      {
+        "path": "modern/wizards_of_the_coast/msrd/basics/modern_fx/modernfx_spells.lst",
+        "line": 294,
+        "raw_tokens": [
+          {
+            "key": "DESC",
+            "value": "The caster can detect magical auras. The amount of information revealed depends on how long the caster studies a particular area or subject. 1st Round: Presence or absence of magical auras. 2nd Round: Number of different magical auras and the strength of the strongest aura. 3rd Round: The strength and location of each aura. Magical areas, multiple types of magic, or strong local magical emanations may confuse or conceal weaker auras. Aura Strength: An aura's magical power and strength depend on a spell's functioning spell level or an item's caster level. If an aura falls into more than one category, detect magical aura indicates the stronger of the two. Length Aura Lingers: How long a magical aura lingers after the source has vacated the location depends on the aura's original strength. Each round, the caster can turn to detect things in a new area. The spell can penetrate barriers, but 1 foot of stone, 1 inch of common metal, a thin sheet of lead, or 3 feet of wood or dirt blocks it.|PRERULE:1,DisplayFullSpell"
+          }
+        ]
+      }
+    ],
+    "effective_tokens": [
+      {
+        "key": "TYPE",
+        "value": "Arcane.Divine"
+      },
+      {
+        "key": "CLASSES",
+        "value": "Acolyte,Mage=0"
+      },
+      {
+        "key": "SCHOOL",
+        "value": "Universal"
+      },
+      {
+        "key": "COMPS",
+        "value": "V,S"
+      },
+      {
+        "key": "CASTTIME",
+        "value": "Attack action"
+      },
+      {
+        "key": "RANGE",
+        "value": "60ft."
+      },
+      {
+        "key": "TARGETAREA",
+        "value": "Quarter-circle emanating from you to the extreme of the range"
+      },
+      {
+        "key": "DURATION",
+        "value": "Concentration, up to (CASTERLEVEL) minutes [D]"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "msrdspells"
+      },
+      {
+        "key": "DESC",
+        "value": "Detects spells, magic items within 60 ft."
+      },
+      {
+        "key": "DESC",
+        "value": "Detects spells and magic items within 60 feet.|!PRERULE:1,DisplayFullSpell"
+      },
+      {
+        "key": "DESC",
+        "value": "The caster can detect magical auras. The amount of information revealed depends on how long the caster studies a particular area or subject. 1st Round: Presence or absence of magical auras. 2nd Round: Number of different magical auras and the strength of the strongest aura. 3rd Round: The strength and location of each aura. Magical areas, multiple types of magic, or strong local magical emanations may confuse or conceal weaker auras. Aura Strength: An aura's magical power and strength depend on a spell's functioning spell level or an item's caster level. If an aura falls into more than one category, detect magical aura indicates the stronger of the two. Length Aura Lingers: How long a magical aura lingers after the source has vacated the location depends on the aura's original strength. Each round, the caster can turn to detect things in a new area. The spell can penetrate barriers, but 1 foot of stone, 1 inch of common metal, a thin sheet of lead, or 3 feet of wood or dirt blocks it.|PRERULE:1,DisplayFullSpell"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "modern/wizards_of_the_coast/msrd/basics/modern_fx/modernfx_spells.lst",
+    "sha256": "b81c9a53b4b18c2dfc26114f22ba4126a1bb9c43149af71761895d6b75640573",
+    "line": 42,
+    "record_key": "Detect Magical Aura"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

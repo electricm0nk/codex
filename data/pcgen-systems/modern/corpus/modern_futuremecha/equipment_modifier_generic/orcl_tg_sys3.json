@@ -1,0 +1,60 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T18:03:05Z",
+  "data": {
+    "key": "ORCL_TG_SYS3",
+    "name": "Oracle Targeting System Mk 3 (PL6)",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "ORCL_TG_SYS3"
+      },
+      {
+        "key": "NAMEOPT",
+        "value": "NOTHING"
+      },
+      {
+        "key": "TYPE",
+        "value": "Superstructure"
+      },
+      {
+        "key": "VISIBLE",
+        "value": "QUALIFY"
+      },
+      {
+        "key": "ITYPE",
+        "value": "Oracle"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "FutureMecha"
+      },
+      {
+        "key": "PRETYPE",
+        "value": "1,Large,Huge,Gargantuan,Colossal"
+      },
+      {
+        "key": "SPROP",
+        "value": " -- Oracle Targeting System Mk 3 - grants a +3 enhancement bonus on attack rolls when using a specific ranged weapon selected by the operator, SLOTS (1, must be helmet or visor), ACTIVATION: Move action (to activate or switch), RANGE: Personal, TARGET: You, DURATION: Persistant, SAVING THROW: None"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "modern/wizards_of_the_coast/msrd/future/future_mecha/futuremecha_equipmods.lst",
+    "sha256": "988df935f2628fdf07a37d82560692ac5206e1c2b93bc15fc91c71f9fb0f7561",
+    "line": 111,
+    "record_key": "ORCL_TG_SYS3"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

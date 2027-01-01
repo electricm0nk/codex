@@ -1,0 +1,52 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T18:02:38Z",
+  "data": {
+    "key": "Spell Resistance ~ Occultist",
+    "name": "Spell Resistance ~ Occultist",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Hidden.SpecialAbility"
+      },
+      {
+        "key": "VISIBLE",
+        "value": "NO"
+      },
+      {
+        "key": "SAB",
+        "value": "Spell Resistance (%)|OccultistRes"
+      },
+      {
+        "key": "DEFINE",
+        "value": "OccultistRes|0"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|OccultistRes|CL+5"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "modern/wizards_of_the_coast/msrd/basics/modern_fx/modernfx_abilities_class.lst",
+    "sha256": "5f459584b57da41394ddd15af4cea35dd3d2ab3f6eb23f887151969f4e1b3081",
+    "line": 19,
+    "record_key": "Spell Resistance ~ Occultist"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

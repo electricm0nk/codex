@@ -1,0 +1,80 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-26T22:38:44Z",
+  "data": {
+    "key": "Haunted One ~ Spirit Manipulation ~ Contagion",
+    "name": "Spirit Manipulation ~ Contagion",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Haunted One ~ Spirit Manipulation ~ Contagion"
+      },
+      {
+        "key": "SORTKEY",
+        "value": "Class_HauntedOne"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "ClassFeatures.SpellLike.SpecialQuality.HauntedOneAbilities.SpiritManipulation"
+      },
+      {
+        "key": "VISIBLE",
+        "value": "YES"
+      },
+      {
+        "key": "PREVARGT",
+        "value": "HauntedOneLvl,4"
+      },
+      {
+        "key": "DEFINE",
+        "value": "SpiritManipulationContagionTimes|0"
+      },
+      {
+        "key": "SPELLS",
+        "value": "Class Ability|TIMES=SpiritManipulationContagionTimes|CASTERLEVEL=HauntedOneLvl|Contagion"
+      },
+      {
+        "key": "STACK",
+        "value": "YES"
+      },
+      {
+        "key": "MULT",
+        "value": "YES"
+      },
+      {
+        "key": "CHOOSE",
+        "value": "NOCHOICE"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|SpiritManipulationContagionTimes|1"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "106"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/fantasy_flight_games/midnight_campaign/campaign_setting/midnight_abilities_class.lst",
+    "sha256": "c647c965f5b1a455f5b6677679df56d30ac5d6481eb054406ec24391e2cdac9d",
+    "line": 359,
+    "record_key": "Haunted One ~ Spirit Manipulation ~ Contagion"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

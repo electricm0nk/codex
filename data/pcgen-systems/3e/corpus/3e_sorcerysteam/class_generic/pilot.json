@@ -1,0 +1,216 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:53:49Z",
+  "data": {
+    "key": "Pilot",
+    "name": "Pilot",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "HD",
+        "value": "8"
+      },
+      {
+        "key": "TYPE",
+        "value": "PC.Prestige"
+      },
+      {
+        "key": "MAXLEVEL",
+        "value": "10"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.79"
+      },
+      {
+        "key": "BONUS",
+        "value": "COMBAT|BASEAB|classlevel(\"APPLIEDAS=NONEPIC\")*3/4|TYPE=Base.REPLACE"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|BASE.Reflex|classlevel(\"APPLIEDAS=NONEPIC\")/2+2"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|BASE.Fortitude,BASE.Will|classlevel(\"APPLIEDAS=NONEPIC\")/3"
+      },
+      {
+        "key": "FACT",
+        "value": "Abb|Pil"
+      }
+    ],
+    "class_lines": [
+      {
+        "line": 228,
+        "head": "CLASS:Pilot",
+        "raw_tokens": [
+          {
+            "key": "PREABILITY",
+            "value": "2,CATEGORY=FEAT,Skill Focus (Drive),Pilot"
+          },
+          {
+            "key": "PRESKILL",
+            "value": "1,Drive=8"
+          }
+        ]
+      },
+      {
+        "line": 230,
+        "head": "CLASS:Pilot",
+        "raw_tokens": [
+          {
+            "key": "STARTSKILLPTS",
+            "value": "4"
+          },
+          {
+            "key": "CSKILL",
+            "value": "Balance|Climb|TYPE=Craft|Disable Device|Drive|Intuit Direction|Jump|Knowledge (Steamcraft)|Munitions|TYPE=Profession|Spot|Swim|Use Rope|Use Steamcraft Device"
+          }
+        ]
+      },
+      {
+        "line": 231,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "FEAT|AUTOMATIC|Simple Weapon Proficiency"
+          }
+        ]
+      },
+      {
+        "line": 232,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "FEAT|AUTOMATIC|Armor Proficiency (Light)|Armor Proficiency (Medium)"
+          }
+        ]
+      },
+      {
+        "line": 234,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "SAB",
+            "value": "Skilled Pilot +% (Ex)|SkilledPilot"
+          },
+          {
+            "key": "SAB",
+            "value": "Combat Ace +% (Ex)|CombatAce"
+          },
+          {
+            "key": "BONUS",
+            "value": "SKILL|Drive|SkilledPilot|TYPE=Competence"
+          },
+          {
+            "key": "BONUS",
+            "value": "VAR|SkilledPilot|(((CL/5)*2)+2)"
+          },
+          {
+            "key": "BONUS",
+            "value": "VAR|CombatAce|(CL+3)/4"
+          },
+          {
+            "key": "DEFINE",
+            "value": "SkilledPilot|0"
+          },
+          {
+            "key": "DEFINE",
+            "value": "CombatAce|0"
+          }
+        ]
+      },
+      {
+        "line": 235,
+        "head": "2",
+        "raw_tokens": [
+          {
+            "key": "SAB",
+            "value": "Vehicle Evasion (Ex)"
+          }
+        ]
+      },
+      {
+        "line": 236,
+        "head": "4",
+        "raw_tokens": [
+          {
+            "key": "SAB",
+            "value": "Combat Maneuvers (Ex)"
+          }
+        ]
+      },
+      {
+        "line": 237,
+        "head": "6",
+        "raw_tokens": [
+          {
+            "key": "SAB",
+            "value": "Master Gunner (%d6) (Ex)|MasterGunner"
+          },
+          {
+            "key": "BONUS",
+            "value": "VAR|MasterGunner|1"
+          },
+          {
+            "key": "DEFINE",
+            "value": "MasterGunner|0"
+          }
+        ]
+      },
+      {
+        "line": 238,
+        "head": "7",
+        "raw_tokens": [
+          {
+            "key": "SAB",
+            "value": "Defensive Piloting (Ex)"
+          }
+        ]
+      },
+      {
+        "line": 239,
+        "head": "8",
+        "raw_tokens": [
+          {
+            "key": "SAB",
+            "value": "Greater Evasion (Ex)"
+          }
+        ]
+      },
+      {
+        "line": 240,
+        "head": "10",
+        "raw_tokens": [
+          {
+            "key": "SAB",
+            "value": "Master Pilot (Ex)"
+          },
+          {
+            "key": "BONUS",
+            "value": "VAR|MasterGunner|1"
+          }
+        ]
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/fantasy_flight_games/legends_and_lairs/sorcery_and_steam/sorcerysteam_classes_prestige.lst",
+    "sha256": "c8437d2aa8f570d899b2d4596588bb6527ca08527ecd4912268b1bde55b8c0c3",
+    "line": 226,
+    "record_key": "Pilot"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

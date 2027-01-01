@@ -1,0 +1,52 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T06:47:31Z",
+  "data": {
+    "key": "Ranger Trap ~ Spell-Storing Trap",
+    "name": "Spell-Storing Trap",
+    "class": "Ranger Trap",
+    "description": "This trap behaves like a greater glyph of warding, except the maximum level of spell it can hold is 1. A ranger may increase the maximum level by 1 for each daily use of his trap ability he spends when creating this trap. The spell contained must be supplied by either the ranger or another creature within 1 round of the trap being laid. The duration of this trap is dependent on the ranger's level, but a target receives only one save, that of the spell contained.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Ranger Trap ~ Spell-Storing Trap"
+      },
+      {
+        "key": "SORTKEY",
+        "value": "Trap Spell-Storing"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "RangerClassFeatures.SpecialAttack.RangerTrap.Supernatural"
+      },
+      {
+        "key": "DESC",
+        "value": "This trap behaves like a greater glyph of warding, except the maximum level of spell it can hold is 1. A ranger may increase the maximum level by 1 for each daily use of his trap ability he spends when creating this trap. The spell contained must be supplied by either the ranger or another creature within 1 round of the trap being laid. The duration of this trap is dependent on the ranger's level, but a target receives only one save, that of the spell contained."
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.21"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/kobolds_of_golarion/kog_abilities_class.lst",
+    "sha256": "217eea58a4677673d785f938bd1a98fd3471a1a77095f12abbedd01da8df601b",
+    "line": 38,
+    "record_key": "Ranger Trap ~ Spell-Storing Trap"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

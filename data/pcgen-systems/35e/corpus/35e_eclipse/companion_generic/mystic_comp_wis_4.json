@@ -1,0 +1,48 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:22:16Z",
+  "data": {
+    "key": "Mystic_Comp_Wis_4",
+    "name": "Rider / Battle Dance Wis AC BONUS +4",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Mystic_Comp_Wis_4"
+      },
+      {
+        "key": "SORTKEY",
+        "value": "Rider_1lb"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "BattleDanceWis.EclipseAbilityOutput"
+      },
+      {
+        "key": "BONUS",
+        "value": "COMBAT|AC|4|TYPE=BattleDance"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/distant_horizons_games/eclipse_d20_classless/eclipse_abilities_companion.lst",
+    "sha256": "17e5ca8ebb10edbb8f8287a641faad96f95ab112322b6dff2fab4526a53d33fd",
+    "line": 65,
+    "record_key": "Mystic_Comp_Wis_4"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

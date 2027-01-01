@@ -1,0 +1,32 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T03:04:07Z",
+  "data": {
+    "key": "Dwarven Seething",
+    "category": "Combat",
+    "name": "Dwarven Seething",
+    "description": "Your hatred drives every swing of your weapon. While using Dwarven Hatred Style, when an opponent hits you with an attack (including a spell that requires an attack roll), you can apply your defensive training or your hatred racial trait bonus (your choice) against that target, regardless of the opponent's type or subtype, as an immediate action. This ability lasts until the opponent dies, the combat ends, you change styles, or you designate a different opponent with this ability, whichever occurs first.",
+    "prerequisites": [
+      "PREABILITY:1,CATEGORY=FEAT,Dwarven Hatred Style",
+      "PREABILITY:2,CATEGORY=Special Ability,Dwarf ~ defensive training,Dwarf ~ hatred",
+      "PREBASESIZEEQ:M",
+      "PRETEXT:Prerequisites: Dwarven Hatred Style, base attack bonus +5, defensive training and hatred racial traits, Medium size.",
+      "PRETOTALAB:5"
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/weapon_masters_handbook/wmh_feats.lst",
+    "sha256": "09993336f753ecfa0092c4f4595d6959af673c5939f1f0dbc5679b16083189ce",
+    "line": 14,
+    "record_key": "Dwarven Seething"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

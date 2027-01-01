@@ -1,0 +1,72 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T06:47:31Z",
+  "data": {
+    "key": "Feykiller Animal Focus ~ Crow",
+    "name": "Crow",
+    "class": "Hunter",
+    "description": "Get +%1 competence bonus on Knowledge checks to identify the abilities and weaknesses of creatures.|HunterAnimalFocusCrowBonus",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Feykiller Animal Focus ~ Crow"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "FeykillerAnimalFocusAbility"
+      },
+      {
+        "key": "VISIBLE",
+        "value": "DISPLAY"
+      },
+      {
+        "key": "DEFINE",
+        "value": "HunterAnimalFocusCrowBonus|0"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.13"
+      },
+      {
+        "key": "DESC",
+        "value": "Get +%1 competence bonus on Knowledge checks to identify the abilities and weaknesses of creatures.|HunterAnimalFocusCrowBonus"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|HunterAnimalFocusCrowBonus|4"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|HunterAnimalFocusCrowBonus|2|PREVARGTEQ:HunterAnimalFocusLVL,8"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|HunterAnimalFocusCrowBonus|2|PREVARGTEQ:HunterAnimalFocusLVL,15"
+      },
+      {
+        "key": "ASPECT",
+        "value": "SkillBonus|+%1 bonus on Knowledge checks to identify the abilities and weaknesses of creatures.|HunterAnimalFocusCrowBonus"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/legacy_of_the_first_world/lotfw_abilities_class.lst",
+    "sha256": "d2e269a039a461a6d3751aac19a275cd41fe8c4ed63d0f63d4e8bf972cabb05b",
+    "line": 151,
+    "record_key": "Feykiller Animal Focus ~ Crow"
+  },
+  "wiring_class": "computed",
+  "wiring_class_signals": [
+    "computed:pre_guard"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

@@ -1,0 +1,60 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T06:47:31Z",
+  "data": {
+    "key": "Fighter Corsair ~ Armored Pirate",
+    "name": "Armored Pirate",
+    "class": "Fighter",
+    "description": "You can wear heavier armor than is common aboard a ship",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Fighter Corsair ~ Armored Pirate"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "SpecialQuality.Extraordinary.FighterArmorTraining_ALL"
+      },
+      {
+        "key": "DESC",
+        "value": "You can wear heavier armor than is common aboard a ship"
+      },
+      {
+        "key": "DESC",
+        "value": "You reduce the armor check penalty of any light armor you wear to 0 for purposes of Acrobatics and Swim checks.|PREVARGTEQ:FighterLVL,3|PREVARLT:FighterLVL,7"
+      },
+      {
+        "key": "DESC",
+        "value": "You reduce the armor check penalty of any light or medium armor you wear to 0 for purposes of Acrobatics and Swim checks.|PREVARGTEQ:FighterLVL,7|PREVARLT:FighterLVL,11"
+      },
+      {
+        "key": "DESC",
+        "value": "You reduce the armor check penalty of any light, medium, or heavy armor you wear to 0 for purposes of Acrobatics and Swim checks.|PREVARGTEQ:FighterLVL,11"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.23"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/pirates_of_the_inner_sea/potis_abilities_class.lst",
+    "sha256": "61389deca0b6d4d87f65a4960ea9db573b7af9004e001b65ec909648a5e147a5",
+    "line": 53,
+    "record_key": "Fighter Corsair ~ Armored Pirate"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

@@ -1,0 +1,52 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T06:47:31Z",
+  "data": {
+    "key": "Endowment ~ Aligned Annulment",
+    "name": "Aligned Annulment",
+    "class": "Endowment",
+    "description": "As a standard action, the envoy of balance can expend a spell with an alignment descriptor to automatically (without requiring a caster level check) dispel a spell with the opposite descriptor. The spell she expends must be of the same level or higher than the spell being dispelled.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Endowment ~ Aligned Annulment"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "SpecialQuality.EoBEndowment"
+      },
+      {
+        "key": "PREABILITY",
+        "value": "1,CATEGORY=Special Ability,Endowment ~ Aligned Counter"
+      },
+      {
+        "key": "DESC",
+        "value": "As a standard action, the envoy of balance can expend a spell with an alignment descriptor to automatically (without requiring a caster level check) dispel a spell with the opposite descriptor. The spell she expends must be of the same level or higher than the spell being dispelled."
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.30"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/champions_of_balance/cob_abilities_class.lst",
+    "sha256": "d0cbc6ef935740867c2adce8e959d99f7e3592b480a0c16c3f34a88b06c69e09",
+    "line": 67,
+    "record_key": "Endowment ~ Aligned Annulment"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

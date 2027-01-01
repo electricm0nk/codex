@@ -1,0 +1,56 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-15T10:06:43Z",
+  "data": {
+    "key": "Battle Dancer ~ Sparring Partners",
+    "name": "Sparring Partners",
+    "class": "Brawler",
+    "description": "%1 time(s) per day when a battle dancer gains a flanking bonus on an attack while using her rolling flurry ability, the ally providing the flank gains a flanking bonus on its next attack against that opponent, even if the battle dancer moves out of a flanking position. If either the opponent or the ally moves more than 5 feet before the ally's attack, the flanking bonus is lost. This ability works only if the ally is on the opposite side of an opponent during the battle dancer's attack, not if a flanking bonus is gained in some other way, such as through Gang Up.|SparringPartnerTimes",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Battle Dancer ~ Sparring Partners"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Brawler Class Features.BattleDancerClassFeatures.SpecialQuality.Extraordinary"
+      },
+      {
+        "key": "DEFINE",
+        "value": "SparringPartnerTimes|0"
+      },
+      {
+        "key": "DESC",
+        "value": "%1 time(s) per day when a battle dancer gains a flanking bonus on an attack while using her rolling flurry ability, the ally providing the flank gains a flanking bonus on its next attack against that opponent, even if the battle dancer moves out of a flanking position. If either the opponent or the ally moves more than 5 feet before the ally's attack, the flanking bonus is lost. This ability works only if the ally is on the opposite side of an opponent during the battle dancer's attack, not if a flanking bonus is gained in some other way, such as through Gang Up.|SparringPartnerTimes"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|SparringPartnerTimes|((classlevel(\"Brawler\"))+2)/6"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.4"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/martial_arts_handbook/mah_abilities_class.lst",
+    "sha256": "e49667178a3dca3680cdb8e95392216fb7eecfe1311aca4a24cde568ed69f925",
+    "line": 17,
+    "record_key": "Battle Dancer ~ Sparring Partners"
+  },
+  "wiring_class": "derived",
+  "wiring_class_signals": [
+    "derived:bonus"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

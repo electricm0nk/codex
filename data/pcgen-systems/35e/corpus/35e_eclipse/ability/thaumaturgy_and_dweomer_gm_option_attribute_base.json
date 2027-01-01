@@ -1,0 +1,56 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:22:14Z",
+  "data": {
+    "key": "TaD ~ GMO Attribute Base",
+    "name": "Thaumaturgy and Dweomer / GM Option / Attribute Base",
+    "description": "Characters gains a base level of Power points equal to their (Cha Score/2) and generic spell levels equal to their (Con Score/3). Note that, if this option is used, it should probably apply to all characters - whether or not they ever learn to use their potential.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "TaD ~ GMO Attribute Base"
+      },
+      {
+        "key": "SORTKEY",
+        "value": "Thaumaturgy_1h"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "General.EclipseAbilityOutput.Abilities.Dweomer"
+      },
+      {
+        "key": "DESC",
+        "value": "Characters gains a base level of Power points equal to their (Cha Score/2) and generic spell levels equal to their (Con Score/3). Note that, if this option is used, it should probably apply to all characters - whether or not they ever learn to use their potential."
+      },
+      {
+        "key": "COST",
+        "value": "0"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.102"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/distant_horizons_games/eclipse_d20_classless/eclipse_abilities.lst",
+    "sha256": "21e88645f8d6f1ba5d17efb01ba03ddfb8704cd56abbc8052133373690a6652c",
+    "line": 817,
+    "record_key": "TaD ~ GMO Attribute Base"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

@@ -1,0 +1,48 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-23T09:38:58Z",
+  "data": {
+    "key": "Wondrous Item Trick ~ Counter Dispelling",
+    "name": "Counter Dispelling",
+    "description": "When a foe attempts a dispel check, such as via dispel magic, against either a wondrous item that you are currently wearing or wielding or a spell effect created by such an item, you can use your ranks in Use Magic Device as the item's caster level instead of its actual caster level when calculating the dispel check DC. You must be aware of the spell that is being cast and identify it with a successful Spellcraft check in order to receive this benefit.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Wondrous Item Trick ~ Counter Dispelling"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "SpecialQuality.Extraordinary"
+      },
+      {
+        "key": "DESC",
+        "value": "When a foe attempts a dispel check, such as via dispel magic, against either a wondrous item that you are currently wearing or wielding or a spell effect created by such an item, you can use your ranks in Use Magic Device as the item's caster level instead of its actual caster level when calculating the dispel check DC. You must be aware of the spell that is being cast and identify it with a successful Spellcraft check in order to receive this benefit."
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "19"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/dirty_tactics_toolbox/dtt_abilities.lst",
+    "sha256": "715bba890b379fc6ed46fb46d333a524c26fd694dd1c8295cbcc5f6ef7f408ed",
+    "line": 40,
+    "record_key": "Wondrous Item Trick ~ Counter Dispelling"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

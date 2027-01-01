@@ -1,0 +1,26 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T06:45:11Z",
+  "data": {
+    "key": "Caustic Safeguard",
+    "school": "Abjuration",
+    "level": 3,
+    "description": "You imbue a single object with an acidic protective ward. Any creature other than you that touches the object takes min(10,CASTERLEVEL/2)d6 points of acid damage (Reflex half). Each time the spell discharges, the number of damage dice it deals is halved (rounded down); when the spell’s damage dice reach 0, the spell ends. While casting this spell, you can touch up to (CASTERLEVEL/4) creatures, which allows them to handle the warded object without triggering this spell. [Material Components] a thin metal wire and a vial of acid"
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/agents_of_evil/aoe_spells.lst",
+    "sha256": "455685e4a4b03ad7b85a3f3e8e58744822d2d2df585ed3d560943d7391a9e383",
+    "line": 4,
+    "record_key": "Caustic Safeguard"
+  },
+  "wiring_class": "derived",
+  "wiring_class_signals": [
+    "derived:prose_expr"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

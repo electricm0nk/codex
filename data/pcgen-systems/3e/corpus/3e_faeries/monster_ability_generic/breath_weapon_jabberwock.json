@@ -1,0 +1,56 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:52:20Z",
+  "data": {
+    "key": "Breath Weapon ~ Jabberwock",
+    "name": "Breath Weapon",
+    "description": "Cone of Fire ~ %1d%2 DC %3 Fortitude Half",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Breath Weapon ~ Jabberwock"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "SpecialAttack"
+      },
+      {
+        "key": "DEFINE",
+        "value": "JabberwockBWDie|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "JabberwockBWSize|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "JabberwockBWDC|0"
+      },
+      {
+        "key": "DESC",
+        "value": "Cone of Fire ~ %1d%2 DC %3 Fortitude Half|JabberwockBWDie|JabberwockBWSize|JabberwockBWDC"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/dragonwing_games/bastion_press/faeries/faeries_abilities_racial.lst",
+    "sha256": "2b6c0776bfc5f0a80e1998d649c6376d96085106e8e3d12b8a447abac034b876",
+    "line": 119,
+    "record_key": "Breath Weapon ~ Jabberwock"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

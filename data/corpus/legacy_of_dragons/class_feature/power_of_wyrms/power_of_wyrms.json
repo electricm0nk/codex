@@ -1,0 +1,52 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T06:47:31Z",
+  "data": {
+    "key": "Power of Wyrms ~ Bludgeoning",
+    "name": "Power of Wyrms",
+    "class": "Bloodrager",
+    "description": "You gain immunity to paralysis, sleep, and bludgeoning damage. You also gain blindsense 60 feet. You have these benefits constantly, even while not bloodraging.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Power of Wyrms ~ Bludgeoning"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Bloodrager Class Feature.SpecialQuality.Supernatural"
+      },
+      {
+        "key": "DESC",
+        "value": "You gain immunity to paralysis, sleep, and bludgeoning damage. You also gain blindsense 60 feet. You have these benefits constantly, even while not bloodraging."
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Immunity to Bludgeoning Damage"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.20"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/legacy_of_dragons/lod_abilities_class.lst",
+    "sha256": "439b1aa76c4a30fba91ce4f719ed946d3163ebe5c0de69bed94c781ed23496a9",
+    "line": 103,
+    "record_key": "Power of Wyrms ~ Bludgeoning"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

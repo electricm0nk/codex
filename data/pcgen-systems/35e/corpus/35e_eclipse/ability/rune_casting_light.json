@@ -1,0 +1,60 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:22:14Z",
+  "data": {
+    "key": "Rune Casting (Light)",
+    "name": "Rune Casting (Light)",
+    "description": "Your caster level is %1 [Rune Casting Skill/2], your Spell Level is %2 [Rune Mastery Skill/4]. Each Spell Level costs 1 mana to cast.",
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "SpellCasterOutput"
+      },
+      {
+        "key": "DEFINE",
+        "value": "RCLight|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "RMLight|0"
+      },
+      {
+        "key": "DESC",
+        "value": "Your caster level is %1 [Rune Casting Skill/2], your Spell Level is %2 [Rune Mastery Skill/4]. Each Spell Level costs 1 mana to cast.|round(RCLight/2)|round(RMLight/4)"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|RCLight|skillinfo(\"TOTAL\",\"Rune Casting (Light)\")"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|RMLight|skillinfo(\"TOTAL\",\"Rune Casting (Light)\")"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.97"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/distant_horizons_games/eclipse_d20_classless/eclipse_abilities_misc.lst",
+    "sha256": "150c30fea0b5abc3eb8e5d9d6e0fb71f4ebe4c7019691b81b8e265d015b554d8",
+    "line": 302,
+    "record_key": "Rune Casting (Light)"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

@@ -1,0 +1,110 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-26T20:03:45Z",
+  "data": {
+    "key": "[redacted PI]",
+    "name": "[redacted PI]",
+    "raw_tokens": [
+      {
+        "key": "KEYSTAT",
+        "value": "WIS"
+      },
+      {
+        "key": "USEUNTRAINED",
+        "value": "NO"
+      },
+      {
+        "key": "TYPE",
+        "value": "Wisdom"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.64"
+      }
+    ],
+    "mods": [
+      {
+        "path": "spycraft/crafty_games/spycraft/spycraft/spycraft_skills_mod.lst",
+        "line": 40,
+        "raw_tokens": [
+          {
+            "key": "TYPE",
+            "value": "UnlockedPotential"
+          },
+          {
+            "key": "VISIBLE",
+            "value": "DISPLAY"
+          },
+          {
+            "key": "PREVARLTEQ",
+            "value": "skillinfo(\"TOTALRANK\",\"[redacted PI]\"),Allowed_CodexVare028ef056d"
+          },
+          {
+            "key": "BONUS",
+            "value": "SKILL|Display ~ [redacted PI]|var(\"SKILL.[redacted PI].MISC\")"
+          },
+          {
+            "key": "BONUS",
+            "value": "SKILLRANK|Display ~ [redacted PI]|skillinfo(\"TOTALRANK\", \"[redacted PI]\")|TYPE=Base"
+          }
+        ]
+      }
+    ],
+    "effective_tokens": [
+      {
+        "key": "KEYSTAT",
+        "value": "WIS"
+      },
+      {
+        "key": "USEUNTRAINED",
+        "value": "NO"
+      },
+      {
+        "key": "TYPE",
+        "value": "Wisdom"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.64"
+      },
+      {
+        "key": "TYPE",
+        "value": "UnlockedPotential"
+      },
+      {
+        "key": "VISIBLE",
+        "value": "DISPLAY"
+      },
+      {
+        "key": "PREVARLTEQ",
+        "value": "skillinfo(\"TOTALRANK\",\"[redacted PI]\"),Allowed_CodexVare028ef056d"
+      },
+      {
+        "key": "BONUS",
+        "value": "SKILL|Display ~ [redacted PI]|var(\"SKILL.[redacted PI].MISC\")"
+      },
+      {
+        "key": "BONUS",
+        "value": "SKILLRANK|Display ~ [redacted PI]|skillinfo(\"TOTALRANK\", \"[redacted PI]\")|TYPE=Base"
+      }
+    ],
+    "description": null
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "spycraft/crafty_games/spycraft/spycraft/spycraft_skills.lst",
+    "sha256": "e60b30bfc73ab9f9dd65bc756c25b66a4389d54ec88b3d9c22b62a37d93e1ebd",
+    "line": 45,
+    "record_key": "[redacted PI]"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:simple_filename_kind_ingest"
+  ],
+  "license": "PI-REDACTED",
+  "pi_field": "effective_tokens,key,mods,name",
+  "pi_marker": "redacted",
+  "codex_generated_name": false,
+  "rename": null
+}

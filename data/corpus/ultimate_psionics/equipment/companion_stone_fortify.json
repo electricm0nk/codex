@@ -5,7 +5,7 @@
     "cost_gp": 9000.0,
     "description": "1/day +4 resistance bonus to saves for 5 minutes",
     "key": "Companion Stone (Fortify)",
-    "name": "Companion Stone of [NAME]",
+    "name": "Companion Stone (Fortify)",
     "raw_bonus_chains": [],
     "raw_tokens": [
       {

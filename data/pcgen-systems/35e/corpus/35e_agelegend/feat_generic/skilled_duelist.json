@@ -1,0 +1,89 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:38:50Z",
+  "data": {
+    "member_types": [
+      "Bravo"
+    ],
+    "key": "Skilled Duelist",
+    "name": "Skilled Duelist",
+    "description": "The character is skilled at making nonlethal attacks with his weapon",
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "FEAT"
+      },
+      {
+        "key": "TYPE",
+        "value": "Cultural"
+      },
+      {
+        "key": "PRETEMPLATE",
+        "value": "1,Region (Valhedar Dominion)"
+      },
+      {
+        "key": "DESC",
+        "value": "The character is skilled at making nonlethal attacks with his weapon"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.92"
+      }
+    ],
+    "mods": [
+      {
+        "path": "35e/fantasy_flight_games/dawn_forge/age_of_legend/agelegend_feats.lst",
+        "line": 188,
+        "raw_tokens": [
+          {
+            "key": "TYPE",
+            "value": "Bravo"
+          }
+        ]
+      }
+    ],
+    "effective_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "FEAT"
+      },
+      {
+        "key": "TYPE",
+        "value": "Cultural"
+      },
+      {
+        "key": "PRETEMPLATE",
+        "value": "1,Region (Valhedar Dominion)"
+      },
+      {
+        "key": "DESC",
+        "value": "The character is skilled at making nonlethal attacks with his weapon"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.92"
+      },
+      {
+        "key": "TYPE",
+        "value": "Bravo"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/fantasy_flight_games/dawn_forge/age_of_legend/agelegend_feats.lst",
+    "sha256": "85f06d6cb1ae7b94edd934fac333f83b037686d24fabc68cf507a080fce6f764",
+    "line": 121,
+    "record_key": "Skilled Duelist"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

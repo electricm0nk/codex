@@ -1,0 +1,56 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:22:50Z",
+  "data": {
+    "key": "Mage Armor ~ At Will Flame Shield",
+    "name": "Mage Armor / At Will Flame Shield",
+    "description": "(as \"Flame Shield\". L1 x L1 x .7 [Personal Only] x 2000) = 1400 GP.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Mage Armor ~ At Will Flame Shield"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "TalentVirtualGoldChoice.EclipseAbilityOutput"
+      },
+      {
+        "key": "DESC",
+        "value": "(as \"Flame Shield\". L1 x L1 x .7 [Personal Only] x 2000) = 1400 GP."
+      },
+      {
+        "key": "BONUS",
+        "value": "COMBAT|AC|4|TYPE=Armor"
+      },
+      {
+        "key": "COST",
+        "value": "1400"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.179"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/distant_horizons_games/the_practical_enchanter/practical_enchanter_abilities_talents.lst",
+    "sha256": "2bbedce86ca3f5f74a5c028ca088faba1e53db399343dc58d35dc8f2441dbda0",
+    "line": 63,
+    "record_key": "Mage Armor ~ At Will Flame Shield"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

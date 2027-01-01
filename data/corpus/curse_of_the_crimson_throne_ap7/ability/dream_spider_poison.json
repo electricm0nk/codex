@@ -1,0 +1,49 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T01:06:56Z",
+  "data": {
+    "key": "Dream Spider Poison",
+    "name": "Dream Spider Poison",
+    "description": "Injury, Fortitude DC %1, initial and secondary damage 1d4 Wis|10+CON",
+    "raw_tokens": [
+      {
+        "key": "OUTPUTNAME",
+        "value": "Poison"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "SpecialQuality.Extraordinary"
+      },
+      {
+        "key": "DESC",
+        "value": "Injury, Fortitude DC %1, initial and secondary damage 1d4 Wis|10+CON"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.82"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/adventure_path/curse_of_the_crimson_throne/ap7/ap7_abilities.lst",
+    "sha256": "0c7cb923eea7cacd503f68482708554fd79369ccd89c6049e7cf29c0e9619007",
+    "line": 7,
+    "record_key": "Dream Spider Poison"
+  },
+  "wiring_class": "derived",
+  "wiring_class_signals": [
+    "derived:prose_formula_segment",
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

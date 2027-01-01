@@ -1,0 +1,29 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-23T12:44:46Z",
+  "data": {
+    "key": "Greater Serpent Lash",
+    "category": "Combat",
+    "name": "Greater Serpent Lash",
+    "description": "Your ability to disarm and pull foes off balance with your whip is impressive. When you make a successful disarm or trip maneuver using the Serpent Lash feat, you can make your additional disarm or trip attempt against any target within your whip's reach. With a reposition maneuver, you can move the target creature to any point within your whip's reach.",
+    "prerequisites": [
+      "PREABILITY:1,CATEGORY=FEAT,Serpent Lash",
+      "PRETOTALAB:4"
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/campaign_setting/rival_guide/rg_feats.lst",
+    "sha256": "d2977dcf3450c5502a2642fc99ab815a431a860123f87d757f1bce1e2f5d1cc3",
+    "line": 5,
+    "record_key": "Greater Serpent Lash"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

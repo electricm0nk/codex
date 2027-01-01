@@ -1,0 +1,60 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-26T22:38:44Z",
+  "data": {
+    "key": "Chanceborn ~ Luck of Heroes",
+    "name": "Luck of Heroes",
+    "description": "The chanceborn character has an uncanny knack for turning a failure into a success by the sheer force of his luck",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Chanceborn ~ Luck of Heroes"
+      },
+      {
+        "key": "SORTKEY",
+        "value": "HeroicPath_Chanceborn"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Extraordinary.SpecialQuality.HeroicPathAbilities.ChancebornHeroicPathAbilities"
+      },
+      {
+        "key": "VISIBLE",
+        "value": "YES"
+      },
+      {
+        "key": "DESC",
+        "value": "The chanceborn character has an uncanny knack for turning a failure into a success by the sheer force of his luck"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "53"
+      },
+      {
+        "key": "ASPECT",
+        "value": "Roll Bonus|%1|4+((TL/5)*2)"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/fantasy_flight_games/midnight_campaign/campaign_setting/midnight_abilities_heroic_path.lst",
+    "sha256": "328194ada675d2e3487a8e04aa536e4f149b6af0d3a6310e05e63cc064a606bd",
+    "line": 60,
+    "record_key": "Chanceborn ~ Luck of Heroes"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

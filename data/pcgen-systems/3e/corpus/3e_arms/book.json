@@ -1,0 +1,134 @@
+{
+  "campaign": "BP - Arms and Armor - Source Book",
+  "files": {
+    "listed_but_absent": [],
+    "listed_from_other_books": [],
+    "not_enumerated": [
+      "arms_profs_armor.lst",
+      "arms_profs_shield.lst",
+      "arms_profs_weap.lst",
+      "arms_race_kit.lst"
+    ],
+    "not_ingested": {
+      "3e/dragonwing_games/bastion_press/arms_and_armor/arms_profs_armor.lst": {
+        "rows": 43,
+        "tag": "ARMORPROF"
+      },
+      "3e/dragonwing_games/bastion_press/arms_and_armor/arms_profs_shield.lst": {
+        "rows": 4,
+        "tag": "SHIELDPROF"
+      },
+      "3e/dragonwing_games/bastion_press/arms_and_armor/arms_profs_weap.lst": {
+        "rows": 109,
+        "tag": "WEAPONPROF"
+      },
+      "3e/dragonwing_games/bastion_press/arms_and_armor/arms_race_kit.lst": {
+        "rows": 25,
+        "tag": "KIT"
+      }
+    },
+    "options_on_files_of_other_books": [],
+    "own": [
+      "3e/dragonwing_games/bastion_press/arms_and_armor/arms_ability_equip.lst",
+      "3e/dragonwing_games/bastion_press/arms_and_armor/arms_ability_race.lst",
+      "3e/dragonwing_games/bastion_press/arms_and_armor/arms_equip.lst",
+      "3e/dragonwing_games/bastion_press/arms_and_armor/arms_equip_armorshield.lst",
+      "3e/dragonwing_games/bastion_press/arms_and_armor/arms_equip_armorshield_specific.lst",
+      "3e/dragonwing_games/bastion_press/arms_and_armor/arms_equip_rodstaffwand.lst",
+      "3e/dragonwing_games/bastion_press/arms_and_armor/arms_equip_weap_ammo.lst",
+      "3e/dragonwing_games/bastion_press/arms_and_armor/arms_equip_weap_ammo_specific.lst",
+      "3e/dragonwing_games/bastion_press/arms_and_armor/arms_equip_weap_melee.lst",
+      "3e/dragonwing_games/bastion_press/arms_and_armor/arms_equip_weap_melee_specific.lst",
+      "3e/dragonwing_games/bastion_press/arms_and_armor/arms_equip_weap_ranged.lst",
+      "3e/dragonwing_games/bastion_press/arms_and_armor/arms_equip_weap_ranged_specific.lst",
+      "3e/dragonwing_games/bastion_press/arms_and_armor/arms_equip_wondrous.lst",
+      "3e/dragonwing_games/bastion_press/arms_and_armor/arms_equipmod.lst",
+      "3e/dragonwing_games/bastion_press/arms_and_armor/arms_profs_weap.lst",
+      "3e/dragonwing_games/bastion_press/arms_and_armor/arms_profs_armor.lst",
+      "3e/dragonwing_games/bastion_press/arms_and_armor/arms_profs_shield.lst",
+      "3e/dragonwing_games/bastion_press/arms_and_armor/arms_race.lst",
+      "3e/dragonwing_games/bastion_press/arms_and_armor/arms_race_kit.lst"
+    ],
+    "read_as_windows_1252": []
+  },
+  "game_mode": "3e",
+  "generated_by": "scripts/book_lane.py",
+  "id": "3e_arms",
+  "kinds": {
+    "ability": {
+      "excluded": {},
+      "held": 17,
+      "pcgen": 17
+    },
+    "equipment": {
+      "excluded": {},
+      "held": 408,
+      "pcgen": 408
+    },
+    "equipment_modifier": {
+      "excluded": {},
+      "held": 252,
+      "pcgen": 252
+    },
+    "monster": {
+      "excluded": {},
+      "held": 5,
+      "pcgen": 5
+    }
+  },
+  "license": {
+    "copyright_lines": 5,
+    "islicensed": null,
+    "isogl": true,
+    "license_lines": 0,
+    "license_lines_claiming_names": [],
+    "pi_names": 0,
+    "pi_review": "not needed",
+    "records_processed": 682,
+    "records_redacted": 0,
+    "third_party_copyright_lines": [
+      3,
+      5
+    ]
+  },
+  "needs": [],
+  "oracle_sha": "7f818006e371188e5717fd18d74d18a420747fc6",
+  "pcgen_path": "3e/dragonwing_games/bastion_press/arms_and_armor/arms.pcc",
+  "rows": {
+    "mod_rows_as_records": 0,
+    "mod_rows_merged": 0,
+    "mod_rows_not_merged": [],
+    "not_units": {},
+    "pcc_rule_lines": [],
+    "source_rows": 682
+  },
+  "schema_version": 1,
+  "system": "3e",
+  "todo": [
+    {
+      "command": "grep -h '^COPYRIGHT:' \"$PCGEN_CORPUS_ROOT/3e/dragonwing_games/bastion_press/arms_and_armor/arms.pcc\"",
+      "what": "third-party COPYRIGHT line(s) [3, 5] (1-based, among the COPYRIGHT: lines): review the units they name before records ship",
+      "where": "3e/dragonwing_games/bastion_press/arms_and_armor/arms.pcc"
+    },
+    {
+      "command": "grep -c -v -E '^(#|[[:space:]]*$|SOURCE[A-Z]*:)' \"$PCGEN_CORPUS_ROOT/3e/dragonwing_games/bastion_press/arms_and_armor/arms_profs_armor.lst\"",
+      "what": "43 row(s) of 1 ARMORPROF file(s) not ingested: no record shape for the kind (book.json files.not_ingested)",
+      "where": "3e/dragonwing_games/bastion_press/arms_and_armor/arms_profs_armor.lst"
+    },
+    {
+      "command": "grep -c -v -E '^(#|[[:space:]]*$|SOURCE[A-Z]*:)' \"$PCGEN_CORPUS_ROOT/3e/dragonwing_games/bastion_press/arms_and_armor/arms_race_kit.lst\"",
+      "what": "25 row(s) of 1 KIT file(s) not ingested: no record shape for the kind (book.json files.not_ingested)",
+      "where": "3e/dragonwing_games/bastion_press/arms_and_armor/arms_race_kit.lst"
+    },
+    {
+      "command": "grep -c -v -E '^(#|[[:space:]]*$|SOURCE[A-Z]*:)' \"$PCGEN_CORPUS_ROOT/3e/dragonwing_games/bastion_press/arms_and_armor/arms_profs_shield.lst\"",
+      "what": "4 row(s) of 1 SHIELDPROF file(s) not ingested: no record shape for the kind (book.json files.not_ingested)",
+      "where": "3e/dragonwing_games/bastion_press/arms_and_armor/arms_profs_shield.lst"
+    },
+    {
+      "command": "grep -c -v -E '^(#|[[:space:]]*$|SOURCE[A-Z]*:)' \"$PCGEN_CORPUS_ROOT/3e/dragonwing_games/bastion_press/arms_and_armor/arms_profs_weap.lst\"",
+      "what": "109 row(s) of 1 WEAPONPROF file(s) not ingested: no record shape for the kind (book.json files.not_ingested)",
+      "where": "3e/dragonwing_games/bastion_press/arms_and_armor/arms_profs_weap.lst"
+    }
+  ]
+}

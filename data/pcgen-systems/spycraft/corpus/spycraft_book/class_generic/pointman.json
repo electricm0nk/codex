@@ -1,0 +1,324 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-26T20:03:45Z",
+  "data": {
+    "key": "Pointman",
+    "name": "Pointman",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "HD",
+        "value": "10"
+      },
+      {
+        "key": "TYPE",
+        "value": "Base.PC"
+      },
+      {
+        "key": "MAXLEVEL",
+        "value": "20"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.26"
+      },
+      {
+        "key": "BONUS",
+        "value": "COMBAT|BASEAB|(classlevel(\"APPLIEDAS=NONEPIC\")*3)/4|TYPE=Base.REPLACE"
+      },
+      {
+        "key": "BONUS",
+        "value": "COMBAT|AC|(floor((CL*3)/5))-(floor(CL/5))|TYPE=ClassDefense.REPLACE"
+      },
+      {
+        "key": "BONUS",
+        "value": "COMBAT|INITIATIVE|(floor((CL*3)/5))-(floor(CL/5))"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|BASE.Will|(classlevel(\"APPLIEDAS=NONEPIC\")/2)+2"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|BASE.Reflex,BASE.Fortitude|(((classlevel(\"APPLIEDAS=NONEPIC\")+3)*2)/5)"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|BUDGETPOINTS|CL*3"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|GADGETPOINTS|(CL*3)/4"
+      },
+      {
+        "key": "FACT",
+        "value": "Abb|Ptm"
+      }
+    ],
+    "class_lines": [
+      {
+        "line": 70,
+        "head": "CLASS:Pointman",
+        "raw_tokens": [
+          {
+            "key": "STARTSKILLPTS",
+            "value": "6"
+          },
+          {
+            "key": "CSKILL",
+            "value": "Bluff|Bureaucracy|TYPE=Craft|Diplomacy|Driver|First Aid|TYPE=Knowledge|TYPE=Profession|Sense Motive|TYPE=Sport"
+          }
+        ]
+      },
+      {
+        "line": 72,
+        "head": "2",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Assistance ~ Pointman"
+          }
+        ]
+      },
+      {
+        "line": 73,
+        "head": "3",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Lead ~ Pointman"
+          }
+        ]
+      },
+      {
+        "line": 74,
+        "head": "4",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Tactics ~ Pointman"
+          }
+        ]
+      },
+      {
+        "line": 75,
+        "head": "10",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Serendipity ~ Pointman"
+          }
+        ]
+      },
+      {
+        "line": 76,
+        "head": "14",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Strategy ~ Pointman"
+          }
+        ]
+      },
+      {
+        "line": 78,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "FEAT|AUTOMATIC|Armor Proficiency (Light)|Armor Proficiency (Medium)|Weapon Group Proficiency (Handgun)|Weapon Group Proficiency (Melee)|Weapon Group Proficiency (Rifle)"
+          }
+        ]
+      },
+      {
+        "line": 79,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "ABILITYPOOL|Versatility Choice|6"
+          },
+          {
+            "key": "TEMPLATE",
+            "value": "Class Core Ability"
+          }
+        ]
+      },
+      {
+        "line": 80,
+        "head": "2",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "VAR|Assistance|2"
+          }
+        ]
+      },
+      {
+        "line": 81,
+        "head": "3",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "ABILITYPOOL|Versatility Choice Choice|1"
+          },
+          {
+            "key": "BONUS",
+            "value": "VAR|PointmanLead|(CL-1)/2"
+          }
+        ]
+      },
+      {
+        "line": 82,
+        "head": "4",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "VAR|TacticsBonus|1"
+          },
+          {
+            "key": "BONUS",
+            "value": "VAR|TacticsPerSession|CL/4"
+          }
+        ]
+      },
+      {
+        "line": 83,
+        "head": "6",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "ABILITYPOOL|Pointman Crossclass Choice|1"
+          },
+          {
+            "key": "BONUS",
+            "value": "ABILITYPOOL|Versatility Choice|1"
+          }
+        ]
+      },
+      {
+        "line": 84,
+        "head": "8",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "VAR|TacticsBonus|1"
+          }
+        ]
+      },
+      {
+        "line": 85,
+        "head": "9",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "ABILITYPOOL|Pointman Crossclass Choice|1"
+          },
+          {
+            "key": "BONUS",
+            "value": "ABILITYPOOL|Versatility Choice|1"
+          }
+        ]
+      },
+      {
+        "line": 86,
+        "head": "10",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "VAR|Serendipity|CL/10"
+          }
+        ]
+      },
+      {
+        "line": 87,
+        "head": "11",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "VAR|Assistance|2"
+          }
+        ]
+      },
+      {
+        "line": 88,
+        "head": "12",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "ABILITYPOOL|Pointman Crossclass Choice|1"
+          },
+          {
+            "key": "BONUS",
+            "value": "ABILITYPOOL|Versatility Choice|1"
+          }
+        ]
+      },
+      {
+        "line": 89,
+        "head": "15",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "ABILITYPOOL|Pointman Crossclass Choice|1"
+          },
+          {
+            "key": "BONUS",
+            "value": "ABILITYPOOL|Versatility Choice|1"
+          }
+        ]
+      },
+      {
+        "line": 90,
+        "head": "16",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "VAR|TacticsBonus|1"
+          }
+        ]
+      },
+      {
+        "line": 91,
+        "head": "18",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "ABILITYPOOL|Pointman Crossclass Choice|1"
+          },
+          {
+            "key": "BONUS",
+            "value": "ABILITYPOOL|Versatility Choice|1"
+          }
+        ]
+      },
+      {
+        "line": 92,
+        "head": "19",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "VAR|Assistance|6"
+          }
+        ]
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "spycraft/crafty_games/spycraft/spycraft/spycraft_classes.lst",
+    "sha256": "72c38e44c9eb2c850d2c8dd02dfccf1ad6f880a15c2deb6b7a4a56f9e3c000d7",
+    "line": 68,
+    "record_key": "Pointman"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

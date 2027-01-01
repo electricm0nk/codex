@@ -1,0 +1,52 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-15T17:53:56Z",
+  "data": {
+    "key": "Steelbound Fighter ~ Steelbound Weapon",
+    "name": "Steelbound Weapon",
+    "class": "Fighter",
+    "description": "A steelbound fighter selects one type of weapon (such as shortswords, longbows, or heavy flails). He gains Weapon Focus with that specific weapon. Whenever he isn’t wielding or carrying at least one weapon of this type (the weapon can be broken but not destroyed), a steelbound fighter takes a –2 penalty to his Wisdom score and can’t benefit from his fighter class abilities (excluding bonus feats gained from fighter levels). Once the steelbound fighter’s weapon awakens (see steelbound awakening), these penalties apply whenever the fighter isn’t carrying or wielding that particular weapon.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Steelbound Fighter ~ Steelbound Weapon"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Fighter Class Feature.SteelboundFighterClassFeatures.SpecialQuality.Extraordinary"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.22"
+      },
+      {
+        "key": "DESC",
+        "value": "A steelbound fighter selects one type of weapon (such as shortswords, longbows, or heavy flails). He gains Weapon Focus with that specific weapon. Whenever he isn’t wielding or carrying at least one weapon of this type (the weapon can be broken but not destroyed), a steelbound fighter takes a –2 penalty to his Wisdom score and can’t benefit from his fighter class abilities (excluding bonus feats gained from fighter levels). Once the steelbound fighter’s weapon awakens (see steelbound awakening), these penalties apply whenever the fighter isn’t carrying or wielding that particular weapon."
+      },
+      {
+        "key": "ADD",
+        "value": "FEAT|Weapon Focus"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/haunted_heroes_handbook/hhh_abilities_class.lst",
+    "sha256": "702536dc1341f2a4f0c4f2640dcad73cbad4271d36f094dbb7a3097c2e7ee93e",
+    "line": 48,
+    "record_key": "Steelbound Fighter ~ Steelbound Weapon"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

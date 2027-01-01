@@ -1,0 +1,32 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "data": {
+    "key": "SITES M9 (9mm autoloader)",
+    "name": "SITES M9 (9mm autoloader)",
+    "description": null,
+    "mod_of": {
+      "kind": "equipment",
+      "key": "SITES M9 (9mm autoloader)",
+      "category": null
+    },
+    "raw_tokens": [
+      {
+        "key": "EQMOD",
+        "value": "ARMR_PENETRATION_FIREARM|1"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "modern/rpg_objects/modern_dispatch/001_alternate_armors/moderndispatch001_equip_weap_ranged_firearms.lst",
+    "sha256": "2232aa13650ce83219a2ed0b1ba9cb4d48ee0c0ee56c75f9e072332c801ee702",
+    "line": 19,
+    "record_key": "SITES M9 (9mm autoloader).MOD"
+  },
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

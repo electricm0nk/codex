@@ -1,0 +1,66 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-26T22:38:44Z",
+  "data": {
+    "key": "Plains Sarcosan ~ Natural Horsemen",
+    "name": "Natural Horsemen",
+    "description": "Many Sarcosans ride as soon as they learn to walk, and someone of another race that rides well is said to \"take to a horse like a Sarcosan.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Plains Sarcosan ~ Natural Horsemen"
+      },
+      {
+        "key": "SORTKEY",
+        "value": "Racial_PlainsSarcosan"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "RacialTraits.SpecialQuality.SarcosanPlainsRacialAbilities"
+      },
+      {
+        "key": "VISIBLE",
+        "value": "YES"
+      },
+      {
+        "key": "DESC",
+        "value": "Many Sarcosans ride as soon as they learn to walk, and someone of another race that rides well is said to \"take to a horse like a Sarcosan."
+      },
+      {
+        "key": "BONUS",
+        "value": "SITUATION|Ride=Horse,Handle Animal=Horse,Concentration=Horse|4|TYPE=Racial"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "37"
+      },
+      {
+        "key": "ASPECT",
+        "value": "SkillBonus|+4 racial bonus to Ride and Handle Animal checks when working with horses."
+      },
+      {
+        "key": "TEMPBONUS",
+        "value": "PC|COMBAT|DAMAGE.Melee|1|TYPE=Racial"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/fantasy_flight_games/midnight_campaign/campaign_setting/midnight_abilities_racial.lst",
+    "sha256": "cf0da9581433b980a620340c0c7921089030f5e3d2542d45b6c8dd043f05fbf0",
+    "line": 76,
+    "record_key": "Plains Sarcosan ~ Natural Horsemen"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

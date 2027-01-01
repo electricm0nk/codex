@@ -1,0 +1,52 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:30:33Z",
+  "data": {
+    "key": "Darkness ~ Tiefling Paragon",
+    "name": "Darkness",
+    "description": "At 2nd level, a tiefling paragon can use her darkness spell-like ability three times per day.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Darkness ~ Tiefling Paragon"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "SpecialQuality.SpellLike"
+      },
+      {
+        "key": "DESC",
+        "value": "At 2nd level, a tiefling paragon can use her darkness spell-like ability three times per day."
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|TieflingDarknessTimes|2"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.46"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/wizards_of_the_coast/unearthed_arcana/ua_abilities_class.lst",
+    "sha256": "879da9ab9dad462548fe120ed788dd1e5e70ddcc61cbfeaffc36cfa0bc9aa7db",
+    "line": 364,
+    "record_key": "Darkness ~ Tiefling Paragon"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

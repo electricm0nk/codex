@@ -1,0 +1,60 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:22:14Z",
+  "data": {
+    "key": "Art of the Occult ~ One Gesture",
+    "name": "Art of the Occult / One Gesture",
+    "description": "(Varies, requires The Hidden Way). You can unleash minor, pre-prepared, 'art-related' magics with a single gesture, note, etc., as a Move-Equivalent Action once a round. This is simply a version of Power Words (page 39) with Corrupted effects restricting it to a particular theme. Numerous other special abilities can be created by simply buying the ability and requiring a use of mystic art to invoke it. For example, a harper who wanted to be able to enhance a spellcaster's abilities could buy Mana and Blessing (Specialized: Requires a use of mystic artist to invoke) so as to be able to power other character's magic with art.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Art of the Occult ~ One Gesture"
+      },
+      {
+        "key": "SORTKEY",
+        "value": "Mystic Artist_9c"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Paths.MysticArtistOutput.MysticArtistSkillTotal.ArtoftheOccult"
+      },
+      {
+        "key": "PREABILITY",
+        "value": "1,CATEGORY=Special Ability,Art of the Occult ~ The Hidden Way"
+      },
+      {
+        "key": "DESC",
+        "value": "(Varies, requires The Hidden Way). You can unleash minor, pre-prepared, 'art-related' magics with a single gesture, note, etc., as a Move-Equivalent Action once a round. This is simply a version of Power Words (page 39) with Corrupted effects restricting it to a particular theme. Numerous other special abilities can be created by simply buying the ability and requiring a use of mystic art to invoke it. For example, a harper who wanted to be able to enhance a spellcaster's abilities could buy Mana and Blessing (Specialized: Requires a use of mystic artist to invoke) so as to be able to power other character's magic with art."
+      },
+      {
+        "key": "COST",
+        "value": "6"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.91"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/distant_horizons_games/eclipse_d20_classless/eclipse_abilities_paths.lst",
+    "sha256": "3f67f3883b6c75ba41ab60f4619ac522fd536197d3783e68a97c1a082beb50d5",
+    "line": 425,
+    "record_key": "Art of the Occult ~ One Gesture"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

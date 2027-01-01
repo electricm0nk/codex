@@ -1,0 +1,64 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:30:33Z",
+  "data": {
+    "key": "Item Familiar",
+    "name": "Item Familiar",
+    "description": "Choose a permanent magic item that you possess. You establish a link to that magic item, and the item improves in capability as you gain levels.",
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "FEAT"
+      },
+      {
+        "key": "TYPE",
+        "value": "General"
+      },
+      {
+        "key": "PREPCLEVEL",
+        "value": "MIN=3"
+      },
+      {
+        "key": "DESC",
+        "value": "Choose a permanent magic item that you possess. You establish a link to that magic item, and the item improves in capability as you gain levels."
+      },
+      {
+        "key": "ABILITY",
+        "value": "Item Familiar Selections|AUTOMATIC|Item Familiar Features"
+      },
+      {
+        "key": "FOLLOWERS",
+        "value": "Item Familiar|1"
+      },
+      {
+        "key": "COMPANIONLIST",
+        "value": "Item Familiar|Item Familiar"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.170"
+      },
+      {
+        "key": "BENEFIT",
+        "value": " By establishing a link to a particular item, you enable that item to gain power as you gain levels. The exact nature of the item and the powers are described in the following text. Special: If you ever lose the chosen item (have it removed from your possession for a continuous period of more than one day per level) or if the item is destroyed, you automatically lose 200 XP per level as well as all benefits derived from possessing the linked item (plus any resources you put into the item). If you recover the item, you regain these XP. You may replace a lost or destroyed item familiar after you have advanced one level, as if you were gaining an item familiar for the first time."
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/wizards_of_the_coast/unearthed_arcana/ua_feats.lst",
+    "sha256": "a603b20ecd9b1ce419b2face7d8632614347c904d30818fefb2acb25cbc37aba",
+    "line": 15,
+    "record_key": "Item Familiar"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

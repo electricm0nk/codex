@@ -1,0 +1,39 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-23T09:39:00Z",
+  "data": {
+    "key": "Masterpiece Activation DiscipleDoctrine",
+    "name": "Masterpiece Activation DiscipleDoctrine",
+    "raw_tokens": [
+      {
+        "key": "VISIBLE",
+        "value": "NO"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Masterpiece ~ Kaminari Drums|PREMULT:1,[PRESPELL:1,Masterpiece (Kaminari Drums)],[PREABILITY:1,CATEGORY=FEAT,Masterpiece (Kaminari Drums)]"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Masterpiece ~ Spirit of the Horse|PREMULT:1,[PRESPELL:1,Masterpiece (Spirit of the Horse)],[PREABILITY:1,CATEGORY=FEAT,Masterpiece (Spirit of the Horse)]"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/disciples_doctrine/dd_templates.lst",
+    "sha256": "b433cec15363afb48ab6234ac8c83357ea408b787dcbf95d50548a47cfdc322c",
+    "line": 10,
+    "record_key": "Masterpiece Activation DiscipleDoctrine"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

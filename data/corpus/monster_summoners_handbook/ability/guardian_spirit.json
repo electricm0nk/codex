@@ -1,0 +1,48 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-23T09:45:42Z",
+  "data": {
+    "key": "Guardian Spirit",
+    "name": "Guardian Spirit",
+    "description": "Special Attacks: If the guardian spirit has extraordinary or supernatural abilities that deal hit point damage measured in dice, the number of dice increases by an amount equal to the level of spell used to conjure it - 3. If the ability requires at least a standard action to activate and has an instantaneous duration, the damage increases by an additional die.",
+    "raw_tokens": [
+      {
+        "key": "SORTKEY",
+        "value": "Guardian Spirit 01"
+      },
+      {
+        "key": "KEY",
+        "value": "Guardian Spirit"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "SpecialAttack"
+      },
+      {
+        "key": "DESC",
+        "value": "Special Attacks: If the guardian spirit has extraordinary or supernatural abilities that deal hit point damage measured in dice, the number of dice increases by an amount equal to the level of spell used to conjure it - 3. If the ability requires at least a standard action to activate and has an instantaneous duration, the damage increases by an additional die."
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/monster_summoners_handbook/msh_abilities.lst",
+    "sha256": "b26069be94fd180b83ca234c629b709000d74e24f26bc6727f453a667f71586c",
+    "line": 26,
+    "record_key": "Guardian Spirit"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

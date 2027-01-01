@@ -5,7 +5,7 @@
     "cost_gp": 11250.0,
     "description": "Touch attack, 3d8 damage + 1/level (max +15).",
     "key": "Wand of Inflict Serious Wounds",
-    "name": "Wand",
+    "name": "Wand of Inflict Serious Wounds",
     "raw_bonus_chains": [],
     "raw_tokens": [
       {

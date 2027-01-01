@@ -1,0 +1,32 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "data": {
+    "key": "Mystic Artist ~ Multiple Skill",
+    "name": "Mystic Artist ~ Multiple Skill",
+    "description": null,
+    "mod_of": {
+      "kind": "ability",
+      "key": "Mystic Artist ~ Multiple Skill",
+      "category": "Special Ability"
+    },
+    "raw_tokens": [
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Mystic Artist Skill ~ Perform (Wind Instruments)|PREABILITY:1,CATEGORY=Special Ability,Mystic Artist ~ Multiple Skill (Perform (Wind Instruments))"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/distant_horizons_games/eclipse_d20_classless/rsrd_support/eclipse_rsrd_abilities_skills.lst",
+    "sha256": "532629721e36c86a3b8df987171e0efbd8f71177777e039ecbfbc718fc5adc65",
+    "line": 96,
+    "record_key": "CATEGORY=Special Ability|Mystic Artist ~ Multiple Skill.MOD"
+  },
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

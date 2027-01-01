@@ -1,0 +1,60 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:22:14Z",
+  "data": {
+    "key": "Test of Wills ~ Binding",
+    "name": "Test of Wills / Binding",
+    "description": "(+9 CP) requires Frightened and allows the user, if victorious, to issue acommand to the loser. These commands must be short, simple orders. While the target must follow them for the duration of the effect it will not normally attack its allies or commit suicide unless it has severe loyalty issues or just plain lacks sanity. Some effects, like commanding a fiend to return to its native plane, can effectively take a creature out without resistance or further complications.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Test of Wills ~ Binding"
+      },
+      {
+        "key": "SORTKEY",
+        "value": "Test of Wills_1f / Binding"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "General.EclipseAbilityOutput.Abilities.Corruptable"
+      },
+      {
+        "key": "PREABILITY",
+        "value": "1,CATEGORY=Special Ability,Test of Wills"
+      },
+      {
+        "key": "DESC",
+        "value": "(+9 CP) requires Frightened and allows the user, if victorious, to issue acommand to the loser. These commands must be short, simple orders. While the target must follow them for the duration of the effect it will not normally attack its allies or commit suicide unless it has severe loyalty issues or just plain lacks sanity. Some effects, like commanding a fiend to return to its native plane, can effectively take a creature out without resistance or further complications."
+      },
+      {
+        "key": "COST",
+        "value": "6"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.46"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/distant_horizons_games/eclipse_d20_classless/eclipse_abilities.lst",
+    "sha256": "21e88645f8d6f1ba5d17efb01ba03ddfb8704cd56abbc8052133373690a6652c",
+    "line": 811,
+    "record_key": "Test of Wills ~ Binding"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

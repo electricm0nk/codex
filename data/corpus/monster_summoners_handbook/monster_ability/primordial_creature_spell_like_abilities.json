@@ -1,0 +1,34 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T03:05:03Z",
+  "data": {
+    "codex_generated_name": false,
+    "corpus_key": "Primordial Creature ~ Spell-Like Abilities",
+    "delivery": "SpellLike",
+    "description": null,
+    "description_variables": [],
+    "facet": "SpecialQuality",
+    "key": "monster_summoners_handbook:monster_ability:primordial_creature_spell_like_abilities",
+    "name": "Primordial Creature ~ Spell-Like Abilities",
+    "owners": [],
+    "rename": null,
+    "source_page": "p.19",
+    "traits": []
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/monster_summoners_handbook/msh_abilities_race.lst",
+    "sha256": "635d8a85af6b205653d55c67d57035d03ed1f6b955cdf572e4366aabe509bac1",
+    "line": 20,
+    "record_key": "Primordial Creature ~ Spell-Like Abilities"
+  },
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "wiring_class": "computed",
+  "wiring_class_signals": [
+    "computed:pre_guard",
+    "derived:spells"
+  ]
+}

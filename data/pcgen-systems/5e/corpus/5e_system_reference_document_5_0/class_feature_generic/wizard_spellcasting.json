@@ -1,0 +1,330 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-27T01:05:02Z",
+  "data": {
+    "key": "Wizard ~ Spellcasting",
+    "name": "Spellcasting",
+    "description": "As a student of arcane magic, you have a spellbook containing spells that show the first glimmerings of your true power. See chapter 10 for the general rules of spellcasting and chapter 11 for the wizard spell list.  Spell save DC %1; Spell attack modifier +%2",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Wizard ~ Spellcasting"
+      },
+      {
+        "key": "SORTKEY",
+        "value": "Class"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Wizard Class Feature.Class Feature.SpecialQuality"
+      },
+      {
+        "key": "DESC",
+        "value": "As a student of arcane magic, you have a spellbook containing spells that show the first glimmerings of your true power. See chapter 10 for the general rules of spellcasting and chapter 11 for the wizard spell list.  Spell save DC %1; Spell attack modifier +%2|WizardSpellDC|Proficiency_Bonus+INT"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p."
+      }
+    ],
+    "mods": [
+      {
+        "path": "5e/wizards_of_the_coast/srd5/srd5_abilities_class.lst",
+        "line": 970,
+        "raw_tokens": [
+          {
+            "key": "DEFINE",
+            "value": "WizardCast1|0"
+          },
+          {
+            "key": "BONUS",
+            "value": "VAR|WizardCast1|SpellSlotsLVL1"
+          }
+        ]
+      },
+      {
+        "path": "5e/wizards_of_the_coast/srd5/srd5_abilities_class.lst",
+        "line": 971,
+        "raw_tokens": [
+          {
+            "key": "DEFINE",
+            "value": "WizardCast2|0"
+          },
+          {
+            "key": "BONUS",
+            "value": "VAR|WizardCast2|SpellSlotsLVL2"
+          }
+        ]
+      },
+      {
+        "path": "5e/wizards_of_the_coast/srd5/srd5_abilities_class.lst",
+        "line": 972,
+        "raw_tokens": [
+          {
+            "key": "DEFINE",
+            "value": "WizardCast3|0"
+          },
+          {
+            "key": "BONUS",
+            "value": "VAR|WizardCast3|SpellSlotsLVL3"
+          }
+        ]
+      },
+      {
+        "path": "5e/wizards_of_the_coast/srd5/srd5_abilities_class.lst",
+        "line": 973,
+        "raw_tokens": [
+          {
+            "key": "DEFINE",
+            "value": "WizardCast4|0"
+          },
+          {
+            "key": "BONUS",
+            "value": "VAR|WizardCast4|SpellSlotsLVL4"
+          }
+        ]
+      },
+      {
+        "path": "5e/wizards_of_the_coast/srd5/srd5_abilities_class.lst",
+        "line": 974,
+        "raw_tokens": [
+          {
+            "key": "DEFINE",
+            "value": "WizardCast5|0"
+          },
+          {
+            "key": "BONUS",
+            "value": "VAR|WizardCast5|SpellSlotsLVL5"
+          }
+        ]
+      },
+      {
+        "path": "5e/wizards_of_the_coast/srd5/srd5_abilities_class.lst",
+        "line": 975,
+        "raw_tokens": [
+          {
+            "key": "DEFINE",
+            "value": "WizardCast6|0"
+          },
+          {
+            "key": "BONUS",
+            "value": "VAR|WizardCast6|SpellSlotsLVL6"
+          }
+        ]
+      },
+      {
+        "path": "5e/wizards_of_the_coast/srd5/srd5_abilities_class.lst",
+        "line": 976,
+        "raw_tokens": [
+          {
+            "key": "DEFINE",
+            "value": "WizardCast7|0"
+          },
+          {
+            "key": "BONUS",
+            "value": "VAR|WizardCast7|SpellSlotsLVL7"
+          }
+        ]
+      },
+      {
+        "path": "5e/wizards_of_the_coast/srd5/srd5_abilities_class.lst",
+        "line": 977,
+        "raw_tokens": [
+          {
+            "key": "DEFINE",
+            "value": "WizardCast8|0"
+          },
+          {
+            "key": "BONUS",
+            "value": "VAR|WizardCast8|SpellSlotsLVL8"
+          }
+        ]
+      },
+      {
+        "path": "5e/wizards_of_the_coast/srd5/srd5_abilities_class.lst",
+        "line": 978,
+        "raw_tokens": [
+          {
+            "key": "DEFINE",
+            "value": "WizardCast9|0"
+          },
+          {
+            "key": "BONUS",
+            "value": "VAR|WizardCast9|SpellSlotsLVL9"
+          }
+        ]
+      },
+      {
+        "path": "5e/wizards_of_the_coast/srd5/srd5_abilities_class.lst",
+        "line": 981,
+        "raw_tokens": [
+          {
+            "key": "DEFINE",
+            "value": "WizardPreparedSlots|0"
+          },
+          {
+            "key": "BONUS",
+            "value": "SPELLCAST|CLASS=Wizard;LEVEL=10|WizardPreparedSlots"
+          },
+          {
+            "key": "BONUS",
+            "value": "VAR|WizardPreparedSlots|WizardPreparedBase"
+          }
+        ]
+      },
+      {
+        "path": "5e/wizards_of_the_coast/srd5/srd5_abilities_class.lst",
+        "line": 982,
+        "raw_tokens": [
+          {
+            "key": "DEFINE",
+            "value": "WizardPreparedBase|0"
+          },
+          {
+            "key": "BONUS",
+            "value": "VAR|WizardPreparedBase|INT+WizardLVL"
+          }
+        ]
+      }
+    ],
+    "effective_tokens": [
+      {
+        "key": "KEY",
+        "value": "Wizard ~ Spellcasting"
+      },
+      {
+        "key": "SORTKEY",
+        "value": "Class"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Wizard Class Feature.Class Feature.SpecialQuality"
+      },
+      {
+        "key": "DESC",
+        "value": "As a student of arcane magic, you have a spellbook containing spells that show the first glimmerings of your true power. See chapter 10 for the general rules of spellcasting and chapter 11 for the wizard spell list.  Spell save DC %1; Spell attack modifier +%2|WizardSpellDC|Proficiency_Bonus+INT"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p."
+      },
+      {
+        "key": "DEFINE",
+        "value": "WizardCast1|0"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|WizardCast1|SpellSlotsLVL1"
+      },
+      {
+        "key": "DEFINE",
+        "value": "WizardCast2|0"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|WizardCast2|SpellSlotsLVL2"
+      },
+      {
+        "key": "DEFINE",
+        "value": "WizardCast3|0"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|WizardCast3|SpellSlotsLVL3"
+      },
+      {
+        "key": "DEFINE",
+        "value": "WizardCast4|0"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|WizardCast4|SpellSlotsLVL4"
+      },
+      {
+        "key": "DEFINE",
+        "value": "WizardCast5|0"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|WizardCast5|SpellSlotsLVL5"
+      },
+      {
+        "key": "DEFINE",
+        "value": "WizardCast6|0"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|WizardCast6|SpellSlotsLVL6"
+      },
+      {
+        "key": "DEFINE",
+        "value": "WizardCast7|0"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|WizardCast7|SpellSlotsLVL7"
+      },
+      {
+        "key": "DEFINE",
+        "value": "WizardCast8|0"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|WizardCast8|SpellSlotsLVL8"
+      },
+      {
+        "key": "DEFINE",
+        "value": "WizardCast9|0"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|WizardCast9|SpellSlotsLVL9"
+      },
+      {
+        "key": "DEFINE",
+        "value": "WizardPreparedSlots|0"
+      },
+      {
+        "key": "BONUS",
+        "value": "SPELLCAST|CLASS=Wizard;LEVEL=10|WizardPreparedSlots"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|WizardPreparedSlots|WizardPreparedBase"
+      },
+      {
+        "key": "DEFINE",
+        "value": "WizardPreparedBase|0"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|WizardPreparedBase|INT+WizardLVL"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "5e/wizards_of_the_coast/srd5/srd5_abilities_class.lst",
+    "sha256": "615449ff06930c4c5adb0c0600296050aff7bb25b56d0a2e6c59674d7e603876",
+    "line": 954,
+    "record_key": "Wizard ~ Spellcasting"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

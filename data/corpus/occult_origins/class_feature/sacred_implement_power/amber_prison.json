@@ -1,0 +1,48 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-15T15:21:15Z",
+  "data": {
+    "key": "Sacred Implement Power ~ Amber Prison",
+    "name": "Amber Prison",
+    "class": "Sacred Implement Power",
+    "description": "You can expend 3 points of mental focus to entomb a creature within 40 feet in an amberlike prison, rendering it paralyzed and unconscious for %1 minutes. The amber prison has 20 hit points; destroying the prison frees the creature. A successful Reflex save negates this entombment. Whether or not the saving throw is successful, the creature can’t be the target of this focus power again for 1 day.|OccultistLVL",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Sacred Implement Power ~ Amber Prison"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "SpecialQuality.Supernatural"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.15"
+      },
+      {
+        "key": "DESC",
+        "value": "You can expend 3 points of mental focus to entomb a creature within 40 feet in an amberlike prison, rendering it paralyzed and unconscious for %1 minutes. The amber prison has 20 hit points; destroying the prison frees the creature. A successful Reflex save negates this entombment. Whether or not the saving throw is successful, the creature can’t be the target of this focus power again for 1 day.|OccultistLVL"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/occult_origins/oo_abilities_class.lst",
+    "sha256": "3939510143ab2e494ca8048a7bc6a314a0c8f665271b64218ff5d6bf37f97a39",
+    "line": 157,
+    "record_key": "Sacred Implement Power ~ Amber Prison"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

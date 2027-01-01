@@ -1,0 +1,176 @@
+{
+  "format": "codex.rules_tables/1",
+  "table": "equipment_gap_tables/CURSE_OF_THE_CRIMSON_THRONE_PLAYERS_GUIDE_GAP_ROWS",
+  "licence": {
+    "license": "OGL",
+    "book": "equipment_gap_tables",
+    "screen": "pi_screening::classify_field",
+    "pi_hits": [],
+    "redacted": []
+  },
+  "rows": [
+    {
+      "book": "COTCTPG",
+      "key": "Hide Shirt",
+      "name": "Hide Shirt",
+      "category": "ArmsArmor",
+      "cost_gp": 90.0,
+      "weight_lbs": 25.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "COTCTPG",
+      "key": "Klar",
+      "name": "Klar",
+      "category": "ArmsArmor",
+      "cost_gp": 12.0,
+      "weight_lbs": 6.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "COTCTPG",
+      "key": "Starknife",
+      "name": "Starknife",
+      "category": "ArmsArmor",
+      "cost_gp": 24.0,
+      "weight_lbs": 3.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "COTCTPG",
+      "key": "Klar (as weapon)",
+      "name": "Klar (as weapon)",
+      "category": "ArmsArmor",
+      "cost_gp": 0.0,
+      "weight_lbs": 0.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "COTCTPG",
+      "key": "Earth Breaker",
+      "name": "Earth Breaker",
+      "category": "ArmsArmor",
+      "cost_gp": 40.0,
+      "weight_lbs": 14.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "COTCTPG",
+      "key": "Sawtooth Sabre",
+      "name": "Sawtooth Sabre",
+      "category": "ArmsArmor",
+      "cost_gp": 35.0,
+      "weight_lbs": 2.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "COTCTPG",
+      "key": "Scarf (Bladed)",
+      "name": "Scarf (Bladed)",
+      "category": "ArmsArmor",
+      "cost_gp": 12.0,
+      "weight_lbs": 2.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "COTCTPG",
+      "key": "Shoanti Bola",
+      "name": "Shoanti Bola",
+      "category": "ArmsArmor",
+      "cost_gp": 15.0,
+      "weight_lbs": 2.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "COTCTPG",
+      "key": "Barbarian Chew",
+      "name": "Barbarian Chew",
+      "category": "General",
+      "cost_gp": 15.0,
+      "weight_lbs": 1.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "COTCTPG",
+      "key": "Doctor's Mask",
+      "name": "Doctor's Mask",
+      "category": "General",
+      "cost_gp": 50.0,
+      "weight_lbs": 2.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "COTCTPG",
+      "key": "Harrow Deck",
+      "name": "Harrow Deck",
+      "category": "General",
+      "cost_gp": 100.0,
+      "weight_lbs": 0.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "COTCTPG",
+      "key": "Perfume (Common/1 Dose)",
+      "name": "Perfume (Common/1 Dose)",
+      "category": "General",
+      "cost_gp": 1.0,
+      "weight_lbs": 0.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "COTCTPG",
+      "key": "Perfume (Exotic/1 Dose)",
+      "name": "Perfume (Exotic/1 Dose)",
+      "category": "General",
+      "cost_gp": 10.0,
+      "weight_lbs": 0.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "COTCTPG",
+      "key": "Scarf (Pocketed)",
+      "name": "Scarf (Pocketed)",
+      "category": "General",
+      "cost_gp": 8.0,
+      "weight_lbs": 0.5,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "COTCTPG",
+      "key": "Scarf (Reinforced)",
+      "name": "Scarf (Reinforced)",
+      "category": "General",
+      "cost_gp": 10.0,
+      "weight_lbs": 1.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "COTCTPG",
+      "key": "Codex-Named Unit (equipment_curse_of_the_crimson_throne_players_guide_cotctpg_equip_general_lst_14)",
+      "name": "Codex-Named Unit (equipment_curse_of_the_crimson_throne_players_guide_cotctpg_equip_general_lst_14)",
+      "category": "General",
+      "cost_gp": 50.0,
+      "weight_lbs": 0.0,
+      "description": null,
+      "name_pi_citation": [
+        "cotctpg_equip_general",
+        14
+      ]
+    }
+  ]
+}

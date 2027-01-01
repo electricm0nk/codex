@@ -1,0 +1,49 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-15T10:06:43Z",
+  "data": {
+    "key": "Iron-Ring Striker ~ Empower Combat",
+    "name": "Empower Combat",
+    "class": "Magus",
+    "description": "At 7th level, an iron-ring striker learns to use magic to grant himself the power of a larger creature. As a standard action, he can expend one non-cantrip prepared magus spell to treat his size as if it were larger for the purposes of determining the size modifier to his CMB and CMD, as well as which creatures he can affect with combat maneuvers. For every level of the spell he sacrifices, his effective size increases by one step, up to a maximum of Colossal. For every two effective size increments he increases, he gains a +2 size bonus to Strength, to a maximum of +6. This does not change the iron-ring striker's actual size. This effect lasts for 1 minute per level of the spell sacrificed.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Iron-Ring Striker ~ Empower Combat"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "MagusClassFeatures.IronRingStrikerClassFeatures.SpecialAttack.Supernatural"
+      },
+      {
+        "key": "DESC",
+        "value": "At 7th level, an iron-ring striker learns to use magic to grant himself the power of a larger creature. As a standard action, he can expend one non-cantrip prepared magus spell to treat his size as if it were larger for the purposes of determining the size modifier to his CMB and CMD, as well as which creatures he can affect with combat maneuvers. For every level of the spell he sacrifices, his effective size increases by one step, up to a maximum of Colossal. For every two effective size increments he increases, he gains a +2 size bonus to Strength, to a maximum of +6. This does not change the iron-ring striker's actual size. This effect lasts for 1 minute per level of the spell sacrificed."
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.5"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/martial_arts_handbook/mah_abilities_class.lst",
+    "sha256": "e49667178a3dca3680cdb8e95392216fb7eecfe1311aca4a24cde568ed69f925",
+    "line": 33,
+    "record_key": "Iron-Ring Striker ~ Empower Combat"
+  },
+  "wiring_class": "ambiguous",
+  "wiring_class_signals": [
+    "ambiguous:prose_scaling_phrase",
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

@@ -1,0 +1,30 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T03:04:07Z",
+  "data": {
+    "key": "Tapestry Traveler",
+    "category": "General",
+    "name": "Tapestry Traveler",
+    "description": "Your many visits to the Hao Jin Tapestry demiplane have made you an expert in long-distance travel. You cast spells of the teleportation subschool as though your caster level were 2 higher, and you treat yourself as one step more familiar when teleporting to an established Pathfinder lodge with the teleport spell. If you can teleport as a supernatural ability, you treat your class level as if it were 2 higher when calculating the total distance that you can travel with this ability.",
+    "prerequisites": [
+      "PRETEXT:Prerequisite: Character level 5th.",
+      "PREPCLEVEL:MIN=5"
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/pathfinder_society_primer/pfsp_feats.lst",
+    "sha256": "d1967feba9f342f7660a42d14347c50b4e6edeb0e89b6f67b0b8528b27ab9de6",
+    "line": 19,
+    "record_key": "Tapestry Traveler"
+  },
+  "wiring_class": "ambiguous",
+  "wiring_class_signals": [
+    "ambiguous:prose_scaling_phrase",
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

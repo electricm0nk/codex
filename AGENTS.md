@@ -77,6 +77,67 @@ If those fields are missing, stop. Planning-ready is not execution-ready.
    - Earned: of 608 recorded corrections, the most frequently wrong artifacts are our own briefs, dispatch prompts, issue rows and package docs — not code and not people. Prose drifts silently because nothing tests it, and a wrong figure propagates into every downstream reader.
    - Corollary: never state a derived figure as settled before the work that derives it has returned.
 
+10. **The size of the proof matches the size of the change.**
+   - A long run (more than about 30 minutes: the full suite, the slow tier, a release check) runs **once per code
+     state**. It does not run again for a change it cannot see: a docs commit, a re-pinned number, a raised baseline
+     floor, a merge that adds only docs, or a second copy of a run that is already green on the same code.
+   - Before any long run, write down two things: what changed since the last green run of that scope
+     (`git diff --name-only <green head> HEAD`), and why a smaller run cannot prove it. If the list holds no file that
+     a stage compiles or runs, do not start the run. Run only the stages that read the changed files
+     (`scripts/verify.sh --local --only <stage> ...`).
+   - A package instruction that asks for a duplicate long run on unchanged code yields to this rule. Say in the
+     receipt which run stands as the evidence, with its head and its command.
+   - **Do not run on your machine what the pull request check runs.** The PR check (`.github/workflows/pr-tests.yml`)
+     runs the workspace tests, the desktop tests, the slow tier (`scripts/slow_tier.py run root`, and
+     `run desktop --part 1/2` and `2/2` as two jobs), the typecheck and the frontend tests.
+     The build after the merge (`.github/workflows/publish-tester-release.yml`)
+     runs the tests again. Before a pull request, a local long run does only what no workflow runs, once per code
+     state; today that is the screen tests (`apps/desktop/scripts/ui-smoke`). An agent still runs the unit tests of
+     the files it changes, and one full local run is right while a package still changes code in batches. Derive the
+     list before you trust this sentence:
+     `grep -n -E 'cargo test|slow_tier|npm test|npm run typecheck|verify\.sh' .github/workflows/*.yml`.
+   - **A batch runs the tests that read what it changed, not the whole set.** While a package changes code in
+     batches, each batch does this: list the changed files (`git diff --name-only <last green head> HEAD`); for each
+     file, name the tests that compile or read it (the unit tests of its module, `cargo test -p <crate> <module
+     path>`; the test files that name it, `grep -rl <name> --include='*.rs' --include='*.test.*' .`; the
+     `scripts/verify.sh --local --only <stage>` stages that read it); run those; write the file list and the commands
+     in the receipt. The slow tier (`scripts/slow_tier.py run`) and the full set do not run per batch. They run once,
+     in the PR check. The "one full local run" of the bullet above is at most one per package, after the last code
+     batch, and only with a named reason in the receipt.
+     The exception is a file that most tests read: the book loader, a shared fixture, `Cargo.toml`, `Cargo.lock`, a
+     build script, `scripts/verify.sh`. Name the file in the receipt and run the full set once for that batch.
+     `python3 scripts/affected_tests.py` derives the list: with no files it reads
+     `git diff --name-only origin/develop...HEAD` plus uncommitted and untracked files (`--base <ref>`, or name the
+     files), and prints the commands to run now, the slow tests it leaves to the PR check, and the rule that matched
+     each file. It only prints; it runs nothing. The door (`scripts/run_tests.sh`) refuses a wide run (the slow tier,
+     the full `verify.sh` set, a `cargo test` of a whole workspace) with exit 77 unless the picker says FULL or
+     `RUN_TESTS_WIDE_REASON` states a reason. The picker is a search by name: over 300 commits it named 86.6 % of the
+     test files each commit changed with its source (`python3 scripts/affected_tests.py backtest --commits 300`,
+     origin/develop at e1d10f1f51). That figure is a proxy over co-changed tests, which the picker runs anyway: a
+     test that reads the changed code only through another module is not picked, is not counted in it, and its slow
+     tests are not in the printed slow list. The PR check stays the gate. A file that most tests read exits 3 with
+     FULL and names the file: run the full set once. A file no rule places fails closed: it is listed under "no rule"
+     and widened to its package or workspace; the printed widened command is enough for that file. Earned (operator, 2026-12-14): a batch that changed one module paid
+     for the whole slow tier. It held 380 tests
+     (`git show 5eb4abba39:scripts/slow-tier.tsv | awk -F'\t' 'NR>1{n++} END{print n}'`), and in PR check run
+     49150750370 its two steps took 5,257.5 s (root) and 10,698.7 s (desktop), in two parallel jobs
+     (`gh api repos/electricm0nk/codex/actions/jobs/<job id>/logs | awk '/##\[group\]Run python3 scripts\/slow_tier/{a=$1} /slow tier (root|desktop):/{b=$1} END{print a, b}'`,
+     then subtract the two times; job ids from `gh run view 49150750370 --json jobs`). The `seconds` column of
+     `scripts/slow-tier.tsv` is an old listing, not a cost.
+   - **No release check (`scripts/verify.sh --release`) before the pull request into `develop`.** It is a rehearsal of
+     the merge. The PR check and the build pipeline are the gate. A closure card that asks for it yields to this rule.
+   - **Closure is short by design.** The last steps of a package are: the board, the docs, the sweep, the pull
+     request, the build watch. A closure step that adds a run over 30 minutes needs a named reason in the package's
+     `decisions.md`: which failure it finds that no earlier run and no workflow finds.
+   - This does not weaken "Verify at the widest build scope the repo has". The widest run still happens, once, on
+     the code. What is forbidden is repeating it where nothing it tests has changed.
+   - Earned (operator, 2026-12-13): at the close of the PCGen import package a release check was started on a tree
+     that differed from a fully green head only by docs and test floors. The operator stopped it after 3.5 hours, at
+     40 stages passed and 0 failed. In the same package the slow tier (about 2.4 hours) ran again for one re-pinned
+     number. Records: `docs/stc/stc-47-pcgen-import/decisions.md` §7.16 (the stopped release check) and
+     `docs/stc/stc-47-pcgen-import/artifacts/batch_4/closeout-run-4.md` §3 (the slow tier rerun). The durations are
+     measured wall time, not a derived count.
+
 ## Read Discipline
 
 Keep context lean. Read additional material only when the task or handoff requires it.
@@ -202,9 +263,24 @@ largest incident class of that tranche — 10 of 34 — and nothing caught any o
 
 ### If you are dispatching work to other agents
 
-- **A number in a brief ships with the command that produced it, or it does not ship** — not the value,
-  the invocation. Dispatching briefs were the largest single source of corrected claims in tranche/7:
-  41 of 115, and only 6 were caught before implementation began.
+- **A brief carries the command, not the number.** The agent runs the command at start and works from what
+  it prints; a number may stay beside its command only as "expected about N". Dispatching briefs were the
+  largest single source of corrected claims in tranche/7: 41 of 115, and only 6 were caught before
+  implementation began.
+- **Run `python3 scripts/brief_check.py <brief>` before dispatch and check every finding:** fix it, or leave it
+  when it is a false alarm. It flags a repo path that does not exist and a count with no command in its paragraph.
+  False alarms, by hand count: on handoff, brief and prompt docs, 3 of the 17 figure findings in 76 docs
+  (`for f in $(git ls-files 'docs/**' | grep -iE 'brief|handoff|dispatch|prompt' | grep -E '\.md$' | grep -v -E 'workflow-instruction|epic-breakdown|receipt'); do python3 scripts/brief_check.py "$f"; done`;
+  the rules were tuned on this same set, so it is not a held-out rate); on package docs, 7 of 45 findings on a
+  held-out sample of 29 docs, measured before the later rules
+  (`for f in $(ls docs/stc/*/workflow-instruction.md docs/stc/*/epic-breakdown.md | sort | head -n -24); do python3 scripts/brief_check.py "$f"; done`).
+  In old docs most missing paths are files renamed or deleted since, not authoring mistakes. The hand-checks are in
+  the PR that added the script. It cannot see a command that is stale, a path that exists but is the wrong one, a
+  word used with the wrong meaning, a wrong figure marked "about" or "~", or a figure in a paragraph that holds any
+  backticked command, even one unrelated to the figure.
+- **Merge a PR with `scripts/merge_pr.sh <n>`.** It deletes the worktree and branches only after GitHub reports
+  MERGED, only when they still point at the PR's head commit, and never for a PR from a fork. Never chain cleanup after `gh pr merge` with `;`: a merge that failed on a conflict still ran the
+  cleanup, the remote branch was deleted and GitHub closed the PR.
 - **A ratio ships with its predicate.** "N of M carry X" is meaningless without the definition of X;
   one property on one unchanged tree read 23 → 32 → 46 → 49 → 51 → 52 in a single session, every step
   correctly verified.

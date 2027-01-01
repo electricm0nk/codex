@@ -1,0 +1,68 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:57:03Z",
+  "data": {
+    "key": "Winged Shield",
+    "name": "Winged Shield",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "PROFICIENCY",
+        "value": "SHIELD|Shield (Heavy)"
+      },
+      {
+        "key": "TYPE",
+        "value": "Enhancement.Large.Shield.Specific.Nonmetal"
+      },
+      {
+        "key": "COST",
+        "value": "14009"
+      },
+      {
+        "key": "WT",
+        "value": "10"
+      },
+      {
+        "key": "ACCHECK",
+        "value": "-2"
+      },
+      {
+        "key": "EQMOD",
+        "value": "MWORKA.PLUS1S.WOOD"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "srdmagicitemsarmor"
+      },
+      {
+        "key": "SPELLS",
+        "value": "Magic Item|TIMES=1|CASTERLEVEL=5|Fly,13"
+      },
+      {
+        "key": "BONUS",
+        "value": "COMBAT|AC|2|TYPE=ArmorShield"
+      },
+      {
+        "key": "SPROP",
+        "value": "Allows the wearer to fly on command once per day"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/wizards_of_the_coast/srd/advanced/srd_equip_armorshields_specific.lst",
+    "sha256": "7e4a3a92115169954c1bd32baaf4f41f19b62aa1bac216bcd8fef153368a7c40",
+    "line": 28,
+    "record_key": "Winged Shield"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

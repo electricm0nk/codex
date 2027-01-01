@@ -1,0 +1,62 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-23T09:45:12Z",
+  "data": {
+    "key": "Kobold ~ Shoulder to Shoulder",
+    "name": "Shoulder to Shoulder",
+    "description": "Having lived and worked in close quarters with your tribe-mates, you've learned how to maneuver within their personal space without disturbing them. You can occupy the same space as one other Small ally without penalty. If you share a space with another kobold who has this trait, you each gain a +1 circumstance bonus to AC, as you help jostle one another out of the way of incoming attacks. You also gain a +1 racial bonus on aid another rolls.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Kobold ~ Shoulder to Shoulder"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "RacialTraits.Kobold Racial Trait.SpecialQuality.Special Quality"
+      },
+      {
+        "key": "PREMULT",
+        "value": "1,[PREABILITY:1,CATEGORY=Special Ability,Kobold ~ Shoulder to Shoulder],[!PREFACT:1,ABILITIES,Kobold_ReplaceCrafty=True]"
+      },
+      {
+        "key": "DESC",
+        "value": "Having lived and worked in close quarters with your tribe-mates, you've learned how to maneuver within their personal space without disturbing them. You can occupy the same space as one other Small ally without penalty. If you share a space with another kobold who has this trait, you each gain a +1 circumstance bonus to AC, as you help jostle one another out of the way of incoming attacks. You also gain a +1 racial bonus on aid another rolls."
+      },
+      {
+        "key": "DESC",
+        "value": "This racial trait replaces crafty.|!PREABILITY:1,CATEGORY=Special Ability,Kobold ~ Shoulder to Shoulder"
+      },
+      {
+        "key": "COST",
+        "value": "0"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.7"
+      },
+      {
+        "key": "FACT",
+        "value": "Kobold_ReplaceCrafty|True"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/kobolds_of_golarion/kog_abilities_race.lst",
+    "sha256": "aa8e06b0e5542aa40299e2e9af2238af405a83bea1c0070427e4693d3b98168e",
+    "line": 33,
+    "record_key": "Kobold ~ Shoulder to Shoulder"
+  },
+  "wiring_class": "computed",
+  "wiring_class_signals": [
+    "computed:pre_guard"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

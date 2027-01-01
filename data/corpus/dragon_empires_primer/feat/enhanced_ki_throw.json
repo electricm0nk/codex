@@ -1,0 +1,29 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T03:04:07Z",
+  "data": {
+    "key": "Enhanced Ki Throw",
+    "category": "Combat",
+    "name": "Enhanced Ki Throw",
+    "description": "You enhance the force of your ki throws, enabling you to devastate your opponents as you slam them to the ground. When using the Ki Throw feat, you can expend 1 ki point to amplify the force of your attack. If your ki throw succeeds, when the target hits the ground, it takes damage as if you had hit it with an unarmed strike.",
+    "prerequisites": [
+      "PREABILITY:1,CATEGORY=Special Ability,TYPE.Ki Pool",
+      "PREABILITY:1,CATEGORY=FEAT,Ki Throw"
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/dragon_empires_primer/dep_feats.lst",
+    "sha256": "2ca3704a63d2a5912499b6ed059129a44941c78bebb8c2c0aeaaf76491251e1a",
+    "line": 11,
+    "record_key": "Enhanced Ki Throw"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

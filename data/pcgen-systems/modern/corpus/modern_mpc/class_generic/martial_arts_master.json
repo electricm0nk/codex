@@ -1,0 +1,160 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T18:01:32Z",
+  "data": {
+    "key": "Martial Arts Master",
+    "name": "Martial Arts Master",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "HD",
+        "value": "8"
+      },
+      {
+        "key": "TYPE",
+        "value": "PC.Prestige"
+      },
+      {
+        "key": "MAXLEVEL",
+        "value": "5"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.45"
+      },
+      {
+        "key": "BONUS",
+        "value": "COMBAT|BASEAB|classlevel(\"APPLIEDAS=NONEPIC\")"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|BASE.Fortitude,BASE.Will|(classlevel(\"APPLIEDAS=NONEPIC\")+4)/3"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|BASE.Reflex|(classlevel(\"APPLIEDAS=NONEPIC\")+4)/2"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|ClassDefense|(CL+1.5)*2/3"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|Reputation|(CL)/5"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|Action|CL*7"
+      },
+      {
+        "key": "FACT",
+        "value": "Abb|MAM"
+      }
+    ],
+    "class_lines": [
+      {
+        "line": 281,
+        "head": "CLASS:Martial Arts Master",
+        "raw_tokens": [
+          {
+            "key": "PREABILITY",
+            "value": "3,CATEGORY=FEAT,Combat Expertise,Combat Martial Arts,Defensive Martial Arts"
+          },
+          {
+            "key": "PRESKILL",
+            "value": "2,Balance=12,Jump=6"
+          },
+          {
+            "key": "PRETOTALAB",
+            "value": "6"
+          },
+          {
+            "key": "PREVARGTEQ",
+            "value": "ClassDefense,7"
+          }
+        ]
+      },
+      {
+        "line": 283,
+        "head": "CLASS:Martial Arts Master",
+        "raw_tokens": [
+          {
+            "key": "STARTSKILLPTS",
+            "value": "3"
+          },
+          {
+            "key": "CSKILL",
+            "value": "Balance|Climb|Diplomacy|Escape Artist|Hide|Intimidate|Jump|Knowledge (Current Events)|Knowledge (Popular Culture)|Knowledge (Theology and Philosophy)|Move Silently|Perform (Dance)|Profession|READ/WRITE LANGUAGE|SPEAK LANGUAGE|Spot|Tumble"
+          }
+        ]
+      },
+      {
+        "line": 284,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "SAB",
+            "value": "Focus Ki|PREVARLT:CL,3"
+          }
+        ]
+      },
+      {
+        "line": 285,
+        "head": "2",
+        "raw_tokens": [
+          {
+            "key": "ADD",
+            "value": "ABILITY|FEAT|NORMAL|Advanced Techniques"
+          }
+        ]
+      },
+      {
+        "line": 286,
+        "head": "3",
+        "raw_tokens": [
+          {
+            "key": "SAB",
+            "value": "Fortify Ki|PREVARLT:CL,5"
+          }
+        ]
+      },
+      {
+        "line": 287,
+        "head": "4",
+        "raw_tokens": [
+          {
+            "key": "ADD",
+            "value": "ABILITY|FEAT|NORMAL|Advanced Techniques"
+          }
+        ]
+      },
+      {
+        "line": 288,
+        "head": "5",
+        "raw_tokens": [
+          {
+            "key": "SAB",
+            "value": "Hone Ki"
+          }
+        ]
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "modern/the_game_mechanics/modern_players_companion/mpc_classes.lst",
+    "sha256": "0075a025beb2eb545ed8ec67c8ed9da097ad410e1ea9631083ddcbd8ae50c5eb",
+    "line": 279,
+    "record_key": "Martial Arts Master"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

@@ -1,0 +1,76 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:22:14Z",
+  "data": {
+    "key": "Manipulation ~ Freedom",
+    "name": "Manipulation / Freedom",
+    "description": "You can use your art to create an effect equivalent to the Break Enchantment spell (Caster Level equals your level [%1]). This ability functions on a single target within 30 feet or on anyone in a particular spot for static works. You can use Freedom on yourself, but obviously may not be able to do this if you're already magically ensnared.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Manipulation ~ Freedom"
+      },
+      {
+        "key": "SORTKEY",
+        "value": "Mystic Artist_2e"
+      },
+      {
+        "key": "OUTPUTNAME",
+        "value": "Manipulation Skill 15 ~ Freedom"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "MysticArtistOutput.MysticArtistSkill.Manipulation"
+      },
+      {
+        "key": "PREVARGTEQ",
+        "value": "ManipulationSkillLvl,3"
+      },
+      {
+        "key": "PREVARGTEQ",
+        "value": "MysticArtistSkillTotal,15"
+      },
+      {
+        "key": "DEFINE",
+        "value": "FreedomCasterLvl|0"
+      },
+      {
+        "key": "DESC",
+        "value": "You can use your art to create an effect equivalent to the Break Enchantment spell (Caster Level equals your level [%1]). This ability functions on a single target within 30 feet or on anyone in a particular spot for static works. You can use Freedom on yourself, but obviously may not be able to do this if you're already magically ensnared.|FreedomCasterLvl"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|FreedomCasterLvl|EclipseHD"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|ManipulationSkillLvl|1"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.86"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/distant_horizons_games/eclipse_d20_classless/eclipse_abilities_paths.lst",
+    "sha256": "3f67f3883b6c75ba41ab60f4619ac522fd536197d3783e68a97c1a082beb50d5",
+    "line": 352,
+    "record_key": "Manipulation ~ Freedom"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

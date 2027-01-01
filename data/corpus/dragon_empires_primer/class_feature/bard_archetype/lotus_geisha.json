@@ -1,0 +1,148 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T06:47:31Z",
+  "data": {
+    "key": "Bard Archetype ~ Lotus Geisha",
+    "name": "Lotus Geisha",
+    "class": "Bard Archetype",
+    "description": "The lotus geisha of Minkai are renowned for their powers of seduction, and tales tell of lotus geisha disarming foes and bolstering allies. The lotus geisha of Minkai are renowned for their powers of seduction, and tales tell of lotus geisha disarming foes and bolstering allies.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Bard Archetype ~ Lotus Geisha"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Archetype"
+      },
+      {
+        "key": "TYPE",
+        "value": "Archetype.BardArchetype.BardWeaponProficiencies.BardWellVersed.BardBardicKnowledge.BardLoreMaster"
+      },
+      {
+        "key": "PRECLASS",
+        "value": "1,Bard=1"
+      },
+      {
+        "key": "PREMULT",
+        "value": "1,[PREABILITY:1,CATEGORY=Archetype,Bard Archetype ~ Lotus Geisha],[!PREABILITY:1,CATEGORY=Archetype,TYPE.BardWeaponProficiencies.BardWellVersedBardBardicKnowledge.BardBardicKnowledge.BardLoreMaster]"
+      },
+      {
+        "key": "PREREGION",
+        "value": "Minkai"
+      },
+      {
+        "key": "DESC",
+        "value": "The lotus geisha of Minkai are renowned for their powers of seduction, and tales tell of lotus geisha disarming foes and bolstering allies."
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Bard Lotus Geisha ~ Weapon Proficiency|PRECLASS:1,Bard=1"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Bard Lotus Geisha ~ Bonus Feats|PRECLASS:1,Bard=1"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Bard Lotus Geisha ~ Enrapturing Performance|PRECLASS:1,Bard=2"
+      },
+      {
+        "key": "COST",
+        "value": "0"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.22"
+      },
+      {
+        "key": "ASPECT",
+        "value": "Archetype Base Class|Bard"
+      },
+      {
+        "key": "PREMULT",
+        "value": "1,[PREABILITY:1,CATEGORY=Archetype,Bard Archetype ~ Lotus Geisha],[!PREFACT:1,ABILITIES,Bard_Archetype_Proficiencies=True,Bard_Archetype_WellVersed=True,Bard_Archetype_BardicKnowledge=True,Bard_Archetype_LoreMaster=True]"
+      },
+      {
+        "key": "PREREGION",
+        "value": "Minkai"
+      },
+      {
+        "key": "DESC",
+        "value": "The lotus geisha of Minkai are renowned for their powers of seduction, and tales tell of lotus geisha disarming foes and bolstering allies."
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Bard Lotus Geisha ~ Weapon Proficiency|PRECLASS:1,Bard=1"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Bard Lotus Geisha ~ Bonus Feats|PRECLASS:1,Bard=1"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Bard Lotus Geisha ~ Enrapturing Performance|PRECLASS:1,Bard=2"
+      },
+      {
+        "key": "COST",
+        "value": "0"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.22"
+      },
+      {
+        "key": "ASPECT",
+        "value": "Archetype Base Class|Bard"
+      },
+      {
+        "key": "FACT",
+        "value": "Bard_Archetype_Proficiencies|true"
+      },
+      {
+        "key": "FACT",
+        "value": "Bard_Archetype_WellVersed|true"
+      },
+      {
+        "key": "FACT",
+        "value": "Bard_Archetype_BardicKnowledge|true"
+      },
+      {
+        "key": "FACT",
+        "value": "Bard_Archetype_LoreMaster|true"
+      },
+      {
+        "key": "FACT",
+        "value": "Bard_CF_WeaponProficiencies|true"
+      },
+      {
+        "key": "FACT",
+        "value": "Bard_CF_WellVersed|true"
+      },
+      {
+        "key": "FACT",
+        "value": "Bard_CF_BardicKnowledge|true"
+      },
+      {
+        "key": "FACT",
+        "value": "Bard_CF_LoreMaster|true"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/dragon_empires_primer/dep_abilities_class.lst",
+    "sha256": "9332ba433bcfbd4843e5899a2112c7c5a0eb65bca2aafef4b37e94666aa2220a",
+    "line": 8,
+    "record_key": "Bard Archetype ~ Lotus Geisha"
+  },
+  "wiring_class": "computed",
+  "wiring_class_signals": [
+    "computed:pre_guard"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

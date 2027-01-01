@@ -1,0 +1,46 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:42:35Z",
+  "data": {
+    "key": "Sahuagin ~ Speak with Sharks",
+    "name": "Speak with Sharks",
+    "description": "Sahuagin can communicate telepathically with sharks up to 150 feet away. The communication is limited to fairly simple concepts such as \"food,\" \"danger,\" and \"enemy.\" Sahuagin can use the Handle Animal skill to befriend and train sharks.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Sahuagin ~ Speak with Sharks"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "SahuaginRaceTrait.SpecialQuality.Extraordinary"
+      },
+      {
+        "key": "VISIBLE",
+        "value": "YES"
+      },
+      {
+        "key": "DESC",
+        "value": "Sahuagin can communicate telepathically with sharks up to 150 feet away. The communication is limited to fairly simple concepts such as \"food,\" \"danger,\" and \"enemy.\" Sahuagin can use the Handle Animal skill to befriend and train sharks."
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/wizards_of_the_coast/rsrd/basics/rsrd_abilities_race.lst",
+    "sha256": "7de9eb26fecc48989a24b8ae1815a34795fa4bdd638078a45da02a3f654a8023",
+    "line": 2338,
+    "record_key": "Sahuagin ~ Speak with Sharks"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

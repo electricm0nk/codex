@@ -1,0 +1,72 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-26T22:38:44Z",
+  "data": {
+    "key": "[redacted PI] (The Helm of the Horseman)",
+    "name": "[redacted PI] (The Helm of the Horseman)",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "OUTPUTNAME",
+        "value": "The Helm of the Horseman"
+      },
+      {
+        "key": "TYPE",
+        "value": "Headgear.Magic.Covenant"
+      },
+      {
+        "key": "COST",
+        "value": "0"
+      },
+      {
+        "key": "WT",
+        "value": "0"
+      },
+      {
+        "key": "MODS",
+        "value": "NO"
+      },
+      {
+        "key": "SIZE",
+        "value": "M"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "312"
+      },
+      {
+        "key": "SPELLS",
+        "value": "Magic Item|TIMES=1|CASTERLEVEL=9|Dominate Person,17|PREPCLEVEL:MIN=12"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|CHA|2|TYPE=Enhancement|PREPCLEVEL:MIN=6"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|LeadershipScore|4|PREPCLEVEL:MIN=9"
+      },
+      {
+        "key": "SPROP",
+        "value": "25 percent resistance to critical hits|PREPCLEVEL:MIN=3"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/fantasy_flight_games/midnight_campaign/campaign_setting/midnight_equip_magic_items.lst",
+    "sha256": "2b495de8ba044a189f1646a444967ea52d5d7117923e827b2f82b66251dcc567",
+    "line": 61,
+    "record_key": "[redacted PI] (The Helm of the Horseman)"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "PI-REDACTED",
+  "pi_field": "key,name",
+  "pi_marker": "redacted",
+  "codex_generated_name": false,
+  "rename": null
+}

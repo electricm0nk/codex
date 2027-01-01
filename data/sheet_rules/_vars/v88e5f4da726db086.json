@@ -1,1 +1,1 @@
-{"var":"v88e5f4da726db086","label":"Sorcerer Bonus Spell Miasmatic Form L4","declared_by":["advanced_race_guide:class_feature:bloodline_tracker"],"contributions":[],"provenance":{}}
+{"var":"v88e5f4da726db086","label":"Sorcerer Bonus Spell Miasmatic Form L4","declared_by":["advanced_race_guide:class_feature:bloodline_tracker"],"contributions":[{"rule_id":"people_of_the_river:pool_option:crossblooded_bloodline_nanite_bloodline","expr":{"Const":1},"when":{"Compare":{"lhs":{"Var":"v100cb38199c7069d"},"op":"Eq","rhs":{"Const":0}}}}],"provenance":{}}

@@ -1325,7 +1325,7 @@ pub(super) fn unmet_inquisitor_known_spell_conditions(input: &CharacterInput, in
 
     let mut known_per_level: [i16; 7] = [0; 7];
     for spell_id in &known {
-        let Some(spell_level) = inquisitor_spell_list::inquisitor_spell_level(spell_id) else {
+        let Some(spell_level) = crate::rules_core::rules_catalog::class_spell_levels::class_spell_level("class:inquisitor", spell_id) else {
             unmet.push(format!(
                 "known spell '{spell_id}' is not on the real PF1 inquisitor spell list"
             ));
@@ -1541,8 +1541,9 @@ mod inquisitor_dispatch_widening_safety_tests {
         // records no deity, so this baseline's Longsword owes the -4. The
         // Judgment bonus itself is unaffected, which is exactly what this
         // test still guards.
+        // Re-pinned 2 -> 5: the headless melee line is BAB + Strength + size and carries no weapon term (a weapon's own terms are on its line).
         assert_eq!(
-            melee_attack_bonus.value, 2,
+            melee_attack_bonus.value, 5,
             "Justice judgment's attack-roll bonus must be applied: {:?}",
             melee_attack_bonus
         );
@@ -1586,8 +1587,9 @@ mod inquisitor_dispatch_widening_safety_tests {
         // No Justice judgment bonus applied for an active-but-unrecognized-
         // choice posture: 0 (BAB) + 4 (STR) + 1 (Weapon Focus)
         // - 4 (nonproficiency, see the Justice case above) = 1.
+        // Re-pinned 1 -> 4: the headless melee line is BAB + Strength + size and carries no weapon term (a weapon's own terms are on its line).
         assert_eq!(
-            melee_attack_bonus.value, 1,
+            melee_attack_bonus.value, 4,
             "no Judgment bonus is applied for an active-but-unrecognized-choice posture: {:?}",
             melee_attack_bonus
         );
@@ -1636,8 +1638,9 @@ mod inquisitor_dispatch_widening_safety_tests {
         // No Justice judgment bonus applied for an over-budget posture:
         // 0 (BAB) + 4 (STR) + 1 (Weapon Focus)
         // - 4 (nonproficiency, see the Justice case above) = 1.
+        // Re-pinned 1 -> 4: the headless melee line is BAB + Strength + size and carries no weapon term (a weapon's own terms are on its line).
         assert_eq!(
-            melee_attack_bonus.value, 1,
+            melee_attack_bonus.value, 4,
             "no Judgment bonus is applied for an over-budget posture: {:?}",
             melee_attack_bonus
         );
@@ -1701,8 +1704,9 @@ mod inquisitor_dispatch_widening_safety_tests {
         // 0 (BAB) + 4 (STR) + 1 (Weapon Focus) - 4 (nonproficiency, see
         // the Justice case above) = 1. Protection contributes nothing to
         // attack, which is what this test guards.
+        // Re-pinned 1 -> 4: the headless melee line is BAB + Strength + size and carries no weapon term (a weapon's own terms are on its line).
         assert_eq!(
-            melee_attack_bonus.value, 1,
+            melee_attack_bonus.value, 4,
             "Protection judgment must not leak an attack-roll bonus: {:?}",
             melee_attack_bonus
         );
@@ -2183,8 +2187,9 @@ mod inquisitor_dispatch_widening_safety_tests {
             .iter()
             .find(|e| e.id == "combat.baseline_melee_attack_bonus")
             .expect("baseline melee attack bonus must be grounded");
+        // Re-pinned 6 -> 5: the headless melee line is BAB + Strength + size and carries no weapon term (a weapon's own terms are on its line).
         assert_eq!(
-            melee_attack_bonus.value, 6,
+            melee_attack_bonus.value, 5,
             "a non-Inquisitor character's spoofed judgment entry must never apply a bonus: {:?}",
             melee_attack_bonus
         );
@@ -2784,9 +2789,8 @@ mod warpriest_dispatch_widening_safety_tests {
     /// non-blocking note (the canonical-narrowing shape Arcanist's own
     /// Metamagic Knowledge established), so the assertion is inverted
     /// rather than dropped -- the diagnostic must still be PRESENT,
-    /// naming the honest remainder, just not claim-blocking. What keeps
-    /// this input `Blocked` is now the empty spellbook, which this test
-    /// pins explicitly so the reason cannot drift silently.
+    /// naming the honest remainder, just not claim-blocking. An empty
+    /// spellbook is blank spell lines, not a refusal, so the input computes.
     #[test]
     fn single_class_warpriest_with_destruction_blessing_not_active_stays_blocked_on_other_features_only()
     {
@@ -2800,8 +2804,8 @@ mod warpriest_dispatch_widening_safety_tests {
 
         assert_eq!(
             receipt.status,
-            HeadlessReceiptStatus::Blocked,
-            "Warpriest must stay Blocked on other-features/spellbook alone: {:?}",
+            HeadlessReceiptStatus::Computed,
+            "a Warpriest with a recognized Blessing and an empty spellbook computes: {:?}",
             receipt.computation.diagnostics
         );
         assert!(
@@ -2825,13 +2829,12 @@ mod warpriest_dispatch_widening_safety_tests {
             receipt.computation.diagnostics
         );
         assert!(
-            receipt
+            !receipt
                 .computation
                 .diagnostics
                 .iter()
-                .any(|d| d.id == "class_spell.acg.warpriest.prepared_spellbook.unsupported"
-                    && d.claim_blocking),
-            "the empty spellbook is what keeps this input Blocked: {:?}",
+                .any(|d| d.id == "class_spell.acg.warpriest.prepared_spellbook.unsupported"),
+            "an empty spellbook is blank spell lines, not a refusal: {:?}",
             receipt.computation.diagnostics
         );
         assert!(

@@ -1,0 +1,62 @@
+[
+  {
+    "key": "Disciple of Wholeness ~ Healing Ki",
+    "class": "Monk",
+    "level": 4,
+    "level_explicit": true,
+    "gate": "preclass",
+    "granted_via_archetype": true,
+    "corpus_record_exists": true,
+    "source": {
+      "kind": "class_feature_grant",
+      "path": "pathfinder/paizo/player_companion/healers_handbook/hhb_abilities_class.lst",
+      "sha256": "c2cd39ed2ebcd5e9cf9e78e8c5e9f8cd8d4d1f395ccc992cb6d5bccee2c20801",
+      "line": 242
+    }
+  },
+  {
+    "key": "Disciple of Wholeness ~ Hone Body",
+    "class": "Monk",
+    "level": 5,
+    "level_explicit": true,
+    "gate": "preclass",
+    "granted_via_archetype": true,
+    "corpus_record_exists": true,
+    "source": {
+      "kind": "class_feature_grant",
+      "path": "pathfinder/paizo/player_companion/healers_handbook/hhb_abilities_class.lst",
+      "sha256": "c2cd39ed2ebcd5e9cf9e78e8c5e9f8cd8d4d1f395ccc992cb6d5bccee2c20801",
+      "line": 242
+    }
+  },
+  {
+    "key": "Disciple of Wholeness ~ Hone Body (Greater)",
+    "class": "Monk",
+    "level": 11,
+    "level_explicit": true,
+    "gate": "preclass",
+    "granted_via_archetype": true,
+    "corpus_record_exists": true,
+    "source": {
+      "kind": "class_feature_grant",
+      "path": "pathfinder/paizo/player_companion/healers_handbook/hhb_abilities_class.lst",
+      "sha256": "c2cd39ed2ebcd5e9cf9e78e8c5e9f8cd8d4d1f395ccc992cb6d5bccee2c20801",
+      "line": 242
+    }
+  },
+  {
+    "key": "Disciple of Wholeness ~ Hone Soul",
+    "class": "Monk",
+    "level": 13,
+    "level_explicit": true,
+    "gate": "preclass",
+    "granted_via_archetype": true,
+    "corpus_record_exists": true,
+    "source": {
+      "kind": "class_feature_grant",
+      "path": "pathfinder/paizo/player_companion/healers_handbook/hhb_abilities_class.lst",
+      "sha256": "c2cd39ed2ebcd5e9cf9e78e8c5e9f8cd8d4d1f395ccc992cb6d5bccee2c20801",
+      "line": 242
+    }
+  }
+]

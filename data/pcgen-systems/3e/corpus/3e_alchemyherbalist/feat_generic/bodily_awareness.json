@@ -1,0 +1,56 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:52:01Z",
+  "data": {
+    "key": "Bodily Awareness",
+    "name": "Bodily Awareness",
+    "description": "Your training provides you the ability to discern how substances will react with the bodies of people and animals.",
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "FEAT"
+      },
+      {
+        "key": "TYPE",
+        "value": "General"
+      },
+      {
+        "key": "PRESKILL",
+        "value": "1,Alchemy=5,Profession (Herbalist)=5"
+      },
+      {
+        "key": "DESC",
+        "value": "Your training provides you the ability to discern how substances will react with the bodies of people and animals."
+      },
+      {
+        "key": "BONUS",
+        "value": "SKILL|Heal|SynergyBonus|TYPE=Synergy"
+      },
+      {
+        "key": "BONUS",
+        "value": "SKILL|Profession (Apothecary)|SynergyBonus|TYPE=Synergy"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.44"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/dragonwing_games/bastion_press/alchemy_and_herbalists/alchemyherbalistfeats.lst",
+    "sha256": "4aa56addefaeec661096fc22c04d34c837771de626d2b459efea2fcf2d9b7d16",
+    "line": 11,
+    "record_key": "Bodily Awareness"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

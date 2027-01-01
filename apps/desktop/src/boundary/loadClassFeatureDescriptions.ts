@@ -1,5 +1,6 @@
 import { invoke } from '@tauri-apps/api/core';
 import { formatError, hasTauriRuntime } from './runtime';
+import { catalogOnce } from './catalogOnce';
 
 /**
  * Read-only desktop boundary over the real corpus description text for class
@@ -41,7 +42,7 @@ export interface ClassFeatureDescriptionDto {
   grantedFeat: string | null;
 }
 
-export async function loadClassFeatureDescriptions(): Promise<ClassFeatureDescriptionDto[]> {
+export const loadClassFeatureDescriptions = catalogOnce(async (): Promise<ClassFeatureDescriptionDto[]> => {
   if (!hasTauriRuntime()) {
     return [];
   }
@@ -51,4 +52,4 @@ export async function loadClassFeatureDescriptions(): Promise<ClassFeatureDescri
   } catch (cause: unknown) {
     throw new Error(`Failed to load class feature descriptions: ${formatError(cause)}`);
   }
-}
+});

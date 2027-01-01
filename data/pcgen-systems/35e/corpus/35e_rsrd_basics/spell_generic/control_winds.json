@@ -1,0 +1,158 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:42:39Z",
+  "data": {
+    "key": "Control Winds",
+    "name": "Control Winds",
+    "description": "Change wind direction and speed.",
+    "raw_tokens": [
+      {
+        "key": "TYPE",
+        "value": "Divine"
+      },
+      {
+        "key": "CLASSES",
+        "value": "Druid=5"
+      },
+      {
+        "key": "DOMAINS",
+        "value": "Air=5"
+      },
+      {
+        "key": "SCHOOL",
+        "value": "Transmutation"
+      },
+      {
+        "key": "DESCRIPTOR",
+        "value": "Air"
+      },
+      {
+        "key": "COMPS",
+        "value": "V, S"
+      },
+      {
+        "key": "CASTTIME",
+        "value": "1 standard action"
+      },
+      {
+        "key": "RANGE",
+        "value": "(CASTERLEVEL*40) ft."
+      },
+      {
+        "key": "TARGETAREA",
+        "value": "(CASTERLEVEL*40) ft. radius cylinder 40 ft. high"
+      },
+      {
+        "key": "DURATION",
+        "value": "(CASTERLEVEL*10) minutes"
+      },
+      {
+        "key": "SAVEINFO",
+        "value": "Fortitude negates"
+      },
+      {
+        "key": "SPELLRES",
+        "value": "No"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "SpellsC"
+      },
+      {
+        "key": "DESC",
+        "value": "Change wind direction and speed.|!PRERULE:1,DisplayFullSpell"
+      }
+    ],
+    "mods": [
+      {
+        "path": "35e/wizards_of_the_coast/rsrd/basics/rsrd_spells.lst",
+        "line": 852,
+        "raw_tokens": [
+          {
+            "key": "DESC",
+            "value": "You alter wind force in the area surrounding you. You can make the wind blow in a certain direction or manner, increase its strength, or decrease its strength. The new wind direction and strength persist until the spell ends or until you choose to alter your handiwork, which requires concentration. You may create an \"eye\" of calm air up to 80 feet in diameter at the center of the area if you so desire, and you may choose to limit the area to any cylindrical area less than your full limit. &nl;Wind Direction: You may choose one of four basic wind patterns to function over the spell's area. &nl;. A downdraft blows from the center outward in equal strength in all directions. &nl;. An updraft blows from the outer edges in toward the center in equal strength from all directions, veering upward before impinging on the eye in the center. &nl;. A rotation causes the winds to circle the center in clockwise or counterclockwise fashion. &nl;. A blast simply causes the winds to blow in one direction across the entire area from one side to the other. &nl;Wind Strength: For every three caster levels, you can increase or decrease wind strength by one level. Each round on your turn, a creature in the wind must make a Fortitude save or suffer the effect of being in the windy area. &nl;Strong winds [21+ mph] make sailing difficult. &nl;A severe wind [31+ mph] causes minor ship and building damage. &nl;A windstorm [51+ mph] drives most flying creatures from the skies, uproots small trees, knocks down light wooden structures, tears off roofs, and endangers ships. &nl;Hurricane force winds [75+ mph] destroy wooden buildings, sometimes uproot even large trees, and cause most ships to founder. &nl;A tornado [175+ mph] destroys all nonfortified buildings and often uproots large trees.|PRERULE:1,DisplayFullSpell"
+          }
+        ]
+      }
+    ],
+    "effective_tokens": [
+      {
+        "key": "TYPE",
+        "value": "Divine"
+      },
+      {
+        "key": "CLASSES",
+        "value": "Druid=5"
+      },
+      {
+        "key": "DOMAINS",
+        "value": "Air=5"
+      },
+      {
+        "key": "SCHOOL",
+        "value": "Transmutation"
+      },
+      {
+        "key": "DESCRIPTOR",
+        "value": "Air"
+      },
+      {
+        "key": "COMPS",
+        "value": "V, S"
+      },
+      {
+        "key": "CASTTIME",
+        "value": "1 standard action"
+      },
+      {
+        "key": "RANGE",
+        "value": "(CASTERLEVEL*40) ft."
+      },
+      {
+        "key": "TARGETAREA",
+        "value": "(CASTERLEVEL*40) ft. radius cylinder 40 ft. high"
+      },
+      {
+        "key": "DURATION",
+        "value": "(CASTERLEVEL*10) minutes"
+      },
+      {
+        "key": "SAVEINFO",
+        "value": "Fortitude negates"
+      },
+      {
+        "key": "SPELLRES",
+        "value": "No"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "SpellsC"
+      },
+      {
+        "key": "DESC",
+        "value": "Change wind direction and speed.|!PRERULE:1,DisplayFullSpell"
+      },
+      {
+        "key": "DESC",
+        "value": "You alter wind force in the area surrounding you. You can make the wind blow in a certain direction or manner, increase its strength, or decrease its strength. The new wind direction and strength persist until the spell ends or until you choose to alter your handiwork, which requires concentration. You may create an \"eye\" of calm air up to 80 feet in diameter at the center of the area if you so desire, and you may choose to limit the area to any cylindrical area less than your full limit. &nl;Wind Direction: You may choose one of four basic wind patterns to function over the spell's area. &nl;. A downdraft blows from the center outward in equal strength in all directions. &nl;. An updraft blows from the outer edges in toward the center in equal strength from all directions, veering upward before impinging on the eye in the center. &nl;. A rotation causes the winds to circle the center in clockwise or counterclockwise fashion. &nl;. A blast simply causes the winds to blow in one direction across the entire area from one side to the other. &nl;Wind Strength: For every three caster levels, you can increase or decrease wind strength by one level. Each round on your turn, a creature in the wind must make a Fortitude save or suffer the effect of being in the windy area. &nl;Strong winds [21+ mph] make sailing difficult. &nl;A severe wind [31+ mph] causes minor ship and building damage. &nl;A windstorm [51+ mph] drives most flying creatures from the skies, uproots small trees, knocks down light wooden structures, tears off roofs, and endangers ships. &nl;Hurricane force winds [75+ mph] destroy wooden buildings, sometimes uproot even large trees, and cause most ships to founder. &nl;A tornado [175+ mph] destroys all nonfortified buildings and often uproots large trees.|PRERULE:1,DisplayFullSpell"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/wizards_of_the_coast/rsrd/basics/rsrd_spells.lst",
+    "sha256": "3abaea061bdf4de70b8b2bfc4b6578f1ac5e34cc32d4abe31a891d87a0cd7b4e",
+    "line": 106,
+    "record_key": "Control Winds"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

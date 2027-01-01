@@ -1,0 +1,19 @@
+{
+  "format": "codex.rules_tables/1",
+  "table": "feat_gap_tables/BLOOD_OF_THE_ELEMENTS_FEAT_GAP_ROWS",
+  "licence": {
+    "license": "OGL",
+    "book": "feat_gap_tables",
+    "screen": "pi_screening::classify_field",
+    "pi_hits": [],
+    "redacted": []
+  },
+  "rows": [
+    {
+      "key": "Elemental Commixture",
+      "category": "Teamwork",
+      "name": "Elemental Commixture",
+      "description": "You can combine your elemental spells with those of your allies to produce entirely new and synergistic magical effects. You and an ally within 30 feet who shares this feat can cast your spells together to create a more powerful, hybrid effect."
+    }
+  ]
+}

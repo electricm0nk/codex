@@ -1,0 +1,87 @@
+{
+  "completeness": "full",
+  "data": {
+    "description": "Add +1 to Disguise as original race, and +1/2 to Stealth.",
+    "key": "Elan Rogue FC Option",
+    "name": "Bonus to Disguise and Stealth",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Elan Rogue FC Option"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "SpecialQuality.FavoredClassBonus.FavoredClassRogue"
+      },
+      {
+        "key": "VISIBLE",
+        "value": "YES"
+      },
+      {
+        "key": "PREABILITY",
+        "value": "1,CATEGORY=Special Ability,Rogue"
+      },
+      {
+        "key": "PRECLASS",
+        "value": "1,Rogue=1"
+      },
+      {
+        "key": "PRERACE",
+        "value": "1,Elan"
+      },
+      {
+        "key": "DEFINE",
+        "value": "ElanRogueFCCount|0"
+      },
+      {
+        "key": "DESC",
+        "value": "Add +1 to Disguise as original race, and +1/2 to Stealth."
+      },
+      {
+        "key": "STACK",
+        "value": "YES"
+      },
+      {
+        "key": "MULT",
+        "value": "YES"
+      },
+      {
+        "key": "CHOOSE",
+        "value": "NOCHOICE"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Internal|AUTOMATIC|Elan Rogue FC handler"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|ElanRogueFCCount|1"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.321"
+      }
+    ]
+  },
+  "ingested_at": "2026-12-17T14:40:10Z",
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "population": "in_scope",
+  "source": {
+    "kind": "lst_token",
+    "line": 436,
+    "path": "pathfinder/dreamscarred_press/ultimate_psionics/up_abilities_race.lst",
+    "record_key": "Elan Rogue FC Option",
+    "sha256": "3368f2a5e87f65a202fb5dce31ecbe9bf6a0b8d0b715abc99d8233796131d9c7"
+  },
+  "wiring_class": "computed",
+  "wiring_class_signals": [
+    "computed:choice",
+    "computed:pre_guard"
+  ]
+}

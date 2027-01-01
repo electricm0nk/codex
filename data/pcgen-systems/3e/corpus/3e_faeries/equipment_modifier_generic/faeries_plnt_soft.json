@@ -1,0 +1,48 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:52:20Z",
+  "data": {
+    "key": "FAERIES_PLNT_SOFT",
+    "name": "Plant (Softwood)",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "FAERIES_PLNT_SOFT"
+      },
+      {
+        "key": "TYPE",
+        "value": "Armor.Shield"
+      },
+      {
+        "key": "PLUS",
+        "value": "3"
+      },
+      {
+        "key": "BONUS",
+        "value": "COMBAT|AC|4|TYPE=Enhancement"
+      },
+      {
+        "key": "SPROP",
+        "value": "living plant, stops brilliant weapons. No arcane spell failure."
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/dragonwing_games/bastion_press/faeries/faeries_equipmods.lst",
+    "sha256": "4bc80f5915697e4fa56072fb866f1975453eb5e70af00c72f11b67e8bbfd9886",
+    "line": 14,
+    "record_key": "FAERIES_PLNT_SOFT"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

@@ -1,0 +1,47 @@
+{
+  "codex_generated_name": false,
+  "completeness": "full",
+  "data": {
+    "category": "General",
+    "cost_gp": 100.0,
+    "description": "Ingested; Addiction major, Fortitude DC 20; Effect 1 day; +10 alchemical bonus on Disguise checks to appear as an efreeti, -1 penalty on all saves; 1d2 Wis damage",
+    "key": "Drug (Fireskin Elixir)",
+    "name": "Drug (Fireskin Elixir)",
+    "raw_bonus_chains": [],
+    "raw_tokens": [
+      {
+        "key": "TYPE",
+        "value": "Goods.Drug.Consumable"
+      },
+      {
+        "key": "COST",
+        "value": "100"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.27"
+      },
+      {
+        "key": "SPROP",
+        "value": "Ingested; Addiction major, Fortitude DC 20; Effect 1 day; +10 alchemical bonus on Disguise checks to appear as an efreeti, -1 penalty on all saves; 1d2 Wis damage"
+      }
+    ],
+    "weight_lbs": null
+  },
+  "ingested_at": "2026-12-23T16:39:11Z",
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "population": "in_scope",
+  "source": {
+    "kind": "lst_token",
+    "line": 16,
+    "path": "pathfinder/paizo/player_companion/blood_of_the_elements/bote_equip_general.lst",
+    "record_key": "Drug (Fireskin Elixir)",
+    "sha256": "487500a30b3fd701e4a072c6493df06c420b0d2f6461caa6edabb920ef24a254"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:literal_magnitudes_only"
+  ]
+}

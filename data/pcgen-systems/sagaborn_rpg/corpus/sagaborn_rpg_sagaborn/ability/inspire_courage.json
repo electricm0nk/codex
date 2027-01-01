@@ -1,0 +1,56 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T18:13:41Z",
+  "data": {
+    "key": "Bardic Music ~ Inspire Courage",
+    "name": "Inspire Courage",
+    "description": "A bard can use song or poetics to inspire courage in his allies (including himself), bolstering them against fear and improving their combat abilities. To be affected, an ally must be able to hear the bard sing. The effect lasts for as long as the ally hears the bard sing and for 5 rounds thereafter. An affected ally receives a +1 morale bonus on saving throws against charm and fear effects and a +1 morale bonus on attack and weapon damage rolls. Inspire courage is a mind-affecting ability.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Bardic Music ~ Inspire Courage"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "SpecialQuality.Class Feature"
+      },
+      {
+        "key": "DEFINE",
+        "value": "InspireCourage|0"
+      },
+      {
+        "key": "DESC",
+        "value": "A bard can use song or poetics to inspire courage in his allies (including himself), bolstering them against fear and improving their combat abilities. To be affected, an ally must be able to hear the bard sing. The effect lasts for as long as the ally hears the bard sing and for 5 rounds thereafter. An affected ally receives a +1 morale bonus on saving throws against charm and fear effects and a +1 morale bonus on attack and weapon damage rolls. Inspire courage is a mind-affecting ability."
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|InspireCourage|1+(BardLVL>=5)"
+      },
+      {
+        "key": "ASPECT",
+        "value": "NAME|Inspire Courage (+%1)|InspireCourage"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "sagaborn_rpg/lone_wanderer_entertainment/campaign/srs_abilities.lst",
+    "sha256": "edfacba0170dc0aeadd1a20817bf3b4326e6be6df34cdd43e4c7adfb56925be1",
+    "line": 200,
+    "record_key": "Bardic Music ~ Inspire Courage"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

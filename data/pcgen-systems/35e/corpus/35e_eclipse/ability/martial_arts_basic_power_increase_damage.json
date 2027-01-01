@@ -1,0 +1,80 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:22:14Z",
+  "data": {
+    "key": "Martial Arts Skill ~ Power ~ Increase Damage",
+    "name": "Martial Arts Basic / Power / Increase Damage",
+    "description": "Increase your unarmed damage by +1. [Currently +%1]",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Martial Arts Skill ~ Power ~ Increase Damage"
+      },
+      {
+        "key": "SORTKEY",
+        "value": "Martial Arts_1c3"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "MartialArtsOutput.MASpower"
+      },
+      {
+        "key": "!PREABILITY",
+        "value": "4,CATEGORY=Special Ability,TYPE.MASpower"
+      },
+      {
+        "key": "DEFINE",
+        "value": "MartialArtsPowerDamage|0"
+      },
+      {
+        "key": "DESC",
+        "value": "Increase your unarmed damage by +1. [Currently +%1]|MartialArtsPowerDamage"
+      },
+      {
+        "key": "STACK",
+        "value": "YES"
+      },
+      {
+        "key": "MULT",
+        "value": "YES"
+      },
+      {
+        "key": "CHOOSE",
+        "value": "NOCHOICE"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Internal|AUTOMATIC|MA Power Tracker"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|MartialArtsPowerDamage|1"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.81"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/distant_horizons_games/eclipse_d20_classless/eclipse_abilities_paths.lst",
+    "sha256": "3f67f3883b6c75ba41ab60f4619ac522fd536197d3783e68a97c1a082beb50d5",
+    "line": 277,
+    "record_key": "Martial Arts Skill ~ Power ~ Increase Damage"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

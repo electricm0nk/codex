@@ -1,0 +1,56 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T06:47:31Z",
+  "data": {
+    "member_types": [
+      "PoisonDarterTalentChoice"
+    ],
+    "key": "Rogue Talent ~ Obscuring Blow",
+    "name": "Obscuring Blow*",
+    "class": "Rogue",
+    "description": "Once per day, the rogue can forgo her potential to deal sneak attack damage to attempt to cloud an opponent's vision. She must declare the use of obscuring blow before she makes the attack. If the attack hits, it does normal damage but, instead of dealing sneak attack damage (and any effect triggered by sneak attack damage), the target treats all other creatures as if they had concealment, suffering a 20%% miss chance on all attack rolls for %1 rounds. A successful Fortitude save (DC %2) reduces this effect to 1 round.|floor(RogueTalentLVL/2)|10+floor(RogueTalentLVL/2)+INT",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Rogue Talent ~ Obscuring Blow"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "ClassFeatures.SpecialAttack.Extraordinary.RogueTalent"
+      },
+      {
+        "key": "DESC",
+        "value": "Once per day, the rogue can forgo her potential to deal sneak attack damage to attempt to cloud an opponent's vision. She must declare the use of obscuring blow before she makes the attack. If the attack hits, it does normal damage but, instead of dealing sneak attack damage (and any effect triggered by sneak attack damage), the target treats all other creatures as if they had concealment, suffering a 20%% miss chance on all attack rolls for %1 rounds. A successful Fortitude save (DC %2) reduces this effect to 1 round.|floor(RogueTalentLVL/2)|10+floor(RogueTalentLVL/2)+INT"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.8"
+      },
+      {
+        "key": "TYPE",
+        "value": "Unchained Rogue Talent"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/blood_of_shadows/bos_abilities_class.lst",
+    "sha256": "a846e197354d69bf7db81301e338435452b13d912f33f5f93deabcc6c49bc7c9",
+    "line": 148,
+    "record_key": "Rogue Talent ~ Obscuring Blow"
+  },
+  "wiring_class": "derived",
+  "wiring_class_signals": [
+    "derived:prose_formula_segment",
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

@@ -1,0 +1,48 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:56:39Z",
+  "data": {
+    "key": "Still Spell",
+    "name": "Still Spell",
+    "description": "A still spell can be cast with no somatic components.",
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "FEAT"
+      },
+      {
+        "key": "TYPE",
+        "value": "Metamagic.Wizard"
+      },
+      {
+        "key": "DESC",
+        "value": "A still spell can be cast with no somatic components."
+      },
+      {
+        "key": "ADDSPELLLEVEL",
+        "value": "1"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "srdfeats"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/rpg_objects/darwins_world/world_rules/wr_feats_srd.lst",
+    "sha256": "afbfc67a5d4634f2aaba82c5f1d8506847ec1d1f6a140ec27389a3da3e1f063a",
+    "line": 63,
+    "record_key": "Still Spell"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

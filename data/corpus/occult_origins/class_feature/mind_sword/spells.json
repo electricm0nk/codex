@@ -1,0 +1,52 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-15T15:21:15Z",
+  "data": {
+    "key": "Mind Sword ~ Spells",
+    "name": "Spells",
+    "class": "Paladin",
+    "description": "A mind sword adds the following psychic spells to her paladin spell list at the listed spell levels: 1stdetect psychic significance (OA), mage hand, telekinetic projectile (OA), thought shield I (OA); 2ndapport object (OA), enshroud thoughts (OA), mental barrier I (OA),thought shield II (OA); 3rdintellect fortress I (OA), mental barrier II (OA), telekinetic maneuver (OA), thought shield III (OA); 4thintellect fortress II (OA), telekinesis, thought shield IV (OA), thoughtsense (OA), tower of iron will I (OA). The mind sword can prepare and cast these psychic spells as divine paladin spells. However, the mind sword cannot use these spells for item creation, including making potions or scrolls of these spells.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Mind Sword ~ Spells"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Paladin Class Features.MindSwordClassFeatures.SpecialQuality"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.20"
+      },
+      {
+        "key": "DESC",
+        "value": "A mind sword adds the following psychic spells to her paladin spell list at the listed spell levels: 1stdetect psychic significance (OA), mage hand, telekinetic projectile (OA), thought shield I (OA); 2ndapport object (OA), enshroud thoughts (OA), mental barrier I (OA),thought shield II (OA); 3rdintellect fortress I (OA), mental barrier II (OA), telekinetic maneuver (OA), thought shield III (OA); 4thintellect fortress II (OA), telekinesis, thought shield IV (OA), thoughtsense (OA), tower of iron will I (OA). The mind sword can prepare and cast these psychic spells as divine paladin spells. However, the mind sword cannot use these spells for item creation, including making potions or scrolls of these spells."
+      },
+      {
+        "key": "SPELLLEVEL",
+        "value": "CLASS|Paladin=1|Detect Psychic Significance,Mage Hand,Telekinetic Projectile,Thought Shield I|Paladin=2|Apport Object,Enshroud Thoughts,Mental Barrier I,Thought Shield II|Paladin=3|Intellect Fortress I,Mental Barrier II,Telekinetic Maneuver,Thought Shield III|Paladin=4|Intellect Fortress II,Telekinesis,Thought Shield IV,Thoughtsense,Tower of Iron Will I"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/occult_origins/oo_abilities_class.lst",
+    "sha256": "3939510143ab2e494ca8048a7bc6a314a0c8f665271b64218ff5d6bf37f97a39",
+    "line": 230,
+    "record_key": "Mind Sword ~ Spells"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

@@ -1,0 +1,56 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T06:47:31Z",
+  "data": {
+    "key": "Solacer ~ Invigorating Artistry",
+    "name": "Invigorating Artistry",
+    "class": "Bard",
+    "description": "At 10th level, a solacer can use his performances to protect and heal a target's soul. The solacer can perform for 1 hour (this requires no skill check) and grant several benefits for 24 hours to the creatures that can hear or see his performance, or both, depending on whether the performance has audible or visual components. Affected creatures gain a +%1 bonus on saving throws against curses, possession spells and effects, and domination and mind control spells and effects.|SolacerInvigoratingArtistryBonus",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Solacer ~ Invigorating Artistry"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Bard Class Features.SolacerClassFeatures.SpecialQuality.Supernatural"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.19"
+      },
+      {
+        "key": "DEFINE",
+        "value": "SolacerInvigoratingArtistryBonus|0"
+      },
+      {
+        "key": "DESC",
+        "value": "At 10th level, a solacer can use his performances to protect and heal a target's soul. The solacer can perform for 1 hour (this requires no skill check) and grant several benefits for 24 hours to the creatures that can hear or see his performance, or both, depending on whether the performance has audible or visual components. Affected creatures gain a +%1 bonus on saving throws against curses, possession spells and effects, and domination and mind control spells and effects.|SolacerInvigoratingArtistryBonus"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|SolacerInvigoratingArtistryBonus|3+min(0,(classlevel(\"Bard\")-13)/3)"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/healers_handbook/hhb_abilities_class.lst",
+    "sha256": "c2cd39ed2ebcd5e9cf9e78e8c5e9f8cd8d4d1f395ccc992cb6d5bccee2c20801",
+    "line": 166,
+    "record_key": "Solacer ~ Invigorating Artistry"
+  },
+  "wiring_class": "derived",
+  "wiring_class_signals": [
+    "derived:bonus"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

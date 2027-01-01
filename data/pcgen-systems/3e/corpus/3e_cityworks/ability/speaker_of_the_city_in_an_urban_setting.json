@@ -1,0 +1,64 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T19:23:36Z",
+  "data": {
+    "key": "Speaker of the City in an urban setting",
+    "name": "Speaker of the City in an urban setting",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "TemporaryBonus"
+      },
+      {
+        "key": "PRECLASS",
+        "value": "1,Speaker of the City=1"
+      },
+      {
+        "key": "SR",
+        "value": "0"
+      },
+      {
+        "key": "DR",
+        "value": "0/+1"
+      },
+      {
+        "key": "TEMPBONUS",
+        "value": "PC|DR|+1|floor(var(\"CL=Speaker of the City\")/10)*5"
+      },
+      {
+        "key": "TEMPBONUS",
+        "value": "PC|MISC|SR|floor(var(\"CL=Speaker of the City\")/10)*20"
+      },
+      {
+        "key": "TEMPBONUS",
+        "value": "PC|SKILL|Bluff,Diplomacy,Intimidate|2|TYPE=Competence"
+      },
+      {
+        "key": "TEMPBONUS",
+        "value": "PC|SKILL|Hide|(min(floor(var(\"CL=Speaker of the City\")/5)),1)*2|TYPE=Competence"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/fantasy_flight_games/legends_and_lairs/cityworks/cityworks_feats_hidden.lst",
+    "sha256": "6f18cbd8751ec68d47a342dbed9d7a5107657a7cd2875757632f26cc0290d67f",
+    "line": 21,
+    "record_key": "Speaker of the City in an urban setting"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

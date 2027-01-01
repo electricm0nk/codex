@@ -1,0 +1,55 @@
+{
+  "codex_generated_name": false,
+  "completeness": "full",
+  "data": {
+    "category": "General",
+    "cost_gp": 2795.0,
+    "description": "Level 15 Bard",
+    "key": "Cold Irony",
+    "name": "Cold Irony",
+    "raw_bonus_chains": [],
+    "raw_tokens": [
+      {
+        "key": "COST",
+        "value": "2795"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.24"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Preparation Ritual ~ Brain Wash"
+      },
+      {
+        "key": "SPROP",
+        "value": "Level 15 Bard"
+      },
+      {
+        "key": "SPROP",
+        "value": "Spells - 5.foe to friend, greater heroism, song of discord, unwilling shield: 4.break enchantment, detect scrying, dominate person, foretell failure; 3.blink, find fault, glibness, haste, reviving finale; 2.cure moderate wounds, gallant inspiration, hold person, locate object, misdirection, perfect placement; 1.expeditious retreat, memory lapse, moment of greatness, obscure object, undetectable alignment, vanish"
+      },
+      {
+        "key": "SPROP",
+        "value": "Preparation Ritual - Brain Wash"
+      }
+    ],
+    "weight_lbs": null
+  },
+  "ingested_at": "2026-12-23T16:39:11Z",
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "population": "in_scope",
+  "source": {
+    "kind": "lst_token",
+    "line": 13,
+    "path": "pathfinder/paizo/player_companion/arcane_anthology/arca_equip_general.lst",
+    "record_key": "Cold Irony",
+    "sha256": "75b51f8531c5cb866ca67ecb39448402ada0ca0607a3a7abb67c66a0ea1bcc35"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:literal_magnitudes_only"
+  ]
+}

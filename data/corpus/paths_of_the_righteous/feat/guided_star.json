@@ -1,0 +1,30 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T03:04:07Z",
+  "data": {
+    "key": "Guided Star",
+    "category": "Combat",
+    "name": "Guided Star",
+    "description": "[redacted PI]",
+    "prerequisites": [
+      "PREABILITY:1,CATEGORY=FEAT,Starry Grace",
+      "PREDEITY:[redacted PI]"
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/paths_of_the_righteous/pathr_feats.lst",
+    "sha256": "df66703f20c4239e6300f1006076b2dc4eb44d5104faa918542433dc0fd7844f",
+    "line": 9,
+    "record_key": "Guided Star"
+  },
+  "wiring_class": "ambiguous",
+  "wiring_class_signals": [
+    "ambiguous:prose_ability_scaling",
+    "display:no_magnitude_token"
+  ],
+  "license": "PI-REDACTED",
+  "pi_field": "description",
+  "pi_marker": "redacted"
+}

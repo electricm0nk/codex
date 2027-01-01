@@ -1,0 +1,76 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T18:11:23Z",
+  "data": {
+    "key": "Psychic (Psychometry)",
+    "name": "Psychometry",
+    "raw_tokens": [
+      {
+        "key": "SORTKEY",
+        "value": "Psychic (Psychometry)"
+      },
+      {
+        "key": "KEY",
+        "value": "Psychic (Psychometry)"
+      },
+      {
+        "key": "KEYSTAT",
+        "value": "WIS"
+      },
+      {
+        "key": "USEUNTRAINED",
+        "value": "NO"
+      },
+      {
+        "key": "EXCLUSIVE",
+        "value": "YES"
+      },
+      {
+        "key": "TYPE",
+        "value": "Wisdom.Clairsentience.Psychic.PsychicWildTalent"
+      },
+      {
+        "key": "VISIBLE",
+        "value": "DISPLAY"
+      },
+      {
+        "key": "PREMULT",
+        "value": "1,[PREVARGTEQ:ClairsentienceBypass,1],[PREABILITY:1,CATEGORY=FEAT,Clairsentience,Wild Talent Psychic (Psychic (Psychometry))]"
+      },
+      {
+        "key": "PREVARLT",
+        "value": "skillinfo(\"TOTALRANK\",\"Psychic (Psychometry)\"),Skill_Rank_Cap_Psychic (Psychometry)"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.350"
+      },
+      {
+        "key": "BONUS",
+        "value": "SKILL|Display ~ Psychic (Psychometry)|var(\"SKILL.Psychic (Psychometry).MISC\")"
+      },
+      {
+        "key": "BONUS",
+        "value": "SKILLRANK|Display ~ Psychic (Psychometry)|skillinfo(\"TOTALRANK\", \"Psychic (Psychometry)\")|TYPE=Base"
+      }
+    ],
+    "description": null
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "gaslight/battlefield_press/gaslight/gaslight_players_guide_2nd/gaslight_skills.lst",
+    "sha256": "4866bb9839dfe6f3863b030ca2c952f565ed69d75149696fa0cc967620f8aaa8",
+    "line": 108,
+    "record_key": "Psychic (Psychometry)"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:simple_filename_kind_ingest"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

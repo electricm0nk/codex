@@ -1,0 +1,72 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-15T20:51:08Z",
+  "data": {
+    "key": "Witch Grand Hex ~ Animal Servant",
+    "name": "Grand Hex - Animal Servant",
+    "class": "Witch Grand Hex",
+    "description": "DC %1 |WitchHexDC_AnimalServant The witch can use this hex to turn a humanoid enemy into an animal and rob it of its free will. The transformation works as beast shape II and is negated by a successful Will save. The transformed creature retains its Intelligence score and known languages, if any, but the witch controls its mind. This effect functions as dominate monster, except the creature does not receive further saving throws to resist the hex. The effect can be removed only with wish or similar magic, although slaying the witch also ends the effect. Whether or not the save is successful, a creature cannot be the target of this hex again for 1 day.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Witch Grand Hex ~ Animal Servant"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.16"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "WitchClassFeatures.SpecialQuality.Supernatural.WitchHex.GrandHex"
+      },
+      {
+        "key": "PREMULT",
+        "value": "1,[PREVARGTEQ:WitchGrandHexQualify,1],[PREVARGTEQ:WitchHexAbilityLVL,18]"
+      },
+      {
+        "key": "DEFINE",
+        "value": "WitchHexDC_AnimalServant|0"
+      },
+      {
+        "key": "DESC",
+        "value": "DC %1 |WitchHexDC_AnimalServant"
+      },
+      {
+        "key": "DESC",
+        "value": "The witch can use this hex to turn a humanoid enemy into an animal and rob it of its free will. The transformation works as beast shape II and is negated by a successful Will save. The transformed creature retains its Intelligence score and known languages, if any, but the witch controls its mind. This effect functions as dominate monster, except the creature does not receive further saving throws to resist the hex. The effect can be removed only with wish or similar magic, although slaying the witch also ends the effect. Whether or not the save is successful, a creature cannot be the target of this hex again for 1 day."
+      },
+      {
+        "key": "ABILITY",
+        "value": "Ability Focus|AUTOMATIC|Witch Hex ~ Animal Servant"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|WitchHexDC_AnimalServant|WitchHexDC"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|WitchHexDC_AnimalServant|2|PREABILITY:1,CATEGORY=FEAT|Ability Focus(Witch Hex ~ Animal Servant)"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/heroes_of_golarion/heog_abilities_class.lst",
+    "sha256": "dd1cf1089516e3f51a57c06da70954c3cf2a4c255ab95ce00245c90d81d0aeac",
+    "line": 459,
+    "record_key": "Witch Grand Hex ~ Animal Servant"
+  },
+  "wiring_class": "computed",
+  "wiring_class_signals": [
+    "computed:pre_guard"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

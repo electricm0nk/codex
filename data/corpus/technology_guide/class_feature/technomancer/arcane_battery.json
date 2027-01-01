@@ -1,0 +1,48 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-14T11:56:35Z",
+  "data": {
+    "key": "Technomancer ~ Arcane Battery",
+    "name": "Arcane Battery",
+    "class": "Technomancer",
+    "description": "At 3rd level as a swift action, a technomancer can expend an unused spell slot (if he's a spontaneous caster) or a prepared spell (ifhe prepares spells) to power a technological device he touches. Each spell level expended in this way grants the device 1 charge. Any charges unused at the end of the round are lost, and any charges used by the device that round that aren't provided by the technomancer must come from the device's own power reserves. He can use tliis ability to power timeworn technology. He can't power devices that don't use charges.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Technomancer ~ Arcane Battery"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Technomancer Class Feature.SpecialQuality.Supernatural"
+      },
+      {
+        "key": "DESC",
+        "value": "At 3rd level as a swift action, a technomancer can expend an unused spell slot (if he's a spontaneous caster) or a prepared spell (ifhe prepares spells) to power a technological device he touches. Each spell level expended in this way grants the device 1 charge. Any charges unused at the end of the round are lost, and any charges used by the device that round that aren't provided by the technomancer must come from the device's own power reserves. He can use tliis ability to power timeworn technology. He can't power devices that don't use charges."
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.14"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/campaign_setting/technology_guide/tg_abilities_class.lst",
+    "sha256": "414daeeeee839581a275cc8a1a3a68e0f2230dfc3a7bcc1273bba1f97ba844a2",
+    "line": 72,
+    "record_key": "Technomancer ~ Arcane Battery"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

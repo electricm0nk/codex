@@ -1,0 +1,31 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T03:04:07Z",
+  "data": {
+    "key": "Ferocious Tenacity",
+    "category": "Combat",
+    "name": "Ferocious Tenacity",
+    "description": "You spit in the face of death. When raging, if you are hit by an attack that would deal enough hit points of damage to kill you (negative hit points equal to your Constitution score), as an immediate action you may expend 1 or more rounds of rage to negate some of this damage and keep yourself alive. Each round of rage you spend reduces the attack's damage by your raging Constitution bonus, but cannot reduce the damage taken below 1 hit point.",
+    "prerequisites": [
+      "PREABILITY:1,CATEGORY=Special Ability,Rage",
+      "PREABILITY:1,CATEGORY=Special Ability,Orc Ferocity ~ Half-Orc,Ferocity",
+      "PREFACT:1,TEMPLATES,IsOrc=true"
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/orcs_of_golarion/oog_feats.lst",
+    "sha256": "4ef80e84e20ff26d7c796a1c1d27cfafcbef170d3b1bff35fc55f318d3cd98e3",
+    "line": 10,
+    "record_key": "Ferocious Tenacity"
+  },
+  "wiring_class": "ambiguous",
+  "wiring_class_signals": [
+    "ambiguous:prose_ability_scaling",
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

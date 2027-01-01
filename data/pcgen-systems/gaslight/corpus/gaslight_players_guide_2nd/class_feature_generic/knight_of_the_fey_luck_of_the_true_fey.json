@@ -1,0 +1,48 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T18:11:23Z",
+  "data": {
+    "key": "Knight of the Fey ~ Luck of the True Fey",
+    "name": "Luck of the True Fey",
+    "description": "At 7th level, the knight of the fey develops the supernatural ability to affect the luck of himself and others. Like the Luck of the Fey, this ability provides two additional times per  day where the knight can choose to reroll one roll that he or another character or creature within a 50-foot-radius of the character has just made. The targeted creature must take the results of the reroll, even if they are worse. This ability stacks with the Luck of the Fey skill (providing a total of three die rolls that can be rerolled per day).",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Knight of the Fey ~ Luck of the True Fey"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Knight of the Fey Class Feature.SpecialQuality.Extraordinary"
+      },
+      {
+        "key": "DESC",
+        "value": "At 7th level, the knight of the fey develops the supernatural ability to affect the luck of himself and others. Like the Luck of the Fey, this ability provides two additional times per  day where the knight can choose to reroll one roll that he or another character or creature within a 50-foot-radius of the character has just made. The targeted creature must take the results of the reroll, even if they are worse. This ability stacks with the Luck of the Fey skill (providing a total of three die rolls that can be rerolled per day)."
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p."
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "gaslight/battlefield_press/gaslight/gaslight_players_guide_2nd/gaslight_abilities_class.lst",
+    "sha256": "d2bf77812139332c56a3d544c6d190d15d848e94b3599b501b12daf6a6e9bfbd",
+    "line": 632,
+    "record_key": "Knight of the Fey ~ Luck of the True Fey"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

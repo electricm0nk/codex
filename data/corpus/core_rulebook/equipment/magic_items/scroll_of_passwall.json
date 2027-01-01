@@ -5,7 +5,7 @@
     "cost_gp": 1125.0,
     "description": "Creates passage through wood or stone wall.",
     "key": "Scroll of Passwall",
-    "name": "Scroll",
+    "name": "Scroll of Passwall",
     "raw_bonus_chains": [],
     "raw_tokens": [
       {

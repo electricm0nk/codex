@@ -1,0 +1,378 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:47:34Z",
+  "data": {
+    "key": "Shaman (DL)",
+    "name": "Shaman (DL)",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "HD",
+        "value": "6"
+      },
+      {
+        "key": "TYPE",
+        "value": "PC"
+      },
+      {
+        "key": "MAXLEVEL",
+        "value": "20"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.40"
+      },
+      {
+        "key": "BONUS",
+        "value": "COMBAT|BASEAB|classlevel(\"APPLIEDAS=NONEPIC\")/2|TYPE=Base.REPLACE"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|BASE.Fortitude|classlevel(\"APPLIEDAS=NONEPIC\")/3"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|BASE.Reflex|classlevel(\"APPLIEDAS=NONEPIC\")/3"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|BASE.Will|classlevel(\"APPLIEDAS=NONEPIC\")/2+2"
+      },
+      {
+        "key": "FACT",
+        "value": "Abb|Shm"
+      },
+      {
+        "key": "FACT",
+        "value": "SpellType|Divine"
+      }
+    ],
+    "class_lines": [
+      {
+        "line": 234,
+        "head": "CLASS:Shaman (DL)",
+        "raw_tokens": [
+          {
+            "key": "STARTSKILLPTS",
+            "value": "4"
+          },
+          {
+            "key": "CSKILL",
+            "value": "Concentration|TYPE=Craft|Diplomacy|Handle Animal|Heal|Intuit Direction|Knowledge (Indian Lore)|Knowledge (Nature)|Ritual|Sense Motive|TYPE=Language|Swim|Wilderness Lore"
+          }
+        ]
+      },
+      {
+        "line": 236,
+        "head": "CLASS:Shaman (DL)",
+        "raw_tokens": [
+          {
+            "key": "SPELLSTAT",
+            "value": "WIS"
+          },
+          {
+            "key": "BONUSSPELLSTAT",
+            "value": "NONE"
+          },
+          {
+            "key": "BONUS",
+            "value": "CASTERLEVEL|Shaman (DL)|CL"
+          }
+        ]
+      },
+      {
+        "line": 238,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "FEAT|AUTOMATIC|Simple Weapon Proficiency"
+          },
+          {
+            "key": "AUTO",
+            "value": "WEAPONPROF|TYPE=Simple"
+          },
+          {
+            "key": "WEAPONBONUS",
+            "value": "Shortbow"
+          }
+        ]
+      },
+      {
+        "line": 239,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "FEAT|AUTOMATIC|Armor Proficiency (Light)"
+          }
+        ]
+      },
+      {
+        "line": 241,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "ABILITYPOOL|Shaman up to 1st level Favors|4"
+          },
+          {
+            "key": "BONUS",
+            "value": "ABILITYPOOL|Guardian|1"
+          },
+          {
+            "key": "BONUS",
+            "value": "VAR|ShamanFavorPoints|(CL*WIS)+WISSCORE"
+          },
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Shaman Favor Points"
+          }
+        ]
+      },
+      {
+        "line": 242,
+        "head": "2",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "ABILITYPOOL|Shaman up to 1st level Favors|WIS"
+          },
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Nature Sense"
+          }
+        ]
+      },
+      {
+        "line": 243,
+        "head": "3",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "ABILITYPOOL|Shaman up to 2nd level Favors|WIS"
+          }
+        ]
+      },
+      {
+        "line": 244,
+        "head": "4",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "ABILITYPOOL|Shaman up to 2nd level Favors|WIS"
+          }
+        ]
+      },
+      {
+        "line": 245,
+        "head": "5",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "ABILITYPOOL|Shaman up to 3rd level Favors|WIS"
+          },
+          {
+            "key": "BONUS",
+            "value": "ABILITYPOOL|Guardian1|1"
+          }
+        ]
+      },
+      {
+        "line": 246,
+        "head": "6",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "ABILITYPOOL|Shaman up to 3rd level Favors|WIS"
+          }
+        ]
+      },
+      {
+        "line": 247,
+        "head": "7",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "ABILITYPOOL|Shaman up to 4th level Favors|WIS"
+          },
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Vision Quest"
+          }
+        ]
+      },
+      {
+        "line": 248,
+        "head": "8",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "ABILITYPOOL|Shaman up to 4th level Favors|WIS"
+          }
+        ]
+      },
+      {
+        "line": 249,
+        "head": "9",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "ABILITYPOOL|Shaman up to 5th level Favors|WIS"
+          }
+        ]
+      },
+      {
+        "line": 250,
+        "head": "10",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "ABILITYPOOL|Shaman up to 5th level Favors|WIS"
+          },
+          {
+            "key": "BONUS",
+            "value": "ABILITYPOOL|Guardian2|1"
+          }
+        ]
+      },
+      {
+        "line": 251,
+        "head": "11",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "ABILITYPOOL|Shaman up to 6th level Favors|WIS"
+          },
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|View Hunting Grounds"
+          }
+        ]
+      },
+      {
+        "line": 252,
+        "head": "12",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "ABILITYPOOL|Shaman up to 6th level Favors|WIS"
+          }
+        ]
+      },
+      {
+        "line": 253,
+        "head": "13",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "ABILITYPOOL|Shaman up to 7th level Favors|WIS"
+          }
+        ]
+      },
+      {
+        "line": 254,
+        "head": "14",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "ABILITYPOOL|Shaman up to 7th level Favors|WIS"
+          },
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|One with Nature"
+          }
+        ]
+      },
+      {
+        "line": 255,
+        "head": "15",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "ABILITYPOOL|Shaman up to 8th level Favors|WIS"
+          },
+          {
+            "key": "BONUS",
+            "value": "ABILITYPOOL|Guardian3|1"
+          }
+        ]
+      },
+      {
+        "line": 256,
+        "head": "16",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "ABILITYPOOL|Shaman up to 8th level Favors|WIS"
+          }
+        ]
+      },
+      {
+        "line": 257,
+        "head": "17",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "ABILITYPOOL|Shaman up to 9th level Favors|WIS"
+          }
+        ]
+      },
+      {
+        "line": 258,
+        "head": "18",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "ABILITYPOOL|Shaman up to 9th level Favors|WIS"
+          }
+        ]
+      },
+      {
+        "line": 259,
+        "head": "19",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "ABILITYPOOL|Shaman up to 9th level Favors|WIS"
+          },
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Open Portal"
+          }
+        ]
+      },
+      {
+        "line": 260,
+        "head": "20",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "ABILITYPOOL|Shaman up to 9th level Favors|WIS"
+          },
+          {
+            "key": "BONUS",
+            "value": "ABILITYPOOL|Guardian4|1"
+          }
+        ]
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "deadlands/pinnacle_entertainment/deadlands/deadlands_d20/deadlands_classes.lst",
+    "sha256": "b6af4995d08f11391b8e301594c003f3f2e2b258dcae9f784a7c5f020f12f80c",
+    "line": 232,
+    "record_key": "Shaman (DL)"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

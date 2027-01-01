@@ -1,0 +1,87 @@
+{
+  "codex_generated_name": false,
+  "completeness": "full",
+  "data": {
+    "category": "ArmsArmor",
+    "cost_gp": 100.0,
+    "description": "Glamered Mistmail, chaotic neutral, INT 14, WIS 10, CHA 14, EGO 7, Senses 120 ft, Language speech (auran, celestial, common), rainbow pattern 1/day",
+    "key": "Gossamer Shrouds of the Clairvoyant",
+    "name": "Gossamer Shrouds of the Clairvoyant",
+    "raw_bonus_chains": [
+      {
+        "qualifiers": [
+          "COMBAT",
+          "AC",
+          "4",
+          "TYPE=Armor"
+        ]
+      },
+      {
+        "qualifiers": [
+          "VAR",
+          "ArmorCheckPenalty",
+          "2"
+        ]
+      }
+    ],
+    "raw_tokens": [
+      {
+        "key": "PROFICIENCY",
+        "value": "ARMOR|Chain Shirt"
+      },
+      {
+        "key": "TYPE",
+        "value": "Armor.Magic.Light.ArmorProfLight.Suit.Specific.Intelligent"
+      },
+      {
+        "key": "COST",
+        "value": "100"
+      },
+      {
+        "key": "WT",
+        "value": "25"
+      },
+      {
+        "key": "ACCHECK",
+        "value": "-2"
+      },
+      {
+        "key": "EQMOD",
+        "value": "Special Ability ~ Glamered ~ Armor.Special Ability ~ Enhancement Cost|14200.Special Ability ~ +1 ~ Armor.Material ~ Steel"
+      },
+      {
+        "key": "MAXDEX",
+        "value": "4"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.17"
+      },
+      {
+        "key": "SPELLFAILURE",
+        "value": "20"
+      },
+      {
+        "key": "SPROP",
+        "value": "Glamered Mistmail, chaotic neutral, INT 14, WIS 10, CHA 14, EGO 7, Senses 120 ft, Language speech (auran, celestial, common), rainbow pattern 1/day"
+      }
+    ],
+    "weight_lbs": 25.0
+  },
+  "ingested_at": "2026-12-24T03:03:29Z",
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "population": "in_scope",
+  "source": {
+    "kind": "lst_token",
+    "line": 12,
+    "path": "pathfinder/paizo/player_companion/magical_marketplace/mm_equip_arms_armor.lst",
+    "record_key": "Gossamer Shrouds of the Clairvoyant",
+    "sha256": "68bfb2687b6fe7dbe2bc0a320bdc8208503df9884779016fd0a994f8616088be"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:literal_magnitudes_only"
+  ]
+}

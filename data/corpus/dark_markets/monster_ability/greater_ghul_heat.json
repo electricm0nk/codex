@@ -1,0 +1,35 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T06:53:03Z",
+  "data": {
+    "codex_generated_name": false,
+    "corpus_key": "Greater Ghul ~ Heat",
+    "delivery": "Extraordinary",
+    "description": "As a free action, a great ghul can raise its body temperature to that of molten iron or lower it to that of cold, undead flesh. A great ghul's red-hot body deals 1d6 points of extra fire damage whenever it hits in melee, or in each round it maintains a hold when grappling. Only a great ghul that was once an efreeti can have this ability.",
+    "description_variables": [],
+    "facet": "SpecialAttack",
+    "key": "dark_markets:monster_ability:greater_ghul_heat",
+    "name": "Heat",
+    "owners": [],
+    "rename": null,
+    "source_page": null,
+    "traits": [
+      "GenieSelection"
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/campaign_setting/dark_markets/dm_abilities_race.lst",
+    "sha256": "4d1cdb46b0d62bb0fbd1800ae2820c13ca23e23cc5393d7adb6737393da3c548",
+    "line": 44,
+    "record_key": "Greater Ghul ~ Heat"
+  },
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ]
+}

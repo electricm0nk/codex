@@ -1,0 +1,26 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-15T20:49:20Z",
+  "data": {
+    "key": "Mental Stare",
+    "category": "Stare",
+    "name": "Mental Stare",
+    "description": "Blind mesmerists have learned to navigate the world without relying on sight and can use their hypnotic stare regardless of their sight level. You can use your hypnotic stare ability without relying on sight and do not have to attempt concentration checks to use this ability while blinded.",
+    "prerequisites": null
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/heroes_of_golarion/heog_feats.lst",
+    "sha256": "e23b8b72adcd5d172912c6cfe6bb79f071b2fefa4f2b1bb59fcc8640b8ee5ca1",
+    "line": 11,
+    "record_key": "Mental Stare"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

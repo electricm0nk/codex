@@ -138,7 +138,9 @@ sub-step fires regardless of diff content:
    `Last verified:` headers, runs the maintenance contract's two verification
    one-liners, and appends a YAML receipt to `receipts.md`. Empty diffs still
    write a receipt — the receipt IS the audit evidence that the gate fired.
-3. **Graphify run?** If not, run the graphify-update script at
+3. **Graphify run?** **Optional (operator, 2026-12-16).** At package build, ask the operator one question: "Refresh the graph at the end
+   of this package?" Write the answer in the package's `decisions.md`. The default is no. On no, the package has no graph card and this sub-step does not run. On yes, the graph card is the last card and runs after the merge, on the final repo state. 
+   When it runs: if not run yet, run the graphify-update script at
    `~/.hermes/profiles/god-emporer/skills/devops/graphify-update/scripts/update_graphify.py`
    with `--integration-target <target> --receipts-md <this-folder>/receipts.md --bundle <SD-NN>`.
    The script invokes graphify against the codex repo, captures stdout/stderr/exit-code,

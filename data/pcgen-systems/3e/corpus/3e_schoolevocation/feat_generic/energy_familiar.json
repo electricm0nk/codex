@@ -1,0 +1,56 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:53:25Z",
+  "data": {
+    "key": "Energy Familiar",
+    "name": "Energy Familiar",
+    "description": "Your familiar is now composed of force energy, and is immune to most forms of harm.",
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "FEAT"
+      },
+      {
+        "key": "TYPE",
+        "value": "General"
+      },
+      {
+        "key": "PREABILITY",
+        "value": "1,CATEGORY=Special Ability,Summon Familiar"
+      },
+      {
+        "key": "PRECLASS",
+        "value": "1,SPELLCASTER=12"
+      },
+      {
+        "key": "PRESPELLSCHOOLSUB",
+        "value": "3,Energy Construct=1"
+      },
+      {
+        "key": "DESC",
+        "value": "Your familiar is now composed of force energy, and is immune to most forms of harm."
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.23"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/fantasy_flight_games/legends_and_lairs/school_of_evocation/schoolevocation_feats.lst",
+    "sha256": "48b7cb6de29845e1ebd51cac7b7b13a9e2c5fac77039a73195f39b31615adbf1",
+    "line": 9,
+    "record_key": "Energy Familiar"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

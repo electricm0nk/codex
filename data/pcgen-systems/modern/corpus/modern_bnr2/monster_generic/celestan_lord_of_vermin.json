@@ -1,0 +1,120 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:59:37Z",
+  "data": {
+    "key": "Celestan (Lord of Vermin)",
+    "name": "Celestan (Lord of Vermin)",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "SIZE",
+        "value": "H"
+      },
+      {
+        "key": "MOVE",
+        "value": "Walk,50"
+      },
+      {
+        "key": "FACE",
+        "value": "15"
+      },
+      {
+        "key": "REACH",
+        "value": "10"
+      },
+      {
+        "key": "BONUS",
+        "value": "COMBAT|AC|16|TYPE=Natural"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|STR|18"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|DEX|-4"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|CON|10"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|INT|6"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|WIS,CHA|4"
+      },
+      {
+        "key": "MONCSKILL",
+        "value": "Climb|Intimidate|Knowledge (Arcane Lore)|Knowledge (History)|Listen|Navigate|READ/WRITE LANGUAGE|Sense Motive|SPEAK LANGUAGE|Spot"
+      },
+      {
+        "key": "NATURALATTACKS",
+        "value": "Claw,Weapon.Melee.Slashing,*2,2d6|Bite,Weapon.Melee.Piercing,*1,2d8"
+      },
+      {
+        "key": "SAB",
+        "value": "Telepathy (Su)"
+      },
+      {
+        "key": "SAB",
+        "value": "Disease (Ex)"
+      },
+      {
+        "key": "SAB",
+        "value": "Vermin Horde (Su)"
+      },
+      {
+        "key": "SAB",
+        "value": "Immunity to Poison (Ex)"
+      },
+      {
+        "key": "SAB",
+        "value": "Fire Resistance 10 (Ex)"
+      },
+      {
+        "key": "DR",
+        "value": "10/+2"
+      },
+      {
+        "key": "MONSTERCLASS",
+        "value": "Outsider:12"
+      },
+      {
+        "key": "RACETYPE",
+        "value": "Fiend.Caeder.Outsider"
+      },
+      {
+        "key": "TEMPLATE",
+        "value": "Outsider"
+      },
+      {
+        "key": "CR",
+        "value": "12"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.76"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "modern/rpg_objects/blood_and_relics/bnr2_race.lst",
+    "sha256": "f7dca7b89b863c373aed77747e1aafe8fbaf0cee8498956b1567ab997ad13d1e",
+    "line": 6,
+    "record_key": "Celestan (Lord of Vermin)"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

@@ -1,0 +1,52 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:28:22Z",
+  "data": {
+    "key": "Subtype Eunuch",
+    "name": "Subtype Eunuch",
+    "description": "Eunuchs are men who have had their genitals removed -- along with many of their masculine personality traits -- generally for purposes of making them suitable for purposes like guarding harems.",
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "FEAT"
+      },
+      {
+        "key": "TYPE",
+        "value": "General"
+      },
+      {
+        "key": "PREGENDER",
+        "value": "Male"
+      },
+      {
+        "key": "DESC",
+        "value": "Eunuchs are men who have had their genitals removed -- along with many of their masculine personality traits -- generally for purposes of making them suitable for purposes like guarding harems."
+      },
+      {
+        "key": "BONUS",
+        "value": "SKILL|Perform (Sing)|2"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.58"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/skirmisher_publishing/nuisances/nuisances_feats.lst",
+    "sha256": "5cebda546e0f991a79004dc88671fb1c1b4834dbfd76288cce54d20e7e73cadb",
+    "line": 60,
+    "record_key": "Subtype Eunuch"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

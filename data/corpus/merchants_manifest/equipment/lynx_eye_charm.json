@@ -1,0 +1,71 @@
+{
+  "codex_generated_name": false,
+  "completeness": "full",
+  "data": {
+    "category": "MagicItems",
+    "cost_gp": 350.0,
+    "description": "This charm is typically spherical in shape and a mottled amber in color. A natural inclusion in this amber charm gives it the appearance of an eye. When activated as a swift action, the lynx eye charm grants its wearer low-light vision for 3 minutes. If activated as a standard action, the charm instead grants its wearer the benefits of darkvision or see invisibility for 3 rounds. a charm can occupy either the neck or shoulder slot and can share with a single other magic item in that slot, but can only be used once",
+    "key": "Lynx Eye Charm",
+    "name": "Lynx Eye Charm",
+    "raw_bonus_chains": [],
+    "raw_tokens": [
+      {
+        "key": "TYPE",
+        "value": "Magic.Wondrous.Charm"
+      },
+      {
+        "key": "COST",
+        "value": "350"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.13"
+      },
+      {
+        "key": "QUALITY",
+        "value": "Aura|faint divination and transmutation"
+      },
+      {
+        "key": "QUALITY",
+        "value": "Caster Level|3rd"
+      },
+      {
+        "key": "QUALITY",
+        "value": "Slot|neck or shoulder"
+      },
+      {
+        "key": "QUALITY",
+        "value": "Construction Cost|175 gp"
+      },
+      {
+        "key": "QUALITY",
+        "value": "Construction Requirements|Craft Wondrous Item, darkvision, see invisibility"
+      },
+      {
+        "key": "SPROP",
+        "value": "a charm can occupy either the neck or shoulder slot and can share with a single other magic item in that slot, but can only be used once"
+      },
+      {
+        "key": "DESC",
+        "value": "This charm is typically spherical in shape and a mottled amber in color. A natural inclusion in this amber charm gives it the appearance of an eye. When activated as a swift action, the lynx eye charm grants its wearer low-light vision for 3 minutes. If activated as a standard action, the charm instead grants its wearer the benefits of darkvision or see invisibility for 3 rounds."
+      }
+    ],
+    "weight_lbs": null
+  },
+  "ingested_at": "2026-12-24T03:03:29Z",
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "population": "in_scope",
+  "source": {
+    "kind": "lst_token",
+    "line": 38,
+    "path": "pathfinder/paizo/player_companion/merchants_manifest/mmf_equip_magic_items.lst",
+    "record_key": "Lynx Eye Charm",
+    "sha256": "c44eb5163022bfff9ce5eb161158be665edd1114864fabaa452a385fc0e222b7"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:literal_magnitudes_only"
+  ]
+}

@@ -1,0 +1,92 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:42:35Z",
+  "data": {
+    "key": "Use Rope",
+    "name": "Use Rope",
+    "raw_tokens": [
+      {
+        "key": "KEYSTAT",
+        "value": "DEX"
+      },
+      {
+        "key": "TYPE",
+        "value": "Dexterity.Standard.Base.Use Rope"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "SkillsII"
+      }
+    ],
+    "mods": [
+      {
+        "path": "35e/wizards_of_the_coast/rsrd/basics/rsrd_skills.lst",
+        "line": 108,
+        "raw_tokens": [
+          {
+            "key": "SITUATION",
+            "value": "Bind someone"
+          }
+        ]
+      },
+      {
+        "path": "35e/wizards_of_the_coast/rsrd/basics/rsrd_skills.lst",
+        "line": 161,
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "SITUATION|Climb=Using a rope|SynergyBonus|TYPE=Synergy.STACK|PRESKILL:1,Use Rope=5"
+          },
+          {
+            "key": "BONUS",
+            "value": "SITUATION|Escape Artist=Escape from rope bonds|SynergyBonus|TYPE=Synergy.STACK|PRESKILL:1,Use Rope=5"
+          }
+        ]
+      }
+    ],
+    "effective_tokens": [
+      {
+        "key": "KEYSTAT",
+        "value": "DEX"
+      },
+      {
+        "key": "TYPE",
+        "value": "Dexterity.Standard.Base.Use Rope"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "SkillsII"
+      },
+      {
+        "key": "SITUATION",
+        "value": "Bind someone"
+      },
+      {
+        "key": "BONUS",
+        "value": "SITUATION|Climb=Using a rope|SynergyBonus|TYPE=Synergy.STACK|PRESKILL:1,Use Rope=5"
+      },
+      {
+        "key": "BONUS",
+        "value": "SITUATION|Escape Artist=Escape from rope bonds|SynergyBonus|TYPE=Synergy.STACK|PRESKILL:1,Use Rope=5"
+      }
+    ],
+    "description": null
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/wizards_of_the_coast/rsrd/basics/rsrd_skills.lst",
+    "sha256": "f3240ee4aaa13d9fb040303c8306db2e3d58513f4ad1a00356383db11355e316",
+    "line": 80,
+    "record_key": "Use Rope"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:simple_filename_kind_ingest"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

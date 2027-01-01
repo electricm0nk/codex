@@ -1,0 +1,60 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T18:03:05Z",
+  "data": {
+    "key": "AMMO_WARPTH_RCLLSS_RFL",
+    "name": "20-round magazine for Warpath Recoilless Rifle",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "AMMO_WARPTH_RCLLSS_RFL"
+      },
+      {
+        "key": "NAMEOPT",
+        "value": "NOTHING"
+      },
+      {
+        "key": "TYPE",
+        "value": "Superstructure"
+      },
+      {
+        "key": "VISIBLE",
+        "value": "QUALIFY"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "FutureMecha"
+      },
+      {
+        "key": "PRETYPE",
+        "value": "1,Large,Huge,Gargantuan,Colossal"
+      },
+      {
+        "key": "SPROP",
+        "value": " -- 20-round magazine for Warpath Recoilless Rifle - SLOTS (1)"
+      },
+      {
+        "key": "AUTO",
+        "value": "EQUIP|Magazine for Warpath Recoilless Rifle (20 rounds)"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "modern/wizards_of_the_coast/msrd/future/future_mecha/futuremecha_equipmods.lst",
+    "sha256": "988df935f2628fdf07a37d82560692ac5206e1c2b93bc15fc91c71f9fb0f7561",
+    "line": 276,
+    "record_key": "AMMO_WARPTH_RCLLSS_RFL"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

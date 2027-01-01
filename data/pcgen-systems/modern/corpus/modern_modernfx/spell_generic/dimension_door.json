@@ -1,0 +1,172 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T18:02:38Z",
+  "data": {
+    "key": "Dimension Door",
+    "name": "Dimension Door",
+    "description": "Teleports caster and up to (CASTERLEVEL*50) lb.",
+    "raw_tokens": [
+      {
+        "key": "OUTPUTNAME",
+        "value": "Dimension Door"
+      },
+      {
+        "key": "TYPE",
+        "value": "Arcane"
+      },
+      {
+        "key": "CLASSES",
+        "value": "Mage=4"
+      },
+      {
+        "key": "SCHOOL",
+        "value": "Conjuration"
+      },
+      {
+        "key": "SUBSCHOOL",
+        "value": "Teleporting"
+      },
+      {
+        "key": "COMPS",
+        "value": "V"
+      },
+      {
+        "key": "CASTTIME",
+        "value": "Attack action"
+      },
+      {
+        "key": "RANGE",
+        "value": "Long"
+      },
+      {
+        "key": "TARGETAREA",
+        "value": "You and touched objects or other touched willing creatures weighing up to (CASTERLEVEL*50) lb."
+      },
+      {
+        "key": "DURATION",
+        "value": "Instantaneous"
+      },
+      {
+        "key": "SAVEINFO",
+        "value": "None and Will negates (object)"
+      },
+      {
+        "key": "SPELLRES",
+        "value": "No and Yes (object)"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "msrdspells"
+      },
+      {
+        "key": "DESC",
+        "value": "Teleports caster and up to (CASTERLEVEL*50) lb."
+      }
+    ],
+    "mods": [
+      {
+        "path": "modern/wizards_of_the_coast/msrd/basics/modern_fx/modernfx_spells.lst",
+        "line": 175,
+        "raw_tokens": [
+          {
+            "key": "DESC",
+            "value": "Teleports you and up to 50 lb./level.|!PRERULE:1,DisplayFullSpell"
+          }
+        ]
+      },
+      {
+        "path": "modern/wizards_of_the_coast/msrd/basics/modern_fx/modernfx_spells.lst",
+        "line": 295,
+        "raw_tokens": [
+          {
+            "key": "DESC",
+            "value": "The caster instantly transfers him or herself from his or her current location to any other spot within range. The caster always arrives at exactly the spot desired-whether by simply visualizing the area or by stating direction.  After using this spell, the caster can't take any other actions until his or her next turn. If the caster arrives in a place that is already occupied by a solid body, he or she is transported to a random open space on a suitable surface within 100 feet of the intended location. If there is no free space within 100 feet, the caster appears in a free space within 1,000 feet. If there's no free space within 1,000 feet, the spell fails and the caster remains where he or she is.|PRERULE:1,DisplayFullSpell"
+          }
+        ]
+      }
+    ],
+    "effective_tokens": [
+      {
+        "key": "OUTPUTNAME",
+        "value": "Dimension Door"
+      },
+      {
+        "key": "TYPE",
+        "value": "Arcane"
+      },
+      {
+        "key": "CLASSES",
+        "value": "Mage=4"
+      },
+      {
+        "key": "SCHOOL",
+        "value": "Conjuration"
+      },
+      {
+        "key": "SUBSCHOOL",
+        "value": "Teleporting"
+      },
+      {
+        "key": "COMPS",
+        "value": "V"
+      },
+      {
+        "key": "CASTTIME",
+        "value": "Attack action"
+      },
+      {
+        "key": "RANGE",
+        "value": "Long"
+      },
+      {
+        "key": "TARGETAREA",
+        "value": "You and touched objects or other touched willing creatures weighing up to (CASTERLEVEL*50) lb."
+      },
+      {
+        "key": "DURATION",
+        "value": "Instantaneous"
+      },
+      {
+        "key": "SAVEINFO",
+        "value": "None and Will negates (object)"
+      },
+      {
+        "key": "SPELLRES",
+        "value": "No and Yes (object)"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "msrdspells"
+      },
+      {
+        "key": "DESC",
+        "value": "Teleports caster and up to (CASTERLEVEL*50) lb."
+      },
+      {
+        "key": "DESC",
+        "value": "Teleports you and up to 50 lb./level.|!PRERULE:1,DisplayFullSpell"
+      },
+      {
+        "key": "DESC",
+        "value": "The caster instantly transfers him or herself from his or her current location to any other spot within range. The caster always arrives at exactly the spot desired-whether by simply visualizing the area or by stating direction.  After using this spell, the caster can't take any other actions until his or her next turn. If the caster arrives in a place that is already occupied by a solid body, he or she is transported to a random open space on a suitable surface within 100 feet of the intended location. If there is no free space within 100 feet, the caster appears in a free space within 1,000 feet. If there's no free space within 1,000 feet, the spell fails and the caster remains where he or she is.|PRERULE:1,DisplayFullSpell"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "modern/wizards_of_the_coast/msrd/basics/modern_fx/modernfx_spells.lst",
+    "sha256": "b81c9a53b4b18c2dfc26114f22ba4126a1bb9c43149af71761895d6b75640573",
+    "line": 43,
+    "record_key": "Dimension Door"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

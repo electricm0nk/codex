@@ -1,0 +1,76 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T06:47:31Z",
+  "data": {
+    "key": "Havocker ~ Patron Element",
+    "name": "Patron Element",
+    "class": "Witch",
+    "description": "A havocker's patron grants her the ability to devastate her foes with a specific element. At 1st level, rather than selecting a standard patron and gaining patron spells, the witch selects a specific kineticist element (Pathfinder RPG Occult Adventures 14), which represents the shadowy forces from which she gains her familiar and class powers. The havocker gains the elemental focus and kinetic blast class features with the associated element, using her witch level as her effective kineticist level. If the havocker takes levels in another class that grants an elemental focus, the elemental focuses must be the same type, even if that means that the elemental focus of one of the classes must change. Subject to GM discretion, the havocker can change her former elemental focus to make them conform. This ability alters the witch's familiar.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Havocker ~ Patron Element"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Witch Class Features.HavockerClassFeatures.SpecialQuality"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.11"
+      },
+      {
+        "key": "DESC",
+        "value": "A havocker's patron grants her the ability to devastate her foes with a specific element. At 1st level, rather than selecting a standard patron and gaining patron spells, the witch selects a specific kineticist element (Pathfinder RPG Occult Adventures 14), which represents the shadowy forces from which she gains her familiar and class powers. The havocker gains the elemental focus and kinetic blast class features with the associated element, using her witch level as her effective kineticist level. If the havocker takes levels in another class that grants an elemental focus, the elemental focuses must be the same type, even if that means that the elemental focus of one of the classes must change. Subject to GM discretion, the havocker can change her former elemental focus to make them conform. This ability alters the witch's familiar."
+      },
+      {
+        "key": "DEFINE",
+        "value": "Pool_KineticistElementalFocus|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "KineticistLVL_Base|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "KB_Tier|0"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|Pool_KineticistElementalFocus|1"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|KineticistLVL_Base|max(1,WitchLVL/2)"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Kineticist Class Feature|AUTOMATIC|Kineticist Blast ~ Simple Blasts"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Internal|AUTOMATIC|KB Selector"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/magic_tactics_toolbox/support/magtt_abilities_class_oa.lst",
+    "sha256": "7208bf492d31e3fdf010c259bcf53321ca4a0619c1d104d07bb3fdf4ddbbf037",
+    "line": 9,
+    "record_key": "Havocker ~ Patron Element"
+  },
+  "wiring_class": "derived",
+  "wiring_class_signals": [
+    "derived:bonus"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

@@ -1,0 +1,56 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:22:50Z",
+  "data": {
+    "key": "Immortal Vigor IV ~ At Will",
+    "name": "Immortal Vigor VI",
+    "description": "(+48 + 8x Con Modifier HP), (L4 x L7 x .7 [Affects user only] x 2000) = 39000 GP",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Immortal Vigor IV ~ At Will"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "TalentVirtualGoldChoice.EclipseAbilityOutput"
+      },
+      {
+        "key": "DESC",
+        "value": "(+48 + 8x Con Modifier HP), (L4 x L7 x .7 [Affects user only] x 2000) = 39000 GP"
+      },
+      {
+        "key": "BONUS",
+        "value": "HP|CURRENTMAX|48+(CON*8)"
+      },
+      {
+        "key": "COST",
+        "value": "39000"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.178"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/distant_horizons_games/the_practical_enchanter/practical_enchanter_abilities_talents.lst",
+    "sha256": "2bbedce86ca3f5f74a5c028ca088faba1e53db399343dc58d35dc8f2441dbda0",
+    "line": 147,
+    "record_key": "Immortal Vigor IV ~ At Will"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

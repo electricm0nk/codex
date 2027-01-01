@@ -1,0 +1,54 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:42:35Z",
+  "data": {
+    "key": "Ghaele ~ Spells",
+    "name": "Spells",
+    "description": "Ghaeles in humanoid form can cast divine spells as 14th-level clerics. A ghaele has access to two of the following domains: Air, Animal, Chaos, Good, or Plant (plus any others from its deity). The save DCs are Wisdom-based. &nl; Typical Cleric Spells Prepared (6/7/7/6/5/4/4/3; save DC 13 + spell level): 0-cure minor wounds, detect magic, guidance, light, resistance, virtue; 1st-bless, calm animals*, command, divine favor, obscuring mist, sanctuary, shield of faith; 2nd-aid, align weapon, bear 's endurance, hold animal*, lesser restoration, remove paralysis, zone of truth; 3rd-daylight, gaseous form*, prayer, remove curse, searing light, water breathing; 4th-death ward, dismissal, divine power, restoration, summon nature's ally IV (animal)*; 5th-control winds*, flame strike, raise dead, true seeing; 6th-banishment, blade barrier, chain lightning*, heal; 7th-animal shapes*, holy word, summon monster VII. *Domain spell. Domains: Air and Animal.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Ghaele ~ Spells"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "GhaeleRaceTrait.SpecialAttack"
+      },
+      {
+        "key": "VISIBLE",
+        "value": "YES"
+      },
+      {
+        "key": "DESC",
+        "value": "Ghaeles in humanoid form can cast divine spells as 14th-level clerics. A ghaele has access to two of the following domains: Air, Animal, Chaos, Good, or Plant (plus any others from its deity). The save DCs are Wisdom-based."
+      },
+      {
+        "key": "DESC",
+        "value": "&nl; Typical Cleric Spells Prepared (6/7/7/6/5/4/4/3; save DC 13 + spell level): 0-cure minor wounds, detect magic, guidance, light, resistance, virtue; 1st-bless, calm animals*, command, divine favor, obscuring mist, sanctuary, shield of faith; 2nd-aid, align weapon, bear 's endurance, hold animal*, lesser restoration, remove paralysis, zone of truth; 3rd-daylight, gaseous form*, prayer, remove curse, searing light, water breathing; 4th-death ward, dismissal, divine power, restoration, summon nature's ally IV (animal)*; 5th-control winds*, flame strike, raise dead, true seeing; 6th-banishment, blade barrier, chain lightning*, heal; 7th-animal shapes*, holy word, summon monster VII. *Domain spell. Domains: Air and Animal."
+      },
+      {
+        "key": "BONUS",
+        "value": "ABILITYPOOL|All Monster Domains|2"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/wizards_of_the_coast/rsrd/basics/rsrd_abilities_race.lst",
+    "sha256": "7de9eb26fecc48989a24b8ae1815a34795fa4bdd638078a45da02a3f654a8023",
+    "line": 1759,
+    "record_key": "Ghaele ~ Spells"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

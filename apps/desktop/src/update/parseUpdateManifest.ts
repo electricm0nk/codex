@@ -110,7 +110,6 @@ export interface UpdateManifestFile {
   tranche_id: string;
   source_branch: string;
   source_commit: string;
-  release_notes_path?: string;
   release_notes_url: string;
   release_notes_hash: string;
   linux_appimage: LinuxAppImageArtifact;
@@ -158,6 +157,11 @@ export function parseUpdateManifest(rawText: string): ParseUpdateManifestResult 
         } as ErrorObject,
       ],
     };
+  }
+
+  // Update files published before 0.49 carry `release_notes_path`, which the schema no longer names; drop it.
+  if (parsed !== null && typeof parsed === 'object' && !Array.isArray(parsed)) {
+    delete (parsed as Record<string, unknown>).release_notes_path;
   }
 
   const ok = validateUpdateManifest(parsed);

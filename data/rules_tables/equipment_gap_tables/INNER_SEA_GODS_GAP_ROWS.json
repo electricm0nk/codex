@@ -428,7 +428,7 @@
       "name": "All-Seeing Armor",
       "category": "General",
       "cost_gp": 5570.0,
-      "weight_lbs": null,
+      "weight_lbs": 25.0,
       "description": null,
       "name_pi_citation": null
     },
@@ -448,7 +448,7 @@
       "name": "Blackfingers Apron",
       "category": "General",
       "cost_gp": 5240.0,
-      "weight_lbs": null,
+      "weight_lbs": 15.0,
       "description": null,
       "name_pi_citation": null
     },
@@ -458,7 +458,7 @@
       "name": "Bronze Whisperer's Shield",
       "category": "General",
       "cost_gp": 4279.0,
-      "weight_lbs": null,
+      "weight_lbs": 6.0,
       "description": null,
       "name_pi_citation": null
     },
@@ -468,7 +468,7 @@
       "name": "Calmitous Mail",
       "category": "General",
       "cost_gp": 3750.0,
-      "weight_lbs": null,
+      "weight_lbs": 25.0,
       "description": null,
       "name_pi_citation": null
     },
@@ -478,7 +478,7 @@
       "name": "Dawnflower Chain Vest",
       "category": "General",
       "cost_gp": 6950.0,
-      "weight_lbs": null,
+      "weight_lbs": 25.0,
       "description": null,
       "name_pi_citation": null
     },
@@ -488,7 +488,7 @@
       "name": "Deadeye Leather",
       "category": "General",
       "cost_gp": 5425.0,
-      "weight_lbs": null,
+      "weight_lbs": 20.0,
       "description": null,
       "name_pi_citation": null
     },
@@ -498,7 +498,7 @@
       "name": "Driftwood Shield",
       "category": "General",
       "cost_gp": 2527.0,
-      "weight_lbs": null,
+      "weight_lbs": 10.0,
       "description": null,
       "name_pi_citation": null
     },
@@ -508,7 +508,7 @@
       "name": "Eternal Iron Breastplate",
       "category": "General",
       "cost_gp": 4890.0,
-      "weight_lbs": null,
+      "weight_lbs": 30.0,
       "description": null,
       "name_pi_citation": null
     },
@@ -518,7 +518,7 @@
       "name": "Fangtide Scale Mail",
       "category": "General",
       "cost_gp": 4890.0,
-      "weight_lbs": null,
+      "weight_lbs": 30.0,
       "description": null,
       "name_pi_citation": null
     },
@@ -528,7 +528,7 @@
       "name": "Forgefather's Half-Plate",
       "category": "General",
       "cost_gp": 4180.0,
-      "weight_lbs": null,
+      "weight_lbs": 50.0,
       "description": null,
       "name_pi_citation": null
     },
@@ -538,7 +538,7 @@
       "name": "Golden Judge's Breastplate",
       "category": "General",
       "cost_gp": 5110.0,
-      "weight_lbs": null,
+      "weight_lbs": 30.0,
       "description": null,
       "name_pi_citation": null
     },
@@ -548,7 +548,7 @@
       "name": "Gravewatcher Chainmail",
       "category": "General",
       "cost_gp": 5380.0,
-      "weight_lbs": null,
+      "weight_lbs": 40.0,
       "description": null,
       "name_pi_citation": null
     },
@@ -558,7 +558,7 @@
       "name": "Gray Master's Leathers",
       "category": "General",
       "cost_gp": 5720.0,
-      "weight_lbs": null,
+      "weight_lbs": 15.0,
       "description": null,
       "name_pi_citation": null
     },
@@ -568,7 +568,7 @@
       "name": "Grim Gloom Mail",
       "category": "General",
       "cost_gp": 2380.0,
-      "weight_lbs": null,
+      "weight_lbs": 40.0,
       "description": null,
       "name_pi_citation": null
     },
@@ -588,7 +588,7 @@
       "name": "Inheritor's Breastplate",
       "category": "General",
       "cost_gp": 2430.0,
-      "weight_lbs": null,
+      "weight_lbs": 30.0,
       "description": null,
       "name_pi_citation": null
     },
@@ -598,7 +598,7 @@
       "name": "Kimle Coat",
       "category": "General",
       "cost_gp": 2300.0,
-      "weight_lbs": null,
+      "weight_lbs": 15.0,
       "description": null,
       "name_pi_citation": null
     },
@@ -608,7 +608,7 @@
       "name": "Lucky Drunk's Mail",
       "category": "General",
       "cost_gp": 4840.0,
-      "weight_lbs": null,
+      "weight_lbs": 40.0,
       "description": null,
       "name_pi_citation": null
     },
@@ -618,7 +618,7 @@
       "name": "Milanite Armor",
       "category": "General",
       "cost_gp": 2780.0,
-      "weight_lbs": null,
+      "weight_lbs": 40.0,
       "description": null,
       "name_pi_citation": null
     },
@@ -628,7 +628,7 @@
       "name": "Painspike Armor",
       "category": "General",
       "cost_gp": 4145.0,
-      "weight_lbs": null,
+      "weight_lbs": 20.0,
       "description": null,
       "name_pi_citation": null
     },
@@ -638,7 +638,7 @@
       "name": "Pallid Chain",
       "category": "General",
       "cost_gp": 3300.0,
-      "weight_lbs": null,
+      "weight_lbs": 40.0,
       "description": null,
       "name_pi_citation": null
     },
@@ -658,7 +658,7 @@
       "name": "Perfection Leather",
       "category": "General",
       "cost_gp": 3860.0,
-      "weight_lbs": null,
+      "weight_lbs": 15.0,
       "description": null,
       "name_pi_citation": null
     },
@@ -668,7 +668,7 @@
       "name": "Red Stalker Armor",
       "category": "General",
       "cost_gp": 3035.0,
-      "weight_lbs": null,
+      "weight_lbs": 15.0,
       "description": null,
       "name_pi_citation": null
     },
@@ -678,7 +678,7 @@
       "name": "Rosy Hauberk",
       "category": "General",
       "cost_gp": 3035.0,
-      "weight_lbs": null,
+      "weight_lbs": 25.0,
       "description": null,
       "name_pi_citation": null
     },
@@ -688,7 +688,7 @@
       "name": "Sea Banshee Coat",
       "category": "General",
       "cost_gp": 3605.0,
-      "weight_lbs": null,
+      "weight_lbs": 20.0,
       "description": null,
       "name_pi_citation": null
     },
@@ -698,7 +698,7 @@
       "name": "Starsong Mail",
       "category": "General",
       "cost_gp": 3460.0,
-      "weight_lbs": null,
+      "weight_lbs": 40.0,
       "description": null,
       "name_pi_citation": null
     },
@@ -708,7 +708,7 @@
       "name": "Toiler's Armor",
       "category": "General",
       "cost_gp": 3920.0,
-      "weight_lbs": null,
+      "weight_lbs": 40.0,
       "description": null,
       "name_pi_citation": null
     },
@@ -718,7 +718,7 @@
       "name": "Veiled Chain",
       "category": "General",
       "cost_gp": 4490.0,
-      "weight_lbs": null,
+      "weight_lbs": 25.0,
       "description": null,
       "name_pi_citation": null
     },

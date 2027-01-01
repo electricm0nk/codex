@@ -1,0 +1,60 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-15T11:51:14Z",
+  "data": {
+    "key": "Dragon Skald ~ Sea Legs",
+    "name": "Sea Legs",
+    "class": "Skald",
+    "description": "A dragon skald adds +%1 on all Profession (sailor) checks, Survival checks while at sea, Acrobatics and Climb checks made while aboard a boat, and Swim checks.|DragonSkaldSkillBonus",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Dragon Skald ~ Sea Legs"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Skald Class Features.DragonSkaldClassFeatures.SpecialQuality.Extraordinary"
+      },
+      {
+        "key": "DESC",
+        "value": "A dragon skald adds +%1 on all Profession (sailor) checks, Survival checks while at sea, Acrobatics and Climb checks made while aboard a boat, and Swim checks.|DragonSkaldSkillBonus"
+      },
+      {
+        "key": "BONUS",
+        "value": "SITUATION|Acrobatics=Aboard a boat,Climb=Aboard a boat,Survival=While at sea|DragonSkaldSkillBonus"
+      },
+      {
+        "key": "BONUS",
+        "value": "SKILL|Profession (sailor),Swim|DragonSkaldSkillBonus"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|DragonSkaldSkillBonus|max(1,SkaldLVL/2)"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.19"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/advanced_class_origins/aco_abilities_class.lst",
+    "sha256": "774655ff930b470196459b838950bf0e7ec0a32ba615056e9608d2a13abd3f5a",
+    "line": 335,
+    "record_key": "Dragon Skald ~ Sea Legs"
+  },
+  "wiring_class": "derived",
+  "wiring_class_signals": [
+    "derived:bonus"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

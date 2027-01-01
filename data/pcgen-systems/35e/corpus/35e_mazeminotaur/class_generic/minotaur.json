@@ -1,0 +1,252 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:21:39Z",
+  "data": {
+    "key": "Minotaur",
+    "name": "Minotaur",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "HD",
+        "value": "8"
+      },
+      {
+        "key": "TYPE",
+        "value": "Monster"
+      },
+      {
+        "key": "MAXLEVEL",
+        "value": "8"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.18"
+      },
+      {
+        "key": "BONUS",
+        "value": "COMBAT|BASEAB|((classlevel(\"APPLIEDAS=NONEPIC\")+1)*2)/3|TYPE=Base.REPLACE"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|BASE.Fortitude|classlevel(\"APPLIEDAS=NONEPIC\")/4"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|BASE.Reflex,BASE.Will|((classlevel(\"APPLIEDAS=NONEPIC\")+1)/3)+2"
+      }
+    ],
+    "class_lines": [
+      {
+        "line": 17,
+        "head": "CLASS:Minotaur",
+        "raw_tokens": [
+          {
+            "key": "PRERACE",
+            "value": "1,Minotaur (Variant)"
+          }
+        ]
+      },
+      {
+        "line": 19,
+        "head": "CLASS:Minotaur",
+        "raw_tokens": [
+          {
+            "key": "STARTSKILLPTS",
+            "value": "2"
+          }
+        ]
+      },
+      {
+        "line": 21,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "FEAT|AUTOMATIC|Martial Weapon Proficiency (Greataxe)|Simple Weapon Proficiency"
+          }
+        ]
+      },
+      {
+        "line": 23,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "VAR|ScentRange|((CL+2)/3)*10"
+          }
+        ]
+      },
+      {
+        "line": 24,
+        "head": "2",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "STAT|STR|2|TYPE=Racial"
+          }
+        ]
+      },
+      {
+        "line": 25,
+        "head": "4",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "STAT|STR|2|TYPE=Racial"
+          },
+          {
+            "key": "BONUS",
+            "value": "STAT|CON|2|TYPE=Racial"
+          }
+        ]
+      },
+      {
+        "line": 26,
+        "head": "5",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "SIZEMOD|NUMBER|1"
+          },
+          {
+            "key": "TEMPLATE",
+            "value": "Natural Cunning"
+          }
+        ]
+      },
+      {
+        "line": 27,
+        "head": "6",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "STAT|STR|TYPE=Racial"
+          }
+        ]
+      },
+      {
+        "line": 28,
+        "head": "8",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "STAT|CON|2"
+          },
+          {
+            "key": "TEMPLATE",
+            "value": "Minotaur Favored Class"
+          }
+        ]
+      },
+      {
+        "line": 30,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "COMBAT|AC|1|TYPE=NaturalArmor.STACK"
+          }
+        ]
+      },
+      {
+        "line": 31,
+        "head": "3",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "COMBAT|AC|1|TYPE=NaturalArmor.STACK"
+          }
+        ]
+      },
+      {
+        "line": 32,
+        "head": "5",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "COMBAT|AC|1|TYPE=NaturalArmor.STACK"
+          }
+        ]
+      },
+      {
+        "line": 33,
+        "head": "7",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "COMBAT|AC|1|TYPE=NaturalArmor.STACK"
+          }
+        ]
+      },
+      {
+        "line": 34,
+        "head": "8",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "COMBAT|AC|1|TYPE=NaturalArmor.STACK"
+          }
+        ]
+      },
+      {
+        "line": 37,
+        "head": "5",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "COMBAT|AC|-2|TYPE=NaturalArmor.STACK"
+          },
+          {
+            "key": "BONUS",
+            "value": "STAT|STR|-4"
+          },
+          {
+            "key": "BONUS",
+            "value": "STAT|DEX|2"
+          },
+          {
+            "key": "BONUS",
+            "value": "STAT|CON|-4"
+          }
+        ]
+      },
+      {
+        "line": 42,
+        "head": "3",
+        "raw_tokens": [
+          {
+            "key": "DONOTADD",
+            "value": "HITDIE|SKILLPOINTS"
+          }
+        ]
+      },
+      {
+        "line": 43,
+        "head": "6",
+        "raw_tokens": [
+          {
+            "key": "DONOTADD",
+            "value": "HITDIE|SKILLPOINTS"
+          }
+        ]
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/behemoth3/masters_and_minions/maze_of_the_minotaur/mazeminotaur_classes.lst",
+    "sha256": "b5de922c5ad74937160633cbbfeb0fd130910b1c1f27a20efdf23d06175bd813",
+    "line": 15,
+    "record_key": "Minotaur"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

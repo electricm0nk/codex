@@ -1,0 +1,32 @@
+[
+  {
+    "key": "Gloom Chymist ~ Gloom",
+    "class": "Alchemist",
+    "level": 1,
+    "level_explicit": true,
+    "gate": "preclass",
+    "granted_via_archetype": true,
+    "corpus_record_exists": true,
+    "source": {
+      "kind": "class_feature_grant",
+      "path": "pathfinder/paizo/player_companion/blood_of_shadows/bos_abilities_class.lst",
+      "sha256": "a846e197354d69bf7db81301e338435452b13d912f33f5f93deabcc6c49bc7c9",
+      "line": 25
+    }
+  },
+  {
+    "key": "Gloom Chymist ~ Umbral Gloom",
+    "class": "Alchemist",
+    "level": 2,
+    "level_explicit": true,
+    "gate": "preclass",
+    "granted_via_archetype": true,
+    "corpus_record_exists": true,
+    "source": {
+      "kind": "class_feature_grant",
+      "path": "pathfinder/paizo/player_companion/blood_of_shadows/bos_abilities_class.lst",
+      "sha256": "a846e197354d69bf7db81301e338435452b13d912f33f5f93deabcc6c49bc7c9",
+      "line": 25
+    }
+  }
+]

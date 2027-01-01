@@ -1,0 +1,26 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-11T22:25:39Z",
+  "data": {
+    "key": "Weapon Adept",
+    "category": "Combat",
+    "name": "Weapon Adept",
+    "description": "You are skilled at using customized weaponry. Choose a weapon modification (such as jagged hooks). You treat weapons with that modification as being of their normal category (simple, martial, or exotic). [Normal] A modified weapon is treated as one category more difficult to wield. [Special] You can gain this feat multiple times, choosing a different weapon modification each time.",
+    "prerequisites": null
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/adventurers_armory_2/aa2_feats.lst",
+    "sha256": "9ca5df50911cbfc5853b93dc18c3721f91320880dd8b63dcf9f8972e713ea527",
+    "line": 25,
+    "record_key": "Weapon Adept"
+  },
+  "wiring_class": "computed",
+  "wiring_class_signals": [
+    "computed:choice"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

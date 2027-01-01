@@ -1,0 +1,150 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:57:34Z",
+  "data": {
+    "key": "Hypercognition (Psychometabolism)",
+    "name": "Hypercognition (Psychometabolism)",
+    "description": "You can deduce almost anything",
+    "raw_tokens": [
+      {
+        "key": "TYPE",
+        "value": "Psionic"
+      },
+      {
+        "key": "CLASSES",
+        "value": "Psion=8"
+      },
+      {
+        "key": "STAT",
+        "value": "STR"
+      },
+      {
+        "key": "SCHOOL",
+        "value": "Psychometabolism"
+      },
+      {
+        "key": "COMPS",
+        "value": "Me"
+      },
+      {
+        "key": "CASTTIME",
+        "value": "1 action"
+      },
+      {
+        "key": "RANGE",
+        "value": "Personal"
+      },
+      {
+        "key": "TARGETAREA",
+        "value": "None"
+      },
+      {
+        "key": "DURATION",
+        "value": "Instantaneous"
+      },
+      {
+        "key": "SAVEINFO",
+        "value": "None"
+      },
+      {
+        "key": "SPELLRES",
+        "value": "No"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "srdpsionicpowersdefgh"
+      },
+      {
+        "key": "DESC",
+        "value": "You can deduce almost anything|!PRERULE:1,DisplayFullSpell"
+      }
+    ],
+    "mods": [
+      {
+        "path": "3e/wizards_of_the_coast/srd/psionics/srd_spells_psionic.lst",
+        "line": 471,
+        "raw_tokens": [
+          {
+            "key": "DESC",
+            "value": "The manifester makes lightning-fast deductions based on only the slightest clue, pattern, or scrap of memory resident in his or her mind. The character can make reasonable statements about a person, place, or object, seemingly from very little knowledge. The nature of the knowledge gained concerning the subject of the analysis is subject to the DM's discretion but might include the answer to a riddle, the way out of a maze, stray bits of information about a person, legends about a place or object, or even a conclusion concerning a dilemma that the character' conscious mind is unable to produce. The DM may ask for an Intelligence check to receive the desired information (DM secretly determines the DC). Intelligence checks made with the aid of hypercognition have a +30 bonus.|PRERULE:1,DisplayFullSpell"
+          }
+        ]
+      }
+    ],
+    "effective_tokens": [
+      {
+        "key": "TYPE",
+        "value": "Psionic"
+      },
+      {
+        "key": "CLASSES",
+        "value": "Psion=8"
+      },
+      {
+        "key": "STAT",
+        "value": "STR"
+      },
+      {
+        "key": "SCHOOL",
+        "value": "Psychometabolism"
+      },
+      {
+        "key": "COMPS",
+        "value": "Me"
+      },
+      {
+        "key": "CASTTIME",
+        "value": "1 action"
+      },
+      {
+        "key": "RANGE",
+        "value": "Personal"
+      },
+      {
+        "key": "TARGETAREA",
+        "value": "None"
+      },
+      {
+        "key": "DURATION",
+        "value": "Instantaneous"
+      },
+      {
+        "key": "SAVEINFO",
+        "value": "None"
+      },
+      {
+        "key": "SPELLRES",
+        "value": "No"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "srdpsionicpowersdefgh"
+      },
+      {
+        "key": "DESC",
+        "value": "You can deduce almost anything|!PRERULE:1,DisplayFullSpell"
+      },
+      {
+        "key": "DESC",
+        "value": "The manifester makes lightning-fast deductions based on only the slightest clue, pattern, or scrap of memory resident in his or her mind. The character can make reasonable statements about a person, place, or object, seemingly from very little knowledge. The nature of the knowledge gained concerning the subject of the analysis is subject to the DM's discretion but might include the answer to a riddle, the way out of a maze, stray bits of information about a person, legends about a place or object, or even a conclusion concerning a dilemma that the character' conscious mind is unable to produce. The DM may ask for an Intelligence check to receive the desired information (DM secretly determines the DC). Intelligence checks made with the aid of hypercognition have a +30 bonus.|PRERULE:1,DisplayFullSpell"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/wizards_of_the_coast/srd/psionics/srd_spells_psionic.lst",
+    "sha256": "ed72e3f02073614a34e6876366c9caf6a1d53798152b4cff66f823979b85a4b6",
+    "line": 156,
+    "record_key": "Hypercognition (Psychometabolism)"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

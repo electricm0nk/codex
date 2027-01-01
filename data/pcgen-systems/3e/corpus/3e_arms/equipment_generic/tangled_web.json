@@ -1,0 +1,68 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:52:07Z",
+  "data": {
+    "key": "Tangled Web",
+    "name": "Tangled Web",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "PROFICIENCY",
+        "value": "ARMOR|Silken Web"
+      },
+      {
+        "key": "TYPE",
+        "value": "Magic.Armor.Light.Suit.Nonmetal.Specific"
+      },
+      {
+        "key": "COST",
+        "value": "49820"
+      },
+      {
+        "key": "WT",
+        "value": "1"
+      },
+      {
+        "key": "ACCHECK",
+        "value": "0"
+      },
+      {
+        "key": "BASEITEM",
+        "value": "Silken Web"
+      },
+      {
+        "key": "EQMOD",
+        "value": "PLUS4A"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.79"
+      },
+      {
+        "key": "BONUS",
+        "value": "SKILL|Spellcraft|6|TYPE=Insight"
+      },
+      {
+        "key": "SPROP",
+        "value": "The wearer is protected from scrying and similar effects.  All such attempts automatically fail and the wearer is notified."
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/dragonwing_games/bastion_press/arms_and_armor/arms_equip_armorshield_specific.lst",
+    "sha256": "e01e5ec622e309821e990f7f17df5757abd7a07d563d1f75dd4cd8b4aba85672",
+    "line": 39,
+    "record_key": "Tangled Web"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

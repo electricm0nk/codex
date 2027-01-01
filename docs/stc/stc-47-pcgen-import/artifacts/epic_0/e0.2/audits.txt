@@ -1,0 +1,40 @@
+## identifier audit
+OK_NO_BUNDLE_TAGS
+## four-check
+OK_NO_TOKENS
+OK_NO_NOOP_HANDLERS
+OK_NO_MOCK_LEAKS
+OK_NO_WOULD_STRINGS
+## name scan
+name-terms: stdin 1097 lines, 0 hits
+name_term_guard exit 0
+## package guard
+package-name guard (ratchet against scripts/package_name_guard_baseline.json)
+  file_or_folder_name      0
+  test_or_function_name    0
+  other_identifier         0
+  string_or_data           0
+  package_path_read        0
+by top folder:
+comment hits (not counted): 10338
+legacy wire values (listed, not counted):
+  docs/release/SD-16/release-notes.md  retire in 0.47  (19: apps/desktop/src/boundary/loadUpdateAction.test.ts:89, apps/desktop/src/update/controllerAdapter.test.ts:43, apps/desktop/src/update/fetch.test.ts:100, apps/desktop/src/update/parseUpdateManifest.test.ts:155, apps/desktop/src/update/parseUpdateManifest.test.ts:172, apps/desktop/src/update/parseUpdateManifest.test.ts:210, apps/desktop/src/update/parseUpdateManifest.test.ts:251, apps/desktop/src/update/parseUpdateManifest.test.ts:29, scripts/package_name_guard.py:56, scripts/package_name_guard_baseline.json:15, scripts/release/__tests__/fixtures/manifest-bad-hash.json:9, scripts/release/__tests__/fixtures/manifest-good.json:9, scripts/release/write_release_manifest.py:67, tests/fixtures/update/update-manifest.json:9, tests/fixtures/update/update-manifest.missing-signature-allowed.json:9, tools/release/test_check_release_manifest_against_dev_schema.py:34, tools/release/test_emit_channel_index.py:37, tools/release/test_verify_release_consistency.py:31, tools/release/test_write_release_manifest.py:106)
+  STC-CODEX-SD-16  retire in 0.47  (41: apps/desktop/src-tauri/src/update/appimage_install.rs:166, apps/desktop/src-tauri/src/update/signature.rs:158, apps/desktop/src-tauri/src/update/transaction.rs:1145, apps/desktop/src/boundary/loadUpdateAction.test.ts:76, apps/desktop/src/boundary/loadUpdateAction.test.ts:85, apps/desktop/src/update/controllerAdapter.test.ts:30, apps/desktop/src/update/controllerAdapter.test.ts:39, apps/desktop/src/update/fetch.test.ts:162, apps/desktop/src/update/fetch.test.ts:275, apps/desktop/src/update/fetch.test.ts:87, apps/desktop/src/update/fetch.test.ts:96, apps/desktop/src/update/parseChannelIndex.test.ts:103, apps/desktop/src/update/parseChannelIndex.test.ts:40, apps/desktop/src/update/parseChannelIndex.test.ts:52, apps/desktop/src/update/parseChannelIndex.test.ts:64, apps/desktop/src/update/parseChannelIndex.test.ts:78, apps/desktop/src/update/parseUpdateManifest.test.ts:104, apps/desktop/src/update/parseUpdateManifest.test.ts:150, apps/desktop/src/update/parseUpdateManifest.test.ts:151, apps/desktop/src/update/parseUpdateManifest.test.ts:207, apps/desktop/src/update/parseUpdateManifest.test.ts:248, apps/desktop/src/update/parseUpdateManifest.test.ts:26, apps/desktop/src/update/parseUpdateManifest.test.ts:65, scripts/package_name_guard.py:57, scripts/package_name_guard_baseline.json:40, scripts/release/__tests__/fixtures/manifest-bad-hash.json:6, scripts/release/__tests__/fixtures/manifest-good.json:6, scripts/release/write_release_manifest.py:64, tests/fixtures/update/alpha.full-manifest.json:9, tests/fixtures/update/alpha.json:9, tests/fixtures/update/beta.json:9, tests/fixtures/update/channel-index.bad-tag.json:9, tests/fixtures/update/release-manifest.bad-path.json:6, tests/fixtures/update/stable.json:9, tests/fixtures/update/update-manifest.json:6, tests/fixtures/update/update-manifest.missing-signature-allowed.json:6, tools/release/check_release_manifest.py:149, tools/release/test_check_release_manifest_against_dev_schema.py:58, tools/release/test_emit_channel_index.py:112, tools/release/test_emit_channel_index.py:34, tools/release/test_write_release_manifest.py:133)
+  codex-tranche-2-5  retire in 0.47  (18: apps/desktop/src/feedback/controlledDefectPayload.test.ts:22, apps/desktop/src/update/fetch.test.ts:186, scripts/package_name_guard.py:58, scripts/package_name_guard_baseline.json:87, scripts/release/_lib-gates.sh:7, scripts/release/check_promotion_evidence.py:1114, scripts/release/check_promotion_evidence.py:1157, scripts/release/check_promotion_evidence.py:1199, scripts/release/check_promotion_evidence.py:1246, scripts/release/check_promotion_evidence.py:1291, scripts/release/check_promotion_evidence.py:73, scripts/release/check_promotion_evidence.py:965, scripts/release/check_promotion_evidence.py:979, scripts/release/check_promotion_evidence.py:992, scripts/release/test-promotion-gates.test.sh:171, scripts/release/test-promotion-gates.test.sh:261, scripts/release/test-promotion-gates.test.sh:279, scripts/release/test-promotion-gates.test.sh:329)
+  tranche-2-5  retire in 0.47  (3: .github/workflows/__fixtures__/channel-index.sample.json:8, scripts/package_name_guard.py:59, scripts/package_name_guard_baseline.json:111)
+  tranche-2.5  retire in 0.47  (10: apps/desktop/src-tauri/src/browser_handoff.rs:267, scripts/package_name_guard.py:60, scripts/package_name_guard_baseline.json:120, scripts/tranche/tests/test_validate_tranche_notes.py:177, scripts/tranche/tests/test_validate_tranche_notes.py:205, scripts/tranche/tests/test_validate_tranche_notes.py:245, scripts/tranche/tests/test_validate_tranche_notes.py:322, scripts/tranche/validate-tranche-notes.py:247, tools/release/release-manifest.schema.json:17, tools/release/test_check_release_manifest.py:67)
+  sd-16-e8  retire in 0.47  (5: apps/desktop/src/feedback/controlledDefectPayload.test.ts:61, apps/desktop/src/feedback/controlledDefectPayload.test.ts:61, apps/desktop/src/feedback/controlledDefectPayload.ts:47, scripts/package_name_guard.py:61, scripts/package_name_guard_baseline.json:136)
+total counted: 0
+does not cover:
+  - a package referenced another way (a card id alone, a date, a bundle title)
+  - JS regex literals and template ${...} nesting: a template is one string
+  - JSX text between tags is read as code (other_identifier), not as a string
+  - Python docstrings are recognised by shape (a bare triple-quoted statement), not by AST
+  - shell: $'...' strings and nested command substitution quoting
+  - YAML/TOML multi-line quoted scalars: a quote closes at end of line
+  - binary files (git grep -I) and untracked files
+  - extensions outside the C-style, hash-comment and data maps are read as data
+  - HTML: script code is read as data (string_or_data), not split into identifiers and strings
+  - txt/tsv/csv/lst/pcg: '#' opens a comment only at line start; a format with another comment mark is all data
+PASS: no class rose above the baseline
+package_name_guard exit 0

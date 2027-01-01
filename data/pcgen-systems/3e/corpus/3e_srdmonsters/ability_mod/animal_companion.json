@@ -1,0 +1,52 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "data": {
+    "key": "Animal Companion",
+    "name": "Animal Companion",
+    "description": null,
+    "mod_of": {
+      "kind": "ability",
+      "key": "Animal Companion",
+      "category": "Special Ability"
+    },
+    "raw_tokens": [
+      {
+        "key": "COMPANIONLIST",
+        "value": "Animal Companion|Dire Rat"
+      },
+      {
+        "key": "COMPANIONLIST",
+        "value": "Animal Companion|Dire Badger,Dire Bat,Dire Weasel|FOLLOWERADJUSTMENT:-3"
+      },
+      {
+        "key": "COMPANIONLIST",
+        "value": "Animal Companion|Dinosaur (Deinonychus),Dire Ape,Dire Boar,Dire Wolf,Dire Wolverine|FOLLOWERADJUSTMENT:-6"
+      },
+      {
+        "key": "COMPANIONLIST",
+        "value": "Animal Companion|Dinosaur (Megaraptor),Dire Lion|FOLLOWERADJUSTMENT:-9"
+      },
+      {
+        "key": "COMPANIONLIST",
+        "value": "Animal Companion|Dire Bear|FOLLOWERADJUSTMENT:-12"
+      },
+      {
+        "key": "COMPANIONLIST",
+        "value": "Animal Companion|Dinosaur (Triceratops),Dinosaur (Tyrannosaurus),Dire Tiger|FOLLOWERADJUSTMENT:-15"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/wizards_of_the_coast/srd/monsters/srd_abilities_mods.lst",
+    "sha256": "e14b147e02c1094a2e2b58d78ff4b82d24dd0ce138a2c7b90371dc91a9a0427e",
+    "line": 5,
+    "record_key": "CATEGORY=Special Ability|Animal Companion.MOD"
+  },
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

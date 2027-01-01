@@ -1,0 +1,64 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T18:03:05Z",
+  "data": {
+    "key": "PS-25 Tiger Claws - Colossal Mecha",
+    "name": "PS-25 Tiger Claws - Colossal Mecha",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "PROFICIENCY",
+        "value": "WEAPON|PS-25 Tiger Claws"
+      },
+      {
+        "key": "TYPE",
+        "value": "Weapon.Melee.Standard.Mecha.Slashing.PL7"
+      },
+      {
+        "key": "COST",
+        "value": "25"
+      },
+      {
+        "key": "CRITMULT",
+        "value": "x2"
+      },
+      {
+        "key": "CRITRANGE",
+        "value": "2"
+      },
+      {
+        "key": "DAMAGE",
+        "value": "12d8"
+      },
+      {
+        "key": "SIZE",
+        "value": "G"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "FutureMecha"
+      },
+      {
+        "key": "SPROP",
+        "value": "replaces the Slam attack, can be extended or retracted as a free action"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "modern/wizards_of_the_coast/msrd/future/future_mecha/futuremecha_equip_weap.lst",
+    "sha256": "67614bc071e25c69fa11a587827c5da96ce6e2df37aa2573c9496f620889762b",
+    "line": 52,
+    "record_key": "PS-25 Tiger Claws - Colossal Mecha"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

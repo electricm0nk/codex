@@ -1,0 +1,114 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:30:33Z",
+  "data": {
+    "key": "GC_Warrior",
+    "name": "Warrior",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "GC_Warrior"
+      },
+      {
+        "key": "OUTPUTNAME",
+        "value": "Warrior"
+      },
+      {
+        "key": "HD",
+        "value": "10"
+      },
+      {
+        "key": "TYPE",
+        "value": "GenericClass.PC"
+      },
+      {
+        "key": "MAXLEVEL",
+        "value": "20"
+      },
+      {
+        "key": "SOURCELONG",
+        "value": "UA"
+      },
+      {
+        "key": "SOURCESHORT",
+        "value": "UA"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.78"
+      },
+      {
+        "key": "BONUS",
+        "value": "ABILITYPOOL|Warrior Good Save|1"
+      },
+      {
+        "key": "BONUS",
+        "value": "COMBAT|BASEAB|classlevel(\"APPLIEDAS=NONEPIC\")"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|BASE.Fortitude|classlevel(\"APPLIEDAS=NONEPIC\")/3|PREVAREQ:WarriorFortitudeSaveGood,0"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|BASE.Reflex|classlevel(\"APPLIEDAS=NONEPIC\")/3|PREVAREQ:WarriorReflexSaveGood,0"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|BASE.Will|classlevel(\"APPLIEDAS=NONEPIC\")/3|PREVAREQ:WarriorWillSaveGood,0"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|BASE.Fortitude|classlevel(\"APPLIEDAS=NONEPIC\")/2+2|PREVAREQ:WarriorFortitudeSaveGood,1"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|BASE.Reflex|classlevel(\"APPLIEDAS=NONEPIC\")/2+2|PREVAREQ:WarriorReflexSaveGood,1"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|BASE.Will|classlevel(\"APPLIEDAS=NONEPIC\")/2+2|PREVAREQ:WarriorWillSaveGood,1"
+      }
+    ],
+    "class_lines": [
+      {
+        "line": 1232,
+        "head": "CLASS:Warrior",
+        "raw_tokens": [
+          {
+            "key": "PREMULT",
+            "value": "1,[!PRECLASS:1,%=1],[PRECLASS:1,TYPE.GenericClass=1]"
+          }
+        ]
+      },
+      {
+        "line": 1234,
+        "head": "CLASS:Warrior",
+        "raw_tokens": [
+          {
+            "key": "STARTSKILLPTS",
+            "value": "2"
+          }
+        ]
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/wizards_of_the_coast/unearthed_arcana/ua_classes.lst",
+    "sha256": "d1336b89b8176a02ef798f7a9babe19ad501844f34f8b96f2e3d10a0845d995c",
+    "line": 1230,
+    "record_key": "GC_Warrior"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

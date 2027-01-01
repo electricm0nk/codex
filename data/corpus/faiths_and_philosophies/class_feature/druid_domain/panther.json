@@ -1,0 +1,80 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-24T06:47:31Z",
+  "data": {
+    "key": "Druid Domain ~ Panther",
+    "name": "Panther",
+    "class": "Druid Domain",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Druid Domain ~ Panther"
+      },
+      {
+        "key": "SORTKEY",
+        "value": "Domain ~ Animal"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "DruidDomainSelection.SpecialQuality"
+      },
+      {
+        "key": "PRECLASS",
+        "value": "1,Druid=1"
+      },
+      {
+        "key": "PREVAREQ",
+        "value": "DruidPantherAllowed,1"
+      },
+      {
+        "key": "PREVARLT",
+        "value": "DruidAnimalTerrainDomainNotAllowed,1"
+      },
+      {
+        "key": "DEFINE",
+        "value": "DomainPantherLVL|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "DomainPantherDC|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "DomainPantherTimes|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "DomainPantherAbilityTriggerLVL|0"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.25"
+      },
+      {
+        "key": "SPELLLEVEL",
+        "value": "CLASS|Druid=1|True Strike|Druid=2|Darkness|Druid=3|Deeper Darkness|Druid=4|Moonstruck|Druid=5|Commune with Nature|Druid=6|Mislead|Druid=7|True Seeing|Druid=8|Nine Lives|Druid=9|Spell Immunity (Greater)"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/faiths_and_philosophies/fap_abilities_class.lst",
+    "sha256": "c494176bd6d8ea13f546d8c04167e27a7f63939d3a94cd899b379573961155ac",
+    "line": 46,
+    "record_key": "Druid Domain ~ Panther"
+  },
+  "wiring_class": "computed",
+  "wiring_class_signals": [
+    "computed:pre_guard"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

@@ -1,0 +1,48 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T06:47:31Z",
+  "data": {
+    "key": "Sovereign Blade ~ Alignment",
+    "name": "Alignment",
+    "class": "Samurai",
+    "description": "A sovereign blade's alignment must be at least partially neutral. If the sovereign blade's alignment is not partially neutral, she is treated as if she had violated her order's edicts each day until her alignment is again partially neutral.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Sovereign Blade ~ Alignment"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Samurai Class Features.SovereignBladeClassFeatures.SpecialQuality.Extraordinary"
+      },
+      {
+        "key": "DESC",
+        "value": "A sovereign blade's alignment must be at least partially neutral. If the sovereign blade's alignment is not partially neutral, she is treated as if she had violated her order's edicts each day until her alignment is again partially neutral."
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.14"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/legacy_of_dragons/lod_abilities_class.lst",
+    "sha256": "439b1aa76c4a30fba91ce4f719ed946d3163ebe5c0de69bed94c781ed23496a9",
+    "line": 336,
+    "record_key": "Sovereign Blade ~ Alignment"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

@@ -1,0 +1,29 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-23T16:39:31Z",
+  "data": {
+    "key": "Cushioning Armor",
+    "category": "ArmorMastery",
+    "name": "Cushioning Armor",
+    "description": "You twist in your armor, allowing it to mitigate your fall. When you take falling damage, you can direct half of the damage to your armor. This damage ignores the armor's hardness.",
+    "prerequisites": [
+      "PREABILITY:1,CATEGORY=Special Ability,Fighter ~ Armor Training",
+      "PREABILITY:1,CATEGORY=FEAT,Armor Proficiency (Medium),Armor Proficiency (Heavy)"
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/armor_masters_handbook/amh_feats.lst",
+    "sha256": "059276051c6d9bd195147d96710e0c4a8a10cff3aa0c096b7f05e27609fad817",
+    "line": 13,
+    "record_key": "Cushioning Armor"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

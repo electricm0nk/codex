@@ -1,0 +1,44 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:52:20Z",
+  "data": {
+    "key": "Fey Roads",
+    "name": "Fey Roads",
+    "raw_tokens": [
+      {
+        "key": "SPELLS",
+        "value": "Class|TIMES=ATWILL|Detect Doorway"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.90"
+      },
+      {
+        "key": "DESC",
+        "value": "You gain the ability to cast detect doorway at will. These additional spells do not count against your daily allotment of spells."
+      },
+      {
+        "key": "SPELLLEVEL",
+        "value": "DOMAIN|Fey Roads=1|Detect Fey Doorway|Fey Roads=2|Locate Object|Fey Roads=3|Befriend Doorway Guardian|Fey Roads=4|Discern Route|Fey Roads=5|Fork Path|Fey Roads=6|Find the Path|Fey Roads=7|Create Doorway and Backroad,Stray from Path|Fey Roads=8|Create Doorway and Sideroad|Fey Roads=9|Gate"
+      }
+    ],
+    "description": "You gain the ability to cast detect doorway at will. These additional spells do not count against your daily allotment of spells."
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/dragonwing_games/bastion_press/faeries/faeries_domains.lst",
+    "sha256": "809c0a41fde30d78a7518976c38d8e6b18bb3d591249791d17fc9e8e29e1b3a9",
+    "line": 8,
+    "record_key": "Fey Roads"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:simple_filename_kind_ingest"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

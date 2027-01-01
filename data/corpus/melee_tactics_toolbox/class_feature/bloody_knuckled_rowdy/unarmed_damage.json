@@ -1,0 +1,77 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-11T22:27:09Z",
+  "data": {
+    "key": "Bloody-Knuckled Rowdy ~ Unarmed Damage",
+    "name": "Unarmed Damage",
+    "class": "Bloody-Knuckled Rowdy",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Bloody-Knuckled Rowdy ~ Unarmed Damage"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Internal"
+      },
+      {
+        "key": "DEFINE",
+        "value": "MonkUnarmedDamageProgression|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "MonkUnarmedDamageLVL|0"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Internal|AUTOMATIC|Monk Unarmed Damage LVL 1|PREVAREQ:MonkUnarmedDamageProgression,0"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Internal|AUTOMATIC|Monk Unarmed Damage LVL 4|PREVAREQ:MonkUnarmedDamageProgression,1"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Internal|AUTOMATIC|Monk Unarmed Damage LVL 8|PREVAREQ:MonkUnarmedDamageProgression,2"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Internal|AUTOMATIC|Monk Unarmed Damage LVL 12|PREVAREQ:MonkUnarmedDamageProgression,3"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Internal|AUTOMATIC|Monk Unarmed Damage LVL 16|PREVAREQ:MonkUnarmedDamageProgression,4"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Internal|AUTOMATIC|Monk Unarmed Damage LVL 20|PREVAREQ:MonkUnarmedDamageProgression,5"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|MonkUnarmedDamageLVL|BloodragerLVL"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|MonkUnarmedDamageProgression|(min(5,MonkUnarmedDamageLVL/4))"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/melee_tactics_toolbox/mtt_abilities_class.lst",
+    "sha256": "e34778d22f859f1d8526b7d5c06ed2528032f7ca0a304c5338a5e6d8e2585181",
+    "line": 19,
+    "record_key": "Bloody-Knuckled Rowdy ~ Unarmed Damage"
+  },
+  "wiring_class": "computed",
+  "wiring_class_signals": [
+    "computed:pre_guard",
+    "derived:bonus"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

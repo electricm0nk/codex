@@ -1,0 +1,72 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:22:14Z",
+  "data": {
+    "key": "The Glorious Touch ~ Might_CON",
+    "name": "The Glorious Touch / Might Constitution +2",
+    "description": "(3 CP). You may expend a Channeling attempt to grant yourself, or anyone you touch,  +2 to Con",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "The Glorious Touch ~ Might_CON"
+      },
+      {
+        "key": "SORTKEY",
+        "value": "Channel_Path_1c"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "MightPathChoice.ChannelingOutput.GloriousTouch"
+      },
+      {
+        "key": "PREABILITY",
+        "value": "2,CATEGORY=Special Ability,Channeling ~ Positive,The Glorious Touch ~ Might"
+      },
+      {
+        "key": "!PREABILITY",
+        "value": "2,CATEGORY=Special Ability,The Glorious Touch ~ Might_CON"
+      },
+      {
+        "key": "DEFINE",
+        "value": "MightCon|0"
+      },
+      {
+        "key": "DESC",
+        "value": "(3 CP). You may expend a Channeling attempt to grant yourself, or anyone you touch,  +2 to Con|MightCon"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|MightCon|2"
+      },
+      {
+        "key": "COST",
+        "value": "3"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.68"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/distant_horizons_games/eclipse_d20_classless/eclipse_abilities_paths.lst",
+    "sha256": "3f67f3883b6c75ba41ab60f4619ac522fd536197d3783e68a97c1a082beb50d5",
+    "line": 95,
+    "record_key": "The Glorious Touch ~ Might_CON"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

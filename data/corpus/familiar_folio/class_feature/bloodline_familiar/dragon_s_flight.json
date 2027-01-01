@@ -1,0 +1,57 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T06:47:31Z",
+  "data": {
+    "key": "Bloodline Familiar ~ Dragon's Flight",
+    "name": "Dragon's Flight",
+    "class": "Bloodline Familiar",
+    "description": "The familiar can sprout draconic wings, granting it a fly speed of 30 feet with average maneuverability for %1 minutes per day. These minutes need not be consecutive, but they must be spent in 1-minute increments.|max(1,FamiliarMasterLVL/20|PREVARLT:FamiliarMasterLVL,10",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Bloodline Familiar ~ Dragon's Flight"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "SpecialQuality.Extraordinary"
+      },
+      {
+        "key": "DESC",
+        "value": "The familiar can sprout draconic wings, granting it a fly speed of 30 feet with average maneuverability for %1 minutes per day. These minutes need not be consecutive, but they must be spent in 1-minute increments.|max(1,FamiliarMasterLVL/20|PREVARLT:FamiliarMasterLVL,10"
+      },
+      {
+        "key": "DESC",
+        "value": "The familiar can sprout draconic wings, granting it a fly speed of 60 feet with good maneuverability for %1 minutes per day. These minutes need not be consecutive, but they must be spent in 1-minute increments.|max(1,FamiliarMasterLVL/20|PREVARGTEQ:FamiliarMasterLVL,10|PREVARLT:FamiliarMasterLVL,20"
+      },
+      {
+        "key": "DESC",
+        "value": "The familiar can sprout draconic wings, granting it a fly speed of 90 feet with good maneuverability for %1 minutes per day. These minutes need not be consecutive, but they must be spent in 1-minute increments.|max(1,FamiliarMasterLVL/20|PREVARGTEQ:FamiliarMasterLVL,20"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.16"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/familiar_folio/ff_abilities_class.lst",
+    "sha256": "2ca66fb2933ae4d8456a8b77cf7491593ab129ba4f661d94c47af640855b8ed3",
+    "line": 45,
+    "record_key": "Bloodline Familiar ~ Dragon's Flight"
+  },
+  "wiring_class": "derived",
+  "wiring_class_signals": [
+    "derived:prose_formula_segment",
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

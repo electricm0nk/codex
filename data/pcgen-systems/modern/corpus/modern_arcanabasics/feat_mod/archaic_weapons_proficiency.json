@@ -1,0 +1,32 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "data": {
+    "key": "Archaic Weapons Proficiency",
+    "name": "Archaic Weapons Proficiency",
+    "description": null,
+    "mod_of": {
+      "kind": "feat",
+      "key": "Archaic Weapons Proficiency",
+      "category": "FEAT"
+    },
+    "raw_tokens": [
+      {
+        "key": "TYPE",
+        "value": "Mystic.ShadowkindHuman.Squire"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "modern/wizards_of_the_coast/msrd/arcana/basics/arcanabasics_feats_mod.lst",
+    "sha256": "8f8cbaac5118e7a85c51d0c131bfbe94f28d744d4724dba84344972904d848b3",
+    "line": 12,
+    "record_key": "CATEGORY=FEAT|Archaic Weapons Proficiency.MOD"
+  },
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

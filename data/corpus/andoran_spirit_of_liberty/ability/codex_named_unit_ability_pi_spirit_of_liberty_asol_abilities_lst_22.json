@@ -1,0 +1,55 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-24T01:02:12Z",
+  "data": {
+    "key": "Codex-Named Unit (ability_pi_spirit_of_liberty_asol_abilities_lst_22)",
+    "name": "Codex-Named Unit (ability_pi_spirit_of_liberty_asol_abilities_lst_22)",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "NAMEISPI",
+        "value": "YES"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Background"
+      },
+      {
+        "key": "TYPE",
+        "value": "Region"
+      },
+      {
+        "key": "VISIBLE",
+        "value": "DISPLAY"
+      },
+      {
+        "key": "TEMPLATE",
+        "value": "Regional Affinity (City of Oregent)"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.19"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/andoran_spirit_of_liberty/asol_abilities.lst",
+    "sha256": "5acbde28f4d4c8d6d206ae4db1d59d54615b219df8188e89391a944c1a9ccb0e",
+    "line": 22,
+    "record_key": "Codex-Named Unit (ability_pi_spirit_of_liberty_asol_abilities_lst_22)"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "PI-REDACTED",
+  "pi_field": "name",
+  "pi_marker": "redacted",
+  "codex_generated_name": true,
+  "rename": {
+    "reason": "name_pi_blocked",
+    "coordinate": "andoran_spirit_of_liberty:asol_abilities.lst:22"
+  }
+}

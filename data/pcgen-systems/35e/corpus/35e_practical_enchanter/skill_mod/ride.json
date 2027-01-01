@@ -1,0 +1,32 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "data": {
+    "key": "Ride",
+    "name": "Ride",
+    "description": null,
+    "mod_of": {
+      "kind": "skill",
+      "key": "Ride",
+      "category": null
+    },
+    "raw_tokens": [
+      {
+        "key": "TYPE",
+        "value": "WellOffChoice.AffluentChoice"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/distant_horizons_games/the_practical_enchanter/practical_enchanter_skills.lst",
+    "sha256": "1f6efb2c41756bda691944ef8c1c13333be053fa3cb83895811aae1b7fbee347",
+    "line": 18,
+    "record_key": "Ride.MOD"
+  },
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

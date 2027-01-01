@@ -1,0 +1,48 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:40:57Z",
+  "data": {
+    "key": "Ghostly Insight",
+    "name": "Ghostly Insight",
+    "description": "By observing a ghost for more than 4 rounds, you can determine what happend to the person or creature +8 Diplomacy and Sense Motive when dealing with ghosts",
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "SpecialQuality.Extraordinary"
+      },
+      {
+        "key": "DESC",
+        "value": "By observing a ghost for more than 4 rounds, you can determine what happend to the person or creature"
+      },
+      {
+        "key": "DESC",
+        "value": "+8 Diplomacy and Sense Motive when dealing with ghosts"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.131"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/nitehawk_interactive/adventurers_handbook/ahb_abilities_class_prestige.lst",
+    "sha256": "ae49c1b6c7e953ecd7764a14202e08eabb1d684d79b75449f011bc92e17ecbb0",
+    "line": 26,
+    "record_key": "Ghostly Insight"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

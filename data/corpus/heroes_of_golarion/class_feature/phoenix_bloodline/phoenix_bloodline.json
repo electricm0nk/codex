@@ -1,0 +1,96 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-15T20:51:08Z",
+  "data": {
+    "key": "Phoenix Bloodline",
+    "name": "Phoenix Bloodline",
+    "class": "Sorcerer",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "Sorcerer Bloodline"
+      },
+      {
+        "key": "TYPE",
+        "value": "SorcererBloodlineChoice"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Internal|AUTOMATIC|Phoenix Bloodline ~ Feat Tracker"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Sorcerer Bloodline ~ Phoenix"
+      },
+      {
+        "key": "BONUS",
+        "value": "ABILITYPOOL|Sorcerer Bloodline Feat|BloodlineFeatCount"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|Sorcerer_Phoenix_BloodlineLVL|BloodlineLVL"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|Sorcerer_Phoenix_BloodlineProgressionLVL|BloodlineProgressionLVL"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|Sorcerer_Phoenix_BloodlineArcana1|if(Sorcerer_CF_BloodlineArcana==0,1,0)"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|Sorcerer_Phoenix_BloodlineSpells1|if(Sorcerer_CF_BloodlineSpells==0,1,0)"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|Sorcerer_Phoenix_BloodlineClassSkill1|if(Sorcerer_CF_BloodlineClassSkill==0,1,0)"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|Sorcerer_Phoenix_BloodlinePowers|if(Sorcerer_CF_BloodlinePowers==0,1,0)"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|Sorcerer_Phoenix_BloodlinePower1|if(Sorcerer_CF_BloodlinePower1==0,1,0)"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|Sorcerer_Phoenix_BloodlinePower3|if((Sorcerer_CF_BloodlinePower3==0&&Sorcerer_Phoenix_BloodlineProgressionLVL>=3),1,0)"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|Sorcerer_Phoenix_BloodlinePower9|if((Sorcerer_CF_BloodlinePower9==0&&Sorcerer_Phoenix_BloodlineProgressionLVL>=9),1,0)"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|Sorcerer_Phoenix_BloodlinePower15|if((Sorcerer_CF_BloodlinePower15==0&&Sorcerer_Phoenix_BloodlineProgressionLVL>=15),1,0)"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|Sorcerer_Phoenix_BloodlinePower20|if((Sorcerer_CF_BloodlinePower20==0&&Sorcerer_Phoenix_BloodlineProgressionLVL>=20),1,0)"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|Sorcerer_Phoenix_BloodlinePower1Times|BloodlinePowerTimes+BloodlinePower1TimesBonus"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/heroes_of_golarion/heog_abilities_class.lst",
+    "sha256": "dd1cf1089516e3f51a57c06da70954c3cf2a4c255ab95ce00245c90d81d0aeac",
+    "line": 351,
+    "record_key": "Phoenix Bloodline"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:literal_magnitudes_only"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

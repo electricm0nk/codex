@@ -1,0 +1,56 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-27T01:05:03Z",
+  "data": {
+    "key": "Armor Of Resistance",
+    "name": "Armor Of Resistance",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Armor Of Resistance"
+      },
+      {
+        "key": "TYPE",
+        "value": "Armor"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "srd5"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|Attunement_Armor_Of_Resistance|1"
+      },
+      {
+        "key": "SPROP",
+        "value": "You have resistance to one type of damage while you wear this armor. [%]|%LIST|PREABILITY:1,CATEGORY=Attunement,Armor Of Resistance"
+      },
+      {
+        "key": "CHOOSE",
+        "value": "STRING|Acid|Necrotic|Cold|Poison|Fire|Psychic|Force|Radiant|Lightning|Thunder|TITLE=Damage Resistance"
+      },
+      {
+        "key": "DEFINE",
+        "value": "Attunement_Armor_Of_Resistance|0"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "5e/wizards_of_the_coast/srd5/srd5_equipmods.lst",
+    "sha256": "2d7d2524b871308ead098ee32ba490d05874dacb92f36a422d20d808a3ddd0c0",
+    "line": 33,
+    "record_key": "Armor Of Resistance"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

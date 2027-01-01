@@ -1,0 +1,64 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:52:32Z",
+  "data": {
+    "key": "Dyarx",
+    "name": "Dyarx",
+    "raw_tokens": [
+      {
+        "key": "DOMAINS",
+        "value": "Chaos,Evil,Terror,Thought|PREALIGN:NE,CN,CE"
+      },
+      {
+        "key": "DESC",
+        "value": "Intermediate Deity"
+      },
+      {
+        "key": "FACT",
+        "value": "Symbol|Scorpion in a web, bearded goat on a black disk, or a jagged dagger."
+      },
+      {
+        "key": "FACT",
+        "value": "Title|Divine Hand of Madness, Lord of the Dark Moon, Sage of Terror, Shadow Fiend, Slayer of Hope."
+      },
+      {
+        "key": "FACT",
+        "value": "Worshippers|Tyrants, secret police, thugs, madmen, and bullies."
+      },
+      {
+        "key": "FACTSET",
+        "value": "Pantheon|Diadamon"
+      },
+      {
+        "key": "DEITYWEAP",
+        "value": "Dagger"
+      },
+      {
+        "key": "ALIGN",
+        "value": "CE"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.47"
+      }
+    ],
+    "description": "Intermediate Deity"
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/fantasy_community_council/diadamon_pantheon/diadamon_deity.lst",
+    "sha256": "19b0d2a507d7d28c4248b8432920d39c304f90d8569efee5a8bfccc0716f05f5",
+    "line": 29,
+    "record_key": "Dyarx"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:simple_filename_kind_ingest"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

@@ -1,0 +1,47 @@
+{
+  "codex_generated_name": false,
+  "completeness": "full",
+  "data": {
+    "category": "General",
+    "cost_gp": 75.0,
+    "description": "Ingested; Addiction minor, Fortitude DC 18; Effect 1 hr; +2 Initiative, +4 Bluff and Diplomacy, +4 on saves vs. temporary fear or compulsion effects; Effect 1d4 days; Light blindness; 1d4 Con and 1d4 Wis damage",
+    "key": "Drug (Angel's Trumpet)",
+    "name": "Drug (Angel's Trumpet)",
+    "raw_bonus_chains": [],
+    "raw_tokens": [
+      {
+        "key": "TYPE",
+        "value": "Goods.Drug.Consumable"
+      },
+      {
+        "key": "COST",
+        "value": "75"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.19"
+      },
+      {
+        "key": "SPROP",
+        "value": "Ingested; Addiction minor, Fortitude DC 18; Effect 1 hr; +2 Initiative, +4 Bluff and Diplomacy, +4 on saves vs. temporary fear or compulsion effects; Effect 1d4 days; Light blindness; 1d4 Con and 1d4 Wis damage"
+      }
+    ],
+    "weight_lbs": null
+  },
+  "ingested_at": "2026-12-23T12:44:40Z",
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "population": "in_scope",
+  "source": {
+    "kind": "lst_token",
+    "line": 153,
+    "path": "pathfinder/paizo/player_companion/alchemy_manual/am_equip.lst",
+    "record_key": "Drug (Angel's Trumpet)",
+    "sha256": "7f8135a78c69f0607e3754d2abecaf5272fc1be92b1aaae0582474e0a8973025"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:literal_magnitudes_only"
+  ]
+}

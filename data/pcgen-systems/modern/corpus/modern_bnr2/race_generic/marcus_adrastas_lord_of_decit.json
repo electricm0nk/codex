@@ -1,0 +1,128 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:59:37Z",
+  "data": {
+    "key": "Marcus Adrastas (Lord of Decit)",
+    "name": "Marcus Adrastas (Lord of Decit)",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "SIZE",
+        "value": "M"
+      },
+      {
+        "key": "MOVE",
+        "value": "Walk,30,Fly,60"
+      },
+      {
+        "key": "FACE",
+        "value": "5"
+      },
+      {
+        "key": "REACH",
+        "value": "5"
+      },
+      {
+        "key": "BONUS",
+        "value": "COMBAT|AC|9|TYPE=Natural"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|STR|2"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|DEX|6"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|CON|4"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|INT|10"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|WIS|8"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|CHA|14"
+      },
+      {
+        "key": "MONCSKILL",
+        "value": "Bluff|Computer Use|Craft (Chemical)|Disguise|Gather Information|Investigate|Knowledge (Arcane Lore)|Knowledge (History)|Knowledge (Ritual)|Knowledge (Theology and Philosophy)|READ/WRITE LANGUAGE|Research|Sense Motive|SPEAK LANGUAGE"
+      },
+      {
+        "key": "SAB",
+        "value": "Telepathy (Su)"
+      },
+      {
+        "key": "SAB",
+        "value": "Alter Self (Su)"
+      },
+      {
+        "key": "SAB",
+        "value": "Dominate Monster (Su)"
+      },
+      {
+        "key": "SAB",
+        "value": "Vampiric Touch 3/day (Su)"
+      },
+      {
+        "key": "SAB",
+        "value": "Immunity to Poison (Ex)"
+      },
+      {
+        "key": "SAB",
+        "value": "Immunity to Ballistic Attacks (Ex)"
+      },
+      {
+        "key": "SAB",
+        "value": "Fire Resistance 20 (Ex)"
+      },
+      {
+        "key": "SAB",
+        "value": "Cold Resistance 20 (Ex)"
+      },
+      {
+        "key": "DR",
+        "value": "15/+2"
+      },
+      {
+        "key": "RACETYPE",
+        "value": "Fiend.Caeder.Outsider"
+      },
+      {
+        "key": "TEMPLATE",
+        "value": "Outsider"
+      },
+      {
+        "key": "CR",
+        "value": "16"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.76"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "modern/rpg_objects/blood_and_relics/bnr2_race.lst",
+    "sha256": "f7dca7b89b863c373aed77747e1aafe8fbaf0cee8498956b1567ab997ad13d1e",
+    "line": 7,
+    "record_key": "Marcus Adrastas (Lord of Decit)"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

@@ -1,0 +1,48 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T18:00:37Z",
+  "data": {
+    "key": "Free Fall",
+    "name": "Free Fall",
+    "description": "Angels appear to be remarkably resilient to impact damage from falls or full body shocks.",
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "FEAT"
+      },
+      {
+        "key": "TYPE",
+        "value": "Watcher.Nephilim.Celestial"
+      },
+      {
+        "key": "PREABILITY",
+        "value": "1,CATEGORY=FEAT,Occupation (Celestial)"
+      },
+      {
+        "key": "DESC",
+        "value": "Angels appear to be remarkably resilient to impact damage from falls or full body shocks."
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.3"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "modern/rpg_objects/modern_dispatch/090_the_watchers/moderndispatch090_feats.lst",
+    "sha256": "9c08041d483dc1f74122a2d8ca620c1415aebeed90362abb40c17044798e780c",
+    "line": 15,
+    "record_key": "Free Fall"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

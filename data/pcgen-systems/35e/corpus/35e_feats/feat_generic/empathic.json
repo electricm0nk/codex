@@ -1,0 +1,60 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:20:49Z",
+  "data": {
+    "key": "Empathic",
+    "name": "Empathic",
+    "description": "You sense the feelings of those around you.",
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "FEAT"
+      },
+      {
+        "key": "TYPE",
+        "value": "General"
+      },
+      {
+        "key": "PRESKILL",
+        "value": "1,Sense Motive=6"
+      },
+      {
+        "key": "PRESTAT",
+        "value": "1,WIS=13,CHA=13"
+      },
+      {
+        "key": "DESC",
+        "value": "You sense the feelings of those around you."
+      },
+      {
+        "key": "BONUS",
+        "value": "COMBAT|INITIATIVE|1"
+      },
+      {
+        "key": "BONUS",
+        "value": "SKILL|Sense Motive,Diplomacy|2"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.34"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/alderac_entertainment_group/feats/35e/aeg_feats_35e_feats_general.lst",
+    "sha256": "d804502252904f947ccbf310fcf44545576765e4dc3144da1d9149f6f972ac19",
+    "line": 172,
+    "record_key": "Empathic"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

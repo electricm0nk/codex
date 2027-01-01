@@ -1,0 +1,31 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-16T00:51:06Z",
+  "data": {
+    "key": "Greater Meditation Master",
+    "category": "Meditation",
+    "name": "Greater Meditation Master",
+    "description": "You are able to glean insight from your momentary meditation longer than most. When you meditate, you gain a +2 insight bonus instead of a +1 insight bonus. You can split this bonus between any two d20 rolls made over the duration of the feat that you used to meditate, adding +1 to each d20 roll, or using the full bonus on any one d20 roll, adding +2 to that single roll.",
+    "prerequisites": [
+      "PREABILITY:2,CATEGORY=FEAT,Combat Meditation,Meditation Master",
+      "PRELEVEL:MIN=11",
+      "PRETEXT:Wis 15, Combat Meditation, Meditation Master, character level 11th.",
+      "PREVARGTEQ:PreStatScore_WIS,15"
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/blood_of_the_beast/support/botb_feats_fap.lst",
+    "sha256": "acf862fd348ce16d257c258b90076fb050f3809b49c1cdcb1f4d42af4b19b52a",
+    "line": 13,
+    "record_key": "Greater Meditation Master"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

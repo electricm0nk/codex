@@ -1,0 +1,94 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T18:05:33Z",
+  "data": {
+    "key": "Claws",
+    "name": "Claws",
+    "description": "You can make a Claw Attack.; also +%1 to Climb",
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "Mutation"
+      },
+      {
+        "key": "TYPE",
+        "value": "MutantAbility.Mutation"
+      },
+      {
+        "key": "VISIBLE",
+        "value": "YES"
+      },
+      {
+        "key": "DEFINE",
+        "value": "ClawsMut|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "clawClimb|0"
+      },
+      {
+        "key": "DESC",
+        "value": "You can make a Claw Attack.; also +%1 to Climb|clawClimb"
+      },
+      {
+        "key": "STACK",
+        "value": "YES"
+      },
+      {
+        "key": "MULT",
+        "value": "YES"
+      },
+      {
+        "key": "CHOOSE",
+        "value": "NOCHOICE"
+      },
+      {
+        "key": "TEMPLATE",
+        "value": "Claws Template"
+      },
+      {
+        "key": "BONUS",
+        "value": "SKILL|Climb|clawClimb"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|ClawsMut|0"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|clawClimb|0"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|clawClimb|1"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|ClawsMut|1"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|clawClimb|1|TYPE=Starting"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.78"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "darwins_world_2/rpg_objects/darwins_world_2/survivors_guide/dw2sg_abilities_race.lst",
+    "sha256": "77bfc16bf65e67f33b50c7fed8d7613866864d32c4f5049e14313739984b328b",
+    "line": 383,
+    "record_key": "Claws"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

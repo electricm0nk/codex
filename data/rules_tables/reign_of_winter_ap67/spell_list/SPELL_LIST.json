@@ -1,0 +1,48 @@
+{
+  "format": "codex.rules_tables/1",
+  "table": "reign_of_winter_ap67/spell_list/SPELL_LIST",
+  "licence": {
+    "license": "OGL",
+    "book": "reign_of_winter_ap67",
+    "screen": "pi_screening::classify_field",
+    "pi_hits": [],
+    "redacted": []
+  },
+  "rows": [
+    {
+      "key": "Flurry of Snowballs",
+      "name_pi_line": null,
+      "school": "Evocation",
+      "level": 2,
+      "description": "Flurry of snowballs deasl 4d6 points of cold damage"
+    },
+    {
+      "key": "Ice Spears",
+      "name_pi_line": null,
+      "school": "Conjuration",
+      "level": 3,
+      "description": "Giant spears of ice lance out of the ground."
+    },
+    {
+      "key": "Codex-Named Unit (spell_reign_of_winter_ap67_ap67_spells_lst_9)",
+      "name_pi_line": 9,
+      "school": "Divination",
+      "level": 3,
+      "description": "Look into a mirror and see an image reflected in another mirror chosen by you."
+    },
+    {
+      "key": "Snowball",
+      "name_pi_line": null,
+      "school": "Conjuration",
+      "level": 1,
+      "description": "Ranged touch attack deals (min(CASTERLEVEL,5))d6 of cold damage and target is staggered for 1 round."
+    },
+    {
+      "key": "Speak with Animals (birds only)",
+      "name_pi_line": null,
+      "school": "Divination",
+      "level": null,
+      "description": "You can ask questions of and receive answers from birds, but the spell doesn't make them any more friendly than normal."
+    }
+  ]
+}

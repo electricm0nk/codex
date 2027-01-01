@@ -1,0 +1,72 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-15T17:53:56Z",
+  "data": {
+    "key": "Invoker Patron Ability ~ Curiosity",
+    "name": "Curiosity",
+    "class": "Invoker Patron Ability",
+    "description": "Hexes and patron spells increase DC by %1.|InvokerPatronCuriosityBonus",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Invoker Patron Ability ~ Curiosity"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "InvokerPatronAbility"
+      },
+      {
+        "key": "VISIBLE",
+        "value": "DISPLAY"
+      },
+      {
+        "key": "DEFINE",
+        "value": "InvokerPatronCuriosityBonus|0"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.20"
+      },
+      {
+        "key": "DESC",
+        "value": "Hexes and patron spells increase DC by %1.|InvokerPatronCuriosityBonus"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|InvokerPatronCuriosityBonus|1"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|InvokerPatronCuriosityBonus|1|PREVARGTEQ:WitchLVL,8"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|InvokerPatronCuriosityBonus|1|PREVARGTEQ:WitchLVL,16"
+      },
+      {
+        "key": "ASPECT",
+        "value": "CombatBonus|Hexes and patron spells increase DC by %1.|InvokerPatronCuriosityBonus"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/haunted_heroes_handbook/hhh_abilities_class.lst",
+    "sha256": "702536dc1341f2a4f0c4f2640dcad73cbad4271d36f094dbb7a3097c2e7ee93e",
+    "line": 223,
+    "record_key": "Invoker Patron Ability ~ Curiosity"
+  },
+  "wiring_class": "computed",
+  "wiring_class_signals": [
+    "computed:pre_guard"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

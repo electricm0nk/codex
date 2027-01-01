@@ -1,0 +1,32 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "data": {
+    "key": "Telepathic Bond",
+    "name": "Telepathic Bond",
+    "description": null,
+    "mod_of": {
+      "kind": "spell",
+      "key": "Telepathic Bond",
+      "category": null
+    },
+    "raw_tokens": [
+      {
+        "key": "OUTPUTNAME",
+        "value": "Rarey's [NAME]"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/necromancer_games/original_spell_name_compendium/originalspellname_spells.lst",
+    "sha256": "88ee70adc929ef415c30d118c73da5ad6ff3fd9d71da8a66861a0e59201d0de2",
+    "line": 29,
+    "record_key": "Telepathic Bond.MOD"
+  },
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

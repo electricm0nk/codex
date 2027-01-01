@@ -1,0 +1,65 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T06:47:31Z",
+  "data": {
+    "key": "Solar Mystery ~ Blistered Caress",
+    "name": "Blistered Caress",
+    "class": "Oracle",
+    "description": "You can channel the hostile, unforgiving heat of the sun into your touch. This is a melee touch attack that deals %1d8 points of fire damage (Fortitude half). Against a plant creature, this touch heals or damages the creature (your choice) for %2d6 points of fire damage.|OracleLVL/2|OracleLVL A creature that fails its save against this revelation becomes sickened for 1d4 hours in addition to taking fire damage.|PRECLASS:1,Oracle=7 Your touch is so intense that a creature that fails its save is also staggered for 1d6 rounds.|PRECLASS:1,Oracle=15 You can use this ability once per day|!PRECLASS:1,Oracle=10 You can use this ability twice per day|PRECLASS:1,Oracle=10",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Solar Mystery ~ Blistered Caress"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "OracleClassFeatures.SpecialQuality.OracleRevelation.SolarRevelation.Supernatural.PerDayOracleRevelation.RevelationTargetOneOnly"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.26"
+      },
+      {
+        "key": "DESC",
+        "value": "You can channel the hostile, unforgiving heat of the sun into your touch. This is a melee touch attack that deals %1d8 points of fire damage (Fortitude half). Against a plant creature, this touch heals or damages the creature (your choice) for %2d6 points of fire damage.|OracleLVL/2|OracleLVL"
+      },
+      {
+        "key": "DESC",
+        "value": "A creature that fails its save against this revelation becomes sickened for 1d4 hours in addition to taking fire damage.|PRECLASS:1,Oracle=7"
+      },
+      {
+        "key": "DESC",
+        "value": "Your touch is so intense that a creature that fails its save is also staggered for 1d6 rounds.|PRECLASS:1,Oracle=15"
+      },
+      {
+        "key": "DESC",
+        "value": "You can use this ability once per day|!PRECLASS:1,Oracle=10"
+      },
+      {
+        "key": "DESC",
+        "value": "You can use this ability twice per day|PRECLASS:1,Oracle=10"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/harrow_handbook/hh_abilities_class.lst",
+    "sha256": "a61c68708612ffabed931e701f599ffbb3691976ff50eff45ebdb0e030fcd1e8",
+    "line": 131,
+    "record_key": "Solar Mystery ~ Blistered Caress"
+  },
+  "wiring_class": "derived",
+  "wiring_class_signals": [
+    "derived:prose_formula_segment",
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

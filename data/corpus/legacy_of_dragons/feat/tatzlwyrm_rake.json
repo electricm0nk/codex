@@ -1,0 +1,31 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T03:04:07Z",
+  "data": {
+    "key": "Tatzlwyrm Rake",
+    "category": "General",
+    "name": "Tatzlwyrm Rake",
+    "description": "You can immobilize your foe without using your arms. While using the Tatzlwyrm Style feat, you can attempt a combat maneuver check to maintain a grapple without using your arms. You must use at least two limbs in order to do this, and if you use all your legs, you can't take any movement while maintaining the grapple. If your combat maneuver check succeeds by 10 or more, you are able to make a single unarmed attack against the target of the grapple as a swift action.",
+    "prerequisites": [
+      "PREABILITY:4,CATEGORY=FEAT,Improved Grapple,Improved Unarmed Strike,Tatzlwyrm Claw Style,Tatzlwyrm Grappler",
+      "PRESKILL:1,Escape Artist=8",
+      "PRETEXT:Dex 13, Improved Grapple, Improved Unarmed Strike, Tatzlwyrm Claw Style, Tatzlwyrm Grappler, Escape Artist 8 ranks.",
+      "PREVARGTEQ:PreStatScore_DEX,13"
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/legacy_of_dragons/lod_feats.lst",
+    "sha256": "fa75872701a7bce55e74407b9bca5440cf8e426e07a22ae35b20a1f86f690a30",
+    "line": 23,
+    "record_key": "Tatzlwyrm Rake"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

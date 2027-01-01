@@ -1,0 +1,32 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "data": {
+    "key": "Perform (Sing)",
+    "name": "Perform (Sing)",
+    "description": null,
+    "mod_of": {
+      "kind": "skill",
+      "key": "Perform (Sing)",
+      "category": null
+    },
+    "raw_tokens": [
+      {
+        "key": "TYPE",
+        "value": "Social"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/parents_basement_games/murchads_legacy/murchadslegacy_skills.lst",
+    "sha256": "58edd73165061b7707b67deb48f42038c33217a33de41d699d1220cd1afddc09",
+    "line": 21,
+    "record_key": "Perform (Sing).MOD"
+  },
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

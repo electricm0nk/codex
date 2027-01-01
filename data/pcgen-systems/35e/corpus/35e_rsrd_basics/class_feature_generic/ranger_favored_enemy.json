@@ -1,0 +1,92 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:42:38Z",
+  "data": {
+    "key": "Ranger ~ Favored Enemy",
+    "name": "Favored Enemy",
+    "description": "At 1st level, a ranger may select a type of creature from among those given on Table: Ranger Favored Enemies. The ranger gains a +2 bonus on Bluff, Listen, Sense Motive, Spot, and Survival checks when using these skills against creatures of this type. Likewise, he gets a +2 bonus on weapon damage rolls against such creatures. At 5th level and every five levels thereafter (10th, 15th, and 20th level), the ranger may select an additional favored enemy from those given on the table. In addition, at each such interval, the bonus against any one favored enemy (including the one just selected, if so desired) increases by 2.  If the ranger chooses humanoids or outsiders as a favored enemy, he must also choose an associated subtype, as indicated on the table. If a specific creature falls into more than one category of favored enemy, the ranger's bonuses do not stack; he simply uses whichever bonus is higher.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Ranger ~ Favored Enemy"
+      },
+      {
+        "key": "SORTKEY",
+        "value": "Class_Ranger"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Extraordinary.ClassFeatures.RangerClassFeatures.SpecialQuality"
+      },
+      {
+        "key": "DEFINE",
+        "value": "RangerFavoredEnemyLVL|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "FavoredEnemyBaseBonus|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "FavoredEnemyCount|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "FavoredEnemyBonusCount|0"
+      },
+      {
+        "key": "DESC",
+        "value": "At 1st level, a ranger may select a type of creature from among those given on Table: Ranger Favored Enemies. The ranger gains a +2 bonus on Bluff, Listen, Sense Motive, Spot, and Survival checks when using these skills against creatures of this type. Likewise, he gets a +2 bonus on weapon damage rolls against such creatures. At 5th level and every five levels thereafter (10th, 15th, and 20th level), the ranger may select an additional favored enemy from those given on the table. In addition, at each such interval, the bonus against any one favored enemy (including the one just selected, if so desired) increases by 2.  If the ranger chooses humanoids or outsiders as a favored enemy, he must also choose an associated subtype, as indicated on the table. If a specific creature falls into more than one category of favored enemy, the ranger's bonuses do not stack; he simply uses whichever bonus is higher."
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|RangerFavoredEnemyLVL|RangerLVL"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|FavoredEnemyCount|RangerFavoredEnemyLVL/5+1"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|FavoredEnemyBonusCount|RangerFavoredEnemyLVL/5"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|FavoredEnemyBaseBonus|2"
+      },
+      {
+        "key": "SOURCELONG",
+        "value": "Revised (v.3.5) System Reference Document"
+      },
+      {
+        "key": "SOURCESHORT",
+        "value": "RSRD"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "classesII"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/wizards_of_the_coast/rsrd/basics/rsrd_abilities_class.lst",
+    "sha256": "ca0bef1fcc6708cfcef9840bf114c26eae5b37fb0d5bf5c81e6b4e1cb7b31677",
+    "line": 388,
+    "record_key": "Ranger ~ Favored Enemy"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

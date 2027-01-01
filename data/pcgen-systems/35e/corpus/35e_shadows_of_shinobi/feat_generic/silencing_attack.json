@@ -1,0 +1,52 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:28:13Z",
+  "data": {
+    "key": "Silencing Attack",
+    "name": "Silencing Attack",
+    "description": "You have been trained in skills that allow you to deliver a quick death to enemies unable to scream for help. When you strike, you block the ki flux in the victim's body, disabling his vocal cords for a short time.",
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "FEAT"
+      },
+      {
+        "key": "TYPE",
+        "value": "General.Fighter"
+      },
+      {
+        "key": "PREABILITY",
+        "value": "2,CATEGORY=FEAT,Improved Unarmed Strike,Stunning Fist"
+      },
+      {
+        "key": "PRESTAT",
+        "value": "1,WIS=17"
+      },
+      {
+        "key": "DESC",
+        "value": "You have been trained in skills that allow you to deliver a quick death to enemies unable to scream for help. When you strike, you block the ki flux in the victim's body, disabling his vocal cords for a short time."
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.29"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/secular_games/shadows_of_shinobi/shadows_of_shinobi_feat.lst",
+    "sha256": "98926570b615c897aa30681af4b7f426f5f943600cfa8b3b913e7366502f2e00",
+    "line": 10,
+    "record_key": "Silencing Attack"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

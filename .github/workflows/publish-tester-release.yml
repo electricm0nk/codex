@@ -133,7 +133,7 @@ jobs:
         working-directory: apps/desktop
         run: |
           set -euo pipefail
-          VERSION="0.46.${GITHUB_RUN_NUMBER}"
+          VERSION="0.51.${GITHUB_RUN_NUMBER}"
           node - "$VERSION" <<'EOF'
           const fs = require('fs');
           const version = process.argv[2];
@@ -379,6 +379,15 @@ jobs:
         env:
           CODEX_REPORT_KEY: ${{ secrets.CODEX_REPORT_KEY }}
         run: npx tauri build --config src-tauri/tauri.sidecar.json --bundles deb,appimage --ci
+
+      # The bundled Wayland client library shadows a newer host copy, and the host's EGL driver then fails
+      # to load (blank window, web process aborts). tools/release/drop_host_libraries.py says why.
+      - name: Drop host libraries from the AppImage
+        working-directory: apps/desktop
+        run: |
+          APPIMAGE=$(find src-tauri/target/release/bundle/appimage -maxdepth 1 -name '*.AppImage' | head -1)
+          python3 ../../tools/release/drop_host_libraries.py "$APPIMAGE"
+          python3 ../../tools/release/drop_host_libraries.py --check "$APPIMAGE"
 
       - name: Stage release artifacts
         id: stage

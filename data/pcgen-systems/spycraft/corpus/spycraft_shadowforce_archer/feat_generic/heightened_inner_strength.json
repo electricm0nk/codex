@@ -1,0 +1,72 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-26T22:39:15Z",
+  "data": {
+    "key": "Heightened Inner Strength",
+    "name": "Heightened Inner Strength",
+    "description": "Your psionic power constantly enhances your abilities",
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "FEAT"
+      },
+      {
+        "key": "TYPE",
+        "value": "PhysicalPsion"
+      },
+      {
+        "key": "PRECLASS",
+        "value": "1,Physical Adept=1"
+      },
+      {
+        "key": "PRETEMPLATE",
+        "value": "1,[redacted PI]"
+      },
+      {
+        "key": "PREVARGTEQ",
+        "value": "PSIONLEVEL,1"
+      },
+      {
+        "key": "DESC",
+        "value": "Your psionic power constantly enhances your abilities"
+      },
+      {
+        "key": "STACK",
+        "value": "YES"
+      },
+      {
+        "key": "MULT",
+        "value": "YES"
+      },
+      {
+        "key": "CHOOSE",
+        "value": "NOCHOICE"
+      },
+      {
+        "key": "BONUS",
+        "value": "ABILITYPOOL|Heightened Inner Strength Selection|1"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.191"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "spycraft/crafty_games/spycraft/shadowforce_archer/shadowforce_archer_feats.lst",
+    "sha256": "e1ece9d00fd2e7cbf2c280265c5a42d5c4ed52bd1fe4460e04e8685075a1914e",
+    "line": 43,
+    "record_key": "Heightened Inner Strength"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "PI-REDACTED",
+  "pi_field": "raw_tokens",
+  "pi_marker": "redacted",
+  "codex_generated_name": false,
+  "rename": null
+}

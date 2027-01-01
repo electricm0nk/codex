@@ -1,0 +1,52 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:51:11Z",
+  "data": {
+    "key": "Dragon Bloodspawn (Brass)",
+    "name": "Dragon Bloodspawn (Brass)",
+    "raw_tokens": [
+      {
+        "key": "VISIBLE",
+        "value": "NO"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.31"
+      },
+      {
+        "key": "SAB",
+        "value": "Resistance 20 to Fire"
+      },
+      {
+        "key": "PREALIGN",
+        "value": "CG"
+      },
+      {
+        "key": "BONUS",
+        "value": "COMBAT|AC|1|TYPE=NaturalArmor.STACK"
+      },
+      {
+        "key": "REMOVABLE",
+        "value": "YES"
+      }
+    ],
+    "description": null
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/atlas_games/penumbra/beyond_the_veil/beyondtheveiltemplates.lst",
+    "sha256": "c9f295aa495979d4f9e99a65b67c69b9190e21916c0b3866074ab51481e41857",
+    "line": 10,
+    "record_key": "Dragon Bloodspawn (Brass)"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:simple_filename_kind_ingest"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

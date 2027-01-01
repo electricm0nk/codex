@@ -1,0 +1,80 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T18:02:58Z",
+  "data": {
+    "key": "Boost Armor",
+    "name": "Boost Armor",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "PROFICIENCY",
+        "value": "ARMOR|Boost Armor"
+      },
+      {
+        "key": "TYPE",
+        "value": "Armor.Medium.Powered.Suit.Tactical.PL8"
+      },
+      {
+        "key": "COST",
+        "value": "18"
+      },
+      {
+        "key": "WT",
+        "value": "20"
+      },
+      {
+        "key": "ACCHECK",
+        "value": "-3"
+      },
+      {
+        "key": "MAXDEX",
+        "value": "4"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "FutureEquipment"
+      },
+      {
+        "key": "BONUS",
+        "value": "COMBAT|AC|2|TYPE=Equipment.REPLACE"
+      },
+      {
+        "key": "BONUS",
+        "value": "COMBAT|AC|5|PREABILITY:1,CATEGORY=FEAT,Armor Proficiency (Powered)|TYPE=Equipment.REPLACE"
+      },
+      {
+        "key": "BONUS",
+        "value": "MOVEADD|TYPE.Walk|10|TYPE=Equipment"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|Reflex|2|TYPE=Equipment"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|STR|4|TYPE=Equipment"
+      },
+      {
+        "key": "SPROP",
+        "value": "Lic(+1)"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "modern/wizards_of_the_coast/msrd/future/future_equipment/futureequipment_armor.lst",
+    "sha256": "aa4e019e38456aa30236a0263b9c139deec18db0b5e7caeaedad7a26be380d1d",
+    "line": 22,
+    "record_key": "Boost Armor"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

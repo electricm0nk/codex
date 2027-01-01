@@ -1,0 +1,109 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-16T00:51:41Z",
+  "data": {
+    "key": "Fiend Keeper ~ Dark Communion",
+    "name": "Dark Communion",
+    "class": "Fiend Keeper",
+    "description": "A fiend keeper can entice the evil spirit to lend him its knowledge or its power as a full-round action %1 times per day. If the fiend keeper seeks knowledge, this behaves as contact other plane using his medium level as his caster level, but if he fails the Intelligence or Charisma check, his spirit gains 1 point of influence over him instead of reducing his ability scores.|MediumLVL Treat the spirit as an entity from the Astral Plane for this ability.|!PRECLASS:1,Medium=5 Its knowledge is equivalent to that of a demigod.|PRECLASS:1,Medium=5|!PRECLASS:1,Medium=7 Treat the spirit as a lesser deity.|PRECLASS:1,Medium=7|!PRECLASS:1,Medium=13 Its knowledge is equivalent to that of an intermediate deity.|PRECLASS:1,Medium=13 If the fiend keeper requests power, he must instead succeed at an Intelligence or Charisma check (DC %1), or his spirit gains 1 point of influence over him.|DarkCommunionPowerDC Regardless of the outcome, he gains one of the associated powers for 1-minute.|!PRECLASS:1,Medium=7 Regardless of the outcome, he gains two of the associated powers for 1-minute.|PRECLASS:1,Medium=7 He also gains %1 temporary hit points for 1 minute.|MediumLVL",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Fiend Keeper ~ Dark Communion"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Medium Class Feature.FiendKeeperClassFeatures.SpecialQuality.Supernatural"
+      },
+      {
+        "key": "DEFINE",
+        "value": "DarkCommunionPowerDC|0"
+      },
+      {
+        "key": "DESC",
+        "value": "A fiend keeper can entice the evil spirit to lend him its knowledge or its power as a full-round action %1 times per day. If the fiend keeper seeks knowledge, this behaves as contact other plane using his medium level as his caster level, but if he fails the Intelligence or Charisma check, his spirit gains 1 point of influence over him instead of reducing his ability scores.|MediumLVL"
+      },
+      {
+        "key": "DESC",
+        "value": " Treat the spirit as an entity from the Astral Plane for this ability.|!PRECLASS:1,Medium=5"
+      },
+      {
+        "key": "DESC",
+        "value": " Its knowledge is equivalent to that of a demigod.|PRECLASS:1,Medium=5|!PRECLASS:1,Medium=7"
+      },
+      {
+        "key": "DESC",
+        "value": " Treat the spirit as a lesser deity.|PRECLASS:1,Medium=7|!PRECLASS:1,Medium=13"
+      },
+      {
+        "key": "DESC",
+        "value": " Its knowledge is equivalent to that of an intermediate deity.|PRECLASS:1,Medium=13"
+      },
+      {
+        "key": "DESC",
+        "value": " If the fiend keeper requests power, he must instead succeed at an Intelligence or Charisma check (DC %1), or his spirit gains 1 point of influence over him.|DarkCommunionPowerDC"
+      },
+      {
+        "key": "DESC",
+        "value": " Regardless of the outcome, he gains one of the associated powers for 1-minute.|!PRECLASS:1,Medium=7"
+      },
+      {
+        "key": "DESC",
+        "value": " Regardless of the outcome, he gains two of the associated powers for 1-minute.|PRECLASS:1,Medium=7"
+      },
+      {
+        "key": "DESC",
+        "value": " He also gains %1 temporary hit points for 1 minute.|MediumLVL"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Fiend Keeper ~ Dark Communion ~ Dark Power"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Fiend Keeper ~ Dark Communion ~ Fiendish Form"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Fiend Keeper ~ Dark Communion ~ Natural Attacks"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Fiend Keeper ~ Dark Communion ~ Spirit Power"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Fiend Keeper ~ Dark Communion ~ Unholy Resilience"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|DarkCommunionPowerDC|10+((MediumLVL>=7)*2)+((MediumLVL>=13)*2)"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.8"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/blood_of_the_beast/botb_abilities_class.lst",
+    "sha256": "d2d24209b4a19a9f3fa7171cd3f015de0fe07c16a9dfeb9ebfa9a54b44707cc6",
+    "line": 644,
+    "record_key": "Fiend Keeper ~ Dark Communion"
+  },
+  "wiring_class": "computed",
+  "wiring_class_signals": [
+    "computed:pre_guard",
+    "derived:bonus"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

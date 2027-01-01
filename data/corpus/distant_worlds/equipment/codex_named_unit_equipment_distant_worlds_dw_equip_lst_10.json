@@ -1,0 +1,32 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-23T10:32:24Z",
+  "data": {
+    "key": "Codex-Named Unit (equipment_distant_worlds_dw_equip_lst_10)",
+    "category": "General",
+    "name": "Codex-Named Unit (equipment_distant_worlds_dw_equip_lst_10)",
+    "cost_gp": 5000.0,
+    "weight_lbs": 12.0,
+    "description": "Misfire 1; Only functions on low-gravity worlds."
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/campaign_setting/distant_worlds/dw_equip.lst",
+    "sha256": "6af8e839b1062e6becf1269ba6537ff7396906cb943c804d69feac5dea7fe42d",
+    "line": 10,
+    "record_key": "Codex-Named Unit (equipment_distant_worlds_dw_equip_lst_10)"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:literal_magnitudes_only"
+  ],
+  "license": "PI-REDACTED",
+  "pi_field": "name",
+  "pi_marker": "redacted",
+  "codex_generated_name": true,
+  "rename": {
+    "reason": "name_pi_blocked",
+    "coordinate": "distant_worlds:dw_equip.lst:10"
+  }
+}

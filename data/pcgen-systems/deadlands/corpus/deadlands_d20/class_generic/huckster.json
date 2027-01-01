@@ -1,0 +1,336 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:47:34Z",
+  "data": {
+    "key": "Huckster",
+    "name": "Huckster",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "HD",
+        "value": "6"
+      },
+      {
+        "key": "TYPE",
+        "value": "PC"
+      },
+      {
+        "key": "MAXLEVEL",
+        "value": "20"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.30"
+      },
+      {
+        "key": "BONUS",
+        "value": "COMBAT|BASEAB|classlevel(\"APPLIEDAS=NONEPIC\")*3/4|TYPE=Base.REPLACE"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|BASE.Fortitude|classlevel(\"APPLIEDAS=NONEPIC\")/3"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|BASE.Reflex,BASE.Will|classlevel(\"APPLIEDAS=NONEPIC\")/2+2"
+      },
+      {
+        "key": "FACT",
+        "value": "Abb|Hck"
+      },
+      {
+        "key": "FACT",
+        "value": "SpellType|Arcane"
+      }
+    ],
+    "class_lines": [
+      {
+        "line": 127,
+        "head": "CLASS:Huckster",
+        "raw_tokens": [
+          {
+            "key": "STARTSKILLPTS",
+            "value": "4"
+          },
+          {
+            "key": "CSKILL",
+            "value": "Bluff|Concentration|TYPE=Craft|Decipher Script|Gamblin'|Gather Information|Hexslingin'|Knowledge (Local)|Knowledge (Occult)|Perform|TYPE=Profession|Ridicule|Sense Motive|Sleight o' Hand|TYPE=Language|Spellcraft"
+          }
+        ]
+      },
+      {
+        "line": 129,
+        "head": "CLASS:Huckster",
+        "raw_tokens": [
+          {
+            "key": "SPELLSTAT",
+            "value": "INT"
+          },
+          {
+            "key": "BONUSSPELLSTAT",
+            "value": "NONE"
+          },
+          {
+            "key": "MEMORIZE",
+            "value": "NO"
+          },
+          {
+            "key": "BONUS",
+            "value": "CASTERLEVEL|Huckster|CL"
+          }
+        ]
+      },
+      {
+        "line": 131,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "FEAT|AUTOMATIC|Simple Weapon Proficiency"
+          },
+          {
+            "key": "AUTO",
+            "value": "WEAPONPROF|TYPE=Simple|TYPE=Pistol|TYPE=Rifle|TYPE=Shotgun"
+          }
+        ]
+      },
+      {
+        "line": 134,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "ABILITYPOOL|Huckster up to 1st level Hexes|4"
+          },
+          {
+            "key": "BONUS",
+            "value": "VAR|HexPoints|(CL*INT)+INTSCORE"
+          },
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Huckster Hex Points"
+          }
+        ]
+      },
+      {
+        "line": 135,
+        "head": "2",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "ABILITYPOOL|Huckster up to 1st level Hexes|INT"
+          }
+        ]
+      },
+      {
+        "line": 136,
+        "head": "3",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "ABILITYPOOL|Huckster up to 2nd level Hexes|INT"
+          }
+        ]
+      },
+      {
+        "line": 137,
+        "head": "4",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "ABILITYPOOL|Huckster up to 2nd level Hexes|INT"
+          }
+        ]
+      },
+      {
+        "line": 138,
+        "head": "5",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "ABILITYPOOL|Huckster up to 3rd level Hexes|INT"
+          },
+          {
+            "key": "BONUS",
+            "value": "VAR|OldHand|floor(CL/5)*2"
+          },
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Old Hand"
+          }
+        ]
+      },
+      {
+        "line": 139,
+        "head": "6",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "ABILITYPOOL|Huckster up to 3rd level Hexes|INT"
+          }
+        ]
+      },
+      {
+        "line": 140,
+        "head": "7",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "ABILITYPOOL|Huckster up to 4th level Hexes|INT"
+          }
+        ]
+      },
+      {
+        "line": 141,
+        "head": "8",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "ABILITYPOOL|Huckster up to 4th level Hexes|INT"
+          }
+        ]
+      },
+      {
+        "line": 142,
+        "head": "9",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "ABILITYPOOL|Huckster up to 5th level Hexes|INT"
+          },
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Blood Magic"
+          }
+        ]
+      },
+      {
+        "line": 143,
+        "head": "10",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "ABILITYPOOL|Huckster up to 5th level Hexes|INT"
+          }
+        ]
+      },
+      {
+        "line": 144,
+        "head": "11",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "ABILITYPOOL|Huckster up to 6th level Hexes|INT"
+          }
+        ]
+      },
+      {
+        "line": 145,
+        "head": "12",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "ABILITYPOOL|Huckster up to 6th level Hexes|INT"
+          }
+        ]
+      },
+      {
+        "line": 146,
+        "head": "13",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "ABILITYPOOL|Huckster up to 7th level Hexes|INT"
+          }
+        ]
+      },
+      {
+        "line": 147,
+        "head": "14",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "ABILITYPOOL|Huckster up to 7th level Hexes|INT"
+          }
+        ]
+      },
+      {
+        "line": 148,
+        "head": "15",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "ABILITYPOOL|Huckster up to 8th level Hexes|INT"
+          }
+        ]
+      },
+      {
+        "line": 149,
+        "head": "16",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "ABILITYPOOL|Huckster up to 8th level Hexes|INT"
+          }
+        ]
+      },
+      {
+        "line": 150,
+        "head": "17",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "ABILITYPOOL|Huckster up to 9th level Hexes|INT"
+          }
+        ]
+      },
+      {
+        "line": 151,
+        "head": "18",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "ABILITYPOOL|Huckster up to 9th level Hexes|INT"
+          }
+        ]
+      },
+      {
+        "line": 152,
+        "head": "19",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "ABILITYPOOL|Huckster up to 9th level Hexes|INT"
+          }
+        ]
+      },
+      {
+        "line": 153,
+        "head": "20",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "ABILITYPOOL|Huckster up to 9th level Hexes|INT"
+          }
+        ]
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "deadlands/pinnacle_entertainment/deadlands/deadlands_d20/deadlands_classes.lst",
+    "sha256": "b6af4995d08f11391b8e301594c003f3f2e2b258dcae9f784a7c5f020f12f80c",
+    "line": 125,
+    "record_key": "Huckster"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

@@ -1,0 +1,132 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T18:02:11Z",
+  "data": {
+    "key": "Gnome",
+    "name": "Gnome",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "STARTFEATS",
+        "value": "1"
+      },
+      {
+        "key": "FACT",
+        "value": "BaseSize|S"
+      },
+      {
+        "key": "SIZE",
+        "value": "S"
+      },
+      {
+        "key": "MOVE",
+        "value": "Walk,20"
+      },
+      {
+        "key": "FACE",
+        "value": "5,5"
+      },
+      {
+        "key": "REACH",
+        "value": "5"
+      },
+      {
+        "key": "VISION",
+        "value": "Low-Light Vision"
+      },
+      {
+        "key": "LANGBONUS",
+        "value": "Draconic,Dwarven,Elven,Giant,Goblin,Orc"
+      },
+      {
+        "key": "BONUS",
+        "value": "DC|SCHOOL.Illusion|1"
+      },
+      {
+        "key": "BONUS",
+        "value": "SKILL|Listen|2|TYPE=Species"
+      },
+      {
+        "key": "BONUS",
+        "value": "SKILL|Craft (Pharmaceutical)|2|TYPE=Species|PRESKILL:1,Craft (Pharmaceutical)=1"
+      },
+      {
+        "key": "BONUS",
+        "value": "SKILLPOOL|CLASS=Humanoid;LEVEL=1|(INT+6)*(-3)"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|STR|-2"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|CON|2"
+      },
+      {
+        "key": "MONCSKILL",
+        "value": "Computer Use|Craft (Pharmaceutical)|Hide|Knowledge (Technology)|Listen|Read/Write Language|SPEAK LANGUAGE|Spot"
+      },
+      {
+        "key": "AUTO",
+        "value": "LANG|Common|Gnome"
+      },
+      {
+        "key": "ABILITY",
+        "value": "FEAT|AUTOMATIC|Archaic Weapons Proficiency|Magical Heritage"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Bonus vs Illusions|Dodge Giants|Gnome Attacks"
+      },
+      {
+        "key": "RACETYPE",
+        "value": "Humanoid"
+      },
+      {
+        "key": "RACESUBTYPE",
+        "value": "Shadowkind"
+      },
+      {
+        "key": "TYPE",
+        "value": "Humanoid"
+      },
+      {
+        "key": "TEMPLATE",
+        "value": "Humanoid"
+      },
+      {
+        "key": "TEMPLATE",
+        "value": "Shadowkind"
+      },
+      {
+        "key": "CR",
+        "value": "1/2"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "ArcanaCreatures"
+      },
+      {
+        "key": "SPELLS",
+        "value": "Innate|TIMES=1|CASTERLEVEL=1|Speak with Animals,12+CHA"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "modern/wizards_of_the_coast/msrd/arcana/creatures/arcanacreatures_races.lst",
+    "sha256": "41a5fed10e6ad7e0e0a709cc6cf42a747368a8a244b1da638e068ce0e60d0eae",
+    "line": 88,
+    "record_key": "Gnome"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

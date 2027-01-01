@@ -52,7 +52,7 @@ fn count_on_disk_records(book_dir: &Path) -> usize {
                     walk(&path, count);
                 }
             } else if path.extension().and_then(|e| e.to_str()) == Some("json")
-                && path.file_name().and_then(|f| f.to_str()) != Some("LICENSE.json")
+                && !matches!(path.file_name().and_then(|f| f.to_str()), Some("LICENSE.json" | "book.json"))
             {
                 *count += 1;
             }

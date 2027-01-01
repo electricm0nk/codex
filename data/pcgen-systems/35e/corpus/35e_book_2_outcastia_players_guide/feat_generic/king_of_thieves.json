@@ -1,0 +1,52 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:41:07Z",
+  "data": {
+    "key": "King of Thieves",
+    "name": "King of Thieves",
+    "description": "Your long experience slinking around in dark alleys and back ways has sharpened your thievery skills to their maximum.",
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "FEAT"
+      },
+      {
+        "key": "TYPE",
+        "value": "Epic"
+      },
+      {
+        "key": "PRESKILL",
+        "value": "4,Bluff=18,Hide=18,Move Silently=18,Sleight of Hand=18"
+      },
+      {
+        "key": "PRESTAT",
+        "value": "2,DEX=18,CHA=14"
+      },
+      {
+        "key": "DESC",
+        "value": "Your long experience slinking around in dark alleys and back ways has sharpened your thievery skills to their maximum."
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.165"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/nitehawk_interactive/outcastia_campaign_setting/players_guidebook/ocs_book_2_feats_epic.lst",
+    "sha256": "d3935ef7809d5bed5ee0314fde1292a7e8e4414e6cafb446e20287799a9d3e9a",
+    "line": 18,
+    "record_key": "King of Thieves"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

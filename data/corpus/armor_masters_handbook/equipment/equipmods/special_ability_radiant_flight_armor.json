@@ -1,0 +1,59 @@
+{
+  "codex_generated_name": false,
+  "completeness": "full",
+  "data": {
+    "category": "Equipmods",
+    "cost_gp": 15000.0,
+    "description": "Conjures wings, fly speed 30 (poor), 10 minutes/day.",
+    "key": "Special Ability ~ Radiant Flight ~ Armor",
+    "name": "Radiant Flight",
+    "raw_bonus_chains": [],
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Special Ability ~ Radiant Flight ~ Armor"
+      },
+      {
+        "key": "TYPE",
+        "value": "Armor.Heavy"
+      },
+      {
+        "key": "COST",
+        "value": "15000"
+      },
+      {
+        "key": "VISIBLE",
+        "value": "QUALIFY"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.28"
+      },
+      {
+        "key": "PRETYPE",
+        "value": "3,ArmorEnhancement,Armor,Heavy"
+      },
+      {
+        "key": "SPROP",
+        "value": "Conjures wings, fly speed 30 (poor), 10 minutes/day."
+      }
+    ],
+    "weight_lbs": null
+  },
+  "ingested_at": "2026-12-23T16:39:11Z",
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "population": "in_scope",
+  "source": {
+    "kind": "lst_token",
+    "line": 27,
+    "path": "pathfinder/paizo/player_companion/armor_masters_handbook/amh_equipmods.lst",
+    "record_key": "Special Ability ~ Radiant Flight ~ Armor",
+    "sha256": "ad514f5c8003f2ce60b00dd8fb4d102fbaae29a105cda521dcad96e5d40669f6"
+  },
+  "wiring_class": "computed",
+  "wiring_class_signals": [
+    "computed:pre_guard"
+  ]
+}

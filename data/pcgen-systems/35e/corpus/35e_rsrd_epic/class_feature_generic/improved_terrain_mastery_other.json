@@ -1,0 +1,84 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:43:29Z",
+  "data": {
+    "key": "Improved Terrain Mastery ~ Other",
+    "name": "Improved Other Planar",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Improved Terrain Mastery ~ Other"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "SpecialQuality.ImprovedTerrain"
+      },
+      {
+        "key": "VISIBLE",
+        "value": "YES"
+      },
+      {
+        "key": "PREABILITY",
+        "value": "1,CATEGORY=Special Ability,Terrain Mastery ~ Other"
+      },
+      {
+        "key": "PREVARLTEQ",
+        "value": "ImprovedOtherPlanar,ceil((CL=Horizon Walker)/10)"
+      },
+      {
+        "key": "DEFINE",
+        "value": "ImprovedOtherPlanar|0"
+      },
+      {
+        "key": "DESC",
+        "value": "+%1|ImprovedOtherPlanar"
+      },
+      {
+        "key": "STACK",
+        "value": "YES"
+      },
+      {
+        "key": "MULT",
+        "value": "YES"
+      },
+      {
+        "key": "CHOOSE",
+        "value": "NOCHOICE"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|ImprovedOtherPlanar|1"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|ImprovedOtherPlanar|1"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "epicclasses"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/wizards_of_the_coast/rsrd/epic/rsrd_abilities_class_epic.lst",
+    "sha256": "6bd479d06a6adc88c04ddefdacb1abbb2a71f25303ea105be935654c556a9506",
+    "line": 21,
+    "record_key": "Improved Terrain Mastery ~ Other"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

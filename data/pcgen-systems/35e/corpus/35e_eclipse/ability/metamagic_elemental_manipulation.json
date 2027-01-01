@@ -1,0 +1,64 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:22:14Z",
+  "data": {
+    "key": "Metamagic ~ Elemental Manipulation",
+    "name": "Metamagic / Elemental Manipulation",
+    "description": "Elemental Manipulation allows the user to add additional energy types to a spell. (6 CP).  Possible effects here include: &nl; Alter (+0 SL) changes the elemental effect of a spell from one type to another. &nl; Subdual (+1 SL) changes the damage from lethal to subdual or vice versa. &nl; SFX (+1 SL) changes special effects so that the spell looks and/or sounds different or even takes effect invisibly. Inherently obvious spells such as Meteor Swarm or Call Lightning may require +2 to +3 SL. This is the same general effect as Lacing: Hidden. &nl; Ether (+1 SL) makes the spell affect Ethereal creatures. Similar modifiers apply for other coexistent planes or extradimensional spaces. For +2 SL all such planes and spaces can be affected simultaneously. &nl; Infliction (+1 to +5 SL) causes the spell to inflict a condition on those who fail to resist. Such conditions normally last for one round per level of the spell. The SL adjustment depends on what condition is inflicted. (+1 SL)~ Blown Away, Dazed (1 round), Dazzled, Deafened, Fatigued, Knocked Down, or Sickened; [+2 SL] Blinded, Confused, Energy Drained (1 level, lasts 1 hour per Caster Level, max 20), Entangled, Exhausted, Frightened, or Shaken; [+3 SL] Cowering, Nauseated, Panicked, or Stunned; [+4 SL] Paralyzed or Unconscious; [+5 SL] Dead, Petrified. Concussive [+2 SL] causes the spell to toss those affected out of the way (either out of the area of effect or 10 feet per level of the spell), knocking them prone and inflicting damage as if they had fallen an equal distance. Holy/Unholy [+2 SL] makes half the damage Sacred or Profane. The spell gains the Good or Evil subtype as appropriate. No, you can't add both. Twining [+2 SL] adds secondary elemental effects at half of a base elemental effect. This effectively increases a spell's damage by +50%%. Improved Twining [+4 SL] adds a secondary elemental effect at full power for +4 spell levels. This effectively doubles a spell's damage. Sacred/Profane [+4 SL] changes the damage to Sacred or Profane damage as appropriate. &nl;Alter [+0 SL] changes the elemental effect to another. Subdual [+1 SL] deal lethal or subdual. SFX [+1 SL, +2 or 3 for Obvious Spells] changes the look and/or sound. Ether [+1 SL] affect single coexistent plane. [+2 SL] affect all planes. Infliction [+1 SL] Blown Away, Dazed (1 round), Dazzled, Deafened, Fatigued, Knocked Down, or Sickened. [+2 SL] Blinded, Confused, Energy Drained (1 level, lasts 1 hour per Caster Level, max 20), Entangled, Exhausted, Frightened, or Shaken. [+3 SL] Cowering, Nauseated, Panicked, or Stunned. [+4 SL] Paralyzed or Unconscious. [+5 SL] Dead, Petrified. Concussive [+2 SL] creature pushed out of the area of effect or 10 feet per level of the spell, knocking them prone and inflicting damage as if they had fallen an equal distance. Holy/Unholy [+2 SL] makes half the damage Sacred or Profane. Twining [+2 SL] adds secondary elemental effects at half of a base elemental effect. Improved Twining [+4 SL] adds a secondary elemental effect at full power. Sacred/Profane [+4 SL] damage as Sacred or Profane damage.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Metamagic ~ Elemental Manipulation"
+      },
+      {
+        "key": "SORTKEY",
+        "value": "Metamagic_1_Elemental Manipulation"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "EclipseAbilityOutput.Metamagical.Corruptable.Streamline"
+      },
+      {
+        "key": "DESC",
+        "value": "Elemental Manipulation allows the user to add additional energy types to a spell."
+      },
+      {
+        "key": "DESC",
+        "value": "(6 CP).  Possible effects here include: &nl; Alter (+0 SL) changes the elemental effect of a spell from one type to another. &nl; Subdual (+1 SL) changes the damage from lethal to subdual or vice versa. &nl; SFX (+1 SL) changes special effects so that the spell looks and/or sounds different or even takes effect invisibly. Inherently obvious spells such as Meteor Swarm or Call Lightning may require +2 to +3 SL. This is the same general effect as Lacing: Hidden. &nl; Ether (+1 SL) makes the spell affect Ethereal creatures. Similar modifiers apply for other coexistent planes or extradimensional spaces. For +2 SL all such planes and spaces can be affected simultaneously. &nl; Infliction (+1 to +5 SL) causes the spell to inflict a condition on those who fail to resist. Such conditions normally last for one round per level of the spell. The SL adjustment depends on what condition is inflicted. (+1 SL)~ Blown Away, Dazed (1 round), Dazzled, Deafened, Fatigued, Knocked Down, or Sickened; [+2 SL] Blinded, Confused, Energy Drained (1 level, lasts 1 hour per Caster Level, max 20), Entangled, Exhausted, Frightened, or Shaken; [+3 SL] Cowering, Nauseated, Panicked, or Stunned; [+4 SL] Paralyzed or Unconscious; [+5 SL] Dead, Petrified. Concussive [+2 SL] causes the spell to toss those affected out of the way (either out of the area of effect or 10 feet per level of the spell), knocking them prone and inflicting damage as if they had fallen an equal distance. Holy/Unholy [+2 SL] makes half the damage Sacred or Profane. The spell gains the Good or Evil subtype as appropriate. No, you can't add both. Twining [+2 SL] adds secondary elemental effects at half of a base elemental effect. This effectively increases a spell's damage by +50%%. Improved Twining [+4 SL] adds a secondary elemental effect at full power for +4 spell levels. This effectively doubles a spell's damage. Sacred/Profane [+4 SL] changes the damage to Sacred or Profane damage as appropriate."
+      },
+      {
+        "key": "DESC",
+        "value": " &nl;Alter [+0 SL] changes the elemental effect to another. Subdual [+1 SL] deal lethal or subdual. SFX [+1 SL, +2 or 3 for Obvious Spells] changes the look and/or sound. Ether [+1 SL] affect single coexistent plane. [+2 SL] affect all planes. Infliction [+1 SL] Blown Away, Dazed (1 round), Dazzled, Deafened, Fatigued, Knocked Down, or Sickened. [+2 SL] Blinded, Confused, Energy Drained (1 level, lasts 1 hour per Caster Level, max 20), Entangled, Exhausted, Frightened, or Shaken. [+3 SL] Cowering, Nauseated, Panicked, or Stunned. [+4 SL] Paralyzed or Unconscious. [+5 SL] Dead, Petrified. Concussive [+2 SL] creature pushed out of the area of effect or 10 feet per level of the spell, knocking them prone and inflicting damage as if they had fallen an equal distance. Holy/Unholy [+2 SL] makes half the damage Sacred or Profane. Twining [+2 SL] adds secondary elemental effects at half of a base elemental effect. Improved Twining [+4 SL] adds a secondary elemental effect at full power. Sacred/Profane [+4 SL] damage as Sacred or Profane damage."
+      },
+      {
+        "key": "COST",
+        "value": "6"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.58"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/distant_horizons_games/eclipse_d20_classless/eclipse_abilities_metamagic.lst",
+    "sha256": "8781b6cfb57834890f609cb39e3c135338aaf6845abd93e335acd35b23d80a17",
+    "line": 11,
+    "record_key": "Metamagic ~ Elemental Manipulation"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

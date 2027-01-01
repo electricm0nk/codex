@@ -1,0 +1,58 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-27T01:05:02Z",
+  "data": {
+    "key": "High Elf ~ Cantrip",
+    "name": "Cantrip",
+    "description": "You know one cantrip of your choice from the wizard spell list. Intelligence is your spellcasting ability for it. Spell save DC %1; Spell attack modifier +%2",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "High Elf ~ Cantrip"
+      },
+      {
+        "key": "SORTKEY",
+        "value": "1_Race"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Elf Trait.High Elf Trait.SpecialQuality.Race Trait"
+      },
+      {
+        "key": "DEFINE",
+        "value": "POOL_Wizard_Cantrip|0"
+      },
+      {
+        "key": "DESC",
+        "value": "You know one cantrip of your choice from the wizard spell list. Intelligence is your spellcasting ability for it. Spell save DC %1; Spell attack modifier +%2|8+Proficiency_Bonus+INT|Proficiency_Bonus+INT"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|POOL_Wizard_Cantrip|1"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p."
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "5e/wizards_of_the_coast/srd5/srd5_abilities_race.lst",
+    "sha256": "60e7ef269c326535204dd8810e3e304bf5b5669cb377a2d5adc050cf7ec2301c",
+    "line": 51,
+    "record_key": "High Elf ~ Cantrip"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

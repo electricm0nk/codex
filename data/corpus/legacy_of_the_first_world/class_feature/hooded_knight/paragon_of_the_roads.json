@@ -1,0 +1,52 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T06:47:31Z",
+  "data": {
+    "key": "Hooded Knight ~ Paragon of the Roads",
+    "name": "Paragon of the Roads",
+    "class": "Cavalier",
+    "description": "When a hooded knight uses his champion of the roads ability, he can treat the ability as greater teleport rather than dimension door. The hooded knight's mount and the mounts ridden by any creatures he brings along do not count against the number of teleported creatures.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Hooded Knight ~ Paragon of the Roads"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Cavalier Class Features.HoodedKnightClassFeatures.SpecialQuality.SpellLike"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.26"
+      },
+      {
+        "key": "DESC",
+        "value": "When a hooded knight uses his champion of the roads ability, he can treat the ability as greater teleport rather than dimension door. The hooded knight's mount and the mounts ridden by any creatures he brings along do not count against the number of teleported creatures."
+      },
+      {
+        "key": "SPELLS",
+        "value": "Innate|TIMES=ChampionOfTheRoadsTimes|CASTERLEVEL=CavalierLVL|Teleport (Greater)"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/legacy_of_the_first_world/lotfw_abilities_class.lst",
+    "sha256": "d2e269a039a461a6d3751aac19a275cd41fe8c4ed63d0f63d4e8bf972cabb05b",
+    "line": 126,
+    "record_key": "Hooded Knight ~ Paragon of the Roads"
+  },
+  "wiring_class": "derived",
+  "wiring_class_signals": [
+    "derived:spells"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

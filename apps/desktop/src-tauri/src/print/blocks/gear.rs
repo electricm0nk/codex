@@ -29,11 +29,23 @@ fn weapon_row_key(record: &str) -> String {
     record.strip_suffix(" (Base)").unwrap_or(record).chars().filter(char::is_ascii_alphanumeric).map(|c| c.to_ascii_lowercase()).collect()
 }
 
-/// A weapon's row under `prefix`: its own copy's (`combat.weapon_damage_total.longsword.1`, SD-42
-/// E4.15) when the engine filed one for it, else its kind's (`kind`, [`weapon_row_key`]).
-fn weapon_row<'a>(sources: &'a SheetSources, prefix: &str, weapon: &WeaponDamageDto, kind: &str) -> Option<&'a crate::character_hub::ExplanationDto> {
-    let find = |key: &str| sources.loaded.explanations.iter().find(|row| row.id.strip_prefix(prefix) == Some(key));
-    weapon.copy_row.as_deref().and_then(find).or_else(|| find(kind))
+/// The line a weapon's rows are filed under: its copy's (`longsword`, `longsword.1`: every copy is a
+/// line), else its kind's ([`weapon_row_key`]).
+fn weapon_line(weapon: &WeaponDamageDto, kind: &str) -> String {
+    weapon.copy_row.clone().unwrap_or_else(|| kind.to_owned())
+}
+
+/// A line's second line (`daggerthrown`, `daggerthrown.1`): the kind with `suffix`, the copy's ordinal kept.
+fn second_line(line: &str, suffix: &str) -> String {
+    match line.split_once('.') {
+        Some((slug, nth)) => format!("{slug}{suffix}.{nth}"),
+        None => format!("{line}{suffix}"),
+    }
+}
+
+/// A line's row under `prefix` (`combat.weapon_damage_total.longsword.1`).
+fn weapon_row<'a>(sources: &'a SheetSources, prefix: &str, line: &str) -> Option<&'a crate::character_hub::ExplanationDto> {
+    sources.loaded.explanations.iter().find(|row| row.id.strip_prefix(prefix) == Some(line))
 }
 
 /// A per-weapon row as its cell prints it: the damage total as the engine prints it (its detail
@@ -52,44 +64,58 @@ fn opening(row: &crate::character_hub::ExplanationDto) -> &str {
     row.detail.split_once(':').map_or(row.detail.as_str(), |(printed, _)| printed)
 }
 
-/// A weapon's `<prefix><key>.<n>` rows in `n` order: its copy's when the engine filed them, else its kind's.
-fn numbered_rows<'a>(sources: &'a SheetSources, prefix: &str, weapon: &WeaponDamageDto, kind: &str) -> Vec<&'a crate::character_hub::ExplanationDto> {
-    let of = |key: &str| -> Vec<_> { (1..).map_while(|n| sources.loaded.explanations.iter().find(|row| row.id.strip_prefix(prefix) == Some(&format!("{key}.{n}")))).collect() };
-    weapon.copy_row.as_deref().map(of).filter(|rows| !rows.is_empty()).unwrap_or_else(|| of(kind))
+/// A line's `<prefix><line>.<n>` rows in `n` order.
+fn numbered_rows<'a>(sources: &'a SheetSources, prefix: &str, line: &str) -> Vec<&'a crate::character_hub::ExplanationDto> {
+    (1..).map_while(|n| sources.loaded.explanations.iter().find(|row| row.id.strip_prefix(prefix) == Some(&format!("{line}.{n}")))).collect()
+}
+
+/// A line's Attack cell: every attack of its full attack (`combat.weapon_iterative_attack.<line>.<n>`,
+/// `+9/+4/-1`), else its attack total as [`weapon_cell`] prints it.
+fn attack_cell(sources: &SheetSources, line: &str, total: Option<&crate::character_hub::ExplanationDto>) -> String {
+    let attacks = numbered_rows(sources, "combat.weapon_iterative_attack.", line);
+    if attacks.len() > 1 {
+        return attacks.iter().map(|row| signed(row.value)).collect::<Vec<_>>().join("/");
+    }
+    weapon_cell("combat.weapon_attack_bonus.", total)
 }
 
 /// The lines under a weapon's line, each the engine's words (D-16: the rule printed, no round
-/// played): the full attack when it holds more than one attack, `Full attack: +9/+4/-1`; each range
-/// band, `Band 2 (81-160 ft.): +7/+2/-3`, `vs touch AC` where the engine says so; a firearm's
-/// `Misfire 1-2 · Capacity 4`. The Weapons tab prints the same words (`weaponsTabModel.ts`).
-fn attack_lines(sources: &SheetSources, weapon: &WeaponDamageDto, kind: &str) -> Vec<String> {
+/// played): its range bands on one line, each its far distance and that band's value,
+/// `Range: 20 ft. +12 vs touch AC, 40 ft. +10`, `vs touch AC` where the engine says so; a firearm's
+/// `Misfire 1-2 · Capacity 4`. The full attack is the line's Attack cell ([`attack_cell`]). The
+/// Weapons tab shows the same band words (`weaponsTabModel.ts`).
+fn attack_lines(sources: &SheetSources, line: &str) -> Vec<String> {
     let mut lines = Vec::new();
-    let attacks = numbered_rows(sources, "combat.weapon_iterative_attack.", weapon, kind);
-    if attacks.len() > 1 {
-        lines.push(format!("Full attack: {}", attacks.iter().map(|row| signed(row.value)).collect::<Vec<_>>().join("/")));
-    }
     // Its thrown line and its Hand of the Acolyte line (`damage_total::thrown_line_rows`): each attack
     // and the damage total; the thrown line's bands are the weapon's (a weapon swung has none).
-    let [thrown, acolyte] = [THROWN_LINE, HAND_OF_THE_ACOLYTE_LINE].map(|(suffix, _)| format!("{kind}{suffix}"));
-    let damage = |line: &str| weapon_row(sources, "combat.weapon_damage_total.", weapon, line).map_or_else(|| NO_VALUE.to_owned(), |row| opening(row).to_owned());
-    let thrown_attacks = numbered_rows(sources, "combat.weapon_iterative_attack.", weapon, &thrown);
+    let [thrown, acolyte] = [THROWN_LINE, HAND_OF_THE_ACOLYTE_LINE].map(|(suffix, _)| second_line(line, suffix));
+    let damage = |line: &str| weapon_row(sources, "combat.weapon_damage_total.", line).map_or_else(|| NO_VALUE.to_owned(), |row| opening(row).to_owned());
+    let thrown_attacks = numbered_rows(sources, "combat.weapon_iterative_attack.", &thrown);
     if !thrown_attacks.is_empty() {
         lines.push(format!("{}: {}, {}", THROWN_LINE.1, thrown_attacks.iter().map(|row| signed(row.value)).collect::<Vec<_>>().join("/"), damage(&thrown)));
     }
-    if let Some(attack) = weapon_row(sources, "combat.weapon_attack_bonus.", weapon, &acolyte) {
-        let reach = weapon_row(sources, "combat.weapon_range_increment.", weapon, &acolyte).map_or_else(|| NO_VALUE.to_owned(), |row| format!("{} ft.", row.value));
+    if let Some(attack) = weapon_row(sources, "combat.weapon_attack_bonus.", &acolyte) {
+        let reach = weapon_row(sources, "combat.weapon_range_increment.", &acolyte).map_or_else(|| NO_VALUE.to_owned(), |row| format!("{} ft.", row.value));
         lines.push(format!("{} ({reach}): {}, {}", HAND_OF_THE_ACOLYTE_LINE.1, signed(attack.value), damage(&acolyte)));
     }
-    let mut bands = numbered_rows(sources, "combat.weapon_range_band.", weapon, kind);
+    let mut bands = numbered_rows(sources, "combat.weapon_range_band.", line);
     if bands.is_empty() {
-        bands = numbered_rows(sources, "combat.weapon_range_band.", weapon, &thrown);
+        bands = numbered_rows(sources, "combat.weapon_range_band.", &thrown);
     }
-    for (at, band) in bands.into_iter().enumerate() {
-        let reach = band.detail.split_once('(').and_then(|(_, rest)| rest.split_once(')')).map_or(NO_VALUE, |(reach, _)| reach);
-        let touch = if band.detail.contains("Against touch AC.") { " vs touch AC" } else { "" };
-        lines.push(format!("Band {} ({reach}): {}{touch}", at + 1, opening(band)));
+    if !bands.is_empty() {
+        let words: Vec<String> = bands
+            .into_iter()
+            .map(|band| {
+                // The reach the engine states (`up to 20 ft.`, `21-40 ft.`), read at its far end.
+                let reach = band.detail.split_once('(').and_then(|(_, rest)| rest.split_once(')')).map_or(NO_VALUE, |(reach, _)| reach);
+                let far = reach.trim_start_matches("up to ").rsplit('-').next().unwrap_or(reach);
+                let touch = if band.detail.contains("Against touch AC.") { " vs touch AC" } else { "" };
+                format!("{far} {}{touch}", signed(band.value))
+            })
+            .collect();
+        lines.push(format!("Range: {}", words.join(", ")));
     }
-    let [misfire, capacity] = ["combat.weapon_misfire.", "combat.weapon_capacity."].map(|prefix| weapon_row(sources, prefix, weapon, kind));
+    let [misfire, capacity] = ["combat.weapon_misfire.", "combat.weapon_capacity."].map(|prefix| weapon_row(sources, prefix, line));
     if misfire.is_some() || capacity.is_some() {
         let misfire = misfire.map_or(NO_VALUE, opening);
         let capacity = capacity.map_or_else(|| NO_VALUE.to_owned(), |row| row.value.to_string());
@@ -143,35 +169,58 @@ fn critical(weapon: &WeaponDamageDto) -> String {
 }
 
 /// The Weapons block (SD-40 E2.3; E2.10 totals only, `decisions.md §23.1` item 4): one line per
-/// weapon in hand, its cells the attack total (`combat.weapon_attack_bonus.<weapon>`), the damage
-/// total (`combat.weapon_damage_total.<weapon>`), the critical and the range increment, then its full
-/// attack, range bands and firearm lines ([`attack_lines`], STC-45 E3.8) and its feat notes; the engine's four per-weapon rows are behind that line (Show the math), not lines of their
+/// weapon in hand, its cells every attack of its full attack, else the attack total
+/// (`combat.weapon_attack_bonus.<weapon>`, [`attack_cell`]), the damage total
+/// (`combat.weapon_damage_total.<weapon>`), the critical and the range increment, then its range
+/// bands and firearm lines ([`attack_lines`]) and its feat notes; the engine's four per-weapon rows are behind that line (Show the math), not lines of their
 /// own. A per-weapon row no weapon in hand matches still prints, as a line of its own. The engine
 /// orders the lines: in hand, then carried "(carried)", then the Unarmed strike last (SD-41
 /// `decisions.md §9, §22`). A weapon that fires ammunition is a line of kind `ammunition` with a
 /// fifth value, its count's words (`decisions.md §23`); the `weapons` look prints its 20 tick boxes
 /// under it. Only these lines print: no blank line, no empty box (SD-41 `decisions.md §34` (5)).
 pub fn weapons(sources: &SheetSources) -> SheetBlock {
+    let mut block = weapon_lines(sources, "Weapons", true);
+    if block.rows.len() == 1 {
+        block.rows.push(SheetRow::new("No weapon is wielded.", Vec::<String>::new()));
+    }
+    block
+}
+
+/// The Other Weapons block (the top of page 2): every weapon that is equipped or carried in a pack
+/// but not in hand, with its numbers, its line marked "(carried)". A weapon left Not Carried has no
+/// engine row, so it prints nowhere. `None` when the character has no such weapon.
+pub fn other_weapons(sources: &SheetSources) -> Option<SheetBlock> {
+    let block = weapon_lines(sources, "Other Weapons", false);
+    (block.rows.len() > 1).then_some(block)
+}
+
+/// One of the two Weapons blocks: the weapons whose in-hand flag is `in_hand`. Every weapon's rows
+/// are marked placed either way, so the other block's rows are never taken for strays.
+fn weapon_lines<'a>(sources: &'a SheetSources, title: &str, in_hand: bool) -> SheetBlock {
     let mut rows = vec![SheetRow::new("Weapon", ["Attack", "Damage", "Critical", "Range"].map(str::to_owned))];
-    let mut placed: Vec<&str> = Vec::new();
+    let mut placed: Vec<&'a str> = Vec::new();
     for weapon in &sources.loaded.weapon_damage {
         let record_name = item_name(sources, &weapon.weapon_item_id, weapon.weapon_record_key.as_deref());
-        let key = weapon_row_key(weapon.weapon_record_key.as_deref().unwrap_or(&record_name));
+        let key = weapon_line(weapon, &weapon_row_key(weapon.weapon_record_key.as_deref().unwrap_or(&record_name)));
         // The copy's own name, else an alias's base name (E4.21); the row keys stay the record's.
         let name = weapon.name.clone().unwrap_or(record_name);
         let found: Vec<(&str, Option<&crate::character_hub::ExplanationDto>)> = WEAPON_ROWS
             .iter()
-            .map(|(prefix, _)| (*prefix, weapon_row(sources, prefix, weapon, &key)))
+            .map(|(prefix, _)| (*prefix, weapon_row(sources, prefix, &key)))
             .collect();
         placed.extend(found.iter().filter_map(|(_, row)| row.map(|row| row.id.as_str())));
         // Its thrown and Hand of the Acolyte lines print under its line ([`attack_lines`]).
         for (suffix, _) in [THROWN_LINE, HAND_OF_THE_ACOLYTE_LINE] {
-            placed.extend(WEAPON_ROWS.iter().filter_map(|(prefix, _)| weapon_row(sources, prefix, weapon, &format!("{key}{suffix}")).map(|row| row.id.as_str())));
+            placed.extend(WEAPON_ROWS.iter().filter_map(|(prefix, _)| weapon_row(sources, prefix, &second_line(&key, suffix)).map(|row| row.id.as_str())));
+        }
+        // A copy no attack row states (a buckler: no bash, CRB p.152) prints no line.
+        if found[0].1.is_none() || weapon.in_hand != in_hand {
+            continue;
         }
         let range = weapon.range_increment.map_or_else(|| NO_VALUE.to_owned(), |feet| format!("{feet} ft."));
         let feat_notes = weapon.feat_effects.iter().map(|effect| format!("{}: {} damage", effect.feat_key, signed(effect.damage_bonus)));
-        let notes = attack_lines(sources, weapon, &key).into_iter().chain(feat_notes);
-        let [attack, damage] = [0, 1].map(|index| weapon_cell(found[index].0, found[index].1));
+        let notes = attack_lines(sources, &key).into_iter().chain(feat_notes);
+        let (attack, damage) = (attack_cell(sources, &key, found[0].1), weapon_cell(found[1].0, found[1].1));
         let mut values = vec![attack, damage, critical(weapon), range];
         if weapon.uses_ammunition {
             values.push(ammunition_words(weapon));
@@ -179,7 +228,7 @@ pub fn weapons(sources: &SheetSources) -> SheetBlock {
         let line = SheetRow::new(marked(name, weapon), values).with_notes(notes).derived(found.iter().filter_map(|(_, row)| row.map(derivation)).collect());
         rows.push(if weapon.uses_ammunition { line.of_kind("ammunition") } else { line });
     }
-    for row in &sources.loaded.explanations {
+    for row in sources.loaded.explanations.iter().filter(|_| in_hand) {
         if placed.contains(&row.id.as_str()) {
             continue;
         }
@@ -189,10 +238,7 @@ pub fn weapons(sources: &SheetSources) -> SheetBlock {
             }
         }
     }
-    if rows.len() == 1 {
-        rows.push(SheetRow::new("No weapon is wielded.", Vec::<String>::new()));
-    }
-    SheetBlock::new("Weapons", rows).in_look(Look::Weapons)
+    SheetBlock::new(title, rows).in_look(Look::Weapons)
 }
 
 /// Show the math's Weapons breakdown (SD-40 E3.5, `decisions.md §23.1` item 4): a line per weapon in
@@ -203,10 +249,13 @@ pub(super) fn weapons_breakdown(sources: &SheetSources) -> SheetBlock {
     let mut rows = vec![super::core::captions(&["Attack", "Dice", "Str", "Enh.", "Damage", "Threat", "Critical", "Wield"])];
     for weapon in &sources.loaded.weapon_damage {
         let record_name = item_name(sources, &weapon.weapon_item_id, weapon.weapon_record_key.as_deref());
-        let key = weapon_row_key(weapon.weapon_record_key.as_deref().unwrap_or(&record_name));
+        let key = weapon_line(weapon, &weapon_row_key(weapon.weapon_record_key.as_deref().unwrap_or(&record_name)));
+        if weapon_row(sources, "combat.weapon_attack_bonus.", &key).is_none() {
+            continue;
+        }
         // The copy's own name, else an alias's base name (E4.21); the row keys stay the record's.
         let name = weapon.name.clone().unwrap_or(record_name);
-        let cell = |prefix: &str| weapon_cell(prefix, weapon_row(sources, prefix, weapon, &key));
+        let cell = |prefix: &str| weapon_cell(prefix, weapon_row(sources, prefix, &key));
         let dice = weapon.base_dice.as_ref().map_or_else(|| NO_VALUE.to_owned(), |dice| format!("{}d{}", dice.count, dice.die_size));
         let wield = weapon.wield_category.as_deref().map_or_else(|| NO_VALUE.to_owned(), spaced_words);
         let notes = weapon.feat_effects.iter().map(|effect| format!("{}: {} damage", effect.feat_key, signed(effect.damage_bonus)));

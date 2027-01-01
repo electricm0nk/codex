@@ -1,0 +1,48 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:22:50Z",
+  "data": {
+    "key": "Enchantment ~ Artisan",
+    "name": "Enchantment / Artisan",
+    "description": "You may double the GP cost of creating an item to eliminate the XP cost or vice versa. Either option doubles the time required.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Enchantment ~ Artisan"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "SpecialQuality.EnchantmentFeatChoice"
+      },
+      {
+        "key": "DESC",
+        "value": "You may double the GP cost of creating an item to eliminate the XP cost or vice versa. Either option doubles the time required."
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.131"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/distant_horizons_games/the_practical_enchanter/practical_enchanter_abilities.lst",
+    "sha256": "1eef29cb1bff86fa4f870bd157adc605646ad9202fb589604366903eb5849226",
+    "line": 169,
+    "record_key": "Enchantment ~ Artisan"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

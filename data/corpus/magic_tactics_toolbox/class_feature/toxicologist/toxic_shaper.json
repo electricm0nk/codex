@@ -1,0 +1,64 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T06:47:31Z",
+  "data": {
+    "key": "Toxicologist ~ Toxic Shaper",
+    "name": "Toxic Shaper",
+    "class": "Druid",
+    "description": "A toxicologist never gains the ability to use wild shape to transform into an elemental or plant. A toxicologist can transform into a Small or Medium vermin. When she takes this form, her wild shape functions as vermin shape I (UM).|PRECLASS:1,Druid=8|!PRECLASS:1,Druid=10 A toxicologist can transform into a Tiny, Small, Medium, or Large vermin. When she takes this form, her wild shape functions as vermin shape II (UM).|PRECLASS:1,Druid=10 This ability alters wild shape.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Toxicologist ~ Toxic Shaper"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Druid Class Features.ToxicologistClassFeatures.SpecialQuality.Supernatural"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.23"
+      },
+      {
+        "key": "DESC",
+        "value": "A toxicologist never gains the ability to use wild shape to transform into an elemental or plant."
+      },
+      {
+        "key": "DESC",
+        "value": "A toxicologist can transform into a Small or Medium vermin. When she takes this form, her wild shape functions as vermin shape I (UM).|PRECLASS:1,Druid=8|!PRECLASS:1,Druid=10"
+      },
+      {
+        "key": "DESC",
+        "value": "A toxicologist can transform into a Tiny, Small, Medium, or Large vermin. When she takes this form, her wild shape functions as vermin shape II (UM).|PRECLASS:1,Druid=10"
+      },
+      {
+        "key": "DESC",
+        "value": "This ability alters wild shape."
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|NoElementalShape,NoPlantShape|1"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/magic_tactics_toolbox/magtt_abilities_class.lst",
+    "sha256": "1cc1c26b977d3b376204ede93db93e2f8fdb1af3c4ed1c322fac4ead93544d3f",
+    "line": 86,
+    "record_key": "Toxicologist ~ Toxic Shaper"
+  },
+  "wiring_class": "computed",
+  "wiring_class_signals": [
+    "computed:pre_guard"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

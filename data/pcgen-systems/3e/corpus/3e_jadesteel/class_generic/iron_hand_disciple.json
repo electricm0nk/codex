@@ -1,0 +1,298 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:51:44Z",
+  "data": {
+    "key": "Iron Hand Disciple",
+    "name": "Iron Hand Disciple",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "HD",
+        "value": "8"
+      },
+      {
+        "key": "TYPE",
+        "value": "PC.Prestige"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.18"
+      },
+      {
+        "key": "ATTACKCYCLE",
+        "value": "UAB|3"
+      },
+      {
+        "key": "BONUS",
+        "value": "COMBAT|BASEAB|classlevel(\"APPLIEDAS=NONEPIC\")*3/4|TYPE=Base.REPLACE"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|BASE.Fortitude,BASE.Reflex,BASE.Will|classlevel(\"APPLIEDAS=NONEPIC\")/2+2"
+      },
+      {
+        "key": "FACT",
+        "value": "Abb|IHD"
+      }
+    ],
+    "class_lines": [
+      {
+        "line": 80,
+        "head": "CLASS:Iron Hand Disciple",
+        "raw_tokens": [
+          {
+            "key": "PREABILITY",
+            "value": "3,CATEGORY=FEAT,Improved Unarmed Strike,Great Fortitude,Power Attack"
+          },
+          {
+            "key": "PREALIGN",
+            "value": "LG,LN,LE"
+          },
+          {
+            "key": "PRETOTALAB",
+            "value": "4"
+          }
+        ]
+      },
+      {
+        "line": 82,
+        "head": "CLASS:Iron Hand Disciple",
+        "raw_tokens": [
+          {
+            "key": "STARTSKILLPTS",
+            "value": "4"
+          },
+          {
+            "key": "CSKILL",
+            "value": "Balance|Climb|Concentration|TYPE=Craft|Diplomacy|Escape Artist|Hide|Jump|Knowledge (Arcana)|Listen|Move Silently|Perform|TYPE=Profession|Swim|Tumble"
+          }
+        ]
+      },
+      {
+        "line": 83,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "UDAM",
+            "value": "1d2,1d3,1d4,1d6,1d8,1d10,1d12,2d8,2d10"
+          },
+          {
+            "key": "SAB",
+            "value": "Iron Hand attack"
+          },
+          {
+            "key": "SAB",
+            "value": "Student of Perfection"
+          },
+          {
+            "key": "BONUS",
+            "value": "COMBAT|AC|MonkAC|PREVARGT:MonkACChk,0"
+          },
+          {
+            "key": "BONUS",
+            "value": "VAR|MonkACChk|MonkAC+WIS"
+          },
+          {
+            "key": "BONUS",
+            "value": "VAR|MonkAC|min(floor(CL/5),4)"
+          },
+          {
+            "key": "DEFINE",
+            "value": "MonkACChk|0"
+          },
+          {
+            "key": "DEFINE",
+            "value": "MonkAC|0"
+          }
+        ]
+      },
+      {
+        "line": 84,
+        "head": "2",
+        "raw_tokens": [
+          {
+            "key": "UDAM",
+            "value": "1d3,1d4,1d6,1d8,1d10,1d12,2d8,2d10,2d12"
+          },
+          {
+            "key": "SAB",
+            "value": "Crushing Blow %|CrushingBlow"
+          },
+          {
+            "key": "BONUS",
+            "value": "VAR|CrushingBlow|1"
+          },
+          {
+            "key": "DEFINE",
+            "value": "CrushingBlow|0"
+          }
+        ]
+      },
+      {
+        "line": 85,
+        "head": "3",
+        "raw_tokens": [
+          {
+            "key": "UDAM",
+            "value": "1d3,1d4,1d6,1d8,1d10,1d12,2d8,2d10,2d12"
+          },
+          {
+            "key": "SAB",
+            "value": "Breaking Blow"
+          }
+        ]
+      },
+      {
+        "line": 86,
+        "head": "4",
+        "raw_tokens": [
+          {
+            "key": "UDAM",
+            "value": "1d3,1d4,1d6,1d8,1d10,1d12,2d8,2d10,2d12"
+          },
+          {
+            "key": "DR",
+            "value": "2/+1"
+          },
+          {
+            "key": "SAB",
+            "value": "Body Hardening %|BodyHarden"
+          },
+          {
+            "key": "SAB",
+            "value": "Heart of Iron"
+          },
+          {
+            "key": "BONUS",
+            "value": "COMBAT|AC|1|TYPE=Deflection"
+          },
+          {
+            "key": "BONUS",
+            "value": "VAR|BodyHarden|1"
+          },
+          {
+            "key": "DEFINE",
+            "value": "BodyHarden|0"
+          }
+        ]
+      },
+      {
+        "line": 87,
+        "head": "5",
+        "raw_tokens": [
+          {
+            "key": "UDAM",
+            "value": "1d3,1d4,1d6,1d8,1d10,1d12,2d8,2d10,2d12"
+          },
+          {
+            "key": "BONUS",
+            "value": "VAR|CrushingBlow|1"
+          }
+        ]
+      },
+      {
+        "line": 88,
+        "head": "6",
+        "raw_tokens": [
+          {
+            "key": "UDAM",
+            "value": "1d4,1d6,1d8,1d10,1d12,2d8,2d10,2d12,4d8"
+          },
+          {
+            "key": "DR",
+            "value": "4/+1"
+          },
+          {
+            "key": "BONUS",
+            "value": "COMBAT|AC|1|TYPE=Deflection"
+          },
+          {
+            "key": "BONUS",
+            "value": "VAR|BodyHarden|1"
+          }
+        ]
+      },
+      {
+        "line": 89,
+        "head": "7",
+        "raw_tokens": [
+          {
+            "key": "UDAM",
+            "value": "1d4,1d6,1d8,1d10,1d12,2d8,2d10,2d12,4d8"
+          },
+          {
+            "key": "BONUS",
+            "value": "VAR|CrushingBlow|1"
+          }
+        ]
+      },
+      {
+        "line": 90,
+        "head": "8",
+        "raw_tokens": [
+          {
+            "key": "UDAM",
+            "value": "1d4,1d6,1d8,1d10,1d12,2d8,2d10,2d12,4d8"
+          },
+          {
+            "key": "DR",
+            "value": "6/+1"
+          },
+          {
+            "key": "BONUS",
+            "value": "COMBAT|AC|1|TYPE=Deflection"
+          },
+          {
+            "key": "BONUS",
+            "value": "VAR|BodyHarden|1"
+          }
+        ]
+      },
+      {
+        "line": 91,
+        "head": "9",
+        "raw_tokens": [
+          {
+            "key": "UDAM",
+            "value": "1d4,1d6,1d8,1d10,1d12,2d8,2d10,2d12,4d8"
+          },
+          {
+            "key": "SAB",
+            "value": "Heart of Steel"
+          }
+        ]
+      },
+      {
+        "line": 92,
+        "head": "10",
+        "raw_tokens": [
+          {
+            "key": "UDAM",
+            "value": "1d6,1d8,1d10,2d6,1d20,2d10,2d12,4d8,4d10"
+          },
+          {
+            "key": "SAB",
+            "value": "Iron Body"
+          }
+        ]
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/avalanche_press/jade_and_steel/jadesteelclasses.lst",
+    "sha256": "6f834705f69ab843c7c29cc07a1a5a434fb7cc001bf714d90ccca9e8b849ccaf",
+    "line": 78,
+    "record_key": "Iron Hand Disciple"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

@@ -1,0 +1,56 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:20:49Z",
+  "data": {
+    "key": "Athletic ~ AEG",
+    "name": "Athletic",
+    "description": "You are healthy and determined, showing resolve in all things.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Athletic ~ AEG"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "FEAT"
+      },
+      {
+        "key": "TYPE",
+        "value": "General"
+      },
+      {
+        "key": "SERVESAS",
+        "value": "ABILITY=Feat|Athletic"
+      },
+      {
+        "key": "DESC",
+        "value": "You are healthy and determined, showing resolve in all things."
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|Fortitude,Reflex|1"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.21"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/alderac_entertainment_group/feats/35e/aeg_feats_35e_feats_general.lst",
+    "sha256": "d804502252904f947ccbf310fcf44545576765e4dc3144da1d9149f6f972ac19",
+    "line": 45,
+    "record_key": "Athletic ~ AEG"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

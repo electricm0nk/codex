@@ -1,0 +1,64 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:22:14Z",
+  "data": {
+    "key": "Imbuement ~ Superior",
+    "name": "Imbuement / Superior",
+    "description": "(+6 CP requires Improved) reduces the divisor for the weapon formula to 2 and to the unarmed formula to 3. The weapon formula becomes +(level/2) and the unarmed formula +(level/3).",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Imbuement ~ Superior"
+      },
+      {
+        "key": "SORTKEY",
+        "value": "Imbuement_1d_Superior"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "SpecialAttack.CombatEnhancements.Corruptable"
+      },
+      {
+        "key": "DESC",
+        "value": "(+6 CP requires Improved) reduces the divisor for the weapon formula to 2 and to the unarmed formula to 3. The weapon formula becomes +(level/2) and the unarmed formula +(level/3)."
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|ImbuementLvl|1"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|ImbuementPool|floor((TL/2)+(0.500001))|PREVAREQ:ImbuementLvl,3"
+      },
+      {
+        "key": "COST",
+        "value": "6"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.53"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/distant_horizons_games/eclipse_d20_classless/eclipse_abilities_combat_enhancements.lst",
+    "sha256": "636b07f45ec6835e97baf5c1063d1ac7733d6aa5b3f024f0afd82d4ef3a66644",
+    "line": 129,
+    "record_key": "Imbuement ~ Superior"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

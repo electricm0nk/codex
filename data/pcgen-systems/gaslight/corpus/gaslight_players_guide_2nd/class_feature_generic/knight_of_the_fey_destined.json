@@ -1,0 +1,48 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T18:11:23Z",
+  "data": {
+    "key": "Knight of the Fey ~ Destined",
+    "name": "Destined",
+    "description": "At 10th level, the knight of the fey can reroll a result multiple times in one round and choose between the rerolls gained through Luck of the Fey and Luck of the True Fey. This ability does not grant additional rerolls but allows more than one reroll per round and also allows worse results to be ignored.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Knight of the Fey ~ Destined"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Knight of the Fey Class Feature.SpecialQuality.Extraordinary"
+      },
+      {
+        "key": "DESC",
+        "value": "At 10th level, the knight of the fey can reroll a result multiple times in one round and choose between the rerolls gained through Luck of the Fey and Luck of the True Fey. This ability does not grant additional rerolls but allows more than one reroll per round and also allows worse results to be ignored."
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p."
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "gaslight/battlefield_press/gaslight/gaslight_players_guide_2nd/gaslight_abilities_class.lst",
+    "sha256": "d2bf77812139332c56a3d544c6d190d15d848e94b3599b501b12daf6a6e9bfbd",
+    "line": 633,
+    "record_key": "Knight of the Fey ~ Destined"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

@@ -1,0 +1,56 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "data": {
+    "key": "Half-Dragon",
+    "name": "Half-Dragon",
+    "description": null,
+    "mod_of": {
+      "kind": "template",
+      "key": "Half-Dragon",
+      "category": null
+    },
+    "raw_tokens": [
+      {
+        "key": "LEVELADJUSTMENT",
+        "value": "3"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.28"
+      },
+      {
+        "key": "PRE",
+        "value": ".CLEAR"
+      },
+      {
+        "key": "PREALIGN",
+        "value": "LG,LN,LE,CG,CN,CE"
+      },
+      {
+        "key": "!PRERACE",
+        "value": "1,Dragon%"
+      },
+      {
+        "key": "FAVOREDCLASS",
+        "value": "Sorcerer"
+      },
+      {
+        "key": "AUTO",
+        "value": "LANG|Common|Draconic"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/fantasy_flight_games/dragonstar/starfarers_handbook/starfarershb_templates.lst",
+    "sha256": "dd60cc7c67aab1ac840ba87a825bc8daee9c4c88c086e0b7250bab7d1bbbde0b",
+    "line": 12,
+    "record_key": "Half-Dragon.MOD"
+  },
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

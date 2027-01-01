@@ -1,0 +1,59 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-26T22:39:10Z",
+  "data": {
+    "key": "Codex-Named Unit (feat_3e_undead_undeadfeats_lst_8)",
+    "name": "Codex-Named Unit (feat_3e_undead_undeadfeats_lst_8)",
+    "description": "You are extremely resistant to negative energy attacks.",
+    "raw_tokens": [
+      {
+        "key": "NAMEISPI",
+        "value": "YES"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "FEAT"
+      },
+      {
+        "key": "TYPE",
+        "value": "General"
+      },
+      {
+        "key": "PREABILITY",
+        "value": "1,CATEGORY=FEAT,[redacted PI]"
+      },
+      {
+        "key": "PREALIGN",
+        "value": "LG,NG,CG"
+      },
+      {
+        "key": "DESC",
+        "value": "You are extremely resistant to negative energy attacks."
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.28"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/alderac_entertainment_group/undead/undeadfeats.lst",
+    "sha256": "eaa3ee834ff84de57c2313b3b0ac6150dec7fbc71657005119415f79d2abd632",
+    "line": 8,
+    "record_key": "Codex-Named Unit (feat_3e_undead_undeadfeats_lst_8)"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "PI-REDACTED",
+  "pi_field": "name,raw_tokens",
+  "pi_marker": "redacted",
+  "codex_generated_name": true,
+  "rename": {
+    "reason": "name_pi_blocked",
+    "coordinate": "3e_undead:undeadfeats.lst:8"
+  }
+}

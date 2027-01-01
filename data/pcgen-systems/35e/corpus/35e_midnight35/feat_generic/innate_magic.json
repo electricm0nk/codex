@@ -1,0 +1,64 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-26T22:38:44Z",
+  "data": {
+    "key": "Innate Magic",
+    "name": "Innate Magic",
+    "description": "Your people are tied to the land and its spirits, allowing you to produce magic from within.",
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "FEAT"
+      },
+      {
+        "key": "TYPE",
+        "value": "General"
+      },
+      {
+        "key": "VISIBLE",
+        "value": "EXPORT"
+      },
+      {
+        "key": "PRERACE",
+        "value": "1,Halfling%,Elf%,Elfling%"
+      },
+      {
+        "key": "DEFINE",
+        "value": "InnateMagicBonus|0"
+      },
+      {
+        "key": "DESC",
+        "value": "Your people are tied to the land and its spirits, allowing you to produce magic from within."
+      },
+      {
+        "key": "BONUS",
+        "value": "ABILITYPOOL|Innate Magic Spell|max(max(INT,max(WIS,CHA)),0)+InnateMagicBonus"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|InnateMagicBonus|1|PRERACE:1,Elf (Wood/Midnight),Elf (Jungle)"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "123"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/fantasy_flight_games/midnight_campaign/campaign_setting/midnight_feats.lst",
+    "sha256": "b4ce41353951dfda2c6b7d81b5a67c63e946480c4dc242c4f2157e6969a1bbdf",
+    "line": 19,
+    "record_key": "Innate Magic"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

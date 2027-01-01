@@ -1,0 +1,60 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-26T22:38:44Z",
+  "data": {
+    "key": "Heroic Path ~ Warg",
+    "name": "Heroic Path ~ Warg",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "Internal"
+      },
+      {
+        "key": "TYPE",
+        "value": "HeroicPathSelection"
+      },
+      {
+        "key": "VISIBLE",
+        "value": "DISPLAY"
+      },
+      {
+        "key": "STACK",
+        "value": "NO"
+      },
+      {
+        "key": "MULT",
+        "value": "YES"
+      },
+      {
+        "key": "CHOOSE",
+        "value": "RACE|Companion ~ Badger|Companion ~ Bear (Black)|Companion ~ Bear (Brown)|Companion ~ Bear (Polar)|Companion ~ Boar|Companion ~ Boro|Companion ~ Cat (Grass)|Companion ~ Crocodile|Companion ~ Dire Animal (Dire Rat)|Companion ~ Dog|Companion ~ Dog (Riding)|Companion ~ Eagle|Companion ~ Hawk|Companion ~ Horse (Heavy)|Companion ~ Horse (Light)|Companion ~ Horse (Warhorse Heavy)|Companion ~ Horse (Warhorse Light)|Companion ~ Leopard (Plains)|Companion ~ Ort|Companion ~ Owl|Companion ~ Pony|Companion ~ Shark (Large)|Companion ~ Snake (Constrictor)|Companion ~ Snake (Viper/Large)|Companion ~ Snake (Viper/Medium)|Companion ~ Snake (Viper/Small)|Companion ~ Wogren (Immature)|Companion ~ Wolf|Companion ~ Wolverine"
+      },
+      {
+        "key": "TEMPLATE",
+        "value": "Heroic Path ~ Warg"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "73"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/fantasy_flight_games/midnight_campaign/campaign_setting/midnight_abilities_heroic_path.lst",
+    "sha256": "328194ada675d2e3487a8e04aa536e4f149b6af0d3a6310e05e63cc064a606bd",
+    "line": 33,
+    "record_key": "Heroic Path ~ Warg"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

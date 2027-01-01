@@ -1,0 +1,44 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:52:20Z",
+  "data": {
+    "key": "FAERIES_IRONWARD_LS",
+    "name": "Ironwarded (Lesser)",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "FAERIES_IRONWARD_LS"
+      },
+      {
+        "key": "TYPE",
+        "value": "Armor.Shield"
+      },
+      {
+        "key": "PLUS",
+        "value": "3"
+      },
+      {
+        "key": "SPROP",
+        "value": "activate lesser ironward for 11 rounds"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/dragonwing_games/bastion_press/faeries/faeries_equipmods.lst",
+    "sha256": "4bc80f5915697e4fa56072fb866f1975453eb5e70af00c72f11b67e8bbfd9886",
+    "line": 13,
+    "record_key": "FAERIES_IRONWARD_LS"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

@@ -1,0 +1,52 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T06:47:31Z",
+  "data": {
+    "key": "Toxicant Secretion ~ Stunned",
+    "name": "Stunned",
+    "class": "Toxicant Secretion",
+    "description": "Your toxic secretion imposes the stunned condition.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Toxicant Secretion ~ Stunned"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "ToxicantSecritionChoice.SpecialQuality.Extraordinary"
+      },
+      {
+        "key": "PREABILITY",
+        "value": "1,CATEGORY=Special Ability,Toxicant Secretion ~ Exhausted"
+      },
+      {
+        "key": "PRECLASS",
+        "value": "1,Alchemist=18"
+      },
+      {
+        "key": "DESC",
+        "value": "Your toxic secretion imposes the stunned condition."
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/dirty_tactics_toolbox/dtt_abilities_class.lst",
+    "sha256": "68e6f2621d0c91d7971a2d9c793350776a3fbada32f2054758ae92a35c114b49",
+    "line": 26,
+    "record_key": "Toxicant Secretion ~ Stunned"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

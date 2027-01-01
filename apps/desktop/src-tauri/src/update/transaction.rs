@@ -1142,7 +1142,7 @@ mod tests {
             channel: "alpha".into(),
             version: "0.0.0-alpha.20260703.1".into(),
             release_tag: "alpha/0.0.0-alpha.20260703.1".into(),
-            tranche_id: "STC-CODEX-SD-16".into(),
+            tranche_id: "codex-desktop".into(),
             source_commit: "f2ba1b9".into(),
             artifact_sha256: sha256_hex(artifact_bytes),
             manifest_hash: "manifesthash000".into(),

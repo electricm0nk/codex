@@ -1,0 +1,71 @@
+{
+  "codex_generated_name": false,
+  "completeness": "full",
+  "data": {
+    "category": "General",
+    "cost_gp": 6500.0,
+    "description": "The greater version of this item has the functions of the standard version, plus it allows the bearer to use certain spell-like abilities. As a standard action, the bearer of a greater lantern of the four elements can press one of the lantern's four panels to produce an effect: levitate for the air panel, resist energy (fire only) for the fire panel, air bubble for the water panel, and spider climb for the earth panel. Each panel can grant its effect only once per day.",
+    "key": "Lanter of the Four Elements (Greater)",
+    "name": "Lanter of the Four Elements (Greater)",
+    "raw_bonus_chains": [],
+    "raw_tokens": [
+      {
+        "key": "TYPE",
+        "value": "Magic.Wondrous"
+      },
+      {
+        "key": "COST",
+        "value": "6500"
+      },
+      {
+        "key": "WT",
+        "value": "2"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.29"
+      },
+      {
+        "key": "DESC",
+        "value": "The greater version of this item has the functions of the standard version, plus it allows the bearer to use certain spell-like abilities. As a standard action, the bearer of a greater lantern of the four elements can press one of the lantern's four panels to produce an effect: levitate for the air panel, resist energy (fire only) for the fire panel, air bubble for the water panel, and spider climb for the earth panel. Each panel can grant its effect only once per day."
+      },
+      {
+        "key": "QUALITY",
+        "value": "Aura|faint transmutation"
+      },
+      {
+        "key": "QUALITY",
+        "value": "Caster Level|5th"
+      },
+      {
+        "key": "QUALITY",
+        "value": "Slot|none"
+      },
+      {
+        "key": "QUALITY",
+        "value": "Construction Cost|3,250 gp"
+      },
+      {
+        "key": "QUALITY",
+        "value": "Construction Requirements|Craft Wondrous Item, endure elements, light, air bubble, levitate, resist energy, spider climb"
+      }
+    ],
+    "weight_lbs": 2.0
+  },
+  "ingested_at": "2026-12-23T19:29:26Z",
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "population": "in_scope",
+  "source": {
+    "kind": "lst_token",
+    "line": 23,
+    "path": "pathfinder/paizo/player_companion/disciples_doctrine/dd_equip_general.lst",
+    "record_key": "Lanter of the Four Elements (Greater)",
+    "sha256": "c981284b0cfd4663b5be234f2af5d9e2c3a68bc7f723bad0211192062e311f0f"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:literal_magnitudes_only"
+  ]
+}

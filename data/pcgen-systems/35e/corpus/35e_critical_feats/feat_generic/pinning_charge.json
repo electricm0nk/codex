@@ -1,0 +1,68 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:27:34Z",
+  "data": {
+    "key": "Pinning Charge",
+    "name": "Pinning Charge",
+    "description": "Ref Save DC %1",
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "FEAT"
+      },
+      {
+        "key": "TYPE",
+        "value": "General.Fighter.Critical.CriticalDC"
+      },
+      {
+        "key": "PREABILITY",
+        "value": "4,CATEGORY=FEAT,Combat Expertise,Mounted Combat,Spirited Charge,Weapon Focus (Lance)"
+      },
+      {
+        "key": "PRESKILL",
+        "value": "1,Ride=5"
+      },
+      {
+        "key": "PRESTAT",
+        "value": "1,INT=13"
+      },
+      {
+        "key": "DEFINE",
+        "value": "BaseCriticalDC|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "PinningChargeDC|0"
+      },
+      {
+        "key": "DESC",
+        "value": "Ref Save DC %1|PinningChargeDC"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|PinningChargeDC|BaseCriticalDC+10+TL/2+STR"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.9"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/reality_deviant/critical_feats/critical_feats_feats.lst",
+    "sha256": "89241329dd1508f6ea3f76373805bae3b0b7a2cb8ecee4245d96eafabdbbb5c2",
+    "line": 38,
+    "record_key": "Pinning Charge"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

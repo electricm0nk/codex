@@ -1,0 +1,48 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-15T01:31:58Z",
+  "data": {
+    "key": "Defender of the True World ~ Enemy of the First World",
+    "name": "Enemy of the First World",
+    "class": "Druid",
+    "description": "A defender of the true world cannot use summon nature's ally to summon fey creatures. This modifies spontaneous casting.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Defender of the True World ~ Enemy of the First World"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Druid Class Feature.DefenderOfTheTrueWorldClassFeatures.SpecialQuality"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.10"
+      },
+      {
+        "key": "DESC",
+        "value": "A defender of the true world cannot use summon nature's ally to summon fey creatures. This modifies spontaneous casting."
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/monster_hunters_handbook/mhh_abilities_class.lst",
+    "sha256": "0f8e541b370c0b4256fc77239bf1ab3d771c48dd5777316bb5df10b9de1f1354",
+    "line": 74,
+    "record_key": "Defender of the True World ~ Enemy of the First World"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

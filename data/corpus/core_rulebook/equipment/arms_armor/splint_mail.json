@@ -5,10 +5,16 @@
   "data": {
     "key": "Splint Mail",
     "category": "arms_armor",
-    "name": "Splint Mail (Base)",
+    "name": "Splint Mail",
     "cost_gp": 200.0,
     "weight_lbs": null,
-    "description": "Splint mail is made up of metal strips, like banded mail. The suit includes gauntlets."
+    "description": "Splint mail is made up of metal strips, like banded mail. The suit includes gauntlets.",
+    "raw_tokens": [
+      {
+        "key": "BASEITEM",
+        "value": "Splint Mail (Base)"
+      }
+    ]
   },
   "source": {
     "kind": "lst_inherited_copy",

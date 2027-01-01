@@ -1,0 +1,31 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-23T19:29:33Z",
+  "data": {
+    "member_types": [
+      "WizardBonus"
+    ],
+    "key": "Discovery (Defensive Feedback)",
+    "category": "Discovery",
+    "name": "Discovery (Defensive Feedback)",
+    "description": "Rather than dissipate damaging energy, you can redirect some of it back to its source. When an abjuration spell you cast prevents damage (with damage reduction or energy resistance), if the attacking creature is within 30 feet of the protected creature, the foe takes 1d6 points of damage for every 10 points of damage prevented.",
+    "prerequisites": [
+      "PREVARGTEQ:FeatQualifier_WizardLVL,5"
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/champions_of_balance/cob_feats.lst",
+    "sha256": "0ba88e206d721185b8d99a304e1b57a25741a1009a694d2d2692c9c914ddb8ed",
+    "line": 32,
+    "record_key": "Discovery (Defensive Feedback)"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

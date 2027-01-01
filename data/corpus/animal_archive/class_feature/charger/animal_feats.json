@@ -1,0 +1,84 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-15T03:27:11Z",
+  "data": {
+    "key": "Charger ~ Animal Feats",
+    "name": "Animal Feats",
+    "class": "Charger",
+    "description": "In addition to the standard animal companion feats, a charger may select Charge ThroughAPG, Greater Overrun, Improved Great Fortitude, and Improved Iron Will.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Charger ~ Animal Feats"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "CompanionClassFeatures.ArchetypeAbility.SpecialQuality"
+      },
+      {
+        "key": "DEFINE",
+        "value": "AllowCompanionFeatChargeThrough|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "AllowCompanionFeatGreaterOverrun|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "AllowCompanionFeatImprovedGreatFortitude|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "AllowCompanionFeatImprovedIronWill|0"
+      },
+      {
+        "key": "DESC",
+        "value": "In addition to the standard animal companion feats, a charger may select Charge ThroughAPG, Greater Overrun, Improved Great Fortitude, and Improved Iron Will."
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|AllowCompanionFeatChargeThrough|1"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|AllowCompanionFeatGreaterOverrun|1"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|AllowCompanionFeatImprovedGreatFortitude|1"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|AllowCompanionFeatImprovedIronWill|1"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.20"
+      },
+      {
+        "key": "ASPECT",
+        "value": "Archetype Base Class|Companion"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/animal_archive/anar_abilities_class.lst",
+    "sha256": "0a46be4412bb93d052e0806f42518228c81800b439f5ac5ae710ac8681438fb7",
+    "line": 129,
+    "record_key": "Charger ~ Animal Feats"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:literal_magnitudes_only"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

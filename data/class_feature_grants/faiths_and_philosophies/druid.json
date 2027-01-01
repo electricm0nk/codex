@@ -1,0 +1,77 @@
+[
+  {
+    "key": "Green Faith Initiate ~ A Thousand Voices",
+    "class": "Druid",
+    "level": 13,
+    "level_explicit": true,
+    "gate": "preclass",
+    "granted_via_archetype": true,
+    "corpus_record_exists": true,
+    "source": {
+      "kind": "class_feature_grant",
+      "path": "pathfinder/paizo/player_companion/faiths_and_philosophies/fap_abilities_class.lst",
+      "sha256": "c494176bd6d8ea13f546d8c04167e27a7f63939d3a94cd899b379573961155ac",
+      "line": 23
+    }
+  },
+  {
+    "key": "Green Faith Initiate ~ Mediator's Ear",
+    "class": "Druid",
+    "level": 3,
+    "level_explicit": true,
+    "gate": "preclass",
+    "granted_via_archetype": true,
+    "corpus_record_exists": true,
+    "source": {
+      "kind": "class_feature_grant",
+      "path": "pathfinder/paizo/player_companion/faiths_and_philosophies/fap_abilities_class.lst",
+      "sha256": "c494176bd6d8ea13f546d8c04167e27a7f63939d3a94cd899b379573961155ac",
+      "line": 23
+    }
+  },
+  {
+    "key": "Green Faith Initiate ~ Path to Refuge",
+    "class": "Druid",
+    "level": 9,
+    "level_explicit": true,
+    "gate": "preclass",
+    "granted_via_archetype": true,
+    "corpus_record_exists": true,
+    "source": {
+      "kind": "class_feature_grant",
+      "path": "pathfinder/paizo/player_companion/faiths_and_philosophies/fap_abilities_class.lst",
+      "sha256": "c494176bd6d8ea13f546d8c04167e27a7f63939d3a94cd899b379573961155ac",
+      "line": 23
+    }
+  },
+  {
+    "key": "Green Faith Initiate ~ Secrets across Lifetimes",
+    "class": "Druid",
+    "level": 10,
+    "level_explicit": true,
+    "gate": "preclass",
+    "granted_via_archetype": true,
+    "corpus_record_exists": true,
+    "source": {
+      "kind": "class_feature_grant",
+      "path": "pathfinder/paizo/player_companion/faiths_and_philosophies/fap_abilities_class.lst",
+      "sha256": "c494176bd6d8ea13f546d8c04167e27a7f63939d3a94cd899b379573961155ac",
+      "line": 23
+    }
+  },
+  {
+    "key": "Green Faith Initiate ~ Zephyr Message",
+    "class": "Druid",
+    "level": 6,
+    "level_explicit": true,
+    "gate": "preclass",
+    "granted_via_archetype": true,
+    "corpus_record_exists": true,
+    "source": {
+      "kind": "class_feature_grant",
+      "path": "pathfinder/paizo/player_companion/faiths_and_philosophies/fap_abilities_class.lst",
+      "sha256": "c494176bd6d8ea13f546d8c04167e27a7f63939d3a94cd899b379573961155ac",
+      "line": 23
+    }
+  }
+]

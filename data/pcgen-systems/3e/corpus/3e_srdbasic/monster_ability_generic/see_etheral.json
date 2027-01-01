@@ -1,0 +1,56 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:57:13Z",
+  "data": {
+    "key": "See Etheral",
+    "name": "See Etheral",
+    "description": "Range %1",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "See Etheral"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "SpecialQuality.Vision"
+      },
+      {
+        "key": "DEFINE",
+        "value": "SeeEtheralRange|0"
+      },
+      {
+        "key": "DESC",
+        "value": "Range %1|SeeEtheralRange"
+      },
+      {
+        "key": "VISION",
+        "value": "See Etheral (SeeEtheralRange)"
+      },
+      {
+        "key": "ASPECT",
+        "value": "Vision|See Etheral %1 ft.|SeeEtheralRange"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/wizards_of_the_coast/srd/basics/srd_abilities_racial.lst",
+    "sha256": "fa5fcdf1a0b86012798192eca7bdfef22f2218ae0ec97dadf792ba86ea840aa5",
+    "line": 20,
+    "record_key": "See Etheral"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

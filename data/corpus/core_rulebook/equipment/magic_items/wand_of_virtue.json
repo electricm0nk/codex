@@ -5,7 +5,7 @@
     "cost_gp": 375.0,
     "description": "With a touch, you infuse a creature with a tiny surge of life, granting the subject 1 temporary hit point.",
     "key": "Wand of Virtue",
-    "name": "Wand",
+    "name": "Wand of Virtue",
     "raw_bonus_chains": [],
     "raw_tokens": [
       {

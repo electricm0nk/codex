@@ -8341,6 +8341,30 @@
       ]
     },
     {
+      "token_type": "PREPROFWITHARMOR",
+      "family": "prereq",
+      "maps_to": "Applies",
+      "rule": "PREPROFWITHARMOR:1,TYPE.Medium -> AtLeast{1, [Holds{Proficiency(ArmorGroup(tag))}]}, the PREPROFWITHSHIELD shape with ArmorGroup. Its first record-level instance (not inside a PREMULT) came with melee_tactics_toolbox.",
+      "expr_shape": "n/a",
+      "applies_shape": "Holds{Proficiency}",
+      "prose_effect": "none",
+      "units": {
+        "non_done": 1,
+        "of": 1,
+        "basis": "the record-level heads in melee_tactics_toolbox's feats (docs/work-inventory.pathfinder-1e-added.json)",
+        "lane_units": 1,
+        "note": null
+      },
+      "examples": [
+        {
+          "record": "melee_tactics_toolbox:feat:Shrug On",
+          "source": "pathfinder/paizo/player_companion/melee_tactics_toolbox/mtt_feats.lst:33",
+          "raw": "PREPROFWITHARMOR:1,TYPE.Medium",
+          "sheet_line": "held when the character holds medium armor proficiency"
+        }
+      ]
+    },
+    {
       "token_type": "PREARMORTYPE",
       "family": "prereq",
       "maps_to": "Applies",
@@ -13408,6 +13432,171 @@
       "covers_token_heads": [
         "STARTSKILLPTS"
       ]
+    },
+    {
+      "token_type": "PREATT",
+      "family": "prereq",
+      "maps_to": "Applies",
+      "rule": "PREATT:<n> -> Compare{BaseAttack >= Const(n)} (PCGen PreAttackTester).",
+      "expr_shape": "n/a",
+      "applies_shape": "Compare",
+      "prose_effect": "none",
+      "units": {
+        "non_done": null,
+        "of": null,
+        "basis": "added books (docs/work-inventory.pathfinder-1e-added.json); the converter census _tokens.json named the head unmapped",
+        "lane_units": null,
+        "note": null
+      },
+      "examples": [
+        {
+          "raw": "PREATT:<n>"
+        }
+      ],
+      "oracle_check": "sheet-line only",
+      "confidence": "high",
+      "provenance": "lane",
+      "judge": {
+        "refuted": false,
+        "axis": [],
+        "fix": "keep"
+      },
+      "resolved_conflict": [],
+      "covers_token_heads": [
+        "PREATT"
+      ]
+    },
+    {
+      "token_type": "PRELEGSGTEQ",
+      "family": "prereq",
+      "maps_to": "Applies",
+      "rule": "PRELEGSGTEQ:<n> -> Situational('requires <n> or more legs'): the sheet holds no legs total.",
+      "expr_shape": "n/a",
+      "applies_shape": "Words",
+      "prose_effect": "none",
+      "units": {
+        "non_done": null,
+        "of": null,
+        "basis": "added books (docs/work-inventory.pathfinder-1e-added.json); the converter census _tokens.json named the head unmapped",
+        "lane_units": null,
+        "note": null
+      },
+      "examples": [
+        {
+          "raw": "PRELEGSGTEQ:4"
+        }
+      ],
+      "oracle_check": "sheet-line only",
+      "confidence": "high",
+      "provenance": "lane",
+      "judge": {
+        "refuted": false,
+        "axis": [],
+        "fix": "keep"
+      },
+      "resolved_conflict": [],
+      "covers_token_heads": [
+        "PRELEGSGTEQ"
+      ]
+    },
+    {
+      "token_type": "PREREGION",
+      "family": "prereq",
+      "maps_to": "Metadata(ignored-by-sheet)",
+      "rule": "PREREGION:<region> -> Always: a campaign region is not a sheet gate (as PREBIRTHPLACE, PRECITY).",
+      "expr_shape": "n/a",
+      "applies_shape": "Always (metadata)",
+      "prose_effect": "none",
+      "units": {
+        "non_done": null,
+        "of": null,
+        "basis": "added books (docs/work-inventory.pathfinder-1e-added.json); the converter census _tokens.json named the head unmapped",
+        "lane_units": null,
+        "note": null
+      },
+      "examples": [
+        {
+          "raw": "PREREGION:<region>"
+        }
+      ],
+      "oracle_check": "sheet-line only",
+      "confidence": "high",
+      "provenance": "lane",
+      "judge": {
+        "refuted": false,
+        "axis": [],
+        "fix": "keep"
+      },
+      "resolved_conflict": [],
+      "covers_token_heads": [
+        "PREREGION"
+      ]
+    },
+    {
+      "token_type": "PRESIZEGT",
+      "family": "prereq",
+      "maps_to": "Applies",
+      "rule": "PRESIZEGT:<code> -> Compare{Size > Const(rank)}.",
+      "expr_shape": "n/a",
+      "applies_shape": "Compare",
+      "prose_effect": "none",
+      "units": {
+        "non_done": null,
+        "of": null,
+        "basis": "added books (docs/work-inventory.pathfinder-1e-added.json); the converter census _tokens.json named the head unmapped",
+        "lane_units": null,
+        "note": null
+      },
+      "examples": [
+        {
+          "raw": "PRESIZEGT:M"
+        }
+      ],
+      "oracle_check": "sheet-line only",
+      "confidence": "high",
+      "provenance": "lane",
+      "judge": {
+        "refuted": false,
+        "axis": [],
+        "fix": "keep"
+      },
+      "resolved_conflict": [],
+      "covers_token_heads": [
+        "PRESIZEGT"
+      ]
+    },
+    {
+      "token_type": "FAVCLASS",
+      "family": "prereq",
+      "maps_to": "Metadata(ignored-by-sheet)",
+      "rule": "FAVCLASS:<class> on a race or monster line names its favored class: the character's own pick, no sheet term.",
+      "expr_shape": "n/a",
+      "applies_shape": "n/a",
+      "prose_effect": "none",
+      "units": {
+        "non_done": null,
+        "of": null,
+        "basis": "the big join's books: the converter census _tokens.json named the head unmapped (four second_darkness monster lines)",
+        "lane_units": null,
+        "note": null
+      },
+      "examples": [
+        {
+          "raw": "FAVCLASS:<class>"
+        }
+      ],
+      "oracle_check": "sheet-line only",
+      "confidence": "high",
+      "provenance": "lane",
+      "judge": {
+        "refuted": false,
+        "axis": [],
+        "fix": "keep"
+      },
+      "resolved_conflict": [],
+      "covers_token_heads": [
+        "FAVCLASS"
+      ]
     }
   ],
   "rows_added": [
@@ -13416,6 +13605,18 @@
       "at": "07e29075b4453605f1dcdd06f21ae4b1fd7deef1",
       "count": 24,
       "why": "token-coverage.json listed 25 token types with no mapping row and no named refusal; 24 get a row here and GLOBALVAR:ABILITY is a head alias onto the ABILITY row (table.rs::row_for_head, the PRERACETYPE precedent). None is a Number mapping."
+    },
+    {
+      "by": "E7.2 (CODEX-160)",
+      "at": "704035f9a6a79010ad695fa30dfd2bb2ec41868d",
+      "count": 4,
+      "why": "the added books carry four PRE heads with no row (PREATT, PRELEGSGTEQ, PREREGION, PRESIZEGT); the converter census named each unmapped."
+    },
+    {
+      "by": "big join (CODEX-213)",
+      "at": "b587c43fb1ad4b855e5098502285cf41c9fd276f",
+      "count": 1,
+      "why": "FAVCLASS (four second_darkness monster lines) had no row; table.rs got its Metadata row in b587c43fb1 and this transcription follows it."
     }
   ]
 }

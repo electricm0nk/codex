@@ -1,0 +1,76 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-24T06:53:04Z",
+  "data": {
+    "ability_keys": [
+      "distant_worlds:monster_ability:brethedan_adaptation",
+      "distant_worlds:monster_ability:brethedan_combine",
+      "distant_worlds:monster_ability:brethedan_constrict",
+      "distant_worlds:monster_ability:brethedan_engulf"
+    ],
+    "challenge_rating": "5",
+    "corpus_key": "Brethedan",
+    "external_ability_refs": [],
+    "has_spell_like_abilities": false,
+    "key": "distant_worlds:monster:brethedan",
+    "monster_class": "Aberration:7",
+    "name": "Brethedan",
+    "natural_attacks": [
+      {
+        "damage_dice": null,
+        "name": "Slam"
+      }
+    ],
+    "race_subtype": null,
+    "race_type": "Aberration",
+    "size": "L",
+    "source_page": "p.59",
+    "speeds": [
+      {
+        "feet": 30,
+        "mode": "Fly"
+      }
+    ],
+    "stat_adjustments": [
+      {
+        "ability": "STR",
+        "amount": 8
+      },
+      {
+        "ability": "DEX",
+        "amount": 0
+      },
+      {
+        "ability": "CON",
+        "amount": 10
+      },
+      {
+        "ability": "INT",
+        "amount": 2
+      },
+      {
+        "ability": "WIS",
+        "amount": 4
+      },
+      {
+        "ability": "CHA",
+        "amount": 0
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/campaign_setting/distant_worlds/dw_races.lst",
+    "sha256": "1c585b4a906c9462917b1deb1ff902bda52e0244cf864daf2930c3f4c1fe140e",
+    "line": 7,
+    "record_key": "Brethedan"
+  },
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:literal_magnitudes_only"
+  ]
+}

@@ -1,0 +1,86 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T18:05:33Z",
+  "data": {
+    "key": "Radiation Immunity",
+    "name": "Radiation Immunity",
+    "description": "You are immune to Moderate Level radiation exposure.",
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "Mutation"
+      },
+      {
+        "key": "TYPE",
+        "value": "MutantAbility.Mutation"
+      },
+      {
+        "key": "VISIBLE",
+        "value": "YES"
+      },
+      {
+        "key": "SAB",
+        "value": "Immunity (Moderate radiation)|PREVAREQ:immLvl,1"
+      },
+      {
+        "key": "SAB",
+        "value": "Immunity (High radiation)|PREVAREQ:immLvl,2"
+      },
+      {
+        "key": "SAB",
+        "value": "Immunity (Severe radiation)|PREVARGTEQ:immLvl,3"
+      },
+      {
+        "key": "DEFINE",
+        "value": "immLvl|0"
+      },
+      {
+        "key": "DESC",
+        "value": "You are immune to Moderate Level radiation exposure.|PREVAREQ:immLvl,1"
+      },
+      {
+        "key": "DESC",
+        "value": "You are immune to High Level radiation exposure.|PREVAREQ:immLvl,2"
+      },
+      {
+        "key": "DESC",
+        "value": "You are immune to Severe Level radiation exposure.|PREVARGTEQ:immLvl,3"
+      },
+      {
+        "key": "STACK",
+        "value": "YES"
+      },
+      {
+        "key": "MULT",
+        "value": "YES"
+      },
+      {
+        "key": "CHOOSE",
+        "value": "NOCHOICE"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|immLvl|count(\"ABILITIES\",\"CATEGORY=Mutation\",\"NAME=Radiation Immunity\")"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.84"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "darwins_world_2/rpg_objects/darwins_world_2/survivors_guide/dw2sg_abilities_race.lst",
+    "sha256": "77bfc16bf65e67f33b50c7fed8d7613866864d32c4f5049e14313739984b328b",
+    "line": 420,
+    "record_key": "Radiation Immunity"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

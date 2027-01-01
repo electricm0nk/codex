@@ -1,0 +1,88 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:20:49Z",
+  "data": {
+    "key": "Earth Armor",
+    "name": "Earth Armor",
+    "description": "Your ancestral tie with the earth grants you amazing ability to resist weapon attacks.",
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "FEAT"
+      },
+      {
+        "key": "TYPE",
+        "value": "General"
+      },
+      {
+        "key": "PREABILITY",
+        "value": "2,CATEGORY=FEAT,Rocklike,Stoneblood"
+      },
+      {
+        "key": "PRECHECK",
+        "value": "1,Fortitude=6"
+      },
+      {
+        "key": "PRESTAT",
+        "value": "1,CON=13"
+      },
+      {
+        "key": "PRETEXT",
+        "value": "Fortitude save+6"
+      },
+      {
+        "key": "DEFINE",
+        "value": "EarthArmor|0"
+      },
+      {
+        "key": "DESC",
+        "value": "Your ancestral tie with the earth grants you amazing ability to resist weapon attacks."
+      },
+      {
+        "key": "STACK",
+        "value": "YES"
+      },
+      {
+        "key": "MULT",
+        "value": "YES"
+      },
+      {
+        "key": "CHOOSE",
+        "value": "NOCHOICE"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|EarthArmor|CON|!PREABILITY:2,CHECKMULT,CATEGORY=FEAT,Earth Armor"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|EarthArmor|2|PREABILITY:2,CHECKMULT,CATEGORY=FEAT,Earth Armor"
+      },
+      {
+        "key": "DR",
+        "value": "EarthArmor/+5"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.33"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/alderac_entertainment_group/feats/35e/aeg_feats_35e_feats_general.lst",
+    "sha256": "d804502252904f947ccbf310fcf44545576765e4dc3144da1d9149f6f972ac19",
+    "line": 165,
+    "record_key": "Earth Armor"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

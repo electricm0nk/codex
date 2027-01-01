@@ -1,0 +1,60 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T18:00:37Z",
+  "data": {
+    "key": "Watcher Electricity Resistance",
+    "name": "Watcher Electricity Resistance",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "FEAT"
+      },
+      {
+        "key": "TYPE",
+        "value": "WatcherResistance"
+      },
+      {
+        "key": "VISIBLE",
+        "value": "NO"
+      },
+      {
+        "key": "SAB",
+        "value": "Electricity Resistance %|WatcherResistance"
+      },
+      {
+        "key": "SAB",
+        "value": "+6 bonus to saves vs. Electricity|PRECLASS:1,The Watcher=3"
+      },
+      {
+        "key": "DEFINE",
+        "value": "WatcherResistance|0"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|WatcherResistance|5"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|WatcherResistance|5|PRECLASS:1,The Watcher=3"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "modern/rpg_objects/modern_dispatch/090_the_watchers/moderndispatch090_feats_hidden.lst",
+    "sha256": "af25b2ded45598b561c2af2e6ef62e62e98886d689acbab63de64562e99f556d",
+    "line": 11,
+    "record_key": "Watcher Electricity Resistance"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

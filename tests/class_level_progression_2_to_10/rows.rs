@@ -148,7 +148,10 @@ macro_rules! multiclass_negative_controls {
                     !computation
                         .explanations
                         .iter()
-                        .any(|e| { false $(|| e.id.starts_with($p))* $(|| e.id == $x)* }),
+                        .any(|e| {
+                            !crate::common::is_held_casting_block_id(&e.id)
+                                && (false $(|| e.id.starts_with($p))* $(|| e.id == $x)*)
+                        }),
                     $msg,
                     computation.explanations
                 );

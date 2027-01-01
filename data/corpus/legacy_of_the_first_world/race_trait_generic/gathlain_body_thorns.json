@@ -1,0 +1,62 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-23T09:45:40Z",
+  "data": {
+    "key": "Gathlain ~ Body Thorns",
+    "name": "Body Thorns",
+    "description": "Gathlains that mature in particularly hostile environments develop thorns on their vines to protect them from overeager herbivores. A gathlain with this racial trait is considered to be wearing masterwork armor spikes when not wearing armor or bulky clothing, and it is proficient with armor spikes. These thorns can be sundered or destroyed as if they were a worn object (hardness 1, 5 hp), but grow back 1 week later.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Gathlain ~ Body Thorns"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "RacialTraits.Gathlain Racial Trait.SpecialQuality.Special Quality"
+      },
+      {
+        "key": "PREMULT",
+        "value": "1,[PREABILITY:1,CATEGORY=Special Ability,Gathlain ~ Body Thorns],[!PREFACT:1,ABILITIES,Gathlain_ReplaceSpellLikeAbilities=True]"
+      },
+      {
+        "key": "DESC",
+        "value": "Gathlains that mature in particularly hostile environments develop thorns on their vines to protect them from overeager herbivores. A gathlain with this racial trait is considered to be wearing masterwork armor spikes when not wearing armor or bulky clothing, and it is proficient with armor spikes. These thorns can be sundered or destroyed as if they were a worn object (hardness 1, 5 hp), but grow back 1 week later."
+      },
+      {
+        "key": "DESC",
+        "value": "This racial trait replaces the spell-like abilities racial trait.|!PREABILITY:1,CATEGORY=Special Ability,Gathlain ~ Body Thorns"
+      },
+      {
+        "key": "COST",
+        "value": "0"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.8"
+      },
+      {
+        "key": "FACT",
+        "value": "Gathlain_ReplaceSpellLikeAbilities|True"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/legacy_of_the_first_world/support/lotfw_abilities_race_uw.lst",
+    "sha256": "24d6a275e739f011671c84510bbf32814fe9070d7e26fa6911890908a29b9fd5",
+    "line": 13,
+    "record_key": "Gathlain ~ Body Thorns"
+  },
+  "wiring_class": "computed",
+  "wiring_class_signals": [
+    "computed:pre_guard"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

@@ -1,0 +1,60 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:22:14Z",
+  "data": {
+    "key": "Path of Whispers ~ Undertow",
+    "name": "Path of Whispers / Undertow",
+    "description": "(+6 CP, Requires Immersive). Your art shifts reality, altering the nature of the setting within its compass - for example, from Horror to Comedy or from a City setting to a Wild Jungle. The behavior of objects, creatures, and the world itself are all transformed. This does not affect the underlying reality; it does affect what conventions and implicit rules people follow. Fantasy dwellers suddenly within a Western theme would still use magic swords and Fireball spells, but would start settling disputes with duels in front of the saloon at high noon.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Path of Whispers ~ Undertow"
+      },
+      {
+        "key": "SORTKEY",
+        "value": "Mystic Artist_6e"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Paths.MysticArtistOutput.MysticArtistOfWhispers"
+      },
+      {
+        "key": "PREABILITY",
+        "value": "1,CATEGORY=Special Ability,Path of Whispers ~ Immersive"
+      },
+      {
+        "key": "DESC",
+        "value": "(+6 CP, Requires Immersive). Your art shifts reality, altering the nature of the setting within its compass - for example, from Horror to Comedy or from a City setting to a Wild Jungle. The behavior of objects, creatures, and the world itself are all transformed. This does not affect the underlying reality; it does affect what conventions and implicit rules people follow. Fantasy dwellers suddenly within a Western theme would still use magic swords and Fireball spells, but would start settling disputes with duels in front of the saloon at high noon."
+      },
+      {
+        "key": "COST",
+        "value": "6"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.89"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/distant_horizons_games/eclipse_d20_classless/eclipse_abilities_paths.lst",
+    "sha256": "3f67f3883b6c75ba41ab60f4619ac522fd536197d3783e68a97c1a082beb50d5",
+    "line": 396,
+    "record_key": "Path of Whispers ~ Undertow"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

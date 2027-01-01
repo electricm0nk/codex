@@ -1,0 +1,64 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T06:47:31Z",
+  "data": {
+    "key": "Lamplighter ~ Alchemical Illumination",
+    "name": "Alchemical Illumination",
+    "class": "Investigator",
+    "description": "As a standard action, a lamplighter can cast certain light spells by burning a magic extract, infusion, or potion of a spell of the same or greater level than the light spell in a lit lantern or torch. If the spell has a range of touch, the lantern or torch counts as the object touched. The spell's DC, if any, equals 10 + spell level + the lamplighter's Intelligence modifier. The lamplighter can cast light and continual flame (24 hour duration).|!PRECLASS:1,Investigator=5 The lamplighter can cast light,continual flame (24 hour duration), daylight, and discovery torch.|PRECLASS:1,Investigator=5|!PRECLASS:1,Investigator=8 The lamplighter can cast light,continual flame (24 hour duration), daylight, discovery torch, and searing light.|PRECLASS:1,Investigator=8|!PRECLASS:1,Investigator=11 The lamplighter can cast light,continual flame (24 hour duration), daylight, discovery torch, searing light, and judgment light. The lamplighter need not have an active judgment to cast this spell, can choose what color of judgment light is created, can use his alignment for golden light, and can select any element for copper light.|PRECLASS:1,Investigator=11",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Lamplighter ~ Alchemical Illumination"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Investigator Class Features.LamplighterClassFeatures.SpecialQuality.SpellLike"
+      },
+      {
+        "key": "DESC",
+        "value": "As a standard action, a lamplighter can cast certain light spells by burning a magic extract, infusion, or potion of a spell of the same or greater level than the light spell in a lit lantern or torch. If the spell has a range of touch, the lantern or torch counts as the object touched. The spell's DC, if any, equals 10 + spell level + the lamplighter's Intelligence modifier."
+      },
+      {
+        "key": "DESC",
+        "value": " The lamplighter can cast light and continual flame (24 hour duration).|!PRECLASS:1,Investigator=5"
+      },
+      {
+        "key": "DESC",
+        "value": " The lamplighter can cast light,continual flame (24 hour duration), daylight, and discovery torch.|PRECLASS:1,Investigator=5|!PRECLASS:1,Investigator=8"
+      },
+      {
+        "key": "DESC",
+        "value": " The lamplighter can cast light,continual flame (24 hour duration), daylight, discovery torch, and searing light.|PRECLASS:1,Investigator=8|!PRECLASS:1,Investigator=11"
+      },
+      {
+        "key": "DESC",
+        "value": " The lamplighter can cast light,continual flame (24 hour duration), daylight, discovery torch, searing light, and judgment light. The lamplighter need not have an active judgment to cast this spell, can choose what color of judgment light is created, can use his alignment for golden light, and can select any element for copper light.|PRECLASS:1,Investigator=11"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.16"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/heroes_of_the_street/hots_abilities_class.lst",
+    "sha256": "80a96127ce8866c27d5a11e67f0bfb3644ba3ede42ca96853f59339f7a0bae3c",
+    "line": 99,
+    "record_key": "Lamplighter ~ Alchemical Illumination"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

@@ -153,6 +153,12 @@ fn tokenize(s: &str) -> Result<Vec<Tok>, String> {
                     s.push(chars[j]);
                     j += 1;
                 }
+                // A bracketed selector is part of the name (`COUNT[FEATTYPE=Psionic]`).
+                if chars.get(j) == Some(&'[') {
+                    let close = chars[j..].iter().position(|c| *c == ']').ok_or_else(|| "FORMULA:malformed (parser refusals)".to_string())?;
+                    s.extend(&chars[j..=j + close]);
+                    j += close + 1;
+                }
                 out.push(Tok::Ident(s));
                 i = j;
             }
@@ -494,6 +500,14 @@ fn lower_ident(ctx: &mut RecordCtx, name: &str, strict: bool) -> Result<Expr, St
     }
     if upper.starts_with('%') {
         return Err(format!("FORMULA:malformed (parser refusals) (marker {upper})"));
+    }
+    // `COUNT[FEATTYPE=<type>]`: how many feats of that type the character holds (Psionic Body,
+    // `up_feats.lst:249`). Every other bracketed census names state the sheet does not hold.
+    if let Some((head, rest)) = name.split_once('[') {
+        if let Some(tag) = head.eq_ignore_ascii_case("COUNT").then(|| rest.strip_suffix(']')).flatten().and_then(|r| r.split_once('=')).filter(|(k, _)| k.eq_ignore_ascii_case("FEATTYPE")).map(|(_, t)| t.trim()) {
+            return Ok(Expr::HeldCount { pool: "feat".into(), filter: HeldFilter::Tag(tag.to_string()) });
+        }
+        return Err(format!("FORMULA:{}[{}]", head.to_ascii_uppercase(), rest.split(['=', '.', ']']).next().unwrap_or("").to_ascii_uppercase()));
     }
     ctx.resolve_variable(name, strict)
 }

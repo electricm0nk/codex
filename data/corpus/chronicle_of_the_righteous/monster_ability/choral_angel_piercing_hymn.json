@@ -1,0 +1,38 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T06:52:56Z",
+  "data": {
+    "codex_generated_name": false,
+    "corpus_key": "Choral Angel ~ Piercing Hymn",
+    "delivery": "Supernatural",
+    "description": "As a standard action, a choral angel can launch a concentrated blast of sonic energy from its mouth. This attack has a range of 90 feet with no range increment. Any creature struck by a choral angel's piercing hymn must succeed at a DC %1 Fortitude save or be deafened for 1d4 minutes.",
+    "description_variables": [
+      "14+CHA"
+    ],
+    "facet": "SpecialAttack",
+    "key": "chronicle_of_the_righteous:monster_ability:choral_angel_piercing_hymn",
+    "name": "Piercing Hymn",
+    "owners": [
+      "chronicle_of_the_righteous:monster:angel_choral"
+    ],
+    "rename": null,
+    "source_page": null,
+    "traits": []
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/campaign_setting/chronicle_of_the_righteous/cotr_abilities_race.lst",
+    "sha256": "4aa9bbf96e0e950ff47de0c48f8ceef706f80296bde3a6baa3d96da381e717b7",
+    "line": 26,
+    "record_key": "Choral Angel ~ Piercing Hymn"
+  },
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "wiring_class": "derived",
+  "wiring_class_signals": [
+    "derived:prose_formula_segment",
+    "display:no_magnitude_token"
+  ]
+}

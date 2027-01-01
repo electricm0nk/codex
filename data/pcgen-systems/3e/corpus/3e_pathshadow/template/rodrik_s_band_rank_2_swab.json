@@ -1,0 +1,52 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:53:16Z",
+  "data": {
+    "key": "Rodrik's Band - Rank 2 - Swab",
+    "name": "Rodrik's Band - Rank 2 - Swab",
+    "raw_tokens": [
+      {
+        "key": "VISIBLE",
+        "value": "YES"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.165"
+      },
+      {
+        "key": "PRESKILL",
+        "value": "2,Climb=1,Use Rope=3"
+      },
+      {
+        "key": "PRETEMPLATE",
+        "value": "1,Rodrik's Band - Rank 1 - Recruit"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|All Martial Weapon Proficiencies"
+      },
+      {
+        "key": "REMOVABLE",
+        "value": "YES"
+      }
+    ],
+    "description": null
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/fantasy_flight_games/legends_and_lairs/path_of_shadow/pathshadow_templates.lst",
+    "sha256": "be93a0083ae6040b61390afced1f1cdd8543252c60cf4f2fd974a08d51734350",
+    "line": 138,
+    "record_key": "Rodrik's Band - Rank 2 - Swab"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:simple_filename_kind_ingest"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

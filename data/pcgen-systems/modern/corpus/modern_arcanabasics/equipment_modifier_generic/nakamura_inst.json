@@ -1,0 +1,68 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T18:02:03Z",
+  "data": {
+    "key": "NAKAMURA_INST",
+    "name": "Nakamura Blade / Personality (Insightful) /",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "NAKAMURA_INST"
+      },
+      {
+        "key": "TYPE",
+        "value": "Weapon"
+      },
+      {
+        "key": "COST",
+        "value": "-(BASECOST)+35"
+      },
+      {
+        "key": "VISIBLE",
+        "value": "QUALIFY"
+      },
+      {
+        "key": "REPLACES",
+        "value": "NAKAMURA_VLNT,NAKAMURA_ANGR,NAKAMURA_IMPT,NAKAMURA_PTNT,NAKAMURA_STHG,NAKAMURA_BLDT,NAKAMURA_PCLV"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "ArcanaOrganizations"
+      },
+      {
+        "key": "PRETYPE",
+        "value": "2,Katana,Enhancement"
+      },
+      {
+        "key": "BONUS",
+        "value": "ITEMCOST|TYPE.Weapon|-5|PRETYPE:1,PLUS2"
+      },
+      {
+        "key": "BONUS",
+        "value": "ITEMCOST|TYPE.Weapon|-10|PRETYPE:1,PLUS3"
+      },
+      {
+        "key": "CHOOSE",
+        "value": "STRING|Item can Sense Motive (10 ranks)|Free use of Combat Reflexes|Free use of Blind Fight|Free use of Improved Initiative|Free use of Dodge|Free use of Mobility|Detect Magical Aura at will|Detect Psionics at will|Evasion ability|See Invisible at will|Cure light wounds (1d8+5) on wielder 1/day|Feather fall on wielder 1/day|Wielder does not need to sleep|Wielder does not need to breathe|Spider climb for 20 minutes on wielder 1/day|Charm person (DC 11) on contact 3/day|Shield on wielder 3/day|Invisibility (wielder only/up to 30 minutes per use) 3/day|Fly (30 minutes per use) 2/day|Heal|True seeing at will|Passwall 3/day|TITLE=Special Ability"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "modern/wizards_of_the_coast/msrd/arcana/basics/arcanabasics_equipmods_organizations.lst",
+    "sha256": "f7c6d4c248600979b22ce011cb1852b53933ce219c95be8148316c323118ce7a",
+    "line": 12,
+    "record_key": "NAKAMURA_INST"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

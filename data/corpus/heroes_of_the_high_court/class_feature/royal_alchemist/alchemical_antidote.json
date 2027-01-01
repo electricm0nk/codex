@@ -1,0 +1,75 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T06:47:31Z",
+  "data": {
+    "key": "Royal Alchemist ~ Alchemical Antidote",
+    "name": "Alchemical Antidote",
+    "class": "Alchemist",
+    "description": "A royal alchemist can blend special mixes of antitoxin, medicine, and other remedies into alchemical antidotes that can be imbibed by anyone. The royal alchemist creates his alchemical antidotes when he prepares his extracts for the day; they remain potent for 1 day before losing their properties, and the cost of the materials used to make them is insignificant. An alchemical antidote does not qualify as an extract or an infusion for the purpose of feats or discoveries. The royal alchemist has a pool of %1 points that he can divide among any number of alchemical antidotes, though the maximum number of points he can spend on a single antidote is %2. Each point grants the imbiber of the alchemical antidote a +1 alchemical bonus on saving throws against poison for %3 hours. The royal alchemist can also create an antidote that protects against diseases. For every 2 points the royal alchemist spends from his pool, the imbiber of the alchemical antidote gains a +1 alchemical bonus on saving throws against disease for 24 hours. The royal alchemist can expend 10 points from his pool to provide immunity to diseases or poisons (decided by him at the time of the antidote’s creation); this immunity lasts for %3 minutes after the antidote is imbibed. An alchemical remedy can protect against either diseases or poisons, but not both.|RoyalAlchemistAntidote|AlchemistLVL/2|max(1,INT) The royal alchemist can alter the distribution of the bonuses of any unused alchemical antidotes as a full-round action, either combining them or splitting the bonuses further. The royal alchemist must be holding all unused alchemical antidotes he wishes to alter in this way.|PRECLASS:1,Alchemist=6",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Royal Alchemist ~ Alchemical Antidote"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Alchemist Class Feature.RoyalAlchemistClassFeatures.SpecialQuality"
+      },
+      {
+        "key": "DEFINE",
+        "value": "RoyalAlchemistAntidote|0"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.11"
+      },
+      {
+        "key": "DESC",
+        "value": "A royal alchemist can blend special mixes of antitoxin, medicine, and other remedies into alchemical antidotes that can be imbibed by anyone. The royal alchemist creates his alchemical antidotes when he prepares his extracts for the day; they remain potent for 1 day before losing their properties, and the cost of the materials used to make them is insignificant. An alchemical antidote does not qualify as an extract or an infusion for the purpose of feats or discoveries. The royal alchemist has a pool of %1 points that he can divide among any number of alchemical antidotes, though the maximum number of points he can spend on a single antidote is %2. Each point grants the imbiber of the alchemical antidote a +1 alchemical bonus on saving throws against poison for %3 hours. The royal alchemist can also create an antidote that protects against diseases. For every 2 points the royal alchemist spends from his pool, the imbiber of the alchemical antidote gains a +1 alchemical bonus on saving throws against disease for 24 hours. The royal alchemist can expend 10 points from his pool to provide immunity to diseases or poisons (decided by him at the time of the antidote’s creation); this immunity lasts for %3 minutes after the antidote is imbibed. An alchemical remedy can protect against either diseases or poisons, but not both.|RoyalAlchemistAntidote|AlchemistLVL/2|max(1,INT)"
+      },
+      {
+        "key": "DESC",
+        "value": "The royal alchemist can alter the distribution of the bonuses of any unused alchemical antidotes as a full-round action, either combining them or splitting the bonuses further. The royal alchemist must be holding all unused alchemical antidotes he wishes to alter in this way.|PRECLASS:1,Alchemist=6"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|RoyalAlchemistAntidote|AlchemistLVL/2+INT"
+      },
+      {
+        "key": "ASPECT",
+        "value": "CheckCount|%1|RoyalAlchemistAntidote"
+      },
+      {
+        "key": "ASPECT",
+        "value": "CheckType|Points per day"
+      },
+      {
+        "key": "ASPECT",
+        "value": "MasterAbility|Alchemical Antidote"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/heroes_of_the_high_court/hothc_abilities_class.lst",
+    "sha256": "1fee1fd3dc165fdd06fa0e69d721d93eacffa0a6e0a06682ddc8285252b5034b",
+    "line": 10,
+    "record_key": "Royal Alchemist ~ Alchemical Antidote"
+  },
+  "wiring_class": "computed",
+  "wiring_class_signals": [
+    "computed:pre_guard",
+    "derived:bonus",
+    "derived:prose_expr",
+    "derived:prose_formula_segment"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

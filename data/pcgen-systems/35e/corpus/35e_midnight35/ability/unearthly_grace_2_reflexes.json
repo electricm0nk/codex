@@ -1,0 +1,76 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-26T22:38:44Z",
+  "data": {
+    "key": "Feyblooded ~ Unearthly Grace +2 Reflexes",
+    "name": "Unearthly Grace +2 Reflexes",
+    "description": "For the feyblooded, the concepts of self and spirit are intrinsically tied to their power.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Feyblooded ~ Unearthly Grace +2 Reflexes"
+      },
+      {
+        "key": "SORTKEY",
+        "value": "HeroicPath_Feyblooded"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Supernatural.SpecialQuality.HeroicPathAbilities.FeybloodedPathAbilities.FeybloodedUnearthlyGrace.UnearthlyGraceRflx"
+      },
+      {
+        "key": "VISIBLE",
+        "value": "YES"
+      },
+      {
+        "key": "!PREABILITY",
+        "value": "1,CATEGORY=Special Ability,TYPE.UnearthlyGraceRflx"
+      },
+      {
+        "key": "PREVARGTEQ",
+        "value": "UnearthlyGraceMx,2"
+      },
+      {
+        "key": "PREVARGTEQ",
+        "value": "CHA,2"
+      },
+      {
+        "key": "DESC",
+        "value": "For the feyblooded, the concepts of self and spirit are intrinsically tied to their power."
+      },
+      {
+        "key": "STACK",
+        "value": "YES"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|Reflex|2|TYPE=Divine"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "58"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/fantasy_flight_games/midnight_campaign/campaign_setting/midnight_abilities_heroic_path.lst",
+    "sha256": "328194ada675d2e3487a8e04aa536e4f149b6af0d3a6310e05e63cc064a606bd",
+    "line": 125,
+    "record_key": "Feyblooded ~ Unearthly Grace +2 Reflexes"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

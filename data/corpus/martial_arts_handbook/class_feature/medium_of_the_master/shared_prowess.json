@@ -1,0 +1,52 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-15T10:06:43Z",
+  "data": {
+    "key": "Medium of the Master ~ Shared Prowess",
+    "name": "Shared Prowess",
+    "class": "Medium of the Master",
+    "description": "At 2nd level, a medium of the master's spirit endows her with greater martial expertise. She gains a dodge bonus to AC equal to her spirit bonus as long as she is wearing light or no armor.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Medium of the Master ~ Shared Prowess"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "MediumClassFeatures.MediumoftheMasterClassFeatures.SpecialQuality.Supernatural"
+      },
+      {
+        "key": "DESC",
+        "value": "At 2nd level, a medium of the master's spirit endows her with greater martial expertise. She gains a dodge bonus to AC equal to her spirit bonus as long as she is wearing light or no armor."
+      },
+      {
+        "key": "BONUS",
+        "value": "COMBAT|AC|SpiritBonus|TYPE=Dodge"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.6"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/martial_arts_handbook/support/mah_abilities_class_oa.lst",
+    "sha256": "acdd548e33e67b68c66a0d9551eb4bcaaa6f231b51eb49a50e1ead226e314e6d",
+    "line": 18,
+    "record_key": "Medium of the Master ~ Shared Prowess"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:literal_magnitudes_only"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

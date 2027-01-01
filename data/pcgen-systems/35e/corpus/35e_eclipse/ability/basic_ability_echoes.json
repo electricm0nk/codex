@@ -1,0 +1,56 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:22:14Z",
+  "data": {
+    "key": "Mystic Artist Basic ~ Echoes",
+    "name": "Basic Ability / Echoes",
+    "description": "(+6 CP). Your art takes effect again and again, either lingering after the performance or if the target(s) are reminded of it. You may add three minutes to the normal duration of your art's effects, either using that extra time after the effect would normally expire to extend it or it to take effect up to three times when the target(s) are reminded of your art* during the next two weeks, expending one minute of the duration each time. For example, a mighty orator might give his or her men an inspiring speech the day before a battle, using Mass Greatness. He or she will be able to remind them of that speech (perhaps by shouting a phrase from it as a battle-cry) and inspire them for a minute up to three times during the ensuing two weeks. *Echoes only works on creatures with memories that can be reminded of your art. It generally doesn't work on inanimate objects, although there have been reports that it does work with Dance of the Trees.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Mystic Artist Basic ~ Echoes"
+      },
+      {
+        "key": "SORTKEY",
+        "value": "Mystic Artist_4b"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Paths.MysticArtistOutput.MysticArtistSkillTotal"
+      },
+      {
+        "key": "DESC",
+        "value": "(+6 CP). Your art takes effect again and again, either lingering after the performance or if the target(s) are reminded of it. You may add three minutes to the normal duration of your art's effects, either using that extra time after the effect would normally expire to extend it or it to take effect up to three times when the target(s) are reminded of your art* during the next two weeks, expending one minute of the duration each time. For example, a mighty orator might give his or her men an inspiring speech the day before a battle, using Mass Greatness. He or she will be able to remind them of that speech (perhaps by shouting a phrase from it as a battle-cry) and inspire them for a minute up to three times during the ensuing two weeks. *Echoes only works on creatures with memories that can be reminded of your art. It generally doesn't work on inanimate objects, although there have been reports that it does work with Dance of the Trees."
+      },
+      {
+        "key": "COST",
+        "value": "6"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.87"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/distant_horizons_games/eclipse_d20_classless/eclipse_abilities_paths.lst",
+    "sha256": "3f67f3883b6c75ba41ab60f4619ac522fd536197d3783e68a97c1a082beb50d5",
+    "line": 372,
+    "record_key": "Mystic Artist Basic ~ Echoes"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

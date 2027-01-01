@@ -1,0 +1,271 @@
+{
+  "campaign": "PE - Deadlands Core Rulebook - Horrors o' the Weird West",
+  "files": {
+    "listed_but_absent": [],
+    "listed_from_other_books": [],
+    "not_enumerated": [
+      "hotwprofsarmor.lst",
+      "hotwwbiosettings.lst",
+      "hotwwkits_races_a.lst",
+      "hotwwkits_races_b.lst",
+      "hotwwkits_races_c.lst",
+      "hotwwkits_races_d.lst",
+      "hotwwkits_races_e.lst",
+      "hotwwkits_races_f.lst",
+      "hotwwkits_races_g.lst",
+      "hotwwkits_races_h.lst",
+      "hotwwkits_races_j.lst",
+      "hotwwkits_races_k.lst",
+      "hotwwkits_races_l.lst",
+      "hotwwkits_races_m.lst",
+      "hotwwkits_races_n.lst",
+      "hotwwkits_races_o.lst",
+      "hotwwkits_races_p.lst",
+      "hotwwkits_races_r.lst",
+      "hotwwkits_races_s.lst",
+      "hotwwkits_races_t.lst",
+      "hotwwkits_races_u.lst",
+      "hotwwkits_races_v.lst",
+      "hotwwkits_races_w.lst",
+      "hotwwkits_races_z.lst",
+      "hotwwweaponprofs.lst"
+    ],
+    "not_ingested": {
+      "deadlands/pinnacle_entertainment/deadlands/horrors_o_the_weird_west/hotwprofsarmor.lst": {
+        "rows": 1,
+        "tag": "ARMORPROF"
+      },
+      "deadlands/pinnacle_entertainment/deadlands/horrors_o_the_weird_west/hotwwbiosettings.lst": {
+        "rows": 10,
+        "tag": "BIOSET"
+      },
+      "deadlands/pinnacle_entertainment/deadlands/horrors_o_the_weird_west/hotwwkits_races_a.lst": {
+        "rows": 62,
+        "tag": "KIT"
+      },
+      "deadlands/pinnacle_entertainment/deadlands/horrors_o_the_weird_west/hotwwkits_races_b.lst": {
+        "rows": 76,
+        "tag": "KIT"
+      },
+      "deadlands/pinnacle_entertainment/deadlands/horrors_o_the_weird_west/hotwwkits_races_c.lst": {
+        "rows": 78,
+        "tag": "KIT"
+      },
+      "deadlands/pinnacle_entertainment/deadlands/horrors_o_the_weird_west/hotwwkits_races_d.lst": {
+        "rows": 74,
+        "tag": "KIT"
+      },
+      "deadlands/pinnacle_entertainment/deadlands/horrors_o_the_weird_west/hotwwkits_races_e.lst": {
+        "rows": 22,
+        "tag": "KIT"
+      },
+      "deadlands/pinnacle_entertainment/deadlands/horrors_o_the_weird_west/hotwwkits_races_f.lst": {
+        "rows": 17,
+        "tag": "KIT"
+      },
+      "deadlands/pinnacle_entertainment/deadlands/horrors_o_the_weird_west/hotwwkits_races_g.lst": {
+        "rows": 145,
+        "tag": "KIT"
+      },
+      "deadlands/pinnacle_entertainment/deadlands/horrors_o_the_weird_west/hotwwkits_races_h.lst": {
+        "rows": 86,
+        "tag": "KIT"
+      },
+      "deadlands/pinnacle_entertainment/deadlands/horrors_o_the_weird_west/hotwwkits_races_j.lst": {
+        "rows": 10,
+        "tag": "KIT"
+      },
+      "deadlands/pinnacle_entertainment/deadlands/horrors_o_the_weird_west/hotwwkits_races_k.lst": {
+        "rows": 12,
+        "tag": "KIT"
+      },
+      "deadlands/pinnacle_entertainment/deadlands/horrors_o_the_weird_west/hotwwkits_races_l.lst": {
+        "rows": 0,
+        "tag": "KIT"
+      },
+      "deadlands/pinnacle_entertainment/deadlands/horrors_o_the_weird_west/hotwwkits_races_m.lst": {
+        "rows": 57,
+        "tag": "KIT"
+      },
+      "deadlands/pinnacle_entertainment/deadlands/horrors_o_the_weird_west/hotwwkits_races_n.lst": {
+        "rows": 31,
+        "tag": "KIT"
+      },
+      "deadlands/pinnacle_entertainment/deadlands/horrors_o_the_weird_west/hotwwkits_races_o.lst": {
+        "rows": 4,
+        "tag": "KIT"
+      },
+      "deadlands/pinnacle_entertainment/deadlands/horrors_o_the_weird_west/hotwwkits_races_p.lst": {
+        "rows": 155,
+        "tag": "KIT"
+      },
+      "deadlands/pinnacle_entertainment/deadlands/horrors_o_the_weird_west/hotwwkits_races_r.lst": {
+        "rows": 9,
+        "tag": "KIT"
+      },
+      "deadlands/pinnacle_entertainment/deadlands/horrors_o_the_weird_west/hotwwkits_races_s.lst": {
+        "rows": 107,
+        "tag": "KIT"
+      },
+      "deadlands/pinnacle_entertainment/deadlands/horrors_o_the_weird_west/hotwwkits_races_t.lst": {
+        "rows": 81,
+        "tag": "KIT"
+      },
+      "deadlands/pinnacle_entertainment/deadlands/horrors_o_the_weird_west/hotwwkits_races_u.lst": {
+        "rows": 12,
+        "tag": "KIT"
+      },
+      "deadlands/pinnacle_entertainment/deadlands/horrors_o_the_weird_west/hotwwkits_races_v.lst": {
+        "rows": 95,
+        "tag": "KIT"
+      },
+      "deadlands/pinnacle_entertainment/deadlands/horrors_o_the_weird_west/hotwwkits_races_w.lst": {
+        "rows": 58,
+        "tag": "KIT"
+      },
+      "deadlands/pinnacle_entertainment/deadlands/horrors_o_the_weird_west/hotwwkits_races_z.lst": {
+        "rows": 113,
+        "tag": "KIT"
+      },
+      "deadlands/pinnacle_entertainment/deadlands/horrors_o_the_weird_west/hotwwweaponprofs.lst": {
+        "rows": 3,
+        "tag": "WEAPONPROF"
+      }
+    },
+    "options_on_files_of_other_books": [],
+    "own": [
+      "deadlands/pinnacle_entertainment/deadlands/horrors_o_the_weird_west/hotwwbiosettings.lst",
+      "deadlands/pinnacle_entertainment/deadlands/horrors_o_the_weird_west/hotwwequiparmorshields.lst",
+      "deadlands/pinnacle_entertainment/deadlands/horrors_o_the_weird_west/hotwwequipweapmelee.lst",
+      "deadlands/pinnacle_entertainment/deadlands/horrors_o_the_weird_west/hotwwracesa.lst",
+      "deadlands/pinnacle_entertainment/deadlands/horrors_o_the_weird_west/hotwwracesb.lst",
+      "deadlands/pinnacle_entertainment/deadlands/horrors_o_the_weird_west/hotwwracesc.lst",
+      "deadlands/pinnacle_entertainment/deadlands/horrors_o_the_weird_west/hotwwracesd.lst",
+      "deadlands/pinnacle_entertainment/deadlands/horrors_o_the_weird_west/hotwwracese.lst",
+      "deadlands/pinnacle_entertainment/deadlands/horrors_o_the_weird_west/hotwwracesf.lst",
+      "deadlands/pinnacle_entertainment/deadlands/horrors_o_the_weird_west/hotwwracesg.lst",
+      "deadlands/pinnacle_entertainment/deadlands/horrors_o_the_weird_west/hotwwracesh.lst",
+      "deadlands/pinnacle_entertainment/deadlands/horrors_o_the_weird_west/hotwwracesj.lst",
+      "deadlands/pinnacle_entertainment/deadlands/horrors_o_the_weird_west/hotwwracesk.lst",
+      "deadlands/pinnacle_entertainment/deadlands/horrors_o_the_weird_west/hotwwracesl.lst",
+      "deadlands/pinnacle_entertainment/deadlands/horrors_o_the_weird_west/hotwwracesm.lst",
+      "deadlands/pinnacle_entertainment/deadlands/horrors_o_the_weird_west/hotwwracesn.lst",
+      "deadlands/pinnacle_entertainment/deadlands/horrors_o_the_weird_west/hotwwraceso.lst",
+      "deadlands/pinnacle_entertainment/deadlands/horrors_o_the_weird_west/hotwwracesp.lst",
+      "deadlands/pinnacle_entertainment/deadlands/horrors_o_the_weird_west/hotwwracesr.lst",
+      "deadlands/pinnacle_entertainment/deadlands/horrors_o_the_weird_west/hotwwracess.lst",
+      "deadlands/pinnacle_entertainment/deadlands/horrors_o_the_weird_west/hotwwracest.lst",
+      "deadlands/pinnacle_entertainment/deadlands/horrors_o_the_weird_west/hotwwracesu.lst",
+      "deadlands/pinnacle_entertainment/deadlands/horrors_o_the_weird_west/hotwwracesv.lst",
+      "deadlands/pinnacle_entertainment/deadlands/horrors_o_the_weird_west/hotwwracesw.lst",
+      "deadlands/pinnacle_entertainment/deadlands/horrors_o_the_weird_west/hotwwracesz.lst",
+      "deadlands/pinnacle_entertainment/deadlands/horrors_o_the_weird_west/hotwwzombieanimals.lst",
+      "deadlands/pinnacle_entertainment/deadlands/horrors_o_the_weird_west/hotwwskills.lst",
+      "deadlands/pinnacle_entertainment/deadlands/horrors_o_the_weird_west/hotwwtemplates.lst",
+      "deadlands/pinnacle_entertainment/deadlands/horrors_o_the_weird_west/hotwprofsarmor.lst",
+      "deadlands/pinnacle_entertainment/deadlands/horrors_o_the_weird_west/hotwwweaponprofs.lst",
+      "deadlands/pinnacle_entertainment/deadlands/horrors_o_the_weird_west/hotwwkits_races_a.lst",
+      "deadlands/pinnacle_entertainment/deadlands/horrors_o_the_weird_west/hotwwkits_races_b.lst",
+      "deadlands/pinnacle_entertainment/deadlands/horrors_o_the_weird_west/hotwwkits_races_c.lst",
+      "deadlands/pinnacle_entertainment/deadlands/horrors_o_the_weird_west/hotwwkits_races_d.lst",
+      "deadlands/pinnacle_entertainment/deadlands/horrors_o_the_weird_west/hotwwkits_races_e.lst",
+      "deadlands/pinnacle_entertainment/deadlands/horrors_o_the_weird_west/hotwwkits_races_f.lst",
+      "deadlands/pinnacle_entertainment/deadlands/horrors_o_the_weird_west/hotwwkits_races_g.lst",
+      "deadlands/pinnacle_entertainment/deadlands/horrors_o_the_weird_west/hotwwkits_races_h.lst",
+      "deadlands/pinnacle_entertainment/deadlands/horrors_o_the_weird_west/hotwwkits_races_j.lst",
+      "deadlands/pinnacle_entertainment/deadlands/horrors_o_the_weird_west/hotwwkits_races_k.lst",
+      "deadlands/pinnacle_entertainment/deadlands/horrors_o_the_weird_west/hotwwkits_races_l.lst",
+      "deadlands/pinnacle_entertainment/deadlands/horrors_o_the_weird_west/hotwwkits_races_m.lst",
+      "deadlands/pinnacle_entertainment/deadlands/horrors_o_the_weird_west/hotwwkits_races_n.lst",
+      "deadlands/pinnacle_entertainment/deadlands/horrors_o_the_weird_west/hotwwkits_races_o.lst",
+      "deadlands/pinnacle_entertainment/deadlands/horrors_o_the_weird_west/hotwwkits_races_p.lst",
+      "deadlands/pinnacle_entertainment/deadlands/horrors_o_the_weird_west/hotwwkits_races_r.lst",
+      "deadlands/pinnacle_entertainment/deadlands/horrors_o_the_weird_west/hotwwkits_races_s.lst",
+      "deadlands/pinnacle_entertainment/deadlands/horrors_o_the_weird_west/hotwwkits_races_t.lst",
+      "deadlands/pinnacle_entertainment/deadlands/horrors_o_the_weird_west/hotwwkits_races_u.lst",
+      "deadlands/pinnacle_entertainment/deadlands/horrors_o_the_weird_west/hotwwkits_races_v.lst",
+      "deadlands/pinnacle_entertainment/deadlands/horrors_o_the_weird_west/hotwwkits_races_w.lst",
+      "deadlands/pinnacle_entertainment/deadlands/horrors_o_the_weird_west/hotwwkits_races_z.lst"
+    ],
+    "read_as_windows_1252": []
+  },
+  "game_mode": "Deadlands",
+  "generated_by": "scripts/book_lane.py",
+  "id": "deadlands_hotww",
+  "kinds": {
+    "equipment": {
+      "excluded": {},
+      "held": 4,
+      "pcgen": 4
+    },
+    "monster": {
+      "excluded": {},
+      "held": 181,
+      "pcgen": 181
+    },
+    "skill": {
+      "excluded": {},
+      "held": 3,
+      "pcgen": 3
+    },
+    "template": {
+      "excluded": {},
+      "held": 1,
+      "pcgen": 1
+    }
+  },
+  "license": {
+    "copyright_lines": 3,
+    "islicensed": null,
+    "isogl": true,
+    "license_lines": 0,
+    "license_lines_claiming_names": [],
+    "pi_names": 0,
+    "pi_review": "not needed",
+    "records_processed": 189,
+    "records_redacted": 0,
+    "third_party_copyright_lines": [
+      3
+    ]
+  },
+  "needs": [],
+  "oracle_sha": "7f818006e371188e5717fd18d74d18a420747fc6",
+  "pcgen_path": "deadlands/pinnacle_entertainment/deadlands/horrors_o_the_weird_west/hotww.pcc",
+  "rows": {
+    "mod_rows_as_records": 0,
+    "mod_rows_merged": 0,
+    "mod_rows_not_merged": [],
+    "not_units": {},
+    "pcc_rule_lines": [],
+    "source_rows": 189
+  },
+  "schema_version": 1,
+  "system": "deadlands",
+  "todo": [
+    {
+      "command": "grep -h '^COPYRIGHT:' \"$PCGEN_CORPUS_ROOT/deadlands/pinnacle_entertainment/deadlands/horrors_o_the_weird_west/hotww.pcc\"",
+      "what": "third-party COPYRIGHT line(s) [3] (1-based, among the COPYRIGHT: lines): review the units they name before records ship",
+      "where": "deadlands/pinnacle_entertainment/deadlands/horrors_o_the_weird_west/hotww.pcc"
+    },
+    {
+      "command": "grep -c -v -E '^(#|[[:space:]]*$|SOURCE[A-Z]*:)' \"$PCGEN_CORPUS_ROOT/deadlands/pinnacle_entertainment/deadlands/horrors_o_the_weird_west/hotwprofsarmor.lst\"",
+      "what": "1 row(s) of 1 ARMORPROF file(s) not ingested: no record shape for the kind (book.json files.not_ingested)",
+      "where": "deadlands/pinnacle_entertainment/deadlands/horrors_o_the_weird_west/hotwprofsarmor.lst"
+    },
+    {
+      "command": "grep -c -v -E '^(#|[[:space:]]*$|SOURCE[A-Z]*:)' \"$PCGEN_CORPUS_ROOT/deadlands/pinnacle_entertainment/deadlands/horrors_o_the_weird_west/hotwwbiosettings.lst\"",
+      "what": "10 row(s) of 1 BIOSET file(s) not ingested: no record shape for the kind (book.json files.not_ingested)",
+      "where": "deadlands/pinnacle_entertainment/deadlands/horrors_o_the_weird_west/hotwwbiosettings.lst"
+    },
+    {
+      "command": "grep -c -v -E '^(#|[[:space:]]*$|SOURCE[A-Z]*:)' \"$PCGEN_CORPUS_ROOT/deadlands/pinnacle_entertainment/deadlands/horrors_o_the_weird_west/hotwwkits_races_a.lst\"",
+      "what": "1304 row(s) of 22 KIT file(s) not ingested: no record shape for the kind (book.json files.not_ingested)",
+      "where": "deadlands/pinnacle_entertainment/deadlands/horrors_o_the_weird_west/hotwwkits_races_a.lst"
+    },
+    {
+      "command": "grep -c -v -E '^(#|[[:space:]]*$|SOURCE[A-Z]*:)' \"$PCGEN_CORPUS_ROOT/deadlands/pinnacle_entertainment/deadlands/horrors_o_the_weird_west/hotwwweaponprofs.lst\"",
+      "what": "3 row(s) of 1 WEAPONPROF file(s) not ingested: no record shape for the kind (book.json files.not_ingested)",
+      "where": "deadlands/pinnacle_entertainment/deadlands/horrors_o_the_weird_west/hotwwweaponprofs.lst"
+    }
+  ]
+}

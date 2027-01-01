@@ -1,0 +1,56 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:22:14Z",
+  "data": {
+    "key": "Mystic Artist Basic ~ Whispers",
+    "name": "Basic Ability / Whispers",
+    "description": "(6 CP). The exact source of your effects is difficult to determine without special senses related to sound or sight (as appropriate for your art). While not as useful for musicians (even without confirmation, it's often obvious what's being done) this can be a great help to architects or sculptors.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Mystic Artist Basic ~ Whispers"
+      },
+      {
+        "key": "SORTKEY",
+        "value": "Mystic Artist_4h"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Paths.MysticArtistOutput.MysticArtistSkillTotal"
+      },
+      {
+        "key": "DESC",
+        "value": "(6 CP). The exact source of your effects is difficult to determine without special senses related to sound or sight (as appropriate for your art). While not as useful for musicians (even without confirmation, it's often obvious what's being done) this can be a great help to architects or sculptors."
+      },
+      {
+        "key": "COST",
+        "value": "6"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.87"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/distant_horizons_games/eclipse_d20_classless/eclipse_abilities_paths.lst",
+    "sha256": "3f67f3883b6c75ba41ab60f4619ac522fd536197d3783e68a97c1a082beb50d5",
+    "line": 378,
+    "record_key": "Mystic Artist Basic ~ Whispers"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

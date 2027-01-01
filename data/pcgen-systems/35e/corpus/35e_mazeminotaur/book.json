@@ -1,0 +1,203 @@
+{
+  "campaign": "Behemoth3 - Masters and Minions - Horde Book 2: Maze of the Minotaur",
+  "files": {
+    "listed_but_absent": [],
+    "listed_from_other_books": [],
+    "not_enumerated": [
+      "mazeminotaur_kits.lst",
+      "mazeminotaur_kits_races.lst"
+    ],
+    "not_ingested": {
+      "35e/behemoth3/masters_and_minions/maze_of_the_minotaur/mazeminotaur_kits.lst": {
+        "rows": 6,
+        "tag": "KIT"
+      },
+      "35e/behemoth3/masters_and_minions/maze_of_the_minotaur/mazeminotaur_kits_races.lst": {
+        "rows": 72,
+        "tag": "KIT"
+      }
+    },
+    "options_on_files_of_other_books": [],
+    "own": [
+      "35e/behemoth3/masters_and_minions/maze_of_the_minotaur/mazeminotaur_abilities_class.lst",
+      "35e/behemoth3/masters_and_minions/maze_of_the_minotaur/mazeminotaur_classes.lst",
+      "35e/behemoth3/masters_and_minions/maze_of_the_minotaur/mazeminotaur_races.lst",
+      "35e/behemoth3/masters_and_minions/maze_of_the_minotaur/mazeminotaur_equip.lst",
+      "35e/behemoth3/masters_and_minions/maze_of_the_minotaur/mazeminotaur_templates.lst",
+      "35e/behemoth3/masters_and_minions/maze_of_the_minotaur/mazeminotaur_kits.lst",
+      "35e/behemoth3/masters_and_minions/maze_of_the_minotaur/mazeminotaur_kits_races.lst"
+    ],
+    "read_as_windows_1252": []
+  },
+  "game_mode": "35e",
+  "generated_by": "scripts/book_lane.py",
+  "id": "35e_mazeminotaur",
+  "kinds": {
+    "class": {
+      "excluded": {},
+      "held": 4,
+      "pcgen": 4
+    },
+    "class_feature": {
+      "excluded": {},
+      "held": 4,
+      "pcgen": 4
+    },
+    "equipment": {
+      "excluded": {},
+      "held": 4,
+      "pcgen": 4
+    },
+    "monster": {
+      "excluded": {},
+      "held": 4,
+      "pcgen": 4
+    },
+    "race": {
+      "excluded": {},
+      "held": 1,
+      "pcgen": 1
+    },
+    "template": {
+      "excluded": {},
+      "held": 27,
+      "pcgen": 27
+    }
+  },
+  "license": {
+    "copyright_lines": 4,
+    "islicensed": null,
+    "isogl": true,
+    "license_lines": 0,
+    "license_lines_claiming_names": [],
+    "pi_names": 0,
+    "pi_review": "not needed",
+    "records_processed": 45,
+    "records_redacted": 0,
+    "third_party_copyright_lines": []
+  },
+  "needs": [],
+  "oracle_sha": "7f818006e371188e5717fd18d74d18a420747fc6",
+  "pcgen_path": "35e/behemoth3/masters_and_minions/maze_of_the_minotaur/mazeminotaur.pcc",
+  "rows": {
+    "mod_rows_as_records": 1,
+    "mod_rows_merged": 0,
+    "mod_rows_not_merged": [],
+    "not_units": {
+      "class level or SUBCLASS line (in its class record: data.class_lines)": [
+        "mazeminotaur_classes.lst:100",
+        "mazeminotaur_classes.lst:101",
+        "mazeminotaur_classes.lst:102",
+        "mazeminotaur_classes.lst:103",
+        "mazeminotaur_classes.lst:104",
+        "mazeminotaur_classes.lst:105",
+        "mazeminotaur_classes.lst:107",
+        "mazeminotaur_classes.lst:108",
+        "mazeminotaur_classes.lst:109",
+        "mazeminotaur_classes.lst:110",
+        "mazeminotaur_classes.lst:113",
+        "mazeminotaur_classes.lst:114",
+        "mazeminotaur_classes.lst:115",
+        "mazeminotaur_classes.lst:116",
+        "mazeminotaur_classes.lst:119",
+        "mazeminotaur_classes.lst:120",
+        "mazeminotaur_classes.lst:121",
+        "mazeminotaur_classes.lst:122",
+        "mazeminotaur_classes.lst:127",
+        "mazeminotaur_classes.lst:128",
+        "mazeminotaur_classes.lst:141",
+        "mazeminotaur_classes.lst:143",
+        "mazeminotaur_classes.lst:144",
+        "mazeminotaur_classes.lst:145",
+        "mazeminotaur_classes.lst:146",
+        "mazeminotaur_classes.lst:147",
+        "mazeminotaur_classes.lst:148",
+        "mazeminotaur_classes.lst:149",
+        "mazeminotaur_classes.lst:150",
+        "mazeminotaur_classes.lst:151",
+        "mazeminotaur_classes.lst:154",
+        "mazeminotaur_classes.lst:157",
+        "mazeminotaur_classes.lst:158",
+        "mazeminotaur_classes.lst:159",
+        "mazeminotaur_classes.lst:160",
+        "mazeminotaur_classes.lst:161",
+        "mazeminotaur_classes.lst:164",
+        "mazeminotaur_classes.lst:165",
+        "mazeminotaur_classes.lst:166",
+        "mazeminotaur_classes.lst:167",
+        "mazeminotaur_classes.lst:168",
+        "mazeminotaur_classes.lst:169",
+        "mazeminotaur_classes.lst:175",
+        "mazeminotaur_classes.lst:176",
+        "mazeminotaur_classes.lst:177",
+        "mazeminotaur_classes.lst:21",
+        "mazeminotaur_classes.lst:23",
+        "mazeminotaur_classes.lst:24",
+        "mazeminotaur_classes.lst:25",
+        "mazeminotaur_classes.lst:26",
+        "mazeminotaur_classes.lst:27",
+        "mazeminotaur_classes.lst:28",
+        "mazeminotaur_classes.lst:30",
+        "mazeminotaur_classes.lst:31",
+        "mazeminotaur_classes.lst:32",
+        "mazeminotaur_classes.lst:33",
+        "mazeminotaur_classes.lst:34",
+        "mazeminotaur_classes.lst:37",
+        "mazeminotaur_classes.lst:42",
+        "mazeminotaur_classes.lst:43",
+        "mazeminotaur_classes.lst:55",
+        "mazeminotaur_classes.lst:56",
+        "mazeminotaur_classes.lst:58",
+        "mazeminotaur_classes.lst:59",
+        "mazeminotaur_classes.lst:60",
+        "mazeminotaur_classes.lst:61",
+        "mazeminotaur_classes.lst:62",
+        "mazeminotaur_classes.lst:63",
+        "mazeminotaur_classes.lst:64",
+        "mazeminotaur_classes.lst:65",
+        "mazeminotaur_classes.lst:67",
+        "mazeminotaur_classes.lst:68",
+        "mazeminotaur_classes.lst:70",
+        "mazeminotaur_classes.lst:71",
+        "mazeminotaur_classes.lst:72",
+        "mazeminotaur_classes.lst:74",
+        "mazeminotaur_classes.lst:75",
+        "mazeminotaur_classes.lst:76",
+        "mazeminotaur_classes.lst:77",
+        "mazeminotaur_classes.lst:78",
+        "mazeminotaur_classes.lst:84",
+        "mazeminotaur_classes.lst:85",
+        "mazeminotaur_classes.lst:86",
+        "mazeminotaur_classes.lst:87",
+        "mazeminotaur_classes.lst:98"
+      ],
+      "further CLASS: line of the class above (in its class record: data.class_lines)": [
+        "mazeminotaur_classes.lst:134",
+        "mazeminotaur_classes.lst:136",
+        "mazeminotaur_classes.lst:138",
+        "mazeminotaur_classes.lst:17",
+        "mazeminotaur_classes.lst:19",
+        "mazeminotaur_classes.lst:51",
+        "mazeminotaur_classes.lst:53",
+        "mazeminotaur_classes.lst:93",
+        "mazeminotaur_classes.lst:95"
+      ]
+    },
+    "pcc_rule_lines": [],
+    "source_rows": 139
+  },
+  "schema_version": 1,
+  "system": "35e",
+  "todo": [
+    {
+      "command": "grep -c -v -E '^(#|[[:space:]]*$|SOURCE[A-Z]*:)' \"$PCGEN_CORPUS_ROOT/35e/behemoth3/masters_and_minions/maze_of_the_minotaur/mazeminotaur_kits.lst\"",
+      "what": "78 row(s) of 2 KIT file(s) not ingested: no record shape for the kind (book.json files.not_ingested)",
+      "where": "35e/behemoth3/masters_and_minions/maze_of_the_minotaur/mazeminotaur_kits.lst"
+    },
+    {
+      "command": "find data/pcgen-systems/35e/corpus/35e_mazeminotaur -path '*_mod/*.json' | wc -l",
+      "what": "1 .MOD row(s) of another book's records held as <kind>_mod/ records of this book, not merged into the record they change (book.json rows.mod_rows_as_records)",
+      "where": "mazeminotaur_abilities_class.lst"
+    }
+  ]
+}

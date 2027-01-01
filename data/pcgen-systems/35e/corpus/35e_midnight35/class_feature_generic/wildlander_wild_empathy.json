@@ -1,0 +1,64 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-26T22:38:44Z",
+  "data": {
+    "key": "Wildlander ~ Wild Empathy",
+    "name": "Wild Empathy",
+    "description": "The wildlander can improve the attitude of an animal.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Wildlander ~ Wild Empathy"
+      },
+      {
+        "key": "SORTKEY",
+        "value": "Class_Wildlander"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "SpecialQuality.ClassFeatures.Wildlander.WildlanderTrait.Extraordinary"
+      },
+      {
+        "key": "VISIBLE",
+        "value": "DISPLAY"
+      },
+      {
+        "key": "DESC",
+        "value": "The wildlander can improve the attitude of an animal."
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Wild Empathy"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|WildEmpathyBonus|WildlanderLvl"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "89"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/fantasy_flight_games/midnight_campaign/campaign_setting/midnight_abilities_class.lst",
+    "sha256": "c647c965f5b1a455f5b6677679df56d30ac5d6481eb054406ec24391e2cdac9d",
+    "line": 98,
+    "record_key": "Wildlander ~ Wild Empathy"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

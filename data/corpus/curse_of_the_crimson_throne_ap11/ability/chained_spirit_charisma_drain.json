@@ -1,0 +1,56 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T01:04:52Z",
+  "data": {
+    "key": "Chained Spirit Charisma Drain",
+    "name": "Chained Spirit Charisma Drain",
+    "description": "Any creature hit by a chained spirit's chains or incorporeal touch attack must succeed on a DC %1 Will save or take 1d6 points of Charisma drain|CharismaDrainDC",
+    "raw_tokens": [
+      {
+        "key": "OUTPUTNAME",
+        "value": "Charisma Drain"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "SpecialAttack.Supernatural"
+      },
+      {
+        "key": "DEFINE",
+        "value": "CharismaDrainDC|0"
+      },
+      {
+        "key": "DESC",
+        "value": "Any creature hit by a chained spirit's chains or incorporeal touch attack must succeed on a DC %1 Will save or take 1d6 points of Charisma drain|CharismaDrainDC"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|CharismaDrainDC|10+(HD/2)+CHA"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.79"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/adventure_path/curse_of_the_crimson_throne/ap11/ap11_abilities.lst",
+    "sha256": "0b357e3f029057480889535a758b8b5163bb54e7e8ffab7a49e57ed54c2e4312",
+    "line": 10,
+    "record_key": "Chained Spirit Charisma Drain"
+  },
+  "wiring_class": "derived",
+  "wiring_class_signals": [
+    "derived:bonus"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

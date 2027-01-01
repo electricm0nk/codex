@@ -1,0 +1,60 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T18:13:41Z",
+  "data": {
+    "key": "Wall of Fire",
+    "name": "Wall of Fire",
+    "description": "An immobile, blazing curtain of shimmering violet fire springs into existence. One side of the wall, selected by you, sends forth waves of heat, dealing 2d4 points of fire damage to creatures within 10' and 1d4 points of fire damage to those past 10' but within 20'. The Wall of Fire deals this damage when it appears and on your turn each round to all creatures in the area. In addition, the Wall deals 3d6 +1 points of fire damage to any creature passing through it. The Wall deals double damage to undead creatures. If you evoke the Wall so that it appears where creatures are, each creature takes damage as if passing through the wall. If any 5' length of wall takes 20 points of cold damage or more in 1 round, that length goes out. (Do not divide cold damage by 4, as normal for objects.)",
+    "raw_tokens": [
+      {
+        "key": "CLASSES",
+        "value": "Mana=7"
+      },
+      {
+        "key": "CASTTIME",
+        "value": "1 standard action"
+      },
+      {
+        "key": "RANGE",
+        "value": "Medium (100')"
+      },
+      {
+        "key": "TARGETAREA",
+        "value": "Chosen location"
+      },
+      {
+        "key": "DURATION",
+        "value": "Concentration + 1 round per level"
+      },
+      {
+        "key": "SAVEINFO",
+        "value": "None"
+      },
+      {
+        "key": "DESC",
+        "value": "An immobile, blazing curtain of shimmering violet fire springs into existence. One side of the wall, selected by you, sends forth waves of heat, dealing 2d4 points of fire damage to creatures within 10' and 1d4 points of fire damage to those past 10' but within 20'. The Wall of Fire deals this damage when it appears and on your turn each round to all creatures in the area. In addition, the Wall deals 3d6 +1 points of fire damage to any creature passing through it. The Wall deals double damage to undead creatures. If you evoke the Wall so that it appears where creatures are, each creature takes damage as if passing through the wall. If any 5' length of wall takes 20 points of cold damage or more in 1 round, that length goes out. (Do not divide cold damage by 4, as normal for objects.)"
+      },
+      {
+        "key": "FACT",
+        "value": "MANA|7"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "sagaborn_rpg/lone_wanderer_entertainment/campaign/srs_spells.lst",
+    "sha256": "930a4475adeca2e0da1245f1cb5f70b29a74ae6e76149e08134a73feff9f1a39",
+    "line": 209,
+    "record_key": "Wall of Fire"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

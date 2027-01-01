@@ -1,0 +1,76 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-15T11:51:14Z",
+  "data": {
+    "key": "Scarab Stalker Animal Focus ~ Scorpion",
+    "name": "Scorpion",
+    "class": "Hunter",
+    "description": "Get +%1 competence bonus on saving throws against poison.|HunterAnimalFocusScorpionBonus",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Scarab Stalker Animal Focus ~ Scorpion"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "HunterAnimalFocusAbility"
+      },
+      {
+        "key": "VISIBLE",
+        "value": "DISPLAY"
+      },
+      {
+        "key": "PREABILITY",
+        "value": "1,CATEGORY=Special Ability,Scarab Stalker ~ Sacred Animal Focus"
+      },
+      {
+        "key": "DEFINE",
+        "value": "HunterAnimalFocusScorpionBonus|0"
+      },
+      {
+        "key": "DESC",
+        "value": "Get +%1 competence bonus on saving throws against poison.|HunterAnimalFocusScorpionBonus"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|HunterAnimalFocusScorpionBonus|2"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|HunterAnimalFocusScorpionBonus|2|PREVARGTEQ:HunterAnimalFocusLVL,8"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|HunterAnimalFocusScorpionBonus|2|PREVARGTEQ:HunterAnimalFocusLVL,15"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.13"
+      },
+      {
+        "key": "ASPECT",
+        "value": "SaveBonus|+%1 on saves vs. poison.|HunterAnimalFocusScorpionBonus"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/advanced_class_origins/aco_abilities_class.lst",
+    "sha256": "774655ff930b470196459b838950bf0e7ec0a32ba615056e9608d2a13abd3f5a",
+    "line": 228,
+    "record_key": "Scarab Stalker Animal Focus ~ Scorpion"
+  },
+  "wiring_class": "computed",
+  "wiring_class_signals": [
+    "computed:pre_guard"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

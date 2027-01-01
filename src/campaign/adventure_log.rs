@@ -137,6 +137,26 @@ pub fn new_entry(dir: &Path, campaign: &str, author: &str, title: &str, today: &
     Ok(rel)
 }
 
+/// Delete: removes the one entry file at `rel` (a path `list` returns) and nothing else; attached
+/// pictures stay, another page can use them. Refuses any path that is not a `.md` file directly
+/// under `Adventure Log/`: another folder, `..`, an absolute path, a folder, a link, a missing file.
+pub fn delete_entry(dir: &Path, rel: &str) -> Result<(), CampaignStoreError> {
+    let refuse = || CampaignStoreError { message: format!("{rel:?} is not an entry of the {ADVENTURE_LOG_DIR}") };
+    folder::open(dir)?;
+    let path = folder::relative(dir, rel)?;
+    let parts: Vec<_> = Path::new(rel).components().map(|c| c.as_os_str().to_string_lossy().into_owned()).collect();
+    let [folder_name, name] = parts.as_slice() else { return Err(refuse()) };
+    if folder_name != ADVENTURE_LOG_DIR || !(name.ends_with(".md") || name.ends_with(".MD")) {
+        return Err(refuse());
+    }
+    // symlink_metadata: a link is refused, never followed.
+    let meta = fs::symlink_metadata(&path).map_err(|err| io_error(&path, err))?;
+    if !meta.file_type().is_file() {
+        return Err(refuse());
+    }
+    fs::remove_file(&path).map_err(|err| io_error(&path, err))
+}
+
 fn io_error(path: &Path, err: std::io::Error) -> CampaignStoreError {
     CampaignStoreError { message: format!("{}: {err}", path.display()) }
 }
@@ -159,6 +179,7 @@ mod tests {
             members: vec![FolderMember { name: "Dana".to_owned(), added_at: "2026-11-17T00:00:00Z".to_owned() }],
             created_at: "2026-11-17T00:00:00Z".to_owned(),
             updated_at: "2026-11-17T00:00:00Z".to_owned(),
+            show_adventure_log_date: false,
         };
         folder::create_layout(&dir, &snapshot).expect("layout");
         dir
@@ -243,6 +264,75 @@ mod tests {
         assert_eq!(e.session.as_ref().map(|s| s.start.as_str()), Some("2026-11-02"));
         assert_eq!(e.in_game_date.as_deref(), Some("Night of 3 Rova"));
         assert!(e.frontmatter_ok);
+        let _ = fs::remove_dir_all(&dir);
+    }
+
+    /// Every file of the campaign, by path, with its bytes.
+    fn files(dir: &Path) -> std::collections::BTreeMap<PathBuf, Vec<u8>> {
+        let mut out = std::collections::BTreeMap::new();
+        let mut stack = vec![dir.to_path_buf()];
+        while let Some(at) = stack.pop() {
+            for item in fs::read_dir(&at).unwrap().map(Result::unwrap) {
+                let path = item.path();
+                if item.file_type().unwrap().is_dir() {
+                    stack.push(path);
+                } else {
+                    out.insert(path.clone(), fs::read(&path).unwrap());
+                }
+            }
+        }
+        out
+    }
+
+    #[test]
+    fn adventure_log_delete_entry_removes_that_file_only() {
+        let dir = campaign("delete");
+        let gone = new_entry(&dir, "C", "Dana", "Session 1", "2026-11-17").unwrap();
+        let kept = new_entry(&dir, "C", "Gwen", "Session 2", "2026-11-24").unwrap();
+        fs::create_dir_all(dir.join("Attachments")).unwrap();
+        fs::write(dir.join("Attachments/map.png"), b"png").unwrap();
+        let mut before = files(&dir);
+        delete_entry(&dir, &gone).unwrap();
+        assert_eq!(list(&dir).unwrap().iter().map(|e| e.path.as_str()).collect::<Vec<_>>(), [kept.as_str()]);
+        assert!(before.remove(&dir.join(&gone)).is_some());
+        assert_eq!(files(&dir), before, "every other file of the campaign is byte-identical");
+        let _ = fs::remove_dir_all(&dir);
+    }
+
+    #[test]
+    fn adventure_log_delete_entry_refuses_paths_that_are_not_an_entry() {
+        let dir = campaign("delete-refuse");
+        new_entry(&dir, "C", "Dana", "Session 1", "2026-11-17").unwrap();
+        put(&dir, "notes.txt", "not a log entry");
+        fs::create_dir_all(dir.join(ADVENTURE_LOG_DIR).join("Old.md")).unwrap();
+        fs::create_dir_all(dir.join("Wiki/NPCs")).unwrap();
+        fs::write(dir.join("Wiki/NPCs/Ameiko.md"), "x").unwrap();
+        #[cfg(unix)]
+        std::os::unix::fs::symlink(dir.join("campaign.json"), dir.join(ADVENTURE_LOG_DIR).join("link.md")).unwrap();
+        let outside = dir.with_extension("outside.md");
+        fs::write(&outside, "outside").unwrap();
+        let before = files(&dir);
+        let outside_rel = format!("../{}", outside.file_name().unwrap().to_string_lossy());
+        let absolute = dir.join(ADVENTURE_LOG_DIR).join("2026-11-17 Dana - Session 1.md").to_string_lossy().into_owned();
+        for rel in [
+            "campaign.json",                                                  // outside the Adventure Log folder
+            "Wiki/NPCs/Ameiko.md",                                            // a Markdown file of another folder
+            "Adventure Log/../campaign.json",                                 // climbs out with ..
+            "Adventure Log/../Adventure Log/2026-11-17 Dana - Session 1.md", // .. even when it lands back
+            outside_rel.as_str(),                                             // climbs out of the campaign
+            absolute.as_str(),                                                // absolute, even the right file
+            "Adventure Log",                                                  // the folder itself
+            "Adventure Log/Old.md",                                           // a folder, not a file
+            "Adventure Log/notes.txt",                                        // a file that is not an entry
+            "Adventure Log/missing.md",                                       // no such file
+            "Adventure Log/link.md",                                          // a link, never followed
+            "",
+        ] {
+            assert!(delete_entry(&dir, rel).is_err(), "{rel:?} must be refused");
+            assert_eq!(files(&dir), before, "{rel:?} deleted something");
+        }
+        assert_eq!(fs::read(&outside).unwrap(), b"outside");
+        let _ = fs::remove_file(&outside);
         let _ = fs::remove_dir_all(&dir);
     }
 

@@ -1,0 +1,52 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T06:47:31Z",
+  "data": {
+    "key": "Rogue Smuggler ~ Conceal Item",
+    "name": "Conceal Item",
+    "class": "Rogue",
+    "description": "You add half your level on Sleight of Hand checks (minimum +1). You can use Sleight of Hand to conceal a small item in a container or room, such as the false bottom of a chest or beneath floorboards. Anyone attempting to find an item concealed by you makes a Perception check opposed by your Sleight of Hand check made when you concealed the object.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Rogue Smuggler ~ Conceal Item"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "SpecialQuality.RogueTrapfinding"
+      },
+      {
+        "key": "DESC",
+        "value": "You add half your level on Sleight of Hand checks (minimum +1). You can use Sleight of Hand to conceal a small item in a container or room, such as the false bottom of a chest or beneath floorboards. Anyone attempting to find an item concealed by you makes a Perception check opposed by your Sleight of Hand check made when you concealed the object."
+      },
+      {
+        "key": "BONUS",
+        "value": "SKILL|Sleight of Hand|max(RogueLvl/2,1)"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.23"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/pirates_of_the_inner_sea/potis_abilities_class.lst",
+    "sha256": "61389deca0b6d4d87f65a4960ea9db573b7af9004e001b65ec909648a5e147a5",
+    "line": 70,
+    "record_key": "Rogue Smuggler ~ Conceal Item"
+  },
+  "wiring_class": "derived",
+  "wiring_class_signals": [
+    "derived:bonus"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

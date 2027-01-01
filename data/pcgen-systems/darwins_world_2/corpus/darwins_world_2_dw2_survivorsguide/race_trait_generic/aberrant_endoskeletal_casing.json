@@ -1,0 +1,70 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T18:05:33Z",
+  "data": {
+    "key": "Aberrant EndoSkeletal Casing",
+    "name": "Aberrant EndoSkeletal Casing",
+    "description": "You are resistant to Piercing and Ballistic damage.",
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "Mutation"
+      },
+      {
+        "key": "TYPE",
+        "value": "MutantAbility.Mutation"
+      },
+      {
+        "key": "VISIBLE",
+        "value": "YES"
+      },
+      {
+        "key": "SAB",
+        "value": "DR %/- vs. Piercing/Ballistic|min(drBonus,10)"
+      },
+      {
+        "key": "DEFINE",
+        "value": "drBonus|0"
+      },
+      {
+        "key": "DESC",
+        "value": "You are resistant to Piercing and Ballistic damage."
+      },
+      {
+        "key": "STACK",
+        "value": "YES"
+      },
+      {
+        "key": "MULT",
+        "value": "YES"
+      },
+      {
+        "key": "CHOOSE",
+        "value": "NOCHOICE"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|drBonus|(2*count(\"ABILITIES\",\"CATEGORY=Mutation\",\"NAME=Aberrant EndoSkeletal Casing\"))"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.76"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "darwins_world_2/rpg_objects/darwins_world_2/survivors_guide/dw2sg_abilities_race.lst",
+    "sha256": "77bfc16bf65e67f33b50c7fed8d7613866864d32c4f5049e14313739984b328b",
+    "line": 368,
+    "record_key": "Aberrant EndoSkeletal Casing"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

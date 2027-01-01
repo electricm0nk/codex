@@ -1,0 +1,874 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:30:33Z",
+  "data": {
+    "key": "Cleric (Spontaneous)",
+    "name": "Cleric (Spontaneous)",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "HD",
+        "value": "8"
+      },
+      {
+        "key": "TYPE",
+        "value": "Base.PC.Variant"
+      },
+      {
+        "key": "MAXLEVEL",
+        "value": "20"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.64"
+      },
+      {
+        "key": "LANGBONUS",
+        "value": "Abyssal,Celestial,Infernal"
+      },
+      {
+        "key": "BONUS",
+        "value": "COMBAT|BASEAB|classlevel(\"APPLIEDAS=NONEPIC\")*3/4|TYPE=Base.REPLACE"
+      },
+      {
+        "key": "BONUS",
+        "value": "DOMAIN|NUMBER|2"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|BASE.Fortitude,BASE.Will|classlevel(\"APPLIEDAS=NONEPIC\")/2+2"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|BASE.Reflex|classlevel(\"APPLIEDAS=NONEPIC\")/3"
+      },
+      {
+        "key": "ROLE",
+        "value": "Cleric"
+      },
+      {
+        "key": "FACT",
+        "value": "ClassType|PC"
+      },
+      {
+        "key": "FACT",
+        "value": "SpellType|Divine"
+      },
+      {
+        "key": "SERVESAS",
+        "value": "CLASS|Cleric"
+      }
+    ],
+    "class_lines": [
+      {
+        "line": 628,
+        "head": "CLASS:Cleric (Spontaneous)",
+        "raw_tokens": [
+          {
+            "key": "STARTSKILLPTS",
+            "value": "2"
+          },
+          {
+            "key": "CSKILL",
+            "value": "Concentration|TYPE=Craft|Diplomacy|Heal|Knowledge (arcana)|Knowledge (history)|Knowledge (religion)|Knowledge (the Planes)|TYPE=Profession|Spellcraft"
+          }
+        ]
+      },
+      {
+        "line": 630,
+        "head": "CLASS:Cleric (Spontaneous)",
+        "raw_tokens": [
+          {
+            "key": "SPELLSTAT",
+            "value": "WIS"
+          },
+          {
+            "key": "BONUS",
+            "value": "CASTERLEVEL|Cleric (Spontaneous)|CL"
+          },
+          {
+            "key": "SPELLLIST",
+            "value": "1|Cleric"
+          }
+        ]
+      },
+      {
+        "line": 632,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Cleric ~ Weapon and Armor Proficiency|!PREABILITY:1,CATEGORY=ACF,TYPE.ClericProficiences"
+          }
+        ]
+      },
+      {
+        "line": 634,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Cleric ~ Turn or Rebuke Undead"
+          }
+        ]
+      },
+      {
+        "line": 636,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "PROHIBITSPELL",
+            "value": "ALIGNMENT.Good|PREALIGN:LE,NE,CE"
+          },
+          {
+            "key": "PROHIBITSPELL",
+            "value": "ALIGNMENT.Good|PREDEITYALIGN:LE,NE,CE"
+          }
+        ]
+      },
+      {
+        "line": 637,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "PROHIBITSPELL",
+            "value": "ALIGNMENT.Evil|PREALIGN:LG,NG,CG"
+          },
+          {
+            "key": "PROHIBITSPELL",
+            "value": "ALIGNMENT.Evil|PREDEITYALIGN:LG,NG,CG"
+          }
+        ]
+      },
+      {
+        "line": 638,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "PROHIBITSPELL",
+            "value": "ALIGNMENT.Lawful|PREALIGN:CG,CN,CE"
+          },
+          {
+            "key": "PROHIBITSPELL",
+            "value": "ALIGNMENT.Lawful|PREDEITYALIGN:CG,CN,CE"
+          }
+        ]
+      },
+      {
+        "line": 639,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "PROHIBITSPELL",
+            "value": "ALIGNMENT.Chaotic|PREALIGN:LG,LN,LE"
+          },
+          {
+            "key": "PROHIBITSPELL",
+            "value": "ALIGNMENT.Chaotic|PREDEITYALIGN:LG,LN,LE"
+          }
+        ]
+      },
+      {
+        "line": 641,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "VAR|AlignmentAuraBase|CL"
+          },
+          {
+            "key": "DEFINE",
+            "value": "AlignmentAuraBase|0"
+          }
+        ]
+      },
+      {
+        "line": 643,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|VIRTUAL|Aura of Chaos|PREDEITYALIGN:CG,CN,CE"
+          }
+        ]
+      },
+      {
+        "line": 644,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|VIRTUAL|Aura of Evil|PREDEITYALIGN:LE,NE,CE"
+          }
+        ]
+      },
+      {
+        "line": 645,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|VIRTUAL|Aura of Good|PREDEITYALIGN:LG,NG,CG"
+          }
+        ]
+      },
+      {
+        "line": 646,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|VIRTUAL|Aura of Law|PREDEITYALIGN:LG,LN,LE"
+          }
+        ]
+      },
+      {
+        "line": 648,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "TEMPLATE",
+            "value": "RighteousMightDR"
+          }
+        ]
+      },
+      {
+        "line": 650,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "3,1"
+          }
+        ]
+      },
+      {
+        "line": 651,
+        "head": "2",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "4,2"
+          }
+        ]
+      },
+      {
+        "line": 652,
+        "head": "3",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "4,2,1"
+          }
+        ]
+      },
+      {
+        "line": 653,
+        "head": "4",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "5,3,2"
+          }
+        ]
+      },
+      {
+        "line": 654,
+        "head": "5",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "5,3,2,1"
+          }
+        ]
+      },
+      {
+        "line": 655,
+        "head": "6",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "5,3,3,2"
+          }
+        ]
+      },
+      {
+        "line": 656,
+        "head": "7",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "6,4,3,2,1"
+          }
+        ]
+      },
+      {
+        "line": 657,
+        "head": "8",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "6,4,3,3,2"
+          }
+        ]
+      },
+      {
+        "line": 658,
+        "head": "9",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "6,4,4,3,2,1"
+          }
+        ]
+      },
+      {
+        "line": 659,
+        "head": "10",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "6,4,4,3,3,2"
+          }
+        ]
+      },
+      {
+        "line": 660,
+        "head": "11",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "6,5,4,4,3,2,1"
+          }
+        ]
+      },
+      {
+        "line": 661,
+        "head": "12",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "6,5,4,4,3,3,2"
+          }
+        ]
+      },
+      {
+        "line": 662,
+        "head": "13",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "6,5,5,4,4,3,2,1"
+          }
+        ]
+      },
+      {
+        "line": 663,
+        "head": "14",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "6,5,5,4,4,3,3,2"
+          }
+        ]
+      },
+      {
+        "line": 664,
+        "head": "15",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "6,5,5,5,4,4,3,2,1"
+          }
+        ]
+      },
+      {
+        "line": 665,
+        "head": "16",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "6,5,5,5,4,4,3,3,2"
+          }
+        ]
+      },
+      {
+        "line": 666,
+        "head": "17",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "6,5,5,5,5,4,4,3,2,1"
+          }
+        ]
+      },
+      {
+        "line": 667,
+        "head": "18",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "6,5,5,5,5,4,4,3,3,2"
+          }
+        ]
+      },
+      {
+        "line": 668,
+        "head": "19",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "6,5,5,5,5,5,4,4,3,3"
+          }
+        ]
+      },
+      {
+        "line": 669,
+        "head": "20",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "6,5,5,5,5,5,4,4,4,4"
+          }
+        ]
+      },
+      {
+        "line": 671,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "KNOWN",
+            "value": "4,2"
+          }
+        ]
+      },
+      {
+        "line": 672,
+        "head": "2",
+        "raw_tokens": [
+          {
+            "key": "KNOWN",
+            "value": "5,2"
+          }
+        ]
+      },
+      {
+        "line": 673,
+        "head": "3",
+        "raw_tokens": [
+          {
+            "key": "KNOWN",
+            "value": "5,3,0"
+          }
+        ]
+      },
+      {
+        "line": 674,
+        "head": "4",
+        "raw_tokens": [
+          {
+            "key": "KNOWN",
+            "value": "6,3,1"
+          }
+        ]
+      },
+      {
+        "line": 675,
+        "head": "5",
+        "raw_tokens": [
+          {
+            "key": "KNOWN",
+            "value": "6,4,2,0"
+          }
+        ]
+      },
+      {
+        "line": 676,
+        "head": "6",
+        "raw_tokens": [
+          {
+            "key": "KNOWN",
+            "value": "7,4,2,1"
+          }
+        ]
+      },
+      {
+        "line": 677,
+        "head": "7",
+        "raw_tokens": [
+          {
+            "key": "KNOWN",
+            "value": "7,5,3,2,0"
+          }
+        ]
+      },
+      {
+        "line": 678,
+        "head": "8",
+        "raw_tokens": [
+          {
+            "key": "KNOWN",
+            "value": "8,5,3,2,1"
+          }
+        ]
+      },
+      {
+        "line": 679,
+        "head": "9",
+        "raw_tokens": [
+          {
+            "key": "KNOWN",
+            "value": "8,5,4,3,2,0"
+          }
+        ]
+      },
+      {
+        "line": 680,
+        "head": "10",
+        "raw_tokens": [
+          {
+            "key": "KNOWN",
+            "value": "9,5,4,3,2,1"
+          }
+        ]
+      },
+      {
+        "line": 681,
+        "head": "11",
+        "raw_tokens": [
+          {
+            "key": "KNOWN",
+            "value": "9,5,5,4,3,2,0"
+          }
+        ]
+      },
+      {
+        "line": 682,
+        "head": "12",
+        "raw_tokens": [
+          {
+            "key": "KNOWN",
+            "value": "9,5,5,4,3,2,1"
+          }
+        ]
+      },
+      {
+        "line": 683,
+        "head": "13",
+        "raw_tokens": [
+          {
+            "key": "KNOWN",
+            "value": "9,5,5,4,4,3,2,0"
+          }
+        ]
+      },
+      {
+        "line": 684,
+        "head": "14",
+        "raw_tokens": [
+          {
+            "key": "KNOWN",
+            "value": "9,5,5,4,4,3,2,1"
+          }
+        ]
+      },
+      {
+        "line": 685,
+        "head": "15",
+        "raw_tokens": [
+          {
+            "key": "KNOWN",
+            "value": "9,5,5,4,4,4,3,2,0"
+          }
+        ]
+      },
+      {
+        "line": 686,
+        "head": "16",
+        "raw_tokens": [
+          {
+            "key": "KNOWN",
+            "value": "9,5,5,4,4,4,3,2,1"
+          }
+        ]
+      },
+      {
+        "line": 687,
+        "head": "17",
+        "raw_tokens": [
+          {
+            "key": "KNOWN",
+            "value": "9,5,5,4,4,4,3,3,2,0"
+          }
+        ]
+      },
+      {
+        "line": 688,
+        "head": "18",
+        "raw_tokens": [
+          {
+            "key": "KNOWN",
+            "value": "9,5,5,4,4,4,3,3,2,1"
+          }
+        ]
+      },
+      {
+        "line": 689,
+        "head": "19",
+        "raw_tokens": [
+          {
+            "key": "KNOWN",
+            "value": "9,5,5,4,4,4,3,3,3,2"
+          }
+        ]
+      },
+      {
+        "line": 690,
+        "head": "20",
+        "raw_tokens": [
+          {
+            "key": "KNOWN",
+            "value": "9,5,5,4,4,4,3,3,3,3"
+          }
+        ]
+      },
+      {
+        "line": 693,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "SPELLKNOWN",
+            "value": "CLASS|Cleric (Spontaneous)=1|Obscuring Mist|Cleric (Spontaneous)=2|Wind Wall|Cleric (Spontaneous)=3|Gaseous Form|Cleric (Spontaneous)=4|Air Walk|Cleric (Spontaneous)=5|Control Winds|Cleric (Spontaneous)=6|Chain Lightning|Cleric (Spontaneous)=7|Control Weather|Cleric (Spontaneous)=8|Whirlwind|Cleric (Spontaneous)=9|Elemental Swarm|PREDOMAIN:1,Air"
+          }
+        ]
+      },
+      {
+        "line": 695,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "SPELLKNOWN",
+            "value": "CLASS|Cleric (Spontaneous)=1|Calm Animals|Cleric (Spontaneous)=2|Hold Animal|Cleric (Spontaneous)=3|Dominate Animal|Cleric (Spontaneous)=4|Summon Nature's Ally IV|Cleric (Spontaneous)=5|Commune with Nature|Cleric (Spontaneous)=6|Antilife Shell|Cleric (Spontaneous)=7|Animal Shapes|Cleric (Spontaneous)=8|Summon Nature's Ally VIII|Cleric (Spontaneous)=9|Shapechange|PREDOMAIN:1,Animal"
+          }
+        ]
+      },
+      {
+        "line": 697,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "SPELLKNOWN",
+            "value": "CLASS|Cleric (Spontaneous)=1|Protection from Law|Cleric (Spontaneous)=2|Shatter|Cleric (Spontaneous)=3|Magic Circle Against Law|Cleric (Spontaneous)=4|Chaos Hammer|Cleric (Spontaneous)=5|Dispel Law|Cleric (Spontaneous)=6|Animate Objects|Cleric (Spontaneous)=7|Word of Chaos|Cleric (Spontaneous)=8|Cloak of Chaos|Cleric (Spontaneous)=9|Summon Monster IX|PREDOMAIN:1,Chaos"
+          }
+        ]
+      },
+      {
+        "line": 699,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "SPELLKNOWN",
+            "value": "CLASS|Cleric (Spontaneous)=1|Cause Fear|Cleric (Spontaneous)=2|Death Knell|Cleric (Spontaneous)=3|Animate Dead|Cleric (Spontaneous)=4|Death Ward|Cleric (Spontaneous)=5|Slay Living|Cleric (Spontaneous)=6|Create Undead|Cleric (Spontaneous)=7|Destruction|Cleric (Spontaneous)=8|Create Greater Undead|Cleric (Spontaneous)=9|Wail of the Banshee|PREDOMAIN:1,Death"
+          }
+        ]
+      },
+      {
+        "line": 701,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "SPELLKNOWN",
+            "value": "CLASS|Cleric (Spontaneous)=1|Inflict Light Wounds|Cleric (Spontaneous)=2|Shatter|Cleric (Spontaneous)=3|Contagion|Cleric (Spontaneous)=4|Inflict Critical Wounds|Cleric (Spontaneous)=5|Inflict Light Wounds (Mass)|Cleric (Spontaneous)=6|Harm|Cleric (Spontaneous)=7|Disintegrate|Cleric (Spontaneous)=8|Earthquake|Cleric (Spontaneous)=9|Implosion|PREDOMAIN:1,Destruction"
+          }
+        ]
+      },
+      {
+        "line": 703,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "SPELLKNOWN",
+            "value": "CLASS|Cleric (Spontaneous)=1|Magic Stone|Cleric (Spontaneous)=2|Soften Earth and Stone|Cleric (Spontaneous)=3|Stone Shape|Cleric (Spontaneous)=4|Spike Stones|Cleric (Spontaneous)=5|Wall of Stone|Cleric (Spontaneous)=6|Stoneskin|Cleric (Spontaneous)=7|Earthquake|Cleric (Spontaneous)=8|Iron Body|Cleric (Spontaneous)=9|Elemental Swarm|PREDOMAIN:1,Earth"
+          }
+        ]
+      },
+      {
+        "line": 705,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "SPELLKNOWN",
+            "value": "CLASS|Cleric (Spontaneous)=1|Protection from Good|Cleric (Spontaneous)=2|Desecrate|Cleric (Spontaneous)=3|Magic Circle Against Good|Cleric (Spontaneous)=4|Unholy Blight|Cleric (Spontaneous)=5|Dispel Good|Cleric (Spontaneous)=6|Create Undead|Cleric (Spontaneous)=7|Blasphemy|Cleric (Spontaneous)=8|Unholy Aura|Cleric (Spontaneous)=9|Summon Monster IX|PREDOMAIN:1,Evil"
+          }
+        ]
+      },
+      {
+        "line": 707,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "SPELLKNOWN",
+            "value": "CLASS|Cleric (Spontaneous)=1|Burning Hands|Cleric (Spontaneous)=2|Produce Flame|Cleric (Spontaneous)=3|Resist Energy|Cleric (Spontaneous)=4|Wall of Fire|Cleric (Spontaneous)=5|Fire Shield|Cleric (Spontaneous)=6|Fire Seeds|Cleric (Spontaneous)=7|Fire Storm|Cleric (Spontaneous)=8|Incendiary Cloud|Cleric (Spontaneous)=9|Elemental Swarm|PREDOMAIN:1,Fire"
+          }
+        ]
+      },
+      {
+        "line": 709,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "SPELLKNOWN",
+            "value": "CLASS|Cleric (Spontaneous)=1|Protection from Evil|Cleric (Spontaneous)=2|Aid|Cleric (Spontaneous)=3|Magic Circle Against Evil|Cleric (Spontaneous)=4|Holy Smite|Cleric (Spontaneous)=5|Dispel Evil|Cleric (Spontaneous)=6|Blade Barrier|Cleric (Spontaneous)=7|Holy Word|Cleric (Spontaneous)=8|Holy Aura|Cleric (Spontaneous)=9|Summon Monster IX|PREDOMAIN:1,Good"
+          }
+        ]
+      },
+      {
+        "line": 711,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "SPELLKNOWN",
+            "value": "CLASS|Cleric (Spontaneous)=1|Cure Light Wounds|Cleric (Spontaneous)=2|Cure Moderate Wounds|Cleric (Spontaneous)=3|Cure Serious Wounds|Cleric (Spontaneous)=4|Cure Critical Wounds|Cleric (Spontaneous)=5|Cure Light Wounds (Mass)|Cleric (Spontaneous)=6|Heal|Cleric (Spontaneous)=7|Regenerate|Cleric (Spontaneous)=8|Cure Critical Wounds (Mass)|Cleric (Spontaneous)=9|Heal (Mass)|PREDOMAIN:1,Healing"
+          }
+        ]
+      },
+      {
+        "line": 713,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "SPELLKNOWN",
+            "value": "CLASS|Cleric (Spontaneous)=1|Detect Secret Doors|Cleric (Spontaneous)=2|Detect Thoughts|Cleric (Spontaneous)=3|Clairaudience/Clairvoyance|Cleric (Spontaneous)=4|Divination|Cleric (Spontaneous)=5|True Seeing|Cleric (Spontaneous)=6|Find the Path|Cleric (Spontaneous)=7|Legend Lore|Cleric (Spontaneous)=8|Discern Location|Cleric (Spontaneous)=9|Foresight|PREDOMAIN:1,Knowledge"
+          }
+        ]
+      },
+      {
+        "line": 715,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "SPELLKNOWN",
+            "value": "CLASS|Cleric (Spontaneous)=1|Protection from Chaos|Cleric (Spontaneous)=2|Calm Emotions|Cleric (Spontaneous)=3|Magic Circle against Chaos|Cleric (Spontaneous)=4|Order's Wrath|Cleric (Spontaneous)=5|Dispel Chaos|Cleric (Spontaneous)=6|Hold Monster|Cleric (Spontaneous)=7|Dictum|Cleric (Spontaneous)=8|Shield of Law|Cleric (Spontaneous)=9|Summon Monster IX|PREDOMAIN:1,Law"
+          }
+        ]
+      },
+      {
+        "line": 717,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "SPELLKNOWN",
+            "value": "CLASS|Cleric (Spontaneous)=1|Entropic Shield|Cleric (Spontaneous)=2|Aid|Cleric (Spontaneous)=3|Protection from Energy|Cleric (Spontaneous)=4|Freedom of Movement|Cleric (Spontaneous)=5|Break Enchantment|Cleric (Spontaneous)=6|Mislead|Cleric (Spontaneous)=7|Spell Turning|Cleric (Spontaneous)=8|Moment of Prescience|Cleric (Spontaneous)=9|Miracle|PREDOMAIN:1,Luck"
+          }
+        ]
+      },
+      {
+        "line": 719,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "SPELLKNOWN",
+            "value": "CLASS|Cleric (Spontaneous)=1|Magic Aura|Cleric (Spontaneous)=2|Identify|Cleric (Spontaneous)=3|Dispel Magic|Cleric (Spontaneous)=4|Imbue with Spell Ability|Cleric (Spontaneous)=5|Spell Resistance|Cleric (Spontaneous)=6|Antimagic Field|Cleric (Spontaneous)=7|Spell Turning|Cleric (Spontaneous)=8|Protection from Spells|Cleric (Spontaneous)=9|Mage's Disjunction|PREDOMAIN:1,Magic"
+          }
+        ]
+      },
+      {
+        "line": 721,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "SPELLKNOWN",
+            "value": "CLASS|Cleric (Spontaneous)=1|Entangle|Cleric (Spontaneous)=2|Barkskin|Cleric (Spontaneous)=3|Plant Growth|Cleric (Spontaneous)=4|Command Plants|Cleric (Spontaneous)=5|Wall of Thorns|Cleric (Spontaneous)=6|Repel Wood|Cleric (Spontaneous)=7|Animate Plants|Cleric (Spontaneous)=8|Control Plants|Cleric (Spontaneous)=9|Shambler|PREDOMAIN:1,Plant"
+          }
+        ]
+      },
+      {
+        "line": 723,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "SPELLKNOWN",
+            "value": "CLASS|Cleric (Spontaneous)=1|Sanctuary|Cleric (Spontaneous)=2|Shield Other|Cleric (Spontaneous)=3|Protection from Energy|Cleric (Spontaneous)=4|Spell Immunity|Cleric (Spontaneous)=5|Spell Resistance|Cleric (Spontaneous)=6|Antimagic Field|Cleric (Spontaneous)=7|Repulsion|Cleric (Spontaneous)=8|Mind Blank|Cleric (Spontaneous)=9|Prismatic Sphere|PREDOMAIN:1,Protection"
+          }
+        ]
+      },
+      {
+        "line": 725,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "SPELLKNOWN",
+            "value": "CLASS|Cleric (Spontaneous)=1|Enlarge Person|Cleric (Spontaneous)=2|Bull's Strength|Cleric (Spontaneous)=3|Magic Vestment|Cleric (Spontaneous)=4|Spell Immunity|Cleric (Spontaneous)=5|Righteous Might|Cleric (Spontaneous)=6|Stoneskin|Cleric (Spontaneous)=7|Grasping Hand|Cleric (Spontaneous)=8|Clenched Fist|Cleric (Spontaneous)=9|Crushing Hand|PREDOMAIN:1,Strength"
+          }
+        ]
+      },
+      {
+        "line": 727,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "SPELLKNOWN",
+            "value": "CLASS|Cleric (Spontaneous)=1|Endure Elements|Cleric (Spontaneous)=2|Heat Metal|Cleric (Spontaneous)=3|Searing Light|Cleric (Spontaneous)=4|Fire Shield|Cleric (Spontaneous)=5|Flame Strike|Cleric (Spontaneous)=6|Fire Seeds|Cleric (Spontaneous)=7|Sunbeam|Cleric (Spontaneous)=8|Sunburst|Cleric (Spontaneous)=9|Prismatic Sphere|PREDOMAIN:1,Sun"
+          }
+        ]
+      },
+      {
+        "line": 729,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "SPELLKNOWN",
+            "value": "CLASS|Cleric (Spontaneous)=1|Longstrider|Cleric (Spontaneous)=2|Locate Object|Cleric (Spontaneous)=3|Fly|Cleric (Spontaneous)=4|Dimension Door|Cleric (Spontaneous)=5|Teleport|Cleric (Spontaneous)=6|Find the Path|Cleric (Spontaneous)=7|Teleport (Greater)|Cleric (Spontaneous)=8|Phase Door|Cleric (Spontaneous)=9|Astral Projection|PREDOMAIN:1,Travel"
+          }
+        ]
+      },
+      {
+        "line": 731,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "SPELLKNOWN",
+            "value": "CLASS|Cleric (Spontaneous)=1|Disguise Self|Cleric (Spontaneous)=2|Invisibility|Cleric (Spontaneous)=3|Nondetection|Cleric (Spontaneous)=4|Confusion|Cleric (Spontaneous)=5|False Vision|Cleric (Spontaneous)=6|Mislead|Cleric (Spontaneous)=7|Screen|Cleric (Spontaneous)=8|Polymorph Any Object|Cleric (Spontaneous)=9|Time Stop|PREDOMAIN:1,Trickery"
+          }
+        ]
+      },
+      {
+        "line": 733,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "SPELLKNOWN",
+            "value": "CLASS|Cleric (Spontaneous)=1|Magic Weapon|Cleric (Spontaneous)=2|Spiritual Weapon|Cleric (Spontaneous)=3|Magic Vestment|Cleric (Spontaneous)=4|Divine Power|Cleric (Spontaneous)=5|Flame Strike|Cleric (Spontaneous)=6|Blade Barrier|Cleric (Spontaneous)=7|Power Word Blind|Cleric (Spontaneous)=8|Power Word Stun|Cleric (Spontaneous)=9|Power Word Kill|PREDOMAIN:1,War"
+          }
+        ]
+      },
+      {
+        "line": 735,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "SPELLKNOWN",
+            "value": "CLASS|Cleric (Spontaneous)=1|Obscuring Mist|Cleric (Spontaneous)=2|Fog Cloud|Cleric (Spontaneous)=3|Water Breathing|Cleric (Spontaneous)=4|Control Water|Cleric (Spontaneous)=5|Ice Storm|Cleric (Spontaneous)=6|Cone of Cold|Cleric (Spontaneous)=7|Acid Fog|Cleric (Spontaneous)=8|Horrid Wilting|Cleric (Spontaneous)=9|Elemental Swarm|PREDOMAIN:1,Water"
+          }
+        ]
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/wizards_of_the_coast/unearthed_arcana/ua_classes.lst",
+    "sha256": "d1336b89b8176a02ef798f7a9babe19ad501844f34f8b96f2e3d10a0845d995c",
+    "line": 626,
+    "record_key": "Cleric (Spontaneous)"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

@@ -1,0 +1,48 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-23T09:37:54Z",
+  "data": {
+    "key": "Mythic Path Ability ~ Binding Ritual",
+    "name": "Binding Ritual",
+    "description": "You have learned the eldritch rituals required to draw creatures from the planes into your presence. If you are a spellcaster, you add the following spells to your list of spells known: binding, dimensional anchor, magic circle against chaos, magic circle against evil, magic circle against good, magic circle against law, planar binding, planar binding (greater), and planar binding (lesser). If these spells are not normally on your class list, you add them to your list of spells known at the level they appear on the sorcerer/wizard spell list, though you do not gain spells whose level exceeds the level of spells your class can cast. &nl; Whether or not you are a spellcaster, you can expend one use of your mythic power to create a magic circle (of any type) as part of a calling diagram; if you expend an additional use of your mythic power, this diagram is fortified with dimensional anchor. If you are at least 9th level, you may also spend two uses of your mythic power to cast lesser planar binding as a spell-like ability. If you are at least 11th level and 6th tier, you can expend three uses of your mythic power to cast planar binding as a spell-like ability. If you are at least 15th level and 9th tier, you can expend four uses of your mythic power to cast greater planar binding as a spell-like ability. For all these effects, treat your mythic tier as your caster level, unless your own caster level is higher.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Mythic Path Ability ~ Binding Ritual"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Mythic Path Ability.SpecialQuality.Supernatural"
+      },
+      {
+        "key": "PREVARGTEQ",
+        "value": "MythicTierLevel,3"
+      },
+      {
+        "key": "DESC",
+        "value": "You have learned the eldritch rituals required to draw creatures from the planes into your presence. If you are a spellcaster, you add the following spells to your list of spells known: binding, dimensional anchor, magic circle against chaos, magic circle against evil, magic circle against good, magic circle against law, planar binding, planar binding (greater), and planar binding (lesser). If these spells are not normally on your class list, you add them to your list of spells known at the level they appear on the sorcerer/wizard spell list, though you do not gain spells whose level exceeds the level of spells your class can cast. &nl; Whether or not you are a spellcaster, you can expend one use of your mythic power to create a magic circle (of any type) as part of a calling diagram; if you expend an additional use of your mythic power, this diagram is fortified with dimensional anchor. If you are at least 9th level, you may also spend two uses of your mythic power to cast lesser planar binding as a spell-like ability. If you are at least 11th level and 6th tier, you can expend three uses of your mythic power to cast planar binding as a spell-like ability. If you are at least 15th level and 9th tier, you can expend four uses of your mythic power to cast greater planar binding as a spell-like ability. For all these effects, treat your mythic tier as your caster level, unless your own caster level is higher."
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/cohorts_and_companions/support/cac_abilities_ma.lst",
+    "sha256": "15e5f094e559cc5f4ad3a2dc055ccd2bea3b0a0497d8359444e27dcd30659720",
+    "line": 3,
+    "record_key": "Mythic Path Ability ~ Binding Ritual"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

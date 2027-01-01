@@ -1,0 +1,214 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T18:01:32Z",
+  "data": {
+    "key": "Confidence Artist",
+    "name": "Confidence Artist",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "HD",
+        "value": "6"
+      },
+      {
+        "key": "TYPE",
+        "value": "PC.Advanced"
+      },
+      {
+        "key": "MAXLEVEL",
+        "value": "10"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.23"
+      },
+      {
+        "key": "BONUS",
+        "value": "COMBAT|BASEAB|classlevel(\"APPLIEDAS=NONEPIC\")/2"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|BASE.Fortitude|classlevel(\"APPLIEDAS=NONEPIC\")/3"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|BASE.Reflex|(classlevel(\"APPLIEDAS=NONEPIC\")+3)*2/5"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|BASE.Will|classlevel(\"APPLIEDAS=NONEPIC\")/2+2"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|ClassDefense|(CL+1)/2"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|Reputation|(CL-1)/4"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|Action|CL*6"
+      },
+      {
+        "key": "FACT",
+        "value": "Abb|ConArt"
+      }
+    ],
+    "class_lines": [
+      {
+        "line": 66,
+        "head": "CLASS:Confidence Artist",
+        "raw_tokens": [
+          {
+            "key": "PRESKILL",
+            "value": "3,Bluff=6,Gather Information=6,Sleight of Hand=6"
+          }
+        ]
+      },
+      {
+        "line": 68,
+        "head": "CLASS:Confidence Artist",
+        "raw_tokens": [
+          {
+            "key": "STARTSKILLPTS",
+            "value": "5"
+          },
+          {
+            "key": "CSKILL",
+            "value": "Bluff|Concentration|Diplomacy|Disguise|Forgery|Gamble|Gather Information|Intimidate|Knowledge (Behavioral Sciences)|Knowledge (Current Events)|Knowledge (Popular Culture)|Knowledge (Streetwise)|Listen|Perform (Act)|Perform (Sing)|Profession|READ/WRITE LANGUAGE|Research|Sense Motive|Sleight of Hand|SPEAK LANGUAGE|Spot"
+          }
+        ]
+      },
+      {
+        "line": 69,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "SAB",
+            "value": "Self Confidence (Confidence Artist)"
+          }
+        ]
+      },
+      {
+        "line": 70,
+        "head": "2",
+        "raw_tokens": [
+          {
+            "key": "SAB",
+            "value": "Hidden Motives"
+          }
+        ]
+      },
+      {
+        "line": 71,
+        "head": "3",
+        "raw_tokens": [
+          {
+            "key": "ADD",
+            "value": "ABILITY|FEAT|NORMAL|TYPE=ConArtist"
+          }
+        ]
+      },
+      {
+        "line": 72,
+        "head": "4",
+        "raw_tokens": [
+          {
+            "key": "SAB",
+            "value": "Sympathetic Ear"
+          },
+          {
+            "key": "BONUS",
+            "value": "SKILL|Gather Information|CL|TYPE=Circumstance"
+          }
+        ]
+      },
+      {
+        "line": 73,
+        "head": "5",
+        "raw_tokens": [
+          {
+            "key": "SAB",
+            "value": "Sticky Fingers"
+          },
+          {
+            "key": "BONUS",
+            "value": "SKILL|Sleight of Hand|CL|TYPE=Circumstance"
+          }
+        ]
+      },
+      {
+        "line": 74,
+        "head": "6",
+        "raw_tokens": [
+          {
+            "key": "ADD",
+            "value": "ABILITY|FEAT|NORMAL|TYPE=ConArtist"
+          }
+        ]
+      },
+      {
+        "line": 75,
+        "head": "7",
+        "raw_tokens": [
+          {
+            "key": "SAB",
+            "value": "Honest Eyes"
+          },
+          {
+            "key": "BONUS",
+            "value": "SKILL|Diplomacy|CL|TYPE=Circumstance"
+          }
+        ]
+      },
+      {
+        "line": 76,
+        "head": "8",
+        "raw_tokens": [
+          {
+            "key": "SAB",
+            "value": "Shift the Blame"
+          }
+        ]
+      },
+      {
+        "line": 77,
+        "head": "9",
+        "raw_tokens": [
+          {
+            "key": "ADD",
+            "value": "ABILITY|FEAT|NORMAL|TYPE=ConArtist"
+          }
+        ]
+      },
+      {
+        "line": 78,
+        "head": "10",
+        "raw_tokens": [
+          {
+            "key": "SAB",
+            "value": "Utterly Convincing"
+          }
+        ]
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "modern/the_game_mechanics/modern_players_companion/mpc_classes.lst",
+    "sha256": "0075a025beb2eb545ed8ec67c8ed9da097ad410e1ea9631083ddcbd8ae50c5eb",
+    "line": 64,
+    "record_key": "Confidence Artist"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

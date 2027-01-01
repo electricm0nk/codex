@@ -1,0 +1,254 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:53:25Z",
+  "data": {
+    "key": "Maestro of Dissonance",
+    "name": "Maestro of Dissonance",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "HD",
+        "value": "4"
+      },
+      {
+        "key": "TYPE",
+        "value": "PC.Prestige"
+      },
+      {
+        "key": "MAXLEVEL",
+        "value": "10"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.13"
+      },
+      {
+        "key": "BONUS",
+        "value": "COMBAT|BASEAB|classlevel(\"APPLIEDAS=NONEPIC\")/2|TYPE=Base.REPLACE"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|BASE.Fortitude,BASE.Reflex|classlevel(\"APPLIEDAS=NONEPIC\")/3"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|BASE.Will|classlevel(\"APPLIEDAS=NONEPIC\")/2+2"
+      },
+      {
+        "key": "FACT",
+        "value": "Abb|MaDi"
+      }
+    ],
+    "class_lines": [
+      {
+        "line": 103,
+        "head": "CLASS:Maestro of Dissonance",
+        "raw_tokens": [
+          {
+            "key": "PREABILITY",
+            "value": "1,CATEGORY=FEAT,Blindfight"
+          },
+          {
+            "key": "PRESKILL",
+            "value": "3,Listen=4,Perform=4,Spellcraft=8"
+          },
+          {
+            "key": "PRESPELL",
+            "value": "1,Discordant Bolt"
+          },
+          {
+            "key": "PRESPELLTYPE",
+            "value": "2,Arcane=3"
+          }
+        ]
+      },
+      {
+        "line": 105,
+        "head": "CLASS:Maestro of Dissonance",
+        "raw_tokens": [
+          {
+            "key": "STARTSKILLPTS",
+            "value": "2"
+          },
+          {
+            "key": "CSKILL",
+            "value": "Concentration|TYPE=Craft|TYPE=Knowledge|Listen|Perform|TYPE=Profession|Scry|Speak Language|Spellcraft"
+          }
+        ]
+      },
+      {
+        "line": 106,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "VISION",
+            "value": "Blindsight"
+          },
+          {
+            "key": "SAB",
+            "value": "Blindsight % ft.|MaestroBlindsight"
+          },
+          {
+            "key": "BONUS",
+            "value": "VAR|MaestroBlindsight|15"
+          },
+          {
+            "key": "BONUS",
+            "value": "VISION|Blindsight|MaestroBlindsight"
+          },
+          {
+            "key": "DEFINE",
+            "value": "MaestroBlindsight|0"
+          },
+          {
+            "key": "ADD",
+            "value": "SPELLCASTER|ANY"
+          }
+        ]
+      },
+      {
+        "line": 107,
+        "head": "2",
+        "raw_tokens": [
+          {
+            "key": "ADD",
+            "value": "SPELLCASTER|ANY"
+          }
+        ]
+      },
+      {
+        "line": 108,
+        "head": "3",
+        "raw_tokens": [
+          {
+            "key": "SAB",
+            "value": "Amplify Sounds (+%)|AmplifySounds"
+          },
+          {
+            "key": "BONUS",
+            "value": "VAR|AmplifySounds|CL/3"
+          },
+          {
+            "key": "DEFINE",
+            "value": "AmplifySounds|0"
+          },
+          {
+            "key": "ADD",
+            "value": "SPELLCASTER|ANY"
+          }
+        ]
+      },
+      {
+        "line": 109,
+        "head": "4",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "VAR|MaestroBlindsight|15"
+          },
+          {
+            "key": "ADD",
+            "value": "SPELLCASTER|ANY"
+          }
+        ]
+      },
+      {
+        "line": 110,
+        "head": "5",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "ABILITYPOOL|Maestro of Dissonance Feat|1"
+          },
+          {
+            "key": "ADD",
+            "value": "SPELLCASTER|ANY"
+          }
+        ]
+      },
+      {
+        "line": 111,
+        "head": "6",
+        "raw_tokens": [
+          {
+            "key": "ADD",
+            "value": "SPELLCASTER|ANY"
+          }
+        ]
+      },
+      {
+        "line": 112,
+        "head": "7",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "VAR|MaestroBlindsight|15"
+          },
+          {
+            "key": "ADD",
+            "value": "SPELLCASTER|ANY"
+          }
+        ]
+      },
+      {
+        "line": 113,
+        "head": "8",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "ABILITYPOOL|Maestro of Dissonance Feat|1"
+          },
+          {
+            "key": "ADD",
+            "value": "SPELLCASTER|ANY"
+          }
+        ]
+      },
+      {
+        "line": 114,
+        "head": "9",
+        "raw_tokens": [
+          {
+            "key": "ADD",
+            "value": "SPELLCASTER|ANY"
+          }
+        ]
+      },
+      {
+        "line": 115,
+        "head": "10",
+        "raw_tokens": [
+          {
+            "key": "SAB",
+            "value": "Deafening Cry"
+          },
+          {
+            "key": "BONUS",
+            "value": "VAR|MaestroBlindsight|15"
+          },
+          {
+            "key": "ADD",
+            "value": "SPELLCASTER|ANY"
+          }
+        ]
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/fantasy_flight_games/legends_and_lairs/school_of_evocation/schoolevocation_classes.lst",
+    "sha256": "16499503c5cc87bc6acc09c100ae52900690fccc124c4d0b2407277450c39b8f",
+    "line": 101,
+    "record_key": "Maestro of Dissonance"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

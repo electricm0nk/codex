@@ -1,0 +1,80 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-16T00:51:41Z",
+  "data": {
+    "key": "Red Tongue ~ Seed of Discord",
+    "name": "Seed of Discord",
+    "class": "Skald",
+    "description": "The fiery outlook of the red tongue imparts instinctual knowledge to invest arcane energy into his proclamations and denouncements. The red tongue gains bonus spells at the appropriate levels.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Red Tongue ~ Seed of Discord"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Skald Class Feature.Red Tongue Class Feature.SpecialQuality.Supernatural"
+      },
+      {
+        "key": "DESC",
+        "value": "The fiery outlook of the red tongue imparts instinctual knowledge to invest arcane energy into his proclamations and denouncements. The red tongue gains bonus spells at the appropriate levels."
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.26"
+      },
+      {
+        "key": "SPELLKNOWN",
+        "value": "CLASS|Skald=1|Doom|PRECLASS:1,Skald=1"
+      },
+      {
+        "key": "SPELLKNOWN",
+        "value": "CLASS|Skald=2|Castigate|PRECLASS:1,Skald=4"
+      },
+      {
+        "key": "SPELLKNOWN",
+        "value": "CLASS|Skald=3|Charm Monster|PRECLASS:1,Skald=7"
+      },
+      {
+        "key": "SPELLKNOWN",
+        "value": "CLASS|Skald=4|Denounce|PRECLASS:1,Skald=10"
+      },
+      {
+        "key": "SPELLKNOWN",
+        "value": "CLASS|Skald=5|Command (Greater)|PRECLASS:1,Skald=13"
+      },
+      {
+        "key": "SPELLKNOWN",
+        "value": "CLASS|Skald=6|Eagle's Splendor (Mass)|PRECLASS:1,Skald=16"
+      },
+      {
+        "key": "TYPE",
+        "value": "PFSLegal"
+      },
+      {
+        "key": "PRETYPE",
+        "value": "1,PFSLegal"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/blood_of_the_beast/botb_abilities_class.lst",
+    "sha256": "d2d24209b4a19a9f3fa7171cd3f015de0fe07c16a9dfeb9ebfa9a54b44707cc6",
+    "line": 772,
+    "record_key": "Red Tongue ~ Seed of Discord"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

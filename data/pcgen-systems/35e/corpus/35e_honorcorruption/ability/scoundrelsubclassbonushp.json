@@ -1,0 +1,52 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:21:11Z",
+  "data": {
+    "key": "ScoundrelSubClassBonusHP",
+    "name": "ScoundrelSubClassBonusHP",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Subclass.Hidden.ScoundrelHP"
+      },
+      {
+        "key": "STACK",
+        "value": "YES"
+      },
+      {
+        "key": "MULT",
+        "value": "YES"
+      },
+      {
+        "key": "CHOOSE",
+        "value": "STRING|1|10|2|3|4|5|6|7|8|9"
+      },
+      {
+        "key": "BONUS",
+        "value": "HP|CURRENTMAX|%CHOICE"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/alea_publishing_group/honor_and_corruption/honorcorruption_abilities_template.lst",
+    "sha256": "383952e0fef08b54b4b3ca434475b8dd02228f89c5c71cee8c47d9dc5b64a017",
+    "line": 24,
+    "record_key": "ScoundrelSubClassBonusHP"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

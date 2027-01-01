@@ -5,7 +5,7 @@
     "cost_gp": 121500.0,
     "description": "A metamagic rod letting its wielder cast up to three spells per day that daze affected creatures, as though using the Dazing Spell feat.",
     "key": "Rod (Dazing/Greater)",
-    "name": "Metamagic Rod of [NAME]",
+    "name": "Rod (Dazing/Greater)",
     "raw_bonus_chains": [],
     "raw_tokens": [
       {

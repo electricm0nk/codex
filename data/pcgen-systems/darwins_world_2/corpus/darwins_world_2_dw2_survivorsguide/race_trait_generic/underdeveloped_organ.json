@@ -1,0 +1,86 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T18:05:33Z",
+  "data": {
+    "key": "Underdeveloped Organ",
+    "name": "Underdeveloped Organ",
+    "description": "Your %1 is not completely developed and you receive penalties as a result.",
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "Defect"
+      },
+      {
+        "key": "TYPE",
+        "value": "MutantAbility.Defect"
+      },
+      {
+        "key": "VISIBLE",
+        "value": "YES"
+      },
+      {
+        "key": "SAB",
+        "value": "Mute|PREABILITY:1,CATEGORY=Defect,Underdeveloped Organ (Voice Box)"
+      },
+      {
+        "key": "SAB",
+        "value": "Easily winded (no movement faster than 2x base speed)|PREABILITY:1,CATEGORY=Defect,Underdeveloped Organ (Lung)"
+      },
+      {
+        "key": "SAB",
+        "value": "Poor metabolism (you require 2x the normal amount of food daily.)|PREABILITY:1,CATEGORY=Defect,Underdeveloped Organ (Intestines)"
+      },
+      {
+        "key": "SAB",
+        "value": "Poor musculature (-2 to Strength)|PREABILITY:1,CATEGORY=Defect,Underdeveloped Organ (Muscles)"
+      },
+      {
+        "key": "SAB",
+        "value": "Poor sense of balance and hearing (-2 to Balance, Listen checks)|PREABILITY:1,CATEGORY=Defect,Underdeveloped Organ (Inner Ear)"
+      },
+      {
+        "key": "DESC",
+        "value": "Your %1 is not completely developed and you receive penalties as a result.|%CHOICE"
+      },
+      {
+        "key": "STACK",
+        "value": "NO"
+      },
+      {
+        "key": "MULT",
+        "value": "YES"
+      },
+      {
+        "key": "CHOOSE",
+        "value": "STRING|Inner Ear|Intestines|Lung|Muscles|Voice Box"
+      },
+      {
+        "key": "BONUS",
+        "value": "SKILL|Balance,Listen|-2|PREABILITY:1,CATEGORY=Defect,Underdeveloped Organ (Inner Ear)"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|STR|-2|PREABILITY:1,CATEGORY=Defect,Underdeveloped Organ (Muscles)"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.91"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "darwins_world_2/rpg_objects/darwins_world_2/survivors_guide/dw2sg_abilities_race.lst",
+    "sha256": "77bfc16bf65e67f33b50c7fed8d7613866864d32c4f5049e14313739984b328b",
+    "line": 52,
+    "record_key": "Underdeveloped Organ"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

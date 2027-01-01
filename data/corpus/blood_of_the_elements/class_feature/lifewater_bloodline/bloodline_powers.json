@@ -1,0 +1,52 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T06:47:31Z",
+  "data": {
+    "key": "Lifewater Bloodline ~ Bloodline Powers",
+    "name": "Bloodline Powers",
+    "class": "Sorcerer",
+    "description": "Your powers are revitalizing rather than destructive.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Lifewater Bloodline ~ Bloodline Powers"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Class Feature.Sorcerer Class Feature"
+      },
+      {
+        "key": "DESC",
+        "value": "Your powers are revitalizing rather than destructive."
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.15"
+      },
+      {
+        "key": "ASPECT",
+        "value": "MasterAbility|ElementalBloodlinePowers"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/blood_of_the_elements/bote_abilities_class.lst",
+    "sha256": "f0d2fe196e1c8e42ad1b593d24449078995501195f0311654082893f218b7069",
+    "line": 18,
+    "record_key": "Lifewater Bloodline ~ Bloodline Powers"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

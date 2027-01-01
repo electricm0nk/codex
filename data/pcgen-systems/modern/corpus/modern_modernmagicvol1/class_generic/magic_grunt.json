@@ -1,0 +1,290 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T18:01:27Z",
+  "data": {
+    "key": "Magic Grunt",
+    "name": "Magic Grunt",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "HD",
+        "value": "6"
+      },
+      {
+        "key": "TYPE",
+        "value": "PC.Advanced"
+      },
+      {
+        "key": "MAXLEVEL",
+        "value": "10"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.29"
+      },
+      {
+        "key": "BONUS",
+        "value": "COMBAT|BASEAB|classlevel(\"APPLIEDAS=NONEPIC\")*3/4"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|BASE.Fortitude,BASE.Reflex|classlevel(\"APPLIEDAS=NONEPIC\")/3"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|BASE.Will|(classlevel(\"APPLIEDAS=NONEPIC\")+3)*2/5"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|ClassDefense|(CL+1)/2"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|Reputation|(CL-1)/4"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|Action|CL*6"
+      },
+      {
+        "key": "FACT",
+        "value": "Abb|MGrnt"
+      },
+      {
+        "key": "FACT",
+        "value": "SpellType|Arcane"
+      }
+    ],
+    "class_lines": [
+      {
+        "line": 26,
+        "head": "CLASS:Magic Grunt",
+        "raw_tokens": [
+          {
+            "key": "PREABILITY",
+            "value": "1,CATEGORY=FEAT,Personal Firearms Proficiency"
+          },
+          {
+            "key": "PRESKILL",
+            "value": "2,Knowledge (Tactics)=3,Knowledge (Arcane Lore)=3"
+          },
+          {
+            "key": "PRESTAT",
+            "value": "1,INT=10"
+          },
+          {
+            "key": "PRETOTALAB",
+            "value": "3"
+          }
+        ]
+      },
+      {
+        "line": 28,
+        "head": "CLASS:Magic Grunt",
+        "raw_tokens": [
+          {
+            "key": "STARTSKILLPTS",
+            "value": "4"
+          },
+          {
+            "key": "CSKILL",
+            "value": "Climb|Concentration|Craft (Chemical)|Decipher Script|Hide|Jump|Knowledge (Arcane Lore)|Knowledge (Current Events)|Knowledge (History)|Knowledge (Popular Culture)|Knowledge (Tactics)|Move Silently|Navigate|Profession|READ/WRITE LANGUAGE|SPEAK LANGUAGE|Spellcraft|Spot|Survival|Swim|Use Magic Device"
+          }
+        ]
+      },
+      {
+        "line": 30,
+        "head": "CLASS:Magic Grunt",
+        "raw_tokens": [
+          {
+            "key": "SPELLSTAT",
+            "value": "INT"
+          },
+          {
+            "key": "KNOWNSPELLS",
+            "value": "LEVEL=0"
+          },
+          {
+            "key": "SPELLBOOK",
+            "value": "YES"
+          },
+          {
+            "key": "BONUS",
+            "value": "CASTERLEVEL|Magic Grunt|CL"
+          },
+          {
+            "key": "SPELLLIST",
+            "value": "1|Mage"
+          }
+        ]
+      },
+      {
+        "line": 32,
+        "head": "4",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "3,1"
+          }
+        ]
+      },
+      {
+        "line": 33,
+        "head": "5",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "4,2"
+          }
+        ]
+      },
+      {
+        "line": 34,
+        "head": "6",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "4,2,1"
+          }
+        ]
+      },
+      {
+        "line": 35,
+        "head": "7",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "4,3,2"
+          }
+        ]
+      },
+      {
+        "line": 36,
+        "head": "8",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "4,3,2,1"
+          }
+        ]
+      },
+      {
+        "line": 37,
+        "head": "9",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "4,3,3,2"
+          }
+        ]
+      },
+      {
+        "line": 38,
+        "head": "10",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "4,4,3,2,1"
+          }
+        ]
+      },
+      {
+        "line": 40,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "SAB",
+            "value": "Detect Magic"
+          }
+        ]
+      },
+      {
+        "line": 41,
+        "head": "2",
+        "raw_tokens": [
+          {
+            "key": "ADD",
+            "value": "ABILITY|FEAT|NORMAL|Magic Defense"
+          }
+        ]
+      },
+      {
+        "line": 42,
+        "head": "3:REPEATLEVEL:3",
+        "raw_tokens": [
+          {
+            "key": "ADD",
+            "value": "ABILITY|FEAT|NORMAL|TYPE=MagicGrunt"
+          }
+        ]
+      },
+      {
+        "line": 43,
+        "head": "4",
+        "raw_tokens": [
+          {
+            "key": "ADD",
+            "value": "ABILITY|FEAT|NORMAL|Focused"
+          }
+        ]
+      },
+      {
+        "line": 44,
+        "head": "5",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "ABILITYPOOL|Weapon Focus|1"
+          }
+        ]
+      },
+      {
+        "line": 45,
+        "head": "7",
+        "raw_tokens": [
+          {
+            "key": "ADD",
+            "value": "ABILITY|FEAT|NORMAL|Combat Casting"
+          }
+        ]
+      },
+      {
+        "line": 46,
+        "head": "8",
+        "raw_tokens": [
+          {
+            "key": "ADD",
+            "value": "ABILITY|FEAT|NORMAL|Armored Casting"
+          }
+        ]
+      },
+      {
+        "line": 47,
+        "head": "10",
+        "raw_tokens": [
+          {
+            "key": "ADD",
+            "value": "ABILITY|FEAT|NORMAL|Fork Spell"
+          }
+        ]
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "modern/the_game_mechanics/modern_magic/volume_1/modernmagicvol1_class.lst",
+    "sha256": "4361dd754c798e3a71c09cda3869612a855a81c889e32a08eada446cf8d5a385",
+    "line": 24,
+    "record_key": "Magic Grunt"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

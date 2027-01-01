@@ -1,0 +1,48 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-27T01:05:02Z",
+  "data": {
+    "key": "Tool Proficiency ~ Potter's Tools",
+    "name": "Tool Proficiency ~ Potter's Tools",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "Internal"
+      },
+      {
+        "key": "TYPE",
+        "value": "Tool Proficiency.Tool Proficiency Artisan's Tools"
+      },
+      {
+        "key": "DEFINE",
+        "value": "ProfBonus_Potters_Tools|0"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|ProfBonus_Potters_Tools|Proficiency_Bonus"
+      },
+      {
+        "key": "ASPECT",
+        "value": "SkillBonus|+%1 Potter's Tools|ProfBonus_Potters_Tools"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "5e/wizards_of_the_coast/srd5/srd5_abilities.lst",
+    "sha256": "d70d846e11d73d2aa5e5ec74bd831ff7faef32eaaf9a10829a44544c3de11bdb",
+    "line": 282,
+    "record_key": "Tool Proficiency ~ Potter's Tools"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

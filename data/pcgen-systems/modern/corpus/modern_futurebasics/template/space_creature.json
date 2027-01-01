@@ -1,0 +1,72 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T18:02:45Z",
+  "data": {
+    "key": "Space Creature",
+    "name": "Space Creature",
+    "raw_tokens": [
+      {
+        "key": "CR",
+        "value": "1"
+      },
+      {
+        "key": "VISIBLE",
+        "value": "YES"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "FutureXenobiology"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|STR|-2"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|CON|2"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|ColdResistanceBonus|20"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|FireResistanceBonus|20"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Resistance To Cold|Resistance To Fire|Resistance To Radiation|Vacuum Survival"
+      },
+      {
+        "key": "ABILITY",
+        "value": "FEAT|AUTOMATIC|Zero G Training"
+      },
+      {
+        "key": "MOVECLONE",
+        "value": "Walk,Fly,*1"
+      },
+      {
+        "key": "VISION",
+        "value": "Darkvision (120')"
+      }
+    ],
+    "description": null
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "modern/wizards_of_the_coast/msrd/future/future_basics/futurebasics_templates.lst",
+    "sha256": "76b238561ff247ea95a41db7f405ef2c8de262a538ca86748587812c4ebf6f31",
+    "line": 33,
+    "record_key": "Space Creature"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:simple_filename_kind_ingest"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

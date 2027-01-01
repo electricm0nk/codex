@@ -1,0 +1,84 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-26T22:38:44Z",
+  "data": {
+    "key": "Charismatic Channeler ~ Force of Personality ~ Inspire Fury",
+    "name": "Force of Personality ~ Inspire Fury",
+    "description": "The channeler can use his powerful presence to inspire his allies (including himself), bolstering them against attacks and improving their combat abilities.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Charismatic Channeler ~ Force of Personality ~ Inspire Fury"
+      },
+      {
+        "key": "SORTKEY",
+        "value": "Class_Channeler"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "ClassFeatures.ChannelerTraditionGift.ForceOfPersonality.SpecialAttack"
+      },
+      {
+        "key": "VISIBLE",
+        "value": "YES"
+      },
+      {
+        "key": "DEFINE",
+        "value": "InspireFuryBonus|0"
+      },
+      {
+        "key": "DESC",
+        "value": "The channeler can use his powerful presence to inspire his allies (including himself), bolstering them against attacks and improving their combat abilities."
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|InspireFuryBonus|1"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "80"
+      },
+      {
+        "key": "ASPECT",
+        "value": "Times per Day|%1/day|ForceOfPersonalityTimes"
+      },
+      {
+        "key": "ASPECT",
+        "value": "Max Duration|%1 rounds|CharismaticChannelerLvl"
+      },
+      {
+        "key": "ASPECT",
+        "value": "Duration Bonus|5"
+      },
+      {
+        "key": "ASPECT",
+        "value": "Ability Type|Mind-Affecting"
+      },
+      {
+        "key": "TEMPBONUS",
+        "value": "ANYPC|COMBAT|INITIATIVE|InspireFuryBonus,ANYPC|COMBAT|TOHIT|InspireFuryBonus,ANYPC|COMBAT|DAMAGE|InspireFuryBonus|TYPE=Morale"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/fantasy_flight_games/midnight_campaign/campaign_setting/midnight_abilities_class.lst",
+    "sha256": "c647c965f5b1a455f5b6677679df56d30ac5d6481eb054406ec24391e2cdac9d",
+    "line": 56,
+    "record_key": "Charismatic Channeler ~ Force of Personality ~ Inspire Fury"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

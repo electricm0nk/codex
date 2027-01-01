@@ -5,7 +5,7 @@
     "cost_gp": 750.0,
     "description": "Cures diseases with a caster level check at +5",
     "key": "Potion of Remove Disease",
-    "name": "Potion",
+    "name": "Potion of Remove Disease",
     "raw_bonus_chains": [],
     "raw_tokens": [
       {

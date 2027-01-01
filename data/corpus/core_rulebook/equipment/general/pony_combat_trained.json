@@ -41,7 +41,7 @@
         "value": "A horse is suitable as a mount for a human, dwarf, elf, half-elf, or half-orc. A pony is smaller than a horse and is a suitable mount for a gnome or halfling. A war-trained horse can be ridden into combat without danger. See the Handle Animal skill for a list of tricks known by horses and ponies with combat training."
       }
     ],
-    "weight_lbs": null
+    "weight_lbs": 900.0
   },
   "ingested_at": "2026-08-03T17:42:22Z",
   "license": "OGL",

@@ -1,0 +1,52 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:22:14Z",
+  "data": {
+    "key": "Innate Enchantment ~ L1 ~ Greater Blade",
+    "name": "Innate Enchantment / Greater Blade",
+    "description": "[Usable four times a day] (Variant of Enlarge, a normal weapon becomes one size category larger for purposes of Damage, 4000 GP).",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Innate Enchantment ~ L1 ~ Greater Blade"
+      },
+      {
+        "key": "SORTKEY",
+        "value": "Innate Enchantment_Level_02_Greater Blade"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "InnateEnchantmentChoice.EclipseAbilityOutput"
+      },
+      {
+        "key": "DESC",
+        "value": "[Usable four times a day] (Variant of Enlarge, a normal weapon becomes one size category larger for purposes of Damage, 4000 GP)."
+      },
+      {
+        "key": "COST",
+        "value": "4000"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/distant_horizons_games/eclipse_d20_classless/eclipse_abilities_enchantments.lst",
+    "sha256": "7be048264784687642fa58e7dd63baae2e98abc10fa6ec784fd9f54ef046bbf6",
+    "line": 104,
+    "record_key": "Innate Enchantment ~ L1 ~ Greater Blade"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

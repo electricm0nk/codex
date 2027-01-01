@@ -1,0 +1,26 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-15T15:21:01Z",
+  "data": {
+    "key": "Chakra Mandala",
+    "category": "General",
+    "name": "Chakra Mandala",
+    "description": "Using scars, tattoos, or henna, you inscribe symbols over your chakras to help maintain your balance of kundalini. If you fail the Fortitude saving throw to maintain your awakened chakras, you take only half the normal damage.",
+    "prerequisites": null
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/occult_origins/oo_feats.lst",
+    "sha256": "0f31b1bb30f4a5518dcf274eed23207e9370f9e961669a47363a9d7ee025e92d",
+    "line": 4,
+    "record_key": "Chakra Mandala"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

@@ -1,0 +1,64 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T18:02:03Z",
+  "data": {
+    "key": "CPNT_BLUR",
+    "name": "Paint Job of Blurring",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "CPNT_BLUR"
+      },
+      {
+        "key": "TYPE",
+        "value": "Transportation"
+      },
+      {
+        "key": "COST",
+        "value": "-BASECOST"
+      },
+      {
+        "key": "VISIBLE",
+        "value": "QUALIFY"
+      },
+      {
+        "key": "REPLACES",
+        "value": "CPNT_ABLATV,CPNT_FLAME,CPNT_NDSCRPT,CPNT_SHRNK"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "ArcanaFXItems"
+      },
+      {
+        "key": "BONUS",
+        "value": "ITEMCOST|TYPE.Transportation|if(BASECOST<24,28,if(BASECOST<27,29,if(BASECOST<29,30,if(BASECOST<31,31,BASECOST+1))))"
+      },
+      {
+        "key": "SPROP",
+        "value": "Once per day the vehicle and its occupants may become blurred"
+      },
+      {
+        "key": "SPELLS",
+        "value": "Magic Item|TIMES=1|CASTERLEVEL=5|Blur,13"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "modern/wizards_of_the_coast/msrd/arcana/basics/arcanabasics_equipmods_fx.lst",
+    "sha256": "beccd59c12a7213e4e07593df90d0177bdfaeea43e72ab287826c4e3d173c635",
+    "line": 133,
+    "record_key": "CPNT_BLUR"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

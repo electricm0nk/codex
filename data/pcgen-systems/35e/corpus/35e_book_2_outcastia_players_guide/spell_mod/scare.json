@@ -1,0 +1,32 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "data": {
+    "key": "Scare",
+    "name": "Scare",
+    "description": null,
+    "mod_of": {
+      "kind": "spell",
+      "key": "Scare",
+      "category": null
+    },
+    "raw_tokens": [
+      {
+        "key": "CLASSES",
+        "value": "Dragon Lord=2"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/nitehawk_interactive/outcastia_campaign_setting/players_guidebook/ocs_book_2_spells_mod.lst",
+    "sha256": "0ef2acffd3d78d081bf43a5fcf4067559f5289658a5cc2ad012710234933ba08",
+    "line": 60,
+    "record_key": "Scare.MOD"
+  },
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

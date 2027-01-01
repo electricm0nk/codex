@@ -1,0 +1,48 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-15T17:53:56Z",
+  "data": {
+    "key": "Scourge ~ Spell Scourge",
+    "name": "Spell Scourge",
+    "class": "Scourge",
+    "description": "When a scourge’s phantom damages a creature, it causes severe pain, requiring that creature to succeed at a concentration check (DC = 20 + spell level) to use spells, spell-like abilities, and other abilities that require concentration for 1 round. The phantom gains a +2 bonus on attack and damage rolls when making attacks of opportunity. Any creature threatened by the scourge’s phantom takes a –2 penalty on concentration checks.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Scourge ~ Spell Scourge"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Spiritualist Class Feature.ScourgeClassFeatures.SpecialQuality.Supernatural"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.22"
+      },
+      {
+        "key": "DESC",
+        "value": "When a scourge’s phantom damages a creature, it causes severe pain, requiring that creature to succeed at a concentration check (DC = 20 + spell level) to use spells, spell-like abilities, and other abilities that require concentration for 1 round. The phantom gains a +2 bonus on attack and damage rolls when making attacks of opportunity. Any creature threatened by the scourge’s phantom takes a –2 penalty on concentration checks."
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/haunted_heroes_handbook/hhh_abilities_class.lst",
+    "sha256": "702536dc1341f2a4f0c4f2640dcad73cbad4271d36f094dbb7a3097c2e7ee93e",
+    "line": 204,
+    "record_key": "Scourge ~ Spell Scourge"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

@@ -1,0 +1,30 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T03:04:07Z",
+  "data": {
+    "key": "Advanced Weapon Training",
+    "category": "Combat",
+    "name": "Advanced Weapon Training",
+    "description": "You are specially trained to use your weapon skills in new ways. Select one advanced weapon training option, applying it to one fighter weapon group you have already selected with the weapon training class feature. Special: This feat can be taken more than once, but at most once per 5 fighter levels. Special: Fighters that have the weapon masterAPG archetype can select this feat beginning at 4th level. The benefits of a weapon master's advanced weapon training options apply only to his selected weapon rather than all weapons in the same fighter weapon group, and he can't select the weapon specialist advanced weapon training option. A weapon master can select this feat as a bonus feat; if he does so, it doesn't count for the purpose of the requirement that it can be taken at most once per 5 fighter levels.",
+    "prerequisites": [
+      "PREMULT:1,[PREMULT:2,[PREABILITY:1,CATEGORY=Special Ability,TYPE=Fighter Weapon Training],[PREMULT:1,[PRECLASS:1,Fighter=5],[PREVARGTEQ:FighterLevelQualify,5]]],[PREMULT:2,[PREABILITY:1,CATEGORY=Archetype,Fighter Archetype ~ Weapon Master],[PRECLASS:1,Fighter=4]]",
+      "PREMULT:1,[PREMULT:1,[PREVARLT:AWTCount,floor(FighterLVL/5)],[PREABILITY:1,CATEGORY=Archetype,Fighter Archetype ~ Weapon Master]]"
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/weapon_masters_handbook/wmh_feats.lst",
+    "sha256": "09993336f753ecfa0092c4f4595d6959af673c5939f1f0dbc5679b16083189ce",
+    "line": 62,
+    "record_key": "Advanced Weapon Training"
+  },
+  "wiring_class": "computed",
+  "wiring_class_signals": [
+    "computed:choice",
+    "computed:pre_guard"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

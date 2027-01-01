@@ -1,0 +1,34 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T03:04:07Z",
+  "data": {
+    "member_types": [
+      "Style"
+    ],
+    "key": "Dwarven Hatred Style",
+    "category": "Combat",
+    "name": "Dwarven Hatred Style",
+    "description": "You harness hatred into ferocity. You apply your hatred racial trait's bonus on both attack rolls and weapon damage rolls against creatures of the appropriate type or subtype and increase the bonus to +2.",
+    "prerequisites": [
+      "PREABILITY:2,CATEGORY=Special Ability,Dwarf ~ defensive training,Dwarf ~ hatred",
+      "PREBASESIZEEQ:M",
+      "PRETEXT:Prerequisites: Base attack bonus +1, defensive training and hatred racial traits, Medium size.",
+      "PRETOTALAB:1"
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/weapon_masters_handbook/wmh_feats.lst",
+    "sha256": "09993336f753ecfa0092c4f4595d6959af673c5939f1f0dbc5679b16083189ce",
+    "line": 13,
+    "record_key": "Dwarven Hatred Style"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

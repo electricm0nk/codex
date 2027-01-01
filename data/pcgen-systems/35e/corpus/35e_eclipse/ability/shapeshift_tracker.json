@@ -1,0 +1,48 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:22:14Z",
+  "data": {
+    "key": "Shapeshift Tracker",
+    "name": "Shapeshift Tracker",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "Internal"
+      },
+      {
+        "key": "DEFINE",
+        "value": "ShapeshiftGrowth|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "ShapeshiftShrink|0"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|ShapeshiftGrowth|1*count(\"ABILITIES\",\"CATEGORY=Special Ability\",\"NAME=Shapeshift / Growth\")"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|ShapeshiftShrink|1*count(\"ABILITIES\",\"CATEGORY=Special Ability\",\"NAME=Shapeshift / Shrink\")"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/distant_horizons_games/eclipse_d20_classless/eclipse_abilities_mods.lst",
+    "sha256": "87ad8a75111719eb809cdf291cea91f050fc6909ffd47f59d77216aecf89c266",
+    "line": 94,
+    "record_key": "Shapeshift Tracker"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

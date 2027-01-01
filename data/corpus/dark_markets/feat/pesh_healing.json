@@ -1,0 +1,28 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-23T10:32:29Z",
+  "data": {
+    "key": "Pesh Healing",
+    "category": "General",
+    "name": "Pesh Healing",
+    "description": "You heal whenever you use pesh. You heal whenever you use pesh. When you take a dose of raw pesh, you heal 1 hit point. When you take a dose of refined pesh, you heal 5 hit points. The pesh still has its normal effects on you (temporary hit points, and so on).",
+    "prerequisites": [
+      "PREMULT:1,[PRETEMPLATE:1,Pesh Addict],[PREABILITY:1,CATEGORY=FEAT,Sahir-Afiyun]"
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/campaign_setting/dark_markets/dm_feats.lst",
+    "sha256": "fc09fb03236c1903f8eb852224abc90e829886196a1d2c6e23aa24d3cd340a91",
+    "line": 11,
+    "record_key": "Pesh Healing"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

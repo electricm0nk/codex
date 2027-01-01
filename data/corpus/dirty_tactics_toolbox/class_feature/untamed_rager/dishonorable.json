@@ -1,0 +1,49 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T06:47:31Z",
+  "data": {
+    "key": "Untamed Rager ~ Dishonorable",
+    "name": "Dishonorable",
+    "class": "Barbarian",
+    "description": "The untamed rager gains a +%1 bonus on combat maneuver checks when performing dirty tricks and to her CMD to resist others' dirty tricks.|floor((BarbarianLVL-4)/3)",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Untamed Rager ~ Dishonorable"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Barbarian Class Feature.SpecialQuality.Extraordinary.BarbarianDamageReduction"
+      },
+      {
+        "key": "DESC",
+        "value": "The untamed rager gains a +%1 bonus on combat maneuver checks when performing dirty tricks and to her CMD to resist others' dirty tricks.|floor((BarbarianLVL-4)/3)"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.15"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/dirty_tactics_toolbox/dtt_abilities_class.lst",
+    "sha256": "68e6f2621d0c91d7971a2d9c793350776a3fbada32f2054758ae92a35c114b49",
+    "line": 43,
+    "record_key": "Untamed Rager ~ Dishonorable"
+  },
+  "wiring_class": "derived",
+  "wiring_class_signals": [
+    "derived:prose_formula_segment",
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

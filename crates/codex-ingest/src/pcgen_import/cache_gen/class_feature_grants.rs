@@ -327,6 +327,9 @@ fn split_ability_token(field: &str) -> Option<AbilityToken<'_>> {
             gate_start = i;
             break;
         }
+        if s.starts_with("TYPE=") {
+            continue; // a type selector names a group of abilities, not one record key
+        }
         if let Some((left, right)) = s.split_once(" ~ ") {
             // Both halves must be non-empty -- "Barbarian ~ " (no feature
             // half) is not a real key, just a malformed/placeholder token.
@@ -991,6 +994,14 @@ mod tests {
         let token = split_ability_token(field).unwrap();
         let result = &resolve_token(field0, None, &token, 3725)[0];
         assert!(result.is_err(), "a 2-class PRECLASS gate must not resolve to either class");
+    }
+
+    #[test]
+    fn a_type_selector_names_a_group_not_a_feature_key() {
+        // blood_of_the_beast botb_abilities_class.lst:188 -- `TYPE=<type>` picks every ability of that type; it is
+        // no record key, so it is no grant fact (and the PCGen selector never reaches the shipped grant table).
+        let field = "ABILITY:Special Ability|AUTOMATIC|TYPE=Destined Bloodrager Bloodline ~ Power LVL 01|PRECLASS:1,Bloodrager=4";
+        assert!(split_ability_token(field).is_none());
     }
 
     #[test]

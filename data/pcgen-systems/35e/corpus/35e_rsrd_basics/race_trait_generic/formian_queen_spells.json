@@ -1,0 +1,50 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:42:35Z",
+  "data": {
+    "key": "Formian Queen ~ Spells",
+    "name": "Spells",
+    "description": "The queen casts arcane spells as a 17th-level sorcerer. &nl; Typical Sorcerer Spells Known (6/8/7/7/7/7/6/6/4, base save DC 15 + spell level): 0-acid splash, arcane mark, daze, detect magic, light, mage hand, read magic, resistance, touch of fatigue; 1st-comprehend languages, identify, mage armor, magic missile, shield; 2nd- hypnotic pattern, invisibility, protection from arrows, resist energy, scorching ray; 3rd-dispel magic, heroism, nondetection, slow; 4th- confusion, detect scrying, black tentacles, scrying; 5th-cone of cold, dismissal, teleport, wall of force; 6th-analyze dweomer, geas/quest, repulsion; 7th-summon monster VII, vision, waves of exhaustion; 8th-prismatic wall, temporal stasis.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Formian Queen ~ Spells"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Formian QueenRaceTrait.SpecialAttack"
+      },
+      {
+        "key": "VISIBLE",
+        "value": "YES"
+      },
+      {
+        "key": "DESC",
+        "value": "The queen casts arcane spells as a 17th-level sorcerer."
+      },
+      {
+        "key": "DESC",
+        "value": "&nl; Typical Sorcerer Spells Known (6/8/7/7/7/7/6/6/4, base save DC 15 + spell level): 0-acid splash, arcane mark, daze, detect magic, light, mage hand, read magic, resistance, touch of fatigue; 1st-comprehend languages, identify, mage armor, magic missile, shield; 2nd- hypnotic pattern, invisibility, protection from arrows, resist energy, scorching ray; 3rd-dispel magic, heroism, nondetection, slow; 4th- confusion, detect scrying, black tentacles, scrying; 5th-cone of cold, dismissal, teleport, wall of force; 6th-analyze dweomer, geas/quest, repulsion; 7th-summon monster VII, vision, waves of exhaustion; 8th-prismatic wall, temporal stasis."
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/wizards_of_the_coast/rsrd/basics/rsrd_abilities_race.lst",
+    "sha256": "7de9eb26fecc48989a24b8ae1815a34795fa4bdd638078a45da02a3f654a8023",
+    "line": 1711,
+    "record_key": "Formian Queen ~ Spells"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

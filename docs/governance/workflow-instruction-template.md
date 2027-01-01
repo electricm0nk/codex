@@ -331,7 +331,8 @@ used (`SD-21-.../decisions.md §189`), extended here to also write the retrospec
    tied to this bundle, report count found vs. removed, and leave anything outside this bundle's
    own lane untouched (out-of-scope cleanup is explicitly not this epic's job, per
    `SD-21-.../decisions.md §195`).
-4. **Architecture-docs refresh, graphify, PR, merge-conflict resolution** — the pipeline in
+4. **Architecture-docs refresh, graphify (optional: only when `decisions.md` records the operator's yes, asked at
+   package build; the default is no), PR, merge-conflict resolution** — the pipeline in
    `docs/release/template/template.md §6`, unchanged by this section; that template covers the
    chassis-level closure steps, this file covers the per-cycle procedure they run inside.
 5. **Release notes and version bump**, per this bundle's own versioning convention.

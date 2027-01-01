@@ -5,10 +5,16 @@
   "data": {
     "key": "Flail (Dire)",
     "category": "arms_armor",
-    "name": "Dire Flail (Base)",
+    "name": "Flail, Dire",
     "cost_gp": 90.0,
     "weight_lbs": null,
-    "description": "A dire flail consists of two spheres of spiked iron dangling from chains at opposite ends of a long haft."
+    "description": "A dire flail consists of two spheres of spiked iron dangling from chains at opposite ends of a long haft.",
+    "raw_tokens": [
+      {
+        "key": "BASEITEM",
+        "value": "Dire Flail (Base)"
+      }
+    ]
   },
   "source": {
     "kind": "lst_inherited_copy",

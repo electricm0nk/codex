@@ -1,0 +1,131 @@
+{
+  "campaign": "Curse of the Crimson Throne, Chapter 6 - Crown of Fangs (Conversion)",
+  "generated_by": "scripts/book_lane.py",
+  "id": "curse_of_the_crimson_throne_ap12",
+  "kinds": {
+    "equipment": {
+      "excluded": {},
+      "files": [
+        "ap12_equip_arms_armor.lst",
+        "ap12_equip_magic_items.lst"
+      ],
+      "held": 8,
+      "pcgen": 8
+    },
+    "monster": {
+      "excluded": {},
+      "files": [
+        "ap12_races.lst"
+      ],
+      "held": 1,
+      "pcgen": 1
+    },
+    "monster_ability": {
+      "excluded": {},
+      "files": [
+        "ap12_abilities_race.lst"
+      ],
+      "held": 4,
+      "pcgen": 4
+    }
+  },
+  "license": {
+    "copyright_lines": 7,
+    "isogl": true,
+    "records_processed": 13,
+    "records_redacted": 0,
+    "third_party_copyright_lines": [
+      3,
+      4,
+      5
+    ]
+  },
+  "needs": [],
+  "oracle_sha": "7f818006e371188e5717fd18d74d18a420747fc6",
+  "pcgen_path": "pathfinder/paizo/adventure_path/curse_of_the_crimson_throne/ap12",
+  "registry": {
+    "book_dirs": [
+      {}
+    ],
+    "book_source_dates": [
+      {
+        "at": 64,
+        "date": "2008-08"
+      }
+    ],
+    "equipment_catalog_book": [
+      {
+        "at": 46,
+        "code": "AP12"
+      }
+    ],
+    "equipment_gap_chain": [
+      {
+        "at": 56
+      }
+    ],
+    "equipment_gap_package": [
+      {
+        "at": 56
+      }
+    ],
+    "equipment_gap_replaced": [
+      {
+        "at": 56
+      }
+    ],
+    "equipment_gap_routing": [
+      {
+        "at": 56,
+        "code": "AP12"
+      }
+    ],
+    "equipment_gap_static": [
+      {
+        "at": 56
+      }
+    ],
+    "equipment_raw_token_books": [
+      {
+        "at": 52
+      }
+    ],
+    "monster_data_package": [
+      {
+        "at": 4
+      }
+    ],
+    "monster_data_replaced": [
+      {
+        "at": 4
+      }
+    ],
+    "monster_display_name": [
+      {
+        "at": 26,
+        "monster_name": "Curse of the Crimson Throne, Chapter 6 - Crown of Fangs"
+      }
+    ],
+    "monster_screen_label": [
+      {
+        "at": 26,
+        "code": "AP12",
+        "label": "Curse of the Crimson Throne, Chapter 6 - Crown of Fangs"
+      }
+    ],
+    "monster_wire_code": [
+      {
+        "at": 26,
+        "code": "AP12"
+      }
+    ]
+  },
+  "schema_version": 1,
+  "todo": [
+    {
+      "command": "grep -h '^COPYRIGHT:' \"$PCGEN_CORPUS_ROOT/pathfinder/paizo/adventure_path/curse_of_the_crimson_throne/ap12\"/*.pcc",
+      "what": "third-party COPYRIGHT line(s) [3, 4, 5] (1-based, among the COPYRIGHT: lines): review the units they name before records ship",
+      "where": "pathfinder/paizo/adventure_path/curse_of_the_crimson_throne/ap12/*.pcc"
+    }
+  ]
+}

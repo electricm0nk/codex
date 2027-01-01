@@ -1,0 +1,164 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:22:14Z",
+  "data": {
+    "key": "Mystic Artist Output",
+    "name": "Mystic Artist",
+    "description": "Usable %2/day, DC %1",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Mystic Artist Output"
+      },
+      {
+        "key": "SORTKEY",
+        "value": "01_base"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "MysticArtistOutput"
+      },
+      {
+        "key": "DEFINE",
+        "value": "MysticArtistSkillTotal|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "InspirationSkillLvl|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "ManipulationSkillLvl|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "SynergySkillLvl|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "MysticArtistDC|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "MysticArtistUse|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "MysticArtistAbilityCount|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "AttributeMod|0"
+      },
+      {
+        "key": "DESC",
+        "value": "Usable %2/day, DC %1|MysticArtistDC|MysticArtistUse"
+      },
+      {
+        "key": "BONUS",
+        "value": "ABILITYPOOL|Mystic Artist Skill|MysticArtistAbilityCount"
+      },
+      {
+        "key": "BONUS",
+        "value": "ABILITYPOOL|Mystic Artist Stat Selection|1"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|MysticArtistUse|TL"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|MysticArtistAbilityCount|1|PREVARGTEQ:MysticArtistSkillTotal,3"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|MysticArtistAbilityCount|1|PREVARGTEQ:MysticArtistSkillTotal,4"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|MysticArtistAbilityCount|1|PREVARGTEQ:MysticArtistSkillTotal,5"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|MysticArtistAbilityCount|1|PREVARGTEQ:MysticArtistSkillTotal,6"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|MysticArtistAbilityCount|1|PREVARGTEQ:MysticArtistSkillTotal,9"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|MysticArtistAbilityCount|1|PREVARGTEQ:MysticArtistSkillTotal,12"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|MysticArtistAbilityCount|1|PREVARGTEQ:MysticArtistSkillTotal,15"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|MysticArtistAbilityCount|1|PREVARGTEQ:MysticArtistSkillTotal,18"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|MysticArtistAbilityCount|1|PREVARGTEQ:MysticArtistSkillTotal,21"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|MysticArtistAbilityCount|1|PREVARGTEQ:MysticArtistSkillTotal,24"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|MysticArtistAbilityCount|1|PREVARGTEQ:MysticArtistSkillTotal,30"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|MysticArtistAbilityCount|1|PREVARGTEQ:MysticArtistSkillTotal,36"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|MysticArtistAbilityCount|1|PREVARGTEQ:MysticArtistSkillTotal,48"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|MysticArtistAbilityCount|1|PREVARGTEQ:MysticArtistSkillTotal,60"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|MysticArtistDC|10+AttributeMod"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|MysticArtistDC|floor((MysticArtistSkillTotal/2)+(0.500001))"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|AttributeMod|CHA|TYPE=AttributeMod|!PREABILITY:1,CATEGORY=Special Ability,TYPE=MysticArtistChoice"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.84"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/distant_horizons_games/eclipse_d20_classless/eclipse_abilities.lst",
+    "sha256": "21e88645f8d6f1ba5d17efb01ba03ddfb8704cd56abbc8052133373690a6652c",
+    "line": 591,
+    "record_key": "Mystic Artist Output"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

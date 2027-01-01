@@ -1,0 +1,60 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:22:14Z",
+  "data": {
+    "key": "Opportunist ~ Eclipse",
+    "name": "Opportunist",
+    "description": "(6 CP). A character with Opportunist selects a particular type of action (most often a single attack) and particular situation when you normally could not take that action. You may use your action under that specific circumstance from now on. For example, the basic Rogue can attack opponents who were just injured by another character. You may take this ability multiple times. Each time it applies to a new action and/or situation.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Opportunist ~ Eclipse"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "General.EclipseAbilityOutput.Abilities.Corruptable"
+      },
+      {
+        "key": "DESC",
+        "value": "(6 CP). A character with Opportunist selects a particular type of action (most often a single attack) and particular situation when you normally could not take that action. You may use your action under that specific circumstance from now on. For example, the basic Rogue can attack opponents who were just injured by another character. You may take this ability multiple times. Each time it applies to a new action and/or situation."
+      },
+      {
+        "key": "MULT",
+        "value": "YES"
+      },
+      {
+        "key": "CHOOSE",
+        "value": "USERINPUT|TITLE=Oppportunist"
+      },
+      {
+        "key": "COST",
+        "value": "6"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.39"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/distant_horizons_games/eclipse_d20_classless/eclipse_abilities.lst",
+    "sha256": "21e88645f8d6f1ba5d17efb01ba03ddfb8704cd56abbc8052133373690a6652c",
+    "line": 629,
+    "record_key": "Opportunist ~ Eclipse"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

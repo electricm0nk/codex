@@ -1,0 +1,64 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:23:29Z",
+  "data": {
+    "key": "Habatwa",
+    "name": "Habatwa",
+    "raw_tokens": [
+      {
+        "key": "DOMAINS",
+        "value": "Air,Chaos,Evil,Sky|PREALIGN:NE,CN,CE"
+      },
+      {
+        "key": "DESC",
+        "value": "Greater Deity"
+      },
+      {
+        "key": "FACT",
+        "value": "Symbol|Human skull on a storm cloud."
+      },
+      {
+        "key": "FACT",
+        "value": "Title|Berserker Mistress, Bitch Goddess, Queen of the Furies."
+      },
+      {
+        "key": "FACT",
+        "value": "Worshippers|Raiders, witches, evil berserkers, seamen, feminists, shrews, spinsters, and the vengeful."
+      },
+      {
+        "key": "FACTSET",
+        "value": "Pantheon|Diadamon"
+      },
+      {
+        "key": "DEITYWEAP",
+        "value": "Sword (Short)"
+      },
+      {
+        "key": "ALIGN",
+        "value": "CE"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.49"
+      }
+    ],
+    "description": "Greater Deity"
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/fantasy_community_council/diadamon_pantheon/diadamon_deity.lst",
+    "sha256": "31ccb183d8bed36ea4186e6295e447568396e1bcf6c8241e29f0aaff2eb97522",
+    "line": 30,
+    "record_key": "Habatwa"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:simple_filename_kind_ingest"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

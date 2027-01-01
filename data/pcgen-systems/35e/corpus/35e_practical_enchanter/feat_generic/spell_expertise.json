@@ -1,0 +1,64 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:22:50Z",
+  "data": {
+    "key": "Spell Expertise",
+    "name": "Spell Expertise",
+    "description": "You have become a master of some specific spell or spells.",
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "FEAT"
+      },
+      {
+        "key": "TYPE",
+        "value": "Metamagic"
+      },
+      {
+        "key": "PRETEXT",
+        "value": "The ability to cast the spell or spells in question. Casters who require spellbooks must also have the Spell Mastery feat applied to the spell(s) in question."
+      },
+      {
+        "key": "DESC",
+        "value": "You have become a master of some specific spell or spells."
+      },
+      {
+        "key": "STACK",
+        "value": "YES"
+      },
+      {
+        "key": "MULT",
+        "value": "YES"
+      },
+      {
+        "key": "CHOOSE",
+        "value": "NOCHOICE"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Spell Expertise Feat Choice Counter"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.140"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/distant_horizons_games/the_practical_enchanter/practical_enchanter_feats.lst",
+    "sha256": "d34be78e8406e77cb0a00c549c4a6d781614369e699b279bbb564ec54943e89a",
+    "line": 52,
+    "record_key": "Spell Expertise"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

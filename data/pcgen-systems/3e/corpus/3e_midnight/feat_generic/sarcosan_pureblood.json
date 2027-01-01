@@ -1,0 +1,52 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:54:15Z",
+  "data": {
+    "key": "Sarcosan Pureblood",
+    "name": "Sarcosan Pureblood",
+    "description": "You have untained Sarcosan Ancestry.",
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "FEAT"
+      },
+      {
+        "key": "TYPE",
+        "value": "General"
+      },
+      {
+        "key": "SAB",
+        "value": "+2 to all Charisma-related skill checks when dealing with Sarcosans"
+      },
+      {
+        "key": "DESC",
+        "value": "You have untained Sarcosan Ancestry."
+      },
+      {
+        "key": "BONUS",
+        "value": "SKILL|Ride|2"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.71"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/fantasy_flight_games/midnight_campaign/campaign_setting/midnight_feats.lst",
+    "sha256": "14348669a21c56194e03fb26c8872bf3f298ea8f32e106acb9ac35f3d18fdb25",
+    "line": 10,
+    "record_key": "Sarcosan Pureblood"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

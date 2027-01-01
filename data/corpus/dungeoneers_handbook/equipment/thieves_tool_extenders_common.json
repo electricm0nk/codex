@@ -1,0 +1,55 @@
+{
+  "codex_generated_name": false,
+  "completeness": "full",
+  "data": {
+    "category": "General",
+    "cost_gp": 70.0,
+    "description": "-4 penalty on Disable Device checks when working on a device more than 5 feet away.",
+    "key": "Thieves' Tool Extenders (Common)",
+    "name": "Thieves' Tool Extenders (Common)",
+    "raw_bonus_chains": [],
+    "raw_tokens": [
+      {
+        "key": "OUTPUTNAME",
+        "value": "Thieves' Tool Extenders, Common"
+      },
+      {
+        "key": "TYPE",
+        "value": "Goods.General"
+      },
+      {
+        "key": "COST",
+        "value": "70"
+      },
+      {
+        "key": "WT",
+        "value": "3"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.27"
+      },
+      {
+        "key": "SPROP",
+        "value": "-4 penalty on Disable Device checks when working on a device more than 5 feet away."
+      }
+    ],
+    "weight_lbs": 3.0
+  },
+  "ingested_at": "2026-12-24T03:03:29Z",
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "population": "in_scope",
+  "source": {
+    "kind": "lst_token",
+    "line": 15,
+    "path": "pathfinder/paizo/player_companion/dungeoneers_handbook/dh_equip_general.lst",
+    "record_key": "Thieves' Tool Extenders (Common)",
+    "sha256": "baba45b9486faf3336ea212274cd9b78a7fece62025af7adce2847d28c9be492"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:literal_magnitudes_only"
+  ]
+}

@@ -1,0 +1,31 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T03:04:07Z",
+  "data": {
+    "member_types": [
+      "WizardBonus"
+    ],
+    "key": "Discovery (Resilient Illusions)",
+    "category": "Discovery",
+    "name": "Discovery (Resilient Illusions)",
+    "description": "Anytime a creature tries to disbelieve one of your illusion effects, make a caster level check. Treat the illusion's save DC as its normal DC or the result of the caster level check, whichever is higher. When a transmutation spell you cast grants an enhancement bonus to an ability score, that bonus increases by 2. At 20th level, the bonus increases by 4.",
+    "prerequisites": [
+      "PREVARGTEQ:FeatQualifier_WizardLVL,8"
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/magical_marketplace/mm_feats.lst",
+    "sha256": "cb76b7fb28862ad1cd360d84ef7fd538694c47b245b8cd0ea3e8d913eb5d8994",
+    "line": 14,
+    "record_key": "Discovery (Resilient Illusions)"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

@@ -1,0 +1,35 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T06:52:51Z",
+  "data": {
+    "codex_generated_name": false,
+    "corpus_key": "Erinat ~ Malicious Mischief",
+    "delivery": "Supernatural",
+    "description": "A pair of erinats working together for 1 round can present an item and compel a creature to take it. This functions as beguiling gift (DC 13), but rather than using the item in the appropriate fashion, the recipient is compelled to use the item to attack a random non-gremlin creature within 30 feet, even if the recipient must use the item as an improvised weapon. Additionally, a group of six erinats working together over the course of 1 hour can create an effect identical to malicious spite (DC 16) on any living creature. This effect functions at CL 6th, and the target creature must be either willing or helpless.",
+    "description_variables": [],
+    "facet": "SpecialAttack",
+    "key": "pi_birthplace_of_freedom:monster_ability:erinat_malicious_mischief",
+    "name": "Malicious Mischief",
+    "owners": [
+      "pi_birthplace_of_freedom:monster:gremlin_erinat"
+    ],
+    "rename": null,
+    "source_page": null,
+    "traits": []
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/campaign_setting/andoran_birthplace_of_freedom/abof_abilities_race.lst",
+    "sha256": "84147d0e4807b2c5acf94ebcce76ce60164ba04c9aafa693ef90bec450257101",
+    "line": 40,
+    "record_key": "Erinat ~ Malicious Mischief"
+  },
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ]
+}

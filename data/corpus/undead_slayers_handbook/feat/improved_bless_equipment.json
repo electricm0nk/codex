@@ -1,0 +1,31 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T03:04:07Z",
+  "data": {
+    "key": "Improved Bless Equipment",
+    "category": "General",
+    "name": "Improved Bless Equipment",
+    "description": "You can channel even more energy into weapons and armor to grant them several divine powers at once. The number of uses of channeled energy you must expend to bless a piece of equipment using Bless Equipment and Align Equipment decreases by one (to a minimum of one use of channel energy per blessing). You can also bless a piece of equipment with up to two blessings at a time. Each blessing provides a different special ability drawn from the Bless Equipment list (and the Align Equipment list if you possess that feat). You must still have a high enough caster level to bless a piece of equipment with each of the selected blessings.",
+    "prerequisites": [
+      "PREABILITY:1,CATEGORY=Special Ability,TYPE.Channel Positive Energy,TYPE.Channel Negative Energy",
+      "PREABILITY:1,CATEGORY=FEAT,Bless Equipment",
+      "PRESPELLTYPE:1,ANY=9",
+      "PRETEXT:Bless Equipment, caster level 9th, channel energy class feature."
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/undead_slayers_handbook/ush_feats.lst",
+    "sha256": "28cb3a5af5678fc96dc0de9d9b4a76baee7a5ac6427cbd92d97281c995a4ad71",
+    "line": 16,
+    "record_key": "Improved Bless Equipment"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

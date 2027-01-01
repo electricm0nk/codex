@@ -1,0 +1,96 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-23T09:45:12Z",
+  "data": {
+    "key": "Trap Subdomain",
+    "name": "Trap Subdomain",
+    "raw_tokens": [
+      {
+        "key": "PREMULT",
+        "value": "1,[PREDOMAIN:1,Trap Subdomain],[PREVARLT:ArtificeDomain,1]"
+      },
+      {
+        "key": "PREVARGTEQ",
+        "value": "KoboldFaithDomain,1"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Domain Power ~ Artificer's Touch|PREVARGTEQ:DomainArtificeAbilityTriggerLVL,1"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Domain Power ~ Supernatural Trap|PREVARGTEQ:DomainArtificeAbilityTriggerLVL,8"
+      },
+      {
+        "key": "DEFINE",
+        "value": "DomainArtifice|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "DomainArtificeLVL|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "DomainArtificeDC|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "DomainArtificeTimes|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "DomainArtificeAbilityTriggerLVL|0"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|DomainArtifice|1"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|DomainArtificeLVL|DomainLVL"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|DomainArtificeDC|10+(DomainArtificeLVL/2)+CHA"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|DomainArtificeTimes|DomainPowerTimes"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|DomainArtificeAbilityTriggerLVL|DomainAbilityTriggerLVL"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.13"
+      },
+      {
+        "key": "SPELLLEVEL",
+        "value": "DOMAIN|Trap Subdomain=1|Animate Rope|Trap Subdomain=2|Snare|Trap Subdomain=3|Improve Trap|Trap Subdomain=4|Minor Creation|Trap Subdomain=5|Fabricate|Trap Subdomain=6|Major Creation|Trap Subdomain=7|Teleport Trap|Trap Subdomain=8|Statue|Trap Subdomain=9|Prismatic Sphere"
+      },
+      {
+        "key": "FACT",
+        "value": "Domain|Artifice"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/kobolds_of_golarion/kog_domains.lst",
+    "sha256": "b98db5e25478245660eb0d306a82036cc5b6c5f107ec623dc0c891658467419d",
+    "line": 14,
+    "record_key": "Trap Subdomain"
+  },
+  "wiring_class": "computed",
+  "wiring_class_signals": [
+    "computed:pre_guard",
+    "derived:bonus"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

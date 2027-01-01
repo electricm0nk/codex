@@ -1,0 +1,60 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-15T20:51:08Z",
+  "data": {
+    "key": "Wild Talent ~ Past Life Evoker",
+    "name": "Past Life Evoker",
+    "class": "Wild Talent",
+    "description": "Element universal; Type utility (Su); Level 2; Burn 0; &nl; Once per day, you can accept 1 point of burn to choose one simple blast wild talent belonging to any element. You gain the chosen simple blast wild talent for 1 minute, using your kineticist level â€\" 2 to determine the blast talentâ€™s damage. The simple blast wild talent you gain in this way does not allow you to meet any prerequisites.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Wild Talent ~ Past Life Evoker"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.26"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "SpecialQuality.Wild Talent.Utility Wild Talent.Utility Wild Talent Universal.Supernatural"
+      },
+      {
+        "key": "PREFACT",
+        "value": "1,TEMPLATES,IsSamsaran=true"
+      },
+      {
+        "key": "PREVARGTEQ",
+        "value": "KineticistLVL_Base,2"
+      },
+      {
+        "key": "DESC",
+        "value": "Element universal; Type utility (Su); Level 2; Burn 0;"
+      },
+      {
+        "key": "DESC",
+        "value": "&nl; Once per day, you can accept 1 point of burn to choose one simple blast wild talent belonging to any element. You gain the chosen simple blast wild talent for 1 minute, using your kineticist level â€\" 2 to determine the blast talentâ€™s damage. The simple blast wild talent you gain in this way does not allow you to meet any prerequisites."
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/heroes_of_golarion/heog_abilities_class.lst",
+    "sha256": "dd1cf1089516e3f51a57c06da70954c3cf2a4c255ab95ce00245c90d81d0aeac",
+    "line": 168,
+    "record_key": "Wild Talent ~ Past Life Evoker"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

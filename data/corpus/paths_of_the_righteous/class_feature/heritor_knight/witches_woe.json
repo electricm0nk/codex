@@ -1,0 +1,56 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T06:47:31Z",
+  "data": {
+    "key": "Heritor Knight ~ Witches' Woe",
+    "name": "Witches' Woe",
+    "class": "Heritor Knight",
+    "description": "A heritor knight gains a bonus equal to half her class level on saves against hexes and curse effects. In addition, once per day, she can cast remove curse as a spell-like ability, with a caster level equal to her character level.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Heritor Knight ~ Witches' Woe"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "ClassFeatures.Heritor Knight Class Feature.SpecialQuality.SpellLike.Supernatural"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.16"
+      },
+      {
+        "key": "DESC",
+        "value": "A heritor knight gains a bonus equal to half her class level on saves against hexes and curse effects. In addition, once per day, she can cast remove curse as a spell-like ability, with a caster level equal to her character level."
+      },
+      {
+        "key": "SPELLS",
+        "value": "Innate|TIMES=1|CASTERLEVEL=HeritorKnightLVL|Remove Curse,13+CHA"
+      },
+      {
+        "key": "ASPECT",
+        "value": "SaveBonus|+%1 on saves vs. hexes and curse effects.|HeritorKnightLVL/2"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/paths_of_the_righteous/pathr_abilities_class.lst",
+    "sha256": "06f3185ab5d24a403e7e1c8931be66cfbc901ede658a352a323daeae8d1861fc",
+    "line": 92,
+    "record_key": "Heritor Knight ~ Witches' Woe"
+  },
+  "wiring_class": "derived",
+  "wiring_class_signals": [
+    "derived:spells"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

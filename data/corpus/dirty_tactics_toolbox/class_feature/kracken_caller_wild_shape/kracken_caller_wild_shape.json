@@ -1,0 +1,117 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T06:47:31Z",
+  "data": {
+    "key": "Kracken Caller Wild Shape",
+    "name": "Kracken Caller Wild Shape",
+    "class": null,
+    "description": "You can change shape %1 time / day for up to %2 hours|KrackenCallerWildShapeTimes|KrackenCallerWildShapeDuration|PREVAREQ:KrackenCallerWildShapeProgression,1",
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "KrackenCallerClassFeatures.SpecialQuality.Supernatural.Wild Shape"
+      },
+      {
+        "key": "DEFINE",
+        "value": "KrackenCallerWildShapeTimes|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "KrackenCallerWildShapeDuration|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "KrackenCallerWildShapeProgression|0"
+      },
+      {
+        "key": "DESC",
+        "value": "You can change shape %1 time / day for up to %2 hours|KrackenCallerWildShapeTimes|KrackenCallerWildShapeDuration|PREVAREQ:KrackenCallerWildShapeProgression,1"
+      },
+      {
+        "key": "DESC",
+        "value": "You can change shape %1 times / day for up to %2 hours|KrackenCallerWildShapeTimes|KrackenCallerWildShapeDuration|PREMULT:2,[PREVARGTEQ:KrackenCallerWildShapeProgression,2],[PREVARLT:KrackenCallerWildShapeProgression,9]"
+      },
+      {
+        "key": "DESC",
+        "value": "You can change shape at will for up to %1 hours|KrackenCallerWildShapeDuration|PREVARGTEQ:KrackenCallerWildShapeProgression,9"
+      },
+      {
+        "key": "DESC",
+        "value": "A kraken caller's options for wild shape are limited to animals with the aquatic or water subtype or that have the amphibious special quality. The kraken caller can alternatively expend a daily use of wild shape to grow tentacles out of her body while otherwise retaining her own form. This effect lasts for %1 minutes, or until the kraken caller changes back.The tentacles have a reach of 5 feet regardless of the kraken caller's size, and the kraken caller can use them as secondary natural attacks that deal 1d4 points of damage (1d3 for a Small kraken caller). She also gains a racial bonus on Climb, Swim, and dirty trick combat maneuver checks equal to the number of tentacles grown. While in this form, a kraken caller can expel a 10-foot-radius cloud of ink once per minute as a standard action. This cloud provides total concealment in water and persists for %2 rounds. The ink has no effect out of water. As a move action, she can retract or regrow any number of the additional tentacles, redistributing the mass of any retracted tentacles.|DruidLVL*10|DruidLVL"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Kracken Caller Wild Shape Progression|Kracken Caller Wild Shape Times"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|KrackenCallerWildShape|DruidLVL"
+      },
+      {
+        "key": "DESC",
+        "value": "You can change into any Small or Medium aquatic animal.|PREVAREQ:WildShapeProgression,1"
+      },
+      {
+        "key": "DESC",
+        "value": "You can change into any Tiny, Small, Medium or Large aquatic animal.|PREVAREQ:WildShapeProgression,2"
+      },
+      {
+        "key": "DESC",
+        "value": "You can change into any Diminutive, Tiny, Small, Medium, Large or Huge aquatic animal.|PREVAREQ:WildShapeProgression,3"
+      },
+      {
+        "key": "DESC",
+        "value": "When changing into an aquatic animal, this functions as Beast Shape I|PREVAREQ:KrackenCallerWildShapeProgression,1"
+      },
+      {
+        "key": "DESC",
+        "value": "When changing into an aquatic animal, this functions as Beast Shape II|PREVAREQ:KrackenCallerWildShapeProgression,2"
+      },
+      {
+        "key": "DESC",
+        "value": "When changing into an aquatic animal, this functions as Beast Shape III|PREVARGTEQ:KrackenCallerWildShapeProgression,3"
+      },
+      {
+        "key": "DESC",
+        "value": "The kraken caller can choose to grow up to two tentacles while in her own form. For every 2 retracted tentacles, she can increase the reach of the remaining tentacles by 5 feet (to a maximum of 15 feet), or increase the damage dealt by her tentacles as if she were one size category larger.|PREVAREQ:KrackenCallerWildShapeProgression,1"
+      },
+      {
+        "key": "DESC",
+        "value": "The kraken caller can choose to grow up to three tentacles while in her own form. For every 2 retracted tentacles, she can increase the reach of the remaining tentacles by 5 feet (to a maximum of 15 feet), or increase the damage dealt by her tentacles as if she were one size category larger.|PREVAREQ:KrackenCallerWildShapeProgression,2"
+      },
+      {
+        "key": "DESC",
+        "value": "The kraken caller can choose to grow up to four tentacles while in her own form. For every 2 retracted tentacles, she can increase the reach of the remaining tentacles by 5 feet (to a maximum of 15 feet), or increase the damage dealt by her tentacles as if she were one size category larger.|PREVAREQ:KrackenCallerWildShapeProgression,3"
+      },
+      {
+        "key": "DESC",
+        "value": "The kraken caller can choose to grow up to five tentacles while in her own form. For every 2 retracted tentacles, she can increase the reach of the remaining tentacles by 5 feet (to a maximum of 15 feet), or increase the damage dealt by her tentacles as if she were one size category larger.|PREVAREQ:KrackenCallerWildShapeProgression,4"
+      },
+      {
+        "key": "DESC",
+        "value": "The kraken caller can choose to grow up to six tentacles while in her own form. For every 2 retracted tentacles, she can increase the reach of the remaining tentacles by 5 feet (to a maximum of 15 feet), or increase the damage dealt by her tentacles as if she were one size category larger.|PREVAREQ:KrackenCallerWildShapeProgression,5"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/dirty_tactics_toolbox/dtt_abilities_class.lst",
+    "sha256": "68e6f2621d0c91d7971a2d9c793350776a3fbada32f2054758ae92a35c114b49",
+    "line": 75,
+    "record_key": "Kracken Caller Wild Shape"
+  },
+  "wiring_class": "computed",
+  "wiring_class_signals": [
+    "computed:pre_guard",
+    "derived:prose_formula_segment"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

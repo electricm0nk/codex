@@ -1,0 +1,52 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:43:29Z",
+  "data": {
+    "key": "SCROLL_EPIC",
+    "name": "Epic",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "SCROLL_EPIC"
+      },
+      {
+        "key": "TYPE",
+        "value": "Scroll"
+      },
+      {
+        "key": "VISIBLE",
+        "value": "QUALIFY"
+      },
+      {
+        "key": "ITYPE",
+        "value": "Epic"
+      },
+      {
+        "key": "PRETYPE",
+        "value": "1,Arcane,Divine"
+      },
+      {
+        "key": "!PRETYPE",
+        "value": "1,Minor,Medium,Major"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/wizards_of_the_coast/rsrd/epic/rsrd_equipmods_epic_enhancing.lst",
+    "sha256": "e5335cf0fcfcea092b1fe078190da050f7fa918013ff2523ecbf5660397aa615",
+    "line": 111,
+    "record_key": "SCROLL_EPIC"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

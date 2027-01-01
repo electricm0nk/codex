@@ -1,0 +1,68 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:22:14Z",
+  "data": {
+    "key": "Mana ~ Mana Points",
+    "name": "Mana / Mana",
+    "description": "Grants %1d%2 Mana; Mana can help with spellcasting. Unfortunately, while Mana is extremely flexible, it recovers at a mere one point per day, two with rest and meditation.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Mana ~ Mana Points"
+      },
+      {
+        "key": "SORTKEY",
+        "value": "Mana_1a"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "ManaChoice.EclipseAbilityOutput"
+      },
+      {
+        "key": "DESC",
+        "value": "Grants %1d%2 Mana; Mana can help with spellcasting. Unfortunately, while Mana is extremely flexible, it recovers at a mere one point per day, two with rest and meditation.|ManaDice|ManaSize"
+      },
+      {
+        "key": "STACK",
+        "value": "YES"
+      },
+      {
+        "key": "MULT",
+        "value": "YES"
+      },
+      {
+        "key": "CHOOSE",
+        "value": "NOCHOICE"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|ManaDice|count(\"ABILITIES\",\"CATEGORY=Special Ability\",\"NAME=Mana / Mana\")|TYPE=NoStack"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.36"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/distant_horizons_games/eclipse_d20_classless/eclipse_abilities.lst",
+    "sha256": "21e88645f8d6f1ba5d17efb01ba03ddfb8704cd56abbc8052133373690a6652c",
+    "line": 561,
+    "record_key": "Mana ~ Mana Points"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

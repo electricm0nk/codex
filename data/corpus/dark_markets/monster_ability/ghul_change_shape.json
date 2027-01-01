@@ -1,0 +1,35 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T06:53:03Z",
+  "data": {
+    "codex_generated_name": false,
+    "corpus_key": "Ghul ~ Change Shape",
+    "delivery": "Extraordinary",
+    "description": "A ghul's natural form is that of a donkey-hoofed undead janni. It always has the same appearance and traits in this form. It can also assume the form of a hyena. A ghul remains in one form until it chooses to assume the other one. A change in form cannot be dispelled, nor does a ghul revert to its natural form when killed. A ghul does not detect as undead while in its hyena form. A true seeing spell, however, reveals its undead form if it is in hyena form.",
+    "description_variables": [],
+    "facet": "SpecialQuality",
+    "key": "dark_markets:monster_ability:ghul_change_shape",
+    "name": "Change Shape",
+    "owners": [
+      "dark_markets:monster:ghul"
+    ],
+    "rename": null,
+    "source_page": "p.62",
+    "traits": []
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/campaign_setting/dark_markets/dm_abilities_race.lst",
+    "sha256": "4d1cdb46b0d62bb0fbd1800ae2820c13ca23e23cc5393d7adb6737393da3c548",
+    "line": 24,
+    "record_key": "Ghul ~ Change Shape"
+  },
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ]
+}

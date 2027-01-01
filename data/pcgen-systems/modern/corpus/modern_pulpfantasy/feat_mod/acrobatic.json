@@ -1,0 +1,32 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "data": {
+    "key": "Acrobatic",
+    "name": "Acrobatic",
+    "description": null,
+    "mod_of": {
+      "kind": "feat",
+      "key": "Acrobatic",
+      "category": "FEAT"
+    },
+    "raw_tokens": [
+      {
+        "key": "TYPE",
+        "value": "Circus_Performer.Daredevil.Mystic_PF.Relic_Hunter.Shadowy_Avenger"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "modern/battlefield_press/pulp_fantasy/pulp_fantasy_rpg/pulpfantasy_feats_mod.lst",
+    "sha256": "d8bd14bee239e696603a6add4ea172fa62733db291a3177c6f955200e5457241",
+    "line": 7,
+    "record_key": "CATEGORY=FEAT|Acrobatic.MOD"
+  },
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

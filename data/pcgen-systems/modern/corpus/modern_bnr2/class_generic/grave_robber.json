@@ -1,0 +1,186 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:59:37Z",
+  "data": {
+    "key": "Grave Robber",
+    "name": "Grave Robber",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "HD",
+        "value": "8"
+      },
+      {
+        "key": "TYPE",
+        "value": "PC.Advanced"
+      },
+      {
+        "key": "MAXLEVEL",
+        "value": "10"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.9"
+      },
+      {
+        "key": "BONUS",
+        "value": "COMBAT|BASEAB|classlevel(\"APPLIEDAS=NONEPIC\")*3/4|TYPE=Base.REPLACE"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|BASE.Fortitude|(classlevel(\"APPLIEDAS=NONEPIC\")+3)*2/5"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|BASE.Reflex|classlevel(\"APPLIEDAS=NONEPIC\")/2+2"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|BASE.Will|classlevel(\"APPLIEDAS=NONEPIC\")/3"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|ClassDefense|(CL+1)*2/3"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|Reputation|CL/3"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|Action|CL*6"
+      }
+    ],
+    "class_lines": [
+      {
+        "line": 67,
+        "head": "CLASS:Grave Robber",
+        "raw_tokens": [
+          {
+            "key": "PREABILITY",
+            "value": "1,CATEGORY=FEAT,Conviction (Avarice)"
+          },
+          {
+            "key": "PRESKILL",
+            "value": "2,Bluff=6,Forgery=6"
+          },
+          {
+            "key": "PRETEXT",
+            "value": "Avarice Allegiance"
+          },
+          {
+            "key": "PRETOTALAB",
+            "value": "1"
+          }
+        ]
+      },
+      {
+        "line": 69,
+        "head": "CLASS:Grave Robber",
+        "raw_tokens": [
+          {
+            "key": "STARTSKILLPTS",
+            "value": "6"
+          },
+          {
+            "key": "CSKILL",
+            "value": "Bluff|Climb|Decipher Script|Diplomacy|Disable Device|Forgery|Gather Information|Hide|Intimidate|Knowledge (Arcane Lore)|Knowledge (Art)|Knowledge (Business)|Knowledge (History)|Knowledge (Streetwise)|Move Silently|Navigate|Search"
+          }
+        ]
+      },
+      {
+        "line": 70,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "SAB",
+            "value": "Ends Justify the Means %/day|EndsJustify"
+          },
+          {
+            "key": "BONUS",
+            "value": "VAR|EndsJustify|(CL+3)/4"
+          },
+          {
+            "key": "DEFINE",
+            "value": "EndsJustify|0"
+          }
+        ]
+      },
+      {
+        "line": 71,
+        "head": "2",
+        "raw_tokens": [
+          {
+            "key": "SAB",
+            "value": "Contact (Low-level)"
+          }
+        ]
+      },
+      {
+        "line": 72,
+        "head": "3",
+        "raw_tokens": [
+          {
+            "key": "SAB",
+            "value": "Henchmen"
+          }
+        ]
+      },
+      {
+        "line": 73,
+        "head": "4",
+        "raw_tokens": [
+          {
+            "key": "SAB",
+            "value": "Cannon Fodder %/day|CannonFodder"
+          },
+          {
+            "key": "BONUS",
+            "value": "VAR|CannonFodder|(CL-1)/3"
+          },
+          {
+            "key": "DEFINE",
+            "value": "CannonFodder|0"
+          }
+        ]
+      },
+      {
+        "line": 74,
+        "head": "6",
+        "raw_tokens": [
+          {
+            "key": "SAB",
+            "value": "Contact (Mid-level)"
+          }
+        ]
+      },
+      {
+        "line": 75,
+        "head": "8",
+        "raw_tokens": [
+          {
+            "key": "SAB",
+            "value": "Contact (High-level)"
+          }
+        ]
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "modern/rpg_objects/blood_and_relics/bnr2_class_advanced.lst",
+    "sha256": "3217db1758549878ab4e8d3981c1821b228e43e693afc05a86439dd096e1842a",
+    "line": 65,
+    "record_key": "Grave Robber"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

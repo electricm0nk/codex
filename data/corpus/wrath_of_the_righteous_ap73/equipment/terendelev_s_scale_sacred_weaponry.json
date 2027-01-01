@@ -1,0 +1,96 @@
+{
+  "codex_generated_name": false,
+  "completeness": "full",
+  "data": {
+    "category": "General",
+    "cost_gp": 0.0,
+    "description": "These palm-sized silver dragon scales are unique items--essentially minor artifacts resulting from Terendelev's death on the Storm King's blade.\nEach of Terendelev's scales grants a different power to the person who carries them. The powers granted do not function at all if more than one scale is carried. The powers of the four scales are listed below--any nonevil creature that handles a scale immediately understands its use.\nSacred Weaponry: Three times per day as a standard action, a scale can be used to cast align weapon, but only to make a weapon lawful or good. Unlike a normal align weapon spell, this effect can be cast on an unarmed strike or natural weapon. Align weapon only for lawful or good, can be cast on an unarmed strike or natural weapon.",
+    "key": "Terendelev's Scale (Sacred Weaponry)",
+    "name": "Terendelev's Scale (Sacred Weaponry)",
+    "raw_bonus_chains": [
+      {
+        "qualifiers": [
+          "VAR",
+          "TerendelevsScaleCount",
+          "1"
+        ]
+      }
+    ],
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Terendelev's Scale (Sacred Weaponry)"
+      },
+      {
+        "key": "SPELLS",
+        "value": "Artifact|TIMES=3|CASTERLEVEL=19|Align Weapon|PREVARLTEQ:TerendelevsScaleCount,1"
+      },
+      {
+        "key": "QUALITY",
+        "value": "Aura|strong transmutation"
+      },
+      {
+        "key": "QUALITY",
+        "value": "Caster Level|19th"
+      },
+      {
+        "key": "QUALITY",
+        "value": "Slot|none"
+      },
+      {
+        "key": "SPROP",
+        "value": "Align weapon only for lawful or good, can be cast on an unarmed strike or natural weapon.|PREVARLTEQ:TerendelevsScaleCount,1"
+      },
+      {
+        "key": "DESC",
+        "value": "These palm-sized silver dragon scales are unique items--essentially minor artifacts resulting from Terendelev's death on the Storm King's blade.&nl;Each of Terendelev's scales grants a different power to the person who carries them. The powers granted do not function at all if more than one scale is carried. The powers of the four scales are listed below--any nonevil creature that handles a scale immediately understands its use.&nl;Sacred Weaponry: Three times per day as a standard action, a scale can be used to cast align weapon, but only to make a weapon lawful or good. Unlike a normal align weapon spell, this effect can be cast on an unarmed strike or natural weapon."
+      },
+      {
+        "key": "KEY",
+        "value": "Terendelev's Scale"
+      },
+      {
+        "key": "TYPE",
+        "value": "Magic.Wondrous.Minor.Artifact"
+      },
+      {
+        "key": "COST",
+        "value": "0"
+      },
+      {
+        "key": "WT",
+        "value": "0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "TerendelevsScaleCount|0"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.65"
+      },
+      {
+        "key": "INFO",
+        "value": "Destruction|The Storm King Khorramzadeh can destroy each of Terendelev's scales merely by eating it."
+      }
+    ],
+    "weight_lbs": 0.0
+  },
+  "ingested_at": "2026-12-24T03:03:29Z",
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "population": "in_scope",
+  "source": {
+    "kind": "lst_token",
+    "line": 15,
+    "path": "pathfinder/paizo/adventure_path/wrath_of_the_righteous/ap73/ap73_equip.lst",
+    "record_key": "Terendelev's Scale (Sacred Weaponry)",
+    "sha256": "a72df55526c91519aa0357c70fc6428ec4b6f73f31cf4604aeeaeb1e6bd2cf32"
+  },
+  "wiring_class": "computed",
+  "wiring_class_signals": [
+    "computed:pre_guard",
+    "static:literal_magnitudes_only"
+  ]
+}

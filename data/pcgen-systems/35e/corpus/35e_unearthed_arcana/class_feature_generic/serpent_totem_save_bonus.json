@@ -1,0 +1,52 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:30:33Z",
+  "data": {
+    "key": "Serpent Totem ~ Save Bonus",
+    "name": "Save Bonus",
+    "description": "At 1st level, a serpent-totem barbarian gains a +2 bonus on Fortitude saves against poison.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Serpent Totem ~ Save Bonus"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "ClassFeatures.BarbarianClassFeatures.SpecialQuality"
+      },
+      {
+        "key": "DESC",
+        "value": "At 1st level, a serpent-totem barbarian gains a +2 bonus on Fortitude saves against poison."
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.49"
+      },
+      {
+        "key": "ASPECT",
+        "value": "SaveBonus|At 1st level, a serpent-totem barbarian gains a +2 bonus on Fortitude saves against poison."
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/wizards_of_the_coast/unearthed_arcana/ua_abilities_class.lst",
+    "sha256": "879da9ab9dad462548fe120ed788dd1e5e70ddcc61cbfeaffc36cfa0bc9aa7db",
+    "line": 45,
+    "record_key": "Serpent Totem ~ Save Bonus"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

@@ -1,0 +1,142 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-27T01:05:03Z",
+  "data": {
+    "key": "Plate Armor Of Etherealness",
+    "name": "Plate Armor Of Etherealness",
+    "description": null,
+    "raw_tokens": [],
+    "copy_of": {
+      "key": "Plate",
+      "path": "5e/wizards_of_the_coast/srd5/srd5_equip_arms_armor.lst",
+      "line": 21
+    },
+    "mods": [
+      {
+        "path": "5e/wizards_of_the_coast/srd5/srd5_equip_magic.lst",
+        "line": 240,
+        "raw_tokens": [
+          {
+            "key": "TYPE",
+            "value": "Legendary.Attunement"
+          },
+          {
+            "key": "DEFINE",
+            "value": "Attunement_Plate_Armor_Of_Etherealness|0"
+          },
+          {
+            "key": "SOURCEPAGE",
+            "value": "srd5"
+          },
+          {
+            "key": "SOURCELINK",
+            "value": "http://www.5esrd.com/gamemastering/magic-items/"
+          },
+          {
+            "key": "BONUS",
+            "value": "VAR|Attunement_Plate_Armor_Of_Etherealness|1"
+          },
+          {
+            "key": "SPROP",
+            "value": "Attuned to Item - While you're wearing this armor, you can speak its command word as an action to gain the effect of the etherealness spell, which last for 10 minutes or until you remove the armor or use an action to speak the command word again. This property of the armor can't be used again until the next dawn.|PREABILITY:1,CATEGORY=Attunement,Plate Armor Of Etherealness"
+          },
+          {
+            "key": "SPROP",
+            "value": "Not attuned to Item|!PREABILITY:1,CATEGORY=Attunement,Plate Armor Of Etherealness"
+          }
+        ]
+      }
+    ],
+    "effective_tokens": [
+      {
+        "key": "PROFICIENCY",
+        "value": "ARMOR|Plate"
+      },
+      {
+        "key": "TYPE",
+        "value": "Armor.HeavyArmor.Plate"
+      },
+      {
+        "key": "COST",
+        "value": "1500"
+      },
+      {
+        "key": "WT",
+        "value": "65"
+      },
+      {
+        "key": "MAXDEX",
+        "value": "0"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Internal|AUTOMATIC|Unproficient Armor|!PREPROFWITHARMOR:1,TYPE.HeavyArmor"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Internal|AUTOMATIC|Skill Disadvantage ~ Stealth"
+      },
+      {
+        "key": "BONUS",
+        "value": "COMBAT|AC|8|TYPE=Armor"
+      },
+      {
+        "key": "BONUS",
+        "value": "MOVEADD|TYPE.Walk|-10|PREVARLT:STRSCORE,15"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|AC_Armor|8"
+      },
+      {
+        "key": "QUALITY",
+        "value": "Stealth|Disadvantage"
+      },
+      {
+        "key": "TYPE",
+        "value": "Legendary.Attunement"
+      },
+      {
+        "key": "DEFINE",
+        "value": "Attunement_Plate_Armor_Of_Etherealness|0"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "srd5"
+      },
+      {
+        "key": "SOURCELINK",
+        "value": "http://www.5esrd.com/gamemastering/magic-items/"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|Attunement_Plate_Armor_Of_Etherealness|1"
+      },
+      {
+        "key": "SPROP",
+        "value": "Attuned to Item - While you're wearing this armor, you can speak its command word as an action to gain the effect of the etherealness spell, which last for 10 minutes or until you remove the armor or use an action to speak the command word again. This property of the armor can't be used again until the next dawn.|PREABILITY:1,CATEGORY=Attunement,Plate Armor Of Etherealness"
+      },
+      {
+        "key": "SPROP",
+        "value": "Not attuned to Item|!PREABILITY:1,CATEGORY=Attunement,Plate Armor Of Etherealness"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "5e/wizards_of_the_coast/srd5/srd5_equip_magic.lst",
+    "sha256": "818fb7ba08a116e02c191b61c97b24340cd5776c8f4562dde6a7a4b9c25a1fd2",
+    "line": 26,
+    "record_key": "Plate Armor Of Etherealness"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

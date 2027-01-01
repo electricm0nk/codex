@@ -1,0 +1,52 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:51:55Z",
+  "data": {
+    "key": "RWT",
+    "name": "Reduced Weight",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "RWT"
+      },
+      {
+        "key": "TYPE",
+        "value": "Armor"
+      },
+      {
+        "key": "VISIBLE",
+        "value": "QUALIFY"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.14"
+      },
+      {
+        "key": "!PRETYPE",
+        "value": "1,EQMOD=RWT"
+      },
+      {
+        "key": "BONUS",
+        "value": "EQM|WEIGHTDIV|2|TYPE=Enhancement.REPLACE"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/badaxe_games/heroes_of_high_favor/dwarves/heroes_dwarves_equipmods.lst",
+    "sha256": "eaecb88d795c7ce7fb742f255919c7c90d82e274bae59b8f3fa245692291155e",
+    "line": 63,
+    "record_key": "RWT"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

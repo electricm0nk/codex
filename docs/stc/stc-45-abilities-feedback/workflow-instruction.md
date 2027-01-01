@@ -24,7 +24,7 @@ status: planning — §1's commands are run by C0 and their output is pasted in 
 >
 > **Four runs, no planned operator stop.** Run A = C, E0, E1. Run B = E2, E3, E5, E8. Run C = E4, E6. Run D = E7.
 > **Amended 2026-12-05:** Run C = E6 only (E6.1 – E6.4 as landed, E6.MC). E4 and E6.5 are moved to STC-47 by the operator, 2026-12-05 (`decisions.md §15`).
-> Each run starts from a clean session. The run stops only for the 7-day rule or the 1.5 rule (§12.2), or for a
+> ~~Each run starts from a clean session.~~ (Struck by the operator, 2026-12-11: a new Workflow run is enough; no new session per run. Do not copy the struck sentence.) The run stops only for the 7-day rule or the 1.5 rule (§12.2), or for a
 > blocker only the operator can clear. Every other open question takes its default from `decisions.md §12` and
 > logs it.
 

@@ -1,0 +1,56 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-23T09:42:50Z",
+  "data": {
+    "key": "Masterpiece ~ Melody of Surrender",
+    "name": "Melody of Surrender",
+    "description": "This gentle, relaxing tune makes its listeners calm and receptive.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Masterpiece ~ Melody of Surrender"
+      },
+      {
+        "key": "OUTPUTNAME",
+        "value": "The Melody of Surrender"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "SpecialQuality.Supernatural.Masterpiece"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "7"
+      },
+      {
+        "key": "DESC",
+        "value": "This gentle, relaxing tune makes its listeners calm and receptive."
+      },
+      {
+        "key": "DESC",
+        "value": "[Effect] This lilting tune is soothing and repetitive. When you activate the performance, choose one creature per bard level within close range. Any targeted creature must succeed at a Will save or take a –2 penalty on saving throws against enchantment effects and on Sense Motive checks. This effect lasts for as long as you maintain the performance. Although this performance does have words, it is not a language-dependent effect. [Use] 1 bardic performance round per round. [Action] 1 round."
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/heroes_of_the_high_court/hothc_abilities.lst",
+    "sha256": "7d20364214bddca02f5ff2892d2db0520274339365b15fd465429aa205afb43b",
+    "line": 37,
+    "record_key": "Masterpiece ~ Melody of Surrender"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

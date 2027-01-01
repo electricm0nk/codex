@@ -1,0 +1,54 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-15T20:51:08Z",
+  "data": {
+    "key": "Priest of the Fallen ~ True Legend",
+    "name": "True Legend",
+    "class": "Priest of the Fallen",
+    "description": "At 20th level, a priest of the fallen is strong enough to confine a phantom in her consciousness as a standard action. On the start of her following turn, she gains access to all standard spiritualist abilities involving a confined phantom. She can confine her phantom for %1 rounds per day.|(WIS+4) This alters empowered consciousness.|!PREABILITY:1,CATEGORY=Archetype,Spiritualist Archetype ~ Priest of the Fallen",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Priest of the Fallen ~ True Legend"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.17"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Spiritualist Class Feature.SpecialQuality.Supernatural"
+      },
+      {
+        "key": "DESC",
+        "value": "At 20th level, a priest of the fallen is strong enough to confine a phantom in her consciousness as a standard action. On the start of her following turn, she gains access to all standard spiritualist abilities involving a confined phantom. She can confine her phantom for %1 rounds per day.|(WIS+4)"
+      },
+      {
+        "key": "DESC",
+        "value": "This alters empowered consciousness.|!PREABILITY:1,CATEGORY=Archetype,Spiritualist Archetype ~ Priest of the Fallen"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/heroes_of_golarion/support/heog_abilities_class_oa.lst",
+    "sha256": "3301fdc67b9822636b0342fccb1593cb2e99ce456f484e5e26518d406c8e1feb",
+    "line": 35,
+    "record_key": "Priest of the Fallen ~ True Legend"
+  },
+  "wiring_class": "derived",
+  "wiring_class_signals": [
+    "derived:prose_expr",
+    "derived:prose_formula_segment",
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

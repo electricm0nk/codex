@@ -1,0 +1,68 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T19:23:31Z",
+  "data": {
+    "key": "Skill Mastery",
+    "name": "Skill Mastery",
+    "description": "Take 10 on listed skills",
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "Talent"
+      },
+      {
+        "key": "TYPE",
+        "value": "CovertHeroTalent.ScoutTalent"
+      },
+      {
+        "key": "VISIBLE",
+        "value": "YES"
+      },
+      {
+        "key": "SAB",
+        "value": "Skill Mastery (Take 10 on %CHOICE)"
+      },
+      {
+        "key": "DESC",
+        "value": "Take 10 on listed skills"
+      },
+      {
+        "key": "STACK",
+        "value": "NO"
+      },
+      {
+        "key": "MULT",
+        "value": "YES"
+      },
+      {
+        "key": "CHOOSE",
+        "value": "SKILL|RANKS=1|USEUNTRAINED"
+      },
+      {
+        "key": "SELECT",
+        "value": "3+INT"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.3"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "modern/swords_edge_publishing/roles_and_classes/covert_hero/coverthero_feats_hidden.lst",
+    "sha256": "95d5990aa4d6f6221a49bcb86b6a63ca19acc2e088da216e34f150b113860461",
+    "line": 18,
+    "record_key": "Skill Mastery"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

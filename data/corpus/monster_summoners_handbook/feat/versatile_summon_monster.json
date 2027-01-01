@@ -1,0 +1,30 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T03:04:07Z",
+  "data": {
+    "key": "Versatile Summon Monster",
+    "category": "General",
+    "name": "Versatile Summon Monster",
+    "description": "You've learned to summon a more diverse array of monsters. Pick any two templates from the following list (see Simple Summoning Templates on page 18): aerial, aqueous, chthonic, dark, fiery, or primordial. When you summon one or more creatures that would normally be available with the celestial, entropic, fiendish, or resolute template using a summon monster spell (or an effect that mimics such a spell), you can instead apply one of the chosen templates to each creature. You can apply a different template to each creature you summon. Special: You can select this feat more than once. Each time you do, you can choose an additional two templates.",
+    "prerequisites": [
+      "PRESKILL:1,Knowledge (arcana)=1",
+      "PRESKILL:1,Knowledge (planes)=1",
+      "PRETEXT:Knowledge (arcana) 1 rank, Knowledge (planes) 1 rank."
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/monster_summoners_handbook/msh_feats.lst",
+    "sha256": "77b4e48802e1a9ecb930ccc06118b6e7324c2fbcdf23f40e9d86289d452a09f4",
+    "line": 20,
+    "record_key": "Versatile Summon Monster"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

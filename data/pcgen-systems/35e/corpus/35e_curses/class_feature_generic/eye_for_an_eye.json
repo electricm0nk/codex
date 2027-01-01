@@ -1,0 +1,60 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:20:29Z",
+  "data": {
+    "key": "Eye for an Eye",
+    "name": "Eye for an Eye",
+    "description": "1/day melee",
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "SpecialQuality.ClassFeature.Supernatural"
+      },
+      {
+        "key": "DEFINE",
+        "value": "EyeForAnEyeProgression|0"
+      },
+      {
+        "key": "DESC",
+        "value": "1/day melee|PREVAREQ:EyeForAnEyeProgression,1"
+      },
+      {
+        "key": "DESC",
+        "value": "Eye for an Eye (Su) ~ 2/day melee/range|PREVAREQ:EyeForAnEyeProgression,2"
+      },
+      {
+        "key": "DESC",
+        "value": "Eye for an Eye (Su) ~ 3/day melee/range|PREVAREQ:EyeForAnEyeProgression,3"
+      },
+      {
+        "key": "DESC",
+        "value": "Eye for an Eye (Su) ~ 4/day melee/range/magic|PREVAREQ:EyeForAnEyeProgression,4"
+      },
+      {
+        "key": "DESC",
+        "value": "Eye for an Eye (Su) ~ 5/day melee/range/magic|PREVARGTEQ:EyeForAnEyeProgression,5"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/12_to_midnight/curses/curses_abilities_class.lst",
+    "sha256": "8c11cc7c6ddd618a0998f45bba27956a55a6163d5dcd5e2064c23210a0e38a3c",
+    "line": 50,
+    "record_key": "Eye for an Eye"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

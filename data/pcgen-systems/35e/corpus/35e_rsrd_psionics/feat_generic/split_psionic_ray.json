@@ -1,0 +1,52 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:30:22Z",
+  "data": {
+    "key": "Split Psionic Ray",
+    "name": "Split Psionic Ray",
+    "description": "You can affect two targets with a single ray.",
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "FEAT"
+      },
+      {
+        "key": "TYPE",
+        "value": "Metapsionic"
+      },
+      {
+        "key": "PREABILITY",
+        "value": "1,CATEGORY=FEAT,TYPE=Metapsionic"
+      },
+      {
+        "key": "PRETEMPLATE",
+        "value": "1,Psionic"
+      },
+      {
+        "key": "DESC",
+        "value": "You can affect two targets with a single ray."
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "PsionicFeats"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/wizards_of_the_coast/rsrd/psionics/rsrd_feats.lst",
+    "sha256": "bdc6c04de56c86c24c8fa24d2c445186d161ef1815fc280026cdaa45204d0ea7",
+    "line": 84,
+    "record_key": "Split Psionic Ray"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

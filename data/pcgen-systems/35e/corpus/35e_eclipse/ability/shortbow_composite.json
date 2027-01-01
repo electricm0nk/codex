@@ -1,0 +1,64 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:22:14Z",
+  "data": {
+    "key": "Shortbow (Composite)",
+    "name": "Shortbow (Composite)",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "SpiritWeaponChoice"
+      },
+      {
+        "key": "PREABILITY",
+        "value": "1,CATEGORY=Special Ability,Spirit Weapon ~ Ranged"
+      },
+      {
+        "key": "PREWEAPONPROF",
+        "value": "1,Shortbow"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|SpiritWeaponRangedCritMult|3"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|SpiritWeaponRangedCritRange|20"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|SpiritWeaponRangedDie|1"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|SpiritWeaponRangedDieSize|6"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|SpiritWeaponRangedRange|70"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/distant_horizons_games/eclipse_d20_classless/eclipse_abilities_misc.lst",
+    "sha256": "150c30fea0b5abc3eb8e5d9d6e0fb71f4ebe4c7019691b81b8e265d015b554d8",
+    "line": 129,
+    "record_key": "Shortbow (Composite)"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

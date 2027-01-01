@@ -1,0 +1,465 @@
+{
+  "campaign": "3.5 RSRD Psionics",
+  "files": {
+    "listed_but_absent": [],
+    "listed_from_other_books": [],
+    "not_enumerated": [
+      "rsrd_abilitycategories.lst",
+      "rsrd_biosettings.lst",
+      "rsrd_companionmods.lst",
+      "rsrd_kits_race.lst",
+      "rsrd_profs_weapon.lst"
+    ],
+    "not_ingested": {
+      "35e/wizards_of_the_coast/rsrd/psionics/rsrd_abilitycategories.lst": {
+        "rows": 13,
+        "tag": "ABILITYCATEGORY"
+      },
+      "35e/wizards_of_the_coast/rsrd/psionics/rsrd_biosettings.lst": {
+        "rows": 47,
+        "tag": "BIOSET"
+      },
+      "35e/wizards_of_the_coast/rsrd/psionics/rsrd_companionmods.lst": {
+        "rows": 26,
+        "tag": "COMPANIONMOD"
+      },
+      "35e/wizards_of_the_coast/rsrd/psionics/rsrd_kits_race.lst": {
+        "rows": 353,
+        "tag": "KIT"
+      },
+      "35e/wizards_of_the_coast/rsrd/psionics/rsrd_profs_weapon.lst": {
+        "rows": 1,
+        "tag": "WEAPONPROF"
+      }
+    },
+    "options_on_files_of_other_books": [],
+    "own": [
+      "35e/wizards_of_the_coast/rsrd/psionics/rsrd_abilities_class.lst",
+      "35e/wizards_of_the_coast/rsrd/psionics/rsrd_abilities_race.lst",
+      "35e/wizards_of_the_coast/rsrd/psionics/rsrd_abilitycategories.lst",
+      "35e/wizards_of_the_coast/rsrd/psionics/rsrd_biosettings.lst",
+      "35e/wizards_of_the_coast/rsrd/psionics/rsrd_classes.lst",
+      "35e/wizards_of_the_coast/rsrd/psionics/rsrd_companionmods.lst",
+      "35e/wizards_of_the_coast/rsrd/psionics/rsrd_domains.lst",
+      "35e/wizards_of_the_coast/rsrd/psionics/rsrd_equip.lst",
+      "35e/wizards_of_the_coast/rsrd/psionics/rsrd_equipmods.lst",
+      "35e/wizards_of_the_coast/rsrd/psionics/rsrd_feats.lst",
+      "35e/wizards_of_the_coast/rsrd/psionics/rsrd_kits_race.lst",
+      "35e/wizards_of_the_coast/rsrd/psionics/rsrd_languages.lst",
+      "35e/wizards_of_the_coast/rsrd/psionics/rsrd_profs_weapon.lst",
+      "35e/wizards_of_the_coast/rsrd/psionics/rsrd_races.lst",
+      "35e/wizards_of_the_coast/rsrd/psionics/rsrd_skills.lst",
+      "35e/wizards_of_the_coast/rsrd/psionics/rsrd_spells.lst",
+      "35e/wizards_of_the_coast/rsrd/psionics/rsrd_templates.lst"
+    ],
+    "read_as_windows_1252": []
+  },
+  "game_mode": "35e",
+  "generated_by": "scripts/book_lane.py",
+  "id": "35e_rsrd_psionics",
+  "kinds": {
+    "class": {
+      "excluded": {},
+      "held": 21,
+      "pcgen": 21
+    },
+    "class_feature": {
+      "excluded": {},
+      "held": 167,
+      "pcgen": 167
+    },
+    "domain": {
+      "excluded": {},
+      "held": 1,
+      "pcgen": 1
+    },
+    "equipment": {
+      "excluded": {},
+      "held": 110,
+      "pcgen": 110
+    },
+    "equipment_modifier": {
+      "excluded": {},
+      "held": 74,
+      "pcgen": 74
+    },
+    "feat": {
+      "excluded": {},
+      "held": 84,
+      "pcgen": 84
+    },
+    "language": {
+      "excluded": {},
+      "held": 2,
+      "pcgen": 2
+    },
+    "monster": {
+      "excluded": {},
+      "held": 44,
+      "pcgen": 44
+    },
+    "race": {
+      "excluded": {},
+      "held": 7,
+      "pcgen": 7
+    },
+    "race_trait": {
+      "excluded": {},
+      "held": 50,
+      "pcgen": 50
+    },
+    "skill": {
+      "excluded": {},
+      "held": 7,
+      "pcgen": 7
+    },
+    "spell": {
+      "excluded": {},
+      "held": 295,
+      "pcgen": 295
+    },
+    "template": {
+      "excluded": {},
+      "held": 9,
+      "pcgen": 9
+    }
+  },
+  "license": {
+    "copyright_lines": 3,
+    "islicensed": null,
+    "isogl": true,
+    "license_lines": 0,
+    "license_lines_claiming_names": [],
+    "pi_names": 0,
+    "pi_review": "not needed",
+    "records_processed": 882,
+    "records_redacted": 0,
+    "third_party_copyright_lines": []
+  },
+  "needs": [
+    {
+      "campaign": "3.5 RSRD Monsters",
+      "path": "35e/wizards_of_the_coast/rsrd/monsters/_rsrd_monsters.pcc",
+      "status": "held:35e_rsrd_monsters"
+    },
+    {
+      "campaign": "3.5 RSRD",
+      "path": "35e/wizards_of_the_coast/rsrd/_revised_system_reference_document.pcc",
+      "status": "campaign:35e_revised_system_reference_document"
+    },
+    {
+      "campaign": "3.5 RSRD - Campaign Set - Core Book I",
+      "path": "35e/wizards_of_the_coast/rsrd/campaign/rsrd_campaign_corebook1.pcc",
+      "status": "campaign:35e_rsrd_campaign_corebook1"
+    },
+    {
+      "campaign": "3.5 RSRD - Campaign Set - Core Books I and II",
+      "path": "35e/wizards_of_the_coast/rsrd/campaign/rsrd_campaign_corebook2.pcc",
+      "status": "campaign:35e_rsrd_campaign_corebook2"
+    },
+    {
+      "campaign": "3.5 RSRD - Campaign Set - Core Books I - III",
+      "path": "35e/wizards_of_the_coast/rsrd/campaign/rsrd_campaign_corebook3.pcc",
+      "status": "campaign:35e_rsrd_campaign_corebook3"
+    },
+    {
+      "campaign": "3.5 RSRD - Campaign Set - No Psionics",
+      "path": "35e/wizards_of_the_coast/rsrd/campaign/rsrd_campaign_no_psionics.pcc",
+      "status": "campaign:35e_rsrd_campaign_no_psionics"
+    }
+  ],
+  "oracle_sha": "7f818006e371188e5717fd18d74d18a420747fc6",
+  "pcgen_path": "35e/wizards_of_the_coast/rsrd/psionics/_rsrd_psionics.pcc",
+  "rows": {
+    "mod_rows_as_records": 11,
+    "mod_rows_merged": 296,
+    "mod_rows_not_merged": [
+      "rsrd_spells.lst:460 Fabricate (Greater Psionic)"
+    ],
+    "not_units": {
+      "CATEGORY:Internal row with no ABILITY, BONUS, AUTO or TEMPLATE token": [
+        "rsrd_abilities_race.lst:16"
+      ],
+      "class level or SUBCLASS line (in its class record: data.class_lines)": [
+        "rsrd_classes.lst:100",
+        "rsrd_classes.lst:101",
+        "rsrd_classes.lst:102",
+        "rsrd_classes.lst:103",
+        "rsrd_classes.lst:104",
+        "rsrd_classes.lst:105",
+        "rsrd_classes.lst:106",
+        "rsrd_classes.lst:107",
+        "rsrd_classes.lst:115",
+        "rsrd_classes.lst:120",
+        "rsrd_classes.lst:121",
+        "rsrd_classes.lst:122",
+        "rsrd_classes.lst:123",
+        "rsrd_classes.lst:124",
+        "rsrd_classes.lst:125",
+        "rsrd_classes.lst:126",
+        "rsrd_classes.lst:127",
+        "rsrd_classes.lst:128",
+        "rsrd_classes.lst:129",
+        "rsrd_classes.lst:132",
+        "rsrd_classes.lst:133",
+        "rsrd_classes.lst:134",
+        "rsrd_classes.lst:143",
+        "rsrd_classes.lst:145",
+        "rsrd_classes.lst:146",
+        "rsrd_classes.lst:147",
+        "rsrd_classes.lst:148",
+        "rsrd_classes.lst:149",
+        "rsrd_classes.lst:150",
+        "rsrd_classes.lst:151",
+        "rsrd_classes.lst:154",
+        "rsrd_classes.lst:155",
+        "rsrd_classes.lst:156",
+        "rsrd_classes.lst:157",
+        "rsrd_classes.lst:158",
+        "rsrd_classes.lst:159",
+        "rsrd_classes.lst:160",
+        "rsrd_classes.lst:161",
+        "rsrd_classes.lst:162",
+        "rsrd_classes.lst:163",
+        "rsrd_classes.lst:164",
+        "rsrd_classes.lst:165",
+        "rsrd_classes.lst:166",
+        "rsrd_classes.lst:167",
+        "rsrd_classes.lst:168",
+        "rsrd_classes.lst:169",
+        "rsrd_classes.lst:170",
+        "rsrd_classes.lst:171",
+        "rsrd_classes.lst:172",
+        "rsrd_classes.lst:173",
+        "rsrd_classes.lst:198",
+        "rsrd_classes.lst:215",
+        "rsrd_classes.lst:216",
+        "rsrd_classes.lst:217",
+        "rsrd_classes.lst:218",
+        "rsrd_classes.lst:219",
+        "rsrd_classes.lst:220",
+        "rsrd_classes.lst:221",
+        "rsrd_classes.lst:222",
+        "rsrd_classes.lst:223",
+        "rsrd_classes.lst:224",
+        "rsrd_classes.lst:234",
+        "rsrd_classes.lst:235",
+        "rsrd_classes.lst:236",
+        "rsrd_classes.lst:237",
+        "rsrd_classes.lst:238",
+        "rsrd_classes.lst:239",
+        "rsrd_classes.lst:24",
+        "rsrd_classes.lst:240",
+        "rsrd_classes.lst:241",
+        "rsrd_classes.lst:242",
+        "rsrd_classes.lst:243",
+        "rsrd_classes.lst:254",
+        "rsrd_classes.lst:255",
+        "rsrd_classes.lst:256",
+        "rsrd_classes.lst:257",
+        "rsrd_classes.lst:258",
+        "rsrd_classes.lst:26",
+        "rsrd_classes.lst:261",
+        "rsrd_classes.lst:262",
+        "rsrd_classes.lst:263",
+        "rsrd_classes.lst:265",
+        "rsrd_classes.lst:266",
+        "rsrd_classes.lst:267",
+        "rsrd_classes.lst:268",
+        "rsrd_classes.lst:269",
+        "rsrd_classes.lst:270",
+        "rsrd_classes.lst:271",
+        "rsrd_classes.lst:272",
+        "rsrd_classes.lst:273",
+        "rsrd_classes.lst:274",
+        "rsrd_classes.lst:28",
+        "rsrd_classes.lst:284",
+        "rsrd_classes.lst:286",
+        "rsrd_classes.lst:287",
+        "rsrd_classes.lst:288",
+        "rsrd_classes.lst:289",
+        "rsrd_classes.lst:290",
+        "rsrd_classes.lst:291",
+        "rsrd_classes.lst:292",
+        "rsrd_classes.lst:293",
+        "rsrd_classes.lst:294",
+        "rsrd_classes.lst:295",
+        "rsrd_classes.lst:30",
+        "rsrd_classes.lst:304",
+        "rsrd_classes.lst:305",
+        "rsrd_classes.lst:306",
+        "rsrd_classes.lst:307",
+        "rsrd_classes.lst:308",
+        "rsrd_classes.lst:309",
+        "rsrd_classes.lst:318",
+        "rsrd_classes.lst:319",
+        "rsrd_classes.lst:32",
+        "rsrd_classes.lst:320",
+        "rsrd_classes.lst:321",
+        "rsrd_classes.lst:322",
+        "rsrd_classes.lst:323",
+        "rsrd_classes.lst:324",
+        "rsrd_classes.lst:325",
+        "rsrd_classes.lst:326",
+        "rsrd_classes.lst:327",
+        "rsrd_classes.lst:337",
+        "rsrd_classes.lst:338",
+        "rsrd_classes.lst:339",
+        "rsrd_classes.lst:34",
+        "rsrd_classes.lst:340",
+        "rsrd_classes.lst:341",
+        "rsrd_classes.lst:342",
+        "rsrd_classes.lst:343",
+        "rsrd_classes.lst:344",
+        "rsrd_classes.lst:345",
+        "rsrd_classes.lst:346",
+        "rsrd_classes.lst:355",
+        "rsrd_classes.lst:356",
+        "rsrd_classes.lst:357",
+        "rsrd_classes.lst:358",
+        "rsrd_classes.lst:359",
+        "rsrd_classes.lst:360",
+        "rsrd_classes.lst:361",
+        "rsrd_classes.lst:362",
+        "rsrd_classes.lst:363",
+        "rsrd_classes.lst:364",
+        "rsrd_classes.lst:37",
+        "rsrd_classes.lst:375",
+        "rsrd_classes.lst:376",
+        "rsrd_classes.lst:377",
+        "rsrd_classes.lst:378",
+        "rsrd_classes.lst:379",
+        "rsrd_classes.lst:382",
+        "rsrd_classes.lst:383",
+        "rsrd_classes.lst:384",
+        "rsrd_classes.lst:385",
+        "rsrd_classes.lst:386",
+        "rsrd_classes.lst:387",
+        "rsrd_classes.lst:388",
+        "rsrd_classes.lst:389",
+        "rsrd_classes.lst:390",
+        "rsrd_classes.lst:391",
+        "rsrd_classes.lst:406",
+        "rsrd_classes.lst:407",
+        "rsrd_classes.lst:408",
+        "rsrd_classes.lst:409",
+        "rsrd_classes.lst:411",
+        "rsrd_classes.lst:412",
+        "rsrd_classes.lst:413",
+        "rsrd_classes.lst:45",
+        "rsrd_classes.lst:47",
+        "rsrd_classes.lst:48",
+        "rsrd_classes.lst:49",
+        "rsrd_classes.lst:50",
+        "rsrd_classes.lst:51",
+        "rsrd_classes.lst:52",
+        "rsrd_classes.lst:53",
+        "rsrd_classes.lst:54",
+        "rsrd_classes.lst:55",
+        "rsrd_classes.lst:56",
+        "rsrd_classes.lst:57",
+        "rsrd_classes.lst:58",
+        "rsrd_classes.lst:59",
+        "rsrd_classes.lst:60",
+        "rsrd_classes.lst:61",
+        "rsrd_classes.lst:62",
+        "rsrd_classes.lst:63",
+        "rsrd_classes.lst:64",
+        "rsrd_classes.lst:65",
+        "rsrd_classes.lst:66",
+        "rsrd_classes.lst:78",
+        "rsrd_classes.lst:80",
+        "rsrd_classes.lst:81",
+        "rsrd_classes.lst:82",
+        "rsrd_classes.lst:83",
+        "rsrd_classes.lst:84",
+        "rsrd_classes.lst:85",
+        "rsrd_classes.lst:86",
+        "rsrd_classes.lst:88",
+        "rsrd_classes.lst:89",
+        "rsrd_classes.lst:90",
+        "rsrd_classes.lst:91",
+        "rsrd_classes.lst:92",
+        "rsrd_classes.lst:93",
+        "rsrd_classes.lst:94",
+        "rsrd_classes.lst:95",
+        "rsrd_classes.lst:96",
+        "rsrd_classes.lst:97",
+        "rsrd_classes.lst:98",
+        "rsrd_classes.lst:99"
+      ],
+      "further CLASS: line of the class above (in its class record: data.class_lines)": [
+        "rsrd_classes.lst:113",
+        "rsrd_classes.lst:139",
+        "rsrd_classes.lst:141",
+        "rsrd_classes.lst:20",
+        "rsrd_classes.lst:211",
+        "rsrd_classes.lst:213",
+        "rsrd_classes.lst:22",
+        "rsrd_classes.lst:229",
+        "rsrd_classes.lst:231",
+        "rsrd_classes.lst:248",
+        "rsrd_classes.lst:250",
+        "rsrd_classes.lst:252",
+        "rsrd_classes.lst:280",
+        "rsrd_classes.lst:282",
+        "rsrd_classes.lst:300",
+        "rsrd_classes.lst:302",
+        "rsrd_classes.lst:314",
+        "rsrd_classes.lst:316",
+        "rsrd_classes.lst:332",
+        "rsrd_classes.lst:334",
+        "rsrd_classes.lst:351",
+        "rsrd_classes.lst:353",
+        "rsrd_classes.lst:369",
+        "rsrd_classes.lst:371",
+        "rsrd_classes.lst:373",
+        "rsrd_classes.lst:403",
+        "rsrd_classes.lst:405",
+        "rsrd_classes.lst:74",
+        "rsrd_classes.lst:76"
+      ]
+    },
+    "pcc_rule_lines": [],
+    "source_rows": 1409
+  },
+  "schema_version": 1,
+  "system": "35e",
+  "todo": [
+    {
+      "command": "grep -c -v -E '^(#|[[:space:]]*$|SOURCE[A-Z]*:)' \"$PCGEN_CORPUS_ROOT/35e/wizards_of_the_coast/rsrd/psionics/rsrd_abilitycategories.lst\"",
+      "what": "13 row(s) of 1 ABILITYCATEGORY file(s) not ingested: no record shape for the kind (book.json files.not_ingested)",
+      "where": "35e/wizards_of_the_coast/rsrd/psionics/rsrd_abilitycategories.lst"
+    },
+    {
+      "command": "grep -c -v -E '^(#|[[:space:]]*$|SOURCE[A-Z]*:)' \"$PCGEN_CORPUS_ROOT/35e/wizards_of_the_coast/rsrd/psionics/rsrd_biosettings.lst\"",
+      "what": "47 row(s) of 1 BIOSET file(s) not ingested: no record shape for the kind (book.json files.not_ingested)",
+      "where": "35e/wizards_of_the_coast/rsrd/psionics/rsrd_biosettings.lst"
+    },
+    {
+      "command": "grep -c -v -E '^(#|[[:space:]]*$|SOURCE[A-Z]*:)' \"$PCGEN_CORPUS_ROOT/35e/wizards_of_the_coast/rsrd/psionics/rsrd_companionmods.lst\"",
+      "what": "26 row(s) of 1 COMPANIONMOD file(s) not ingested: no record shape for the kind (book.json files.not_ingested)",
+      "where": "35e/wizards_of_the_coast/rsrd/psionics/rsrd_companionmods.lst"
+    },
+    {
+      "command": "grep -c -v -E '^(#|[[:space:]]*$|SOURCE[A-Z]*:)' \"$PCGEN_CORPUS_ROOT/35e/wizards_of_the_coast/rsrd/psionics/rsrd_kits_race.lst\"",
+      "what": "353 row(s) of 1 KIT file(s) not ingested: no record shape for the kind (book.json files.not_ingested)",
+      "where": "35e/wizards_of_the_coast/rsrd/psionics/rsrd_kits_race.lst"
+    },
+    {
+      "command": "grep -c -v -E '^(#|[[:space:]]*$|SOURCE[A-Z]*:)' \"$PCGEN_CORPUS_ROOT/35e/wizards_of_the_coast/rsrd/psionics/rsrd_profs_weapon.lst\"",
+      "what": "1 row(s) of 1 WEAPONPROF file(s) not ingested: no record shape for the kind (book.json files.not_ingested)",
+      "where": "35e/wizards_of_the_coast/rsrd/psionics/rsrd_profs_weapon.lst"
+    },
+    {
+      "command": "find data/pcgen-systems/35e/corpus/35e_rsrd_psionics -path '*_mod/*.json' | wc -l",
+      "what": "11 .MOD row(s) of another book's records held as <kind>_mod/ records of this book, not merged into the record they change (book.json rows.mod_rows_as_records)",
+      "where": "rsrd_abilities_class.lst"
+    },
+    {
+      "command": "python3 -c \"import json;print(len(json.load(open('data/pcgen-systems/35e/corpus/35e_rsrd_psionics/book.json'))['rows']['mod_rows_not_merged']))\"",
+      "what": "1 .MOD row(s) of another book's records not ingested: merged nowhere (book.json rows.mod_rows_not_merged)",
+      "where": "rsrd_spells.lst:460"
+    }
+  ]
+}

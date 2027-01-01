@@ -1,0 +1,52 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-26T22:38:18Z",
+  "data": {
+    "key": "Blood Bow ~ Blood Archer",
+    "name": "Blood Bow",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Blood Bow ~ Blood Archer"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "SpecialQuality"
+      },
+      {
+        "key": "DEFINE",
+        "value": "BloodBow|0"
+      },
+      {
+        "key": "DESC",
+        "value": " +%1|BloodBow"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|BloodBow|CL=Blood Archer/3"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/alderac_entertainment_group/evil/evil_abilities_class.lst",
+    "sha256": "d60ff82044fda7641aa0d2ebcee063eef0d1ebf076374c192a2762d53090e624",
+    "line": 22,
+    "record_key": "Blood Bow ~ Blood Archer"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

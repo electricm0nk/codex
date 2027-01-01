@@ -1,0 +1,150 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:57:34Z",
+  "data": {
+    "key": "Expansion",
+    "name": "Expansion",
+    "description": "Increase your size up to (min(100,(10*CASTERLEVEL)))%%",
+    "raw_tokens": [
+      {
+        "key": "TYPE",
+        "value": "Psionic"
+      },
+      {
+        "key": "CLASSES",
+        "value": "Psion,Psychic Warrior=2"
+      },
+      {
+        "key": "STAT",
+        "value": "STR"
+      },
+      {
+        "key": "SCHOOL",
+        "value": "Psychometabolism"
+      },
+      {
+        "key": "COMPS",
+        "value": "Ol"
+      },
+      {
+        "key": "CASTTIME",
+        "value": "1 action"
+      },
+      {
+        "key": "RANGE",
+        "value": "Personal"
+      },
+      {
+        "key": "TARGETAREA",
+        "value": "You"
+      },
+      {
+        "key": "DURATION",
+        "value": "(CASTERLEVEL) minutes [D]"
+      },
+      {
+        "key": "SAVEINFO",
+        "value": "None"
+      },
+      {
+        "key": "SPELLRES",
+        "value": "No"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "srdpsionicpowersdefgh"
+      },
+      {
+        "key": "DESC",
+        "value": "Increase your size up to (min(100,(10*CASTERLEVEL)))%%|!PRERULE:1,DisplayFullSpell"
+      }
+    ],
+    "mods": [
+      {
+        "path": "3e/wizards_of_the_coast/srd/psionics/srd_spells_psionic.lst",
+        "line": 439,
+        "raw_tokens": [
+          {
+            "key": "DESC",
+            "value": "The manifester grows up to 10%% per manifester level, increasing by this amount in height, width, and depth (to a maximum growth of 100%%). Weight increases by approximately the cube of the size increase as follows: Equipment worn or carried is also enlarged. If insufficient room is available for the desired growth, the character bursts weak enclosures. However, the character's larger size is constrained without harm by stronger materials. The character cannot crush him or herself. The character's hit points, Armor Class, and base attack bonus do not change, but Strength increases along with size. For every 20%% of enlargement, the character gains a +1 enlargement bonus to Strength. Multiple psionic or magical effects that increase size do not stack. Psionic and magical properties are not enhanced with this power.|PRERULE:1,DisplayFullSpell"
+          }
+        ]
+      }
+    ],
+    "effective_tokens": [
+      {
+        "key": "TYPE",
+        "value": "Psionic"
+      },
+      {
+        "key": "CLASSES",
+        "value": "Psion,Psychic Warrior=2"
+      },
+      {
+        "key": "STAT",
+        "value": "STR"
+      },
+      {
+        "key": "SCHOOL",
+        "value": "Psychometabolism"
+      },
+      {
+        "key": "COMPS",
+        "value": "Ol"
+      },
+      {
+        "key": "CASTTIME",
+        "value": "1 action"
+      },
+      {
+        "key": "RANGE",
+        "value": "Personal"
+      },
+      {
+        "key": "TARGETAREA",
+        "value": "You"
+      },
+      {
+        "key": "DURATION",
+        "value": "(CASTERLEVEL) minutes [D]"
+      },
+      {
+        "key": "SAVEINFO",
+        "value": "None"
+      },
+      {
+        "key": "SPELLRES",
+        "value": "No"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "srdpsionicpowersdefgh"
+      },
+      {
+        "key": "DESC",
+        "value": "Increase your size up to (min(100,(10*CASTERLEVEL)))%%|!PRERULE:1,DisplayFullSpell"
+      },
+      {
+        "key": "DESC",
+        "value": "The manifester grows up to 10%% per manifester level, increasing by this amount in height, width, and depth (to a maximum growth of 100%%). Weight increases by approximately the cube of the size increase as follows: Equipment worn or carried is also enlarged. If insufficient room is available for the desired growth, the character bursts weak enclosures. However, the character's larger size is constrained without harm by stronger materials. The character cannot crush him or herself. The character's hit points, Armor Class, and base attack bonus do not change, but Strength increases along with size. For every 20%% of enlargement, the character gains a +1 enlargement bonus to Strength. Multiple psionic or magical effects that increase size do not stack. Psionic and magical properties are not enhanced with this power.|PRERULE:1,DisplayFullSpell"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/wizards_of_the_coast/srd/psionics/srd_spells_psionic.lst",
+    "sha256": "ed72e3f02073614a34e6876366c9caf6a1d53798152b4cff66f823979b85a4b6",
+    "line": 124,
+    "record_key": "Expansion"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

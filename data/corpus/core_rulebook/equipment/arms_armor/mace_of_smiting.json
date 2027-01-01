@@ -5,10 +5,16 @@
   "data": {
     "key": "Mace of Smiting",
     "category": "arms_armor",
-    "name": "Heavy Mace (Base)",
+    "name": "Mace of Smiting",
     "cost_gp": 75312.0,
     "weight_lbs": null,
-    "description": "This +3 adamantine heavy mace has a +5 enhancement bonus against constructs, and a successful critical hit dealt to a construct completely destroys the construct (no saving throw). A critical hit dealt to an outsider deals x4 damage rather than x2."
+    "description": "This +3 adamantine heavy mace has a +5 enhancement bonus against constructs, and a successful critical hit dealt to a construct completely destroys the construct (no saving throw). A critical hit dealt to an outsider deals x4 damage rather than x2.",
+    "raw_tokens": [
+      {
+        "key": "BASEITEM",
+        "value": "Heavy Mace (Base)"
+      }
+    ]
   },
   "source": {
     "kind": "lst_corrected_ingest",

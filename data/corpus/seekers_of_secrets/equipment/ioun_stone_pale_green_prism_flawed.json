@@ -1,0 +1,51 @@
+{
+  "codex_generated_name": false,
+  "completeness": "chassis_only",
+  "data": {
+    "category": "MagicItems",
+    "cost_gp": 28000.0,
+    "description": null,
+    "key": "Ioun Stone (Pale green Prism - Flawed)",
+    "name": "Ioun Stone (Pale green Prism - Flawed)",
+    "raw_bonus_chains": [],
+    "raw_tokens": [
+      {
+        "key": "OUTPUTNAME",
+        "value": "Ioun Stone, [NAME]"
+      },
+      {
+        "key": "TYPE",
+        "value": "Magic.Wondrous.Ioun.Flawed"
+      },
+      {
+        "key": "COST",
+        "value": "28000"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.50"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Ioun Stone / Pale green Prism - Flawed"
+      }
+    ],
+    "weight_lbs": null
+  },
+  "ingested_at": "2026-12-23T12:44:40Z",
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "population": "in_scope",
+  "source": {
+    "kind": "lst_token",
+    "line": 64,
+    "path": "pathfinder/paizo/campaign_setting/seekers_of_secrets/sos_equip_magic_items.lst",
+    "record_key": "Ioun Stone (Pale green Prism - Flawed)",
+    "sha256": "f0303bb12970bb5db8b27a2a4822884aa7aef1507c1271d95b949d6332e641fb"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:literal_magnitudes_only"
+  ]
+}

@@ -1,0 +1,48 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:26:13Z",
+  "data": {
+    "key": "Toss Aside",
+    "name": "Toss Aside",
+    "description": "You can throw enemies aside with your horns.",
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "FEAT"
+      },
+      {
+        "key": "TYPE",
+        "value": "Minotaur"
+      },
+      {
+        "key": "PRESTAT",
+        "value": "1,STR=16"
+      },
+      {
+        "key": "DESC",
+        "value": "You can throw enemies aside with your horns."
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.20"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/mongoose_publishing/slayers_guides/minotaurs/slayersminotaurfeats.lst",
+    "sha256": "79fc1d19848686fd48a4bcdb89273281113bc65b281e4bacf96a3ed7a23d227a",
+    "line": 10,
+    "record_key": "Toss Aside"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

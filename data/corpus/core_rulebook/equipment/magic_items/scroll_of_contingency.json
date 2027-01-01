@@ -5,7 +5,7 @@
     "cost_gp": 1500.0,
     "description": "Sets trigger condition for another spell.",
     "key": "Scroll of Contingency",
-    "name": "Scroll",
+    "name": "Scroll of Contingency",
     "raw_bonus_chains": [],
     "raw_tokens": [
       {

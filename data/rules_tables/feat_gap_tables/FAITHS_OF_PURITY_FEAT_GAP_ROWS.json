@@ -1,0 +1,85 @@
+{
+  "format": "codex.rules_tables/1",
+  "table": "feat_gap_tables/FAITHS_OF_PURITY_FEAT_GAP_ROWS",
+  "licence": {
+    "license": "OGL",
+    "book": "feat_gap_tables",
+    "screen": "pi_screening::classify_field",
+    "pi_hits": [],
+    "redacted": []
+  },
+  "rows": [
+    {
+      "key": "Drunken Brawler",
+      "category": "Combat",
+      "name": "Drunken Brawler",
+      "description": "You have learned how to fight effectively while drunk."
+    },
+    {
+      "key": "Butterfly's Sting",
+      "category": "Critical",
+      "name": "Butterfly's Sting",
+      "description": "You can forgo a critical hit in order to pass it on to an ally."
+    },
+    {
+      "key": "Divination Guide",
+      "category": "General",
+      "name": "Divination Guide",
+      "description": "Consulting the agents of your deity, you gain more guidance than most would."
+    },
+    {
+      "key": "Bullseye Shot",
+      "category": "Combat",
+      "name": "Bullseye Shot",
+      "description": "You slow your breath, calm yourself, and hit the bullseye, just as you were trained to."
+    },
+    {
+      "key": "Nimble Natural Summons",
+      "category": "General",
+      "name": "Nimble Natural Summons",
+      "description": "Your summoned natural allies ignore difficult terrain in undergrowth."
+    },
+    {
+      "key": "Charge of the Righteous",
+      "category": "Combat",
+      "name": "Charge of the Righteous",
+      "description": "You charge undead and fiends with confidence in your righteous cause."
+    },
+    {
+      "key": "Protector's Strike",
+      "category": "General",
+      "name": "Protector's Strike",
+      "description": "When you smite evil, your divine power protects a creature within line of sight."
+    },
+    {
+      "key": "Bestow Hope",
+      "category": "General",
+      "name": "Bestow Hope",
+      "description": "Upon healing a creature with positive energy, you also give it hope."
+    },
+    {
+      "key": "Glorious Heat",
+      "category": "General",
+      "name": "Glorious Heat",
+      "description": "When you cast divine fire spells, their heat empowers nearby allies."
+    },
+    {
+      "key": "Spear Dancer",
+      "category": "General",
+      "name": "Spear Dancer",
+      "description": "You incorporate a two-handed reach weapon into a dizzying martial dance."
+    },
+    {
+      "key": "Stone Read",
+      "category": "General",
+      "name": "Stone Read",
+      "description": "Even the faint movement and vibrations of stone can alert you to trouble."
+    },
+    {
+      "key": "Undermining Exploit",
+      "category": "General",
+      "name": "Undermining Exploit",
+      "description": "Your familiarity with earth and stone gives you a distinct advantage on rocky battlefields."
+    }
+  ]
+}

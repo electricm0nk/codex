@@ -1,0 +1,104 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:52:07Z",
+  "data": {
+    "key": "Talon of Vogel ~ The Sickle of Autumn",
+    "name": "The Sickle of Autumn",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Talon of Vogel ~ The Sickle of Autumn"
+      },
+      {
+        "key": "PROFICIENCY",
+        "value": "WEAPON|Sickle"
+      },
+      {
+        "key": "TYPE",
+        "value": "Magic.Wondrous.Weapon.Simple.Melee.Slashing.Metal"
+      },
+      {
+        "key": "COST",
+        "value": "0"
+      },
+      {
+        "key": "WT",
+        "value": "3"
+      },
+      {
+        "key": "BASEITEM",
+        "value": "Sickle"
+      },
+      {
+        "key": "CRITMULT",
+        "value": "x2"
+      },
+      {
+        "key": "CRITRANGE",
+        "value": "1"
+      },
+      {
+        "key": "DAMAGE",
+        "value": "1d6"
+      },
+      {
+        "key": "EQMOD",
+        "value": "PLUS5W.VORPAL"
+      },
+      {
+        "key": "SIZE",
+        "value": "S"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.51"
+      },
+      {
+        "key": "SPELLS",
+        "value": "Sickle of Autumn|TIMES=ATWILL|CASTERLEVEL=20|Create Food and Water|Stone Shape"
+      },
+      {
+        "key": "SPELLS",
+        "value": "Sickle of Autumn|TIMES=3|CASTERLEVEL=20|Earthquake|Stoneskin|Wall of Stone"
+      },
+      {
+        "key": "SPELLS",
+        "value": "Sickle of Autumn|TIMES=1|CASTERLEVEL=20|Imprisonment"
+      },
+      {
+        "key": "BONUS",
+        "value": "MOVEADD|TYPE.Burrow|20"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|STR,DEX,CON|-1"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|INT,WIS,CHA|1"
+      },
+      {
+        "key": "SPROP",
+        "value": "Immune to petrification"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/dragonwing_games/bastion_press/arms_and_armor/arms_equip_weap_melee_specific.lst",
+    "sha256": "1a6885817dc2ab9326bc09b574fd427899c01c9c00df5cbee436c69fb3c02b79",
+    "line": 148,
+    "record_key": "Talon of Vogel ~ The Sickle of Autumn"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

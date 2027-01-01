@@ -1,0 +1,56 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:22:14Z",
+  "data": {
+    "key": "Shapeshift",
+    "name": "Shapeshift",
+    "description": "(6 CP) You may take Small or Medium animal forms once per day per 3 character levels as a Standard Action. You may not take a form with more hit dice than you possess. All equipment you carry melds with your new form and is unusable. The new form lasts until you decide to change back. As a side effect, shapeshifters can revert to normal form when polymorphed.",
+    "raw_tokens": [
+      {
+        "key": "SORTKEY",
+        "value": "Shapeshift_1a"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "General.EclipseAbilityOutput.Abilities.Corruptable"
+      },
+      {
+        "key": "DESC",
+        "value": "(6 CP) You may take Small or Medium animal forms once per day per 3 character levels as a Standard Action. You may not take a form with more hit dice than you possess. All equipment you carry melds with your new form and is unusable. The new form lasts until you decide to change back. As a side effect, shapeshifters can revert to normal form when polymorphed."
+      },
+      {
+        "key": "ABILITY",
+        "value": "Internal|AUTOMATIC|Shapeshift Tracker"
+      },
+      {
+        "key": "COST",
+        "value": "6"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.42"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/distant_horizons_games/eclipse_d20_classless/eclipse_abilities.lst",
+    "sha256": "21e88645f8d6f1ba5d17efb01ba03ddfb8704cd56abbc8052133373690a6652c",
+    "line": 707,
+    "record_key": "Shapeshift"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

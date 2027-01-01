@@ -1,0 +1,48 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:52:20Z",
+  "data": {
+    "key": "Fey-Born Creature",
+    "name": "Fey-Born Creature",
+    "raw_tokens": [
+      {
+        "key": "VISIBLE",
+        "value": "DISPLAY"
+      },
+      {
+        "key": "BONUS",
+        "value": "COMBAT|AC|1|TYPE=NaturalArmor.STACK"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|FeyBornAbilities|PRESTAT:1,WIS=8,INT=8"
+      },
+      {
+        "key": "RACETYPE",
+        "value": "Fey"
+      },
+      {
+        "key": "SPELLS",
+        "value": "Race|TIMES=ATWILL|Prestidigitation"
+      }
+    ],
+    "description": null
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/dragonwing_games/bastion_press/faeries/faeries_templates.lst",
+    "sha256": "7c8c31c506933e56f7e869923557e61cb3b9b26c83d838b84ac4801d969b4486",
+    "line": 24,
+    "record_key": "Fey-Born Creature"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:simple_filename_kind_ingest"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

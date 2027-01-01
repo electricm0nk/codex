@@ -1,0 +1,152 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:43:29Z",
+  "data": {
+    "key": "Perfect Wight",
+    "name": "Perfect Wight",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "HD",
+        "value": "6"
+      },
+      {
+        "key": "TYPE",
+        "value": "Epic.PC"
+      },
+      {
+        "key": "MAXLEVEL",
+        "value": "NOLIMIT"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "epicprestiegclasses"
+      },
+      {
+        "key": "FACT",
+        "value": "ClassType|PC"
+      },
+      {
+        "key": "FACT",
+        "value": "Abb|Pwi"
+      }
+    ],
+    "class_lines": [
+      {
+        "line": 106,
+        "head": "CLASS:Perfect Wight",
+        "raw_tokens": [
+          {
+            "key": "PREABILITY",
+            "value": "1,CATEGORY=FEAT,Self Concealment"
+          },
+          {
+            "key": "PRELEVEL",
+            "value": "MIN=20"
+          },
+          {
+            "key": "PRESKILL",
+            "value": "2,Hide=24,Move Silently=24"
+          },
+          {
+            "key": "PREVARGTEQ",
+            "value": "SneakAttackDice,10"
+          }
+        ]
+      },
+      {
+        "line": 108,
+        "head": "CLASS:Perfect Wight",
+        "raw_tokens": [
+          {
+            "key": "STARTSKILLPTS",
+            "value": "8"
+          },
+          {
+            "key": "CSKILL",
+            "value": "Appraise|Balance|Bluff|Climb|Diplomacy|Disable Device|Disguise|Escape Artist|Gather Information|Hide|Intimidate|Jump|TYPE=Knowledge|Listen|Move Silently|Open Lock|Search|Spot|Survival|TYPE=Craft|Tumble|Use Rope"
+          }
+        ]
+      },
+      {
+        "line": 109,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "SPELLS",
+            "value": "Class|TIMES=ceil(var(\"CL=Perfect Wight\")/5)|CASTERLEVEL=15|Invisibility (Greater),14+CHA"
+          }
+        ]
+      },
+      {
+        "line": 110,
+        "head": "2",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "VAR|PWLengerdemain|(CL+3)/5"
+          },
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Perfect Wight ~ Improved Legerdemain"
+          }
+        ]
+      },
+      {
+        "line": 111,
+        "head": "3",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "VAR|PWIncorporeal|(CL+2)/5"
+          },
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Perfect Wight ~ Incorporeal"
+          }
+        ]
+      },
+      {
+        "line": 112,
+        "head": "4",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "VAR|PWShadowForm|(CL+1)/5"
+          },
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Perfect Wight ~ Shadow Form"
+          }
+        ]
+      },
+      {
+        "line": 113,
+        "head": "5:REPEATLEVEL:5",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "ABILITYPOOL|Perfect Wight Feat|1"
+          }
+        ]
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/wizards_of_the_coast/rsrd/epic/rsrd_classes_epic.lst",
+    "sha256": "92c13bf1248b85d09984e0d8173d6731c30bb4804a6a742084e328a76c92cbe5",
+    "line": 104,
+    "record_key": "Perfect Wight"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

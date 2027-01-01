@@ -1,0 +1,64 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-26T22:38:44Z",
+  "data": {
+    "key": "Spiritual Channeler ~ Master of Two Worlds ~ Mastery of the Unnatural",
+    "name": "Master of Two Worlds ~ Mastery of the Unnatural",
+    "description": "The spiritual channeler may turn or destroy outsiders and constructs.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Spiritual Channeler ~ Master of Two Worlds ~ Mastery of the Unnatural"
+      },
+      {
+        "key": "SORTKEY",
+        "value": "Class_Channeler"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "ClassFeatures.ChannelerTraditionGift.MasterofTwoWorlds.SpecialAttack"
+      },
+      {
+        "key": "VISIBLE",
+        "value": "DISPLAY"
+      },
+      {
+        "key": "DESC",
+        "value": "The spiritual channeler may turn or destroy outsiders and constructs."
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Master of Two Worlds Base|Mastery of the Unnatural Base"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|TurnLevelBase,TurnDamagePlusBase|SpiritualChannelerLvl|TYPE=Level.REPLACE"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "77"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/fantasy_flight_games/midnight_campaign/campaign_setting/midnight_abilities_class.lst",
+    "sha256": "c647c965f5b1a455f5b6677679df56d30ac5d6481eb054406ec24391e2cdac9d",
+    "line": 42,
+    "record_key": "Spiritual Channeler ~ Master of Two Worlds ~ Mastery of the Unnatural"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

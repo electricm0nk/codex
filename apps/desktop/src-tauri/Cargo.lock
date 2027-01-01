@@ -744,7 +744,7 @@ dependencies = [
 
 [[package]]
 name = "codex-desktop"
-version = "0.46.0"
+version = "0.51.0"
 dependencies = [
  "base64 0.22.1",
  "codex 0.1.0",
@@ -786,6 +786,7 @@ version = "0.1.0"
 dependencies = [
  "flate2",
  "jsonschema",
+ "lopdf",
  "serde_json",
  "sha2",
  "tar",

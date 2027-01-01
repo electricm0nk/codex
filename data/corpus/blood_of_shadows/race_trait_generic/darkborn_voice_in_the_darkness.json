@@ -1,0 +1,102 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-23T09:36:13Z",
+  "data": {
+    "key": "Darkborn ~ Voice in the Darkness",
+    "name": "Voice in the Darkness",
+    "description": "Characters who practice coercion and intimidation in the Darklands or on the Shadow Plane learn to do so in dim light or no light at all. As long as they are in dim light or darker conditions, characters with this trait gain a +2 bonus on Intimidate and Stealth checks.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Darkborn ~ Voice in the Darkness"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "RacialTraits.Dwarf Racial Trait.Elf Racial Trait.Half-Elf Racial Trait.Half-Orc Racial Trait.Drow Racial Trait.SpecialQuality.Special Quality.BuilderFeatSkillTrait"
+      },
+      {
+        "key": "PREMULT",
+        "value": "1,[PREABILITY:1,CATEGORY=Special Ability,Darkborn ~ Voice in the Darkness],[PREMULT:1,[PREMULT:2,[PREFACT:1,TEMPLATES,IsDwarf=true],[!PREFACT:1,ABILITIES,Dwarf_ReplaceStonecunning=True]],[PREMULT:2,[PREFACT:1,TEMPLATES,IsElf=true],[!PREFACT:1,ABILITIES,Elf_ReplaceWeaponFamiliarity=True]],[PREMULT:2,[PREFACT:1,TEMPLATES,IsHalfElf=true],[!PREFACT:1,ABILITIES,HalfElf_ReplaceAdaptability=True]],[PREMULT:2,[PREFACT:1,TEMPLATES,IsHalfOrc=true],[!PREFACT:1,ABILITIES,HalfOrc_ReplaceIntimidating=True]],[PREMULT:2,[PREFACT:1,TEMPLATES,IsDrow=true],[!PREFACT:1,ABILITIES,Drow_ReplaceWeaponFamiliarity=True]]]"
+      },
+      {
+        "key": "PRESTAT",
+        "value": "1,CHA=13"
+      },
+      {
+        "key": "PRETEXT",
+        "value": "Prerequisite: Charisma 13+."
+      },
+      {
+        "key": "DESC",
+        "value": "Characters who practice coercion and intimidation in the Darklands or on the Shadow Plane learn to do so in dim light or no light at all. As long as they are in dim light or darker conditions, characters with this trait gain a +2 bonus on Intimidate and Stealth checks."
+      },
+      {
+        "key": "DESC",
+        "value": "&nl;Dwarves can take this trait in place of stonecunning. Drow and elves can take this trait in place of weapon familiarity. Half-elves can take this trait in place of adaptability. Halforcs can take this trait in place of intimidating.|!PREABILITY:1,CATEGORY=Special Ability,Darkborn ~ Voice in the Darkness"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|ARG_RaceBuilderPoints|-2"
+      },
+      {
+        "key": "COST",
+        "value": "0"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.5"
+      },
+      {
+        "key": "ASPECT",
+        "value": "SkillBonus|In dim light or darker conditions, gain a +2 bonus on Intimidate and Stealth checks."
+      },
+      {
+        "key": "ASPECT",
+        "value": "Racial Points|2"
+      },
+      {
+        "key": "FACT",
+        "value": "Dwarf_ReplaceStonecunning|True"
+      },
+      {
+        "key": "FACT",
+        "value": "Elf_ReplaceWeaponFamiliarity|True"
+      },
+      {
+        "key": "FACT",
+        "value": "HalfElf_ReplaceAdaptability|True"
+      },
+      {
+        "key": "FACT",
+        "value": "HalfOrc_ReplaceIntimidating|True"
+      },
+      {
+        "key": "FACT",
+        "value": "Drow_ReplaceWeaponFamiliarity|True"
+      },
+      {
+        "key": "INFO",
+        "value": "Racial Points|2"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/blood_of_shadows/bos_abilities_race.lst",
+    "sha256": "e4cf45cbff18b847fe43377ee8a508a8af45513b9f5687c997a6a42d8c568aad",
+    "line": 25,
+    "record_key": "Darkborn ~ Voice in the Darkness"
+  },
+  "wiring_class": "computed",
+  "wiring_class_signals": [
+    "computed:pre_guard"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

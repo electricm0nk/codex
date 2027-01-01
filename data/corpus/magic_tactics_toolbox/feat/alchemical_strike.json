@@ -1,0 +1,28 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T03:04:07Z",
+  "data": {
+    "key": "Alchemical Strike",
+    "category": "Combat",
+    "name": "Alchemical Strike",
+    "description": "By focusing all your attention into a single attack, you vastly increase the effectiveness of thrown alchemical items. You can throw a single alchemical item as a full-attack action, increasing the effectiveness of the alchemical agent thrown. When throwing a single alchemical item as a full-attack action, you increase the DC of any effects associated with that alchemical item by 2. When your base attack bonus (or alchemist level) reaches +11 and every 5 points of bonus thereafter, increase the saving throw DC of the alchemical item by an additional 2. This feat does not apply to an alchemist's bombs.",
+    "prerequisites": [
+      "PREMULT:1,[PREMULT:1,[PREABILITY:1,CATEGORY=FEAT,Throw Anything],[PRETOTALAB:6]],[PRECLASS:1,Alchemist=1]"
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/magic_tactics_toolbox/magtt_feats.lst",
+    "sha256": "f67788b5f4340cc66bd71a7f097386a4fd9dc96caf80741690918a5d05c6db7a",
+    "line": 12,
+    "record_key": "Alchemical Strike"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

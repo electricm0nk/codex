@@ -1,0 +1,61 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T06:47:31Z",
+  "data": {
+    "key": "Sacred Sentinel ~ Healing Touch",
+    "name": "Healing Touch",
+    "class": "Sacred Sentinel",
+    "description": "A sacred sentinel can heal wounds (her own or those of others) by her touch. Each day, she can use this ability %1 times. If she has established her strategic protection, she can use this ability on a selected ally within range of the aura without having to successfully touch the ally. This ability restores %2d8 hit points. Healing touch qualifies as the lay on hands ability for the purpose of prerequisites requiring lay on hands, and abilities that work with lay on hands (such as mercies).|1+(SacredSentinelLVL/2)|SacredSentinelHealing",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Sacred Sentinel ~ Healing Touch"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "ClassFeatures.Sacred Sentinel Class Feature.SpecialQuality.Supernatural.LayOnHands.Lay on Hands"
+      },
+      {
+        "key": "DEFINE",
+        "value": "SacredSentinelHealing|0"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.25"
+      },
+      {
+        "key": "DESC",
+        "value": "A sacred sentinel can heal wounds (her own or those of others) by her touch. Each day, she can use this ability %1 times. If she has established her strategic protection, she can use this ability on a selected ally within range of the aura without having to successfully touch the ally. This ability restores %2d8 hit points. Healing touch qualifies as the lay on hands ability for the purpose of prerequisites requiring lay on hands, and abilities that work with lay on hands (such as mercies).|1+(SacredSentinelLVL/2)|SacredSentinelHealing"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|SacredSentinelHealing|3+(SacredSentinelLVL>=4)+(SacredSentinelLVL>=9)"
+      },
+      {
+        "key": "SERVESAS",
+        "value": "ABILITY=Special Ability|Paladin ~ Lay on Hands"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/paths_of_the_righteous/pathr_abilities_class.lst",
+    "sha256": "06f3185ab5d24a403e7e1c8931be66cfbc901ede658a352a323daeae8d1861fc",
+    "line": 172,
+    "record_key": "Sacred Sentinel ~ Healing Touch"
+  },
+  "wiring_class": "derived",
+  "wiring_class_signals": [
+    "derived:bonus",
+    "derived:prose_formula_segment"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

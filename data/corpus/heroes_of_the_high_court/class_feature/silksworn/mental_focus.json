@@ -1,0 +1,52 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T06:47:31Z",
+  "data": {
+    "key": "Silksworn ~ Mental Focus",
+    "name": "Mental Focus",
+    "class": "Silksworn",
+    "description": "The silksworn’s available mental focus is equal to his occultist level + his Intelligence modifier + his Charisma modifier. This ability alters mental focus.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Silksworn ~ Mental Focus"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Occultist Class Feature.SilkswornClassFeatures.SpecialQuality.Supernatural"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.29"
+      },
+      {
+        "key": "DESC",
+        "value": "The silksworn’s available mental focus is equal to his occultist level + his Intelligence modifier + his Charisma modifier. This ability alters mental focus."
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|OccultistMentalFocus|CHA-if(OccultistMentalFocusFCB>=2,OccultistMentalFocusFCB/2,0)"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/heroes_of_the_high_court/support/hothc_abilities_class_oa.lst",
+    "sha256": "00db55773fde2bea6e343bedffe88c3d9dc00d7d445f8d881b930dddc9c3d1d2",
+    "line": 13,
+    "record_key": "Silksworn ~ Mental Focus"
+  },
+  "wiring_class": "derived",
+  "wiring_class_signals": [
+    "derived:bonus"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

@@ -1,0 +1,48 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-15T15:21:15Z",
+  "data": {
+    "key": "Psychic Discipline Rebirth ~ Resurgence",
+    "name": "Resurgence",
+    "class": "Psychic Discipline Rebirth",
+    "description": "At 5th level when you would be reduced to 0 hit points or fewer by an attack, you can spend 2 points from your phrenic pool as an immediate action to regain a number of hit points equal to 1d8+%1 points of damage. At 10th level, this ability’s healing increases to 3d8+%1. If this healing is insufficient to bring you above negative hit points, you are automatically stabilized. If you would still be killed by the amount of damage taken, you erupt with positive energy and heal all allies within 30-foot-radius burst for the amount you healed yourself.|PsychicLVL",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Psychic Discipline Rebirth ~ Resurgence"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "SpecialQuality.Supernatural"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.17"
+      },
+      {
+        "key": "DESC",
+        "value": "At 5th level when you would be reduced to 0 hit points or fewer by an attack, you can spend 2 points from your phrenic pool as an immediate action to regain a number of hit points equal to 1d8+%1 points of damage. At 10th level, this ability’s healing increases to 3d8+%1. If this healing is insufficient to bring you above negative hit points, you are automatically stabilized. If you would still be killed by the amount of damage taken, you erupt with positive energy and heal all allies within 30-foot-radius burst for the amount you healed yourself.|PsychicLVL"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/occult_origins/oo_abilities_class.lst",
+    "sha256": "3939510143ab2e494ca8048a7bc6a314a0c8f665271b64218ff5d6bf37f97a39",
+    "line": 197,
+    "record_key": "Psychic Discipline Rebirth ~ Resurgence"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

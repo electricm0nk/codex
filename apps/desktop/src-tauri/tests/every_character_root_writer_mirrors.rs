@@ -37,15 +37,29 @@ struct Function {
     body: Vec<String>,
 }
 
-/// The file's live functions: the text before its test module, less any `#[cfg(test)]` function.
+/// The file's live functions: the text outside its test modules, less any `#[cfg(test)]` function.
 fn live_functions(relative: &str) -> Vec<Function> {
     let text = fs::read_to_string(PathBuf::from(env!("CARGO_MANIFEST_DIR")).join(relative)).unwrap_or_else(|err| panic!("{relative}: {err}"));
-    let lines: Vec<&str> = text.lines().collect();
-    let end = (1..lines.len())
-        .find(|&i| lines[i - 1].trim() == "#[cfg(test)]" && ["mod ", "pub(crate) mod "].iter().any(|prefix| lines[i].trim_start().starts_with(prefix)))
-        .unwrap_or(lines.len());
+    live_functions_in(&text)
+}
+
+fn live_functions_in(text: &str) -> Vec<Function> {
+    let all: Vec<&str> = text.lines().collect();
+    // Skip each top-level test module in place (it ends at the first line that is just `}`), keep what follows.
+    let mut lines: Vec<&str> = Vec::new();
+    let mut in_test_module = false;
+    for (i, line) in all.iter().enumerate() {
+        if in_test_module {
+            in_test_module = *line != "}";
+        } else if i > 0 && all[i - 1].trim() == "#[cfg(test)]" && ["mod ", "pub(crate) mod "].iter().any(|prefix| line.trim_start().starts_with(prefix)) {
+            in_test_module = true;
+            lines.pop();
+        } else {
+            lines.push(line);
+        }
+    }
     let mut functions: Vec<(Function, bool)> = Vec::new();
-    for (i, line) in lines[..end].iter().enumerate() {
+    for (i, line) in lines.iter().enumerate() {
         if let Some(name) = fn_name(line) {
             let test_only = lines[..i].iter().rev().take_while(|l| l.trim().starts_with("#[") || l.trim().starts_with("///")).any(|l| l.trim() == "#[cfg(test)]" || l.trim() == "#[test]");
             functions.push((Function { name, body: Vec::new() }, test_only));
@@ -122,4 +136,11 @@ fn every_character_root_writer_mirrors() {
     assert!(cpr_unmirrored.is_empty(), "these functions save a Cyberpunk RED character and do not call after_write: {cpr_unmirrored:#?}");
     assert!(cpr_found >= 5, "only {cpr_found} functions save a Cyberpunk RED character; the scan lost the writers");
     assert!(found >= 6, "only {found} functions call after_write; the scan lost the writers");
+}
+
+#[test]
+fn live_functions_in_reads_live_code_after_a_test_module() {
+    let text = "fn before() {\n}\n#[cfg(test)]\nmod tests {\n    fn inside() {\n    }\n}\nfn after() {\n    after_write(root);\n}\n";
+    let names: Vec<String> = live_functions_in(text).into_iter().map(|f| f.name).collect();
+    assert_eq!(names, ["before", "after"]);
 }

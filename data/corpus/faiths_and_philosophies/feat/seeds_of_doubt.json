@@ -1,0 +1,30 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T03:04:07Z",
+  "data": {
+    "key": "Seeds of Doubt",
+    "category": "General",
+    "name": "Seeds of Doubt",
+    "description": "You have learned to plant the seeds of your own doubt in the minds of others by way of your hexes. As long as a creature is subject to one of your hexes, it gains a +1 luck bonus on Will saving throws and can't help but doubt and resist divine magic. Whenever an affected creature is subject to a divine spell or spelllike ability granted by a divine spellcasting class, that creature must attempt a saving throw if at all possible, even if the effect is harmless, cast by an ally, or cast by the creature itself.",
+    "prerequisites": [
+      "PREABILITY:1,CATEGORY=FEAT,Divine Defiance",
+      "PREMULT:1,[PREABILITY:1,CATEGORY=Special Ability,TYPE.WitchHex],[PREVARGTEQ:WitchMinorHexQualify,1],[PREVARGTEQ:WitchHexAbilityLVL,1]",
+      "PRETEXT:Hex class feature, Divine Defiance."
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/faiths_and_philosophies/fap_feats.lst",
+    "sha256": "b961fea1c827f2c38ab1b1820b746b0d8f54d1676503e9d0f11e812c1fde1a4c",
+    "line": 31,
+    "record_key": "Seeds of Doubt"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

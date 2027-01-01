@@ -1,0 +1,1 @@
+{"var":"v7442b324121a4088","label":"Racial SLA Daylight LVL","declared_by":["core_rulebook:race_trait:racial_sla_daylight"],"contributions":[{"rule_id":"core_rulebook:race_trait:racial_sla_daylight","expr":"Level","bonus_type":{"name":"Base","mode":"Plain"},"when":"Always"},{"rule_id":"blood_of_angels:feat:inner_light","expr":{"Const":1},"when":"Always"}],"provenance":{}}

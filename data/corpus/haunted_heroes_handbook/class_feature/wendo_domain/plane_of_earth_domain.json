@@ -1,0 +1,72 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-15T17:53:56Z",
+  "data": {
+    "key": "Wendo Domain ~ Plane of Earth",
+    "name": "Plane of Earth Domain",
+    "class": "Cleric",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Wendo Domain ~ Plane of Earth"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "WendoDomainChoice"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Plane of Earh Domain ~ Spelunker"
+      },
+      {
+        "key": "DEFINE",
+        "value": "DomainPlaneOfEarthLVL|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "DomainPlaneOfEarthDC|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "DomainPlaneOfEarthTimes|0"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|DomainPlaneOfEarthLVL|DomainLVL|TYPE=Domain"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|DomainPlaneOfEarthDC|10+(DomainPlaneOfEarthLVL/2)+WIS|TYPE=Domain"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|DomainPlaneOfEarthTimes|DomainPowerTimes|TYPE=Domain"
+      },
+      {
+        "key": "SPELLLEVEL",
+        "value": "CLASS|Medium=1|Stone Fist|Medium=2|Elemental Speech|Medium=3|Burrow|Medium=4|Planar Adaptation|Medium=5|Passwall|Medium=6|Planar Adaptation (Mass)"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/haunted_heroes_handbook/support/hhh_abilities_class_planep.lst",
+    "sha256": "74f90f4eb1ed28cc12b9a3a61cc8e644f200bc7a29bb62ca1657b19be6e1f813",
+    "line": 5,
+    "record_key": "Wendo Domain ~ Plane of Earth"
+  },
+  "wiring_class": "derived",
+  "wiring_class_signals": [
+    "derived:bonus"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

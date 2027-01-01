@@ -1,0 +1,72 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:22:34Z",
+  "data": {
+    "key": "Initial Psychic Warrior",
+    "name": "Initial Psychic Warrior Magic Level",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Initial Psychic Warrior"
+      },
+      {
+        "key": "SORTKEY",
+        "value": "Magic_Level_01_Psychic Warrior"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "MagicLevels.BaseLevel"
+      },
+      {
+        "key": "DEFINE",
+        "value": "PsychicWarriorCasterLevel|0"
+      },
+      {
+        "key": "ADD",
+        "value": "SPELLCASTER|Psychic Warrior"
+      },
+      {
+        "key": "BONUS",
+        "value": "CASTERLEVEL|Psychic Warrior|PsychicWarriorCasterLevel"
+      },
+      {
+        "key": "BONUS",
+        "value": "PCLEVEL|Psychic Warrior|var(\"PsychicWarriorMagicLvls\")-1"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|PsychicWarriorCasterLevel|-var(\"PsychicWarriorMagicLvls\")"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|PsychicWarriorCasterLevel|var(\"PointBuyPsychicWarriorCasterLvl\")+var(\"CasterLevelAll\")"
+      },
+      {
+        "key": "COST",
+        "value": "0"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/distant_horizons_games/eclipse_d20_classless/rsrd_support/eclipse_rsrd_abilities.lst",
+    "sha256": "09ccac10be0baf88a7a0b369685871a52cc91669c77b2c11374b8948e2004599",
+    "line": 67,
+    "record_key": "Initial Psychic Warrior"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

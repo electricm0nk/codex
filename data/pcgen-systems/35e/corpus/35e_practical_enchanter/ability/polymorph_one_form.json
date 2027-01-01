@@ -1,0 +1,64 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:22:50Z",
+  "data": {
+    "key": "Polymorph ~ One Form",
+    "name": "Polymorph / One Form",
+    "description": "(L3 x L5 x .75 [Limited Effect: one type of forms only, classically animal] x 2000) = 22,500 GP.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Polymorph ~ One Form"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "TalentVirtualGoldChoice.EclipseAbilityOutput"
+      },
+      {
+        "key": "DESC",
+        "value": "(L3 x L5 x .75 [Limited Effect: one type of forms only, classically animal] x 2000) = 22,500 GP."
+      },
+      {
+        "key": "STACK",
+        "value": "NO"
+      },
+      {
+        "key": "MULT",
+        "value": "YES"
+      },
+      {
+        "key": "CHOOSE",
+        "value": "USERINPUT|TITLE=Form Choice"
+      },
+      {
+        "key": "COST",
+        "value": "22500"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.181"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/distant_horizons_games/the_practical_enchanter/practical_enchanter_abilities_talents.lst",
+    "sha256": "2bbedce86ca3f5f74a5c028ca088faba1e53db399343dc58d35dc8f2441dbda0",
+    "line": 101,
+    "record_key": "Polymorph ~ One Form"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

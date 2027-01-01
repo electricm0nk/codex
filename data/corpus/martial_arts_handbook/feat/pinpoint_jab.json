@@ -1,0 +1,31 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-15T10:00:48Z",
+  "data": {
+    "key": "Pinpoint Jab",
+    "category": "Combat",
+    "name": "Pinpoint Jab",
+    "description": "You strikes land exactly where you mean them to. As a full-round action, you can expend 1 ki point or one daily use of martial flexibility to use a limited version of the Targeted Strike deed, targeting either hands or legs with an unarmed attack. A target who succeeds at a Fortitude save (DC ) can negate the effect. When your base attack bonus reaches +11, you can instead target head or torso, which the target can negate with a Fortitude save. When your BAB reaches +16, you can target two locations; the target must save against each effect separately. A monk can substitute his class level for his base attack bonus for this feat's effects.",
+    "prerequisites": [
+      "PREABILITY:1,CATEGORY=FEAT,Improved Unarmed Strike",
+      "PRETEXT:Ki Pool or Martial Flexibility class feature",
+      "PRETOTALAB:6"
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/martial_arts_handbook/mah_feats.lst",
+    "sha256": "327d88e8a1264556afc8f72d08d8a4ee8b243c1897b46752abc9d77ca765f51d",
+    "line": 78,
+    "record_key": "Pinpoint Jab"
+  },
+  "wiring_class": "derived",
+  "wiring_class_signals": [
+    "derived:prose_formula_segment",
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

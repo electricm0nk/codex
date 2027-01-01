@@ -1,0 +1,48 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T18:02:58Z",
+  "data": {
+    "key": "ANTI_ACCDNT_SYS",
+    "name": "Anti-Accident System",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "ANTI_ACCDNT_SYS"
+      },
+      {
+        "key": "TYPE",
+        "value": "Transportation"
+      },
+      {
+        "key": "VISIBLE",
+        "value": "QUALIFY"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "FutureVehicles"
+      },
+      {
+        "key": "SPROP",
+        "value": "reduce collision damage by half, +2 equipment bonus on Drive or Pilot checks to make hard brake or hard turn maneuvers"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "modern/wizards_of_the_coast/msrd/future/future_equipment/futureequipment_equipmods_vehicles.lst",
+    "sha256": "4a23f0490317447893f1e9f44bc7ecc90a1233529d103611e03d5b54f60df951",
+    "line": 14,
+    "record_key": "ANTI_ACCDNT_SYS"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

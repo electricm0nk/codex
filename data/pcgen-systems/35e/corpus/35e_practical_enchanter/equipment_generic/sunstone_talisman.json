@@ -1,0 +1,52 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:22:50Z",
+  "data": {
+    "key": "Sunstone (Talisman)",
+    "name": "Sunstone (Talisman)",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "OUTPUTNAME",
+        "value": "Sunstone, [NAME]"
+      },
+      {
+        "key": "TYPE",
+        "value": "Talisman"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.197"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Charms and Talismans"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|TalismanCount|1"
+      },
+      {
+        "key": "SPROP",
+        "value": "These modest opals store sunlight, to be reemitted on command - illuminating a ten-foot radius with full daylight and dimly lighting the area for some distance beyond that. This is true sunlight, and so can deter a variety of undead and other mystical menaces. Unfortunately, while such stones absorb sunlight from an area about a foot across during the day, they emit it in a ten foot radius - and so will discharge an entire day's accumulation in about five minutes. A sunstone has a maximum capacity of 4D6+6 minutes, depending on the size and quality of the stone. Can be made to emit ten minutes worth at once as a single ray of Searing Light (at CL5). Since this is stored natural sunlight spell resistance does not apply. Unfortunately, finding an opal of the size and quality required for a Sunstone Talisman is quite difficult."
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/distant_horizons_games/the_practical_enchanter/practical_enchanter_equipment.lst",
+    "sha256": "cf88eba5b88f2a5df8ce4450caea5c51e74d7c372606f614c6ff10d24fff35d9",
+    "line": 194,
+    "record_key": "Sunstone (Talisman)"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

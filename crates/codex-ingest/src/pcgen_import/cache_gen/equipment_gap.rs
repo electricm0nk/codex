@@ -177,6 +177,7 @@ pub struct EquipmentData {
 
 pub(crate) fn book_routing(short_code: &str) -> Option<(&'static str, &'static str)> {
     match short_code {
+        // BEGIN GENERATED book_registry equipment_gap_routing (scripts/book_registry.py --write; rows from data/corpus/*/book.json)
         "CRB" => Some(("core_rulebook", "pathfinder/paizo/roleplaying_game/core_rulebook")),
         // `decisions.md §9`: B1's 3 gap rows cite the shared `core_essentials`
         // library directory, not a `bestiary`-named directory -- the corpus
@@ -194,7 +195,7 @@ pub(crate) fn book_routing(short_code: &str) -> Option<(&'static str, &'static s
         "UM" => Some(("ultimate_magic", "pathfinder/paizo/roleplaying_game/ultimate_magic")),
         "UPSI" => Some(("ultimate_psionics", "pathfinder/dreamscarred_press/ultimate_psionics")),
         "UW" => Some(("ultimate_wilderness", "pathfinder/paizo/roleplaying_game/ultimate_wilderness")),
-        // SD31-E6-F10-003: 13 further already-compiled books, same shape as
+        // 13 further already-compiled books, same shape as
         // `UW` above -- each carries its own real equipment `.lst` files
         // directly in its own corpus directory (no shared-library `B1`-style
         // host-discovery hazard), confirmed against `v06_work_inventory.rs`'s
@@ -212,7 +213,7 @@ pub(crate) fn book_routing(short_code: &str) -> Option<(&'static str, &'static s
         "B3" => Some(("bestiary_3", "pathfinder/paizo/roleplaying_game/bestiary_3")),
         "B4" => Some(("bestiary_4", "pathfinder/paizo/roleplaying_game/bestiary_4")),
         "BOTD2" => Some(("book_of_the_damned_volume_2", "pathfinder/paizo/campaign_setting/book_of_the_damned_volume_2")),
-        // SD-32 T9 residual (`decisions.md §20`): `gen_equipment_gap_tables.rs`'s
+        // T9 residual (`decisions.md §20`): `gen_equipment_gap_tables.rs`'s
         // `BOOK_INPUTS` already declared `EQUIPMENT_BOOK_ISTEM`/`EQUIPMENT_BOOK_ISM`
         // and generated rows for both books (43 + 6, re-derived against the
         // pinned oracle), but this match had no arm for either code, so
@@ -223,12 +224,12 @@ pub(crate) fn book_routing(short_code: &str) -> Option<(&'static str, &'static s
         // corpus directories.
         "ISTEM" => Some(("inner_sea_temples", "pathfinder/paizo/campaign_setting/inner_sea_temples")),
         "ISM" => Some(("inner_sea_magic", "pathfinder/paizo/campaign_setting/inner_sea_magic")),
-        // SD-32 T9 residual: `adventurers_guide` had no `BOOK_INPUTS` entry at
+        // T9 residual: `adventurers_guide` had no `BOOK_INPUTS` entry at
         // all (115 `engine-does-not-hold` equipment units, none captured). Added
         // alongside this routing arm; see `gen_equipment_gap_tables.rs`'s
         // `EQUIPMENT_BOOK_AG` `BookInput`.
         "AG" => Some(("adventurers_guide", "pathfinder/paizo/roleplaying_game/adventurers_guide")),
-        // SD-32 T9 residual (`decisions.md §20`): `"UE"` was deliberately
+        // T9 residual (`decisions.md §20`): `"UE"` was deliberately
         // absent here on the assumption `cache_gen::ultimate_equipment`
         // "owns" the book -- true for the 1,613 keys its own hand-authored
         // `equipment_tables`/`equipmod_tables` modules hold, but that
@@ -243,12 +244,127 @@ pub(crate) fn book_routing(short_code: &str) -> Option<(&'static str, &'static s
         // UE additive-only: no already-shipped UE record is touched or
         // duplicated, only the residue nobody wrote gets a corpus record.
         "UE" => Some(("ultimate_equipment", "pathfinder/paizo/roleplaying_game/ultimate_equipment")),
-        // SD-32 `sd32-beginner-box-ingest` (`decisions.md §27b`):
+        // (`decisions.md §27b`):
         // `beginner_box` had no routing at all (no `RuleSetId`, no
         // `BOOK_INPUTS` entry -- an inherited "will not be brought in"
         // carve-out `§27b` overturns). See `gen_equipment_gap_tables.rs`'s
         // `EQUIPMENT_BOOK_BB` `BookInput` doc comment.
         "BB" => Some(("beginner_box", "pathfinder/paizo/roleplaying_game/beginner_box")),
+        "AA" => Some(("adventurers_armory", "pathfinder/paizo/player_companion/adventurers_armory")),
+        "AA2" => Some(("adventurers_armory_2", "pathfinder/paizo/player_companion/adventurers_armory_2")),
+        "MTT" => Some(("melee_tactics_toolbox", "pathfinder/paizo/player_companion/melee_tactics_toolbox")),
+        "TG" => Some(("technology_guide", "pathfinder/paizo/campaign_setting/technology_guide")),
+        "MHH" => Some(("monster_hunters_handbook", "pathfinder/paizo/player_companion/monster_hunters_handbook")),
+        "ANAR" => Some(("animal_archive", "pathfinder/paizo/player_companion/animal_archive")),
+        "MAH" => Some(("martial_arts_handbook", "pathfinder/paizo/player_companion/martial_arts_handbook")),
+        "ACO" => Some(("advanced_class_origins", "pathfinder/paizo/player_companion/advanced_class_origins")),
+        "OO" => Some(("occult_origins", "pathfinder/paizo/player_companion/occult_origins")),
+        "HHH" => Some(("haunted_heroes_handbook", "pathfinder/paizo/player_companion/haunted_heroes_handbook")),
+        "HEOG" => Some(("heroes_of_golarion", "pathfinder/paizo/player_companion/heroes_of_golarion")),
+        "BOTB" => Some(("blood_of_the_beast", "pathfinder/paizo/player_companion/blood_of_the_beast")),
+        "AquA" => Some(("aquatic_adventures", "pathfinder/paizo/campaign_setting/aquatic_adventures")),
+        "AandL" => Some(("artifacts_and_legends", "pathfinder/paizo/campaign_setting/artifacts_and_legends")),
+        "CotR" => Some(("chronicle_of_the_righteous", "pathfinder/paizo/campaign_setting/chronicle_of_the_righteous")),
+        "CoG" => Some(("cities_of_golarion", "pathfinder/paizo/campaign_setting/cities_of_golarion")),
+        "CoS" => Some(("city_of_strangers", "pathfinder/paizo/campaign_setting/city_of_strangers")),
+        "CTR" => Some(("classic_treasures_revisited", "pathfinder/paizo/campaign_setting/classic_treasures_revisited")),
+        "DW" => Some(("distant_worlds", "pathfinder/paizo/campaign_setting/distant_worlds")),
+        "PFSFG" => Some(("pathfinder_society_field_guide", "pathfinder/paizo/campaign_setting/pathfinder_society_field_guide")),
+        "DM" => Some(("dark_markets", "pathfinder/paizo/campaign_setting/dark_markets")),
+        "ASoL" => Some(("andoran_spirit_of_liberty", "pathfinder/paizo/player_companion/andoran_spirit_of_liberty")),
+        "BOG" => Some(("bastards_of_golarion", "pathfinder/paizo/player_companion/bastards_of_golarion")),
+        "PCFG" => Some(("faction_guide", "pathfinder/paizo/campaign_setting/faction_guide")),
+        "CEOD" => Some(("cheliax_empire_of_devils", "pathfinder/paizo/player_companion/cheliax_empire_of_devils")),
+        "GTTRK" => Some(("guide_to_the_river_kingdoms", "pathfinder/paizo/campaign_setting/guide_to_the_river_kingdoms")),
+        "DUNG" => Some(("dungeons_of_golarion", "pathfinder/paizo/campaign_setting/dungeons_of_golarion")),
+        "HOTJ" => Some(("heart_of_the_jungle", "pathfinder/paizo/campaign_setting/heart_of_the_jungle")),
+        "AP10" => Some(("curse_of_the_crimson_throne_ap10", "pathfinder/paizo/adventure_path/curse_of_the_crimson_throne/ap10")),
+        "RG" => Some(("rival_guide", "pathfinder/paizo/campaign_setting/rival_guide")),
+        "AP11" => Some(("curse_of_the_crimson_throne_ap11", "pathfinder/paizo/adventure_path/curse_of_the_crimson_throne/ap11")),
+        "SOS" => Some(("seekers_of_secrets", "pathfinder/paizo/campaign_setting/seekers_of_secrets")),
+        "AoE" => Some(("agents_of_evil", "pathfinder/paizo/player_companion/agents_of_evil")),
+        "AP12" => Some(("curse_of_the_crimson_throne_ap12", "pathfinder/paizo/adventure_path/curse_of_the_crimson_throne/ap12")),
+        "AM" => Some(("alchemy_manual", "pathfinder/paizo/player_companion/alchemy_manual")),
+        "AP8" => Some(("curse_of_the_crimson_throne_ap8", "pathfinder/paizo/adventure_path/curse_of_the_crimson_throne/ap8")),
+        "ArcA" => Some(("arcane_anthology", "pathfinder/paizo/player_companion/arcane_anthology")),
+        "AP9" => Some(("curse_of_the_crimson_throne_ap9", "pathfinder/paizo/adventure_path/curse_of_the_crimson_throne/ap9")),
+        "AMH" => Some(("armor_masters_handbook", "pathfinder/paizo/player_companion/armor_masters_handbook")),
+        "COTCTPG" => Some(("curse_of_the_crimson_throne_players_guide", "pathfinder/paizo/adventure_path/curse_of_the_crimson_throne/players_guide")),
+        "BM" => Some(("black_markets", "pathfinder/paizo/player_companion/black_markets")),
+        "LOFPG" => Some(("legacy_of_fire_players_guide", "pathfinder/paizo/adventure_path/legacy_of_fire/players_guide")),
+        "BOS" => Some(("blood_of_shadows", "pathfinder/paizo/player_companion/blood_of_shadows")),
+        "AP67" => Some(("reign_of_winter_ap67", "pathfinder/paizo/adventure_path/reign_of_winter/ap67")),
+        "BOTE" => Some(("blood_of_the_elements", "pathfinder/paizo/player_companion/blood_of_the_elements")),
+        "ROWPG" => Some(("reign_of_winter_players_guide", "pathfinder/paizo/adventure_path/reign_of_winter/players_guide")),
+        "BotM" => Some(("blood_of_the_moon", "pathfinder/paizo/player_companion/blood_of_the_moon")),
+        "RotR" => Some(("rise_of_the_runelords_rise_of_the_runelords_ae", "pathfinder/paizo/adventure_path/rise_of_the_runelords/rise_of_the_runelords_ae")),
+        "BOTN" => Some(("blood_of_the_night", "pathfinder/paizo/player_companion/blood_of_the_night")),
+        "AP13" => Some(("second_darkness_ap13", "pathfinder/paizo/adventure_path/second_darkness/ap13")),
+        "COB" => Some(("champions_of_balance", "pathfinder/paizo/player_companion/champions_of_balance")),
+        "AP14" => Some(("second_darkness_ap14", "pathfinder/paizo/adventure_path/second_darkness/ap14")),
+        "COC" => Some(("champions_of_corruption", "pathfinder/paizo/player_companion/champions_of_corruption")),
+        "AP15" => Some(("second_darkness_ap15", "pathfinder/paizo/adventure_path/second_darkness/ap15")),
+        "COP" => Some(("champions_of_purity", "pathfinder/paizo/player_companion/champions_of_purity")),
+        "AP16" => Some(("second_darkness_ap16", "pathfinder/paizo/adventure_path/second_darkness/ap16")),
+        "CAC" => Some(("cohorts_and_companions", "pathfinder/paizo/player_companion/cohorts_and_companions")),
+        "AP17" => Some(("second_darkness_ap17", "pathfinder/paizo/adventure_path/second_darkness/ap17")),
+        "DHH" => Some(("demon_hunters_handbook", "pathfinder/paizo/player_companion/demon_hunters_handbook")),
+        "AP18" => Some(("second_darkness_ap18", "pathfinder/paizo/adventure_path/second_darkness/ap18")),
+        "DTT" => Some(("dirty_tactics_toolbox", "pathfinder/paizo/player_companion/dirty_tactics_toolbox")),
+        "SDPG" => Some(("second_darkness_players_guide", "pathfinder/paizo/adventure_path/second_darkness/players_guide")),
+        "DD" => Some(("disciples_doctrine", "pathfinder/paizo/player_companion/disciples_doctrine")),
+        "SSPG" => Some(("serpents_skull_players_guide", "pathfinder/paizo/adventure_path/serpents_skull/players_guide")),
+        "DA" => Some(("divine_anthology", "pathfinder/paizo/player_companion/divine_anthology")),
+        "AP115" => Some(("ironfang_invasion_ap115", "pathfinder/paizo/adventure_path/ironfang_invasion/ap115")),
+        "AP116" => Some(("ironfang_invasion_ap116", "pathfinder/paizo/adventure_path/ironfang_invasion/ap116")),
+        "AP117" => Some(("ironfang_invasion_ap117", "pathfinder/paizo/adventure_path/ironfang_invasion/ap117")),
+        "AP118" => Some(("ironfang_invasion_ap118", "pathfinder/paizo/adventure_path/ironfang_invasion/ap118")),
+        "AP61" => Some(("shattered_star_ap61", "pathfinder/paizo/adventure_path/shattered_star/ap61")),
+        "AP55" => Some(("skull_and_shackles_ap55", "pathfinder/paizo/adventure_path/skull_and_shackles/ap55")),
+        "AP73" => Some(("wrath_of_the_righteous_ap73", "pathfinder/paizo/adventure_path/wrath_of_the_righteous/ap73")),
+        "DSH" => Some(("dragonslayers_handbook", "pathfinder/paizo/player_companion/dragonslayers_handbook")),
+        "DH" => Some(("dungeoneers_handbook", "pathfinder/paizo/player_companion/dungeoneers_handbook")),
+        "DOG" => Some(("dwarves_of_golarion", "pathfinder/paizo/player_companion/dwarves_of_golarion")),
+        "EMH" => Some(("elemental_masters_handbook", "pathfinder/paizo/player_companion/elemental_masters_handbook")),
+        "EOG" => Some(("elves_of_golarion", "pathfinder/paizo/player_companion/elves_of_golarion")),
+        "FAP" => Some(("faiths_and_philosophies", "pathfinder/paizo/player_companion/faiths_and_philosophies")),
+        "FOB" => Some(("faiths_of_balance", "pathfinder/paizo/player_companion/faiths_of_balance")),
+        "FF" => Some(("familiar_folio", "pathfinder/paizo/player_companion/familiar_folio")),
+        "GHH" => Some(("giant_hunters_handbook", "pathfinder/paizo/player_companion/giant_hunters_handbook")),
+        "GNOG" => Some(("gnomes_of_golarion", "pathfinder/paizo/player_companion/gnomes_of_golarion")),
+        "GOOG" => Some(("goblins_of_golarion", "pathfinder/paizo/player_companion/goblins_of_golarion")),
+        "HAOG" => Some(("halflings_of_golarion", "pathfinder/paizo/player_companion/halflings_of_golarion")),
+        "HH" => Some(("harrow_handbook", "pathfinder/paizo/player_companion/harrow_handbook")),
+        "HHB" => Some(("healers_handbook", "pathfinder/paizo/player_companion/healers_handbook")),
+        "HOTHC" => Some(("heroes_of_the_high_court", "pathfinder/paizo/player_companion/heroes_of_the_high_court")),
+        "HOTS" => Some(("heroes_of_the_street", "pathfinder/paizo/player_companion/heroes_of_the_street")),
+        "HOTW" => Some(("heroes_of_the_wild", "pathfinder/paizo/player_companion/heroes_of_the_wild")),
+        "ISP" => Some(("inner_sea_primer", "pathfinder/paizo/player_companion/inner_sea_primer")),
+        "KOTIS" => Some(("knights_of_the_inner_sea", "pathfinder/paizo/player_companion/knights_of_the_inner_sea")),
+        "KOG" => Some(("kobolds_of_golarion", "pathfinder/paizo/player_companion/kobolds_of_golarion")),
+        "LOTFW" => Some(("legacy_of_the_first_world", "pathfinder/paizo/player_companion/legacy_of_the_first_world")),
+        "MagTT" => Some(("magic_tactics_toolbox", "pathfinder/paizo/player_companion/magic_tactics_toolbox")),
+        "MM" => Some(("magical_marketplace", "pathfinder/paizo/player_companion/magical_marketplace")),
+        "MMF" => Some(("merchants_manifest", "pathfinder/paizo/player_companion/merchants_manifest")),
+        "MSH" => Some(("monster_summoners_handbook", "pathfinder/paizo/player_companion/monster_summoners_handbook")),
+        "MO" => Some(("mythic_origins", "pathfinder/paizo/player_companion/mythic_origins")),
+        "PFSP" => Some(("pathfinder_society_primer", "pathfinder/paizo/player_companion/pathfinder_society_primer")),
+        "PATHR" => Some(("paths_of_the_righteous", "pathfinder/paizo/player_companion/paths_of_the_righteous")),
+        "POTN" => Some(("people_of_the_north", "pathfinder/paizo/player_companion/people_of_the_north")),
+        "PotS" => Some(("people_of_the_stars", "pathfinder/paizo/player_companion/people_of_the_stars")),
+        "POTIS" => Some(("pirates_of_the_inner_sea", "pathfinder/paizo/player_companion/pirates_of_the_inner_sea")),
+        "QGTTE" => Some(("qadira_gateway_to_the_east", "pathfinder/paizo/player_companion/qadira_gateway_to_the_east")),
+        "QAC" => Some(("quests_and_campaigns", "pathfinder/paizo/player_companion/quests_and_campaigns")),
+        "RTT" => Some(("ranged_tactics_toolbox", "pathfinder/paizo/player_companion/ranged_tactics_toolbox")),
+        "PotR" => Some(("people_of_the_river", "pathfinder/paizo/player_companion/people_of_the_river")),
+        "PSand" => Some(("people_of_the_sands", "pathfinder/paizo/player_companion/people_of_the_sands")),
+        "STLC" => Some(("sargava_the_lost_colony", "pathfinder/paizo/player_companion/sargava_the_lost_colony")),
+        "SMH" => Some(("spymasters_handbook", "pathfinder/paizo/player_companion/spymasters_handbook")),
+        "TEOG" => Some(("taldor_echoes_of_glory", "pathfinder/paizo/player_companion/taldor_echoes_of_glory")),
+        "USH" => Some(("undead_slayers_handbook", "pathfinder/paizo/player_companion/undead_slayers_handbook")),
+        "VBOL" => Some(("varisia_birthplace_of_legends", "pathfinder/paizo/player_companion/varisia_birthplace_of_legends")),
+        "WMH" => Some(("weapon_masters_handbook", "pathfinder/paizo/player_companion/weapon_masters_handbook")),
+        // END GENERATED book_registry equipment_gap_routing
         _ => None,
     }
 }
@@ -453,10 +569,25 @@ fn is_equipment_shaped_file(path: &Path) -> bool {
 /// it (POSIX-separated) so the caller can build both the citation
 /// `source.path` and re-open the file.
 pub(crate) fn find_citation(book_dir: &Path, key: &str, name: &str) -> Option<(PathBuf, u32)> {
+    find_citation_of_kind(book_dir, key, name, None)
+}
+
+/// [`find_citation`] for a record whose kind is known: an equipment modifier (`Some(true)`) is first
+/// sought in the book's `*equipmods*` files, an item (`Some(false)`) first in its other equipment
+/// files. An item and a hidden modifier copy can share a name (a sight sold as gear in
+/// `tg_equip.lst`, and `Special Quality ~ Laser Sight ~ Firearm.COPY=Laser Sight` in
+/// `tg_equipmods.lst`); without its kind the item would cite the modifier's copy line.
+pub(crate) fn find_citation_of_kind(book_dir: &Path, key: &str, name: &str, modifier: Option<bool>) -> Option<(PathBuf, u32)> {
     let flat = list_lst_files_flat(book_dir);
     let (flat_equip, flat_other): (Vec<PathBuf>, Vec<PathBuf>) =
         flat.into_iter().partition(|p| is_equipment_shaped_file(p));
-    if let Some(hit) = try_files(&flat_equip, book_dir, key, name) {
+    if let Some(modifier) = modifier {
+        let is_modifier_file = |p: &PathBuf| p.file_name().and_then(|n| n.to_str()).is_some_and(|n| n.contains("equipmods"));
+        let (own, rest): (Vec<PathBuf>, Vec<PathBuf>) = flat_equip.iter().cloned().partition(|p| is_modifier_file(p) == modifier);
+        if let Some(hit) = try_files(&own, book_dir, key, name).or_else(|| try_files(&rest, book_dir, key, name)) {
+            return Some(hit);
+        }
+    } else if let Some(hit) = try_files(&flat_equip, book_dir, key, name) {
         return Some(hit);
     }
     let nested = list_lst_files_recursive_excluding_flat(book_dir);
@@ -730,7 +861,7 @@ pub fn generate(
         let (rel_path, line) = match entry.name_pi_citation {
             Some((file, ln)) => (PathBuf::from(super::cited_file(file)), ln),
             None => {
-                let Some(found) = find_citation(&book_dir, entry.key, entry.name) else {
+                let Some(found) = find_citation_of_kind(&book_dir, entry.key, entry.name, Some(entry.category == "Equipmods")) else {
                     report.unresolved_citations.push(format!("{book_id}:{}", entry.key));
                     continue;
                 };
@@ -1501,6 +1632,27 @@ mod tests {
         std::fs::remove_dir_all(&dir).ok();
     }
 
+    /// An item and a hidden equipment-modifier copy can share a name across two files (a sight sold as
+    /// gear in `*_equip.lst`, and `Special Quality ~ ... .COPY=<that name>` in `*_equipmods.lst`). The
+    /// item's own first-column row, in the file searched first, is its citation, not the copy line of
+    /// a later file.
+    #[test]
+    fn an_items_own_row_outranks_a_same_named_copy_in_a_later_file() {
+        let dir = std::env::temp_dir().join(format!("cgeq_test_item_vs_later_copy_{}", std::process::id()));
+        std::fs::create_dir_all(&dir).unwrap();
+        std::fs::write(dir.join("tg_equip.lst"), "Sight\tTYPE:Technological\tCOST:8000\tWT:1\n").unwrap();
+        std::fs::write(
+            dir.join("tg_equipmods.lst"),
+            "Sight\tKEY:Special Quality ~ Sight ~ Firearm\tCOST:8000\n\
+             Special Quality ~ Sight ~ Firearm.COPY=Sight\tVISIBLE:NO\n",
+        )
+        .unwrap();
+        assert_eq!(find_citation_of_kind(&dir, "Sight", "Sight", Some(false)), Some((PathBuf::from("tg_equip.lst"), 1)));
+        // The modifier of the same name keeps its own copy line.
+        assert_eq!(find_citation_of_kind(&dir, "Sight", "Sight", Some(true)), Some((PathBuf::from("tg_equipmods.lst"), 2)));
+        std::fs::remove_dir_all(&dir).ok();
+    }
+
     /// Full-population regression for the `try_files` strategy reorder
     /// above (`decisions.md §17`'s "prove it across the full population,
     /// not just the traced case"). Re-resolves EVERY already-shipped
@@ -1594,7 +1746,9 @@ mod tests {
                 let Some(src_line) = source.get("line").and_then(|v| v.as_u64()) else { continue };
 
                 checked += 1;
-                match find_citation(book_dir, key, name) {
+                // The generators write a modifier under `equipment/equipmods/`.
+                let modifier = Some(file.components().any(|c| c.as_os_str() == "equipmods"));
+                match find_citation_of_kind(book_dir, key, name, modifier) {
                     Some((resolved_path, resolved_line)) => {
                         let resolved_rel = resolved_path.to_string_lossy().replace('\\', "/");
                         let resolved_path_str = format!("{book_rel_dir}/{resolved_rel}");

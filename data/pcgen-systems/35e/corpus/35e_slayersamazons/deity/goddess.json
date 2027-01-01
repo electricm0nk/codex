@@ -1,0 +1,52 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:25:44Z",
+  "data": {
+    "key": "Goddess",
+    "name": "Goddess",
+    "raw_tokens": [
+      {
+        "key": "DOMAINS",
+        "value": "Moon,Sisterhood,Sun,War|PREALIGN:LG,LN,LE,NG,TN,NE,CG,CN,CE,NONE"
+      },
+      {
+        "key": "DESC",
+        "value": "Goddess of the Amazons"
+      },
+      {
+        "key": "FACT",
+        "value": "Symbol|None"
+      },
+      {
+        "key": "FACTSET",
+        "value": "Pantheon|Amazon"
+      },
+      {
+        "key": "ALIGN",
+        "value": "NE"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.24"
+      }
+    ],
+    "description": "Goddess of the Amazons"
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/mongoose_publishing/slayers_guides/amazons/slayersamazonsdeities.lst",
+    "sha256": "d0cd7ac50f3eaf4b6503e9c282a57e401d1f29617dbd0f0cb5e0056a730698cd",
+    "line": 5,
+    "record_key": "Goddess"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:simple_filename_kind_ingest"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

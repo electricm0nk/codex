@@ -1,0 +1,55 @@
+{
+  "codex_generated_name": false,
+  "completeness": "full",
+  "data": {
+    "category": "ArmsArmor",
+    "cost_gp": 13000.5,
+    "description": "When this 54 card harrow deck's wielder uses the Deadly Dealer feat, the cards deal slashing damage instead of piercing,and the bonus damage from the Arcane Strike feat is doubled.",
+    "key": "Deck of Slivering Fate",
+    "name": "Deck of Slivering Fate",
+    "raw_bonus_chains": [],
+    "raw_tokens": [
+      {
+        "key": "SORTKEY",
+        "value": "Deck of Slivering Fate"
+      },
+      {
+        "key": "OUTPUTNAME",
+        "value": "Deck of Slivering Fate"
+      },
+      {
+        "key": "EQMOD",
+        "value": "Special Ability ~ +1 ~ Weapon.Special Ability ~ Limning ~ Weapon.Special Ability ~ Enhancement Cost|4700.Material ~ Steel.Material ~ Wood"
+      },
+      {
+        "key": "SPROP",
+        "value": "When this 54 card harrow deck's wielder uses the Deadly Dealer feat, the cards deal slashing damage instead of piercing,and the bonus damage from the Arcane Strike feat is doubled."
+      },
+      {
+        "key": "VISIBLE",
+        "value": "YES"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.30"
+      }
+    ],
+    "weight_lbs": null
+  },
+  "ingested_at": "2026-12-24T03:03:29Z",
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "population": "in_scope",
+  "source": {
+    "kind": "lst_token",
+    "line": 6,
+    "path": "pathfinder/paizo/player_companion/harrow_handbook/hh_equip_arms_armor.lst",
+    "record_key": "Deck of Slivering Fate",
+    "sha256": "31aef8bd60e594fabae6f7df8f0965d3ddc8e0d8a6b9d9397d2db203c880f68c"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ]
+}

@@ -1,0 +1,75 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-26T22:38:54Z",
+  "data": {
+    "key": "Codex-Named Unit (equipment_3e_dragons_dragonsequipweapmeleespecific_lst_7)",
+    "name": "Codex-Named Unit (equipment_3e_dragons_dragonsequipweapmeleespecific_lst_7)",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "NAMEISPI",
+        "value": "YES"
+      },
+      {
+        "key": "PROFICIENCY",
+        "value": "WEAPON|Dagger"
+      },
+      {
+        "key": "TYPE",
+        "value": "Magic.Weapon.Simple.Melee.Piercing.Dagger"
+      },
+      {
+        "key": "COST",
+        "value": "25000"
+      },
+      {
+        "key": "WT",
+        "value": "2"
+      },
+      {
+        "key": "CRITMULT",
+        "value": "x3"
+      },
+      {
+        "key": "CRITRANGE",
+        "value": "1"
+      },
+      {
+        "key": "DAMAGE",
+        "value": "1d4"
+      },
+      {
+        "key": "SIZE",
+        "value": "T"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.64"
+      },
+      {
+        "key": "BONUS",
+        "value": "WEAPON|DAMAGE,TOHIT|4"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/alderac_entertainment_group/dragons/dragonsequipweapmeleespecific.lst",
+    "sha256": "2005098ab488d5512e9ead3514d5ceddcb35426d8f92904c1a4faf47d840c4f8",
+    "line": 7,
+    "record_key": "Codex-Named Unit (equipment_3e_dragons_dragonsequipweapmeleespecific_lst_7)"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "PI-REDACTED",
+  "pi_field": "name",
+  "pi_marker": "redacted",
+  "codex_generated_name": true,
+  "rename": {
+    "reason": "name_pi_blocked",
+    "coordinate": "3e_dragons:dragonsequipweapmeleespecific.lst:7"
+  }
+}

@@ -1,0 +1,64 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:22:14Z",
+  "data": {
+    "key": "Fast Learner (+1)",
+    "name": "Character Creation Fast Learner",
+    "description": "(+1) Actually purchased as a feat for 6 CP, this ability grants extra CP as the character rises in level. Specialized versions are available and encouraged. No one may take Fast Learner more than once unless it's been built into a template, race, or class by the Game Master. &nl;You have a generic Fast Learner for an item. 1 CP per level. [+%1 total CP].",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Fast Learner (+1)"
+      },
+      {
+        "key": "OUTPUTNAME",
+        "value": "Fast Learner"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Character Creation.CharCreation.General.FastLearner"
+      },
+      {
+        "key": "DESC",
+        "value": "(+1) Actually purchased as a feat for 6 CP, this ability grants extra CP as the character rises in level. Specialized versions are available and encouraged. No one may take Fast Learner more than once unless it's been built into a template, race, or class by the Game Master."
+      },
+      {
+        "key": "DESC",
+        "value": " &nl;You have a generic Fast Learner for an item. 1 CP per level. [+%1 total CP].|EclipseClassLvl"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|CharacterPoints,CharacterPointsTotal|var(\"EclipseClassLvl\")"
+      },
+      {
+        "key": "COST",
+        "value": "6"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.17"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/distant_horizons_games/eclipse_d20_classless/eclipse_abilities.lst",
+    "sha256": "21e88645f8d6f1ba5d17efb01ba03ddfb8704cd56abbc8052133373690a6652c",
+    "line": 54,
+    "record_key": "Fast Learner (+1)"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

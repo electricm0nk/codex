@@ -1,0 +1,61 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T06:47:31Z",
+  "data": {
+    "key": "Oracle ~ Consumed",
+    "name": "Consumed",
+    "class": "Oracle",
+    "description": "Your connection to Abaddon and the daemons that call it home has left you diminished but still able to scorn many mortal frailties. Whenever you take lethal hit point damage, you take an additional number of points of nonlethal damage equal to 1/2 the lethal damage you took. You automatically stabilize when brought below 0 hit points.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Oracle ~ Consumed"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "SpecialQuality.OracleCurse"
+      },
+      {
+        "key": "DESC",
+        "value": "Your connection to Abaddon and the daemons that call it home has left you diminished but still able to scorn many mortal frailties. Whenever you take lethal hit point damage, you take an additional number of points of nonlethal damage equal to 1/2 the lethal damage you took. You automatically stabilize when brought below 0 hit points."
+      },
+      {
+        "key": "DESC",
+        "value": "Whenever you make a saving throw against a disease or poison effect, roll twice and use the higher roll as your result.|PREVARGTEQ:OracleCurseLVL,5"
+      },
+      {
+        "key": "DESC",
+        "value": "You can go without food or water for %1 days before suffering any ill effects due to starvation or thirst.|OracleCurseLVL|PREVARGTEQ:OracleCurseLVL,10"
+      },
+      {
+        "key": "DESC",
+        "value": "Whenever a creature within 30 feet takes damage while in combat, you automatically gain 1 temporary hit point. You can benefit from this ability %1 times per round, and you can gain a total number of %2 temporary hit points in this way. Temporary hit points gained this way disappear after 1 hour.|CHA|OracleCurseLVL|PREVARGTEQ:OracleCurseLVL,15"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.26"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/blood_of_fiends/bof_abilities_class.lst",
+    "sha256": "94984de2f3c368542b812a91e69c55b738a1c41f7856dfebd02c8a95abd09c26",
+    "line": 40,
+    "record_key": "Oracle ~ Consumed"
+  },
+  "wiring_class": "derived",
+  "wiring_class_signals": [
+    "derived:prose_formula_segment",
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

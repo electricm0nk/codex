@@ -1,0 +1,52 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:22:50Z",
+  "data": {
+    "key": "Dream Anchor (Talisman)",
+    "name": "Dream Anchor (Talisman)",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "OUTPUTNAME",
+        "value": "Dream Anchor, [NAME]"
+      },
+      {
+        "key": "TYPE",
+        "value": "Talisman"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.200"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Charms and Talismans"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|TalismanCount|1"
+      },
+      {
+        "key": "SPROP",
+        "value": "This shadowy crystal acts as a focus and anchor for mental images; Using it, you can build up and detail an image in your mind over days, weeks, or years - to the point of depicting each drop of dew on every leaf of a mighty garden. Anyone who holds an activated Dream Anchor can immerse themselves in the full-sensory vision stored within. They can be dangerously addictive or lead to madness - but they are also useful methods of preserving memories and lore. A minor illusion spell will allow those in the area to share the vision - allowing a mage to use one as the core of a powerful, intricate, and long-term illusion. -Talismanic Anchors are extremely dangerous; they can bestow a certain amount of shadow-reality on the visions within. It is easy to become lost in them - or to build up a shadow-creation beyond your direct control. Spellcasters can spend a week or so filling them with shadow, to be poured into a single, preset, image spell - and so grant it partial (40%%) reality."
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/distant_horizons_games/the_practical_enchanter/practical_enchanter_equipment.lst",
+    "sha256": "cf88eba5b88f2a5df8ce4450caea5c51e74d7c372606f614c6ff10d24fff35d9",
+    "line": 189,
+    "record_key": "Dream Anchor (Talisman)"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

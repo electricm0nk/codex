@@ -1,0 +1,72 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T18:02:58Z",
+  "data": {
+    "key": "Silent Suit",
+    "name": "Silent Suit",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "PROFICIENCY",
+        "value": "ARMOR|Silent Suit"
+      },
+      {
+        "key": "TYPE",
+        "value": "Armor.Medium.Suit.Concealable.PL7"
+      },
+      {
+        "key": "COST",
+        "value": "18"
+      },
+      {
+        "key": "WT",
+        "value": "1"
+      },
+      {
+        "key": "ACCHECK",
+        "value": "0"
+      },
+      {
+        "key": "MAXDEX",
+        "value": "8"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "FutureEquipment"
+      },
+      {
+        "key": "BONUS",
+        "value": "COMBAT|AC|1|TYPE=Equipment.REPLACE"
+      },
+      {
+        "key": "BONUS",
+        "value": "MOVEADD|TYPE.Walk|10|PRESIZEEQ:M"
+      },
+      {
+        "key": "BONUS",
+        "value": "MOVEADD|TYPE.Walk|5|PRESIZEEQ:S"
+      },
+      {
+        "key": "BONUS",
+        "value": "SKILL|Move Silently|10|TYPE=Equipment"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "modern/wizards_of_the_coast/msrd/future/future_equipment/futureequipment_armor.lst",
+    "sha256": "aa4e019e38456aa30236a0263b9c139deec18db0b5e7caeaedad7a26be380d1d",
+    "line": 18,
+    "record_key": "Silent Suit"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

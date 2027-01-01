@@ -1,0 +1,73 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-16T00:51:41Z",
+  "data": {
+    "key": "Ravener Hunter ~ Waves Mystery ~ Punitive Transformation",
+    "name": "Punitive Transformation",
+    "class": "Inquisitor",
+    "description": "You can transform an opponent into a harmless animal as if using baleful polymorph. This transformation lasts %1 round. Transforming another creature causes the first to immediately revert to normal. You may use this ability %2 times per day.|RavenerHunterPunativeTransformationDuration|RavenerHunterPunativeTransformationTimes",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Ravener Hunter ~ Waves Mystery ~ Punitive Transformation"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Inquisitor Class Feature.RavenerHunterRevelation.RavenerHunterWavesRevelation.SpecialAttack.Supernatural"
+      },
+      {
+        "key": "PRECLASS",
+        "value": "1,Inquisitor=7"
+      },
+      {
+        "key": "DEFINE",
+        "value": "RavenerHunterPunativeTransformationDuration|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "RavenerHunterPunativeTransformationTimes|0"
+      },
+      {
+        "key": "DESC",
+        "value": "You can transform an opponent into a harmless animal as if using baleful polymorph. This transformation lasts %1 round. Transforming another creature causes the first to immediately revert to normal. You may use this ability %2 times per day.|RavenerHunterPunativeTransformationDuration|RavenerHunterPunativeTransformationTimes"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|RavenerHunterPunativeTransformationDuration|InquisitorLVL"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|RavenerHunterPunativeTransformationTimes|3+CHA"
+      },
+      {
+        "key": "TYPE",
+        "value": "PFSLegal"
+      },
+      {
+        "key": "PRETYPE",
+        "value": "1,PFSLegal"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/blood_of_the_beast/botb_abilities_class.lst",
+    "sha256": "d2d24209b4a19a9f3fa7171cd3f015de0fe07c16a9dfeb9ebfa9a54b44707cc6",
+    "line": 589,
+    "record_key": "Ravener Hunter ~ Waves Mystery ~ Punitive Transformation"
+  },
+  "wiring_class": "computed",
+  "wiring_class_signals": [
+    "computed:pre_guard",
+    "derived:bonus"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

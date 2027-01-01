@@ -1,0 +1,46 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:30:33Z",
+  "data": {
+    "key": "Earth Kobold ~ Skills",
+    "name": "Skills",
+    "description": "+4 racial bonus on Craft (trapmaking) checks related to stone work traps: Earth kobolds are particularly skilled at crafting traps made from the earth.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Earth Kobold ~ Skills"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "KoboldRaceTrait.SpecialQuality"
+      },
+      {
+        "key": "DESC",
+        "value": "+4 racial bonus on Craft (trapmaking) checks related to stone work traps: Earth kobolds are particularly skilled at crafting traps made from the earth."
+      },
+      {
+        "key": "ASPECT",
+        "value": "SkillBonus|+4 racial bonus on Craft (trapmaking) checks related to stone work traps"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/wizards_of_the_coast/unearthed_arcana/ua_abilities_race.lst",
+    "sha256": "2ac4b4d1a684faf5d0e0d939acfe9f6de6323ef5bc418cb59e698ca0641c9c12",
+    "line": 128,
+    "record_key": "Earth Kobold ~ Skills"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

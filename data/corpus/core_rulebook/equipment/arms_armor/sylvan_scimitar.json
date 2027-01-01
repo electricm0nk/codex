@@ -5,10 +5,16 @@
   "data": {
     "key": "Sylvan Scimitar",
     "category": "arms_armor",
-    "name": "Scimitar (Base)",
+    "name": "Sylvan Scimitar",
     "cost_gp": 47315.0,
     "weight_lbs": null,
-    "description": "This +3 scimitar, when used outdoors in a temperate climate, grants its wielder the use of the Cleave feat and deals an extra 1d6 points of damage."
+    "description": "This +3 scimitar, when used outdoors in a temperate climate, grants its wielder the use of the Cleave feat and deals an extra 1d6 points of damage.",
+    "raw_tokens": [
+      {
+        "key": "BASEITEM",
+        "value": "Scimitar (Base)"
+      }
+    ]
   },
   "source": {
     "kind": "lst_corrected_ingest",

@@ -1,0 +1,47 @@
+{
+  "codex_generated_name": false,
+  "completeness": "full",
+  "data": {
+    "category": "MagicItems",
+    "cost_gp": 15000.0,
+    "description": "The wearer can read the emotion and health auras of any creature as per analyze aura (OA).",
+    "key": "Life-Reading Eyes",
+    "name": "Life-Reading Eyes",
+    "raw_bonus_chains": [],
+    "raw_tokens": [
+      {
+        "key": "TYPE",
+        "value": "Magic.Wondrous.Eyes.Eyegear"
+      },
+      {
+        "key": "COST",
+        "value": "15000"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.29"
+      },
+      {
+        "key": "SPROP",
+        "value": "The wearer can read the emotion and health auras of any creature as per analyze aura (OA)."
+      }
+    ],
+    "weight_lbs": null
+  },
+  "ingested_at": "2026-12-23T12:44:40Z",
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "population": "in_scope",
+  "source": {
+    "kind": "lst_token",
+    "line": 8,
+    "path": "pathfinder/paizo/player_companion/agents_of_evil/aoe_equip_magic_items.lst",
+    "record_key": "Life-Reading Eyes",
+    "sha256": "383281662e1e2faf7758e48cf2cd025f1ab5e75589ed760a4a8d95dae502036d"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:literal_magnitudes_only"
+  ]
+}

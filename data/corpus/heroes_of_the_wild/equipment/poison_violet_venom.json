@@ -1,0 +1,51 @@
+{
+  "codex_generated_name": false,
+  "completeness": "full",
+  "data": {
+    "category": "General",
+    "cost_gp": 800.0,
+    "description": "Contact; Fort DC 13; Freq 1 min (6); Effect 1d2 Con and 1d2 Str dmg; Cure 1 save",
+    "key": "Poison (Violet Venom)",
+    "name": "Poison (Violet Venom)",
+    "raw_bonus_chains": [],
+    "raw_tokens": [
+      {
+        "key": "TYPE",
+        "value": "Goods.Poison.Consumable"
+      },
+      {
+        "key": "COST",
+        "value": "800"
+      },
+      {
+        "key": "WT",
+        "value": "0"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.20"
+      },
+      {
+        "key": "SPROP",
+        "value": "Contact; Fort DC 13; Freq 1 min (6); Effect 1d2 Con and 1d2 Str dmg; Cure 1 save"
+      }
+    ],
+    "weight_lbs": 0.0
+  },
+  "ingested_at": "2026-12-24T03:03:29Z",
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "population": "in_scope",
+  "source": {
+    "kind": "lst_token",
+    "line": 57,
+    "path": "pathfinder/paizo/player_companion/heroes_of_the_wild/hotw_equip_general.lst",
+    "record_key": "Poison (Violet Venom)",
+    "sha256": "b13484e9e4a935fa544fbd0f1b49334eded8edb05816784531c1726bee29b311"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:literal_magnitudes_only"
+  ]
+}

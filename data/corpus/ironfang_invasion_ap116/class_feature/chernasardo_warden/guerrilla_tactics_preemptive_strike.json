@@ -1,0 +1,44 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T06:47:31Z",
+  "data": {
+    "key": "Chernasardo Warden ~ Preemptive Strike",
+    "name": "Guerrilla Tactics - Preemptive Strike",
+    "class": "Chernasardo Warden",
+    "description": "When acting during a surprise round, you can take one move action and one standard action. You cannot take a full-round action during a surprise round, as normal.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Chernasardo Warden ~ Preemptive Strike"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Class Feature.Chernasardo Warden Class Feature.SpecialQuality.Extraordinary.PreemptiveStrike"
+      },
+      {
+        "key": "DESC",
+        "value": "When acting during a surprise round, you can take one move action and one standard action. You cannot take a full-round action during a surprise round, as normal."
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/adventure_path/ironfang_invasion/ap116/ap116_abilities_class.lst",
+    "sha256": "500526a634f2f2a8c3a128e2810255131df17805dd598e1378516ecde5cba210",
+    "line": 18,
+    "record_key": "Chernasardo Warden ~ Preemptive Strike"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

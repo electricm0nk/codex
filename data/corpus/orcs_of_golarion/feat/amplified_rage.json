@@ -1,0 +1,29 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T03:04:07Z",
+  "data": {
+    "key": "Amplified Rage",
+    "category": "Teamwork",
+    "name": "Amplified Rage",
+    "description": "When adjacent to other raging allies, your rages become even more powerful. Whenever you are raging and adjacent to a raging ally who also has this feat, your morale bonuses to Strength and Constitution increase by +4. This feat does not stack with itself (you only gain this bonus from one qualifying ally, regardless of how many are adjacent to you).",
+    "prerequisites": [
+      "PREABILITY:1,CATEGORY=Special Ability,Rage",
+      "PREFACT:1,TEMPLATES,IsOrc=true"
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/orcs_of_golarion/oog_feats.lst",
+    "sha256": "4ef80e84e20ff26d7c796a1c1d27cfafcbef170d3b1bff35fc55f318d3cd98e3",
+    "line": 7,
+    "record_key": "Amplified Rage"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

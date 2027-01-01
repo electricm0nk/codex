@@ -1,0 +1,84 @@
+{
+  "format": "codex.rules_tables/1",
+  "table": "dirty_tactics_toolbox/companion_data/COMPANIONS",
+  "licence": {
+    "license": "OGL",
+    "book": "dirty_tactics_toolbox",
+    "screen": "pi_screening::classify_field",
+    "pi_hits": [],
+    "redacted": []
+  },
+  "rows": [
+    {
+      "key": "Familiar (Wasp (Giant))",
+      "name": "Familiar (Wasp (Giant))",
+      "size": "T",
+      "speeds": [
+        {
+          "mode": "Walk",
+          "feet": 10
+        },
+        {
+          "mode": "Fly",
+          "feet": 40
+        }
+      ],
+      "reach_feet": 0,
+      "race_type": "Vermin",
+      "race_subtype": null,
+      "monster_class": "Vermin:1",
+      "type_segments": [],
+      "natural_attacks": [
+        {
+          "name": "Sting",
+          "damage_dice": "1d2"
+        }
+      ],
+      "natural_attack_damage_bonuses": [
+        {
+          "attack": "Sting",
+          "formula": "max(0,(STR/2))",
+          "conditions": []
+        }
+      ],
+      "skill_ability_diff_bonuses": [
+        {
+          "skills": [
+            "Fly",
+            "Swim"
+          ],
+          "formula": "DEX-STR"
+        }
+      ],
+      "stat_adjustments": [
+        {
+          "ability": "STR",
+          "amount": -8
+        },
+        {
+          "ability": "DEX",
+          "amount": 6
+        },
+        {
+          "ability": "INT",
+          "amount": 0
+        },
+        {
+          "ability": "WIS",
+          "amount": 0
+        },
+        {
+          "ability": "CHA",
+          "amount": -8
+        }
+      ],
+      "natural_armor": 3,
+      "source_page": "p.17",
+      "ability_keys": [],
+      "external_ability_refs": [],
+      "external_ability_ref_conditions": [],
+      "source_file": "dtt_races_companion",
+      "source_line": 11
+    }
+  ]
+}

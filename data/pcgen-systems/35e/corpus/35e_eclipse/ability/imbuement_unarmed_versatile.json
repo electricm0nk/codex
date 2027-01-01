@@ -1,0 +1,56 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:22:14Z",
+  "data": {
+    "key": "Imbuement ~ Unarmed Versatile",
+    "name": "Imbuement / Unarmed Versatile",
+    "description": "(+6 CP) requires the Focused upgrade and allows characters to reclaim and reallocate \"plusses\" given 8 hours to rest.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Imbuement ~ Unarmed Versatile"
+      },
+      {
+        "key": "SORTKEY",
+        "value": "Imbuement_2d_Unarmed Versatile"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "SpecialAttack.CombatEnhancements.Corruptable"
+      },
+      {
+        "key": "DESC",
+        "value": "(+6 CP) requires the Focused upgrade and allows characters to reclaim and reallocate \"plusses\" given 8 hours to rest."
+      },
+      {
+        "key": "COST",
+        "value": "6"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.53"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/distant_horizons_games/eclipse_d20_classless/eclipse_abilities_combat_enhancements.lst",
+    "sha256": "636b07f45ec6835e97baf5c1063d1ac7733d6aa5b3f024f0afd82d4ef3a66644",
+    "line": 165,
+    "record_key": "Imbuement ~ Unarmed Versatile"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

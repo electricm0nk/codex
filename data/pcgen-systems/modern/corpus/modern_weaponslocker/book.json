@@ -1,0 +1,104 @@
+{
+  "campaign": "WotC - d20 Modern Weapons Locker",
+  "files": {
+    "listed_but_absent": [],
+    "listed_from_other_books": [],
+    "not_enumerated": [
+      "weaponslocker_weaponprofs.lst"
+    ],
+    "not_ingested": {
+      "modern/wizards_of_the_coast/d20_modern_weapons_locker/weaponslocker_weaponprofs.lst": {
+        "rows": 1090,
+        "tag": "WEAPONPROF"
+      }
+    },
+    "options_on_files_of_other_books": [],
+    "own": [
+      "modern/wizards_of_the_coast/d20_modern_weapons_locker/weaponslocker_equipmods.lst",
+      "modern/wizards_of_the_coast/d20_modern_weapons_locker/weaponslocker_equip_weap.lst",
+      "modern/wizards_of_the_coast/d20_modern_weapons_locker/weaponslocker_equip_weap_ammo.lst",
+      "modern/wizards_of_the_coast/d20_modern_weapons_locker/weaponslocker_equip_weap_antimaterial.lst",
+      "modern/wizards_of_the_coast/d20_modern_weapons_locker/weaponslocker_equip_weap_grenade_launchers.lst",
+      "modern/wizards_of_the_coast/d20_modern_weapons_locker/weaponslocker_equip_weap_machine_guns.lst",
+      "modern/wizards_of_the_coast/d20_modern_weapons_locker/weaponslocker_equip_weap_melee.lst",
+      "modern/wizards_of_the_coast/d20_modern_weapons_locker/weaponslocker_equip_weap_pistols.lst",
+      "modern/wizards_of_the_coast/d20_modern_weapons_locker/weaponslocker_equip_weap_rifles.lst",
+      "modern/wizards_of_the_coast/d20_modern_weapons_locker/weaponslocker_equip_weap_shotguns.lst",
+      "modern/wizards_of_the_coast/d20_modern_weapons_locker/weaponslocker_equip_weap_sniper.lst",
+      "modern/wizards_of_the_coast/d20_modern_weapons_locker/weaponslocker_equip_weap_submachine_guns.lst",
+      "modern/wizards_of_the_coast/d20_modern_weapons_locker/weaponslocker_weaponprofs.lst"
+    ],
+    "read_as_windows_1252": []
+  },
+  "game_mode": "Modern",
+  "generated_by": "scripts/book_lane.py",
+  "id": "modern_weaponslocker",
+  "kinds": {
+    "equipment": {
+      "excluded": {},
+      "held": 2633,
+      "pcgen": 2633
+    },
+    "equipment_modifier": {
+      "excluded": {},
+      "held": 11,
+      "pcgen": 11
+    }
+  },
+  "license": {
+    "copyright_lines": 5,
+    "islicensed": null,
+    "isogl": true,
+    "license_lines": 0,
+    "license_lines_claiming_names": [],
+    "pi_names": 0,
+    "pi_review": "not needed",
+    "records_processed": 2647,
+    "records_redacted": 0,
+    "third_party_copyright_lines": [
+      3,
+      4
+    ]
+  },
+  "needs": [],
+  "oracle_sha": "7f818006e371188e5717fd18d74d18a420747fc6",
+  "pcgen_path": "modern/wizards_of_the_coast/d20_modern_weapons_locker/weaponslocker.pcc",
+  "rows": {
+    "mod_rows_as_records": 3,
+    "mod_rows_merged": 0,
+    "mod_rows_not_merged": [],
+    "not_units": {},
+    "pcc_rule_lines": [
+      {
+        "line": 47,
+        "tag": "HIDETYPE",
+        "text": "HIDETYPE:EQUIP|FN57|KAHLES|MAC10|MAC11|MPI69|MPI81|OTS02|PGM_UR|SCH21|Scope|SUSAT"
+      }
+    ],
+    "source_rows": 2647
+  },
+  "schema_version": 1,
+  "system": "modern",
+  "todo": [
+    {
+      "command": "grep -h '^COPYRIGHT:' \"$PCGEN_CORPUS_ROOT/modern/wizards_of_the_coast/d20_modern_weapons_locker/weaponslocker.pcc\"",
+      "what": "third-party COPYRIGHT line(s) [3, 4] (1-based, among the COPYRIGHT: lines): review the units they name before records ship",
+      "where": "modern/wizards_of_the_coast/d20_modern_weapons_locker/weaponslocker.pcc"
+    },
+    {
+      "command": "grep -c -v -E '^(#|[[:space:]]*$|SOURCE[A-Z]*:)' \"$PCGEN_CORPUS_ROOT/modern/wizards_of_the_coast/d20_modern_weapons_locker/weaponslocker_weaponprofs.lst\"",
+      "what": "1090 row(s) of 1 WEAPONPROF file(s) not ingested: no record shape for the kind (book.json files.not_ingested)",
+      "where": "modern/wizards_of_the_coast/d20_modern_weapons_locker/weaponslocker_weaponprofs.lst"
+    },
+    {
+      "command": "find data/pcgen-systems/modern/corpus/modern_weaponslocker -path '*_mod/*.json' | wc -l",
+      "what": "3 .MOD row(s) of another book's records held as <kind>_mod/ records of this book, not merged into the record they change (book.json rows.mod_rows_as_records)",
+      "where": "weaponslocker_equip_weap_rifles.lst"
+    },
+    {
+      "command": "grep -n -E '(^|\t)(HIDETYPE):' \"$PCGEN_CORPUS_ROOT/modern/wizards_of_the_coast/d20_modern_weapons_locker/weaponslocker.pcc\"",
+      "what": "1 .pcc rule line(s) (HIDETYPE) not ingested: rules stated in the .pcc itself, in no record (book.json rows.pcc_rule_lines)",
+      "where": "modern/wizards_of_the_coast/d20_modern_weapons_locker/weaponslocker.pcc"
+    }
+  ]
+}

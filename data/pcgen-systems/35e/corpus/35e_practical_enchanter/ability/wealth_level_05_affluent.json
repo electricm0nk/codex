@@ -1,0 +1,48 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:22:50Z",
+  "data": {
+    "key": "Wealth Template ~ Affluent",
+    "name": "Wealth Level / 05 Affluent",
+    "description": "You're a midlevel noble, colonial governor, run a sizable business, guild, or great estate, are backed by a king, have rifled some notable treasure hordes, have backing from a extraplanar entity, or are a supported member of a major court. A manor, several houses, mystical tower, splendid apartments, or fine mansion is probably in order.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Wealth Template ~ Affluent"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "SpecialQuality.WTAffluent"
+      },
+      {
+        "key": "DESC",
+        "value": "You're a midlevel noble, colonial governor, run a sizable business, guild, or great estate, are backed by a king, have rifled some notable treasure hordes, have backing from a extraplanar entity, or are a supported member of a major court. A manor, several houses, mystical tower, splendid apartments, or fine mansion is probably in order."
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.187"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/distant_horizons_games/the_practical_enchanter/practical_enchanter_abilities.lst",
+    "sha256": "1eef29cb1bff86fa4f870bd157adc605646ad9202fb589604366903eb5849226",
+    "line": 119,
+    "record_key": "Wealth Template ~ Affluent"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

@@ -1,0 +1,48 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:41:07Z",
+  "data": {
+    "key": "Mastery of Speed ~ High Psionia",
+    "name": "Mastery of Speed",
+    "description": "The mastermind can manifest a power with but a moment's thought. The manifesting time of such a power becomes 1 swift action. The mastermind can choose nearly any power he can manifest and thereafter manifest it as a swift action. He can perform another action; even manifest another power, in the same round as he manifests such a quickened power. A power whose time to manifest is more than 1 full round cannot be quickened with this ability, and powers that are already a swift or immediate action to manifest are not affected. The manifestation cost of the chosen power is unchanged. This ability costs you a permanent 17 power points and points equal to the ability to manifest the power to be permanently quickened.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Mastery of Speed ~ High Psionia"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "SpecialQuality.HighPsionia.Extraordinary"
+      },
+      {
+        "key": "DESC",
+        "value": "The mastermind can manifest a power with but a moment's thought. The manifesting time of such a power becomes 1 swift action. The mastermind can choose nearly any power he can manifest and thereafter manifest it as a swift action. He can perform another action; even manifest another power, in the same round as he manifests such a quickened power. A power whose time to manifest is more than 1 full round cannot be quickened with this ability, and powers that are already a swift or immediate action to manifest are not affected. The manifestation cost of the chosen power is unchanged. This ability costs you a permanent 17 power points and points equal to the ability to manifest the power to be permanently quickened."
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.120"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/nitehawk_interactive/outcastia_campaign_setting/players_guidebook/ocs_book_2_abilities_class_prestige.lst",
+    "sha256": "dddff8fa7364f47afa665a64e26cdd6698a520298fcac8e41d31b40491968a7a",
+    "line": 235,
+    "record_key": "Mastery of Speed ~ High Psionia"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

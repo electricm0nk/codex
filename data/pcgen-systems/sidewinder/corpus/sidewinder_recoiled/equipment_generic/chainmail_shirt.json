@@ -1,0 +1,64 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T18:08:05Z",
+  "data": {
+    "key": "Chainmail Shirt",
+    "name": "Chainmail Shirt",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "PROFICIENCY",
+        "value": "ARMOR|Chainmail Shirt"
+      },
+      {
+        "key": "TYPE",
+        "value": "Armor.Medium.Suit.Archaic"
+      },
+      {
+        "key": "COST",
+        "value": "45"
+      },
+      {
+        "key": "WT",
+        "value": "40"
+      },
+      {
+        "key": "ACCHECK",
+        "value": "-5"
+      },
+      {
+        "key": "MAXDEX",
+        "value": "2"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.154"
+      },
+      {
+        "key": "BONUS",
+        "value": "COMBAT|AC|2|TYPE=Equipment.REPLACE"
+      },
+      {
+        "key": "BONUS",
+        "value": "COMBAT|AC|3|PREABILITY:1,CATEGORY=FEAT,Armor Proficiency (Medium)|TYPE=Equipment.REPLACE"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "sidewinder/doghouse_rules/sidewinder_recoiled_rpg/sr_equip_armor.lst",
+    "sha256": "af898670645cf4adaf263a60af864abc36261dd2cab312377839535e82a1d4ca",
+    "line": 14,
+    "record_key": "Chainmail Shirt"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

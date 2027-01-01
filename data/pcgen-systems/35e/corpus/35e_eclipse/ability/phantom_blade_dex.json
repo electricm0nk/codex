@@ -1,0 +1,234 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:22:14Z",
+  "data": {
+    "key": "Phantom Blade (Dex)",
+    "name": "Phantom Blade (Dex)",
+    "description": "While the common techniques of the Phantom Blade style are conventional enough, its secret techniques use the sword as a mere focus to channel ki energy.  &nl; [Requires] Weapon Focus: Sword (any single type) or equivalent point buy &nl; [Basic Techniques] Attack 2, Power 2, Strike, and Toughness 2 &nl; [Advanced Techniques] Breaking, Reach, Master Technique; Combat Reflexes, and Master Technique; Sunder &nl; [Occult Techniques] Focused Blow, One Finger, Touch Strike, and Inner Strength",
+    "raw_tokens": [
+      {
+        "key": "SORTKEY",
+        "value": "A1"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "MartialArtsOutput"
+      },
+      {
+        "key": "DESC",
+        "value": "While the common techniques of the Phantom Blade style are conventional enough, its secret techniques use the sword as a mere focus to channel ki energy.  &nl; [Requires] Weapon Focus: Sword (any single type) or equivalent point buy &nl; [Basic Techniques] Attack 2, Power 2, Strike, and Toughness 2 &nl; [Advanced Techniques] Breaking, Reach, Master Technique; Combat Reflexes, and Master Technique; Sunder &nl; [Occult Techniques] Focused Blow, One Finger, Touch Strike, and Inner Strength"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.84"
+      }
+    ],
+    "mods": [
+      {
+        "path": "35e/distant_horizons_games/eclipse_d20_classless/eclipse_abilities_martial_arts.lst",
+        "line": 79,
+        "raw_tokens": [
+          {
+            "key": "DESC",
+            "value": "&nl;Known Basic Techniques|PREABILITY:1,CATEGORY=Special Ability,MA ~ Phantom Blade ~ BC"
+          },
+          {
+            "key": "DESC",
+            "value": "Attack 1|PREABILITY:1,CATEGORY=Special Ability,MA ~ Phantom Blade ~ BC (Attack 1)"
+          },
+          {
+            "key": "DESC",
+            "value": "Attack 2|PREABILITY:1,CATEGORY=Special Ability,MA ~ Phantom Blade ~ BC (Attack 2)"
+          },
+          {
+            "key": "DESC",
+            "value": "Power 1|PREABILITY:1,CATEGORY=Special Ability,MA ~ Phantom Blade ~ BC (Power 1)"
+          },
+          {
+            "key": "DESC",
+            "value": "Power 2|PREABILITY:1,CATEGORY=Special Ability,MA ~ Phantom Blade ~ BC (Power 2)"
+          },
+          {
+            "key": "DESC",
+            "value": "Strike|PREABILITY:1,CATEGORY=Special Ability,MA ~ Phantom Blade ~ BC (Strike)"
+          },
+          {
+            "key": "DESC",
+            "value": "Toughness 1|PREABILITY:1,CATEGORY=Special Ability,MA ~ Phantom Blade ~ BC (Toughness 1)"
+          },
+          {
+            "key": "DESC",
+            "value": "Toughness 2|PREABILITY:1,CATEGORY=Special Ability,MA ~ Phantom Blade ~ BC (Toughness 2)"
+          }
+        ]
+      },
+      {
+        "path": "35e/distant_horizons_games/eclipse_d20_classless/eclipse_abilities_martial_arts.lst",
+        "line": 81,
+        "raw_tokens": [
+          {
+            "key": "DESC",
+            "value": "&nl;Known Advanced Techniques|PREABILITY:1,CATEGORY=Special Ability,MA ~ Phantom Blade ~ AC"
+          },
+          {
+            "key": "DESC",
+            "value": "Breaking|PREABILITY:1,CATEGORY=Special Ability,MA ~ Phantom Blade ~ AC (Breaking)"
+          },
+          {
+            "key": "DESC",
+            "value": "Reach|PREABILITY:1,CATEGORY=Special Ability,MA ~ Phantom Blade ~ AC (Reach)"
+          },
+          {
+            "key": "DESC",
+            "value": "Combat Reflexes|PREABILITY:1,CATEGORY=Special Ability,MA ~ Phantom Blade ~ AC (Combat Reflexes)"
+          },
+          {
+            "key": "DESC",
+            "value": "Sunder|PREABILITY:1,CATEGORY=Special Ability,MA ~ Phantom Blade ~ AC (Sunder)"
+          }
+        ]
+      },
+      {
+        "path": "35e/distant_horizons_games/eclipse_d20_classless/eclipse_abilities_martial_arts.lst",
+        "line": 83,
+        "raw_tokens": [
+          {
+            "key": "DESC",
+            "value": "&nl;Known Occult Techniques|PREABILITY:1,CATEGORY=Special Ability,MA ~ Phantom Blade ~ OC"
+          },
+          {
+            "key": "DESC",
+            "value": "Focused Blow|PREABILITY:1,CATEGORY=Special Ability,MA ~ Phantom Blade ~ OC (Focused Blow)"
+          },
+          {
+            "key": "DESC",
+            "value": "One Finger|PREABILITY:1,CATEGORY=Special Ability,MA ~ Phantom Blade ~ OC (One Finger)"
+          },
+          {
+            "key": "DESC",
+            "value": "Touch Strike|PREABILITY:1,CATEGORY=Special Ability,MA ~ Phantom Blade ~ OC (Touch Strike)"
+          },
+          {
+            "key": "DESC",
+            "value": "Inner Strength|PREABILITY:1,CATEGORY=Special Ability,MA ~ Phantom Blade ~ OC (Inner Strength)"
+          }
+        ]
+      }
+    ],
+    "effective_tokens": [
+      {
+        "key": "SORTKEY",
+        "value": "A1"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "MartialArtsOutput"
+      },
+      {
+        "key": "DESC",
+        "value": "While the common techniques of the Phantom Blade style are conventional enough, its secret techniques use the sword as a mere focus to channel ki energy.  &nl; [Requires] Weapon Focus: Sword (any single type) or equivalent point buy &nl; [Basic Techniques] Attack 2, Power 2, Strike, and Toughness 2 &nl; [Advanced Techniques] Breaking, Reach, Master Technique; Combat Reflexes, and Master Technique; Sunder &nl; [Occult Techniques] Focused Blow, One Finger, Touch Strike, and Inner Strength"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.84"
+      },
+      {
+        "key": "DESC",
+        "value": "&nl;Known Basic Techniques|PREABILITY:1,CATEGORY=Special Ability,MA ~ Phantom Blade ~ BC"
+      },
+      {
+        "key": "DESC",
+        "value": "Attack 1|PREABILITY:1,CATEGORY=Special Ability,MA ~ Phantom Blade ~ BC (Attack 1)"
+      },
+      {
+        "key": "DESC",
+        "value": "Attack 2|PREABILITY:1,CATEGORY=Special Ability,MA ~ Phantom Blade ~ BC (Attack 2)"
+      },
+      {
+        "key": "DESC",
+        "value": "Power 1|PREABILITY:1,CATEGORY=Special Ability,MA ~ Phantom Blade ~ BC (Power 1)"
+      },
+      {
+        "key": "DESC",
+        "value": "Power 2|PREABILITY:1,CATEGORY=Special Ability,MA ~ Phantom Blade ~ BC (Power 2)"
+      },
+      {
+        "key": "DESC",
+        "value": "Strike|PREABILITY:1,CATEGORY=Special Ability,MA ~ Phantom Blade ~ BC (Strike)"
+      },
+      {
+        "key": "DESC",
+        "value": "Toughness 1|PREABILITY:1,CATEGORY=Special Ability,MA ~ Phantom Blade ~ BC (Toughness 1)"
+      },
+      {
+        "key": "DESC",
+        "value": "Toughness 2|PREABILITY:1,CATEGORY=Special Ability,MA ~ Phantom Blade ~ BC (Toughness 2)"
+      },
+      {
+        "key": "DESC",
+        "value": "&nl;Known Advanced Techniques|PREABILITY:1,CATEGORY=Special Ability,MA ~ Phantom Blade ~ AC"
+      },
+      {
+        "key": "DESC",
+        "value": "Breaking|PREABILITY:1,CATEGORY=Special Ability,MA ~ Phantom Blade ~ AC (Breaking)"
+      },
+      {
+        "key": "DESC",
+        "value": "Reach|PREABILITY:1,CATEGORY=Special Ability,MA ~ Phantom Blade ~ AC (Reach)"
+      },
+      {
+        "key": "DESC",
+        "value": "Combat Reflexes|PREABILITY:1,CATEGORY=Special Ability,MA ~ Phantom Blade ~ AC (Combat Reflexes)"
+      },
+      {
+        "key": "DESC",
+        "value": "Sunder|PREABILITY:1,CATEGORY=Special Ability,MA ~ Phantom Blade ~ AC (Sunder)"
+      },
+      {
+        "key": "DESC",
+        "value": "&nl;Known Occult Techniques|PREABILITY:1,CATEGORY=Special Ability,MA ~ Phantom Blade ~ OC"
+      },
+      {
+        "key": "DESC",
+        "value": "Focused Blow|PREABILITY:1,CATEGORY=Special Ability,MA ~ Phantom Blade ~ OC (Focused Blow)"
+      },
+      {
+        "key": "DESC",
+        "value": "One Finger|PREABILITY:1,CATEGORY=Special Ability,MA ~ Phantom Blade ~ OC (One Finger)"
+      },
+      {
+        "key": "DESC",
+        "value": "Touch Strike|PREABILITY:1,CATEGORY=Special Ability,MA ~ Phantom Blade ~ OC (Touch Strike)"
+      },
+      {
+        "key": "DESC",
+        "value": "Inner Strength|PREABILITY:1,CATEGORY=Special Ability,MA ~ Phantom Blade ~ OC (Inner Strength)"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/distant_horizons_games/eclipse_d20_classless/eclipse_abilities_martial_arts.lst",
+    "sha256": "a6f32effca289e651eae3100b5b13ad08a37d8c340976772f5082eff6a7fae80",
+    "line": 77,
+    "record_key": "Phantom Blade (Dex)"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

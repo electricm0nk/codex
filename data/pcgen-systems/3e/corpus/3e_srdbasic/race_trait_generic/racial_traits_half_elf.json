@@ -1,0 +1,104 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:57:12Z",
+  "data": {
+    "key": "Racial Traits ~ Half-Elf",
+    "name": "Half-Elf Racial Traits",
+    "description": "Immunity to sleep spells and similar magical effects",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Racial Traits ~ Half-Elf"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special ABility"
+      },
+      {
+        "key": "TYPE",
+        "value": "HalfElfRacialTrait.SpecialQuality"
+      },
+      {
+        "key": "VISIBLE",
+        "value": "EXPORT"
+      }
+    ],
+    "mods": [
+      {
+        "path": "3e/wizards_of_the_coast/srd/basics/srd_abilities_racial.lst",
+        "line": 212,
+        "raw_tokens": [
+          {
+            "key": "DESC",
+            "value": "Immunity to sleep spells and similar magical effects|PREABILITY:1,CATEGORY=Special Ability,Half-Elf Immunity"
+          }
+        ]
+      },
+      {
+        "path": "3e/wizards_of_the_coast/srd/basics/srd_abilities_racial.lst",
+        "line": 213,
+        "raw_tokens": [
+          {
+            "key": "DESC",
+            "value": "&nl; +2 racial bonus on saving throws against enchantment spells or effects.|PREABILITY:1,CATEGORY=Special Ability,Half-Elf Resistance"
+          }
+        ]
+      },
+      {
+        "path": "3e/wizards_of_the_coast/srd/basics/srd_abilities_racial.lst",
+        "line": 214,
+        "raw_tokens": [
+          {
+            "key": "DESC",
+            "value": "&nl; +1 racial bonus on Listen, Search, and Spot checks.|PREABILITY:1,CATEGORY=Special Ability,Half-Elf Perception"
+          }
+        ]
+      }
+    ],
+    "effective_tokens": [
+      {
+        "key": "KEY",
+        "value": "Racial Traits ~ Half-Elf"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special ABility"
+      },
+      {
+        "key": "TYPE",
+        "value": "HalfElfRacialTrait.SpecialQuality"
+      },
+      {
+        "key": "VISIBLE",
+        "value": "EXPORT"
+      },
+      {
+        "key": "DESC",
+        "value": "Immunity to sleep spells and similar magical effects|PREABILITY:1,CATEGORY=Special Ability,Half-Elf Immunity"
+      },
+      {
+        "key": "DESC",
+        "value": "&nl; +2 racial bonus on saving throws against enchantment spells or effects.|PREABILITY:1,CATEGORY=Special Ability,Half-Elf Resistance"
+      },
+      {
+        "key": "DESC",
+        "value": "&nl; +1 racial bonus on Listen, Search, and Spot checks.|PREABILITY:1,CATEGORY=Special Ability,Half-Elf Perception"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/wizards_of_the_coast/srd/basics/srd_abilities_racial.lst",
+    "sha256": "fa5fcdf1a0b86012798192eca7bdfef22f2218ae0ec97dadf792ba86ea840aa5",
+    "line": 211,
+    "record_key": "Racial Traits ~ Half-Elf"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

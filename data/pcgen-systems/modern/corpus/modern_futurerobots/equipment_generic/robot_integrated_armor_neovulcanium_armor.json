@@ -1,0 +1,56 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T18:03:18Z",
+  "data": {
+    "key": "Robot Integrated Armor (Neovulcanium Armor)",
+    "name": "Robot Integrated Armor (Neovulcanium Armor)",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "OUTPUTNAME",
+        "value": "[NAME]"
+      },
+      {
+        "key": "PROFICIENCY",
+        "value": "ARMOR|Robot Integrated Armor"
+      },
+      {
+        "key": "TYPE",
+        "value": "Robotic.Armor.PL7"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "FutureRobots"
+      },
+      {
+        "key": "BONUS",
+        "value": "COMBAT|AC|7|TYPE=Equipment.REPLACE|PRERACE:1,TYPE=Robot"
+      },
+      {
+        "key": "BONUS",
+        "value": "MOVEADD|TYPE.Walk|-5|PRERACE:1,TYPE=Robot"
+      },
+      {
+        "key": "SPROP",
+        "value": "Purchase DC: %|10+(RobotPurchaseDC/2)"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "modern/wizards_of_the_coast/msrd/future/future_robots/futurerobots_equip_robotics.lst",
+    "sha256": "24511e52774725053bbe98bd85e32bcefa8bf0b140a089160c84ef75864e0e75",
+    "line": 43,
+    "record_key": "Robot Integrated Armor (Neovulcanium Armor)"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

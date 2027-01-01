@@ -518,7 +518,7 @@ impl EquipmentParseState {
             return;
         }
 
-        let tokens = collect_tokens_from_columns(line_number, raw_line);
+        let tokens = collect_tokens_from_columns(line_number, raw_line, true);
         let key_token = tokens
             .iter()
             .find(|token| token.key == "KEY")
@@ -549,7 +549,7 @@ impl EquipmentParseState {
             });
             return;
         };
-        let tokens = collect_tokens_from_columns(line_number, raw_line);
+        let tokens = collect_tokens_from_columns(line_number, raw_line, false);
         let entry = &mut self.result.entries[entry_index];
         for token in tokens {
             if token.key == "BONUS" {
@@ -741,10 +741,14 @@ fn collect_tokens_from_rest(line_number: usize, raw_line: &str, rest: &str) -> V
 
 /// Lift every tab-delimited `KEY:VAL` token off a corpus-typical row,
 /// skipping the first non-empty column (which is the record name).
-fn collect_tokens_from_columns(line_number: usize, raw_line: &str) -> Vec<EquipmentToken> {
+/// `name_in_column_zero`: a record row, whose column 0 is the name even when it holds a colon.
+fn collect_tokens_from_columns(line_number: usize, raw_line: &str, name_in_column_zero: bool) -> Vec<EquipmentToken> {
     let mut tokens = Vec::new();
-    let mut first_nonempty_skipped = false;
-    for field in raw_line.split('\t') {
+    let mut first_nonempty_skipped = name_in_column_zero;
+    for (index, field) in raw_line.split('\t').enumerate() {
+        if name_in_column_zero && index == 0 {
+            continue;
+        }
         let trimmed = field.trim();
         if trimmed.is_empty() {
             continue;
@@ -1015,6 +1019,16 @@ mod tests {
             variant41.tokens.iter().find(|t| t.key == "COST").map(|t| &t.value),
             "the two distinct .COPY= variants must keep their own distinct COST"
         );
+    }
+
+    /// `seekers_of_secrets/sos_equipmods.lst:33`: column 0 is the record's name even when the name holds a
+    /// colon; it must not be lifted as a `Resonant Power` token.
+    #[test]
+    fn a_record_name_with_a_colon_is_not_lifted_as_a_token() {
+        let lst = "Resonant Power: Mulberry Pentacle\tKEY:Special Ability ~ Ioun Resonant Power / Mulberry Pentacle\tTYPE:Ioun\n";
+        let parsed = parse_equipment_entries("book_equipmods.lst", lst);
+        let keys: Vec<&str> = parsed.entries[0].tokens.iter().map(|t| t.key.as_str()).collect();
+        assert_eq!(keys, ["KEY", "TYPE"]);
     }
 
     #[test]

@@ -1,0 +1,35 @@
+{
+  "codex_generated_name": false,
+  "completeness": "chassis_only",
+  "data": {
+    "category": "ArmsArmor",
+    "cost_gp": 1.0,
+    "description": null,
+    "key": "Masterwork Cat-O'-Nine-Tails",
+    "name": "Masterwork Cat-O'-Nine-Tails",
+    "raw_bonus_chains": [],
+    "raw_tokens": [
+      {
+        "key": "EQMOD",
+        "value": "Special Quality ~ Masterwork ~ Weapon"
+      }
+    ],
+    "weight_lbs": null
+  },
+  "ingested_at": "2026-12-24T03:03:29Z",
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "population": "in_scope",
+  "source": {
+    "kind": "lst_token",
+    "line": 14,
+    "path": "pathfinder/paizo/adventure_path/skull_and_shackles/ap55/ap55_equip_arms_armor.lst",
+    "record_key": "Masterwork Cat-O'-Nine-Tails",
+    "sha256": "76d16bfc393f9e69aecb3cd273c4bd7cffaa623c82a35a9faab9a9de75f2ea00"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ]
+}

@@ -1,0 +1,212 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T18:02:58Z",
+  "data": {
+    "key": "Courier",
+    "name": "Courier",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "TYPE",
+        "value": "Goods.Transportation.Starship.Ultralight.PL6.Container"
+      },
+      {
+        "key": "CONTAINS",
+        "value": "*UNLIM"
+      },
+      {
+        "key": "COST",
+        "value": "48"
+      },
+      {
+        "key": "DEFINE",
+        "value": "sDefense|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "sDefenseFlat|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "sDefenseAuto|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "sHard|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "sHDpre|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "sHDpost|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "sInit|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "sPilotCB|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "sPilotDEX|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "sGunnerAB|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "sSize|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "sTacSpeed|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "sLength|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "sWeight|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "sTargetingSB|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "sCrewNUM|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "sCrewTrain|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "sPass|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "sCargo|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "sGrapple|0"
+      },
+      {
+        "key": "EQMOD",
+        "value": "AASTARSHIP_LB.ARMR_POLYMERIC.ATTK_LASER.COMM_LASER_TRNSCVR.COMM_RADIO_TRNSCVR.DFNS_AUTOPILOT.DFNS_DMG_CTRL_SYS.ENGN_ION.ENGN_THRUST.GRAP_GRAPPLER.SNSR_CLASS_2.SNSR_TRGT_SYS"
+      },
+      {
+        "key": "SIZE",
+        "value": "G"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "FutureStarships"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|sDefense|11"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|sDefenseFlat|9"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|sDefenseAuto|6"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|sHard|20"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|sHDpre|8"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|sHDpost|20"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|sInit|2"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|sPilotCB|3"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|sPilotDEX|2"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|sGunnerAB|0"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|sSize|7"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|sTacSpeed|5"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|sLength|45"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|sWeight|90"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|sTargetingSB|2"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|sCrewNUM|4"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|sCrewTrain|4"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|sPass|12"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|sCargo|9"
+      },
+      {
+        "key": "SPROP",
+        "value": "Lic(+1)"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "modern/wizards_of_the_coast/msrd/future/future_equipment/futureequipment_starships.lst",
+    "sha256": "9c52296992f9525abc8cf3e97b9037091e26cf3890e0d6604cb98aaa1d84ebc5",
+    "line": 8,
+    "record_key": "Courier"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

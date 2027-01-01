@@ -1,0 +1,52 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:53:09Z",
+  "data": {
+    "key": "Increase Conjuration Spell Power",
+    "name": "Increase Conjuration Spell Power",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "IncSpellPowerSchool"
+      },
+      {
+        "key": "VISIBLE",
+        "value": "NO"
+      },
+      {
+        "key": "PRECLASS",
+        "value": "1,Wizard King=1"
+      },
+      {
+        "key": "BONUS",
+        "value": "DC|SCHOOL.Conjuration|2"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.62"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/fantasy_flight_games/legends_and_lairs/path_of_magic/pathmagic_abilities_class.lst",
+    "sha256": "7ba047c3628967d1f1608b53898ac2e8dcc0c99e2e9f07ef22af0e9ffca8d203",
+    "line": 407,
+    "record_key": "Increase Conjuration Spell Power"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

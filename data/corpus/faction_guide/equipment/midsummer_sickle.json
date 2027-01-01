@@ -1,0 +1,79 @@
+{
+  "codex_generated_name": false,
+  "completeness": "full",
+  "data": {
+    "category": "ArmsArmor",
+    "cost_gp": 6.0,
+    "description": "Druids may use as a divine focus. Can only store spells on the druid spell list or from the Air, Earth, Fire, or Water domains or nature bond domain lists.",
+    "key": "Midsummer Sickle",
+    "name": "Midsummer Sickle",
+    "raw_bonus_chains": [],
+    "raw_tokens": [
+      {
+        "key": "PROFICIENCY",
+        "value": "WEAPON|Sickle"
+      },
+      {
+        "key": "TYPE",
+        "value": "Weapon.Magic.Resizable.Melee.Light.Finesseable.Simple.Specific.Slashing.Sickle.BladeLight"
+      },
+      {
+        "key": "COST",
+        "value": "6"
+      },
+      {
+        "key": "WT",
+        "value": "1"
+      },
+      {
+        "key": "CRITMULT",
+        "value": "x2"
+      },
+      {
+        "key": "CRITRANGE",
+        "value": "1"
+      },
+      {
+        "key": "DAMAGE",
+        "value": "1d6"
+      },
+      {
+        "key": "EQMOD",
+        "value": "Special Ability ~ Enhancement Cost|3300.Special Ability ~ +2 ~ Weapon.Material ~ Mithril ~ Weapon / Item.Special Ability ~ Spell Storing ~ Melee.Special Quality ~ Trip"
+      },
+      {
+        "key": "WIELD",
+        "value": "Light"
+      },
+      {
+        "key": "SIZE",
+        "value": "M"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.60"
+      },
+      {
+        "key": "SPROP",
+        "value": "Druids may use as a divine focus. Can only store spells on the druid spell list or from the Air, Earth, Fire, or Water domains or nature bond domain lists."
+      }
+    ],
+    "weight_lbs": 0.5
+  },
+  "ingested_at": "2026-12-23T12:44:40Z",
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "population": "in_scope",
+  "source": {
+    "kind": "lst_token",
+    "line": 13,
+    "path": "pathfinder/paizo/campaign_setting/faction_guide/pcfg_equip_arms_armor.lst",
+    "record_key": "Midsummer Sickle",
+    "sha256": "bf68ae977a657d1c1ca2e8cd41899abc3407e8a1ed92ff270a003b60290fea90"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:literal_magnitudes_only"
+  ]
+}

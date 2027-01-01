@@ -1,0 +1,60 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:22:14Z",
+  "data": {
+    "key": "Travel ~ Group",
+    "name": "Travel / Group",
+    "description": "(+6 CP) makes the Travel ability affect your whole party (up to [Charisma] characters). With Mount, it affects the entire party and their mounts or vehicles.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Travel ~ Group"
+      },
+      {
+        "key": "SORTKEY",
+        "value": "Travel_1d_Group"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "General.EclipseAbilityOutput.Abilities.Corruptable"
+      },
+      {
+        "key": "PREABILITY",
+        "value": "1,CATEGORY=Special Ability,Travel ~ Eclipse"
+      },
+      {
+        "key": "DESC",
+        "value": "(+6 CP) makes the Travel ability affect your whole party (up to [Charisma] characters). With Mount, it affects the entire party and their mounts or vehicles."
+      },
+      {
+        "key": "COST",
+        "value": "3"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.48"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/distant_horizons_games/eclipse_d20_classless/eclipse_abilities.lst",
+    "sha256": "21e88645f8d6f1ba5d17efb01ba03ddfb8704cd56abbc8052133373690a6652c",
+    "line": 840,
+    "record_key": "Travel ~ Group"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

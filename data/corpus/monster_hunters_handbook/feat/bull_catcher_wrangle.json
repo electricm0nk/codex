@@ -1,0 +1,30 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-15T01:31:35Z",
+  "data": {
+    "key": "Bull-Catcher Wrangle",
+    "category": "Combat",
+    "name": "Bull-Catcher Wrangle",
+    "description": "You can wrestle a charging foe to the ground. When a creature is charging you, and you successfully grapple it with the Bull-Catcher Style feat, you can immediately move it as per the Bull-Catcher Toss feat. Once the creature is moved, you can break your grapple as an immediate action. If you do, select another creature in the repositioned target's threatened area. That creature becomes the new target of the initial charge attack.",
+    "prerequisites": [
+      "PREABILITY:1,CATEGORY=FEAT,Bull-Catcher Toss",
+      "PRETOTALAB:12",
+      "PRECLASS:1,Brawler=8,Monk=8"
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/monster_hunters_handbook/mhh_feats.lst",
+    "sha256": "d53f15d515248e36d82b0213a832a1a791506f478f2c5985ad573942b076e2fc",
+    "line": 7,
+    "record_key": "Bull-Catcher Wrangle"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

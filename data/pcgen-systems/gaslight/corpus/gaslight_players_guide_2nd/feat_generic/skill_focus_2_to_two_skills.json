@@ -1,0 +1,195 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T18:11:24Z",
+  "data": {
+    "member_types": [
+      "Acolyte",
+      "Everyman",
+      "Scholar",
+      "Bureaucrat",
+      "Circus_Performer"
+    ],
+    "key": "Skill Focus +2 to Two Skills",
+    "name": "Skill Focus [Two Skills +2]",
+    "description": "See Text",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Skill Focus +2 to Two Skills"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "FEAT"
+      },
+      {
+        "key": "TYPE",
+        "value": "General.SkillFocus"
+      },
+      {
+        "key": "DESC",
+        "value": "See Text"
+      },
+      {
+        "key": "MULT",
+        "value": "YES"
+      },
+      {
+        "key": "CHOOSE",
+        "value": "SKILL|TYPE=Charisma|TYPE=Constitution|TYPE=Dexterity|TYPE=Intelligence|TYPE=Strength|TYPE=Wisdom"
+      },
+      {
+        "key": "SELECT",
+        "value": "2"
+      },
+      {
+        "key": "BONUS",
+        "value": "SKILL|LIST|2|TYPE=SkillFocus"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.187"
+      }
+    ],
+    "mods": [
+      {
+        "path": "gaslight/battlefield_press/gaslight/gaslight_players_guide_2nd/gaslight_feats_mods.lst",
+        "line": 234,
+        "raw_tokens": [
+          {
+            "key": "TYPE",
+            "value": "Acolyte"
+          }
+        ]
+      },
+      {
+        "path": "gaslight/battlefield_press/gaslight/gaslight_players_guide_2nd/gaslight_feats_mods.lst",
+        "line": 247,
+        "raw_tokens": [
+          {
+            "key": "TYPE",
+            "value": "Everyman"
+          }
+        ]
+      },
+      {
+        "path": "gaslight/battlefield_press/gaslight/gaslight_players_guide_2nd/gaslight_feats_mods.lst",
+        "line": 273,
+        "raw_tokens": [
+          {
+            "key": "TYPE",
+            "value": "Scholar"
+          }
+        ]
+      },
+      {
+        "path": "gaslight/battlefield_press/gaslight/gaslight_players_guide_2nd/gaslight_feats_mods.lst",
+        "line": 283,
+        "raw_tokens": [
+          {
+            "key": "TYPE",
+            "value": "Bureaucrat"
+          }
+        ]
+      },
+      {
+        "path": "gaslight/battlefield_press/gaslight/gaslight_players_guide_2nd/gaslight_feats_mods.lst",
+        "line": 288,
+        "raw_tokens": [
+          {
+            "key": "TYPE",
+            "value": "Circus_Performer"
+          }
+        ]
+      },
+      {
+        "path": "gaslight/battlefield_press/gaslight/gaslight_players_guide_2nd/gaslight_feats_mods.lst",
+        "line": 293,
+        "raw_tokens": [
+          {
+            "key": "TYPE",
+            "value": "Craftperson"
+          }
+        ]
+      }
+    ],
+    "effective_tokens": [
+      {
+        "key": "KEY",
+        "value": "Skill Focus +2 to Two Skills"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "FEAT"
+      },
+      {
+        "key": "TYPE",
+        "value": "General.SkillFocus"
+      },
+      {
+        "key": "DESC",
+        "value": "See Text"
+      },
+      {
+        "key": "MULT",
+        "value": "YES"
+      },
+      {
+        "key": "CHOOSE",
+        "value": "SKILL|TYPE=Charisma|TYPE=Constitution|TYPE=Dexterity|TYPE=Intelligence|TYPE=Strength|TYPE=Wisdom"
+      },
+      {
+        "key": "SELECT",
+        "value": "2"
+      },
+      {
+        "key": "BONUS",
+        "value": "SKILL|LIST|2|TYPE=SkillFocus"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.187"
+      },
+      {
+        "key": "TYPE",
+        "value": "Acolyte"
+      },
+      {
+        "key": "TYPE",
+        "value": "Everyman"
+      },
+      {
+        "key": "TYPE",
+        "value": "Scholar"
+      },
+      {
+        "key": "TYPE",
+        "value": "Bureaucrat"
+      },
+      {
+        "key": "TYPE",
+        "value": "Circus_Performer"
+      },
+      {
+        "key": "TYPE",
+        "value": "Craftperson"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "gaslight/battlefield_press/gaslight/gaslight_players_guide_2nd/gaslight_feats.lst",
+    "sha256": "9345f80152d109e6bd503baabf732ade0601fc26d53d52cb90e5ed6771a9d375",
+    "line": 8,
+    "record_key": "Skill Focus +2 to Two Skills"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

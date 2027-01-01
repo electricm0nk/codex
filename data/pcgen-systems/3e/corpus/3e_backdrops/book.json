@@ -1,0 +1,81 @@
+{
+  "campaign": "Atlas Games - Penumbra - Backdrops",
+  "files": {
+    "listed_but_absent": [],
+    "listed_from_other_books": [],
+    "not_enumerated": [
+      "backdropskits_races.lst"
+    ],
+    "not_ingested": {
+      "3e/atlas_games/penumbra/backdrops/backdropskits_races.lst": {
+        "rows": 7,
+        "tag": "KIT"
+      }
+    },
+    "options_on_files_of_other_books": [],
+    "own": [
+      "3e/atlas_games/penumbra/backdrops/backdropsequip.lst",
+      "3e/atlas_games/penumbra/backdrops/backdropsequippotionspoisons.lst",
+      "3e/atlas_games/penumbra/backdrops/backdropsequipartifacts.lst",
+      "3e/atlas_games/penumbra/backdrops/backdropsequipwondrousitems.lst",
+      "3e/atlas_games/penumbra/backdrops/backdropsraces.lst",
+      "3e/atlas_games/penumbra/backdrops/backdropskits_races.lst"
+    ],
+    "read_as_windows_1252": []
+  },
+  "game_mode": "3e",
+  "generated_by": "scripts/book_lane.py",
+  "id": "3e_backdrops",
+  "kinds": {
+    "equipment": {
+      "excluded": {},
+      "held": 5,
+      "pcgen": 5
+    },
+    "monster": {
+      "excluded": {},
+      "held": 1,
+      "pcgen": 1
+    }
+  },
+  "license": {
+    "copyright_lines": 4,
+    "islicensed": null,
+    "isogl": true,
+    "license_lines": 0,
+    "license_lines_claiming_names": [],
+    "pi_names": 0,
+    "pi_review": "not needed",
+    "records_processed": 6,
+    "records_redacted": 0,
+    "third_party_copyright_lines": [
+      2,
+      3
+    ]
+  },
+  "needs": [],
+  "oracle_sha": "7f818006e371188e5717fd18d74d18a420747fc6",
+  "pcgen_path": "3e/atlas_games/penumbra/backdrops/backdrops.pcc",
+  "rows": {
+    "mod_rows_as_records": 0,
+    "mod_rows_merged": 0,
+    "mod_rows_not_merged": [],
+    "not_units": {},
+    "pcc_rule_lines": [],
+    "source_rows": 6
+  },
+  "schema_version": 1,
+  "system": "3e",
+  "todo": [
+    {
+      "command": "grep -h '^COPYRIGHT:' \"$PCGEN_CORPUS_ROOT/3e/atlas_games/penumbra/backdrops/backdrops.pcc\"",
+      "what": "third-party COPYRIGHT line(s) [2, 3] (1-based, among the COPYRIGHT: lines): review the units they name before records ship",
+      "where": "3e/atlas_games/penumbra/backdrops/backdrops.pcc"
+    },
+    {
+      "command": "grep -c -v -E '^(#|[[:space:]]*$|SOURCE[A-Z]*:)' \"$PCGEN_CORPUS_ROOT/3e/atlas_games/penumbra/backdrops/backdropskits_races.lst\"",
+      "what": "7 row(s) of 1 KIT file(s) not ingested: no record shape for the kind (book.json files.not_ingested)",
+      "where": "3e/atlas_games/penumbra/backdrops/backdropskits_races.lst"
+    }
+  ]
+}

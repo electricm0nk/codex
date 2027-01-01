@@ -1,0 +1,56 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:27:19Z",
+  "data": {
+    "key": "Master of the Joust",
+    "name": "Master of the Joust",
+    "description": "Regular competition has kept your arm steady and strong. You have felled many noble opponents and you are a noted jouster.",
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "FEAT"
+      },
+      {
+        "key": "TYPE",
+        "value": "Reward"
+      },
+      {
+        "key": "PRETEXT",
+        "value": "You must have won three tourneys, one of which must have been the Grand Tourney at Baudrau Spires."
+      },
+      {
+        "key": "DESC",
+        "value": "Regular competition has kept your arm steady and strong. You have felled many noble opponents and you are a noted jouster."
+      },
+      {
+        "key": "BONUS",
+        "value": "SKILL|Ride|2"
+      },
+      {
+        "key": "BONUS",
+        "value": "WEAPONPROF=Lance|TOHIT|1|TYPE=Competence"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.203"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/parents_basement_games/murchads_legacy/murchadslegacy_feats.lst",
+    "sha256": "724e9a29f49936b38baaba2879d1feb7d0a51dd6409c069c0ee80b9016ee4db1",
+    "line": 45,
+    "record_key": "Master of the Joust"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

@@ -1,0 +1,123 @@
+{
+  "format": "codex.rules_tables/1",
+  "table": "equipment_gap_tables/CHAMPIONS_OF_BALANCE_GAP_ROWS",
+  "licence": {
+    "license": "OGL",
+    "book": "equipment_gap_tables",
+    "screen": "pi_screening::classify_field",
+    "pi_hits": [],
+    "redacted": []
+  },
+  "rows": [
+    {
+      "book": "COB",
+      "key": "Cloak of Moral Refraction",
+      "name": "Cloak of Moral Refraction",
+      "category": "General",
+      "cost_gp": 54200.0,
+      "weight_lbs": 1.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "COB",
+      "key": "Dimensional Acid (Basic Pit)",
+      "name": "Dimensional Acid (Basic Pit)",
+      "category": "General",
+      "cost_gp": 450.0,
+      "weight_lbs": 1.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "COB",
+      "key": "Dimensional Acid (Corrosive Pit)",
+      "name": "Dimensional Acid (Corrosive Pit)",
+      "category": "General",
+      "cost_gp": 1750.0,
+      "weight_lbs": 1.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "COB",
+      "key": "Dimensional Acid (Jagged Pit)",
+      "name": "Dimensional Acid (Jagged Pit)",
+      "category": "General",
+      "cost_gp": 1000.0,
+      "weight_lbs": 1.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "COB",
+      "key": "Dimensional Acid (Living Pit)",
+      "name": "Dimensional Acid (Living Pit)",
+      "category": "General",
+      "cost_gp": 2700.0,
+      "weight_lbs": 1.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "COB",
+      "key": "Eye of Brokerage",
+      "name": "Eye of Brokerage",
+      "category": "General",
+      "cost_gp": 16550.0,
+      "weight_lbs": 1.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "COB",
+      "key": "Gauntlets of the Unchained",
+      "name": "Gauntlets of the Unchained",
+      "category": "General",
+      "cost_gp": 13200.0,
+      "weight_lbs": 1.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "COB",
+      "key": "Liar's Robe",
+      "name": "Liar's Robe",
+      "category": "General",
+      "cost_gp": 4180.0,
+      "weight_lbs": 6.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "COB",
+      "key": "Judicial Hammer",
+      "name": "Judicial Hammer",
+      "category": "General",
+      "cost_gp": 40.0,
+      "weight_lbs": 14.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "COB",
+      "key": "Slaver's Cane",
+      "name": "Slaver's Cane",
+      "category": "General",
+      "cost_gp": 5.0,
+      "weight_lbs": 4.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "COB",
+      "key": "Traitorous Blaster",
+      "name": "Traitorous Blaster",
+      "category": "General",
+      "cost_gp": 1750.0,
+      "weight_lbs": 5.0,
+      "description": "Misfire 1-2 (5 ft.)",
+      "name_pi_citation": null
+    }
+  ]
+}

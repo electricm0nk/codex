@@ -5,7 +5,7 @@
     "cost_gp": 4500.0,
     "description": "Shatter creates a loud, ringing noise that breaks brittle, nonmagical objects; sunders a single solid, nonmagical object; or damages a crystalline creature.",
     "key": "Wand of Shatter",
-    "name": "Wand",
+    "name": "Wand of Shatter",
     "raw_bonus_chains": [],
     "raw_tokens": [
       {

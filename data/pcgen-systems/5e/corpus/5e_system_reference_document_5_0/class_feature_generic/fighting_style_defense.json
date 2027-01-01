@@ -1,0 +1,56 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-27T01:05:02Z",
+  "data": {
+    "key": "Fighting Style ~ Defense",
+    "name": "Defense",
+    "description": "While you are wearing armor, you gain a +1 bonus to AC.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Fighting Style ~ Defense"
+      },
+      {
+        "key": "SORTKEY",
+        "value": "Class_Fighting_Style"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Fighting Style.SpecialQuality.Class Feature"
+      },
+      {
+        "key": "DESC",
+        "value": "While you are wearing armor, you gain a +1 bonus to AC."
+      },
+      {
+        "key": "BONUS",
+        "value": "COMBAT|AC|1|PREEQUIP:1,TYPE=Armor"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p."
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "5e/wizards_of_the_coast/srd5/srd5_abilities_class.lst",
+    "sha256": "615449ff06930c4c5adb0c0600296050aff7bb25b56d0a2e6c59674d7e603876",
+    "line": 560,
+    "record_key": "Fighting Style ~ Defense"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

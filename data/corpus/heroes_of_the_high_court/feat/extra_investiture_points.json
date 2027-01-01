@@ -1,0 +1,29 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T03:04:07Z",
+  "data": {
+    "key": "Extra Investiture Points",
+    "category": "General",
+    "name": "Extra Investiture Points",
+    "description": "Whatever power has invested you to guide your destiny has instilled you with additional energy. Your investiture points increase by 2. [Special] You can take Extra Investiture Points multiple times. The effects stack.",
+    "prerequisites": [
+      "PREABILITY:1,CATEGORY=Special Ability,Invested Regent ~ Investiture"
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/heroes_of_the_high_court/hothc_feats.lst",
+    "sha256": "8ad4ab0d1554e07986a342bed5e483b93a7f14dde3a6c9d95193b88b83bfd469",
+    "line": 11,
+    "record_key": "Extra Investiture Points"
+  },
+  "wiring_class": "computed",
+  "wiring_class_signals": [
+    "computed:choice",
+    "computed:pre_guard"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

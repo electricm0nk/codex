@@ -1,0 +1,60 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:20:49Z",
+  "data": {
+    "key": "Stonelord",
+    "name": "Stonelord",
+    "description": "Your family has an ancient bond with an earth elemental, enhancing your natural instincts. Your ancestral link to the earth allows you to compel creatures of the earth more easily. Dwarves and earth creatures find your words compelling, and as a result treat you with respect and civility.",
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "FEAT"
+      },
+      {
+        "key": "TYPE",
+        "value": "Bloodgift"
+      },
+      {
+        "key": "PREABILITY",
+        "value": "1,CATEGORY=FEAT,Stoneblood"
+      },
+      {
+        "key": "PREPCLEVEL",
+        "value": "MAX=1"
+      },
+      {
+        "key": "PRERACE",
+        "value": "1,Dwarf%"
+      },
+      {
+        "key": "PRESTAT",
+        "value": "2,CON=15,CHA=13"
+      },
+      {
+        "key": "DESC",
+        "value": "Your family has an ancient bond with an earth elemental, enhancing your natural instincts. Your ancestral link to the earth allows you to compel creatures of the earth more easily. Dwarves and earth creatures find your words compelling, and as a result treat you with respect and civility."
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.16"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/alderac_entertainment_group/feats/35e/aeg_feats_35e_feats_background.lst",
+    "sha256": "41ef274bdf85d5c06cd748a1c395091cfd0c83131d8eebd663b292836e532edc",
+    "line": 115,
+    "record_key": "Stonelord"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

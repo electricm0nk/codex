@@ -22,17 +22,15 @@ const ELOWEN_ID: &str = "00000000-0000-0000-0000-000000000002";
 const TOMAS_ID: &str = "00000000-0000-0000-0000-000000000003";
 const AT: &str = "2026-11-05T00:00:00Z";
 
-/// The 25 blocks every Pathfinder sheet prints, in the layout file's order: the Combat block split
+/// The 24 blocks every Pathfinder sheet prints, in the layout file's order: the Combat block split
 /// along the screen's boxes (SD-40 `decisions.md §8`), page 1 laid out on the round-2 grid (E2.18,
 /// `decisions.md §24.3.1`: the AC boxes with no heading, then Speed; the left column, then the
-/// Abilities over the Skills), the Hit Points and Initiative one square block (E2.9), the Languages
-/// under the portrait (E2.13), the Resistances block under the Saving Throws (E2.22), the
+/// Abilities over the Skills), the Hit Points and Initiative one square block, the Resistances block under the Saving Throws, the
 /// Conditional Bonuses box under it (E2.20; swapped by SD-41 `decisions.md §34` (2)); then the sections, each under its title (E2.23,
 /// `decisions.md §24.3.7`): Abilities and Feats, Inventory (Armor and Shields, Gear, Money, E3.2): the
 /// first-time sections, 1 + 2 + 3 (E4.1, `decisions.md §23.4`; Bio is its own box since E4.1).
-const BASE_HEADINGS: [&str; 25] = [
+const BASE_HEADINGS: [&str; 24] = [
     "",
-    "Languages",
     "Character Name",
     "",
     "Speed",
@@ -131,7 +129,7 @@ fn print_pf_blocks_every_block_heading_prints_in_layout_order() {
         let headings: Vec<&str> = document.blocks.iter().map(|block| block.heading.as_str()).collect();
         // Every option: the Spellbook section before Bio, the Bio notes inside its details (E3.4), the Math section last.
         let mut expected: Vec<&str> = BASE_HEADINGS.to_vec();
-        expected.extend(["Spellbook", SPELLBOOK, "Bio", "Details", "Rest and Recovery", "Progression", "", "Math", "Initiative Breakdown", "Saving Throw Breakdown", "Skill Breakdown", "Weapon Breakdown", MATH]);
+        expected.extend(["Spellbook", SPELLBOOK, "Bio", "Languages", "Details", "Rest and Recovery", "Progression", "", "Math", "Initiative Breakdown", "Saving Throw Breakdown", "Skill Breakdown", "Weapon Breakdown", MATH]);
         assert_eq!(headings, expected, "{tag}: the 40 blocks and titles, in the layout file's order (E3.5: the Math section's four breakdowns; E3.7: the Progression section, its block untitled under its title)");
         let full = render(&root, &all);
         // The PDF's text reads the portrait's two-row cell after the name row (E2.18, `print_order`).
@@ -172,7 +170,7 @@ fn print_pf_blocks_each_option_adds_pages() {
         // The Bio section prints on every sheet (E2.23); its notes join its details, on its pages, when
         // asked (E3.4: the seeds hold no Biography and the request no campaign, so nothing joins here;
         // `print_pf_blocks_bio_prints_every_detail_then_notes_then_ruled_lines` prints both).
-        assert!(bio >= basic && pdf_text(&bio_pdf).contains("Bio Details"), "{tag}: Bio on prints the Bio section ({basic} -> {bio})");
+        assert!(bio >= basic && pdf_text(&bio_pdf).contains("Bio Languages"), "{tag}: Bio on prints the Bio section ({basic} -> {bio})");
         assert!(full > spellbook && full > math && full > bio, "{tag}: full is longer than any one option ({full})");
     }
 }
@@ -243,9 +241,10 @@ fn print_pf_blocks_every_ranked_skill_prints_the_load_responses_total() {
         (ALDRIC_ID, "survival", 3 + 1 + 3),
         (ALDRIC_ID, "knowledge_dungeoneering", 3 + 2 + 3),
         // Elowen, Human Wizard 5: Int +4, Dex +2; Spellcraft, Fly and Knowledge (Arcana) are Wizard
-        // class skills. Fly is a Dexterity skill: her worn Chain Shirt's -2 (SD-42 E4.17 (a)).
+        // class skills. Fly is a Dexterity skill: her worn Chain Shirt's -2 and her Medium load's -3
+        // do not stack; the worse applies (CRB Table 7-4), so -3.
         (ELOWEN_ID, "spellcraft", 5 + 4 + 3),
-        (ELOWEN_ID, "fly", 5 + 2 + 3 - 2),
+        (ELOWEN_ID, "fly", 5 + 2 + 3 - 3),
         (ELOWEN_ID, "knowledge_arcana", 5 + 4 + 3),
     ];
     for (tag, id) in [("skills-aldric", ALDRIC_ID), ("skills-elowen", ELOWEN_ID)] {
@@ -253,7 +252,7 @@ fn print_pf_blocks_every_ranked_skill_prints_the_load_responses_total() {
         let loaded = load_saved_character_at_root(&root).expect("the seed loads");
         let text = pdf_text(&render(&root, &request(false, false, true)));
         // E2.18: the Skills close page 1's right column; the Bio details print after them (E3.4), Bio ticked (E4.1).
-        let skills = &text[text.find("Skills").expect("Skills")..text.find("Bio Details").expect("Bio Details")];
+        let skills = &text[text.find("Skills").expect("Skills")..text.find("Bio Languages").expect("Bio Languages")];
         let ranked: Vec<_> = loaded.skill_allocations.iter().filter(|allocation| allocation.ranks > 0).collect();
         assert!(ranked.len() >= 7, "{tag}: the seed holds ranks in at least 7 skills: {ranked:?}");
         for allocation in ranked {
@@ -284,7 +283,7 @@ fn print_pf_blocks_every_skills_panel_total_prints_ranked_or_not() {
         let root = seeded(tag, id);
         let loaded = load_saved_character_at_root(&root).expect("the seed loads");
         let text = pdf_text(&render(&root, &request(false, false, true)));
-        let skills = &text[text.find("Skills").expect("Skills")..text.find("Bio Details").expect("Bio Details")];
+        let skills = &text[text.find("Skills").expect("Skills")..text.find("Bio Languages").expect("Bio Languages")];
         let totals: Vec<_> = loaded.explanations.iter().filter(|row| row.id.starts_with("skill.total.")).collect();
         assert_eq!(totals.len(), 35, "{tag}: one total per Skills panel row");
         for row in totals {
@@ -309,11 +308,11 @@ fn print_pf_blocks_money_size_and_vision_print_as_the_sheet_shows_them() {
     let race = roster.races.iter().find(|race| race.race_id == loaded.summary.race_id).expect("the seed's race is on the roster");
     let text = pdf_text(&render(&root, &request(false, false, true)));
     // The details are the Bio section's, the sheet's last with Bio ticked (E2.23, E3.4, E4.1).
-    let identity = &text[text.find("Bio Details").expect("the Bio section opens with the details")..];
+    let identity = &text[text.find("Bio Languages").expect("the Bio section opens with the details")..];
     assert!(identity.contains(&format!("Size {}", race.size)), "Size {}: {identity}", race.size);
     assert!(identity.contains(&format!("Vision {}", race.vision)), "Vision {}: {identity}", race.vision);
     // Each coin's label is over its value in its box; the text extraction runs the two together.
-    let coins: String = text_between(&text, "Money PP", "Bio Details").split_whitespace().collect();
+    let coins: String = text_between(&text, "Money PP", "Bio Languages").split_whitespace().collect();
     for (label, value) in [("PP", money.platinum), ("GP", money.gold), ("SP", money.silver), ("CP", money.copper)] {
         assert!(coins.contains(&format!("{label}{value}")), "{label} {value}: {coins}");
     }
@@ -512,6 +511,93 @@ fn print_pf_blocks_every_class_features_panel_row_prints_its_label_and_value() {
             assert!(features.contains(&line), "{tag}: the PDF's Class Features prints `{line}`: {features}");
         }
     }
+}
+
+/// The printed blocks read the engine's part rows and add nothing: the Skill Breakdown's
+/// ability modifier, ranks and armor-check mark are the `skill.<part>.<skill>` rows (rows moved here
+/// print as moved), the Armor Class box prints its eighth part, Dodge, and the Melee line prints every
+/// attack the engine states (`combat.baseline_melee_iterative_attack.<n>`).
+#[test]
+fn print_pf_blocks_parts_print_the_engine_rows_as_they_are() {
+    let root = seeded("part-rows", ALDRIC_ID);
+    let mut loaded = load_saved_character_at_root(&root).expect("Aldric loads");
+    let set = |loaded: &mut crate::character_hub::LoadSavedCharacterResponse, id: &str, value: i16| {
+        loaded.explanations.retain(|row| row.id != id);
+        loaded.explanations.push(crate::character_hub::ExplanationDto { id: id.to_owned(), value, detail: String::new() });
+    };
+    set(&mut loaded, "skill.ranks.climb", 9);
+    set(&mut loaded, "skill.ability_modifier.climb", -1);
+    set(&mut loaded, "skill.armor_check.knowledge_arcana", 1);
+    set(&mut loaded, "skill.armor_check.climb", 0);
+    set(&mut loaded, "defense.armor_class.dodge", 1);
+    let melee = loaded.explanations.iter().find(|row| row.id == "combat.baseline_melee_attack_bonus").expect("the melee row").value;
+    set(&mut loaded, "combat.baseline_melee_iterative_attack.2", melee - 5);
+    let basic = request(false, true, false);
+    let sources = super::SheetSources {
+        loaded: &loaded,
+        held: list_held_equipment_at_root(&root).expect("held copies list"),
+        custom: load_character_custom_at_root(&root).unwrap_or_default(),
+        bio: crate::character_hub::load_character_bio_at_root(&root).expect("bio loads"),
+        money: None,
+        portrait: None,
+        progression: None,
+        chosen_abilities: Vec::new(),
+        request: &basic,
+    };
+    let breakdown = super::skills::skills_breakdown(&sources);
+    let line = |name: &str| breakdown.rows.iter().find(|row| row.label == name).unwrap_or_else(|| panic!("a {name} line: {:?}", breakdown.rows)).values.clone();
+    let climb = line("Climb");
+    assert_eq!((climb[2].as_str(), climb[3].as_str(), climb[4].as_str()), ("Str -1", "9", ""), "Climb reads its rows: {climb:?}");
+    assert_eq!(line("Knowledge (Arcana)")[4], "*", "the armor-check mark is the row's");
+    let armor_class = super::core::armor_class(&sources);
+    let dodge = armor_class.rows.iter().find(|row| row.label == "Dodge").expect("the Dodge part prints");
+    assert_eq!(dodge.values, ["+1"]);
+    let attack = super::core::attack(&sources);
+    let printed = &attack.rows.iter().find(|row| row.label == "Melee").expect("the Melee line").values[0];
+    let signed = |n: i16| if n >= 0 { format!("+{n}") } else { n.to_string() };
+    assert_eq!(printed, &format!("{}/{}", signed(melee), signed(melee - 5)), "the whole attack line");
+}
+
+/// The printed sheet shows what the screen shows from the engine's own rows, and sums nothing: a
+/// feat a held record grants (`feat.granted.<feat>`) is a Feats line of its own naming its source,
+/// never a chosen feat; the Vision detail is every `senses.<sense>` row; and the ranks of a skill
+/// with no Skills panel total are its `skill.ranks.<skill>` row, not a sum of the saved allocations.
+#[test]
+fn print_pf_blocks_granted_feats_senses_and_unpanelled_ranks_print_the_engine_rows() {
+    use crate::character_hub::{ExplanationDto, SkillAllocationDto};
+    let root = seeded("granted-senses", ALDRIC_ID);
+    let mut loaded = load_saved_character_at_root(&root).expect("Aldric loads");
+    let row = |id: &str, value: i16, detail: &str| ExplanationDto { id: id.to_owned(), value, detail: detail.to_owned() };
+    loaded.explanations.retain(|row| !row.id.starts_with("senses.") && !row.id.starts_with("feat.granted."));
+    loaded.explanations.extend([
+        row("feat.granted.improved_critical", 1, "Improved Critical: granted by the worn Bracers of Falcons Aim; not a chosen feat"),
+        row("senses.darkvision", 60, "darkvision: 60 from Goggles (Darkvision 60 ft.)"),
+        row("senses.low_light_vision", 1, "low_light_vision: 1 from a race (Low-Light Vision)"),
+        row("skill.ranks.made_up_lore", 3, "3 ranks in made_up_lore"),
+    ]);
+    loaded.skill_allocations.extend([2, 2].map(|ranks| SkillAllocationDto { skill_id: "skill:made_up_lore".to_owned(), ranks }));
+    let basic = request(false, false, true);
+    let sources = super::SheetSources {
+        loaded: &loaded,
+        held: list_held_equipment_at_root(&root).expect("held copies list"),
+        custom: load_character_custom_at_root(&root).unwrap_or_default(),
+        bio: crate::character_hub::load_character_bio_at_root(&root).expect("bio loads"),
+        money: None,
+        portrait: None,
+        progression: None,
+        chosen_abilities: Vec::new(),
+        request: &basic,
+    };
+    let feats = super::feats::feats(&sources);
+    let granted = feats.rows.iter().find(|line| line.label == "Improved Critical").unwrap_or_else(|| panic!("the granted feat prints: {:?}", feats.rows));
+    assert_eq!(granted.notes, vec!["granted by the worn Bracers of Falcons Aim".to_owned()], "its line names its source");
+    assert!(!loaded.selected_feats.iter().any(|feat| feat.contains("improved_critical")), "never a chosen feat");
+    let details = super::core::character_details(&sources);
+    let vision = details.rows.iter().find(|line| line.label == "Vision").expect("the Vision detail");
+    assert_eq!(vision.values, vec!["Darkvision 60 ft., Low-Light Vision".to_owned()], "every senses row, as the screen shows them");
+    let skills = super::skills::skills(&sources);
+    let note = skills.rows.iter().find(|line| line.label == "Ranks with no Skills panel total:").expect("the unpanelled ranks note");
+    assert_eq!(note.notes, vec!["Made Up Lore: 3 ranks, total —".to_owned()], "the ranks row's value, not 2 + 2 summed here");
 }
 
 /// E8.8: the Defense tab shows `Damage Reduction: <n>/—` whenever the snapshot holds one, so the
@@ -734,6 +820,7 @@ fn print_pf_blocks_the_split_combat_blocks_print_the_same_values() {
             ("armorClass", "", "armor-class", "Natural", vec![part("defense.armor_class.natural")], Some("defense.armor_class.natural")),
             ("armorClass", "", "armor-class", "Deflection", vec![part("defense.armor_class.deflection")], Some("defense.armor_class.deflection")),
             ("armorClass", "", "armor-class", "Misc", vec![part("defense.armor_class.misc")], Some("defense.armor_class.misc")),
+            ("armorClass", "", "armor-class", "Dodge", vec![part("defense.armor_class.dodge")], Some("defense.armor_class.dodge")),
             ("saves", "Saving Throws", "saves", "Fortitude", vec![signed(snapshot.total_saves.fortitude)], Some("defense.total_save.fortitude")),
             ("saves", "Saving Throws", "saves", "Reflex", vec![signed(snapshot.total_saves.reflex)], Some("defense.total_save.reflex")),
             ("saves", "Saving Throws", "saves", "Will", vec![signed(snapshot.total_saves.will)], Some("defense.total_save.will")),
@@ -762,7 +849,7 @@ fn print_pf_blocks_the_split_combat_blocks_print_the_same_values() {
             assert_eq!(line.derivation, source.map(behind), "{tag}: {id} `{label}` has the same engine row behind it");
             numbers += usize::from(source.is_some());
         }
-        assert_eq!(numbers, 13 + 7 + 1, "{tag}: the 13 numbers the Combat block printed, the AC's seven parts (E2.12) and the ranged attack (E4.20)");
+        assert_eq!(numbers, 13 + 8 + 1, "{tag}: the 13 numbers the Combat block printed, the AC's eight parts (E2.12, with Dodge) and the ranged attack (E4.20)");
         for id in ["armorClass", "saves", "attack", "speed"] {
             let rows = expected.iter().filter(|line| line.0 == id).count();
             assert_eq!(block(id).rows.len(), rows, "{tag}: {id} prints exactly its rows");
@@ -867,7 +954,7 @@ fn print_pf_blocks_skills_print_every_panel_row_in_one_column() {
             let name = line.rsplit_once(' ').map(|(name, _)| name).unwrap_or_default();
             assert!(page.contains(name), "{tag}: `{name}` prints on the Skills' Letter page: {page}");
         }
-        for caption in ["Tot.", "Abil.", "Rk.", "key ability modifier", "class skill", "armor check penalty"] {
+        for caption in ["Total", "Tot.", "Abil.", "Rk.", "key ability modifier", "class skill", "armor check penalty"] {
             assert!(!block.contains(caption), "{tag}: no breakdown caption `{caption}`: {block}");
         }
     }
@@ -898,7 +985,16 @@ fn print_pf_blocks_weapons_print_as_one_table() {
             .iter()
             .filter(|row| {
                 row.id.starts_with("combat.weapon_")
-                    && !["combat.weapon_iterative_attack.", "combat.weapon_range_", "combat.weapon_misfire.", "combat.weapon_capacity."]
+                    && ![
+                        "combat.weapon_iterative_attack.",
+                        "combat.weapon_range_",
+                        "combat.weapon_misfire.",
+                        "combat.weapon_capacity.",
+                        // A line's parts, behind its cells.
+                        "combat.weapon_base_damage.",
+                        "combat.weapon_category.",
+                        "combat.weapon_crit_multiplier.",
+                    ]
                         .iter()
                         .any(|prefix| row.id.starts_with(prefix))
                     // A thrown or Hand of the Acolyte line's rows print under its weapon's line.
@@ -979,7 +1075,7 @@ fn assert_page_one_whole(tag: &str, document: &crate::print::model::SheetDocumen
 
 /// Page 1 (operator ruling R5, SD-40 `technical-design.md §4`, `decisions.md §23.3`, E2.4): on
 /// Letter and on A4, the first page holds its twelve blocks (portrait, Character Name and Campaign,
-/// square block, abilities, armor class, attack, speed, saves, weapons, skills, languages), each
+/// square block, abilities, armor class, attack, speed, saves, weapons, skills; no Languages), each
 /// whole (`assert_page_one_whole`), for the three seeds; with three weapons in hand too.
 #[test]
 #[ignore = "slow"]
@@ -1226,11 +1322,11 @@ fn print_pf_blocks_page_one_opens_with_the_portrait_and_name_campaign() {
         let name = document.title.clone();
         // E2.18: the portrait's cell is two rows tall, so the PDF's text reads it after the name row.
         assert!(one.starts_with("Character Name"), "{paper:?}: page 1's text opens with the name row: {one}");
-        assert_in_order(&one, &["Character Name", &name, "Campaign", "Languages"]);
+        assert_in_order(&one, &["Character Name", &name, "Campaign"]);
         assert_eq!(one.matches(name.as_str()).count(), 1, "{paper:?}: the name prints once on page 1: {one}");
         assert!(!one.contains("Identity"), "{paper:?}: page 1 holds no Identity block: {one}");
         let ids: Vec<&str> = document.blocks.iter().map(|block| block.id).collect();
-        assert_eq!(&ids[..3], ["portrait", "languages", "nameCampaign"], "{paper:?}: the top band's blocks lead the sheet (the Languages line under the portrait, E2.13)");
+        assert_eq!(&ids[..2], ["portrait", "nameCampaign"], "{paper:?}: the top band's blocks lead the sheet (no Languages line, it prints in the Bio section)");
         let next = document.blocks.iter().position(|block| block.new_page).expect("a block opens page 2");
         assert!(document.blocks[..next].iter().all(|block| block.id != "characterDetails"), "{paper:?}: the details print in the Bio section only, never on page 1");
     }
@@ -1433,7 +1529,8 @@ fn print_pf_blocks_square_block_prints_the_engine_notes() {
         .conditional_notes
         .initiative
         .iter()
-        .find(|note| note.rule_id == "ultimate_combat:class_feature:gunslinger_gunslinger_initiative")
+        // The record's bonus is its `#bonus0` line since its special ability splits into its printed line and its bonus.
+        .find(|note| note.rule_id.split('#').next() == Some("ultimate_combat:class_feature:gunslinger_gunslinger_initiative"))
         .unwrap_or_else(|| panic!("E2.6's initiative fixture lands in `initiative`: {:?}", loaded.conditional_notes));
     let words = format!("{}: {} {}", note.label, note.value, note.condition);
     let document = document_of(&veteran);
@@ -1631,8 +1728,8 @@ fn print_pf_blocks_skills_print_one_line_each_with_name_and_total() {
     assert!(lines.iter().any(|line| line.contains(&full)), "a Knowledge name that fits is never shortened: `{full}`: {lines:#?}");
 }
 
-/// E2.12 (`decisions.md §23.1` item 4, the AC exception): the Armor Class box prints its seven
-/// parts (Armor, Shield, Dex, Size, Natural, Deflection, Misc), each the value of E2.7's
+/// E2.12 (`decisions.md §23.1` item 4, the AC exception): the Armor Class box prints its eight
+/// parts (Armor, Shield, Dex, Size, Natural, Deflection, Misc, Dodge), each the value of E2.7's
 /// `defense.armor_class.<part>` row (signed, `0` where the engine states 0) with that row behind
 /// it (Show the math). For Aldric and Aldric wearing a Ring of Protection +1 bought at the Market,
 /// on Letter and A4, the parts printed on page 1 add up, with 10, to the AC printed beside them;
@@ -1644,7 +1741,7 @@ fn print_pf_blocks_armor_class_prints_every_part_from_the_engine() {
     use crate::equipment_catalog::{list_market, MarketCategory, MarketFilter};
     use crate::print::model::Derivation;
 
-    const PARTS: [(&str, &str); 7] = [
+    const PARTS: [(&str, &str); 8] = [
         ("Armor", "armor"),
         ("Shield", "shield"),
         ("Dex", "dexterity"),
@@ -1652,6 +1749,7 @@ fn print_pf_blocks_armor_class_prints_every_part_from_the_engine() {
         ("Natural", "natural"),
         ("Deflection", "deflection"),
         ("Misc", "misc"),
+        ("Dodge", "dodge"),
     ];
     let aldric = seeded("ac-parts-aldric", ALDRIC_ID);
     let ringed = seeded("ac-parts-ringed", ALDRIC_ID);
@@ -1699,10 +1797,21 @@ fn print_pf_blocks_armor_class_prints_every_part_from_the_engine() {
     assert_eq!(printed_acs[2], printed_acs[0] + 1, "the worn ring prints one more AC, in Deflection");
 }
 
-/// E2.13 (`decisions.md §23.1` item 6, §23.7 Q1 "Known + one blank line"): page 1's `languages`
-/// block (the Skills panel's Languages line) prints the load response's `languages.known` as one
-/// comma list with no write-in line (re-pinned by E2.16, `decisions.md §24.3.3`): no bonus-slot
-/// count, whatever the character's Intelligence (Aldric the fighter, Elowen the wizard). Letter and A4.
+/// The Bio box ticked on top of the first-time sections: the document, page 1's text and the whole
+/// PDF's text, so a test can ask where a block prints.
+fn bio_ticked_text(root: &Path, paper: Paper) -> (crate::print::model::SheetDocument, String, String) {
+    let printed = PrintRequest { paper, ..request(false, false, true) };
+    let document = sheet_document_at_root(root, &printed).expect("the document builds");
+    let pdf = render(root, &printed);
+    let text = pdf_text(&pdf);
+    let one = crate::print::print_golden::page_one(&text, &document.title, page_count(&pdf)).unwrap_or_else(|| panic!("page 1's footer prints: {text}")).to_owned();
+    (document, one, text)
+}
+
+/// The languages block prints in the Bio section (item 14; the operator's ruling Q-1): the load
+/// response's `languages.known` as one comma list under the heading `Languages`, with no write-in
+/// line, on the Bio page only. Page 1 holds no Languages; with the Bio box off (the default) no
+/// languages print at all. Aldric the fighter, Elowen the wizard; Letter and A4.
 #[test]
 #[ignore = "slow"]
 fn print_pf_blocks_languages_print_a_comma_list_and_write_in_lines() {
@@ -1712,21 +1821,27 @@ fn print_pf_blocks_languages_print_a_comma_list_and_write_in_lines() {
         let known = loaded.languages.known.join(", ");
         assert!(known.contains("Common"), "{tag}: the engine's known list holds Common: {known}");
         for paper in [Paper::Letter, Paper::A4] {
-            let (document, one, _) = page_one_text(&root, paper, Vec::new());
-            let block = document.blocks.iter().find(|block| block.id == "languages").unwrap_or_else(|| panic!("{tag} {paper:?}: a languages block prints"));
+            let (document, one, text) = bio_ticked_text(&root, paper);
+            let block = document.blocks.iter().find(|block| block.id == "languages").unwrap_or_else(|| panic!("{tag} {paper:?}: a languages block prints with the Bio box ticked"));
             assert_eq!(block.heading, "Languages", "{tag} {paper:?}: the heading is the Skills panel's word");
             let values: Vec<&String> = block.rows.iter().flat_map(|row| &row.values).collect();
             assert_eq!(values, [&known], "{tag} {paper:?}: the comma list and no write-in line (E2.16, decisions.md §24.3.3)");
-            let at = one.find("Languages").unwrap_or_else(|| panic!("{tag} {paper:?}: page 1 holds `Languages`: {one}"));
-            assert!(one[at..].starts_with(&format!("Languages {known}")), "{tag} {paper:?}: the list prints under its heading on page 1: {}", &one[at..]);
-            assert!(!one.contains("bonus language"), "{tag} {paper:?}: no bonus-slot count prints: {one}");
+            assert!(!one.contains("Languages"), "{tag} {paper:?}: page 1 holds no Languages block: {one}");
+            let bio = &text[text.find("Bio Languages").unwrap_or_else(|| panic!("{tag} {paper:?}: the Bio page prints: {text}"))..];
+            let at = bio.find("Languages").unwrap_or_else(|| panic!("{tag} {paper:?}: the Bio page holds `Languages`: {bio}"));
+            assert!(bio[at..].starts_with(&format!("Languages {known}")), "{tag} {paper:?}: the list prints under its heading: {}", &bio[at..]);
+            assert!(!text.contains("bonus language"), "{tag} {paper:?}: no bonus-slot count prints: {text}");
+            // The default print (Bio box off) carries no languages (Q-1).
+            let (default_document, default_one, _) = page_one_text(&root, paper, Vec::new());
+            assert!(default_document.blocks.iter().all(|block| block.id != "languages"), "{tag} {paper:?}: no languages block without the Bio box");
+            assert!(!default_one.contains("Languages"), "{tag} {paper:?}: page 1 of a default print holds no Languages");
         }
     }
 }
 
-/// E2.16 (`decisions.md §24.3.3`): Aldric with seven languages stored through the bio save path
-/// (E2.27) prints every name on page 1 after `Languages`, whole, on Letter and A4: one comma list,
-/// no write-in row, no Typst warning (`render` asserts it).
+/// E2.16 (`decisions.md §24.3.3`), moved to the Bio section: Aldric with seven languages stored
+/// through the bio save path (E2.27) prints every name after `Languages` on the Bio page, whole, on
+/// Letter and A4: one comma list, no write-in row, no Typst warning (`render` asserts it).
 #[test]
 #[ignore = "slow"]
 fn print_pf_blocks_seven_languages_print_whole_under_the_portrait() {
@@ -1736,12 +1851,13 @@ fn print_pf_blocks_seven_languages_print_whole_under_the_portrait() {
     save_character_bio_at_root(&root, &bio).expect("the seven languages save");
     assert_eq!(load_saved_character_at_root(&root).expect("Aldric loads").languages.known, seven, "the load response reads the stored list");
     for paper in [Paper::Letter, Paper::A4] {
-        let (document, one, _) = page_one_text(&root, paper, Vec::new());
+        let (document, one, text) = bio_ticked_text(&root, paper);
         let block = document.blocks.iter().find(|block| block.id == "languages").unwrap_or_else(|| panic!("{paper:?}: a languages block prints"));
         let values: Vec<&String> = block.rows.iter().flat_map(|row| &row.values).collect();
         assert_eq!(values, [&seven.join(", ")], "{paper:?}: one comma list and no write-in row");
-        let at = one.find("Languages").unwrap_or_else(|| panic!("{paper:?}: page 1 holds `Languages`: {one}"));
-        assert_in_order(&one[at..], &seven);
+        assert!(!one.contains("Languages"), "{paper:?}: page 1 holds no Languages: {one}");
+        let at = text.find("Languages").unwrap_or_else(|| panic!("{paper:?}: the Bio page holds `Languages`: {text}"));
+        assert_in_order(&text[at..], &seven);
     }
 }
 
@@ -1757,7 +1873,6 @@ fn print_pf_blocks_page_one_follows_the_round_two_grid() {
     let place = |x: u8, span: u8, under: bool, rows: u8| serde_json::json!({ "x": x, "span": span, "under": under, "row_span": rows });
     let grid = [
         ("portrait", place(0, 3, false, 2)),
-        ("languages", place(0, 3, true, 1)),
         ("nameCampaign", place(3, 9, false, 1)),
         ("armorClass", place(3, 6, false, 1)),
         ("speed", place(9, 3, false, 1)),
@@ -1782,7 +1897,7 @@ fn print_pf_blocks_page_one_follows_the_round_two_grid() {
             assert_eq!(one.matches("Armor Class").count(), 1, "{tag} {paper:?}: `Armor Class` prints once, as the AC box's label: {one}");
             assert_in_order(
                 &one,
-                &["Character Name", "Campaign", "Languages", "Armor Class", "Touch", "Flat-Footed", "Speed", "Land", "Fly", "Swim", "Climb", "Hit Points", "Weapons", "Attack", "Saving Throws", "Resistances", "Conditional Bonuses", "Abilities", "Skills"],
+                &["Character Name", "Campaign", "Armor Class", "Touch", "Flat-Footed", "Speed", "Land", "Fly", "Swim", "Climb", "Hit Points", "Weapons", "Attack", "Saving Throws", "Resistances", "Conditional Bonuses", "Abilities", "Skills"],
             );
         }
     }
@@ -2158,7 +2273,7 @@ fn print_pf_blocks_each_section_starts_a_page_under_its_title() {
             ("Abilities and Feats", vec!["feats", "chosenAbilities", "classFeatures", "actions", "spells", "custom", "pets"]),
             ("Inventory", vec!["defense", "gear", "money"]),
             ("Spellbook", vec!["spellbook"]),
-            ("Bio", vec!["characterDetails", "restAndRecovery"]),
+            ("Bio", vec!["languages", "characterDetails", "restAndRecovery"]),
             ("Progression", vec!["showProgression"]),
             ("Math", vec!["initiativeMath", "savesMath", "skillsMath", "weaponsMath", "math"]),
         ];
@@ -2281,7 +2396,8 @@ fn print_pf_blocks_feats_print_name_target_and_text() {
                 let name = format!("{label}{target}");
                 let row = block.rows.iter().find(|row| row.label == name).unwrap_or_else(|| panic!("{tag}: `{name}` is a row: {:?}", block.rows));
                 assert!(feats.contains(&name), "{tag} {paper:?}: `{name}` prints: {feats}");
-                let words = loaded.sheet_lines.iter().find(|line| line.kind == "feat" && line.label == label).map(|line| line.prose.clone()).unwrap_or_default();
+                let id_tail = format!(":feat:{}", feat.strip_prefix("feat:").unwrap_or(feat).to_lowercase().replace([' ', '-'], "_"));
+                let words = loaded.sheet_lines.iter().find(|line| line.kind == "feat" && (line.id.ends_with(&id_tail) || line.label == label)).map(|line| line.prose.clone()).unwrap_or_default();
                 for line in words.split('\n').filter(|line| !line.trim().is_empty()) {
                     assert!(row.notes.iter().any(|note| note == line), "{tag}: `{name}` holds its rule's words `{line}`");
                     let flat = line.split_whitespace().collect::<Vec<_>>().join(" ");
@@ -2292,6 +2408,44 @@ fn print_pf_blocks_feats_print_name_target_and_text() {
                 assert!(feats.contains("Weapon Focus (longsword)"), "{tag} {paper:?}: the target prints in brackets: {feats}");
             }
         }
+    }
+}
+
+/// A feat whose converted rule is labelled differently from its saved name (`Combat Expertise` is
+/// the rule `Combat Expertise (AC)`, `Slashing Grace` the rule `chosen weapon damage`) still prints
+/// its rule's text: the text is found by the rule id (`<book>:feat:<slug>`), not by the label.
+#[test]
+fn print_pf_blocks_feats_print_text_when_the_rule_label_differs() {
+    use codex::saved_character::local_store::SavedCharacterStore;
+    let root = seeded("feats-label-differs", ALDRIC_ID);
+    let mut envelope = SavedCharacterStore::load(&root).expect("the seed's envelope loads");
+    for feat in ["Combat Expertise", "Slashing Grace", "Point-Blank Shot"] {
+        envelope.character_input.chosen.selected_feats.push(feat.to_owned());
+    }
+    SavedCharacterStore::save(&envelope, &root).expect("the character saves");
+    let loaded = load_saved_character_at_root(&root).expect("the character loads");
+    let document = sheet_document_at_root(&root, &request(false, false, false)).expect("the document builds");
+    let block = document.blocks.iter().find(|block| block.id == "feats").expect("the Feats block");
+    for (name, slug) in [("Combat Expertise", "combat_expertise"), ("Slashing Grace", "slashing_grace"), ("Point-Blank Shot", "point_blank_shot")] {
+        let id_tail = format!(":feat:{slug}");
+        let line = loaded.sheet_lines.iter().find(|line| line.kind == "feat" && line.id.ends_with(&id_tail)).unwrap_or_else(|| panic!("{name}: the rule's line"));
+        assert!(!line.prose.trim().is_empty(), "{name}: the rule states text");
+        let row = block.rows.iter().find(|row| row.label == name).unwrap_or_else(|| panic!("{name} is a row: {:?}", block.rows));
+        for words in line.prose.split('\n').filter(|words| !words.trim().is_empty()) {
+            assert!(row.notes.iter().any(|note| note == words), "{name}: holds its rule's words `{words}`: {:?}", row.notes);
+        }
+    }
+    // On the printed page itself, each feat's text follows its name (a reader's own look: PRINT_PF_BLOCKS_OUT).
+    let pdf = render(&root, &request(false, false, false));
+    let printed = pdf_text(&pdf);
+    for (name, slug) in [("Combat Expertise", "combat_expertise"), ("Slashing Grace", "slashing_grace")] {
+        let line = loaded.sheet_lines.iter().find(|line| line.kind == "feat" && line.id.ends_with(&format!(":feat:{slug}"))).expect("the rule's line");
+        let first = line.prose.split('\n').find(|words| !words.trim().is_empty()).expect("a line of text").split_whitespace().collect::<Vec<_>>().join(" ");
+        assert!(printed.contains(&first), "{name}: the printed page holds `{first}`");
+    }
+    if let Ok(out) = std::env::var("PRINT_PF_BLOCKS_OUT") {
+        std::fs::create_dir_all(&out).expect("the output dir is creatable");
+        std::fs::write(Path::new(&out).join("feats-label-differs.pdf"), &pdf).expect("the PDF writes");
     }
 }
 
@@ -2648,10 +2802,16 @@ fn print_pf_blocks_gear_stacks_a_filled_container_prints_apart() {
     assert_in_order(&bare, &["Backpack", "Sack", "Rope(50ft.)", "Sack×3"]);
 }
 
-/// SD-41 E4.1 (`decisions.md §9, §22, §33`): the Weapons block prints the weapons in hand first,
-/// then the carried ones marked "(carried)", then the Unarmed strike last, marked "(nonlethal)"
-/// when it is; a Not Carried weapon is not on it. Aldric (longsword in hand) carrying a Dagger,
-/// with a Shortbow left Not Carried.
+/// Page 1's Weapons block with the Other Weapons block's lines after them: every weapon line the sheet prints.
+fn all_weapons(document: &crate::print::model::SheetDocument) -> crate::print::model::SheetBlock {
+    let mut all = document.blocks.iter().find(|block| block.id == "weapons").expect("the Weapons block").clone();
+    all.rows.extend(document.blocks.iter().filter(|block| block.id == "otherWeapons").flat_map(|block| block.rows[1..].iter().cloned()));
+    all
+}
+
+/// Page 1's Weapons block lists the weapons in hand, then the Unarmed strike last, marked
+/// "(nonlethal)" when it is; a weapon carried but not in hand is on the Other Weapons block, marked
+/// "(carried)". Aldric (longsword in hand) carrying a Dagger, with a Shortbow left Not Carried.
 #[test]
 #[ignore = "slow"]
 fn print_pf_blocks_gear_weapons_in_hand_then_carried_then_unarmed() {
@@ -2660,21 +2820,96 @@ fn print_pf_blocks_gear_weapons_in_hand_then_carried_then_unarmed() {
     hold(&root, "Shortbow (Base)", ActiveState::SelectedInactive);
     move_to(&root, "Shortbow (Base)", 0, codex::saved_character::equipment_sets::Location::NotCarried);
     let loaded = load_saved_character_at_root(&root).expect("Aldric loads");
-    assert!(loaded.weapon_damage.iter().any(|weapon| !weapon.in_hand), "a carried weapon row: {:?}", loaded.weapon_damage);
+    let in_hand = loaded.weapon_damage.iter().filter(|weapon| weapon.in_hand).count();
+    assert!(in_hand < loaded.weapon_damage.len(), "a carried weapon row: {:?}", loaded.weapon_damage);
     let document = sheet_document_at_root(&root, &request(false, false, false)).expect("the document builds");
-    let weapons = document.blocks.iter().find(|block| block.id == "weapons").expect("the Weapons block");
-    let lines: Vec<&str> = weapons.rows[1..].iter().filter(|row| row.values.len() >= 4 && !row.values[1].is_empty()).map(|row| row.label.as_str()).collect();
-    assert_eq!(lines.len(), loaded.weapon_damage.len(), "one line per weapon row: {lines:?}");
-    let carried_at = lines.iter().position(|label| label.ends_with(" (carried)")).unwrap_or_else(|| panic!("a carried line: {lines:?}"));
-    assert!(carried_at > 0 && lines[..carried_at].iter().all(|label| !label.contains("(carried)")), "in hand first: {lines:?}");
-    assert!(lines[carried_at].starts_with("Dagger"), "the dagger is carried: {lines:?}");
-    let last = lines.last().expect("a line");
+    let labels = |id: &str| -> Vec<String> {
+        let block = document.blocks.iter().find(|block| block.id == id).unwrap_or_else(|| panic!("the {id} block"));
+        block.rows[1..].iter().filter(|row| row.values.len() >= 4 && !row.values[1].is_empty()).map(|row| row.label.clone()).collect()
+    };
+    let (page_one, other) = (labels("weapons"), labels("otherWeapons"));
+    assert_eq!(page_one.len(), in_hand, "page 1 holds the weapons in hand only: {page_one:?}");
+    assert!(page_one.iter().all(|label| !label.contains("(carried)")), "no carried line on page 1: {page_one:?}");
+    let last = page_one.last().expect("a line");
     assert!(loaded.weapon_damage.last().is_some_and(|weapon| weapon.unarmed && weapon.nonlethal), "the engine's last row is Unarmed, nonlethal");
-    assert!(last.starts_with("Unarmed") && last.ends_with(" (nonlethal)"), "Unarmed last, nonlethal: {lines:?}");
-    assert!(!lines.iter().any(|label| label.contains("Shortbow")), "a Not Carried weapon is not on the block: {lines:?}");
+    assert!(last.starts_with("Unarmed") && last.ends_with(" (nonlethal)"), "Unarmed last, nonlethal: {page_one:?}");
+    assert_eq!(other.len(), loaded.weapon_damage.len() - in_hand, "the rest is on page 2: {other:?}");
+    assert!(other.iter().all(|label| label.ends_with(" (carried)")) && other[0].starts_with("Dagger"), "the dagger, carried: {other:?}");
+    assert!(![&page_one, &other].iter().any(|lines| lines.iter().any(|label| label.contains("Shortbow"))), "a Not Carried weapon is on neither: {page_one:?} {other:?}");
     let text = pdf_text(&render(&root, &request(false, false, false)));
     let bare: String = text_between(&text, "Weapons Weapon", "Saving Throws").split_whitespace().collect();
-    assert_in_order(&bare, &["Longsword", "Dagger", "(carried)", "Unarmed", "(nonlethal)"]);
+    assert_in_order(&bare, &["Longsword", "Unarmed", "(nonlethal)"]);
+    assert!(!bare.contains("Dagger"), "no dagger on page 1: {bare}");
+}
+
+/// A weapon carried in a pack prints with its numbers in the Other Weapons block, the first block
+/// under the Abilities and Feats title (the top of page 2), and not in page 1's Weapons block.
+#[test]
+#[ignore = "slow"]
+fn a_carried_weapon_prints_on_page_two_and_not_in_page_ones_weapons() {
+    let root = seeded("other-weapons-page-two", ALDRIC_ID);
+    hold(&root, "Dagger (Base)", ActiveState::SelectedInactive);
+    let document = sheet_document_at_root(&root, &request(false, false, false)).expect("the document builds");
+    let ids: Vec<&str> = document.blocks.iter().map(|block| block.id).collect();
+    let title = ids.iter().position(|id| *id == "abilitiesAndFeatsTitle").expect("the Abilities and Feats title");
+    assert_eq!(ids[title + 1], "otherWeapons", "the other weapons open page 2: {ids:?}");
+    let weapons = document.blocks.iter().find(|block| block.id == "weapons").expect("the Weapons block");
+    assert!(!weapons.rows.iter().any(|row| row.label.starts_with("Dagger")), "no dagger on page 1: {:?}", weapons.rows);
+    let other = &document.blocks[title + 1];
+    assert_eq!(other.heading, "Other Weapons");
+    let dagger = other.rows.iter().find(|row| row.label.starts_with("Dagger")).unwrap_or_else(|| panic!("the dagger's line: {:?}", other.rows));
+    assert!(dagger.values[0].starts_with(['+', '-']) && dagger.values[1] != crate::print::layout::NO_VALUE, "its numbers print: {dagger:?}");
+    let text = pdf_text(&render(&root, &request(false, false, false)));
+    let bare: String = text.split_whitespace().collect();
+    assert_in_order(&bare, &["AbilitiesandFeats", "OtherWeapons", "Dagger(carried)"]);
+}
+
+/// A weapon left Not Carried (on the mule) prints on no page.
+#[test]
+#[ignore = "slow"]
+fn a_stashed_weapon_does_not_print() {
+    let root = seeded("other-weapons-stashed", ALDRIC_ID);
+    hold(&root, "Shortbow (Base)", ActiveState::SelectedInactive);
+    move_to(&root, "Shortbow (Base)", 0, codex::saved_character::equipment_sets::Location::NotCarried);
+    let document = sheet_document_at_root(&root, &request(false, false, false)).expect("the document builds");
+    assert!(document.blocks.iter().all(|block| block.id != "otherWeapons"), "no weapon is carried but the one in hand: nothing to list");
+    assert!(!document.blocks.iter().any(|block| block.id == "weapons" && block.rows.iter().any(|row| row.label.contains("Shortbow"))));
+    let text = pdf_text(&render(&root, &request(false, false, false)));
+    // The Inventory lists it under Not Carried; the weapons blocks do not.
+    assert!(!text_between(&text, "Weapons Weapon", "Saving Throws").contains("Shortbow") && !text.contains("Other Weapons"), "the stashed bow is on no weapons block");
+}
+
+/// With Abilities and Feats not ticked the other weapons print on a page of their own.
+#[test]
+#[ignore = "slow"]
+fn without_abilities_and_feats_the_other_weapons_print_on_a_page_of_their_own() {
+    let root = seeded("other-weapons-own-page", ALDRIC_ID);
+    hold(&root, "Dagger (Base)", ActiveState::SelectedInactive);
+    let sections = PrintSections { feats: false, ..PrintSections::FIRST_TIME };
+    let without = PrintRequest { paper: Paper::A4, sections: Some(sections), campaigns: Vec::new() };
+    let document = sheet_document_at_root(&root, &without).expect("the document builds");
+    assert!(document.blocks.iter().all(|block| block.id != "abilitiesAndFeatsTitle"));
+    let other = document.blocks.iter().find(|block| block.id == "otherWeapons").expect("the Other Weapons block");
+    assert!(other.new_page, "its own page");
+    let two_pages = PrintRequest { paper: Paper::A4, sections: Some(PrintSections { inventory: false, ..sections }), campaigns: Vec::new() };
+    assert_eq!(page_count(&render(&root, &two_pages)), 2, "Primary, then the weapons on a page of their own");
+}
+
+/// With neither Primary nor Abilities and Feats ticked (Inventory is, a print needs one box) the other
+/// weapons still print, on a page of their own ahead of the Inventory (Q-3).
+#[test]
+#[ignore = "slow"]
+fn with_neither_primary_nor_abilities_and_feats_the_other_weapons_print_on_their_own_page() {
+    let root = seeded("other-weapons-alone", ALDRIC_ID);
+    hold(&root, "Dagger (Base)", ActiveState::SelectedInactive);
+    let sections = PrintSections { main: false, feats: false, ..PrintSections::FIRST_TIME };
+    let request = PrintRequest { paper: Paper::A4, sections: Some(sections), campaigns: Vec::new() };
+    let document = sheet_document_at_root(&root, &request).expect("the document builds");
+    let first = document.blocks.first().expect("a block");
+    assert_eq!((first.id, first.new_page), ("otherWeapons", true), "the weapons open the print on a page of their own");
+    assert!(document.blocks.iter().all(|block| block.id != "weapons" && block.id != "abilitiesAndFeatsTitle"));
+    let bare: String = pdf_text(&render(&root, &request)).split_whitespace().collect();
+    assert_in_order(&bare, &["OtherWeapons", "Dagger(carried)"]);
 }
 
 /// SD-41 E4.1 (`decisions.md §23, §28`): a weapon that fires ammunition prints 20 tick boxes under
@@ -2695,10 +2930,10 @@ fn print_pf_blocks_gear_ammunition_boxes_only_under_projectile_weapons() {
     let bow_attack = loaded.explanations.iter().find(|row| row.id == "combat.weapon_attack_bonus.longbow").expect("the carried bow's attack row");
     let words = format!("{}: 60 carried", bow.ammunition_family.as_deref().unwrap_or("Ammunition"));
     let document = sheet_document_at_root(&root, &request(false, false, false)).expect("the document builds");
-    let weapons = document.blocks.iter().find(|block| block.id == "weapons").expect("the Weapons block");
+    let weapons = &all_weapons(&document);
     let lines: Vec<_> = weapons.rows[1..].iter().filter(|row| row.values.len() >= 4 && !row.values[1].is_empty()).collect();
-    for (line, weapon) in lines.iter().zip(&loaded.weapon_damage) {
-        if weapon.uses_ammunition {
+    for line in &lines {
+        if line.label.starts_with("Longbow") {
             assert_eq!((line.kind, line.values.get(4)), ("ammunition", Some(&words)), "the bow's boxes and count: {line:?}");
             assert_eq!(line.values[0], format!("{:+}", bow_attack.value), "the bow's Attack cell is the engine's signed total: {line:?}");
         } else {
@@ -2707,8 +2942,10 @@ fn print_pf_blocks_gear_ammunition_boxes_only_under_projectile_weapons() {
         }
     }
     assert_eq!(lines.iter().filter(|line| line.kind == "ammunition").count(), 1, "boxes under the bow only: {lines:?}");
-    let fact = look_fact(&document, "weapons-look");
-    assert_eq!((fact["ammunition"].as_u64(), fact["boxes"].as_u64()), (Some(1), Some(20)), "one row of 20 boxes: {fact}");
+    // One `weapons-look` fact per Weapons block (page 1's and the Other Weapons'): one boxed row in all.
+    let facts = crate::print::typst::look_metadata(&document, "weapons-look").expect("the sheet typesets");
+    let total = |key: &str| facts.iter().filter_map(|fact| fact[key].as_u64()).sum::<u64>();
+    assert_eq!((total("ammunition"), facts.iter().filter(|fact| fact["ammunition"].as_u64() == Some(1)).map(|fact| fact["boxes"].as_u64()).next()), (1, Some(Some(20))), "one row of 20 boxes: {facts:?}");
     let look = include_str!("../../../resources/print/looks/weapons.typ");
     assert_eq!(look.matches("\"Ammunition\"").count(), 0, "no global Ammunition row in the look");
     let pdf = render(&root, &request(false, false, false));
@@ -2717,10 +2954,9 @@ fn print_pf_blocks_gear_ammunition_boxes_only_under_projectile_weapons() {
     assert!(text.contains(&words), "`{words}` prints: {text}");
 }
 
-/// STC-45 E3.8 (D-16, print the rule): a weapon's line prints, under it, each attack of its full
-/// attack (`combat.weapon_iterative_attack.<weapon>.<n>`), its range band table
-/// (`combat.weapon_range_band.<weapon>.<n>`, the attacks and reach the engine's detail opens with)
-/// and a firearm's misfire and capacity (`combat.weapon_misfire.<weapon>`,
+/// Print the rule: a weapon's line prints, in its Attack cell, each attack of its
+/// full attack (`combat.weapon_iterative_attack.<weapon>.<n>`), and under it its range bands
+/// ([`print_pf_blocks_weapons_print_each_band_as_distance_and_value`]) and a firearm's misfire and capacity (`combat.weapon_misfire.<weapon>`,
 /// `combat.weapon_capacity.<weapon>`). The shape of the operator's imported swashbuckler: Aldric
 /// saved as a Swashbuckler 10 / Gunslinger 1 (base attack +11, three attacks) carrying a Pistol and
 /// a Pepperbox Rifle beside his Longsword. With `PRINT_PF_BLOCKS_OUT` set the PDF is kept as
@@ -2747,52 +2983,144 @@ fn print_pf_blocks_weapons_print_each_attack_the_range_bands_and_the_firearm_lin
     let find = |id: &str| loaded.explanations.iter().find(|row| row.id == id);
     let opening = |row: &crate::character_hub::ExplanationDto| row.detail.split_once(':').map_or(row.detail.clone(), |(printed, _)| printed.to_owned());
     let document = sheet_document_at_root(&root, &request(false, false, false)).expect("the document builds");
-    let weapons = document.blocks.iter().find(|block| block.id == "weapons").expect("the Weapons block");
+    let weapons = &all_weapons(&document);
     let line = |name: &str| weapons.rows.iter().find(|row| row.label.starts_with(name)).unwrap_or_else(|| panic!("a line for {name}: {:?}", weapons.rows));
     for (name, key) in [("Pistol", "pistol"), ("Rifle (Pepperbox)", "riflepepperbox"), ("Longsword", "longsword")] {
         let attacks: Vec<String> = rows_of(&format!("combat.weapon_iterative_attack.{key}.")).iter().map(|row| format!("{:+}", row.value)).collect();
         assert_eq!(attacks.len(), 3, "{name}: base attack +11 reads three attacks");
-        let full = format!("Full attack: {}", attacks.join("/"));
-        assert!(line(name).notes.contains(&full), "{name}: `{full}` under its line: {:?}", line(name).notes);
+        // The Attack cell holds the whole full attack, so no note repeats it.
+        assert_eq!(line(name).values[0], attacks.join("/"), "{name}: the Attack cell holds every attack: {:?}", line(name));
+        assert!(line(name).notes.iter().all(|note| !note.starts_with("Full attack")), "{name}: no full-attack note: {:?}", line(name).notes);
     }
-    let reach = |row: &crate::character_hub::ExplanationDto| row.detail.split_once('(').and_then(|(_, rest)| rest.split_once(')')).map(|(reach, _)| reach.to_owned()).expect("the band's reach");
-    let touch = |row: &crate::character_hub::ExplanationDto| if row.detail.contains("Against touch AC.") { " vs touch AC" } else { "" };
     let mut printed = Vec::new();
     for (name, key) in [("Pistol", "pistol"), ("Rifle (Pepperbox)", "riflepepperbox")] {
-        let bands = rows_of(&format!("combat.weapon_range_band.{key}."));
-        assert_eq!(bands.len(), 5, "{name}: a firearm reaches five range increments");
-        let table: Vec<String> = bands.iter().enumerate().map(|(at, row)| format!("Band {} ({}): {}{}", at + 1, reach(row), opening(row), touch(row))).collect();
-        for band in &table {
-            assert!(line(name).notes.contains(band), "`{band}` under the {name}: {:?}", line(name).notes);
-        }
+        assert_eq!(rows_of(&format!("combat.weapon_range_band.{key}.")).len(), 5, "{name}: a firearm reaches five range increments");
         // The engine's rows as filed: a record that states no misfire has no misfire row and prints the dash.
         let misfire = find(&format!("combat.weapon_misfire.{key}")).map_or_else(|| "—".to_owned(), opening);
         let capacity = find(&format!("combat.weapon_capacity.{key}")).unwrap_or_else(|| panic!("{name}: a capacity row")).value;
         let firearm = format!("Misfire {misfire} · Capacity {capacity}");
         assert!(line(name).notes.contains(&firearm), "`{firearm}` under the {name}: {:?}", line(name).notes);
-        printed.extend([table[1].clone(), firearm]);
+        printed.push(firearm);
     }
     assert!(printed.contains(&"Misfire 1-2 · Capacity 4".to_owned()), "the rifle's record states its misfire and capacity: {printed:?}");
     // STC-45 E3.17: the Inner Sea World Guide's Pistol states its misfire as `FUMBLERANGE:1`
     // (`iswg_equip_arms_armor.lst:26`), the token the oracle's sheet prints as `FIREARM.n.MISFIRE`.
     assert!(printed.contains(&"Misfire 1 · Capacity 1".to_owned()), "the pistol's record states its misfire as FUMBLERANGE: {printed:?}");
     let sword = line("Longsword");
-    assert!(sword.notes.iter().all(|note| !note.starts_with("Band ") && !note.starts_with("Misfire ")), "a melee weapon prints no band or firearm line: {:?}", sword.notes);
+    assert!(sword.notes.iter().all(|note| !note.starts_with("Range: ") && !note.starts_with("Misfire ")), "a melee weapon prints no band or firearm line: {:?}", sword.notes);
     // STC-45 E3.14: the Dagger's thrown line (`daggerthrown`) prints under its line, its attacks and
     // damage total, then its bands; no row of it prints as a line of its own.
     let thrown: Vec<String> = rows_of("combat.weapon_iterative_attack.daggerthrown.").iter().map(|row| format!("{:+}", row.value)).collect();
     let total = find("combat.weapon_damage_total.daggerthrown").map(opening).expect("the thrown dagger's damage total");
     let thrown = format!("Thrown: {}, {total}", thrown.join("/"));
-    let band = rows_of("combat.weapon_range_band.daggerthrown.").first().map(|row| format!("Band 1 ({}): {}", reach(row), opening(row))).expect("the thrown dagger's first band");
     let dagger = line("Dagger");
-    assert!(dagger.notes.contains(&thrown) && dagger.notes.contains(&band), "`{thrown}` and `{band}` under the Dagger: {:?}", dagger.notes);
+    assert!(dagger.notes.contains(&thrown), "`{thrown}` under the Dagger: {:?}", dagger.notes);
     assert!(weapons.rows.iter().all(|row| !row.label.contains("daggerthrown")), "no thrown row prints alone: {:?}", weapons.rows);
-    printed.extend([thrown, band]);
+    printed.push(thrown);
     let pdf = render(&root, &request(false, false, false));
     keep_pdf("swashbuckler-gunslinger-weapons", &pdf);
     let text = pdf_text(&pdf);
     for words in &printed {
         assert!(text.contains(words.as_str()), "`{words}` prints: {text}");
+    }
+}
+
+/// A ranged or thrown weapon prints its range bands on one line under its line, each band as its far
+/// distance and that band's value (`combat.weapon_range_band.<weapon>.<n>`: the reach its detail
+/// states, the row's value), `vs touch AC` where the engine says so: `Range: 20 ft. +12 vs touch AC,
+/// 40 ft. +10, ...`. A thrown weapon's bands are its thrown line's. The words the Weapons tab shows.
+/// A Swashbuckler 10 / Gunslinger 1 carrying a Pistol and a Dagger; with `PRINT_PF_BLOCKS_OUT` set
+/// the PDF is kept as `weapon-range-bands.pdf`.
+#[test]
+fn print_pf_blocks_weapons_print_each_band_as_distance_and_value() {
+    use codex::rules_core::character_input::CharacterClassLevel;
+    use codex::saved_character::local_store::SavedCharacterStore;
+    let root = seeded("weapons-range-bands", ALDRIC_ID);
+    let mut envelope = SavedCharacterStore::load(&root).expect("the seed's envelope loads");
+    envelope.character_input.chosen.class_levels = vec![
+        CharacterClassLevel { class_id: "class:swashbuckler".to_owned(), level: 10 },
+        CharacterClassLevel { class_id: "class:gunslinger".to_owned(), level: 1 },
+    ];
+    SavedCharacterStore::save(&envelope, &root).expect("the classes save");
+    hold(&root, "Pistol", ActiveState::SelectedInactive);
+    hold(&root, "Dagger (Base)", ActiveState::SelectedInactive);
+    let loaded = load_saved_character_at_root(&root).expect("the build loads");
+    let bands_of = |key: &str| -> Vec<&crate::character_hub::ExplanationDto> {
+        (1..).map_while(|n| loaded.explanations.iter().find(|row| row.id == format!("combat.weapon_range_band.{key}.{n}"))).collect()
+    };
+    // Typed here from the engine's words, not read through the print's code: `up to 20 ft.` and
+    // `21-40 ft.` read `20 ft.` and `40 ft.`.
+    let far = |row: &crate::character_hub::ExplanationDto| -> String {
+        let reach = row.detail.split_once('(').and_then(|(_, rest)| rest.split_once(')')).map(|(reach, _)| reach).expect("the band's reach");
+        reach.rsplit(['-', ' ']).nth(1).map(|feet| format!("{feet} ft.")).expect("the band's far distance")
+    };
+    let expected = |key: &str| -> String {
+        let bands = bands_of(key);
+        assert!(!bands.is_empty(), "{key}: the engine states range bands");
+        let words: Vec<String> = bands
+            .iter()
+            .map(|row| format!("{} {:+}{}", far(row), row.value, if row.detail.contains("Against touch AC.") { " vs touch AC" } else { "" }))
+            .collect();
+        format!("Range: {}", words.join(", "))
+    };
+    let pistol = expected("pistol");
+    let first = bands_of("pistol")[0];
+    assert!(pistol.starts_with(&format!("Range: 20 ft. {:+} vs touch AC, 40 ft. {:+}, ", first.value, first.value - 2)), "the pistol's first bands: {pistol}");
+    let dagger = expected("daggerthrown");
+    let document = sheet_document_at_root(&root, &request(false, false, false)).expect("the document builds");
+    let weapons = &all_weapons(&document);
+    let line = |name: &str| weapons.rows.iter().find(|row| row.label.starts_with(name)).unwrap_or_else(|| panic!("a line for {name}: {:?}", weapons.rows));
+    for (name, words) in [("Pistol", &pistol), ("Dagger", &dagger)] {
+        let bands: Vec<&String> = line(name).notes.iter().filter(|note| note.starts_with("Range") || note.starts_with("Band ")).collect();
+        assert_eq!(bands, [words], "{name}: one band line, distance and value: {:?}", line(name).notes);
+    }
+    let pdf = render(&root, &request(false, false, false));
+    keep_pdf("weapon-range-bands", &pdf);
+    // The note may wrap in its cell: compare without the spaces and line breaks.
+    let squeezed = |text: &str| text.split_whitespace().collect::<String>();
+    let text = squeezed(&pdf_text(&pdf));
+    for words in [&pistol, &dagger] {
+        assert!(text.contains(&squeezed(words)), "`{words}` prints: {text}");
+    }
+}
+
+/// Each box that holds an attack set (the Attack block's Melee and Ranged, a weapon's Attack cell)
+/// is sized for four values of two digits: a Fighter 16 (base attack +16, four attacks) prints each
+/// set on one line inside its box, as the looks measure it at their own font (`attack-look`,
+/// `weapons-look-sets`: the set's width against the box's room). Letter and A4.
+#[test]
+fn a_base_attack_sixteen_character_prints_each_attack_set_inside_its_box() {
+    use codex::rules_core::character_input::CharacterClassLevel;
+    use codex::saved_character::local_store::SavedCharacterStore;
+    let root = seeded("attack-sets-fit", ALDRIC_ID);
+    let mut envelope = SavedCharacterStore::load(&root).expect("the seed's envelope loads");
+    envelope.character_input.chosen.class_levels = vec![CharacterClassLevel { class_id: "class:fighter".to_owned(), level: 16 }];
+    SavedCharacterStore::save(&envelope, &root).expect("the class saves");
+    hold(&root, "Longbow", ActiveState::SelectedInactive);
+    let four = |set: &str| set.split('/').count() == 4;
+    for paper in [Paper::Letter, Paper::A4] {
+        let (document, _, pdf) = page_one_text(&root, paper, Vec::new());
+        keep_pdf(&format!("attack-sets-fit-{paper:?}"), &pdf);
+        let attack = document.blocks.iter().find(|block| block.id == "attack").expect("the Attack block");
+        for label in ["Melee", "Ranged"] {
+            let set = &attack.rows.iter().find(|row| row.label == label).unwrap_or_else(|| panic!("a {label} line")).values[0];
+            assert!(four(set), "{paper:?}: {label} prints four attacks: {set}");
+        }
+        let weapons = document.blocks.iter().find(|block| block.id == "weapons").expect("the Weapons block");
+        let cells: Vec<&String> = weapons.rows.iter().skip(1).filter_map(|row| row.values.first()).filter(|cell| four(cell)).collect();
+        assert!(cells.len() >= 2, "{paper:?}: the longsword and the longbow print four attacks in their Attack cells: {:?}", weapons.rows);
+        let boxes: Vec<serde_json::Value> = ["attack-look", "weapons-look-sets"]
+            .iter()
+            .flat_map(|label| crate::print::typst::look_metadata(&document, label).expect("the sheet typesets"))
+            .flat_map(|fact| fact["sets"].as_array().cloned().unwrap_or_default())
+            .collect();
+        let measured: Vec<&str> = boxes.iter().filter_map(|set| set["text"].as_str()).collect();
+        for set in attack.rows.iter().filter(|row| ["Melee", "Ranged"].contains(&row.label.as_str())).map(|row| &row.values[0]).chain(cells) {
+            assert!(measured.contains(&set.as_str()), "{paper:?}: the look measures `{set}`: {boxes:?}");
+        }
+        for set in &boxes {
+            assert_eq!(set["fits"], true, "{paper:?}: `{}` prints on one line inside its box: {set}", set["text"]);
+        }
     }
 }
 
@@ -2818,7 +3146,7 @@ fn print_pf_blocks_gear_properties() {
     let carried = &sections.iter().find(|(title, _)| *title == "Carried").expect("Carried").1;
     let dagger = carried.iter().find(|row| row.label.starts_with("Dagger")).unwrap_or_else(|| panic!("the dagger: {carried:?}"));
     assert_eq!(dagger.notes, ["Keen edge", "Glows faintly"], "the properties, under the line, as written");
-    let weapons = document.blocks.iter().find(|block| block.id == "weapons").expect("the Weapons block");
+    let weapons = &all_weapons(&document);
     let line = weapons.rows.iter().find(|row| row.label.starts_with("Dagger")).unwrap_or_else(|| panic!("the dagger's line: {:?}", weapons.rows));
     assert!(line.values[1].starts_with("2d4"), "the copy's die: {line:?}");
     let pdf = render(&root, &request(false, false, false));
@@ -2826,7 +3154,7 @@ fn print_pf_blocks_gear_properties() {
     let text = pdf_text(&pdf);
     let gear: String = text_between(&text, "Gear Item", "Money PP").split_whitespace().collect();
     assert!(gear.contains("Dagger1lbKeenedgeGlowsfaintly"), "the properties under the dagger: {gear}");
-    let weapons_text: String = text_between(&text, "Weapons Weapon", "Saving Throws").split_whitespace().collect();
+    let weapons_text: String = text[text.find("Other Weapons").expect("the Other Weapons block prints")..].split_whitespace().collect();
     assert!(weapons_text.contains("2d4"), "{weapons_text}");
 }
 
@@ -2852,7 +3180,7 @@ fn per_copy_weapon_rows_two_longswords_print_their_own_dice() {
     let totals: Vec<_> = loaded.explanations.iter().filter(|row| row.id.starts_with("combat.weapon_damage_total.longsword")).map(|row| row.id.as_str()).collect();
     assert_eq!(totals, ["combat.weapon_damage_total.longsword", "combat.weapon_damage_total.longsword.1"], "a row per copy whose total differs");
     let document = sheet_document_at_root(&root, &request(false, false, false)).expect("the document builds");
-    let weapons = document.blocks.iter().find(|block| block.id == "weapons").expect("the Weapons block");
+    let weapons = &all_weapons(&document);
     let damage: Vec<&str> = weapons.rows.iter().filter(|row| row.label.starts_with("Longsword")).map(|row| row.values[1].as_str()).collect();
     assert_eq!(damage.len(), 2, "one line per sword: {:?}", weapons.rows);
     assert!(damage[0].starts_with("1d8") && damage[1].starts_with("2d4"), "each sword its own die: {damage:?}");
@@ -2861,31 +3189,33 @@ fn per_copy_weapon_rows_two_longswords_print_their_own_dice() {
     let breakdown = math.blocks.iter().find(|block| block.id == "weaponsMath").expect("the Weapon Breakdown block");
     let dice: Vec<&str> = breakdown.rows.iter().filter(|row| row.label.starts_with("Longsword")).map(|row| row.values[1].as_str()).collect();
     assert_eq!(dice, ["1d8", "2d4"], "Show the math's Dice cell per copy");
-    let text: String = text_between(&pdf_text(&render(&root, &request(false, false, false))), "Weapons Weapon", "Saving Throws").split_whitespace().collect();
+    let printed = pdf_text(&render(&root, &request(false, false, false)));
+    let text: String = text_between(&printed, "Weapons Weapon", "Saving Throws").split_whitespace().chain(printed[printed.find("Other Weapons").expect("the Other Weapons block prints")..].split_whitespace()).collect();
     assert!(text.contains("1d8") && text.contains("2d4"), "{text}");
 }
 
-/// SD-42 E4.15: a character with one weapon per kind, or two copies that total the same, gets no
-/// per-copy row and no copy key on the wire: every seed, and Aldric holding two plain Daggers.
+/// Every copy is a line of its own: each Weapons row names its line (`copyRow`), the first
+/// copy of a kind its kind (`dagger`), a further one `<kind>.<n>`, and two plain Daggers each have a
+/// damage total, even where the two totals are the same.
 #[test]
 #[ignore = "slow"]
-fn per_copy_weapon_rows_one_per_kind_unchanged() {
-    let per_copy = |loaded: &crate::character_hub::LoadSavedCharacterResponse| -> Vec<String> {
-        let ids = loaded.explanations.iter().filter_map(|row| row.id.strip_prefix("combat.weapon_damage_total.")).filter(|key| key.contains('.')).map(str::to_owned);
-        let keys = loaded.weapon_damage.iter().filter_map(|w| serde_json::to_value(w).unwrap().get("copyRow").map(|value| value.to_string()));
-        ids.chain(keys).collect()
+fn per_copy_weapon_rows_every_copy_is_a_line() {
+    let lines = |loaded: &crate::character_hub::LoadSavedCharacterResponse, record: &str| -> Vec<Option<String>> {
+        loaded.weapon_damage.iter().filter(|w| w.weapon_record_key.as_deref() == Some(record)).map(|w| w.copy_row.clone()).collect()
     };
     for id in [ALDRIC_ID, ELOWEN_ID, TOMAS_ID] {
-        let root = seeded(&format!("per-copy-unchanged-{id}"), id);
+        let root = seeded(&format!("per-copy-lines-{id}"), id);
         let loaded = load_saved_character_at_root(&root).expect("the seed loads");
-        assert_eq!(per_copy(&loaded), Vec::<String>::new(), "{id}");
+        assert!(loaded.weapon_damage.iter().all(|w| w.copy_row.is_some()), "{id}: {:?}", loaded.weapon_damage);
     }
     let root = seeded("per-copy-two-daggers", ALDRIC_ID);
     hold(&root, "Dagger (Base)", ActiveState::SelectedInactive);
     hold(&root, "Dagger (Base)", ActiveState::SelectedInactive);
     let loaded = load_saved_character_at_root(&root).expect("Aldric loads");
-    assert_eq!(loaded.weapon_damage.iter().filter(|w| w.weapon_record_key.as_deref() == Some("Dagger (Base)")).count(), 2);
-    assert_eq!(per_copy(&loaded), Vec::<String>::new(), "two plain daggers share the kind's row");
+    assert_eq!(lines(&loaded, "Dagger (Base)"), [Some("dagger".to_owned()), Some("dagger.1".to_owned())]);
+    for line in ["dagger", "dagger.1"] {
+        assert!(loaded.explanations.iter().any(|row| row.id == format!("combat.weapon_damage_total.{line}")), "{line}");
+    }
 }
 
 /// SD-41 E4.1 (`decisions.md §25, §28`): identical copies print as one stack, `<name> ×<pieces>`
@@ -3242,6 +3572,10 @@ fn print_pf_blocks_spell_page_prints_a_psions_power_points_with_a_box_per_point(
     assert_eq!((line.label.as_str(), line.values.clone()), ("Power points per day", vec![points.to_string(), format!("1 of {known}"), highest.to_string()]));
     let printed = spells.rows.iter().find(|row| row.kind == "spell" && row.label == power).unwrap_or_else(|| panic!("{power}'s line: {:?}", spells.rows));
     assert_eq!(printed.values[0], "1", "{power} at power level 1");
+    // The powers known is the one cap (the line above): the class record's per-level known table
+    // (`class_chassis.psion.spells_known.spell_level_N`) is no level line and no `N of M` count.
+    let levels: Vec<(&str, &str)> = spells.rows.iter().filter(|row| row.kind == "level").map(|row| (row.label.as_str(), row.values[2].as_str())).collect();
+    assert_eq!(levels, vec![("Power level 1", "1 / 0")], "one power level line, no per-level known cap: {:?}", spells.rows);
     let fact = look_fact(&document, "spells-look");
     assert_eq!(fact["power-boxes"].as_u64(), Some(u64::try_from(points).expect("points")), "one blank box per power point: {fact}");
     let pdf = render(&root, &request(false, false, false));
@@ -3294,6 +3628,57 @@ fn print_pf_blocks_spell_page_prints_an_archetypes_granted_casting_class() {
             assert!(text[at..].contains(&format!("1 of {known} / 0")), "the number known prints: {text}");
         }
     }
+}
+
+/// A monster class's casting on the printed spell page: the character holds its race's racial hit
+/// dice and `levels`, and knows one 1st-level spell of `slug`'s list. The page prints one line for
+/// the caster, and its level-1 line is the engine's `<prefix>.total_spells_per_day.spell_level_1`
+/// and `spells_known` rows.
+fn assert_monster_tabled_caster_prints_its_spell_rows(slug: &str, prefix: &str, race: &str, levels: &[(&str, u8)]) {
+    use codex::rules_core::character_input::{AcquisitionMode, CharacterClassLevel, SpellSelection};
+    use codex::rules_core::pilot_compute::class_chassis_sheet_rules::racial_class_level;
+    use codex::rules_core::rules_catalog::class_spell_levels::class_spell_list_entries;
+    use codex::saved_character::local_store::SavedCharacterStore;
+    let class_id = format!("class:{slug}");
+    let spell = class_spell_list_entries(&class_id).expect("the class's spell list").into_iter().find(|(_, level)| *level == 1).expect("a 1st-level spell").0;
+    let root = seeded(&format!("spell-page-{slug}"), ALDRIC_ID);
+    let mut envelope = SavedCharacterStore::load(&root).expect("the seed's envelope loads");
+    let (racial_class, hit_dice) = racial_class_level(race).expect("the race's racial hit dice");
+    envelope.character_input.chosen.race_id = race.to_owned();
+    envelope.character_input.chosen.class_levels = std::iter::once(CharacterClassLevel { class_id: racial_class, level: hit_dice })
+        .chain(levels.iter().map(|(class_id, level)| CharacterClassLevel { class_id: (*class_id).to_owned(), level: *level }))
+        .collect();
+    envelope.character_input.chosen.selected_feats.clear();
+    envelope.character_input.chosen.spells_selected = vec![SpellSelection { spell_id: spell.to_owned(), source_class_id: class_id.clone(), acquisition_mode: AcquisitionMode::Known }];
+    SavedCharacterStore::save(&envelope, &root).expect("the character saves");
+    let loaded = load_saved_character_at_root(&root).expect("the character loads");
+    let row = |what: &str| loaded.explanations.iter().find(|row| row.id == format!("{prefix}.{what}.spell_level_1")).unwrap_or_else(|| panic!("{slug}: the engine's {what} row")).value;
+    let (per_day, known) = (row("total_spells_per_day"), row("spells_known"));
+    let document = sheet_document_at_root(&root, &request(false, false, false)).expect("the document builds");
+    let spells = document.blocks.iter().find(|block| block.id == "spells").expect("the Spells block");
+    let classes: Vec<&str> = spells.rows.iter().filter(|row| row.kind == "class").map(|row| row.label.as_str()).collect();
+    assert_eq!(classes, [super::words_of(slug)], "{slug}: the caster's line");
+    let level_one = spells.rows.iter().find(|row| row.kind == "level" && row.label == "Level 1").unwrap_or_else(|| panic!("{slug}: a level-1 line: {:?}", spells.rows));
+    assert_eq!(level_one.values[1..], [per_day.to_string(), format!("1 of {known} / 0")], "{slug}: the engine's per day and spells known");
+    assert!(spells.rows.iter().any(|row| row.kind == "spell" && row.label == spell), "{slug}: {spell}'s line: {:?}", spells.rows);
+}
+
+/// A Naga (Guardian) with Guardian Naga 12, the level its table opens 1st-level spells.
+#[test]
+fn print_pf_blocks_a_guardian_naga_tabled_caster_prints_its_spell_rows() {
+    assert_monster_tabled_caster_prints_its_spell_rows("guardian_naga", "class_spell.b1.guardian_naga", "race:naga (guardian)", &[("class:guardian_naga", 12)]);
+}
+
+/// A Naga (Spirit) with Spirit Naga 10, the level its table opens 1st-level spells.
+#[test]
+fn print_pf_blocks_a_spirit_naga_tabled_caster_prints_its_spell_rows() {
+    assert_monster_tabled_caster_prints_its_spell_rows("spirit_naga", "class_spell.b1.spirit_naga", "race:naga (spirit)", &[("class:spirit_naga", 10)]);
+}
+
+/// A Couatl holding only its racial hit dice: its race grants Sorcerer/Cleric (Arcane) caster level 9.
+#[test]
+fn print_pf_blocks_a_couatls_sorcerer_cleric_arcane_tabled_caster_prints_its_spell_rows() {
+    assert_monster_tabled_caster_prints_its_spell_rows("sorcerer_cleric_arcane", "class_spell.ce.sorcerer_cleric_arcane", "race:couatl", &[]);
 }
 
 /// E3.3 (`decisions.md §22` "2: A": the Spellbook prints spells only; R3: PCGen's 3x5 cards as the
@@ -3380,13 +3765,13 @@ fn print_pf_blocks_bio_prints_every_detail_then_notes_then_ruled_lines() {
         let printed = PrintRequest { paper, campaigns: vec![campaign.clone()], ..request(false, false, true) };
         let document = sheet_document_at_root(&root, &printed).expect("the document builds");
         let at = document.blocks.iter().position(|block| block.id == "characterDetails").expect("the details print");
-        assert_eq!(document.blocks[at - 1].id, "bioTitle", "{tag}: the details open the Bio section");
+        assert_eq!(document.blocks[at - 2].id, "bioTitle", "{tag}: the Languages line, then the details, open the Bio section");
         assert_eq!(document.blocks[at].look.name(), "bio", "{tag}: the details print in the bio look");
         let pdf = render(&root, &printed);
         let pages = page_count(&pdf);
         let on_pages = pages_text(&pdf_text(&pdf), &document.title, pages);
         // SD-43 E2.4: the Rest and Recovery block follows on the page after the details page.
-        let at = on_pages.iter().position(|page| page.starts_with("Bio Details")).unwrap_or_else(|| panic!("{tag}: a page opens with the details: {on_pages:?}"));
+        let at = on_pages.iter().position(|page| page.starts_with("Bio Languages")).unwrap_or_else(|| panic!("{tag}: a page opens with the details: {on_pages:?}"));
         assert!(on_pages.last().is_some_and(|last| last.starts_with("Rest and Recovery")), "{tag}: the rest block is the last page: {on_pages:?}");
         let page = &on_pages[at];
         let values = [
@@ -3443,11 +3828,11 @@ fn print_pf_blocks_no_identity_block_before_the_bio() {
         assert!(document.blocks.iter().all(|block| block.heading != "Identity" && block.id != "bioNotes"), "{tag}: no Identity or bioNotes block");
         let ids: Vec<&str> = document.blocks.iter().map(|block| block.id).collect();
         let title = ids.iter().position(|id| *id == "bioTitle").expect("the Bio section prints");
-        assert_eq!(ids.iter().position(|id| *id == "characterDetails"), Some(title + 1), "{tag}: the details are the Bio section's first block: {ids:?}");
+        assert_eq!(ids.iter().position(|id| *id == "characterDetails"), Some(title + 2), "{tag}: the details follow the Languages, the Bio section's first blocks: {ids:?}");
         assert_eq!(ids.iter().filter(|id| **id == "characterDetails").count(), 1, "{tag}: the details print once");
         let text = pdf_text(&render(&root, &printed));
         assert!(!text.contains("Identity"), "{tag}: no Identity heading prints: {text}");
-        let before = &text[..text.find("Bio Details").expect("the Bio section opens with the details")];
+        let before = &text[..text.find("Bio Languages").expect("the Bio section opens with the details")];
         for label in ["Alignment", "Deity", "Player", "Vision"] {
             assert!(!before.contains(label), "{tag}: `{label}` prints only on the Bio page");
         }
@@ -3747,13 +4132,13 @@ fn with_notes(root: &Path, notes: &str) {
 fn print_pf_blocks_each_section_is_a_list() {
     let root = seeded("section-lists", ALDRIC_ID);
     with_notes(&root, ALDRIC_NOTES);
-    let page_one = ["portrait", "languages", "nameCampaign", "armorClass", "speed", "squareBlock", "weapons", "attack", "saves", "resistances", "conditionalBonuses", "abilities", "skills"];
+    let page_one = ["portrait", "nameCampaign", "armorClass", "speed", "squareBlock", "weapons", "attack", "saves", "resistances", "conditionalBonuses", "abilities", "skills"];
     let expected: [(Section, Option<&str>, Vec<&str>); 8] = [
         (Section::Main, None, page_one.to_vec()),
         (Section::Feats, Some("Abilities and Feats"), vec!["feats", "chosenAbilities", "classFeatures", "actions", "spells", "custom", "pets"]),
         (Section::Inventory, Some("Inventory"), vec!["defense", "gear", "money"]),
         (Section::Spellbook, Some("Spellbook"), vec!["spellbook"]),
-        (Section::Bio, Some("Bio"), vec!["characterDetails", "restAndRecovery"]),
+        (Section::Bio, Some("Bio"), vec!["languages", "characterDetails", "restAndRecovery"]),
         (Section::Progression, Some("Progression"), vec!["showProgression"]),
         (Section::Math, Some("Math"), vec!["initiativeMath", "savesMath", "skillsMath", "weaponsMath", "math"]),
         (Section::Notes, Some("Notes"), vec!["notes"]),
@@ -4143,8 +4528,8 @@ fn print_pf_blocks_rest_prints_the_wizard_elf_rows_after_the_bio_page_and_the_ov
     let printed = PrintRequest { paper: Paper::Letter, sections: Some(only(Section::Bio)), campaigns: Vec::new() };
     let document = sheet_document_at_root(&root, &printed).expect("the document builds");
     let ids: Vec<&str> = document.blocks.iter().map(|block| block.id).collect();
-    assert_eq!(ids, ["bioTitle", "characterDetails", "restAndRecovery"], "the rest block closes the Bio section");
-    let rest = &document.blocks[2];
+    assert_eq!(ids, ["bioTitle", "languages", "characterDetails", "restAndRecovery"], "the rest block closes the Bio section");
+    let rest = &document.blocks[3];
     assert_eq!(rest.heading, "Rest and Recovery");
     let rows: Vec<(&str, Vec<&str>)> = rest.rows.iter().map(|row| (row.label.as_str(), row.notes.iter().map(String::as_str).collect())).collect();
     assert_eq!(
@@ -4165,7 +4550,7 @@ fn print_pf_blocks_rest_prints_the_wizard_elf_rows_after_the_bio_page_and_the_ov
     }
     let pages = page_count(&pdf);
     let on_pages = pages_text(&pdf_text(&pdf), &document.title, pages);
-    let details = on_pages.iter().position(|page| page.starts_with("Bio Details")).expect("the details page");
+    let details = on_pages.iter().position(|page| page.starts_with("Bio Languages")).expect("the details page");
     let after = on_pages.iter().position(|page| page.starts_with("Rest and Recovery")).unwrap_or_else(|| panic!("a page opens with the rest block: {on_pages:?}"));
     assert!(after > details, "the rest block prints after the bio page");
     assert!(on_pages[after].contains("Core Rulebook, p.218"), "{}", on_pages[after]);

@@ -1,0 +1,48 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-23T09:30:20Z",
+  "data": {
+    "key": "Celestial Boon ~ Lymnieris ~ Undo Maturation",
+    "name": "Undo Maturation",
+    "description": "If you have performed your daily obedience, you once per day with a successful touch attack, you can rewind the sands of time for a single creature, causing the target to revert to the previous age category, taking all the appropriate penalties to mental ability scores without any of the benefits to physical ability scores. If the target is an adult, it gains the simple young creature template. If the target already has the simple young creature template, it rejuvenates even further, reducing all its ability scores by 2 (to a minimum score of 1) and decreasing its size by an additional step.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Celestial Boon ~ Lymnieris ~ Undo Maturation"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Faith Based Boon.SpecialQuality.Supernatural"
+      },
+      {
+        "key": "DESC",
+        "value": "If you have performed your daily obedience, you once per day with a successful touch attack, you can rewind the sands of time for a single creature, causing the target to revert to the previous age category, taking all the appropriate penalties to mental ability scores without any of the benefits to physical ability scores. If the target is an adult, it gains the simple young creature template. If the target already has the simple young creature template, it rejuvenates even further, reducing all its ability scores by 2 (to a minimum score of 1) and decreasing its size by an additional step."
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.18"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/campaign_setting/chronicle_of_the_righteous/cotr_abilities_faith.lst",
+    "sha256": "f967b6a5176362a17b09f65462059957cc4dacd80c7abe188bfaf644f50b7d0d",
+    "line": 174,
+    "record_key": "Celestial Boon ~ Lymnieris ~ Undo Maturation"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

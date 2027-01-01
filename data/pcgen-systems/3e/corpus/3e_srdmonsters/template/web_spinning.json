@@ -1,0 +1,112 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:57:25Z",
+  "data": {
+    "key": "Web Spinning",
+    "name": "Web Spinning",
+    "raw_tokens": [
+      {
+        "key": "VISIBLE",
+        "value": "NO"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "srdmonstersvermin"
+      },
+      {
+        "key": "DEFINE",
+        "value": "MonstrousSpiderWebEscapeDC|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "MonstrousSpiderWebBreakDC|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "MonstrousSpiderWebHp|0"
+      },
+      {
+        "key": "BONUS",
+        "value": "SKILL|Hide,Spot|4|TYPE=Racial"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|MonstrousSpiderWebEscapeDC|14"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|MonstrousSpiderWebBreakDC|20"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|WebEscapeDC|MonstrousSpiderWebEscapeDC"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|WebBreakDC|MonstrousSpiderWebBreakDC"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|WebHitPoints|MonstrousSpiderWebHp"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|MonstrousSpiderWebEscapeDC,MonstrousSpiderWebBreakDC,MonstrousSpiderWebHp|2|PRESIZEEQ:T"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|MonstrousSpiderWebEscapeDC,MonstrousSpiderWebBreakDC,MonstrousSpiderWebHp|4|PRESIZEEQ:S"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|MonstrousSpiderWebEscapeDC,MonstrousSpiderWebBreakDC,MonstrousSpiderWebHp|6|PRESIZEEQ:M"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|MonstrousSpiderWebEscapeDC,MonstrousSpiderWebBreakDC,MonstrousSpiderWebHp|12|PRESIZEEQ:L"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|MonstrousSpiderWebEscapeDC,MonstrousSpiderWebBreakDC,MonstrousSpiderWebHp|14|PRESIZEEQ:H"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|MonstrousSpiderWebEscapeDC,MonstrousSpiderWebBreakDC,MonstrousSpiderWebHp|16|PRESIZEEQ:G"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|MonstrousSpiderWebEscapeDC,MonstrousSpiderWebBreakDC,MonstrousSpiderWebHp|18|PRESIZEEQ:C"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Web"
+      },
+      {
+        "key": "REMOVABLE",
+        "value": "YES"
+      },
+      {
+        "key": "SUBRACE",
+        "value": "Web Spinning"
+      }
+    ],
+    "description": null
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/wizards_of_the_coast/srd/monsters/srd_templates_creatures.lst",
+    "sha256": "fa3c99e894b6b24fdcf810372649786aedaf199d0303cd5ba60ea705f41d2f05",
+    "line": 39,
+    "record_key": "Web Spinning"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:simple_filename_kind_ingest"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

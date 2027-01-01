@@ -1,0 +1,81 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-15T11:51:14Z",
+  "data": {
+    "key": "Belkzen War Drummer ~ Deadly Rhythm",
+    "name": "Deadly Rhythm",
+    "class": "Skald",
+    "description": "During his raging song, a Belkzen war drummer can draw clubs and greatclubs as a free action as if he had the Quick Draw feat. The war drummer gains a +%1 bonus on damage rolls for attacks made with clubs or greatclubs.|WarDrummerDamageBonus|PRECLASS:1,Skald=3 The war drummer gains Improved Critical with the club or the greatclub as a bonus feat.|PRECLASS:1,Skald=6",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Belkzen War Drummer ~ Deadly Rhythm"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Skald Class Features.BelkzenWarDrummerClassFeatures.SpecialQuality.Extraordinary"
+      },
+      {
+        "key": "DEFINE",
+        "value": "WarDrummerDamageBonus|0"
+      },
+      {
+        "key": "DESC",
+        "value": "During his raging song, a Belkzen war drummer can draw clubs and greatclubs as a free action as if he had the Quick Draw feat."
+      },
+      {
+        "key": "DESC",
+        "value": " The war drummer gains a +%1 bonus on damage rolls for attacks made with clubs or greatclubs.|WarDrummerDamageBonus|PRECLASS:1,Skald=3"
+      },
+      {
+        "key": "DESC",
+        "value": " The war drummer gains Improved Critical with the club or the greatclub as a bonus feat.|PRECLASS:1,Skald=6"
+      },
+      {
+        "key": "ABILITY",
+        "value": "FEAT|VIRTUAL|Improved Critical (Club)|PRECLASS:1,Skald=6"
+      },
+      {
+        "key": "ABILITY",
+        "value": "FEAT|VIRTUAL|Improved Critical (Greatclub)|PRECLASS:1,Skald=6"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|WarDrummerDamageBonus|min(5,((SkaldLVL+1)/4))"
+      },
+      {
+        "key": "BONUS",
+        "value": "WEAPONPROF=Club|DAMAGE|WarDrummerDamageBonus"
+      },
+      {
+        "key": "BONUS",
+        "value": "WEAPONPROF=Greatclub|DAMAGE|WarDrummerDamageBonus"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.19"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/advanced_class_origins/aco_abilities_class.lst",
+    "sha256": "774655ff930b470196459b838950bf0e7ec0a32ba615056e9608d2a13abd3f5a",
+    "line": 324,
+    "record_key": "Belkzen War Drummer ~ Deadly Rhythm"
+  },
+  "wiring_class": "computed",
+  "wiring_class_signals": [
+    "computed:pre_guard",
+    "derived:bonus"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

@@ -1,0 +1,207 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-26T22:38:31Z",
+  "data": {
+    "key": "Codex-Named Unit (class_35e_undead_undeadclasses_lst_127)",
+    "name": "Codex-Named Unit (class_35e_undead_undeadclasses_lst_127)",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "NAMEISPI",
+        "value": "YES"
+      },
+      {
+        "key": "HD",
+        "value": "10"
+      },
+      {
+        "key": "TYPE",
+        "value": "PC.Prestige"
+      },
+      {
+        "key": "MAXLEVEL",
+        "value": "10"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.44-46"
+      },
+      {
+        "key": "BONUS",
+        "value": "COMBAT|BASEAB|classlevel(\"APPLIEDAS=NONEPIC\")|TYPE=Base.REPLACE"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|BASE.Reflex,BASE.Will|classlevel(\"APPLIEDAS=NONEPIC\")/3"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|BASE.Fortitude|0*classlevel(\"APPLIEDAS=NONEPIC\")"
+      }
+    ],
+    "class_lines": [
+      {
+        "line": 129,
+        "head": "CLASS:[redacted PI]",
+        "raw_tokens": [
+          {
+            "key": "PREABILITY",
+            "value": "1,CATEGORY=FEAT,Iron Will"
+          },
+          {
+            "key": "PREALIGN",
+            "value": "LG,LN,LE"
+          },
+          {
+            "key": "PRECHECKBASE",
+            "value": "1,Will=5"
+          }
+        ]
+      },
+      {
+        "line": 131,
+        "head": "CLASS:[redacted PI]",
+        "raw_tokens": [
+          {
+            "key": "STARTSKILLPTS",
+            "value": "2"
+          },
+          {
+            "key": "CSKILL",
+            "value": "Concentration|TYPE=Craft|Diplomacy|Heal|Hide|Intimidate|Knowledge (arcana)|Knowledge (religion)|Move Silently|TYPE=Profession|Ride|Sense Motive"
+          }
+        ]
+      },
+      {
+        "line": 132,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Lure of Darkness ~ [redacted PI]|Undying Loyalty ~ [redacted PI]"
+          },
+          {
+            "key": "TEMPLATE",
+            "value": "[redacted PI]"
+          }
+        ]
+      },
+      {
+        "line": 133,
+        "head": "2",
+        "raw_tokens": [
+          {
+            "key": "VISION",
+            "value": "Darkvision (60')"
+          }
+        ]
+      },
+      {
+        "line": 134,
+        "head": "3",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "VAR|TurnResistance|2"
+          },
+          {
+            "key": "DEFINE",
+            "value": "TurnResistance|0"
+          },
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Turn Resistance ~ [redacted PI]"
+          }
+        ]
+      },
+      {
+        "line": 135,
+        "head": "4",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Bonds of Death ~ [redacted PI]"
+          }
+        ]
+      },
+      {
+        "line": 136,
+        "head": "5",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Aura of Doom ~ [redacted PI]"
+          }
+        ]
+      },
+      {
+        "line": 137,
+        "head": "6",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "SKILL|Diplomacy|-2"
+          },
+          {
+            "key": "BONUS",
+            "value": "SKILL|Intimidate|2"
+          },
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Energy Drain ~ [redacted PI]"
+          }
+        ]
+      },
+      {
+        "line": 138,
+        "head": "7",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "VAR|TurnResistance|2"
+          }
+        ]
+      },
+      {
+        "line": 139,
+        "head": "8",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Incorporeality ~ [redacted PI]"
+          }
+        ]
+      },
+      {
+        "line": 140,
+        "head": "10",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Darkness form Darkness ~ [redacted PI]"
+          }
+        ]
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/alderac_entertainment_group/undead/undeadclasses.lst",
+    "sha256": "6c9bb922461b6bb1f7a74527cee7c6f2ca98c6eb030bc0a86a2a46294f02c4c3",
+    "line": 127,
+    "record_key": "Codex-Named Unit (class_35e_undead_undeadclasses_lst_127)"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "PI-REDACTED",
+  "pi_field": "name,class_lines",
+  "pi_marker": "redacted",
+  "codex_generated_name": true,
+  "rename": {
+    "reason": "name_pi_blocked",
+    "coordinate": "35e_undead:undeadclasses.lst:127"
+  }
+}

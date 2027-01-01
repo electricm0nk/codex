@@ -1,0 +1,72 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:42:42Z",
+  "data": {
+    "key": "Crush",
+    "name": "Crush",
+    "description": "DC %1",
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "SpecialAttack.Extraordinary"
+      },
+      {
+        "key": "VISIBLE",
+        "value": "YES"
+      },
+      {
+        "key": "DEFINE",
+        "value": "CrushDice|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "CrushDamageDie|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "CrushBonusDamage|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "CrushDC|0"
+      },
+      {
+        "key": "DESC",
+        "value": "DC %1|CrushDC|PREVAREQ:CrushDice,0"
+      },
+      {
+        "key": "DESC",
+        "value": "%1d%2+%3 (DC %4)|CrushDice|CrushDamageDie|CrushBonusDamage|CrushDC|PREVARGT:CrushDice,0"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|CrushDC|DefaultDCCon"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|CrushDC|2|PREABILITY:1,CATEGORY=FEAT,Ability Focus (Crush)"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/wizards_of_the_coast/rsrd/basics/rsrd_abilities_race.lst",
+    "sha256": "7de9eb26fecc48989a24b8ae1815a34795fa4bdd638078a45da02a3f654a8023",
+    "line": 3167,
+    "record_key": "Crush"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

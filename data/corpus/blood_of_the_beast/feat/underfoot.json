@@ -1,0 +1,30 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-16T00:51:06Z",
+  "data": {
+    "key": "Underfoot",
+    "category": "Combat",
+    "name": "Underfoot",
+    "description": "You clamber in and around your enemies' personal space to devastating effect. Benefit: You are able to share a space with a hostile creature at least one size category larger than you. You gain a +2 shield bonus to your AC while occupying an opponent's space, as well as a +2 bonus on all attack rolls against the creature whose space you share. Creatures you share a square with take a -2 penalty on all concentration checks. Entering a space occupied by an opponent provokes an attack of opportunity. This ability does not stack with similar abilities providing a creature benefits for being in another creature's space, such as a mouser swashbuckler's underfoot attack deed. Special: This feat counts as the Disruptive feat for the purpose of qualifying for other feats that have Disruptive as a prerequisite.",
+    "prerequisites": [
+      "PREABILITY:1,CATEGORY=Special Ability,Ratfolk ~ Swarming",
+      "PREABILITY:1,CATEGORY=FEAT,Dodge",
+      "PRETEXT:Dodge, swarming racial trait."
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/blood_of_the_beast/botb_feats.lst",
+    "sha256": "75613a886d39499ffe50f160d344fc57598034187463bfbc070dfa34393a3023",
+    "line": 28,
+    "record_key": "Underfoot"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

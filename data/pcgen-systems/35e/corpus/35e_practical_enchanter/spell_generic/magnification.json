@@ -1,0 +1,80 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:22:50Z",
+  "data": {
+    "key": "Magnification",
+    "name": "Magnification",
+    "description": "Magnification can be applied to any one sense, either to allow the user to examine the very small at very close range, or to allow the user to examine things further away as if they were nearer. Regardless of which application is selected, the spell provides x10 magnification - albeit with all the usual problems of a narrow field of view and the jerkiness of small movements being magnified. Where relevant, and the effect isn't obvious, a +5 circumstance bonus is in order. While nowhere near as powerful as effects like scrying, magnification has plenty of uses - especially when attempting to gather information - something which should be a vital concern to most low-level parties.",
+    "raw_tokens": [
+      {
+        "key": "CLASSES",
+        "value": "ALL=0"
+      },
+      {
+        "key": "SCHOOL",
+        "value": "Enchantment"
+      },
+      {
+        "key": "COMPS",
+        "value": "V, S"
+      },
+      {
+        "key": "CASTTIME",
+        "value": "One Standard Action"
+      },
+      {
+        "key": "RANGE",
+        "value": "Touch"
+      },
+      {
+        "key": "TARGETAREA",
+        "value": "one creature"
+      },
+      {
+        "key": "DURATION",
+        "value": "(CASTERLEVEL*10) minutes."
+      },
+      {
+        "key": "SAVEINFO",
+        "value": "Will Negates"
+      },
+      {
+        "key": "SPELLRES",
+        "value": "Yes (Harmless)"
+      },
+      {
+        "key": "PRETEMPLATE",
+        "value": "1,01 - Allow Hedge Magic Spells for non-feat users"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.132"
+      },
+      {
+        "key": "DESC",
+        "value": "Magnification can be applied to any one sense, either to allow the user to examine the very small at very close range, or to allow the user to examine things further away as if they were nearer. Regardless of which application is selected, the spell provides x10 magnification - albeit with all the usual problems of a narrow field of view and the jerkiness of small movements being magnified. Where relevant, and the effect isn't obvious, a +5 circumstance bonus is in order."
+      },
+      {
+        "key": "DESC",
+        "value": "While nowhere near as powerful as effects like scrying, magnification has plenty of uses - especially when attempting to gather information - something which should be a vital concern to most low-level parties."
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/distant_horizons_games/the_practical_enchanter/practical_enchanter_spells.lst",
+    "sha256": "246d323484d4d225c6b33012838872f113a5f2c3df1cf0f4e942293d6bf84778",
+    "line": 626,
+    "record_key": "Magnification"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

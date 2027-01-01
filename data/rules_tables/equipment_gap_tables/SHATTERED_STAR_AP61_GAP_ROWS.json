@@ -1,0 +1,173 @@
+{
+  "format": "codex.rules_tables/1",
+  "table": "equipment_gap_tables/SHATTERED_STAR_AP61_GAP_ROWS",
+  "licence": {
+    "license": "OGL",
+    "book": "equipment_gap_tables",
+    "screen": "pi_screening::classify_field",
+    "pi_hits": [],
+    "redacted": []
+  },
+  "rows": [
+    {
+      "book": "AP61",
+      "key": "Injection Spear",
+      "name": "Injection Spear",
+      "category": "General",
+      "cost_gp": 60.0,
+      "weight_lbs": 8.0,
+      "description": "Can be used to inject target with liquid on a hit; hods up to 5 doses",
+      "name_pi_citation": null
+    },
+    {
+      "book": "AP61",
+      "key": "Second-Story Harness",
+      "name": "Second-Story Harness",
+      "category": "General",
+      "cost_gp": 55.0,
+      "weight_lbs": 3.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "AP61",
+      "key": "Cat Burglar's Boots",
+      "name": "Cat Burglar's Boots",
+      "category": "General",
+      "cost_gp": 2000.0,
+      "weight_lbs": 1.0,
+      "description": "1/day, as an immediate action, reroll any one failed Acrobatics, Climb, or Stealth check. Can hold a set of masterwork thieves' tools in secret pocket.",
+      "name_pi_citation": null
+    },
+    {
+      "book": "AP61",
+      "key": "Extraction Scarificator",
+      "name": "Extraction Scarificator",
+      "category": "General",
+      "cost_gp": 2500.0,
+      "weight_lbs": 1.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "AP61",
+      "key": "Paradox Box",
+      "name": "Paradox Box",
+      "category": "General",
+      "cost_gp": 5000.0,
+      "weight_lbs": 30.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "AP61",
+      "key": "Pendant of the Souk",
+      "name": "Pendant of the Souk",
+      "category": "General",
+      "cost_gp": 4000.0,
+      "weight_lbs": null,
+      "description": "+2 on saving throws to disbelieve illusion effects",
+      "name_pi_citation": null
+    },
+    {
+      "book": "AP61",
+      "key": "Shard of Envy",
+      "name": "Shard of Envy",
+      "category": "General",
+      "cost_gp": 0.0,
+      "weight_lbs": 1.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "AP61",
+      "key": "Shard of Gluttony",
+      "name": "Shard of Gluttony",
+      "category": "General",
+      "cost_gp": 0.0,
+      "weight_lbs": 1.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "AP61",
+      "key": "Shard of Greed",
+      "name": "Shard of Greed",
+      "category": "General",
+      "cost_gp": 0.0,
+      "weight_lbs": 1.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "AP61",
+      "key": "Shard of Lust",
+      "name": "Shard of Lust",
+      "category": "General",
+      "cost_gp": 0.0,
+      "weight_lbs": 1.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "AP61",
+      "key": "Shard of Pride",
+      "name": "Shard of Pride",
+      "category": "General",
+      "cost_gp": 0.0,
+      "weight_lbs": 1.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "AP61",
+      "key": "Shard of Sloth",
+      "name": "Shard of Sloth",
+      "category": "General",
+      "cost_gp": 0.0,
+      "weight_lbs": 1.0,
+      "description": "Gain +4 insight bonus to concentration and caster level checks",
+      "name_pi_citation": null
+    },
+    {
+      "book": "AP61",
+      "key": "Shard of Wrath",
+      "name": "Shard of Wrath",
+      "category": "General",
+      "cost_gp": 0.0,
+      "weight_lbs": 1.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "AP61",
+      "key": "Poison (Abysium Powder)",
+      "name": "Poison (Abysium Powder)",
+      "category": "General",
+      "cost_gp": 900.0,
+      "weight_lbs": 0.0,
+      "description": "Ingested; Fort DC 18; Onset 10 minutes; Freq 1 minute (6); Effect 1d4 Con dmp plus nausea; Cure 2 saves",
+      "name_pi_citation": null
+    },
+    {
+      "book": "AP61",
+      "key": "Poison (Cytillesh Extract)",
+      "name": "Poison (Cytillesh Extract)",
+      "category": "General",
+      "cost_gp": 800.0,
+      "weight_lbs": 0.0,
+      "description": "Ingested; Fort DC 18; Freq 1 hour (8); Effect lose all memory of previous hour, cannot form new memories while poisoned; Cure 2 saves",
+      "name_pi_citation": null
+    },
+    {
+      "book": "AP61",
+      "key": "Poison (Frostspore)",
+      "name": "Poison (Frostspore)",
+      "category": "General",
+      "cost_gp": 100.0,
+      "weight_lbs": 0.0,
+      "description": "Ingested or injury; Fort DC 13; Freq 1 round (6); Effect d6 cold dmg plus staggered for 1 round; Cure 2 saves",
+      "name_pi_citation": null
+    }
+  ]
+}

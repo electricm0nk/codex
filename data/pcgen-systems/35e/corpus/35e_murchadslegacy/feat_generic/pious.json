@@ -1,0 +1,84 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:27:19Z",
+  "data": {
+    "key": "Pious",
+    "name": "Pious",
+    "description": "The character has great faith in a power and draws from that power's influence",
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "FEAT"
+      },
+      {
+        "key": "TYPE",
+        "value": "Background"
+      },
+      {
+        "key": "!PREABILITY",
+        "value": "1,CATEGORY=FEAT,TYPE.Background"
+      },
+      {
+        "key": "PREDEITY",
+        "value": "1,Y"
+      },
+      {
+        "key": "PREPCLEVEL",
+        "value": "MAX=1"
+      },
+      {
+        "key": "PRESKILL",
+        "value": "1,Knowledge (Religion)=1"
+      },
+      {
+        "key": "DESC",
+        "value": "The character has great faith in a power and draws from that power's influence"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|Fortitude|3|TYPE=Divine|PREDEITY:1,Denarka,Donica,Gontier,Voporix"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|Will|3|TYPE=Divine|PREDEITY:1,Arina,Aquan,Pyrna,Geoan"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|Fortitude|3|TYPE=Divine|!PREDEITY:1,Arina,Aquan,Pyrna,Geoan,Denarka,Donica,Gontier,Voporix"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.16"
+      },
+      {
+        "key": "TEMPDESC",
+        "value": "Apply this if your DM is allowing you to apply this feat to Reflex rather than Fortitude"
+      },
+      {
+        "key": "TEMPBONUS",
+        "value": "PC|SAVE|Reflex|3|TYPE=Divine"
+      },
+      {
+        "key": "TEMPBONUS",
+        "value": "PC|SAVE|Fortitude|-3"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/parents_basement_games/murchads_legacy/murchadslegacy_feats.lst",
+    "sha256": "724e9a29f49936b38baaba2879d1feb7d0a51dd6409c069c0ee80b9016ee4db1",
+    "line": 17,
+    "record_key": "Pious"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

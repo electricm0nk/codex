@@ -1,0 +1,48 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T18:13:41Z",
+  "data": {
+    "key": "Talent ~ Call of Nature",
+    "name": "Call of Nature",
+    "description": "You have an affinity to nature. You can calm animals with a CHA check, you leave no tracks in natural environments, and are unhindered by natural undergrowth.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Talent ~ Call of Nature"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Talent"
+      },
+      {
+        "key": "TYPE",
+        "value": "Talent"
+      },
+      {
+        "key": "DESC",
+        "value": "You have an affinity to nature. You can calm animals with a CHA check, you leave no tracks in natural environments, and are unhindered by natural undergrowth."
+      },
+      {
+        "key": "COST",
+        "value": "1"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "sagaborn_rpg/lone_wanderer_entertainment/campaign/srs_abilities.lst",
+    "sha256": "edfacba0170dc0aeadd1a20817bf3b4326e6be6df34cdd43e4c7adfb56925be1",
+    "line": 265,
+    "record_key": "Talent ~ Call of Nature"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

@@ -1,0 +1,26 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T02:23:27Z",
+  "data": {
+    "key": "Defoliate",
+    "school": "Necromancy",
+    "level": 1,
+    "description": "You hurl a tiny ball of negative energy, destroying plant life in either a 60-ft. line or a 10-ft.-radius spread."
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/sargava_the_lost_colony/stlc_spells.lst",
+    "sha256": "2ef76ce09096d59b78fcd7aa1538b342066782551ab2beb959061f5418cbf2e8",
+    "line": 9,
+    "record_key": "Defoliate"
+  },
+  "wiring_class": "derived",
+  "wiring_class_signals": [
+    "derived:range_keyword"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

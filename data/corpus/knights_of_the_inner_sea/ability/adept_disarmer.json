@@ -1,0 +1,52 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-23T09:44:44Z",
+  "data": {
+    "key": "Order of the Penitent ~ Adept Disarmer",
+    "name": "Adept Disarmer",
+    "description": "The cavalier gains Improved Disarm as a bonus feat. In addition, whenever he makes a successful disarm check, as long as he has at least one hand free and the dropped item can be held in one hand, he can automatically pick up the dropped item in his free hand.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Order of the Penitent ~ Adept Disarmer"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Extraordinary.CavalierOrderAbility.SpecialQuality"
+      },
+      {
+        "key": "DESC",
+        "value": "The cavalier gains Improved Disarm as a bonus feat. In addition, whenever he makes a successful disarm check, as long as he has at least one hand free and the dropped item can be held in one hand, he can automatically pick up the dropped item in his free hand."
+      },
+      {
+        "key": "ABILITY",
+        "value": "FEAT|AUTOMATIC|Improved Disarm"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.24"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/knights_of_the_inner_sea/kotis_abilities.lst",
+    "sha256": "2b1f6abb7bd7deafff5503145acaa1c8ae1968f639a530a19376d1eb3e3c97f3",
+    "line": 65,
+    "record_key": "Order of the Penitent ~ Adept Disarmer"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

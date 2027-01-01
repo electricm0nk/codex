@@ -1,0 +1,81 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T06:47:31Z",
+  "data": {
+    "key": "Oni Bloodline ~ Hedonistic Master",
+    "name": "Hedonistic Master",
+    "class": "Sorcerer",
+    "description": "You fully embrace your oni heritage to unlock its maximum potential. You gain the ability to change your shape between your natural form and that of any one Large humanoid creature of the giant subtype at will (as the spell giant form I). You must choose which creature you wish to be able to change into when you reach 20th level; once you make this decision, you cannot change it. You can switch between your forms at will, and can assume your giant form for as long as you want. In addition, you gain SR %1, and whenever you cast a spell of the charm or compulsion subschool, the spell's DC increases by +2.|Sorcerer_OniHedonisticMaster_SR",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Oni Bloodline ~ Hedonistic Master"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Class Feature.Sorcerer Class Feature.Oni Bloodline ~ Power LVL 20.Sorcerer Bloodline Power.SpecialQuality.Special Quality.Supernatural"
+      },
+      {
+        "key": "PREABILITY",
+        "value": "1,CATEGORY=Special Ability,Sorcerer Bloodline ~ Oni"
+      },
+      {
+        "key": "PREVARGTEQ",
+        "value": "Sorcerer_Oni_BloodlineProgressionLVL,20"
+      },
+      {
+        "key": "DEFINE",
+        "value": "Sorcerer_Oni_BloodlinePower20LVL|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "Sorcerer_OniHedonisticMaster_SR|0"
+      },
+      {
+        "key": "DESC",
+        "value": "You fully embrace your oni heritage to unlock its maximum potential. You gain the ability to change your shape between your natural form and that of any one Large humanoid creature of the giant subtype at will (as the spell giant form I). You must choose which creature you wish to be able to change into when you reach 20th level; once you make this decision, you cannot change it. You can switch between your forms at will, and can assume your giant form for as long as you want. In addition, you gain SR %1, and whenever you cast a spell of the charm or compulsion subschool, the spell's DC increases by +2.|Sorcerer_OniHedonisticMaster_SR"
+      },
+      {
+        "key": "BONUS",
+        "value": "DC|SUBSCHOOL.Charm,SUBSCHOOL.Compulsion|2"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|Sorcerer_OniHedonisticMaster_SR|6+Sorcerer_Oni_BloodlinePower20LVL"
+      },
+      {
+        "key": "SR",
+        "value": "Sorcerer_OniHedonisticMaster_SR"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.28"
+      },
+      {
+        "key": "ASPECT",
+        "value": "ChildAbility|OniBloodlinePowers"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/dragon_empires_primer/dep_abilities_class.lst",
+    "sha256": "9332ba433bcfbd4843e5899a2112c7c5a0eb65bca2aafef4b37e94666aa2220a",
+    "line": 99,
+    "record_key": "Oni Bloodline ~ Hedonistic Master"
+  },
+  "wiring_class": "computed",
+  "wiring_class_signals": [
+    "computed:pre_guard",
+    "derived:bonus"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

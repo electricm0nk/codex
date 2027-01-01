@@ -1,0 +1,60 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:22:14Z",
+  "data": {
+    "key": "Basic Upgrade ~ Damaging",
+    "name": "Basic Upgrade / Damaging",
+    "description": "(6 CP). In place of the usual turn/destroy result you may distribute (Magnitude) d6 of damage among any targets within range you would normally harm up to a limit of (Intensity) d6 against any one target. This is considered Divine-type damage. Game masters may opt to make this the default system for Channeling.ChannelingOutput. In this case characters may buy access to the usual turn/destroy results for +6 CP.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Basic Upgrade ~ Damaging"
+      },
+      {
+        "key": "SORTKEY",
+        "value": "Channel_3f"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Paths.Channeling.ChannelingOutput.ChannelingBasicUpgrade"
+      },
+      {
+        "key": "PREABILITY",
+        "value": "1,CATEGORY=Special Ability,TYPE.ChannelingBase"
+      },
+      {
+        "key": "DESC",
+        "value": "(6 CP). In place of the usual turn/destroy result you may distribute (Magnitude) d6 of damage among any targets within range you would normally harm up to a limit of (Intensity) d6 against any one target. This is considered Divine-type damage. Game masters may opt to make this the default system for Channeling.ChannelingOutput. In this case characters may buy access to the usual turn/destroy results for +6 CP."
+      },
+      {
+        "key": "COST",
+        "value": "6"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.68"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/distant_horizons_games/eclipse_d20_classless/eclipse_abilities_paths.lst",
+    "sha256": "3f67f3883b6c75ba41ab60f4619ac522fd536197d3783e68a97c1a082beb50d5",
+    "line": 64,
+    "record_key": "Basic Upgrade ~ Damaging"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

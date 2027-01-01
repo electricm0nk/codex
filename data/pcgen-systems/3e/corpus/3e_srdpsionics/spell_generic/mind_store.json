@@ -1,0 +1,150 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:57:34Z",
+  "data": {
+    "key": "Mind Store",
+    "name": "Mind Store",
+    "description": "Store your personality against future need",
+    "raw_tokens": [
+      {
+        "key": "TYPE",
+        "value": "Psionic"
+      },
+      {
+        "key": "CLASSES",
+        "value": "Psion=8"
+      },
+      {
+        "key": "STAT",
+        "value": "INT"
+      },
+      {
+        "key": "SCHOOL",
+        "value": "Metacreativity"
+      },
+      {
+        "key": "COMPS",
+        "value": "Ma"
+      },
+      {
+        "key": "CASTTIME",
+        "value": "10 minutes"
+      },
+      {
+        "key": "RANGE",
+        "value": "Touch"
+      },
+      {
+        "key": "TARGETAREA",
+        "value": "One storage crystal"
+      },
+      {
+        "key": "DURATION",
+        "value": "Instantaneous"
+      },
+      {
+        "key": "SAVEINFO",
+        "value": "None"
+      },
+      {
+        "key": "SPELLRES",
+        "value": "No"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "srdpsionicpowersijklmnop"
+      },
+      {
+        "key": "DESC",
+        "value": "Store your personality against future need|!PRERULE:1,DisplayFullSpell"
+      }
+    ],
+    "mods": [
+      {
+        "path": "3e/wizards_of_the_coast/srd/psionics/srd_spells_psionic.lst",
+        "line": 519,
+        "raw_tokens": [
+          {
+            "key": "DESC",
+            "value": "This power makes a storage crystal containing the essence of the manifester's living mind (this power can't be used on a dead subject). Until such time as the manifester perishes, the storage crystal is utterly inert. If the manifester is slain at some later date, his or her soul transfers into the storage crystal, which begins to dimly glow. Upon transference, the manifester's physical remains (should they still exist) become inert matter and cannot thereafter be restored to life. The transfer from the slain body to the storage crystal works over any distance, physical or extradimensional, unless some sort of special planar geometry supersedes the transfer. Once the storage crystal is activated by the manifester's physical body's demise, the character has the abilities of a psicrystal of the appropriate level, plus all the powers he or she knew and the power points possessed when mind store was manifested, but at one level lower. The character has thirty days to grow an organic body, after which time his or her sentience fades and the character's soul passes on if it hasn't entered a new body. To grow a body, the character (in the storage crystal) must spend ten days in uninterrupted solitude. The body's constituent parts are pulled as ectoplasm from the Astral Plane, and slowly molded and transformed into a living, breathing body that is an exact duplicate of the character's body at the time he or she mamifested mind store (the crystal itself slowly breaks down and becomes a part of the new organic body). When the ten days are completed, the character completely and totally inhabits the new body. The character possesses all the abilities he or she possessed when mind store was manifested, at one level lower, but the character has none of his or her equipment. If the growing body is struck for any amount of damage, it is destroyed and the character's soul passes on. Conceivably, a character could manifest mind switch to utilize a temporary body, but only an evil psion would smash the storage crystal with an imbedded mind in order to permanently usurp the subject's organic body (unless the subject is, itself, irredeemably evil).|PRERULE:1,DisplayFullSpell"
+          }
+        ]
+      }
+    ],
+    "effective_tokens": [
+      {
+        "key": "TYPE",
+        "value": "Psionic"
+      },
+      {
+        "key": "CLASSES",
+        "value": "Psion=8"
+      },
+      {
+        "key": "STAT",
+        "value": "INT"
+      },
+      {
+        "key": "SCHOOL",
+        "value": "Metacreativity"
+      },
+      {
+        "key": "COMPS",
+        "value": "Ma"
+      },
+      {
+        "key": "CASTTIME",
+        "value": "10 minutes"
+      },
+      {
+        "key": "RANGE",
+        "value": "Touch"
+      },
+      {
+        "key": "TARGETAREA",
+        "value": "One storage crystal"
+      },
+      {
+        "key": "DURATION",
+        "value": "Instantaneous"
+      },
+      {
+        "key": "SAVEINFO",
+        "value": "None"
+      },
+      {
+        "key": "SPELLRES",
+        "value": "No"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "srdpsionicpowersijklmnop"
+      },
+      {
+        "key": "DESC",
+        "value": "Store your personality against future need|!PRERULE:1,DisplayFullSpell"
+      },
+      {
+        "key": "DESC",
+        "value": "This power makes a storage crystal containing the essence of the manifester's living mind (this power can't be used on a dead subject). Until such time as the manifester perishes, the storage crystal is utterly inert. If the manifester is slain at some later date, his or her soul transfers into the storage crystal, which begins to dimly glow. Upon transference, the manifester's physical remains (should they still exist) become inert matter and cannot thereafter be restored to life. The transfer from the slain body to the storage crystal works over any distance, physical or extradimensional, unless some sort of special planar geometry supersedes the transfer. Once the storage crystal is activated by the manifester's physical body's demise, the character has the abilities of a psicrystal of the appropriate level, plus all the powers he or she knew and the power points possessed when mind store was manifested, but at one level lower. The character has thirty days to grow an organic body, after which time his or her sentience fades and the character's soul passes on if it hasn't entered a new body. To grow a body, the character (in the storage crystal) must spend ten days in uninterrupted solitude. The body's constituent parts are pulled as ectoplasm from the Astral Plane, and slowly molded and transformed into a living, breathing body that is an exact duplicate of the character's body at the time he or she mamifested mind store (the crystal itself slowly breaks down and becomes a part of the new organic body). When the ten days are completed, the character completely and totally inhabits the new body. The character possesses all the abilities he or she possessed when mind store was manifested, at one level lower, but the character has none of his or her equipment. If the growing body is struck for any amount of damage, it is destroyed and the character's soul passes on. Conceivably, a character could manifest mind switch to utilize a temporary body, but only an evil psion would smash the storage crystal with an imbedded mind in order to permanently usurp the subject's organic body (unless the subject is, itself, irredeemably evil).|PRERULE:1,DisplayFullSpell"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/wizards_of_the_coast/srd/psionics/srd_spells_psionic.lst",
+    "sha256": "ed72e3f02073614a34e6876366c9caf6a1d53798152b4cff66f823979b85a4b6",
+    "line": 209,
+    "record_key": "Mind Store"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

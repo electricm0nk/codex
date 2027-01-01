@@ -5,7 +5,7 @@
     "cost_gp": 150.0,
     "description": "Subject is invisible for 1 min./level or until it attacks.",
     "key": "Scroll of Invisibility",
-    "name": "Scroll",
+    "name": "Scroll of Invisibility",
     "raw_bonus_chains": [],
     "raw_tokens": [
       {

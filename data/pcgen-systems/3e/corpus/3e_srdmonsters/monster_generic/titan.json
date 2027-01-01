@@ -1,0 +1,140 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:57:25Z",
+  "data": {
+    "key": "Titan",
+    "name": "Titan",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "SIZE",
+        "value": "H"
+      },
+      {
+        "key": "MOVE",
+        "value": "Walk,90"
+      },
+      {
+        "key": "FACE",
+        "value": "5,5"
+      },
+      {
+        "key": "REACH",
+        "value": "15"
+      },
+      {
+        "key": "VISION",
+        "value": "Darkvision (60')"
+      },
+      {
+        "key": "LANGBONUS",
+        "value": "Celestial,Common,Draconic,Sylvan"
+      },
+      {
+        "key": "BONUS",
+        "value": "COMBAT|AC|13|TYPE=NaturalArmor"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|STR|26"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|DEX|2"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|CON|12"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|INT|10"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|WIS|10"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|CHA|8"
+      },
+      {
+        "key": "MONCSKILL",
+        "value": "Bluff|Climb|Concentration|Jump|Listen|Perform|Sense Motive|Spot|Swim|TYPE=Knowledge"
+      },
+      {
+        "key": "AUTO",
+        "value": "LANG|Giant"
+      },
+      {
+        "key": "AUTO",
+        "value": "WEAPONPROF|Warhammer|Javelin"
+      },
+      {
+        "key": "LEGS",
+        "value": "2"
+      },
+      {
+        "key": "SR",
+        "value": "25"
+      },
+      {
+        "key": "DR",
+        "value": "15/+1"
+      },
+      {
+        "key": "SKILLMULT",
+        "value": "1"
+      },
+      {
+        "key": "MONSTERCLASS",
+        "value": "Titan:20"
+      },
+      {
+        "key": "RACETYPE",
+        "value": "Outsider"
+      },
+      {
+        "key": "HITDICEADVANCEMENT",
+        "value": "30,60"
+      },
+      {
+        "key": "CR",
+        "value": "21"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "srdmonsterst"
+      },
+      {
+        "key": "SPELLS",
+        "value": "Innate|TIMES=ATWILL|CASTERLEVEL=20|Alter Self,16|Bless,15|Charm Person or Animal,16|Commune with Nature,17|Cure Light Wounds,13|Eyebite,18|Fire Storm,20|Halt Undead,15|Hold Monster,17|Invisibility,15|Levitate,14|Light,13|Magic Circle against Evil,15|Mirror Image,14|Pass without Trace,13|Persistent Image,17|Produce Flame,14|Remove Curse,16|Remove Fear,13|Shield,13|Speak with Plants,15|Summon Nature's Ally II,14|Summon Swarm,14|Whispering Wind,14"
+      },
+      {
+        "key": "SPELLS",
+        "value": "Innate|TIMES=2|CASTERLEVEL=20|Astral Projection,21|Etherealness,20"
+      },
+      {
+        "key": "KIT",
+        "value": "1|CG"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/wizards_of_the_coast/srd/monsters/srd_races_st.lst",
+    "sha256": "323a47b06df64c07568c1081e1a00f9fba9b5db10ce78c54babe09241aa3b1d9",
+    "line": 41,
+    "record_key": "Titan"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

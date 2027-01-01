@@ -1,0 +1,88 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-27T01:05:02Z",
+  "data": {
+    "key": "Monk ~ Martial Arts",
+    "name": "Martial Arts",
+    "description": "At 1st level, your practice of martial arts gives you mastery of combat styles that use unarmed strikes and monk weapons, which are shortswords and any simple melee weapons that don't have the two-handed or heavy property. You gain the following benefits while you are unarmed or wielding only monk weapons and you aren't wearing armor or wielding a shield: * You can use Dexterity instead of Strength for the attack and damage rolls of your unarmed strikes and monk weapons. * You can roll a d%1 in place of the normal damage of your unarmed strike or monk weapon. * When you use the Attack action with an unarmed strike or a monk weapon on your turn, you can make one unarmed strike as a bonus action. For example, if you take the Attack action and attack with a quarterstaff, you can also make an unarmed strike as a bonus action, assuming you haven't already taken a bonus action this turn. Certain monasteries use specialized forms of the monk weapons. For example, you might use a club that is two lengths of wood connected by a short chain (called a nunchaku) or a sickle with a shorter, straighter blade (called a kama). Whatever name you use for a monk weapon, you can use the game statistics provided for the weapon in chapter 5.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Monk ~ Martial Arts"
+      },
+      {
+        "key": "SORTKEY",
+        "value": "Class"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Monk Class Feature.Class Feature.SpecialQuality.Class Feature"
+      },
+      {
+        "key": "DEFINE",
+        "value": "MonkDamageDiceType|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "MonkUnarmedDice|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "MonkUnarmedDieSize|0"
+      },
+      {
+        "key": "DESC",
+        "value": "At 1st level, your practice of martial arts gives you mastery of combat styles that use unarmed strikes and monk weapons, which are shortswords and any simple melee weapons that don't have the two-handed or heavy property. You gain the following benefits while you are unarmed or wielding only monk weapons and you aren't wearing armor or wielding a shield: * You can use Dexterity instead of Strength for the attack and damage rolls of your unarmed strikes and monk weapons. * You can roll a d%1 in place of the normal damage of your unarmed strike or monk weapon. * When you use the Attack action with an unarmed strike or a monk weapon on your turn, you can make one unarmed strike as a bonus action. For example, if you take the Attack action and attack with a quarterstaff, you can also make an unarmed strike as a bonus action, assuming you haven't already taken a bonus action this turn. Certain monasteries use specialized forms of the monk weapons. For example, you might use a club that is two lengths of wood connected by a short chain (called a nunchaku) or a sickle with a shorter, straighter blade (called a kama). Whatever name you use for a monk weapon, you can use the game statistics provided for the weapon in chapter 5.|MonkDamageDiceType"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Internal|AUTOMATIC|Monk Unarmed Damage LVL 1|PRECLASS:1,Monk=1"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Internal|AUTOMATIC|Monk Unarmed Damage LVL 5|PRECLASS:1,Monk=5"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Internal|AUTOMATIC|Monk Unarmed Damage LVL 12|PRECLASS:1,Monk=12"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Internal|AUTOMATIC|Monk Unarmed Damage LVL 17|PRECLASS:1,Monk=17"
+      },
+      {
+        "key": "BONUS",
+        "value": "COMBAT|TOHIT.MonkWeaponSpecial,DAMAGE.MonkWeaponSpecial|max(DEX,STR)-STR"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|MonkDamageDiceType|4+(2*(MonkLVL>=5))+(2*(MonkLVL>=11))+(2*(MonkLVL>=17))"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p."
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "5e/wizards_of_the_coast/srd5/srd5_abilities_class.lst",
+    "sha256": "615449ff06930c4c5adb0c0600296050aff7bb25b56d0a2e6c59674d7e603876",
+    "line": 580,
+    "record_key": "Monk ~ Martial Arts"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

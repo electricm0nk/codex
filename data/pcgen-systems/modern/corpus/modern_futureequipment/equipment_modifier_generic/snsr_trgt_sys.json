@@ -1,0 +1,72 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T18:02:58Z",
+  "data": {
+    "key": "SNSR_TRGT_SYS",
+    "name": "Targeting System",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "SNSR_TRGT_SYS"
+      },
+      {
+        "key": "TYPE",
+        "value": "Transportation.Starship"
+      },
+      {
+        "key": "VISIBLE",
+        "value": "QUALIFY"
+      },
+      {
+        "key": "ITYPE",
+        "value": "TargetSys"
+      },
+      {
+        "key": "REPLACES",
+        "value": "SNSR_IMP_TRGT_SYS"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "FutureStarship"
+      },
+      {
+        "key": "PRETYPE",
+        "value": "1,PL6,PL7,PL8,PL9"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|sGunnerAB|1|PREVAREQ:sSize,6"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|sGunnerAB|2|PREVAREQ:sSize,7"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|sGunnerAB|3|PREVAREQ:sSize,8"
+      },
+      {
+        "key": "SPROP",
+        "value": "Sensors (Targeting System), Lic(+1)"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "modern/wizards_of_the_coast/msrd/future/future_equipment/futureequipment_equipmods_starships.lst",
+    "sha256": "1f2fb2bf7d1b411090e20b3a19297ba48d56a1f96a50442fa9bdb3f584fd747c",
+    "line": 223,
+    "record_key": "SNSR_TRGT_SYS"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

@@ -1,0 +1,68 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:42:42Z",
+  "data": {
+    "key": "Turn Resistance",
+    "name": "Turn Resistance",
+    "description": "When resolving a turn, rebuke, command, or bolster attempt, add +%1 number to your Hit Dice total (total %2).",
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "SpecialQuality.Extraordinary.Resistance"
+      },
+      {
+        "key": "VISIBLE",
+        "value": "YES"
+      },
+      {
+        "key": "DEFINE",
+        "value": "TurnResistBonus|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "TurnResistEHD|0"
+      },
+      {
+        "key": "DESC",
+        "value": "+%1|TurnResistBonus|PREVARGT:TurnResistBonus,0"
+      },
+      {
+        "key": "DESC",
+        "value": "When resolving a turn, rebuke, command, or bolster attempt, add +%1 number to your Hit Dice total (total %2).|TurnResistBonus|TurnResistEHD"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|TurnResistEHD|TL+TurnResistBonus"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "TypesSubtypesAbilities"
+      },
+      {
+        "key": "ASPECT",
+        "value": "Ability Bonus|+%1|TurnResistBonus"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/wizards_of_the_coast/rsrd/basics/rsrd_abilities_race.lst",
+    "sha256": "7de9eb26fecc48989a24b8ae1815a34795fa4bdd638078a45da02a3f654a8023",
+    "line": 3469,
+    "record_key": "Turn Resistance"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

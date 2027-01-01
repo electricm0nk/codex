@@ -1,0 +1,28 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-15T01:31:35Z",
+  "data": {
+    "key": "Focused Outsider Expertise",
+    "category": "Combat",
+    "name": "Focused Outsider Expertise",
+    "description": "You've learned to attack in a way that stymies the natural resistances common in outsiders. Your weapon attacks ignore a number of points of damage reduction equal to half your favored enemy (outsider [any one]) bonus. This feat allows you to ignore only damage reduction that is normally bypassed by chaotic-, evil-, good-, or lawful-aligned weapons. Against outsiders that match your favored enemy subtype, the amount of damage reduction and hardness you ignore is equal to your full favored class bonus.",
+    "prerequisites": [
+      "PREABILITY:1,CATEGORY=Special Ability,Favored Enemy ~ Favored Enemy ~ Outsider (Air),Favored Enemy ~ Favored Enemy ~ Outsider (Chaotic),Favored Enemy ~ Favored Enemy ~ Outsider (Earth),Favored Enemy ~ Favored Enemy ~ Outsider (Evil),Favored Enemy ~ Favored Enemy ~ Outsider (Fire),Favored Enemy ~ Favored Enemy ~ Outsider (Good),Favored Enemy ~ Favored Enemy ~ Outsider (Lawful),Favored Enemy ~ Favored Enemy ~ Outsider (Native),Favored Enemy ~ Favored Enemy ~ Outsider (Water)"
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/monster_hunters_handbook/mhh_feats.lst",
+    "sha256": "d53f15d515248e36d82b0213a832a1a791506f478f2c5985ad573942b076e2fc",
+    "line": 20,
+    "record_key": "Focused Outsider Expertise"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

@@ -1,0 +1,26 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T03:04:07Z",
+  "data": {
+    "key": "Brackish Spell",
+    "category": "Metamagic",
+    "name": "Brackish Spell",
+    "description": "You can conjure a seawater orb to protect yourself. This feat can be applied only to spells with the water descriptor. You can modify the spell to surround you with a thin sheath of brackish salt water in addition to the spell's normal effect. You gain DR/piercing equal to the spell's level for 1 round after you finish casting the spell. After this round, the water collapses into a briny puddle and the effect ends. A brackish spell does not use up a higher-level spell slot than the spell's actual level.",
+    "prerequisites": null
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/elemental_masters_handbook/emh_feats.lst",
+    "sha256": "b2e21788dc11732d036d7312add2daaa33c816424a844f1a25c1b1d84fff691e",
+    "line": 8,
+    "record_key": "Brackish Spell"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

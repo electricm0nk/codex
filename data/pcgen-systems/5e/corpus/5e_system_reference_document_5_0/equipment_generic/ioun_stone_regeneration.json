@@ -1,0 +1,56 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-27T01:05:03Z",
+  "data": {
+    "key": "Ioun Stone (Regeneration)",
+    "name": "Ioun Stone (Regeneration)",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "TYPE",
+        "value": "Attunement.Legendary"
+      },
+      {
+        "key": "DEFINE",
+        "value": "Attunement_Ioun_Stone_Regeneration|0"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "srd5"
+      },
+      {
+        "key": "SOURCELINK",
+        "value": "http://www.5esrd.com/gamemastering/magic-items/"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|Attunement_Ioun_Stone_Regeneration|1"
+      },
+      {
+        "key": "SPROP",
+        "value": "Attuned to Item - You regain 15 hit points at the end of each hour this pearly white spindle orbits your head, provided that you have at least 1 hit point.|PREABILITY:1,CATEGORY=Attunement,Ioun Stone (Regeneration)"
+      },
+      {
+        "key": "SPROP",
+        "value": "Not attuned to Item|!PREABILITY:1,CATEGORY=Attunement,Ioun Stone (Regeneration)"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "5e/wizards_of_the_coast/srd5/srd5_equip_magic.lst",
+    "sha256": "818fb7ba08a116e02c191b61c97b24340cd5776c8f4562dde6a7a4b9c25a1fd2",
+    "line": 296,
+    "record_key": "Ioun Stone (Regeneration)"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

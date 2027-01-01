@@ -1,0 +1,206 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:47:52Z",
+  "data": {
+    "key": "Card Sharp",
+    "name": "Card Sharp",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "HD",
+        "value": "6"
+      },
+      {
+        "key": "TYPE",
+        "value": "PC.Prestige"
+      },
+      {
+        "key": "MAXLEVEL",
+        "value": "10"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.17"
+      },
+      {
+        "key": "BONUS",
+        "value": "COMBAT|BASEAB|classlevel(\"APPLIEDAS=NONEPIC\")*3/4|TYPE=Base.REPLACE"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|BASE.Fortitude|max((classlevel(\"APPLIEDAS=NONEPIC\")-1)/2,0)"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|BASE.Reflex,BASE.Will|classlevel(\"APPLIEDAS=NONEPIC\")/2+2"
+      },
+      {
+        "key": "FACT",
+        "value": "Abb|Cds"
+      }
+    ],
+    "class_lines": [
+      {
+        "line": 25,
+        "head": "CLASS:Card Sharp",
+        "raw_tokens": [
+          {
+            "key": "PRESKILL",
+            "value": "4,Bluff=6,Gamblin'=9,Sleight o' Hand=9,Spot=6"
+          },
+          {
+            "key": "PRETOTALAB",
+            "value": "4"
+          }
+        ]
+      },
+      {
+        "line": 27,
+        "head": "CLASS:Card Sharp",
+        "raw_tokens": [
+          {
+            "key": "STARTSKILLPTS",
+            "value": "6"
+          },
+          {
+            "key": "CSKILL",
+            "value": "Appraise|Bluff|Diplomacy|Disguise|Gamblin'|Gather Information|Holdout|TYPE=Knowledge|Listen|Perform|Pick Pocket|Ridicule|Search|Sense Motive|Sleight o' Hand|Spot|Tale Tellin'"
+          }
+        ]
+      },
+      {
+        "line": 28,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "AUTO",
+            "value": "WEAPONPROF|TYPE=Simple|TYPE=Pistol|TYPE=Rifle|TYPE=Shotgun"
+          }
+        ]
+      },
+      {
+        "line": 29,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "FEAT|AUTOMATIC|Firearms Proficiency (Pistol)|Firearms Proficiency (Rifle)|Firearms Proficiency (Shotgun)|Simple Weapon Proficiency"
+          }
+        ]
+      },
+      {
+        "line": 31,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "SAB",
+            "value": "Cheatin' %|Cheating"
+          },
+          {
+            "key": "SAB",
+            "value": "Card Sense"
+          },
+          {
+            "key": "SAB",
+            "value": "Detect Tells"
+          },
+          {
+            "key": "BONUS",
+            "value": "VAR|Cheating|1"
+          },
+          {
+            "key": "DEFINE",
+            "value": "Cheating|0"
+          }
+        ]
+      },
+      {
+        "line": 32,
+        "head": "2",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "ABILITYPOOL|Dinero|1"
+          }
+        ]
+      },
+      {
+        "line": 33,
+        "head": "3",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "VAR|Cheating|1"
+          }
+        ]
+      },
+      {
+        "line": 34,
+        "head": "4",
+        "raw_tokens": [
+          {
+            "key": "SAB",
+            "value": "Gambler's Circuit"
+          }
+        ]
+      },
+      {
+        "line": 35,
+        "head": "5",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "ABILITYPOOL|Dinero|1"
+          }
+        ]
+      },
+      {
+        "line": 36,
+        "head": "6",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "VAR|Cheating|1"
+          }
+        ]
+      },
+      {
+        "line": 37,
+        "head": "8",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "ABILITYPOOL|Dinero|1"
+          }
+        ]
+      },
+      {
+        "line": 38,
+        "head": "10",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "VAR|Cheating|1"
+          }
+        ]
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "deadlands/pinnacle_entertainment/deadlands/the_way_of_the_gun/waygunclasses.lst",
+    "sha256": "2394ac2a981301b8668ffb8dac7770ee739a22f39221028a02c03fc0832b34d2",
+    "line": 23,
+    "record_key": "Card Sharp"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

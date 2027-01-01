@@ -1,0 +1,132 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:30:32Z",
+  "data": {
+    "key": "Bonus Spell Points (Ranger)",
+    "name": "Bonus Spell Points (Ranger)",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "Internal"
+      },
+      {
+        "key": "DEFINE",
+        "value": "Spell_Points_Ranger_Bonus|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "RangerSpellStatScore|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "RangerSpellLVL|0"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Internal|AUTOMATIC|Bonus Spell Points ~ Ranger 12|PREVAREQ:RangerSpellStatScore,1"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Internal|AUTOMATIC|Bonus Spell Points ~ Ranger 14|PREVAREQ:RangerSpellStatScore,2"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Internal|AUTOMATIC|Bonus Spell Points ~ Ranger 16|PREVAREQ:RangerSpellStatScore,3"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Internal|AUTOMATIC|Bonus Spell Points ~ Ranger 18|PREVAREQ:RangerSpellStatScore,4"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Internal|AUTOMATIC|Bonus Spell Points ~ Ranger 20|PREVAREQ:RangerSpellStatScore,5"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Internal|AUTOMATIC|Bonus Spell Points ~ Ranger 22|PREVAREQ:RangerSpellStatScore,6"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Internal|AUTOMATIC|Bonus Spell Points ~ Ranger 24|PREVAREQ:RangerSpellStatScore,7"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Internal|AUTOMATIC|Bonus Spell Points ~ Ranger 26|PREVAREQ:RangerSpellStatScore,8"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Internal|AUTOMATIC|Bonus Spell Points ~ Ranger 28|PREVAREQ:RangerSpellStatScore,9"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Internal|AUTOMATIC|Bonus Spell Points ~ Ranger 30|PREVAREQ:RangerSpellStatScore,10"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Internal|AUTOMATIC|Bonus Spell Points ~ Ranger 32|PREVAREQ:RangerSpellStatScore,11"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Internal|AUTOMATIC|Bonus Spell Points ~ Ranger 34|PREVAREQ:RangerSpellStatScore,12"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Internal|AUTOMATIC|Bonus Spell Points ~ Ranger 36|PREVAREQ:RangerSpellStatScore,13"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Internal|AUTOMATIC|Bonus Spell Points ~ Ranger 38|PREVAREQ:RangerSpellStatScore,14"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Internal|AUTOMATIC|Bonus Spell Points ~ Ranger 40|PREVAREQ:RangerSpellStatScore,15"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Internal|AUTOMATIC|Bonus Spell Points ~ Ranger 42|PREVAREQ:RangerSpellStatScore,16"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Internal|AUTOMATIC|Bonus Spell Points ~ Ranger 44|PREVAREQ:RangerSpellStatScore,17"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Internal|AUTOMATIC|Bonus Spell Points ~ Ranger 46|PREVAREQ:RangerSpellStatScore,18"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Internal|AUTOMATIC|Bonus Spell Points ~ Ranger 48|PREVAREQ:RangerSpellStatScore,19"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Internal|AUTOMATIC|Bonus Spell Points ~ Ranger 50|PREVARGTEQ:RangerSpellStatScore,20"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|RangerSpellStatScore|(WISSCORE-10)/2"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|RangerSpellLVL|(\"RangerLVL>3\")+(\"RangerLVL>7\")+(\"RangerLVL>10\")+(\"RangerLVL>13\")"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/wizards_of_the_coast/unearthed_arcana/ua_abilities.lst",
+    "sha256": "1bc02a89fbfa8806d9bdd110914cd369f00521a34e8f40efb6a1f2305fdab340",
+    "line": 233,
+    "record_key": "Bonus Spell Points (Ranger)"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

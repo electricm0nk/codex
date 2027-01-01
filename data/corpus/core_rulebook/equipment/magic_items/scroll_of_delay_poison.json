@@ -5,7 +5,7 @@
     "cost_gp": 150.0,
     "description": "Stops poison from harming target for 1 hour/level.",
     "key": "Scroll of Delay Poison",
-    "name": "Scroll",
+    "name": "Scroll of Delay Poison",
     "raw_bonus_chains": [],
     "raw_tokens": [
       {

@@ -1,0 +1,150 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:57:34Z",
+  "data": {
+    "key": "Quintessence",
+    "name": "Quintessence",
+    "description": "You collapse a bit of time into a physical substance",
+    "raw_tokens": [
+      {
+        "key": "TYPE",
+        "value": "Psionic"
+      },
+      {
+        "key": "CLASSES",
+        "value": "Psion=4"
+      },
+      {
+        "key": "STAT",
+        "value": "INT"
+      },
+      {
+        "key": "SCHOOL",
+        "value": "Metacreativity"
+      },
+      {
+        "key": "COMPS",
+        "value": "Ma (see text)"
+      },
+      {
+        "key": "CASTTIME",
+        "value": "1 round"
+      },
+      {
+        "key": "RANGE",
+        "value": "Close"
+      },
+      {
+        "key": "TARGETAREA",
+        "value": "1 ounce dollop of quintessence (see text)"
+      },
+      {
+        "key": "DURATION",
+        "value": "Instantaneous"
+      },
+      {
+        "key": "SAVEINFO",
+        "value": "None"
+      },
+      {
+        "key": "SPELLRES",
+        "value": "No"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "srdpsionicpowersqrstuvw"
+      },
+      {
+        "key": "DESC",
+        "value": "You collapse a bit of time into a physical substance|!PRERULE:1,DisplayFullSpell"
+      }
+    ],
+    "mods": [
+      {
+        "path": "3e/wizards_of_the_coast/srd/psionics/srd_spells_psionic.lst",
+        "line": 548,
+        "raw_tokens": [
+          {
+            "key": "DESC",
+            "value": "The manifester collapses a bit of time from the continuum, forming a 1-inch-diameter dollop of thick, gooey material called quintessence.  A character can smooth a dollop of quintessence around any small object, such as a key, a ring, a seal, or an insignia. Objects sealed within quintessence are protected from the effects of time; in practical terms, they enter a state of stasis. Living flesh with only partial contact with quintessence is also partially pulled out of the timestream. This disruption deals 1 point of damage per round beginning 10 rounds after partial contact begins. Quintessence can be manually scraped away from a protected object, freeing it to rejoin the time stream. Removing the protective film is 75%% likely to force the quintessence to evaporate back into the continuum. Otherwise, it coalesces again into a 1-inch-diameter bead, available for later usage. Large quantities of quintessence could theoretically be gathered to preserve large items or structures (or even a complete living creature, which would prevent the damage taken from partial contact). However, psionic characters and creatures are generally loath to do so because accumulations of quintessence weighing 1 pound or more generate a half-strength catapsi effect (DC 16, radius 5 feet, all are affected, including caster).|PRERULE:1,DisplayFullSpell"
+          }
+        ]
+      }
+    ],
+    "effective_tokens": [
+      {
+        "key": "TYPE",
+        "value": "Psionic"
+      },
+      {
+        "key": "CLASSES",
+        "value": "Psion=4"
+      },
+      {
+        "key": "STAT",
+        "value": "INT"
+      },
+      {
+        "key": "SCHOOL",
+        "value": "Metacreativity"
+      },
+      {
+        "key": "COMPS",
+        "value": "Ma (see text)"
+      },
+      {
+        "key": "CASTTIME",
+        "value": "1 round"
+      },
+      {
+        "key": "RANGE",
+        "value": "Close"
+      },
+      {
+        "key": "TARGETAREA",
+        "value": "1 ounce dollop of quintessence (see text)"
+      },
+      {
+        "key": "DURATION",
+        "value": "Instantaneous"
+      },
+      {
+        "key": "SAVEINFO",
+        "value": "None"
+      },
+      {
+        "key": "SPELLRES",
+        "value": "No"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "srdpsionicpowersqrstuvw"
+      },
+      {
+        "key": "DESC",
+        "value": "You collapse a bit of time into a physical substance|!PRERULE:1,DisplayFullSpell"
+      },
+      {
+        "key": "DESC",
+        "value": "The manifester collapses a bit of time from the continuum, forming a 1-inch-diameter dollop of thick, gooey material called quintessence.  A character can smooth a dollop of quintessence around any small object, such as a key, a ring, a seal, or an insignia. Objects sealed within quintessence are protected from the effects of time; in practical terms, they enter a state of stasis. Living flesh with only partial contact with quintessence is also partially pulled out of the timestream. This disruption deals 1 point of damage per round beginning 10 rounds after partial contact begins. Quintessence can be manually scraped away from a protected object, freeing it to rejoin the time stream. Removing the protective film is 75%% likely to force the quintessence to evaporate back into the continuum. Otherwise, it coalesces again into a 1-inch-diameter bead, available for later usage. Large quantities of quintessence could theoretically be gathered to preserve large items or structures (or even a complete living creature, which would prevent the damage taken from partial contact). However, psionic characters and creatures are generally loath to do so because accumulations of quintessence weighing 1 pound or more generate a half-strength catapsi effect (DC 16, radius 5 feet, all are affected, including caster).|PRERULE:1,DisplayFullSpell"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/wizards_of_the_coast/srd/psionics/srd_spells_psionic.lst",
+    "sha256": "ed72e3f02073614a34e6876366c9caf6a1d53798152b4cff66f823979b85a4b6",
+    "line": 243,
+    "record_key": "Quintessence"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

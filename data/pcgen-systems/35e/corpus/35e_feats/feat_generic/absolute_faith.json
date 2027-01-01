@@ -1,0 +1,60 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:20:49Z",
+  "data": {
+    "key": "Absolute Faith",
+    "name": "Absolute Faith",
+    "description": "For most, faith is a question to ponder. For you, it is a certainty to take to heart.",
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "FEAT"
+      },
+      {
+        "key": "TYPE",
+        "value": "Quest"
+      },
+      {
+        "key": "PRECLASS",
+        "value": "1,SPELLCASTER.Divine=1"
+      },
+      {
+        "key": "PRESKILL",
+        "value": "2,Knowledge (Arcana)=8,Knowledge (Religion)=8"
+      },
+      {
+        "key": "PRETEXT",
+        "value": "Must have made friendly contact with an avatar or greater (CR 15+) servitor of your god (druids and rangers may make friendly contact instead with a similarly powerful creature of the elemental subtype)."
+      },
+      {
+        "key": "DESC",
+        "value": "For most, faith is a question to ponder. For you, it is a certainty to take to heart."
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|TurnLevelUndead|1"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.133"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/alderac_entertainment_group/feats/35e/aeg_feats_35e_feats_quest.lst",
+    "sha256": "8086c14e21b3614ea27da4c0003a71a964fd5d3d1d63ab5c255c03a9fbc9ccd7",
+    "line": 7,
+    "record_key": "Absolute Faith"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

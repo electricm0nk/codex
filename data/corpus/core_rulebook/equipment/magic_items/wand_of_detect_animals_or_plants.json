@@ -5,7 +5,7 @@
     "cost_gp": 750.0,
     "description": "Detects kinds of animals or plants.",
     "key": "Wand of Detect Animals or Plants",
-    "name": "Wand",
+    "name": "Wand of Detect Animals or Plants",
     "raw_bonus_chains": [],
     "raw_tokens": [
       {

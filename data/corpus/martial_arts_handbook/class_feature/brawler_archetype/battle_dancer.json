@@ -1,0 +1,128 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-15T10:06:43Z",
+  "data": {
+    "key": "Brawler Archetype ~ Battle Dancer",
+    "name": "Battle Dancer",
+    "class": "Brawler Archetype",
+    "description": "[redacted PI]",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Brawler Archetype ~ Battle Dancer"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Archetype"
+      },
+      {
+        "key": "TYPE",
+        "value": "Archetype.BrawlerArchetype"
+      },
+      {
+        "key": "PRECLASS",
+        "value": "1,Brawler=1"
+      },
+      {
+        "key": "PREMULT",
+        "value": "1,[PREABILITY:1,CATEGORY=Archetype,Brawler Archetype ~ Battle Dancer],[!PREFACT:1,ABILITIES,Brawler_Archetype_ClassSkills=True,Brawler_Archetype_ArmorProficiencies=True,Brawler_Archetype_WeaponProficiencies=True,Brawler_Archetype_BrawlersCunning=True,Brawler_Archetype_BrawlersFlurry=True,Brawler_Archetype_ACBonus=True,Brawler_Archetype_Knockout=True]"
+      },
+      {
+        "key": "DESC",
+        "value": "[redacted PI]"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Internal|AUTOMATIC|Battle Dancer ~ Class Skills|PRECLASS:1,Brawler=1"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Battle Dancer ~ Armor Proficiency|Battle Dancer ~ Dancer's Cunning|PRECLASS:1,Brawler=1"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Battle Dancer ~ Rolling Flurry|PRECLASS:1,Brawler=2"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Battle Dancer ~ Dancing Dodge|Battle Dancer ~ Sparring Partners|PRECLASS:1,Brawler=4"
+      },
+      {
+        "key": "COST",
+        "value": "0"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.4"
+      },
+      {
+        "key": "FACT",
+        "value": "Brawler_Archetype_ClassSkills|true"
+      },
+      {
+        "key": "FACT",
+        "value": "Brawler_Archetype_ArmorProficiencies|true"
+      },
+      {
+        "key": "FACT",
+        "value": "Brawler_Archetype_WeaponProficiencies|true"
+      },
+      {
+        "key": "FACT",
+        "value": "Brawler_Archetype_BrawlersCunning|true"
+      },
+      {
+        "key": "FACT",
+        "value": "Brawler_Archetype_BrawlersFlurry|true"
+      },
+      {
+        "key": "FACT",
+        "value": "Brawler_Archetype_ACBonus|true"
+      },
+      {
+        "key": "FACT",
+        "value": "Brawler_Archetype_Knockout|true"
+      },
+      {
+        "key": "FACT",
+        "value": "Brawler_CF_ClassSkills|true"
+      },
+      {
+        "key": "FACT",
+        "value": "Brawler_CF_ArmorProficiencies|true"
+      },
+      {
+        "key": "FACT",
+        "value": "Brawler_CF_WeaponProficiencies|true"
+      },
+      {
+        "key": "FACT",
+        "value": "Brawler_CF_BrawlersCunning|true"
+      },
+      {
+        "key": "FACT",
+        "value": "Brawler_CF_ACBonus|true"
+      },
+      {
+        "key": "FACT",
+        "value": "Brawler_CF_Knockout|true"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/martial_arts_handbook/mah_abilities_class.lst",
+    "sha256": "e49667178a3dca3680cdb8e95392216fb7eecfe1311aca4a24cde568ed69f925",
+    "line": 10,
+    "record_key": "Brawler Archetype ~ Battle Dancer"
+  },
+  "wiring_class": "computed",
+  "wiring_class_signals": [
+    "computed:pre_guard"
+  ],
+  "license": "PI-REDACTED",
+  "pi_field": "description",
+  "pi_marker": "redacted",
+  "codex_generated_name": false
+}

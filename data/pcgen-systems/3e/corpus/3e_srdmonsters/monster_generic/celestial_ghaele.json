@@ -1,0 +1,152 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:57:25Z",
+  "data": {
+    "key": "Celestial (Ghaele)",
+    "name": "Celestial (Ghaele)",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "OUTPUTNAME",
+        "value": "[NAME] (Eladrin)"
+      },
+      {
+        "key": "SIZE",
+        "value": "M"
+      },
+      {
+        "key": "MOVE",
+        "value": "Walk,50,Fly,150"
+      },
+      {
+        "key": "FACE",
+        "value": "5,5"
+      },
+      {
+        "key": "REACH",
+        "value": "5"
+      },
+      {
+        "key": "VISION",
+        "value": "Darkvision (60')|Low-Light Vision"
+      },
+      {
+        "key": "LANGBONUS",
+        "value": "ALL"
+      },
+      {
+        "key": "BONUS",
+        "value": "COMBAT|AC|14|TYPE=NaturalArmor"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|STR|14"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|DEX|2"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|CON|4"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|INT|6"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|WIS|6"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|CHA|6"
+      },
+      {
+        "key": "MONCSKILL",
+        "value": "Animal Empathy|Concentration|Escape Artist|Hide|Listen|Move Silently|Sense Motive|Spellcraft|Spot|TYPE=Craft|TYPE=Knowledge"
+      },
+      {
+        "key": "AUTO",
+        "value": "LANG|Celestial|Infernal|Draconic"
+      },
+      {
+        "key": "AUTO",
+        "value": "WEAPONPROF|Greatsword|TYPE=Simple|TYPE=Martial"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Alternate Form|Aura of Menace|Gaze|Immunity To Electricity|Immunity To Petrification|Light Ray|Magic Circle against Evil|Positive Energy|Protective Aura|Teleport|Tongues"
+      },
+      {
+        "key": "LEGS",
+        "value": "2"
+      },
+      {
+        "key": "NATURALATTACKS",
+        "value": "Ray,Weapon.Natural.Ranged.Piercing,*2,2d12"
+      },
+      {
+        "key": "SR",
+        "value": "28"
+      },
+      {
+        "key": "DR",
+        "value": "25/+3"
+      },
+      {
+        "key": "SKILLMULT",
+        "value": "1"
+      },
+      {
+        "key": "MONSTERCLASS",
+        "value": "Outsider:8"
+      },
+      {
+        "key": "RACETYPE",
+        "value": "Outsider"
+      },
+      {
+        "key": "HITDICEADVANCEMENT",
+        "value": "15,30"
+      },
+      {
+        "key": "CR",
+        "value": "13"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "srdmonstersc"
+      },
+      {
+        "key": "SPELLS",
+        "value": "Innate|TIMES=ATWILL|CASTERLEVEL=12|Aid,15|Alter Self,15|Charm Monster,16|Color Spray,14|Comprehend Languages,14|Continual Flame,15|Cure Light Wounds,14|Dancing Lights,13|Detect Evil,14|Detect Thoughts,16|Dispel Magic,16|Hold Monster,18|Improved Invisibility,17|Major Image,16|See Invisibility,15|Teleport Without Error,20"
+      },
+      {
+        "key": "SPELLS",
+        "value": "Innate|TIMES=1|CASTERLEVEL=12|Chain Lightning,19|Prismatic Spray,20|Wall of Force,18"
+      },
+      {
+        "key": "KIT",
+        "value": "1|CG"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/wizards_of_the_coast/srd/monsters/srd_races_abc.lst",
+    "sha256": "7382b8d149563e6c0e3162d2acba523d657c6fa3c7ec2205522b5e9aedd840ff",
+    "line": 49,
+    "record_key": "Celestial (Ghaele)"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

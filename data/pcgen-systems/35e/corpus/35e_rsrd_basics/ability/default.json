@@ -1,0 +1,807 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:42:35Z",
+  "data": {
+    "key": "Default",
+    "name": "Default",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "Internal"
+      },
+      {
+        "key": "DEFINE",
+        "value": "RaceSizeIsLong|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "DisableDeityNoneDomains|0"
+      }
+    ],
+    "mods": [
+      {
+        "path": "35e/wizards_of_the_coast/rsrd/basics/rsrd_abilities.lst",
+        "line": 10,
+        "raw_tokens": [
+          {
+            "key": "DEFINE",
+            "value": "FractionalHD|0"
+          },
+          {
+            "key": "ABILITY",
+            "value": "Fractional HD Progression|AUTOMATIC|Fractional Hit Die|PREVARGTEQ:FractionalHD,1"
+          }
+        ]
+      },
+      {
+        "path": "35e/wizards_of_the_coast/rsrd/basics/rsrd_abilities.lst",
+        "line": 106,
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Natural Attack|AUTOMATIC|Spiritual Weapon|PRESPELL:1,Spiritual Weapon"
+          },
+          {
+            "key": "ABILITY",
+            "value": "Natural Attack|AUTOMATIC|Grasping Hand|PRESPELL:1,Grasping Hand"
+          }
+        ]
+      },
+      {
+        "path": "35e/wizards_of_the_coast/rsrd/basics/rsrd_abilities.lst",
+        "line": 118,
+        "raw_tokens": [
+          {
+            "key": "DEFINE",
+            "value": "UseUntrainedSkill_Decipher_Script|0"
+          }
+        ]
+      },
+      {
+        "path": "35e/wizards_of_the_coast/rsrd/basics/rsrd_abilities.lst",
+        "line": 119,
+        "raw_tokens": [
+          {
+            "key": "DEFINE",
+            "value": "UseUntrainedSkill_Disable_Device|0"
+          }
+        ]
+      },
+      {
+        "path": "35e/wizards_of_the_coast/rsrd/basics/rsrd_abilities.lst",
+        "line": 120,
+        "raw_tokens": [
+          {
+            "key": "DEFINE",
+            "value": "UseUntrainedSkill_Handle_Animal|0"
+          }
+        ]
+      },
+      {
+        "path": "35e/wizards_of_the_coast/rsrd/basics/rsrd_abilities.lst",
+        "line": 121,
+        "raw_tokens": [
+          {
+            "key": "DEFINE",
+            "value": "UseUntrainedSkill_Open_Lock|0"
+          }
+        ]
+      },
+      {
+        "path": "35e/wizards_of_the_coast/rsrd/basics/rsrd_abilities.lst",
+        "line": 122,
+        "raw_tokens": [
+          {
+            "key": "DEFINE",
+            "value": "UseUntrainedSkill_Sleight_of_Hand|0"
+          }
+        ]
+      },
+      {
+        "path": "35e/wizards_of_the_coast/rsrd/basics/rsrd_abilities.lst",
+        "line": 123,
+        "raw_tokens": [
+          {
+            "key": "DEFINE",
+            "value": "UseUntrainedSkill_Speak_Language|0"
+          }
+        ]
+      },
+      {
+        "path": "35e/wizards_of_the_coast/rsrd/basics/rsrd_abilities.lst",
+        "line": 124,
+        "raw_tokens": [
+          {
+            "key": "DEFINE",
+            "value": "UseUntrainedSkill_Spellcraft|0"
+          }
+        ]
+      },
+      {
+        "path": "35e/wizards_of_the_coast/rsrd/basics/rsrd_abilities.lst",
+        "line": 125,
+        "raw_tokens": [
+          {
+            "key": "DEFINE",
+            "value": "UseUntrainedSkill_Tumble|0"
+          }
+        ]
+      },
+      {
+        "path": "35e/wizards_of_the_coast/rsrd/basics/rsrd_abilities.lst",
+        "line": 126,
+        "raw_tokens": [
+          {
+            "key": "DEFINE",
+            "value": "UseUntrainedSkill_Use_Magic_Device|0"
+          }
+        ]
+      },
+      {
+        "path": "35e/wizards_of_the_coast/rsrd/basics/rsrd_abilities_class.lst",
+        "line": 5,
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Internal|AUTOMATIC|Defines Required"
+          },
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Uncanny Dodge ~ Base|PREABILITY:1,CATEGORY=Special Ability,TYPE.Uncanny Dodge"
+          },
+          {
+            "key": "ABILITY",
+            "value": "Internal|AUTOMATIC|Temp Bonus Aspect ~ Inspire Courage|PREVARGTEQ:OtherInspireCourageSaves,1"
+          }
+        ]
+      },
+      {
+        "path": "35e/wizards_of_the_coast/rsrd/basics/rsrd_abilities_race.lst",
+        "line": 19,
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Low-Light Vision|PREMULT:1,[PREVARGTEQ:LowLightRange,1],[PREVARGTEQ:HasLowlightVision,1]"
+          }
+        ]
+      },
+      {
+        "path": "35e/wizards_of_the_coast/rsrd/basics/rsrd_abilities_race.lst",
+        "line": 20,
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Darkvision|PREVARGTEQ:DarkvisionRange,1"
+          }
+        ]
+      },
+      {
+        "path": "35e/wizards_of_the_coast/rsrd/basics/rsrd_abilities_race.lst",
+        "line": 21,
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Blindsense|PREVARGTEQ:BlindsenseRange,1"
+          }
+        ]
+      },
+      {
+        "path": "35e/wizards_of_the_coast/rsrd/basics/rsrd_abilities_race.lst",
+        "line": 22,
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Blindsight|PREVARGTEQ:BlindsightRange,1"
+          }
+        ]
+      },
+      {
+        "path": "35e/wizards_of_the_coast/rsrd/basics/rsrd_abilities_race.lst",
+        "line": 23,
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Tremorsense|PREVARGTEQ:TremorsenseRange,1"
+          }
+        ]
+      },
+      {
+        "path": "35e/wizards_of_the_coast/rsrd/basics/rsrd_abilities_race.lst",
+        "line": 24,
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Keen Scent|PREVARGTEQ:KeenScentRange,1"
+          }
+        ]
+      },
+      {
+        "path": "35e/wizards_of_the_coast/rsrd/basics/rsrd_abilities_race.lst",
+        "line": 25,
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|See Etheral|PREVARGTEQ:SeeEtheralRange,1"
+          }
+        ]
+      },
+      {
+        "path": "35e/wizards_of_the_coast/rsrd/basics/rsrd_abilities_race.lst",
+        "line": 26,
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|See Invisibility|PREVARGTEQ:SeeInvisibilityRange,1"
+          }
+        ]
+      },
+      {
+        "path": "35e/wizards_of_the_coast/rsrd/basics/rsrd_abilities_race.lst",
+        "line": 27,
+        "raw_tokens": []
+      },
+      {
+        "path": "35e/wizards_of_the_coast/rsrd/basics/rsrd_abilities_race.lst",
+        "line": 28,
+        "raw_tokens": [
+          {
+            "key": "DEFINE",
+            "value": "HasDarkvision|0"
+          }
+        ]
+      },
+      {
+        "path": "35e/wizards_of_the_coast/rsrd/basics/rsrd_abilities_race.lst",
+        "line": 29,
+        "raw_tokens": [
+          {
+            "key": "DEFINE",
+            "value": "HasLowlightVision|0"
+          },
+          {
+            "key": "DEFINE",
+            "value": "RacialVision|0"
+          }
+        ]
+      },
+      {
+        "path": "35e/wizards_of_the_coast/rsrd/basics/rsrd_abilities_race.lst",
+        "line": 30,
+        "raw_tokens": [
+          {
+            "key": "DEFINE",
+            "value": "LowLightRange|0"
+          },
+          {
+            "key": "DEFINE",
+            "value": "DarkvisionRange|0"
+          },
+          {
+            "key": "DEFINE",
+            "value": "HasLowLightVision|0"
+          },
+          {
+            "key": "DEFINE",
+            "value": "TremorsenseRange|0"
+          },
+          {
+            "key": "DEFINE",
+            "value": "BlindsenseRange|0"
+          },
+          {
+            "key": "DEFINE",
+            "value": "BlindsightRange|0"
+          },
+          {
+            "key": "DEFINE",
+            "value": "SeeInvisibilityRange|0"
+          },
+          {
+            "key": "DEFINE",
+            "value": "SeeEtheralRange|0"
+          },
+          {
+            "key": "DEFINE",
+            "value": "KeenScentRange|0"
+          },
+          {
+            "key": "DEFINE",
+            "value": "BardingAllowed|0"
+          },
+          {
+            "key": "BONUS",
+            "value": "VAR|BardingAllowed|1|!PRERACE:1,RACETYPE=Monstrous Humanoid,RACETYPE=Humanoid"
+          }
+        ]
+      },
+      {
+        "path": "35e/wizards_of_the_coast/rsrd/basics/rsrd_abilities_race.lst",
+        "line": 33,
+        "raw_tokens": [
+          {
+            "key": "DEFINE",
+            "value": "RaceSizeIsLong|0"
+          },
+          {
+            "key": "DEFINE",
+            "value": "ActivateSizeMaster|0"
+          },
+          {
+            "key": "ABILITY",
+            "value": "Internal|AUTOMATIC|SIZE_MASTER|PREVARGTEQ:ActivateSizeMaster,1"
+          },
+          {
+            "key": "ABILITY",
+            "value": "Internal|AUTOMATIC|Defines Required"
+          },
+          {
+            "key": "BONUS",
+            "value": "VAR|RaceSizeIsLong|1|PRELEGSGTEQ:4|PREVAREQ:OverrideReach,0"
+          }
+        ]
+      },
+      {
+        "path": "35e/wizards_of_the_coast/rsrd/basics/rsrd_abilities_race.lst",
+        "line": 34,
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Internal|AUTOMATIC|Creature Type|PRERACE:1,%"
+          }
+        ]
+      },
+      {
+        "path": "35e/wizards_of_the_coast/rsrd/basics/rsrd_abilities_race.lst",
+        "line": 91,
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Internal|AUTOMATIC|Air Domain|PREVAREQ:AirDomainAllowed,1"
+          },
+          {
+            "key": "ABILITY",
+            "value": "Internal|AUTOMATIC|Animal Domain|PREVAREQ:AnimalDomainAllowed,1"
+          },
+          {
+            "key": "ABILITY",
+            "value": "Internal|AUTOMATIC|Chaos Domain|PREVAREQ:ChaosDomainAllowed,1"
+          },
+          {
+            "key": "ABILITY",
+            "value": "Internal|AUTOMATIC|Death Domain|PREVAREQ:DeathDomainAllowed,1"
+          },
+          {
+            "key": "ABILITY",
+            "value": "Internal|AUTOMATIC|Destruction Domain|PREVAREQ:DestructionDomainAllowed,1"
+          },
+          {
+            "key": "ABILITY",
+            "value": "Internal|AUTOMATIC|Earth Domain|PREVAREQ:EarthDomainAllowed,1"
+          },
+          {
+            "key": "ABILITY",
+            "value": "Internal|AUTOMATIC|Evil Domain|PREVAREQ:EvilDomainAllowed,1"
+          },
+          {
+            "key": "ABILITY",
+            "value": "Internal|AUTOMATIC|Fire Domain|PREVAREQ:FireDomainAllowed,1"
+          },
+          {
+            "key": "ABILITY",
+            "value": "Internal|AUTOMATIC|Good Domain|PREVAREQ:GoodDomainAllowed,1"
+          },
+          {
+            "key": "ABILITY",
+            "value": "Internal|AUTOMATIC|Healing Domain|PREVAREQ:HealingDomainAllowed,1"
+          },
+          {
+            "key": "ABILITY",
+            "value": "Internal|AUTOMATIC|Law Domain|PREVAREQ:LawDomainAllowed,1"
+          },
+          {
+            "key": "ABILITY",
+            "value": "Internal|AUTOMATIC|Luck Domain|PREVAREQ:LuckDomainAllowed,1"
+          },
+          {
+            "key": "ABILITY",
+            "value": "Internal|AUTOMATIC|Knowledge Domain|PREVAREQ:KnowledgeDomainAllowed,1"
+          },
+          {
+            "key": "ABILITY",
+            "value": "Internal|AUTOMATIC|Magic Domain|PREVAREQ:MagicDomainAllowed,1"
+          },
+          {
+            "key": "ABILITY",
+            "value": "Internal|AUTOMATIC|Plant Domain|PREVAREQ:PlantDomainAllowed,1"
+          },
+          {
+            "key": "ABILITY",
+            "value": "Internal|AUTOMATIC|Protection Domain|PREVAREQ:ProtectionDomainAllowed,1"
+          },
+          {
+            "key": "ABILITY",
+            "value": "Internal|AUTOMATIC|Strength Domain|PREVAREQ:StrengthDomainAllowed,1"
+          },
+          {
+            "key": "ABILITY",
+            "value": "Internal|AUTOMATIC|Sun Domain|PREVAREQ:SunDomainAllowed,1"
+          },
+          {
+            "key": "ABILITY",
+            "value": "Internal|AUTOMATIC|Travel Domain|PREVAREQ:TravelDomainAllowed,1"
+          },
+          {
+            "key": "ABILITY",
+            "value": "Internal|AUTOMATIC|Trickery Domain|PREVAREQ:TrickeryDomainAllowed,1"
+          },
+          {
+            "key": "ABILITY",
+            "value": "Internal|AUTOMATIC|War Domain|PREVAREQ:WarDomainAllowed,1"
+          },
+          {
+            "key": "ABILITY",
+            "value": "Internal|AUTOMATIC|Water Domain|PREVAREQ:WaterDomainAllowed,1"
+          }
+        ]
+      },
+      {
+        "path": "35e/wizards_of_the_coast/rsrd/basics/rsrd_abilities_race.lst",
+        "line": 2650,
+        "raw_tokens": [
+          {
+            "key": "DEFINE",
+            "value": "DefaultDCCon|0"
+          },
+          {
+            "key": "DEFINE",
+            "value": "DefaultDCCha|0"
+          },
+          {
+            "key": "DEFINE",
+            "value": "PoisonDC|0"
+          },
+          {
+            "key": "DEFINE",
+            "value": "DeathGazeDC|0"
+          },
+          {
+            "key": "BONUS",
+            "value": "VAR|DefaultDCCon|10+(HD/2)+CON|TYPE=Base"
+          },
+          {
+            "key": "BONUS",
+            "value": "VAR|DefaultDCCha|CHA+(HD/2)+10|TYPE=Base"
+          },
+          {
+            "key": "BONUS",
+            "value": "VAR|PoisonDC|10+(HD/2)+CON|TYPE=Base"
+          },
+          {
+            "key": "BONUS",
+            "value": "VAR|DeathGazeDC|CHA+(HD/2)+10|TYPE=Base"
+          }
+        ]
+      }
+    ],
+    "effective_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "Internal"
+      },
+      {
+        "key": "DEFINE",
+        "value": "RaceSizeIsLong|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "DisableDeityNoneDomains|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "FractionalHD|0"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Fractional HD Progression|AUTOMATIC|Fractional Hit Die|PREVARGTEQ:FractionalHD,1"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Natural Attack|AUTOMATIC|Spiritual Weapon|PRESPELL:1,Spiritual Weapon"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Natural Attack|AUTOMATIC|Grasping Hand|PRESPELL:1,Grasping Hand"
+      },
+      {
+        "key": "DEFINE",
+        "value": "UseUntrainedSkill_Decipher_Script|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "UseUntrainedSkill_Disable_Device|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "UseUntrainedSkill_Handle_Animal|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "UseUntrainedSkill_Open_Lock|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "UseUntrainedSkill_Sleight_of_Hand|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "UseUntrainedSkill_Speak_Language|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "UseUntrainedSkill_Spellcraft|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "UseUntrainedSkill_Tumble|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "UseUntrainedSkill_Use_Magic_Device|0"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Internal|AUTOMATIC|Defines Required"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Uncanny Dodge ~ Base|PREABILITY:1,CATEGORY=Special Ability,TYPE.Uncanny Dodge"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Internal|AUTOMATIC|Temp Bonus Aspect ~ Inspire Courage|PREVARGTEQ:OtherInspireCourageSaves,1"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Low-Light Vision|PREMULT:1,[PREVARGTEQ:LowLightRange,1],[PREVARGTEQ:HasLowlightVision,1]"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Darkvision|PREVARGTEQ:DarkvisionRange,1"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Blindsense|PREVARGTEQ:BlindsenseRange,1"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Blindsight|PREVARGTEQ:BlindsightRange,1"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Tremorsense|PREVARGTEQ:TremorsenseRange,1"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Keen Scent|PREVARGTEQ:KeenScentRange,1"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|See Etheral|PREVARGTEQ:SeeEtheralRange,1"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|See Invisibility|PREVARGTEQ:SeeInvisibilityRange,1"
+      },
+      {
+        "key": "DEFINE",
+        "value": "HasDarkvision|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "HasLowlightVision|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "RacialVision|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "LowLightRange|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "DarkvisionRange|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "HasLowLightVision|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "TremorsenseRange|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "BlindsenseRange|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "BlindsightRange|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "SeeInvisibilityRange|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "SeeEtheralRange|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "KeenScentRange|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "BardingAllowed|0"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|BardingAllowed|1|!PRERACE:1,RACETYPE=Monstrous Humanoid,RACETYPE=Humanoid"
+      },
+      {
+        "key": "DEFINE",
+        "value": "ActivateSizeMaster|0"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Internal|AUTOMATIC|SIZE_MASTER|PREVARGTEQ:ActivateSizeMaster,1"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|RaceSizeIsLong|1|PRELEGSGTEQ:4|PREVAREQ:OverrideReach,0"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Internal|AUTOMATIC|Creature Type|PRERACE:1,%"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Internal|AUTOMATIC|Air Domain|PREVAREQ:AirDomainAllowed,1"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Internal|AUTOMATIC|Animal Domain|PREVAREQ:AnimalDomainAllowed,1"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Internal|AUTOMATIC|Chaos Domain|PREVAREQ:ChaosDomainAllowed,1"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Internal|AUTOMATIC|Death Domain|PREVAREQ:DeathDomainAllowed,1"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Internal|AUTOMATIC|Destruction Domain|PREVAREQ:DestructionDomainAllowed,1"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Internal|AUTOMATIC|Earth Domain|PREVAREQ:EarthDomainAllowed,1"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Internal|AUTOMATIC|Evil Domain|PREVAREQ:EvilDomainAllowed,1"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Internal|AUTOMATIC|Fire Domain|PREVAREQ:FireDomainAllowed,1"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Internal|AUTOMATIC|Good Domain|PREVAREQ:GoodDomainAllowed,1"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Internal|AUTOMATIC|Healing Domain|PREVAREQ:HealingDomainAllowed,1"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Internal|AUTOMATIC|Law Domain|PREVAREQ:LawDomainAllowed,1"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Internal|AUTOMATIC|Luck Domain|PREVAREQ:LuckDomainAllowed,1"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Internal|AUTOMATIC|Knowledge Domain|PREVAREQ:KnowledgeDomainAllowed,1"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Internal|AUTOMATIC|Magic Domain|PREVAREQ:MagicDomainAllowed,1"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Internal|AUTOMATIC|Plant Domain|PREVAREQ:PlantDomainAllowed,1"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Internal|AUTOMATIC|Protection Domain|PREVAREQ:ProtectionDomainAllowed,1"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Internal|AUTOMATIC|Strength Domain|PREVAREQ:StrengthDomainAllowed,1"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Internal|AUTOMATIC|Sun Domain|PREVAREQ:SunDomainAllowed,1"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Internal|AUTOMATIC|Travel Domain|PREVAREQ:TravelDomainAllowed,1"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Internal|AUTOMATIC|Trickery Domain|PREVAREQ:TrickeryDomainAllowed,1"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Internal|AUTOMATIC|War Domain|PREVAREQ:WarDomainAllowed,1"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Internal|AUTOMATIC|Water Domain|PREVAREQ:WaterDomainAllowed,1"
+      },
+      {
+        "key": "DEFINE",
+        "value": "DefaultDCCon|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "DefaultDCCha|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "PoisonDC|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "DeathGazeDC|0"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|DefaultDCCon|10+(HD/2)+CON|TYPE=Base"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|DefaultDCCha|CHA+(HD/2)+10|TYPE=Base"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|PoisonDC|10+(HD/2)+CON|TYPE=Base"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|DeathGazeDC|CHA+(HD/2)+10|TYPE=Base"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/wizards_of_the_coast/rsrd/basics/rsrd_abilities.lst",
+    "sha256": "2eb2274b5118721c17faa8d0d8a15eeb6bd20935369aa54bd57bbb149ad74c1f",
+    "line": 8,
+    "record_key": "Default"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

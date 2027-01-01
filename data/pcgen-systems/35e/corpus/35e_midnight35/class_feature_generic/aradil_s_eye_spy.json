@@ -1,0 +1,68 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-26T22:38:44Z",
+  "data": {
+    "key": "Aradil's Eye ~ Spy",
+    "name": "Spy",
+    "description": "The character has proven her worth enough to be promoted to the rank of Spy.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Aradil's Eye ~ Spy"
+      },
+      {
+        "key": "SORTKEY",
+        "value": "Class_AradilsEye"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "ClassFeatures.SpecialQuality.AradilsEyeAbilities"
+      },
+      {
+        "key": "VISIBLE",
+        "value": "YES"
+      },
+      {
+        "key": "DESC",
+        "value": "The character has proven her worth enough to be promoted to the rank of Spy."
+      },
+      {
+        "key": "BONUS",
+        "value": "SITUATION|Diplomacy=Elves|8|TYPE=Circumstance"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "95"
+      },
+      {
+        "key": "ASPECT",
+        "value": "SkillBonus|+8 circumstance bonus on Diplomacy checks when dealing with elves and their allies"
+      },
+      {
+        "key": "ASPECT",
+        "value": "Chance of Aid|%1%%|AradilsEyeLvl*10"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/fantasy_flight_games/midnight_campaign/campaign_setting/midnight_abilities_class.lst",
+    "sha256": "c647c965f5b1a455f5b6677679df56d30ac5d6481eb054406ec24391e2cdac9d",
+    "line": 228,
+    "record_key": "Aradil's Eye ~ Spy"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

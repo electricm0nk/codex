@@ -1,0 +1,73 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-15T11:51:14Z",
+  "data": {
+    "key": "Beast Training ~ Fey",
+    "name": "Fey",
+    "class": "Brawler",
+    "description": "You gain a +%1 bonus on combat maneuver checks and to her CMD against fey.|BeastTrainingFey You gain a +%1 bonus to AC against fey.|BeastTrainingFey/2|PRECLASS:1,Brawler=4",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Beast Training ~ Fey"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Brawler Class Features.UlfenBeastWrestlerClassFeatures.BeastTrainingEnemy.SpecialAttack.Extraordinary.AttackOption"
+      },
+      {
+        "key": "DEFINE",
+        "value": "BeastTrainingFey|0"
+      },
+      {
+        "key": "DESC",
+        "value": "You gain a +%1 bonus on combat maneuver checks and to her CMD against fey.|BeastTrainingFey"
+      },
+      {
+        "key": "DESC",
+        "value": "You gain a +%1 bonus to AC against fey.|BeastTrainingFey/2|PRECLASS:1,Brawler=4"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|BeastTrainingFey|BeastTrainingBaseBonus"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.11"
+      },
+      {
+        "key": "ASPECT",
+        "value": "Ability Benefit|+%1|BeastTrainingFey"
+      },
+      {
+        "key": "ASPECT",
+        "value": "CombatBonus|You gain a +%1 bonus on combat maneuver checks and to her CMD against fey.|BeastTrainingFey"
+      },
+      {
+        "key": "ASPECT",
+        "value": "CombatBonus|You gain a +%1 bonus to AC against fey.|BeastTrainingFey/2|PRECLASS:1,Brawler=4"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/advanced_class_origins/aco_abilities_class.lst",
+    "sha256": "774655ff930b470196459b838950bf0e7ec0a32ba615056e9608d2a13abd3f5a",
+    "line": 142,
+    "record_key": "Beast Training ~ Fey"
+  },
+  "wiring_class": "computed",
+  "wiring_class_signals": [
+    "computed:pre_guard",
+    "derived:prose_formula_segment"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

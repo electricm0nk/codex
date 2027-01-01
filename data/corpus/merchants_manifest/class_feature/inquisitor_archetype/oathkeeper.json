@@ -1,0 +1,100 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T06:47:31Z",
+  "data": {
+    "key": "Inquisitor Archetype ~ Oathkeeper",
+    "name": "Oathkeeper",
+    "class": "Inquisitor Archetype",
+    "description": "Servants of gods who hold oaths to be sacrosanct, oathkeepers formally oversee the creation of bargains and personally hunt down those who dare to violate them. Many of these inquisitors previously oversaw religious vows in more formal settings, though more pursue more lucrative contracts. Wronged merchants or cheated customers often seek out oathkeepers to bring justice when local authorities fail.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Inquisitor Archetype ~ Oathkeeper"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Archetype"
+      },
+      {
+        "key": "TYPE",
+        "value": "Archetype.InquisitorArchetype"
+      },
+      {
+        "key": "PREALIGN",
+        "value": "LG,LN,LE"
+      },
+      {
+        "key": "PRECLASS",
+        "value": "1,Inquisitor=1"
+      },
+      {
+        "key": "PREMULT",
+        "value": "1,[PREABILITY:1,CATEGORY=Archetype,Inquisitor Archetype ~ Oathkeeper],[!PREFACT:1,ABILITIES,Inquisitor_Archetype_ClassSkills=True,Inquisitor_Archetype_MonsterLore=True,Inquisitor_Archetype_Track=True]"
+      },
+      {
+        "key": "DESC",
+        "value": "Servants of gods who hold oaths to be sacrosanct, oathkeepers formally oversee the creation of bargains and personally hunt down those who dare to violate them. Many of these inquisitors previously oversaw religious vows in more formal settings, though more pursue more lucrative contracts. Wronged merchants or cheated customers often seek out oathkeepers to bring justice when local authorities fail."
+      },
+      {
+        "key": "ABILITY",
+        "value": "Internal|AUTOMATIC|Oathkeeper ~ Class Skills|PRECLASS:1,Inquisitor=1"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Oathkeeper ~ Divine Witness|PRECLASS:1,Inquisitor=1"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Oathkeeper ~ Oathbreaker's Scourge|PRECLASS:1,Inquisitor=2"
+      },
+      {
+        "key": "COST",
+        "value": "0"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.30"
+      },
+      {
+        "key": "FACT",
+        "value": "Inquisitor_Archetype_ClassSkills|true"
+      },
+      {
+        "key": "FACT",
+        "value": "Inquisitor_Archetype_MonsterLore|true"
+      },
+      {
+        "key": "FACT",
+        "value": "Inquisitor_Archetype_Track|true"
+      },
+      {
+        "key": "FACT",
+        "value": "Inquisitor_CF_ClassSkills|true"
+      },
+      {
+        "key": "FACT",
+        "value": "Inquisitor_CF_MonsterLore|true"
+      },
+      {
+        "key": "FACT",
+        "value": "Inquisitor_CF_Track|true"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/merchants_manifest/mmf_abilities_class.lst",
+    "sha256": "c74592baf46d3cf6a284cf4fa78d5e45ff5b512b6f5db4487e2329f04969836e",
+    "line": 51,
+    "record_key": "Inquisitor Archetype ~ Oathkeeper"
+  },
+  "wiring_class": "computed",
+  "wiring_class_signals": [
+    "computed:pre_guard"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

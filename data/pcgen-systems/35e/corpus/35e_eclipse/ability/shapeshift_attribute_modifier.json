@@ -1,0 +1,60 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:22:14Z",
+  "data": {
+    "key": "Shapeshift ~ Attribute Modifier",
+    "name": "Shapeshift / Attribute Modifier",
+    "description": "(+6 CP) allows the user to take on the physical attribute modifiers of a form, instead of simply taking its average physical attributes.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Shapeshift ~ Attribute Modifier"
+      },
+      {
+        "key": "SORTKEY",
+        "value": "Shapeshift_3a"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "General.EclipseAbilityOutput.Abilities.Corruptable"
+      },
+      {
+        "key": "PREABILITY",
+        "value": "1,CATEGORY=Special Ability,Shapeshift"
+      },
+      {
+        "key": "DESC",
+        "value": "(+6 CP) allows the user to take on the physical attribute modifiers of a form, instead of simply taking its average physical attributes."
+      },
+      {
+        "key": "COST",
+        "value": "6"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.43"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/distant_horizons_games/eclipse_d20_classless/eclipse_abilities.lst",
+    "sha256": "21e88645f8d6f1ba5d17efb01ba03ddfb8704cd56abbc8052133373690a6652c",
+    "line": 733,
+    "record_key": "Shapeshift ~ Attribute Modifier"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

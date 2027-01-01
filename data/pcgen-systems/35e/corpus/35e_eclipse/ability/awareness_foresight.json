@@ -1,0 +1,64 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:22:14Z",
+  "data": {
+    "key": "Awareness ~ Foresight",
+    "name": "Awareness / Foresight",
+    "description": "(+6 CP) requires Defensive and allows you to make a Wis check (DC at GMO; stealthy or quick enemies mean much harder DC's) to gain a chance to warn your friends, thus granting them the benefits of the Defensive ability described above.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Awareness ~ Foresight"
+      },
+      {
+        "key": "SORTKEY",
+        "value": "Awareness_1f"
+      },
+      {
+        "key": "OUTPUTNAME",
+        "value": "Awareness / Foresight"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Awareness.EclipseAbilityOutput.Abilities.Corruptable"
+      },
+      {
+        "key": "PREABILITY",
+        "value": "2,CATEGORY=Special Ability,Awareness,Awareness ~ Improved Defensive"
+      },
+      {
+        "key": "DESC",
+        "value": "(+6 CP) requires Defensive and allows you to make a Wis check (DC at GMO; stealthy or quick enemies mean much harder DC's) to gain a chance to warn your friends, thus granting them the benefits of the Defensive ability described above."
+      },
+      {
+        "key": "COST",
+        "value": "6"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.25"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/distant_horizons_games/eclipse_d20_classless/eclipse_abilities.lst",
+    "sha256": "21e88645f8d6f1ba5d17efb01ba03ddfb8704cd56abbc8052133373690a6652c",
+    "line": 117,
+    "record_key": "Awareness ~ Foresight"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

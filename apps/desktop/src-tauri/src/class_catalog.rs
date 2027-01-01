@@ -182,7 +182,12 @@ mod tests {
         //   advanced_players_guide +260 = 6 base + Antipaladin + Ex-Antipaladin +
         //                                 Ex-Inquisitor (9 x 20) + 8 prestige (8 x 10)
         // The eleven CRB counts below stay 20 each: no CRB class is listed twice.
-        assert_eq!(response.entries.len(), 1818);
+        // + technology_guide's Technomancer, a 10-level prestige class: 1818 + 10 = 1828.
+        // + the first book lane batch's prestige classes, Mystery Cultist 10, Bloatmage 10 and Balanced
+        // Scale of Abadar 6 levels: 1828 + 26 = 1854.
+        // + the fourth batch's Envoy of Balance, 10 levels: 1864.
+        // 1864 -> 2172, the assertion's own `left`: the big join's books' class rows.
+        assert_eq!(response.entries.len(), 2172);
 
         let counts = |class_id: &str| {
             response

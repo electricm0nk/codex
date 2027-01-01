@@ -1,0 +1,92 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:22:16Z",
+  "data": {
+    "key": "Link ~ Companion",
+    "name": "Link",
+    "description": "Link with familiar up to a mile",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Link ~ Companion"
+      },
+      {
+        "key": "SORTKEY",
+        "value": "Companion_3_c1"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "EclipseAbilityOutput"
+      },
+      {
+        "key": "DESC",
+        "value": "Link with familiar up to a mile|PREVARGTEQ:FamiliarLevel,1|PREVARLTEQ:FamiliarLevel,16"
+      },
+      {
+        "key": "DESC",
+        "value": "Aid Another with Spot and Listen checks|PREVARGTEQ:FamiliarLevel,1"
+      },
+      {
+        "key": "DESC",
+        "value": "Location and Emotion Sharing|PREVARGTEQ:FamiliarLevel,3"
+      },
+      {
+        "key": "DESC",
+        "value": "Telepathic Speech|PREVARGTEQ:FamiliarLevel,5"
+      },
+      {
+        "key": "DESC",
+        "value": "Speak with animals of it's own kind|PREVARGTEQ:FamiliarLevel,7"
+      },
+      {
+        "key": "DESC",
+        "value": "Speak Normally|PREVARGTEQ:FamiliarLevel,9"
+      },
+      {
+        "key": "DESC",
+        "value": "Gains either Spell Resistance or Power Resistance|PREVARGTEQ:FamiliarLevel,11"
+      },
+      {
+        "key": "DESC",
+        "value": "Sense Sharing|PREVARGTEQ:FamiliarLevel,13"
+      },
+      {
+        "key": "DESC",
+        "value": "Channel Spells and Powers|PREVARGTEQ:FamiliarLevel,15"
+      },
+      {
+        "key": "DESC",
+        "value": "Planetary Range for your Link|PREVARGTEQ:FamiliarLevel,17|PREVARLTEQ:FamiliarLevel,18"
+      },
+      {
+        "key": "DESC",
+        "value": "Inter-dimensional Range for your Link|PREVARGTEQ:FamiliarLevel,19"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.189"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/distant_horizons_games/eclipse_d20_classless/eclipse_abilities_companion.lst",
+    "sha256": "17e5ca8ebb10edbb8f8287a641faad96f95ab112322b6dff2fab4526a53d33fd",
+    "line": 27,
+    "record_key": "Link ~ Companion"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

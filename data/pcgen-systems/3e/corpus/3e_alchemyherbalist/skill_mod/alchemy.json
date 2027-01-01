@@ -1,0 +1,44 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "data": {
+    "key": "Alchemy",
+    "name": "Alchemy",
+    "description": null,
+    "mod_of": {
+      "kind": "skill",
+      "key": "Alchemy",
+      "category": null
+    },
+    "raw_tokens": [
+      {
+        "key": "DEFINE",
+        "value": "AlchemyFeat|0"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|AlchemyFeat|1|PRESKILLTOT:Alchemy=7|TYPE=NoStack"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|AlchemyFeat|2|PRESKILLTOT:Alchemy=8|TYPE=NoStack"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|AlchemyFeat|3|PRESKILLTOT:Alchemy=9|TYPE=NoStack"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/dragonwing_games/bastion_press/alchemy_and_herbalists/alchemyherbalistskills.lst",
+    "sha256": "69d0ea5840db7dad9401c56ac4794b82cc0bf23206d01347cdc8e16ac8fc088c",
+    "line": 6,
+    "record_key": "Alchemy.MOD"
+  },
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

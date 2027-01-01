@@ -337,6 +337,50 @@ BOOKS = {
 # rows, not all 330.
 CROSS_TABLE_MONSTER_RECORDS = {"bestiary": "beastiary"}
 
+INVENTORY = "docs/work-inventory.json"
+# The books a lane brought in are in this inventory, not in `INVENTORY`, and have no `BOOKS` row: their folder
+# is the inventory's `books[].dir` and their units are its own (`scripts/book_inventory_producer.py`).
+ADDED_INVENTORY = "docs/work-inventory.pathfinder-1e-added.json"
+MONSTER_KINDS = ("monster", "monster_ability")
+
+
+def _added_inventory() -> dict:
+    if not os.path.exists(ADDED_INVENTORY):
+        return {}
+    with open(ADDED_INVENTORY, encoding="utf-8") as fh:
+        return json.load(fh)
+
+
+def book_relative(book: str) -> str | None:
+    """The book's PCGen folder: its `BOOKS` row, else its added-books inventory entry."""
+    if book in BOOKS:
+        return BOOKS[book]
+    return next((b["dir"] for b in _added_inventory().get("books", []) if b["id"] == book), None)
+
+
+def book_units(book: str) -> list[dict]:
+    """The book's `monster` and `monster_ability` units, from both inventories."""
+    with open(INVENTORY, encoding="utf-8") as fh:
+        units = json.load(fh)["units"]
+    units = units + _added_inventory().get("units", [])
+    return [u for u in units if u["book"] == book and u["kind"] in MONSTER_KINDS]
+
+
+def ensure_index_row(book: str, repo_root: str = package_out.REPO_ROOT) -> bool:
+    """Add the book's row to `monster_chassis/MONSTER_BOOKS` if it has none; True when it was added."""
+    path = package_out.table_path("monster_chassis/MONSTER_BOOKS", repo_root)
+    with open(path, encoding="utf-8") as fh:
+        doc = json.load(fh)
+    if any(row["corpus_book"] == book for row in doc["rows"]):
+        return False
+    ids = table_ids(book)
+    doc["rows"].append({"corpus_book": book, "monsters": ids["MONSTERS"],
+                        "monster_abilities": ids["MONSTER_ABILITIES"], "cross_table_owner_names": []})
+    with open(path, "w", encoding="utf-8") as fh:
+        json.dump(doc, fh, ensure_ascii=False, indent=2)
+        fh.write("\n")
+    return True
+
 # The `TYPE:` segment that names which facet of `monster_ability` a row is.
 # Spelled exactly as the corpus spells it. `Weakness`/`Defensive`/`Aura`/
 # `Sense`/`Communicate` were added by the T9 five-book widening cycle
@@ -1665,14 +1709,8 @@ def transcribe(
     population to the stamping step pass a real one."""
     if provisional_facets is None:
         provisional_facets = {}
-    book_relative = BOOKS[book]
-    root = os.path.join(corpus_root(), book_relative)
-    inventory = json.load(open("docs/work-inventory.json", encoding="utf-8"))
-    units = [
-        u
-        for u in inventory["units"]
-        if u["book"] == book and u["kind"] in ("monster", "monster_ability")
-    ]
+    root = os.path.join(corpus_root(), book_relative(book))
+    units = book_units(book)
     monsters = sorted(
         (u for u in units if u["kind"] == "monster"), key=lambda u: u["source_line"]
     )
@@ -2676,7 +2714,7 @@ def table_ids(book: str) -> dict[str, str]:
     return {name: f"{book}/monster_data/{name}" for name in ("MONSTERS", "MONSTER_ABILITIES")}
 
 
-def write_book(book: str, repo_root: str = package_out.REPO_ROOT) -> list[str]:
+def write_book(book: str, repo_root: str = package_out.REPO_ROOT, normalise: bool = True) -> list[str]:
     """Transcribe `book` and write its two tables into the `rules_tables`
     data package (`data/rules_tables/<book>/monster_data/{MONSTERS,
     MONSTER_ABILITIES}.json`, SD-37 E4a.4a), then normalise the package.
@@ -2698,8 +2736,9 @@ def write_book(book: str, repo_root: str = package_out.REPO_ROOT) -> list[str]:
     for note in transcription.notes:
         print(note)
     written = package_out.write_tables(tables, repo_root)
-    normalise_package()
-    package_out.check_written(written)
+    if normalise:
+        normalise_package()
+        package_out.check_written(written)
     return written
 
 
@@ -2727,11 +2766,23 @@ def strip_citation_extension_value(value):
     return value
 
 
-def main() -> None:
-    if len(sys.argv) != 2 or sys.argv[1] not in BOOKS:
-        raise SystemExit(f"usage: {sys.argv[0]} <{'|'.join(sorted(BOOKS))}>")
-    for path in write_book(sys.argv[1]):
-        print(f"wrote {path}")
+def main(argv: list[str] | None = None) -> None:
+    """`<book> [<book> ...] [--no-normalise]`. A book a lane brought in also gets its chassis book row.
+    `--no-normalise` leaves `rules_tables_package --write` to the caller: a batch join runs it once, after
+    `book_registry.py --join`/`--write` has registered the new tables (the normaliser deletes a file no
+    registered table owns)."""
+    args = sys.argv[1:] if argv is None else argv
+    normalise = "--no-normalise" not in args
+    books = [a for a in args if a != "--no-normalise"]
+    unknown = [b for b in books if book_relative(b) is None]
+    if not books or unknown:
+        raise SystemExit(f"usage: {sys.argv[0]} <book>... [--no-normalise]; a book is a BOOKS row or an "
+                         f"added-books inventory entry (not: {', '.join(unknown)})")
+    for book in books:
+        for path in write_book(book, normalise=normalise):
+            print(f"wrote {path}")
+        if ensure_index_row(book):
+            print(f"added {book} to monster_chassis/MONSTER_BOOKS")
 
 
 if __name__ == "__main__":

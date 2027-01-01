@@ -1,0 +1,66 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-15T20:51:08Z",
+  "data": {
+    "key": "Holomog Demolitionist ~ Ricochet",
+    "name": "Richochet",
+    "class": "Investigator",
+    "description": "At 3rd level as a standard action, the Holomog demolitionist can attack an adjacent wall or object with a melee weapon. On a hit, he creates a 15-foot-cone of rock shards or splinters that deals %1d6 points of damage to targets in the area of effect. A target can attempt a Reflex save (DC %2) to reduce this damage by half. At 9th level, the damage increases to 4d6, and the investigator can create this effect with a ranged weapon by targeting a wall or object within 30 feet.|HolomogRicochetDamageDice|(10+(classlevel(\"Investigator\")/2)+INT) This replaces the investigator talents gained at 3rd and 9th levels.|!PREABILITY:1,CATEGORY=Archetype,Investigator Archetype ~ Holomog Demolitionist",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Holomog Demolitionist ~ Ricochet"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.19"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Investigator Class Feature.SpecialAttack.Extraordinary"
+      },
+      {
+        "key": "DEFINE",
+        "value": "HolomogRicochetDamageDice|0"
+      },
+      {
+        "key": "DESC",
+        "value": "At 3rd level as a standard action, the Holomog demolitionist can attack an adjacent wall or object with a melee weapon. On a hit, he creates a 15-foot-cone of rock shards or splinters that deals %1d6 points of damage to targets in the area of effect. A target can attempt a Reflex save (DC %2) to reduce this damage by half. At 9th level, the damage increases to 4d6, and the investigator can create this effect with a ranged weapon by targeting a wall or object within 30 feet.|HolomogRicochetDamageDice|(10+(classlevel(\"Investigator\")/2)+INT)"
+      },
+      {
+        "key": "DESC",
+        "value": "This replaces the investigator talents gained at 3rd and 9th levels.|!PREABILITY:1,CATEGORY=Archetype,Investigator Archetype ~ Holomog Demolitionist"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|HolomogRicochetDamageDice|2"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|HolomogRicochetDamageDice|2|PRECLASS:1,Investigator=9"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/heroes_of_golarion/heog_abilities_class.lst",
+    "sha256": "dd1cf1089516e3f51a57c06da70954c3cf2a4c255ab95ce00245c90d81d0aeac",
+    "line": 18,
+    "record_key": "Holomog Demolitionist ~ Ricochet"
+  },
+  "wiring_class": "computed",
+  "wiring_class_signals": [
+    "computed:pre_guard",
+    "derived:prose_expr",
+    "derived:prose_formula_segment"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

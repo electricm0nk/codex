@@ -1,0 +1,48 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T18:03:05Z",
+  "data": {
+    "key": "Tempest",
+    "name": "Tempest",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "TYPE",
+        "value": "Goods.Transportation.Mecha.Superstructure.PL7"
+      },
+      {
+        "key": "COST",
+        "value": "49"
+      },
+      {
+        "key": "EQMOD",
+        "value": "AMMO_M87_TALN_MSSLLNCH.BLWK_TAC_SHLD.CL4_SNSR_SYS.COCKPIT_PILOT.COMM_SYSTEM.CRSTLCBN_ARMR.GRG_MCH.GRG_PTHN_ELCT_WHP.HV5_HVN_ESCP_PD.JETASSSTWNGS.LF_SPPRT_SYSTEM.M87_TALN_MSSLLNCH.NEOVLCNM.ORCL_TG_SYS3.STRCTRL_ENHNCMT.THRUSTER_BTS.TSNM_480_PLSM_CNN"
+      },
+      {
+        "key": "SIZE",
+        "value": "G"
+      },
+      {
+        "key": "BONUS",
+        "value": "COMBAT|AC|ShieldBonus|TYPE=Equipment.STACK"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "modern/wizards_of_the_coast/msrd/future/future_mecha/futuremecha_equip_mecha.lst",
+    "sha256": "b719acbd3db955adcf88e0ee2b1a178a8846d75c7f7ac3aee3cd036e9980449c",
+    "line": 13,
+    "record_key": "Tempest"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

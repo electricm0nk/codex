@@ -1,0 +1,29 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-23T19:29:33Z",
+  "data": {
+    "key": "Schooled Resolve",
+    "category": "General",
+    "name": "Schooled Resolve",
+    "description": "Your intensive combat training to fight vampiric forces allows you to fight off their mental spells and effects using your resistance to fear. You add your bravery bonus on Will saves against mind-affecting spells and effects from vampires. This does not stack with the normal bravery bonus on saves against fear effects.",
+    "prerequisites": [
+      "PREABILITY:1,CATEGORY=Special Ability,TYPE.Bravery",
+      "PRETEXT:Bravery class feature."
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/blood_of_the_night/botn_feats.lst",
+    "sha256": "2ca11d07cf2d4af988ee837819a31b77346c8f3ada549902f01b8c5c0d0bcd73",
+    "line": 16,
+    "record_key": "Schooled Resolve"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

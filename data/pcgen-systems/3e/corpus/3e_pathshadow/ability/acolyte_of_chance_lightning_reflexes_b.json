@@ -1,0 +1,56 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T19:24:50Z",
+  "data": {
+    "key": "Acolyte of Chance Lightning Reflexes B",
+    "name": "Acolyte of Chance Lightning Reflexes B",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "ChanceSpecialAbilities"
+      },
+      {
+        "key": "!PREABILITY",
+        "value": "1,CATEGORY=FEAT,Lightning Reflexes"
+      },
+      {
+        "key": "!PRESA",
+        "value": "1,Lightning Reflexes"
+      },
+      {
+        "key": "SAB",
+        "value": "Lightning Reflexes (Ex)"
+      },
+      {
+        "key": "ABILITY",
+        "value": "FEAT|AUTOMATIC|Lightning Reflexes"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "Chap.1, Acolyte of Chance, Aura of Chance Abilities"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/fantasy_flight_games/legends_and_lairs/path_of_shadow/pathshadow_feats_hidden.lst",
+    "sha256": "57138eb02a0bc60a570b8f9f02d441559346418b11bec77404062d3055a3491d",
+    "line": 49,
+    "record_key": "Acolyte of Chance Lightning Reflexes B"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

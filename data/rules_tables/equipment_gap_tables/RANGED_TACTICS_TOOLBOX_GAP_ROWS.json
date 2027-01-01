@@ -1,0 +1,623 @@
+{
+  "format": "codex.rules_tables/1",
+  "table": "equipment_gap_tables/RANGED_TACTICS_TOOLBOX_GAP_ROWS",
+  "licence": {
+    "license": "OGL",
+    "book": "equipment_gap_tables",
+    "screen": "pi_screening::classify_field",
+    "pi_hits": [],
+    "redacted": []
+  },
+  "rows": [
+    {
+      "book": "RTT",
+      "key": "Barbed Arrow",
+      "name": "Barbed Arrow",
+      "category": "ArmsArmor",
+      "cost_gp": 2.0,
+      "weight_lbs": 3.0,
+      "description": "When attached to a length of silk rope and fired, a barbed arrow's range increment is reduced to 30 feet, but it gains the grapple special weapon quality (UE p.22).",
+      "name_pi_citation": null
+    },
+    {
+      "book": "RTT",
+      "key": "Barbed Bolt",
+      "name": "Barbed Bolt",
+      "category": "ArmsArmor",
+      "cost_gp": 2.0,
+      "weight_lbs": 3.0,
+      "description": "When attached to a length of silk rope and fired, a barbed bolt's range increment is reduced to 30 feet, but it gains the grapple special weapon quality (UE p.22).",
+      "name_pi_citation": null
+    },
+    {
+      "book": "RTT",
+      "key": "Incendiary Arrow",
+      "name": "Incendiary Arrow",
+      "category": "ArmsArmor",
+      "cost_gp": 10.0,
+      "weight_lbs": 3.0,
+      "description": "Incendiary arrows take a -1 penalty on attack rolls when firing. A lit incendiary arrow deals an additional 1 point of fire damage. On a critical hit, the target must succeed at a DC 15 Reflex save or catch fire.",
+      "name_pi_citation": null
+    },
+    {
+      "book": "RTT",
+      "key": "Incendiary Bolt",
+      "name": "Incendiary Bolt",
+      "category": "ArmsArmor",
+      "cost_gp": 10.0,
+      "weight_lbs": 3.0,
+      "description": "Incendiary bolt take a -1 penalty on attack rolls when firing. A lit incendiary bolt deals an additional 1 point of fire damage. On a critical hit, the target must succeed at a DC 15 Reflex save or catch fire.",
+      "name_pi_citation": null
+    },
+    {
+      "book": "RTT",
+      "key": "Pronged Arrow",
+      "name": "Pronged Arrow",
+      "category": "ArmsArmor",
+      "cost_gp": 2.0,
+      "weight_lbs": 3.0,
+      "description": "A pronged arrow deals damage as if one size category smaller, but you gain a +1 bonus on attack rolls against creatures or objects one or more size categories smaller than you.",
+      "name_pi_citation": null
+    },
+    {
+      "book": "RTT",
+      "key": "Throwing Arrow",
+      "name": "Throwing Arrow",
+      "category": "ArmsArmor",
+      "cost_gp": 5.0,
+      "weight_lbs": 0.5,
+      "description": "If thrown without the use of a cord, treat a throwing arrow as a dart.",
+      "name_pi_citation": null
+    },
+    {
+      "book": "RTT",
+      "key": "Kunai",
+      "name": "Kunai",
+      "category": "ArmsArmor",
+      "cost_gp": 2.0,
+      "weight_lbs": 2.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "RTT",
+      "key": "Stonebow",
+      "name": "Stonebow",
+      "category": "ArmsArmor",
+      "cost_gp": 35.0,
+      "weight_lbs": 4.0,
+      "description": "When using stones, take a -1 penalty on attack rolls and deal damage as if one size category smaller.",
+      "name_pi_citation": null
+    },
+    {
+      "book": "RTT",
+      "key": "Hurlbat",
+      "name": "Hurlbat",
+      "category": "ArmsArmor",
+      "cost_gp": 8.0,
+      "weight_lbs": 2.0,
+      "description": "-1 penalty on melee attack rolls, DC 15 Reflex save when making melee attacks to avoid cutting yourself, taking 1 point of slashing damage (unless wearing heavy armor).",
+      "name_pi_citation": null
+    },
+    {
+      "book": "RTT",
+      "key": "Spear-Sling STR",
+      "name": "Spear-Sling STR",
+      "category": "ArmsArmor",
+      "cost_gp": 50.0,
+      "weight_lbs": 2.0,
+      "description": "Range given is for spears, functions underwater.",
+      "name_pi_citation": null
+    },
+    {
+      "book": "RTT",
+      "key": "Throwing Arrow Cord",
+      "name": "Throwing Arrow Cord",
+      "category": "ArmsArmor",
+      "cost_gp": 0.0,
+      "weight_lbs": 0.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "RTT",
+      "key": "Knobkerrie",
+      "name": "Knobkerrie",
+      "category": "ArmsArmor",
+      "cost_gp": 5.0,
+      "weight_lbs": 4.0,
+      "description": "If proficient, gain a +1 bonus on ranged attack rolls against opponents using bucklers, light shields, or heavy shields. If not proficient, treat as a club.",
+      "name_pi_citation": null
+    },
+    {
+      "book": "RTT",
+      "key": "Crank Crossbow (Heavy)",
+      "name": "Crank Crossbow (Heavy)",
+      "category": "ArmsArmor",
+      "cost_gp": 400.0,
+      "weight_lbs": 12.0,
+      "description": "With 50 feet of silk rope and a barbed bolt, gain a +2 bonus on grapple checks to pull the target toward you. With 50 feet of silk rope and a grappling bolt, gain a +2 bonus on Climb checks.",
+      "name_pi_citation": null
+    },
+    {
+      "book": "RTT",
+      "key": "Crank Crossbow (Light)",
+      "name": "Crank Crossbow (Light)",
+      "category": "ArmsArmor",
+      "cost_gp": 250.0,
+      "weight_lbs": 6.0,
+      "description": "With 50 feet of silk rope and a barbed bolt, gain a +2 bonus on grapple checks to pull the target toward you. With 50 feet of silk rope and a grappling bolt, gain a +2 bonus on Climb checks.",
+      "name_pi_citation": null
+    },
+    {
+      "book": "RTT",
+      "key": "Arrow of Charming",
+      "name": "Arrow of Charming",
+      "category": "ArmsArmor",
+      "cost_gp": 2886.0,
+      "weight_lbs": 0.05,
+      "description": "Charm monster on target, DC 16 Wlll.",
+      "name_pi_citation": null
+    },
+    {
+      "book": "RTT",
+      "key": "Boulder Bullet",
+      "name": "Boulder Bullet",
+      "category": "ArmsArmor",
+      "cost_gp": 1966.0,
+      "weight_lbs": 0.5,
+      "description": "Becomes boulder, 4d6 damage.",
+      "name_pi_citation": null
+    },
+    {
+      "book": "RTT",
+      "key": "Boulder Bullet (Greater)",
+      "name": "Boulder Bullet (Greater)",
+      "category": "ArmsArmor",
+      "cost_gp": 806.0,
+      "weight_lbs": 0.5,
+      "description": "Becomes boulder, 6d6 damage.",
+      "name_pi_citation": null
+    },
+    {
+      "book": "RTT",
+      "key": "Boulder Bullet (Lesser)",
+      "name": "Boulder Bullet (Lesser)",
+      "category": "ArmsArmor",
+      "cost_gp": 4006.0,
+      "weight_lbs": 0.5,
+      "description": "Becomes boulder, 8d6 damage.",
+      "name_pi_citation": null
+    },
+    {
+      "book": "RTT",
+      "key": "Dizzying Bullet",
+      "name": "Dizzying Bullet",
+      "category": "ArmsArmor",
+      "cost_gp": 496.0,
+      "weight_lbs": 0.5,
+      "description": "Target shaken, DC 13 Fortitude.",
+      "name_pi_citation": null
+    },
+    {
+      "book": "RTT",
+      "key": "Mute Dart",
+      "name": "Mute Dart",
+      "category": "ArmsArmor",
+      "cost_gp": 566.0,
+      "weight_lbs": 0.0,
+      "description": "Silence 20-ft.radius, DC 13 Will if individual struck.",
+      "name_pi_citation": null
+    },
+    {
+      "book": "RTT",
+      "key": "Phase Arrow",
+      "name": "Phase Arrow",
+      "category": "ArmsArmor",
+      "cost_gp": 916.0,
+      "weight_lbs": 0.05,
+      "description": "Ignores all cover.",
+      "name_pi_citation": null
+    },
+    {
+      "book": "RTT",
+      "key": "Reporting Cartridge",
+      "name": "Reporting Cartridge",
+      "category": "ArmsArmor",
+      "cost_gp": 566.0,
+      "weight_lbs": 0.0,
+      "description": "Wielder uses clairaudience from location bullet lands.",
+      "name_pi_citation": null
+    },
+    {
+      "book": "RTT",
+      "key": "Scouting Cartridge",
+      "name": "Scouting Cartridge",
+      "category": "ArmsArmor",
+      "cost_gp": 566.0,
+      "weight_lbs": 0.0,
+      "description": "Wielder uses clairvoyance from location bullet lands.",
+      "name_pi_citation": null
+    },
+    {
+      "book": "RTT",
+      "key": "Splitting Bolt",
+      "name": "Splitting Bolt",
+      "category": "ArmsArmor",
+      "cost_gp": 346.0,
+      "weight_lbs": 0.1,
+      "description": "Attacks two additional targets after first target is hit.",
+      "name_pi_citation": null
+    },
+    {
+      "book": "RTT",
+      "key": "Tenacious Atlatl Dart",
+      "name": "Tenacious Atlatl Dart",
+      "category": "ArmsArmor",
+      "cost_gp": 1.0,
+      "weight_lbs": 2.0,
+      "description": "Returning dart, dispel magic 2/day on struck targets.",
+      "name_pi_citation": null
+    },
+    {
+      "book": "RTT",
+      "key": "Venomous Whisper Dart",
+      "name": "Venomous Whisper Dart",
+      "category": "ArmsArmor",
+      "cost_gp": 1466.0,
+      "weight_lbs": 0.0,
+      "description": "Suggestion, DC 14 Will.",
+      "name_pi_citation": null
+    },
+    {
+      "book": "RTT",
+      "key": "Vulnerability Bolt",
+      "name": "Vulnerability Bolt",
+      "category": "ArmsArmor",
+      "cost_gp": 496.0,
+      "weight_lbs": 0.0,
+      "description": "Poisons are more effective if applies to this bolt.",
+      "name_pi_citation": null
+    },
+    {
+      "book": "RTT",
+      "key": "Arrow Splitter",
+      "name": "Arrow Splitter",
+      "category": "ArmsArmor",
+      "cost_gp": 75.0,
+      "weight_lbs": 3.0,
+      "description": "+1d6 damage for each arrow in one round after first.",
+      "name_pi_citation": null
+    },
+    {
+      "book": "RTT",
+      "key": "Avalanche Sling Staff",
+      "name": "Avalanche Sling Staff",
+      "category": "ArmsArmor",
+      "cost_gp": 20.0,
+      "weight_lbs": 3.0,
+      "description": "Casts stone call on target square.",
+      "name_pi_citation": null
+    },
+    {
+      "book": "RTT",
+      "key": "Bow of Ashes",
+      "name": "Bow of Ashes",
+      "category": "ArmsArmor",
+      "cost_gp": 100.0,
+      "weight_lbs": 3.0,
+      "description": "Creates ash arrow that ignore miss chance for smoke, fog, etc.",
+      "name_pi_citation": null
+    },
+    {
+      "book": "RTT",
+      "key": "Cavalryman's Bow",
+      "name": "Cavalryman's Bow",
+      "category": "ArmsArmor",
+      "cost_gp": 30.0,
+      "weight_lbs": 2.0,
+      "description": "Mount receives +2 AC until next turn.",
+      "name_pi_citation": null
+    },
+    {
+      "book": "RTT",
+      "key": "Frozen Crossbow",
+      "name": "Frozen Crossbow",
+      "category": "ArmsArmor",
+      "cost_gp": 400.0,
+      "weight_lbs": 12.0,
+      "description": "May hold 5 bolts. Fires normally underwater, if in water, creates ice bolt.",
+      "name_pi_citation": null
+    },
+    {
+      "book": "RTT",
+      "key": "Mage's Crossbow",
+      "name": "Mage's Crossbow",
+      "category": "ArmsArmor",
+      "cost_gp": 35.0,
+      "weight_lbs": 4.0,
+      "description": "Bonus to hit, damage against targets with SR. Bonus to hit, damage, SR check with ray spells.",
+      "name_pi_citation": null
+    },
+    {
+      "book": "RTT",
+      "key": "Secret Crossbow",
+      "name": "Secret Crossbow",
+      "category": "ArmsArmor",
+      "cost_gp": 100.0,
+      "weight_lbs": 2.0,
+      "description": "+5 on Slight of Hand to conceal.",
+      "name_pi_citation": null
+    },
+    {
+      "book": "RTT",
+      "key": "Shockwave Blunderbuss",
+      "name": "Shockwave Blunderbuss",
+      "category": "ArmsArmor",
+      "cost_gp": 2000.0,
+      "weight_lbs": 8.0,
+      "description": "Misfire on 1-2 (10 ft); Scatter 15' cone. Free trip attempt on struck targets.",
+      "name_pi_citation": null
+    },
+    {
+      "book": "RTT",
+      "key": "Skulking Sniper's Blowgun",
+      "name": "Skulking Sniper's Blowgun",
+      "category": "ArmsArmor",
+      "cost_gp": 2.0,
+      "weight_lbs": 1.0,
+      "description": "Not automatically detected by tremorsense, blindsense, blindsight, or similar senses.",
+      "name_pi_citation": null
+    },
+    {
+      "book": "RTT",
+      "key": "Thorn Bow",
+      "name": "Thorn Bow",
+      "category": "ArmsArmor",
+      "cost_gp": 400.0,
+      "weight_lbs": 3.0,
+      "description": "Wall of thorns 1/day.",
+      "name_pi_citation": null
+    },
+    {
+      "book": "RTT",
+      "key": "Bell Tripwire Trap",
+      "name": "Bell Tripwire Trap",
+      "category": "General",
+      "cost_gp": 2.0,
+      "weight_lbs": 2.0,
+      "description": "Type mechanical; Perception DC 20; Disable Device DC 20; Trigger touch; Reset manual; Effect bell rings (Perception DC 0 to hear)",
+      "name_pi_citation": null
+    },
+    {
+      "book": "RTT",
+      "key": "Camouflage Blanket",
+      "name": "Camouflage Blanket",
+      "category": "General",
+      "cost_gp": 12.0,
+      "weight_lbs": 2.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "RTT",
+      "key": "Contracting Rope",
+      "name": "Contracting Rope",
+      "category": "General",
+      "cost_gp": 50.0,
+      "weight_lbs": 5.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "RTT",
+      "key": "Ear Trumpet",
+      "name": "Ear Trumpet",
+      "category": "General",
+      "cost_gp": 25.0,
+      "weight_lbs": 2.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "RTT",
+      "key": "Ear Trumpet (Masterwork)",
+      "name": "Ear Trumpet (Masterwork)",
+      "category": "General",
+      "cost_gp": 100.0,
+      "weight_lbs": 2.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "RTT",
+      "key": "Fire Wheel Firework",
+      "name": "Fire Wheel Firework",
+      "category": "General",
+      "cost_gp": 200.0,
+      "weight_lbs": 1.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "RTT",
+      "key": "Flight Grapnel",
+      "name": "Flight Grapnel",
+      "category": "General",
+      "cost_gp": 50.0,
+      "weight_lbs": 2.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "RTT",
+      "key": "Gabion",
+      "name": "Gabion",
+      "category": "General",
+      "cost_gp": 1.0,
+      "weight_lbs": 2.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "RTT",
+      "key": "Perfect Ice",
+      "name": "Perfect Ice",
+      "category": "General",
+      "cost_gp": 1500.0,
+      "weight_lbs": 0.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "RTT",
+      "key": "Portable Bolt Trap",
+      "name": "Portable Bolt Trap",
+      "category": "General",
+      "cost_gp": 125.0,
+      "weight_lbs": 9.0,
+      "description": "Type mechanical; Perception DC 20; Disable Device DC 20; Trigger touch; Reset manual; Effect Atk +10 ranged (1d10/19-20)",
+      "name_pi_citation": null
+    },
+    {
+      "book": "RTT",
+      "key": "Sentry Mannequin (Masterwork)",
+      "name": "Sentry Mannequin (Masterwork)",
+      "category": "General",
+      "cost_gp": 80.0,
+      "weight_lbs": 35.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "RTT",
+      "key": "Speaking Trumpet",
+      "name": "Speaking Trumpet",
+      "category": "General",
+      "cost_gp": 6.0,
+      "weight_lbs": 2.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "RTT",
+      "key": "Spyglass (Masterwork)",
+      "name": "Spyglass (Masterwork)",
+      "category": "General",
+      "cost_gp": 4000.0,
+      "weight_lbs": 2.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "RTT",
+      "key": "Alchemist's Atlatl",
+      "name": "Alchemist's Atlatl",
+      "category": "General",
+      "cost_gp": 1500.0,
+      "weight_lbs": 2.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "RTT",
+      "key": "Assassin's Sight",
+      "name": "Assassin's Sight",
+      "category": "General",
+      "cost_gp": 5250.0,
+      "weight_lbs": 4.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "RTT",
+      "key": "Assassin's Sight (Greater)",
+      "name": "Assassin's Sight (Greater)",
+      "category": "General",
+      "cost_gp": 12250.0,
+      "weight_lbs": 2.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "RTT",
+      "key": "Entangling Aiguillette",
+      "name": "Entangling Aiguillette",
+      "category": "General",
+      "cost_gp": 2000.0,
+      "weight_lbs": 1.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "RTT",
+      "key": "Ranged Piton",
+      "name": "Ranged Piton",
+      "category": "General",
+      "cost_gp": 800.0,
+      "weight_lbs": 1.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "RTT",
+      "key": "Ring of Far Strike",
+      "name": "Ring of Far Strike",
+      "category": "General",
+      "cost_gp": 6000.0,
+      "weight_lbs": 0.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "RTT",
+      "key": "Sandals of Interception",
+      "name": "Sandals of Interception",
+      "category": "General",
+      "cost_gp": 8000.0,
+      "weight_lbs": 1.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "RTT",
+      "key": "Shadow Fletching",
+      "name": "Shadow Fletching",
+      "category": "General",
+      "cost_gp": 8000.0,
+      "weight_lbs": 0.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "RTT",
+      "key": "Silver Nocking point",
+      "name": "Silver Nocking point",
+      "category": "General",
+      "cost_gp": 3150.0,
+      "weight_lbs": 0.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "RTT",
+      "key": "Swarm Bullet",
+      "name": "Swarm Bullet",
+      "category": "General",
+      "cost_gp": 700.0,
+      "weight_lbs": 0.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "RTT",
+      "key": "Tuned Bowstring",
+      "name": "Tuned Bowstring",
+      "category": "General",
+      "cost_gp": 18000.0,
+      "weight_lbs": 0.0,
+      "description": null,
+      "name_pi_citation": null
+    }
+  ]
+}

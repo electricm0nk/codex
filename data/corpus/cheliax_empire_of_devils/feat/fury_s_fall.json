@@ -1,0 +1,29 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T03:04:07Z",
+  "data": {
+    "key": "Fury's Fall",
+    "category": "Combat",
+    "name": "Fury's Fall",
+    "description": "You can use your strength and agility to send foes crashing to the ground.",
+    "prerequisites": [
+      "PREABILITY:1,CATEGORY=FEAT,Improved Trip"
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/cheliax_empire_of_devils/ceod_feats.lst",
+    "sha256": "af1881fb06744584d01557c864452018486fee41d801f1bd5f240a39cb66ab73",
+    "line": 14,
+    "record_key": "Fury's Fall"
+  },
+  "wiring_class": "computed",
+  "wiring_class_signals": [
+    "computed:pre_guard",
+    "derived:bonus"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

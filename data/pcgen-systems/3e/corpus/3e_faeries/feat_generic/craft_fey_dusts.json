@@ -1,0 +1,56 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:52:20Z",
+  "data": {
+    "key": "Craft Fey Dusts",
+    "name": "Craft Fey Dusts",
+    "description": "+3 bonus to resist illusion spells, +2 to illusion spell DCs",
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "FEAT"
+      },
+      {
+        "key": "TYPE",
+        "value": "ItemCreation"
+      },
+      {
+        "key": "PRECHECKBASE",
+        "value": "1,Will=3"
+      },
+      {
+        "key": "DESC",
+        "value": "+3 bonus to resist illusion spells, +2 to illusion spell DCs"
+      },
+      {
+        "key": "BONUS",
+        "value": "DC|SCHOOL.Illusion|2"
+      },
+      {
+        "key": "COST",
+        "value": "1"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.18"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/dragonwing_games/bastion_press/faeries/faeries_feats.lst",
+    "sha256": "3597c3261a301053477265964cf4c10d8d6c956165a165b05a57882d04fd4a58",
+    "line": 18,
+    "record_key": "Craft Fey Dusts"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

@@ -1,0 +1,48 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:21:11Z",
+  "data": {
+    "key": "Corrupted",
+    "name": "Corrupted",
+    "description": "You seek vile powers and creatures to further your path toward corruption.",
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "FEAT"
+      },
+      {
+        "key": "TYPE",
+        "value": "General"
+      },
+      {
+        "key": "PREVARLTEQ",
+        "value": "HonorScore,-1"
+      },
+      {
+        "key": "DESC",
+        "value": "You seek vile powers and creatures to further your path toward corruption."
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.27"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/alea_publishing_group/honor_and_corruption/honorcorruption_feats.lst",
+    "sha256": "8927132dfe51f251963f5ab73784508f68b9a4c899668a9e9b4dac0022ce0d83",
+    "line": 8,
+    "record_key": "Corrupted"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

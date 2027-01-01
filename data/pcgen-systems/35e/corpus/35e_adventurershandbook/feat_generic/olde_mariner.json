@@ -1,0 +1,52 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:40:57Z",
+  "data": {
+    "key": "Olde Mariner",
+    "name": "Olde Mariner",
+    "description": "You have been around a while and have seen a fair amount of sea voyage. You've heard a large amount of tall tales, and have recounted many ocean faring legends yourself.",
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "FEAT"
+      },
+      {
+        "key": "TYPE",
+        "value": "General"
+      },
+      {
+        "key": "PREABILITY",
+        "value": "1,CATEGORY=FEAT,Mariner Background"
+      },
+      {
+        "key": "PREPCLEVEL",
+        "value": "MIN=3"
+      },
+      {
+        "key": "DESC",
+        "value": "You have been around a while and have seen a fair amount of sea voyage. You've heard a large amount of tall tales, and have recounted many ocean faring legends yourself."
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.87"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/nitehawk_interactive/adventurers_handbook/ahb_feats.lst",
+    "sha256": "0471e107264a51dfd728a8e63ce060e5da689e728f7cf32a0fb33f6da495cf07",
+    "line": 28,
+    "record_key": "Olde Mariner"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

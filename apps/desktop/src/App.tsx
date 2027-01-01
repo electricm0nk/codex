@@ -994,7 +994,7 @@ export default function App() {
   return (
     <AppMenuHostContext.Provider value={menuHost}>
     <main style={APP_SHELL_STYLE}>
-      {/* The ☰ menu with Options (decisions.md §24.10): App's own, top-right, on every screen whose top bar has none. */}
+      {/* The ☰ menu with Options (decisions.md §24.10): App's own, top-left, on every screen whose top bar has none. */}
       {screenMenus === 0 ? <AppMenu items={[]} fixed /> : null}
 
       <CharacterHubPage claimMain={menuCallbacks.claimMain} settingsOpen={settingsOpen} />

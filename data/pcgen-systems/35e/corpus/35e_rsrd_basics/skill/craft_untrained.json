@@ -1,0 +1,468 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:42:35Z",
+  "data": {
+    "key": "Craft (Untrained)",
+    "name": "Craft (Untrained)",
+    "raw_tokens": [
+      {
+        "key": "KEYSTAT",
+        "value": "INT"
+      },
+      {
+        "key": "USEUNTRAINED",
+        "value": "YES"
+      },
+      {
+        "key": "TYPE",
+        "value": "Intelligence.Craft.Standard.Base.Craft (Untrained)"
+      },
+      {
+        "key": "VISIBLE",
+        "value": "EXPORT"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "SkillsI"
+      }
+    ],
+    "mods": [
+      {
+        "path": "35e/wizards_of_the_coast/rsrd/basics/rsrd_skills.lst",
+        "line": 163,
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "SKILL|Craft ~ Alchemy|var(\"SKILL.Craft (Alchemy).MISC\")"
+          },
+          {
+            "key": "BONUS",
+            "value": "SKILLRANK|Craft ~ Alchemy|skillinfo(\"TOTALRANK\", \"Craft (Alchemy)\")"
+          }
+        ]
+      },
+      {
+        "path": "35e/wizards_of_the_coast/rsrd/basics/rsrd_skills.lst",
+        "line": 164,
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "SKILL|Craft ~ Armorsmithing|var(\"SKILL.Craft (Armorsmithing).MISC\")"
+          },
+          {
+            "key": "BONUS",
+            "value": "SKILLRANK|Craft ~ Armorsmithing|skillinfo(\"TOTALRANK\", \"Craft (Armorsmithing)\")"
+          }
+        ]
+      },
+      {
+        "path": "35e/wizards_of_the_coast/rsrd/basics/rsrd_skills.lst",
+        "line": 165,
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "SKILL|Craft ~ Bowmaking|var(\"SKILL.Craft (Bowmaking).MISC\")"
+          },
+          {
+            "key": "BONUS",
+            "value": "SKILLRANK|Craft ~ Bowmaking|skillinfo(\"TOTALRANK\", \"Craft (Bowmaking)\")"
+          }
+        ]
+      },
+      {
+        "path": "35e/wizards_of_the_coast/rsrd/basics/rsrd_skills.lst",
+        "line": 166,
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "SKILL|Craft ~ Blacksmithing|var(\"SKILL.Craft (Blacksmithing).MISC\")"
+          },
+          {
+            "key": "BONUS",
+            "value": "SKILLRANK|Craft ~ Blacksmithing|skillinfo(\"TOTALRANK\", \"Craft (Blacksmithing)\")"
+          }
+        ]
+      },
+      {
+        "path": "35e/wizards_of_the_coast/rsrd/basics/rsrd_skills.lst",
+        "line": 167,
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "SKILL|Craft ~ Carpentry|var(\"SKILL.Craft (Carpentry).MISC\")"
+          },
+          {
+            "key": "BONUS",
+            "value": "SKILLRANK|Craft ~ Carpentry|skillinfo(\"TOTALRANK\", \"Craft (Carpentry)\")"
+          }
+        ]
+      },
+      {
+        "path": "35e/wizards_of_the_coast/rsrd/basics/rsrd_skills.lst",
+        "line": 168,
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "SKILL|Craft ~ Leatherworking|var(\"SKILL.Craft (Leatherworking).MISC\")"
+          },
+          {
+            "key": "BONUS",
+            "value": "SKILLRANK|Craft ~ Leatherworking|skillinfo(\"TOTALRANK\", \"Craft (Leatherworking)\")"
+          }
+        ]
+      },
+      {
+        "path": "35e/wizards_of_the_coast/rsrd/basics/rsrd_skills.lst",
+        "line": 169,
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "SKILL|Craft ~ Painting|var(\"SKILL.Craft (Painting).MISC\")"
+          },
+          {
+            "key": "BONUS",
+            "value": "SKILLRANK|Craft ~ Painting|skillinfo(\"TOTALRANK\", \"Craft (Painting)\")"
+          }
+        ]
+      },
+      {
+        "path": "35e/wizards_of_the_coast/rsrd/basics/rsrd_skills.lst",
+        "line": 170,
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "SKILL|Craft ~ Pottery|var(\"SKILL.Craft (Pottery).MISC\")"
+          },
+          {
+            "key": "BONUS",
+            "value": "SKILLRANK|Craft ~ Pottery|skillinfo(\"TOTALRANK\", \"Craft (Pottery)\")"
+          }
+        ]
+      },
+      {
+        "path": "35e/wizards_of_the_coast/rsrd/basics/rsrd_skills.lst",
+        "line": 171,
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "SKILL|Craft ~ Sculpting|var(\"SKILL.Craft (Sculpting).MISC\")"
+          },
+          {
+            "key": "BONUS",
+            "value": "SKILLRANK|Craft ~ Sculpting|skillinfo(\"TOTALRANK\", \"Craft (Sculpting)\")"
+          }
+        ]
+      },
+      {
+        "path": "35e/wizards_of_the_coast/rsrd/basics/rsrd_skills.lst",
+        "line": 172,
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "SKILL|Craft ~ Shipmaking|var(\"SKILL.Craft (Shipmaking).MISC\")"
+          },
+          {
+            "key": "BONUS",
+            "value": "SKILLRANK|Craft ~ Shipmaking|skillinfo(\"TOTALRANK\", \"Craft (Shipmaking)\")"
+          }
+        ]
+      },
+      {
+        "path": "35e/wizards_of_the_coast/rsrd/basics/rsrd_skills.lst",
+        "line": 173,
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "SKILL|Craft ~ Stonemasonry|var(\"SKILL.Craft (Stonemasonry).MISC\")"
+          },
+          {
+            "key": "BONUS",
+            "value": "SKILLRANK|Craft ~ Stonemasonry|skillinfo(\"TOTALRANK\", \"Craft (Stonemasonry)\")"
+          }
+        ]
+      },
+      {
+        "path": "35e/wizards_of_the_coast/rsrd/basics/rsrd_skills.lst",
+        "line": 174,
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "SKILL|Craft ~ Trapmaking|var(\"SKILL.Craft (Trapmaking).MISC\")"
+          },
+          {
+            "key": "BONUS",
+            "value": "SKILLRANK|Craft ~ Trapmaking|skillinfo(\"TOTALRANK\", \"Craft (Trapmaking)\")"
+          }
+        ]
+      },
+      {
+        "path": "35e/wizards_of_the_coast/rsrd/basics/rsrd_skills.lst",
+        "line": 175,
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "SKILL|Craft ~ Weaponsmithing|var(\"SKILL.Craft (Weaponsmithing).MISC\")"
+          },
+          {
+            "key": "BONUS",
+            "value": "SKILLRANK|Craft ~ Weaponsmithing|skillinfo(\"TOTALRANK\", \"Craft (Weaponsmithing)\")"
+          }
+        ]
+      },
+      {
+        "path": "35e/wizards_of_the_coast/rsrd/basics/rsrd_skills.lst",
+        "line": 176,
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "SKILL|Craft ~ Woodworking|var(\"SKILL.Craft (Woodworking).MISC\")"
+          },
+          {
+            "key": "BONUS",
+            "value": "SKILLRANK|Craft ~ Woodworking|skillinfo(\"TOTALRANK\", \"Craft (Woodworking)\")"
+          }
+        ]
+      },
+      {
+        "path": "35e/wizards_of_the_coast/rsrd/basics/rsrd_skills.lst",
+        "line": 178,
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "SKILL|Craft ~ Dreamweaving|var(\"SKILL.Craft (Dreamweaving).MISC\")"
+          },
+          {
+            "key": "BONUS",
+            "value": "SKILLRANK|Craft ~ Dreamweaving|skillinfo(\"TOTALRANK\", \"Craft (Dreamweaving)\")"
+          }
+        ]
+      },
+      {
+        "path": "35e/wizards_of_the_coast/rsrd/basics/rsrd_skills.lst",
+        "line": 179,
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "SKILL|Craft ~ Gemcutting|var(\"SKILL.Craft (Gemcutting).MISC\")"
+          },
+          {
+            "key": "BONUS",
+            "value": "SKILLRANK|Craft ~ Gemcutting|skillinfo(\"TOTALRANK\", \"Craft (Gemcutting)\")"
+          }
+        ]
+      },
+      {
+        "path": "35e/wizards_of_the_coast/rsrd/basics/rsrd_skills.lst",
+        "line": 180,
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "SKILL|Craft ~ Metalworking|var(\"SKILL.Craft (Metalworking).MISC\")"
+          },
+          {
+            "key": "BONUS",
+            "value": "SKILLRANK|Craft ~ Metalworking|skillinfo(\"TOTALRANK\", \"Craft (Metalworking)\")"
+          }
+        ]
+      },
+      {
+        "path": "35e/wizards_of_the_coast/rsrd/basics/rsrd_skills.lst",
+        "line": 181,
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "SKILL|Craft ~ Stoneworking|var(\"SKILL.Craft (Stoneworking).MISC\")"
+          },
+          {
+            "key": "BONUS",
+            "value": "SKILLRANK|Craft ~ Stoneworking|skillinfo(\"TOTALRANK\", \"Craft (Stoneworking)\")"
+          }
+        ]
+      }
+    ],
+    "effective_tokens": [
+      {
+        "key": "KEYSTAT",
+        "value": "INT"
+      },
+      {
+        "key": "USEUNTRAINED",
+        "value": "YES"
+      },
+      {
+        "key": "TYPE",
+        "value": "Intelligence.Craft.Standard.Base.Craft (Untrained)"
+      },
+      {
+        "key": "VISIBLE",
+        "value": "EXPORT"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "SkillsI"
+      },
+      {
+        "key": "BONUS",
+        "value": "SKILL|Craft ~ Alchemy|var(\"SKILL.Craft (Alchemy).MISC\")"
+      },
+      {
+        "key": "BONUS",
+        "value": "SKILLRANK|Craft ~ Alchemy|skillinfo(\"TOTALRANK\", \"Craft (Alchemy)\")"
+      },
+      {
+        "key": "BONUS",
+        "value": "SKILL|Craft ~ Armorsmithing|var(\"SKILL.Craft (Armorsmithing).MISC\")"
+      },
+      {
+        "key": "BONUS",
+        "value": "SKILLRANK|Craft ~ Armorsmithing|skillinfo(\"TOTALRANK\", \"Craft (Armorsmithing)\")"
+      },
+      {
+        "key": "BONUS",
+        "value": "SKILL|Craft ~ Bowmaking|var(\"SKILL.Craft (Bowmaking).MISC\")"
+      },
+      {
+        "key": "BONUS",
+        "value": "SKILLRANK|Craft ~ Bowmaking|skillinfo(\"TOTALRANK\", \"Craft (Bowmaking)\")"
+      },
+      {
+        "key": "BONUS",
+        "value": "SKILL|Craft ~ Blacksmithing|var(\"SKILL.Craft (Blacksmithing).MISC\")"
+      },
+      {
+        "key": "BONUS",
+        "value": "SKILLRANK|Craft ~ Blacksmithing|skillinfo(\"TOTALRANK\", \"Craft (Blacksmithing)\")"
+      },
+      {
+        "key": "BONUS",
+        "value": "SKILL|Craft ~ Carpentry|var(\"SKILL.Craft (Carpentry).MISC\")"
+      },
+      {
+        "key": "BONUS",
+        "value": "SKILLRANK|Craft ~ Carpentry|skillinfo(\"TOTALRANK\", \"Craft (Carpentry)\")"
+      },
+      {
+        "key": "BONUS",
+        "value": "SKILL|Craft ~ Leatherworking|var(\"SKILL.Craft (Leatherworking).MISC\")"
+      },
+      {
+        "key": "BONUS",
+        "value": "SKILLRANK|Craft ~ Leatherworking|skillinfo(\"TOTALRANK\", \"Craft (Leatherworking)\")"
+      },
+      {
+        "key": "BONUS",
+        "value": "SKILL|Craft ~ Painting|var(\"SKILL.Craft (Painting).MISC\")"
+      },
+      {
+        "key": "BONUS",
+        "value": "SKILLRANK|Craft ~ Painting|skillinfo(\"TOTALRANK\", \"Craft (Painting)\")"
+      },
+      {
+        "key": "BONUS",
+        "value": "SKILL|Craft ~ Pottery|var(\"SKILL.Craft (Pottery).MISC\")"
+      },
+      {
+        "key": "BONUS",
+        "value": "SKILLRANK|Craft ~ Pottery|skillinfo(\"TOTALRANK\", \"Craft (Pottery)\")"
+      },
+      {
+        "key": "BONUS",
+        "value": "SKILL|Craft ~ Sculpting|var(\"SKILL.Craft (Sculpting).MISC\")"
+      },
+      {
+        "key": "BONUS",
+        "value": "SKILLRANK|Craft ~ Sculpting|skillinfo(\"TOTALRANK\", \"Craft (Sculpting)\")"
+      },
+      {
+        "key": "BONUS",
+        "value": "SKILL|Craft ~ Shipmaking|var(\"SKILL.Craft (Shipmaking).MISC\")"
+      },
+      {
+        "key": "BONUS",
+        "value": "SKILLRANK|Craft ~ Shipmaking|skillinfo(\"TOTALRANK\", \"Craft (Shipmaking)\")"
+      },
+      {
+        "key": "BONUS",
+        "value": "SKILL|Craft ~ Stonemasonry|var(\"SKILL.Craft (Stonemasonry).MISC\")"
+      },
+      {
+        "key": "BONUS",
+        "value": "SKILLRANK|Craft ~ Stonemasonry|skillinfo(\"TOTALRANK\", \"Craft (Stonemasonry)\")"
+      },
+      {
+        "key": "BONUS",
+        "value": "SKILL|Craft ~ Trapmaking|var(\"SKILL.Craft (Trapmaking).MISC\")"
+      },
+      {
+        "key": "BONUS",
+        "value": "SKILLRANK|Craft ~ Trapmaking|skillinfo(\"TOTALRANK\", \"Craft (Trapmaking)\")"
+      },
+      {
+        "key": "BONUS",
+        "value": "SKILL|Craft ~ Weaponsmithing|var(\"SKILL.Craft (Weaponsmithing).MISC\")"
+      },
+      {
+        "key": "BONUS",
+        "value": "SKILLRANK|Craft ~ Weaponsmithing|skillinfo(\"TOTALRANK\", \"Craft (Weaponsmithing)\")"
+      },
+      {
+        "key": "BONUS",
+        "value": "SKILL|Craft ~ Woodworking|var(\"SKILL.Craft (Woodworking).MISC\")"
+      },
+      {
+        "key": "BONUS",
+        "value": "SKILLRANK|Craft ~ Woodworking|skillinfo(\"TOTALRANK\", \"Craft (Woodworking)\")"
+      },
+      {
+        "key": "BONUS",
+        "value": "SKILL|Craft ~ Dreamweaving|var(\"SKILL.Craft (Dreamweaving).MISC\")"
+      },
+      {
+        "key": "BONUS",
+        "value": "SKILLRANK|Craft ~ Dreamweaving|skillinfo(\"TOTALRANK\", \"Craft (Dreamweaving)\")"
+      },
+      {
+        "key": "BONUS",
+        "value": "SKILL|Craft ~ Gemcutting|var(\"SKILL.Craft (Gemcutting).MISC\")"
+      },
+      {
+        "key": "BONUS",
+        "value": "SKILLRANK|Craft ~ Gemcutting|skillinfo(\"TOTALRANK\", \"Craft (Gemcutting)\")"
+      },
+      {
+        "key": "BONUS",
+        "value": "SKILL|Craft ~ Metalworking|var(\"SKILL.Craft (Metalworking).MISC\")"
+      },
+      {
+        "key": "BONUS",
+        "value": "SKILLRANK|Craft ~ Metalworking|skillinfo(\"TOTALRANK\", \"Craft (Metalworking)\")"
+      },
+      {
+        "key": "BONUS",
+        "value": "SKILL|Craft ~ Stoneworking|var(\"SKILL.Craft (Stoneworking).MISC\")"
+      },
+      {
+        "key": "BONUS",
+        "value": "SKILLRANK|Craft ~ Stoneworking|skillinfo(\"TOTALRANK\", \"Craft (Stoneworking)\")"
+      }
+    ],
+    "description": null
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/wizards_of_the_coast/rsrd/basics/rsrd_skills.lst",
+    "sha256": "f3240ee4aaa13d9fb040303c8306db2e3d58513f4ad1a00356383db11355e316",
+    "line": 27,
+    "record_key": "Craft (Untrained)"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:simple_filename_kind_ingest"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

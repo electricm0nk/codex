@@ -1,0 +1,51 @@
+{
+  "codex_generated_name": false,
+  "completeness": "full",
+  "data": {
+    "category": "General",
+    "cost_gp": 751.0,
+    "description": "This kit includes 50 feet of chain, a crowbar, an everburning torch, an application of frost ward gel, fire-resistant boots, a potion of resist energy (cold), three sacks, a shield sconce, a simple lock, and a weapon cord.",
+    "key": "Knight's Kit (Cold)",
+    "name": "Knight's Kit (Cold)",
+    "raw_bonus_chains": [],
+    "raw_tokens": [
+      {
+        "key": "TYPE",
+        "value": "Kit"
+      },
+      {
+        "key": "COST",
+        "value": "751"
+      },
+      {
+        "key": "WT",
+        "value": "17"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.7"
+      },
+      {
+        "key": "SPROP",
+        "value": "This kit includes 50 feet of chain, a crowbar, an everburning torch, an application of frost ward gel, fire-resistant boots, a potion of resist energy (cold), three sacks, a shield sconce, a simple lock, and a weapon cord."
+      }
+    ],
+    "weight_lbs": 17.0
+  },
+  "ingested_at": "2026-12-24T03:03:29Z",
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "population": "in_scope",
+  "source": {
+    "kind": "lst_token",
+    "line": 37,
+    "path": "pathfinder/paizo/player_companion/dragonslayers_handbook/dsh_equip.lst",
+    "record_key": "Knight's Kit (Cold)",
+    "sha256": "91a3849f352cd16824bdad29569123034f00819b68c555b3315ef115a94810c2"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:literal_magnitudes_only"
+  ]
+}

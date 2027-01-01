@@ -1,0 +1,64 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-26T22:38:44Z",
+  "data": {
+    "key": "Druid Midnight ~ Mastery of Nature",
+    "name": "Mastery of Nature",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Druid Midnight ~ Mastery of Nature"
+      },
+      {
+        "key": "SORTKEY",
+        "value": "Class_DruidMidnight"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "ClassFeatures.Supernatural.SpecialAttack.DruidAbilities"
+      },
+      {
+        "key": "VISIBLE",
+        "value": "DISPLAY"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Master of Two Worlds Base|Mastery of Nature Base"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|RebukeLevelPlant,RebukeDamagePlusPlant|DruidMidnightLvl|PREABILITY:1,CATEGORY=Special Ability,Spiritual Channeler ~ Master of Two Worlds ~ Mastery of Nature"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|RebukeLevelPlant,RebukeDamagePlusPlant|TL/2|!PREABILITY:1,CATEGORY=Special Ability,Spiritual Channeler ~ Master of Two Worlds ~ Mastery of Nature"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "101"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/fantasy_flight_games/midnight_campaign/campaign_setting/midnight_abilities_class.lst",
+    "sha256": "c647c965f5b1a455f5b6677679df56d30ac5d6481eb054406ec24391e2cdac9d",
+    "line": 260,
+    "record_key": "Druid Midnight ~ Mastery of Nature"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

@@ -1,0 +1,48 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:57:12Z",
+  "data": {
+    "key": "Plant",
+    "name": "Plant",
+    "raw_tokens": [
+      {
+        "key": "CSKILL",
+        "value": "Knowledge (Nature)"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Basic Turning|Rebuke Plant"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "srdspelli"
+      },
+      {
+        "key": "DESC",
+        "value": "Rebuke or command plant creatures as an evil cleric. 3 + CHA modifier attempts per day. Knowledge(nature) is a class skill."
+      },
+      {
+        "key": "SPELLLEVEL",
+        "value": "DOMAIN|Plant=1|Entangle|Plant=2|Barkskin|Plant=3|Plant Growth|Plant=4|Control Plants|Plant=5|Wall of Thorns|Plant=6|Repel Wood|Plant=7|Changestaff|Plant=8|Command Plants|Plant=9|Shambler"
+      }
+    ],
+    "description": "Rebuke or command plant creatures as an evil cleric. 3 + CHA modifier attempts per day. Knowledge(nature) is a class skill."
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/wizards_of_the_coast/srd/basics/srd_domains.lst",
+    "sha256": "91b4d8842bac5893b818a9afdae982ab8da93f509f2d9d1af2a15e0f4185f767",
+    "line": 20,
+    "record_key": "Plant"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:simple_filename_kind_ingest"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

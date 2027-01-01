@@ -1,0 +1,60 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T06:47:31Z",
+  "data": {
+    "key": "Whimsy Mystery ~ Woodland Caprice",
+    "name": "Woodland Caprice",
+    "class": "Oracle",
+    "description": "Your fey powers allow you to move easily through woodland environments. You gain woodland stride, as per the druid ability. You also gain the trackless step druid class feature and can similarly conceal the tracks of any allies within 30 feet that you choose.|PRECLASS:1,Oracle=7",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Whimsy Mystery ~ Woodland Caprice"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "OracleClassFeatures.SpecialQuality.OracleRevelation.WhimsyRevelation.Supernatural"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.11"
+      },
+      {
+        "key": "DESC",
+        "value": "Your fey powers allow you to move easily through woodland environments. You gain woodland stride, as per the druid ability."
+      },
+      {
+        "key": "DESC",
+        "value": "You also gain the trackless step druid class feature and can similarly conceal the tracks of any allies within 30 feet that you choose.|PRECLASS:1,Oracle=7"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Woodland Stride"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Druid ~ Trackless Step|PRECLASS:1,Oracle=7"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/legacy_of_the_first_world/support/lotfw_abilities_class_ui.lst",
+    "sha256": "eef7995062c8cb83a69d9c61e77a466beaf245bece77a00525ba279f0a85e3da",
+    "line": 19,
+    "record_key": "Whimsy Mystery ~ Woodland Caprice"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

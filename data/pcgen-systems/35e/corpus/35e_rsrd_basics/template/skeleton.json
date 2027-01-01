@@ -1,0 +1,144 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:42:35Z",
+  "data": {
+    "key": "Skeleton",
+    "name": "Skeleton",
+    "raw_tokens": [
+      {
+        "key": "HITDIE",
+        "value": "12"
+      },
+      {
+        "key": "DR",
+        "value": "5/Bludgeoning"
+      },
+      {
+        "key": "TEMPLATE",
+        "value": "Undead"
+      },
+      {
+        "key": "TEMPLATE",
+        "value": "CHOOSE:Claw (Fine)|Claw (Diminutive)|Claw (Tiny)|Claw (Small)|Claw (Medium)|Claw (Large)|Claw (Huge)|Claw (Gargantuan)|Claw (Colossal)"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "MonstersS"
+      },
+      {
+        "key": "DEFINESTAT",
+        "value": "NONSTAT|INT"
+      },
+      {
+        "key": "DEFINESTAT",
+        "value": "LOCK|WIS|10"
+      },
+      {
+        "key": "DEFINESTAT",
+        "value": "LOCK|CHA|1"
+      },
+      {
+        "key": "PREALIGN",
+        "value": "NE"
+      },
+      {
+        "key": "BONUS",
+        "value": "COMBAT|AC|1|TYPE=NaturalArmor|PRESIZEEQ:S"
+      },
+      {
+        "key": "BONUS",
+        "value": "COMBAT|AC|2|TYPE=NaturalArmor|PRESIZEEQ:M"
+      },
+      {
+        "key": "BONUS",
+        "value": "COMBAT|AC|2|TYPE=NaturalArmor|PRESIZEEQ:L"
+      },
+      {
+        "key": "BONUS",
+        "value": "COMBAT|AC|3|TYPE=NaturalArmor|PRESIZEEQ:H"
+      },
+      {
+        "key": "BONUS",
+        "value": "COMBAT|AC|6|TYPE=NaturalArmor|PRESIZEEQ:G"
+      },
+      {
+        "key": "BONUS",
+        "value": "COMBAT|AC|10|TYPE=NaturalArmor|PRESIZEEQ:C"
+      },
+      {
+        "key": "BONUS",
+        "value": "MISC|CR|1|PREHD:MIN=2"
+      },
+      {
+        "key": "BONUS",
+        "value": "MISC|CR|1|PREHD:MIN=4"
+      },
+      {
+        "key": "BONUS",
+        "value": "MISC|CR|1|PREHD:MIN=6"
+      },
+      {
+        "key": "BONUS",
+        "value": "MISC|CR|1|PREHD:MIN=8"
+      },
+      {
+        "key": "BONUS",
+        "value": "MISC|CR|1|PREHD:MIN=10"
+      },
+      {
+        "key": "BONUS",
+        "value": "MISC|CR|1|PREHD:MIN=12"
+      },
+      {
+        "key": "BONUS",
+        "value": "MISC|CR|1|PREHD:MIN=15"
+      },
+      {
+        "key": "BONUS",
+        "value": "MISC|CR|1|PREHD:MIN=18"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|BASE.Fortitude,BASE.Reflex|HD/3"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|BASE.Will|HD/2+2"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|DEX|2"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Immunity To Cold"
+      },
+      {
+        "key": "ABILITY",
+        "value": "FEAT|AUTOMATIC|Improved Initiative"
+      },
+      {
+        "key": "RACETYPE",
+        "value": "Undead"
+      }
+    ],
+    "description": null
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/wizards_of_the_coast/rsrd/basics/rsrd_templates.lst",
+    "sha256": "cc1c98691a7c4b7823d274f1d39bedfb9cf1a330be543c02c8d0c4a9d1269f1a",
+    "line": 757,
+    "record_key": "Skeleton"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:simple_filename_kind_ingest"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

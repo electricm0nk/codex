@@ -1,0 +1,56 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-15T15:21:15Z",
+  "data": {
+    "key": "Composite Blast ~ Negative Admixture",
+    "name": "Negative Admixture",
+    "class": "Composite Blast",
+    "description": "Element void; Type composite blast (Sp); Level ; Burn 2 &nl; Blast Type energy; Damage see text; Choose another simple energy blast you know. Negative admixture’s damage is half negative energy, and half the chosen blast’s type.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Composite Blast ~ Negative Admixture"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "SpecialAttack.Composite Blast"
+      },
+      {
+        "key": "PRETEXT",
+        "value": "Prerequisites negative blast, any other energy simple blast"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.7"
+      },
+      {
+        "key": "DESC",
+        "value": "Element void; Type composite blast (Sp); Level ; Burn 2"
+      },
+      {
+        "key": "DESC",
+        "value": "&nl; Blast Type energy; Damage see text; Choose another simple energy blast you know. Negative admixture’s damage is half negative energy, and half the chosen blast’s type."
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/occult_origins/oo_abilities_class.lst",
+    "sha256": "3939510143ab2e494ca8048a7bc6a314a0c8f665271b64218ff5d6bf37f97a39",
+    "line": 32,
+    "record_key": "Composite Blast ~ Negative Admixture"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

@@ -1,0 +1,156 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T06:47:31Z",
+  "data": {
+    "key": "Codex-Named Unit (class_feature_elemental_masters_handbook_emh_abilities_class_lst_198)",
+    "name": "Codex-Named Unit (class_feature_elemental_masters_handbook_emh_abilities_class_lst_198)",
+    "class": null,
+    "description": "[redacted PI]",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Codex-Named Unit (class_feature_elemental_masters_handbook_emh_abilities_class_lst_198)"
+      },
+      {
+        "key": "NAMEISPI",
+        "value": "YES"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Archetype"
+      },
+      {
+        "key": "TYPE",
+        "value": "Archetype.RangerArchetype"
+      },
+      {
+        "key": "PRECLASS",
+        "value": "1,Ranger=1"
+      },
+      {
+        "key": "PREMULT",
+        "value": "1,[PREABILITY:1,CATEGORY=Archetype,Codex-Named Unit (class_feature_elemental_masters_handbook_emh_abilities_class_lst_198)],[!PREFACT:1,ABILITIES,Codex-Named Unit (class_feature_elemental_masters_handbook_emh_abilities_class_lst_198)_Proficiencies=True,Codex-Named Unit (class_feature_elemental_masters_handbook_emh_abilities_class_lst_198)_Track=True,Codex-Named Unit (class_feature_elemental_masters_handbook_emh_abilities_class_lst_198)_WildEmpathy=True,Codex-Named Unit (class_feature_elemental_masters_handbook_emh_abilities_class_lst_198)_FavoredTerrain=True,Codex-Named Unit (class_feature_elemental_masters_handbook_emh_abilities_class_lst_198)_WoodlandStride=True,Codex-Named Unit (class_feature_elemental_masters_handbook_emh_abilities_class_lst_198)_SwiftTracker=True,Codex-Named Unit (class_feature_elemental_masters_handbook_emh_abilities_class_lst_198)_MasterHunter=True]"
+      },
+      {
+        "key": "DESCISPI",
+        "value": "YES"
+      },
+      {
+        "key": "DESC",
+        "value": "[redacted PI]"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Internal|AUTOMATIC|Codex-Named Unit (class_feature_elemental_masters_handbook_emh_abilities_class_lst_198) ~ Weapon and Armor Proficiency|PRECLASS:1,Ranger=1"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Codex-Named Unit (class_feature_elemental_masters_handbook_emh_abilities_class_lst_198) ~ Ocean's Blessing|PRECLASS:1,Ranger=1"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Codex-Named Unit (class_feature_elemental_masters_handbook_emh_abilities_class_lst_198) ~ Deep Diver|PRECLASS:1,Ranger=1"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Codex-Named Unit (class_feature_elemental_masters_handbook_emh_abilities_class_lst_198) ~ Aquatic Terrain|PRECLASS:1,Ranger=3"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Codex-Named Unit (class_feature_elemental_masters_handbook_emh_abilities_class_lst_198) ~ Aquatic Adaptation|PRECLASS:1,Ranger=7"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Codex-Named Unit (class_feature_elemental_masters_handbook_emh_abilities_class_lst_198) ~ Shark Sense|PRECLASS:1,Ranger=8"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Codex-Named Unit (class_feature_elemental_masters_handbook_emh_abilities_class_lst_198) ~ Killer of the Deep|PRECLASS:1,Ranger=20"
+      },
+      {
+        "key": "COST",
+        "value": "0"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.12"
+      },
+      {
+        "key": "FACT",
+        "value": "Ranger_Archetype_Proficiencies|true"
+      },
+      {
+        "key": "FACT",
+        "value": "Ranger_Archetype_Track|true"
+      },
+      {
+        "key": "FACT",
+        "value": "Ranger_Archetype_WildEmpathy|true"
+      },
+      {
+        "key": "FACT",
+        "value": "Ranger_Archetype_FavoredTerrain|true"
+      },
+      {
+        "key": "FACT",
+        "value": "Ranger_Archetype_WoodlandStride|true"
+      },
+      {
+        "key": "FACT",
+        "value": "Ranger_Archetype_SwiftTracker|true"
+      },
+      {
+        "key": "FACT",
+        "value": "Ranger_Archetype_MasterHunter|true"
+      },
+      {
+        "key": "FACT",
+        "value": "Ranger_CF_ShieldProficiency|true"
+      },
+      {
+        "key": "FACT",
+        "value": "Ranger_CF_Track|true"
+      },
+      {
+        "key": "FACT",
+        "value": "Ranger_CF_WildEmpathy|true"
+      },
+      {
+        "key": "FACT",
+        "value": "Ranger_CF_FavoredTerrain|true"
+      },
+      {
+        "key": "FACT",
+        "value": "Ranger_CF_WoodlandStride|true"
+      },
+      {
+        "key": "FACT",
+        "value": "Ranger_CF_SwiftTracker|true"
+      },
+      {
+        "key": "FACT",
+        "value": "Ranger_CF_MasterHunter|true"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/elemental_masters_handbook/emh_abilities_class.lst",
+    "sha256": "ba9afb047cece05f5a5c4e31b6173fdd3593f563fd2f5d315fccde12f8a99b05",
+    "line": 198,
+    "record_key": "Codex-Named Unit (class_feature_elemental_masters_handbook_emh_abilities_class_lst_198)"
+  },
+  "wiring_class": "computed",
+  "wiring_class_signals": [
+    "computed:pre_guard"
+  ],
+  "license": "PI-REDACTED",
+  "pi_field": "description,name,raw_tokens",
+  "pi_marker": "redacted",
+  "codex_generated_name": true,
+  "rename": {
+    "reason": "name_pi_blocked",
+    "coordinate": "elemental_masters_handbook:emh_abilities_class.lst:198"
+  }
+}

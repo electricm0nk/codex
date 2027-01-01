@@ -1,0 +1,26 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-15T11:50:55Z",
+  "data": {
+    "key": "Pack Tactics",
+    "category": "General",
+    "name": "Pack Tactics",
+    "description": "You have trained your animal companion to fight using your tactics. Your animal companion is treated as having all the same teamwork feats that you do for the purpose of determining whether you or your allies receive a bonus from teamwork feats. Your animal companion doesn't receive any bonuses from these feats unless it actually possesses the teamwork feats. Your and all allies' positioning and actions must still meet the prerequisites listed in a teamwork feat's description in order to receive the teamwork feat's listed bonus.",
+    "prerequisites": null
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/advanced_class_origins/aco_feats.lst",
+    "sha256": "05639be80fa7583c9c8554b29eaddffae9714f2c0bb23ae23b53303fbffb4751",
+    "line": 17,
+    "record_key": "Pack Tactics"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

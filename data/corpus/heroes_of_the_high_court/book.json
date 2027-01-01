@@ -1,0 +1,322 @@
+{
+  "campaign": "Heroes of the High Court",
+  "generated_by": "scripts/book_lane.py",
+  "id": "heroes_of_the_high_court",
+  "kinds": {
+    "ability": {
+      "excluded": {},
+      "files": [
+        "hothc_abilities.lst"
+      ],
+      "held": 22,
+      "pcgen": 22
+    },
+    "class_feature": {
+      "excluded": {},
+      "files": [
+        "hothc_abilities_class.lst",
+        "support/hothc_abilities_class_oa.lst",
+        "support/hothc_abilities_class_pu.lst",
+        "support/hothc_abilities_class_ui.lst"
+      ],
+      "held": 143,
+      "pcgen": 143
+    },
+    "domain": {
+      "excluded": {},
+      "files": [
+        "hothc_domains.lst"
+      ],
+      "held": 2,
+      "pcgen": 2
+    },
+    "equipment": {
+      "excluded": {},
+      "files": [
+        "hothc_equip_general.lst",
+        "hothc_equip_magic_items.lst"
+      ],
+      "held": 19,
+      "pcgen": 19
+    },
+    "feat": {
+      "excluded": {
+        "join: made by the whole-tree generators at the batch join (workflow-instruction.md 4.1)": [
+          "heroes_of_the_high_court:feat:seeker_of_the_eternal_emperor",
+          "heroes_of_the_high_court:feat:student_of_sulunai"
+        ]
+      },
+      "files": [
+        "hothc_feats.lst"
+      ],
+      "held": 20,
+      "pcgen": 22
+    },
+    "race_trait": {
+      "excluded": {},
+      "files": [
+        "hothc_abilities_race.lst"
+      ],
+      "held": 7,
+      "pcgen": 7
+    },
+    "spell": {
+      "excluded": {},
+      "files": [
+        "hothc_spells.lst"
+      ],
+      "held": 10,
+      "pcgen": 10
+    },
+    "template": {
+      "excluded": {},
+      "files": [
+        "hothc_templates.lst"
+      ],
+      "held": 1,
+      "pcgen": 1
+    },
+    "trait": {
+      "excluded": {},
+      "files": [
+        "hothc_abilities.lst"
+      ],
+      "held": 7,
+      "pcgen": 7
+    }
+  },
+  "license": {
+    "copyright_lines": 4,
+    "isogl": true,
+    "records_processed": 231,
+    "records_redacted": 29,
+    "third_party_copyright_lines": []
+  },
+  "needs": [
+    {
+      "campaign": "Advanced Player's Guide",
+      "path": "pathfinder/paizo/roleplaying_game/advanced_players_guide",
+      "status": "held:advanced_players_guide"
+    },
+    {
+      "campaign": "Ultimate Magic",
+      "path": "pathfinder/paizo/roleplaying_game/ultimate_magic",
+      "status": "held:ultimate_magic"
+    },
+    {
+      "campaign": "Ultimate Combat",
+      "path": "pathfinder/paizo/roleplaying_game/ultimate_combat",
+      "status": "held:ultimate_combat"
+    },
+    {
+      "campaign": "Advanced Class Guide",
+      "path": "pathfinder/paizo/roleplaying_game/advanced_class_guide",
+      "status": "held:advanced_class_guide"
+    },
+    {
+      "campaign": "Inner Sea World Guide",
+      "path": "pathfinder/paizo/campaign_setting/inner_sea_world_guide",
+      "status": "held:inner_sea_world_guide"
+    },
+    {
+      "campaign": "Ultimate Intrigue",
+      "path": "pathfinder/paizo/roleplaying_game/ultimate_intrigue",
+      "status": "held:ultimate_intrigue"
+    },
+    {
+      "campaign": "Occult Adventures",
+      "path": "pathfinder/paizo/roleplaying_game/occult_adventures",
+      "status": "held:occult_adventures"
+    },
+    {
+      "campaign": "Pathfinder Unchained",
+      "path": "pathfinder/paizo/roleplaying_game/pathfinder_unchained",
+      "status": "held:pathfinder_unchained"
+    },
+    {
+      "campaign": "Dragon Empires Gazetteer",
+      "path": "pathfinder/paizo/campaign_setting/dragon_empires_gazetteer",
+      "status": "held:dragon_empires_gazetteer"
+    }
+  ],
+  "oracle_sha": "7f818006e371188e5717fd18d74d18a420747fc6",
+  "pcgen_path": "pathfinder/paizo/player_companion/heroes_of_the_high_court",
+  "registry": {
+    "book_dirs": [
+      {}
+    ],
+    "book_source_dates": [
+      {
+        "at": 118,
+        "date": "2017-02"
+      }
+    ],
+    "catalog_module": [
+      {
+        "at": 75,
+        "module": "heroes_of_the_high_court"
+      }
+    ],
+    "class_feature_primary_files": [
+      {
+        "at": 57,
+        "file": "hothc_abilities_class.lst"
+      }
+    ],
+    "equipment_catalog_book": [
+      {
+        "at": 84,
+        "code": "HOTHC"
+      }
+    ],
+    "equipment_gap_chain": [
+      {
+        "at": 94
+      }
+    ],
+    "equipment_gap_package": [
+      {
+        "at": 94
+      }
+    ],
+    "equipment_gap_replaced": [
+      {
+        "at": 94
+      }
+    ],
+    "equipment_gap_routing": [
+      {
+        "at": 94,
+        "code": "HOTHC"
+      }
+    ],
+    "equipment_gap_static": [
+      {
+        "at": 94
+      }
+    ],
+    "equipment_raw_token_books": [
+      {
+        "at": 90
+      }
+    ],
+    "feat_gap_arm": [
+      {
+        "at": 72,
+        "variant": "HeroesOfTheHighCourt"
+      }
+    ],
+    "feat_gap_package": [
+      {
+        "at": 72
+      }
+    ],
+    "feat_gap_replaced": [
+      {
+        "at": 72
+      }
+    ],
+    "feat_gap_static": [
+      {
+        "at": 72
+      }
+    ],
+    "ingest_diagnostic_book": [
+      {
+        "at": 30
+      }
+    ],
+    "ingest_diagnostic_order": [
+      {
+        "at": 30
+      }
+    ],
+    "rule_set_book_content_dump": [
+      {
+        "at": 89,
+        "variant": "HeroesOfTheHighCourt"
+      }
+    ],
+    "rule_set_book_feat_catalog": [
+      {
+        "at": 89,
+        "variant": "HeroesOfTheHighCourt"
+      }
+    ],
+    "rule_set_variant": [
+      {
+        "at": 89,
+        "variant": "HeroesOfTheHighCourt"
+      }
+    ],
+    "spell_catalog_book": [
+      {
+        "at": 66,
+        "code": "HOTHC"
+      }
+    ],
+    "spell_catalog_expected": [
+      {
+        "at": 30,
+        "code": "HOTHC"
+      }
+    ],
+    "spell_catalog_known_book": [
+      {
+        "at": 30,
+        "code": "HOTHC"
+      }
+    ],
+    "spell_ingest_books": [
+      {
+        "already_ingested": "None",
+        "at": 60,
+        "copy_variants": "false",
+        "dedup_within_book": "false",
+        "display_name": "Heroes of the High Court",
+        "lst_rel": "pathfinder/paizo/player_companion/heroes_of_the_high_court/hothc_spells.lst",
+        "spell_id": "heroes_of_the_high_court",
+        "table_id": "heroes_of_the_high_court/spell_list/SPELL_LIST"
+      }
+    ],
+    "spell_ingest_ids": [
+      {
+        "at": 30,
+        "spell_id": "heroes_of_the_high_court"
+      }
+    ],
+    "spell_lane_books": [
+      {
+        "at": 30,
+        "spell_file": "hothc_spells.lst"
+      }
+    ],
+    "spell_list_package": [
+      {
+        "at": 30
+      }
+    ],
+    "spell_list_replaced": [
+      {
+        "at": 30
+      }
+    ],
+    "spell_module": [
+      {}
+    ],
+    "spell_resolver_rows": [
+      {
+        "at": 30,
+        "code": "HOTHC"
+      }
+    ]
+  },
+  "schema_version": 1,
+  "todo": [
+    {
+      "command": "python3 scripts/book_lane.py run --id heroes_of_the_high_court --pcgen-path pathfinder/paizo/player_companion/heroes_of_the_high_court (after the join's generators), then check",
+      "what": "feat: 2 unit(s) not made in the lane",
+      "where": "data/corpus/heroes_of_the_high_court/feat/"
+    }
+  ]
+}

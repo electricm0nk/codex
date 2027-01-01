@@ -1,0 +1,26 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T03:04:07Z",
+  "data": {
+    "key": "Celestial Guidance",
+    "category": "Astronomical",
+    "name": "Celestial Guidance",
+    "description": "You can use the movements of the sun, moon, stars, and planets to navigate and acquire eldritch knowledge about the fundamental nature of reality. You gain a +2 bonus on Knowledge (geography) skill checks to learn about the stars or planets. At night, as long as the sky is clear and you can see the stars, you cannot get lost. Once per night when the stars are visible, you can reroll a Knowledge check you failed earlier in the day. When you do so, you can choose to roll the appropriate Knowledge skill check again or you can instead use your Knowledge (geography) skill to gain the same information.",
+    "prerequisites": null
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/people_of_the_stars/pots_abilities_feat.lst",
+    "sha256": "54337bebbdd6ba6f0db20c7db17535f9b00c07b8c1e95f04760f62546f519754",
+    "line": 12,
+    "record_key": "Celestial Guidance"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

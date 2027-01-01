@@ -1,0 +1,51 @@
+{
+  "codex_generated_name": false,
+  "completeness": "full",
+  "data": {
+    "category": "MagicItems",
+    "cost_gp": 7600.0,
+    "description": "Grappling hook teleports to any designated location within 50 feet to which the user has both line of sight and line of effect.",
+    "key": "Teleporting Climbing Rig",
+    "name": "Teleporting Climbing Rig",
+    "raw_bonus_chains": [],
+    "raw_tokens": [
+      {
+        "key": "TYPE",
+        "value": "Magic.Wondrous"
+      },
+      {
+        "key": "COST",
+        "value": "7600"
+      },
+      {
+        "key": "WT",
+        "value": "7"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.31"
+      },
+      {
+        "key": "SPROP",
+        "value": "Grappling hook teleports to any designated location within 50 feet to which the user has both line of sight and line of effect."
+      }
+    ],
+    "weight_lbs": 7.0
+  },
+  "ingested_at": "2026-12-24T03:03:29Z",
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "population": "in_scope",
+  "source": {
+    "kind": "lst_token",
+    "line": 15,
+    "path": "pathfinder/paizo/player_companion/dungeoneers_handbook/dh_equip_magic_items.lst",
+    "record_key": "Teleporting Climbing Rig",
+    "sha256": "45084b471fd250b935fb0cd728e76221a297faddca29ea6f1b397a15809e0bad"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:literal_magnitudes_only"
+  ]
+}

@@ -1,0 +1,59 @@
+{
+  "codex_generated_name": false,
+  "completeness": "full",
+  "data": {
+    "category": "Equipmods",
+    "cost_gp": null,
+    "description": "When activated as a move action, each good-aligned creature within 10 feet takes a –1 penalty on attack rolls, saving throws, ability checks, skill checks, and weapon damage rolls. This mind-affecting effect lasts for 10 minutes or until ended.",
+    "key": "Special Ability ~ Weeping ~ Shield",
+    "name": "Weeping",
+    "raw_bonus_chains": [],
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Special Ability ~ Weeping ~ Shield"
+      },
+      {
+        "key": "TYPE",
+        "value": "Shield"
+      },
+      {
+        "key": "PLUS",
+        "value": "2"
+      },
+      {
+        "key": "VISIBLE",
+        "value": "QUALIFY"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.26"
+      },
+      {
+        "key": "PRETYPE",
+        "value": "2,ShieldEnhancement,Shield"
+      },
+      {
+        "key": "SPROP",
+        "value": "When activated as a move action, each good-aligned creature within 10 feet takes a –1 penalty on attack rolls, saving throws, ability checks, skill checks, and weapon damage rolls. This mind-affecting effect lasts for 10 minutes or until ended."
+      }
+    ],
+    "weight_lbs": null
+  },
+  "ingested_at": "2026-12-23T12:44:40Z",
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "population": "in_scope",
+  "source": {
+    "kind": "lst_token",
+    "line": 10,
+    "path": "pathfinder/paizo/player_companion/agents_of_evil/aoe_equipmods.lst",
+    "record_key": "Special Ability ~ Weeping ~ Shield",
+    "sha256": "53e39c12bd7bf31560b82fb0bc4cc70a634152394921df09f7423463c10a030c"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ]
+}

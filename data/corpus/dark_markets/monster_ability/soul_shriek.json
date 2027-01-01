@@ -1,0 +1,33 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T06:53:03Z",
+  "data": {
+    "codex_generated_name": false,
+    "corpus_key": "Soul Shriek",
+    "delivery": "Supernatural",
+    "description": "As a free action every 1d4 rounds, the aluum's enslaved souls may emit a keening wail in a 15-ft. cone in front of the aluum. Creatures in the cone take 6d6 points of sonic damage and are stunned for 1 round. Creatures that make their save (Will DC %1) take half damage and are not stunned. This is a sonic mind-affecting effect.",
+    "description_variables": [],
+    "facet": "SpecialAttack",
+    "key": "dark_markets:monster_ability:soul_shriek",
+    "name": "Soul Shriek",
+    "owners": [],
+    "rename": null,
+    "source_page": "p.58",
+    "traits": []
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/campaign_setting/dark_markets/dm_abilities_race.lst",
+    "sha256": "4d1cdb46b0d62bb0fbd1800ae2820c13ca23e23cc5393d7adb6737393da3c548",
+    "line": 9,
+    "record_key": "Soul Shriek"
+  },
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "wiring_class": "derived",
+  "wiring_class_signals": [
+    "derived:bonus"
+  ]
+}

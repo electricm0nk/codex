@@ -1,0 +1,55 @@
+{
+  "codex_generated_name": false,
+  "completeness": "full",
+  "data": {
+    "category": "General",
+    "cost_gp": 257.0,
+    "description": "PRICE 257 gp. Weight 15.5 lbs. This kit includes a bear trap, a footprint book, a scent cloak, a dose of soothe syrup, a dose of wismuth salix, and monster bait and an odor stalk keyed to aberrations.",
+    "key": "Monster Hunter's Kit (Aberration)",
+    "name": "Monster Hunter's Kit (Aberration)",
+    "raw_bonus_chains": [],
+    "raw_tokens": [
+      {
+        "key": "TYPE",
+        "value": "Kit"
+      },
+      {
+        "key": "COST",
+        "value": "0"
+      },
+      {
+        "key": "WT",
+        "value": "0"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.27"
+      },
+      {
+        "key": "KIT",
+        "value": "1|Monster Hunter's Kit (Aberration)"
+      },
+      {
+        "key": "SPROP",
+        "value": "PRICE 257 gp. Weight 15.5 lbs. This kit includes a bear trap, a footprint book, a scent cloak, a dose of soothe syrup, a dose of wismuth salix, and monster bait and an odor stalk keyed to aberrations."
+      }
+    ],
+    "weight_lbs": 0.0
+  },
+  "ingested_at": "2026-12-15T01:31:12Z",
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "population": "in_scope",
+  "source": {
+    "kind": "lst_token",
+    "line": 4,
+    "path": "pathfinder/paizo/player_companion/monster_hunters_handbook/mhh_equip_general.lst",
+    "record_key": "Monster Hunter's Kit (Aberration)",
+    "sha256": "783cec37e4e6baf1e2af4f0385d1b411d488cfa26e68a6e0160adc6b2964c5be"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:literal_magnitudes_only"
+  ]
+}

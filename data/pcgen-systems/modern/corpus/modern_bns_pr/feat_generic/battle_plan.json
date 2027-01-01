@@ -1,0 +1,52 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:59:53Z",
+  "data": {
+    "key": "Battle Plan",
+    "name": "Battle Plan",
+    "description": "You can see the course of a battle in your mind. The further out you forecast the battle, the more variables come into play, and the less accurate you can be.",
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "FEAT"
+      },
+      {
+        "key": "TYPE",
+        "value": "General.PsionicPowerFeat"
+      },
+      {
+        "key": "PREABILITY",
+        "value": "3,CATEGORY=FEAT,Precognition,Foresight,Precognitive Combat"
+      },
+      {
+        "key": "PRESKILL",
+        "value": "1,Concentration=8"
+      },
+      {
+        "key": "DESC",
+        "value": "You can see the course of a battle in your mind. The further out you forecast the battle, the more variables come into play, and the less accurate you can be."
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.19"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "modern/rpg_objects/blood_and_space/prometheus_rising/bns_pr_feats.lst",
+    "sha256": "c466fe7e3e5b3a1ac8f4b0472e008b1ccec450f0ede0f4828e7ddf5478f68b53",
+    "line": 24,
+    "record_key": "Battle Plan"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

@@ -1,0 +1,56 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-26T22:39:15Z",
+  "data": {
+    "key": "Discipline of the Mind",
+    "name": "Discipline of the Mind",
+    "description": "Your studies into the basic nature of thought have unlocked many unusual abilities",
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "FEAT"
+      },
+      {
+        "key": "TYPE",
+        "value": "Mystic"
+      },
+      {
+        "key": "PREABILITY",
+        "value": "2,CATEGORY=FEAT,Discipline of the Body,Initiate"
+      },
+      {
+        "key": "PRESTAT",
+        "value": "2,DEX=13,INT=13"
+      },
+      {
+        "key": "DESC",
+        "value": "Your studies into the basic nature of thought have unlocked many unusual abilities"
+      },
+      {
+        "key": "BONUS",
+        "value": "COMBAT|INITIATIVE|INT"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.219"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "spycraft/crafty_games/spycraft/shadowforce_archer/shadowforce_archer_feats.lst",
+    "sha256": "e1ece9d00fd2e7cbf2c280265c5a42d5c4ed52bd1fe4460e04e8685075a1914e",
+    "line": 79,
+    "record_key": "Discipline of the Mind"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

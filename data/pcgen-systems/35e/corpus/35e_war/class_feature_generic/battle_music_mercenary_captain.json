@@ -1,0 +1,48 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:20:58Z",
+  "data": {
+    "key": "Battle Music ~ Mercenary Captain",
+    "name": "Battle Music",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Battle Music ~ Mercenary Captain"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "SpecialQuality"
+      },
+      {
+        "key": "DEFINE",
+        "value": "BattleMusic|0"
+      },
+      {
+        "key": "DESC",
+        "value": " %1|BattleMusic"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/alderac_entertainment_group/war/war_abilities_class.lst",
+    "sha256": "e108b093512492da0ead7f01f95ad569c13dffa2daf38ea71f0409b84d1a9805",
+    "line": 74,
+    "record_key": "Battle Music ~ Mercenary Captain"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

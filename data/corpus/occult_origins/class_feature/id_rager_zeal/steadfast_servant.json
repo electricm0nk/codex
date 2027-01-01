@@ -1,0 +1,48 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-15T15:21:15Z",
+  "data": {
+    "key": "Id Rager / Zeal ~ Steadfast Servant",
+    "name": "Steadfast Servant",
+    "class": "Id Rager / Zeal",
+    "description": "If already raging, the id rager can maintain his rage even knocked unconscious or put asleep.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Id Rager / Zeal ~ Steadfast Servant"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "SpecialQuality.Supernatural"
+      },
+      {
+        "key": "SORTKEY",
+        "value": "Avatar Focus 2f"
+      },
+      {
+        "key": "DESC",
+        "value": "If already raging, the id rager can maintain his rage even knocked unconscious or put asleep."
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/occult_origins/oo_abilities_class.lst",
+    "sha256": "3939510143ab2e494ca8048a7bc6a314a0c8f665271b64218ff5d6bf37f97a39",
+    "line": 335,
+    "record_key": "Id Rager / Zeal ~ Steadfast Servant"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

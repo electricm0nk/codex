@@ -1,0 +1,1 @@
+{"var":"va426de0e47408a4c","label":"Mythmaker Trickster","declared_by":["heroes_of_golarion:class_feature:priest_of_the_fallen_mythmaker"],"contributions":[{"rule_id":"heroes_of_golarion:class_feature:mythmaker_trickster","expr":{"Const":1},"bonus_type":{"name":"Boolean","mode":"Plain"},"when":"Always"}],"provenance":{}}

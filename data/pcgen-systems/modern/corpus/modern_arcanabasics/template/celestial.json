@@ -1,0 +1,56 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T18:02:03Z",
+  "data": {
+    "key": "Celestial",
+    "name": "Celestial",
+    "raw_tokens": [
+      {
+        "key": "SOURCEPAGE",
+        "value": "ArcanaCreatures"
+      },
+      {
+        "key": "BONUS",
+        "value": "ABILITYPOOL|Outsider Proficiency|1"
+      },
+      {
+        "key": "BONUS",
+        "value": "COMBAT|AC|3+TL|TYPE=NaturalArmor.STACK"
+      },
+      {
+        "key": "BONUS",
+        "value": "SKILLRANK|Speak Language|1"
+      },
+      {
+        "key": "BONUS",
+        "value": "SKILLRANK|Speak Language|INT|PRESTAT:1,INT=12"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Tongues"
+      },
+      {
+        "key": "VISION",
+        "value": "Darkvision (60')|Low-light"
+      }
+    ],
+    "description": null
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "modern/wizards_of_the_coast/msrd/arcana/basics/arcanabasics_templates.lst",
+    "sha256": "47e88286dfb5349310a12879e025af26490fb13874f62effa29a5c0c7c228f31",
+    "line": 5,
+    "record_key": "Celestial"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:simple_filename_kind_ingest"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

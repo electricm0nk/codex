@@ -1,0 +1,70 @@
+{
+  "campaign": "DHG - Distinctions and Demerits",
+  "files": {
+    "listed_but_absent": [],
+    "listed_from_other_books": [],
+    "not_enumerated": [
+      "distinctionsdemerits_abilitycategories.lst"
+    ],
+    "not_ingested": {
+      "35e/distant_horizons_games/distinctions_and_demerits/distinctionsdemerits_abilitycategories.lst": {
+        "rows": 2,
+        "tag": "ABILITYCATEGORY"
+      }
+    },
+    "options_on_files_of_other_books": [],
+    "own": [
+      "35e/distant_horizons_games/distinctions_and_demerits/distinctionsdemerits_abilities.lst",
+      "35e/distant_horizons_games/distinctions_and_demerits/distinctionsdemerits_abilitycategories.lst",
+      "35e/distant_horizons_games/distinctions_and_demerits/distinctionsdemerits_templates.lst"
+    ],
+    "read_as_windows_1252": []
+  },
+  "game_mode": "35e",
+  "generated_by": "scripts/book_lane.py",
+  "id": "35e_distinctionsdemerits",
+  "kinds": {
+    "ability": {
+      "excluded": {},
+      "held": 254,
+      "pcgen": 254
+    },
+    "template": {
+      "excluded": {},
+      "held": 4,
+      "pcgen": 4
+    }
+  },
+  "license": {
+    "copyright_lines": 4,
+    "islicensed": null,
+    "isogl": true,
+    "license_lines": 0,
+    "license_lines_claiming_names": [],
+    "pi_names": 0,
+    "pi_review": "not needed",
+    "records_processed": 258,
+    "records_redacted": 0,
+    "third_party_copyright_lines": []
+  },
+  "needs": [],
+  "oracle_sha": "7f818006e371188e5717fd18d74d18a420747fc6",
+  "pcgen_path": "35e/distant_horizons_games/distinctions_and_demerits/distinctionsdemerits.pcc",
+  "rows": {
+    "mod_rows_as_records": 0,
+    "mod_rows_merged": 0,
+    "mod_rows_not_merged": [],
+    "not_units": {},
+    "pcc_rule_lines": [],
+    "source_rows": 258
+  },
+  "schema_version": 1,
+  "system": "35e",
+  "todo": [
+    {
+      "command": "grep -c -v -E '^(#|[[:space:]]*$|SOURCE[A-Z]*:)' \"$PCGEN_CORPUS_ROOT/35e/distant_horizons_games/distinctions_and_demerits/distinctionsdemerits_abilitycategories.lst\"",
+      "what": "2 row(s) of 1 ABILITYCATEGORY file(s) not ingested: no record shape for the kind (book.json files.not_ingested)",
+      "where": "35e/distant_horizons_games/distinctions_and_demerits/distinctionsdemerits_abilitycategories.lst"
+    }
+  ]
+}

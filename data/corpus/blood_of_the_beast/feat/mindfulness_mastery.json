@@ -1,0 +1,31 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-16T00:51:06Z",
+  "data": {
+    "key": "Mindfulness Mastery",
+    "category": "Meditation",
+    "name": "Mindfulness Mastery",
+    "description": "The act of meditation allows you to steel your mind against mental attacks. For 24 hours after you meditate, whenever you fail your saving throw against a charm, compulsion, emotion, or fear effect, you can attempt a new saving throw again 1 round later at the same DC. You get only this one extra chance to succeed at your saving throw.",
+    "prerequisites": [
+      "PREABILITY:2,CATEGORY=FEAT,Meditation Master,Mindful Meditation",
+      "PRELEVEL:MIN=13",
+      "PRETEXT:Wis 19, Meditation Master, Mindful Meditation, character level 13th.",
+      "PREVARGTEQ:PreStatScore_WIS,19"
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/blood_of_the_beast/support/botb_feats_fap.lst",
+    "sha256": "acf862fd348ce16d257c258b90076fb050f3809b49c1cdcb1f4d42af4b19b52a",
+    "line": 15,
+    "record_key": "Mindfulness Mastery"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

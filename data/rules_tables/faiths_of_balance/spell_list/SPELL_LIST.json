@@ -1,0 +1,76 @@
+{
+  "format": "codex.rules_tables/1",
+  "table": "faiths_of_balance/spell_list/SPELL_LIST",
+  "licence": {
+    "license": "OGL",
+    "book": "faiths_of_balance",
+    "screen": "pi_screening::classify_field",
+    "pi_hits": [],
+    "redacted": []
+  },
+  "rows": [
+    {
+      "key": "Fairness",
+      "name_pi_line": null,
+      "school": "Enchantment",
+      "level": 1,
+      "description": "Targets must trade fairly to the best of their knowledge."
+    },
+    {
+      "key": "Seducer's Eyes",
+      "name_pi_line": null,
+      "school": "Enchantment",
+      "level": 2,
+      "description": "You gain a +(min(1+floor(CASTERLEVEL/4)),5) bonus to Charisma-based skill checks against those who might find you sexually attractive."
+    },
+    {
+      "key": "Lighten Object",
+      "name_pi_line": null,
+      "school": "Transmutation",
+      "level": 1,
+      "description": "Decrease target object's weight by half."
+    },
+    {
+      "key": "Lighten Object (Mass)",
+      "name_pi_line": null,
+      "school": "Transmutation",
+      "level": 5,
+      "description": "Decrease target objects' weight by half."
+    },
+    {
+      "key": "Read Weather",
+      "name_pi_line": null,
+      "school": "Divination",
+      "level": 1,
+      "description": "Forecast the weather at your location for the next 48 hours."
+    },
+    {
+      "key": "Sky Swim",
+      "name_pi_line": null,
+      "school": "Transmutation",
+      "level": 3,
+      "description": "Grants the target the ability to swim through the air."
+    },
+    {
+      "key": "Abstemiousness",
+      "name_pi_line": null,
+      "school": "Transmutation",
+      "level": 1,
+      "description": "Magically enhance a handful of simple food to satisfy a Medium or smaller creature for one day."
+    },
+    {
+      "key": "Spell Gauge",
+      "name_pi_line": null,
+      "school": "Divination",
+      "level": 2,
+      "description": "You immediately know a selection of the spells the target creature has prepared or knows."
+    },
+    {
+      "key": "Early Judgment",
+      "name_pi_line": null,
+      "school": "Divination",
+      "level": 2,
+      "description": "Show a creature a glimpse of the afterlife, possibly affecting it negatively for 1d4 rounds."
+    }
+  ]
+}

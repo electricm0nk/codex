@@ -2,9 +2,11 @@ import { useEffect, useState } from 'react';
 import { createPortal } from 'react-dom';
 import type { HeldClass } from './characterProgression';
 import type { ExplanationDto } from '../boundary/loadSavedCharacterDetail';
+import { listSkillSpecialties } from '../boundary/listSkillSpecialties';
 import {
   DEFAULT_PICK_MARKER,
-  SKILLS,
+  SPECIALTY_FAMILIES,
+  skillRows,
   skillPointsStatus,
   isClassSkill,
   type ClassSkillLookup,
@@ -31,6 +33,10 @@ import {
  * Each row's total is the saved character's `skill.total.<skill>` row (E8.7), computed in Rust; a
  * row whose ranks the draft has changed reads "on save" until the engine states its new total. With
  * no saved character (the Create form) no total is shown: nothing is summed here.
+ *
+ * Craft, Perform and Profession are one skill per specialty: their family row takes no rank of its
+ * own and offers the specialties (the Core Rulebook's skill records) to add; each one added is a row
+ * with its own ranks.
  */
 
 export function SkillAllocationDialog(props: {
@@ -48,6 +54,30 @@ export function SkillAllocationDialog(props: {
   onAccept: (allocation: Record<string, number>) => void;
 }) {
   const [draft, setDraft] = useState<Record<string, number>>(props.allocation);
+  const [specialties, setSpecialties] = useState<string[]>([]);
+  const [specialtiesError, setSpecialtiesError] = useState<string | null>(null);
+
+  useEffect(() => {
+    if (!props.open) {
+      return;
+    }
+    let cancelled = false;
+    listSkillSpecialties()
+      .then((names) => {
+        if (!cancelled) {
+          setSpecialties(names);
+          setSpecialtiesError(null);
+        }
+      })
+      .catch((cause: unknown) => {
+        if (!cancelled) {
+          setSpecialtiesError(cause instanceof Error ? cause.message : String(cause));
+        }
+      });
+    return () => {
+      cancelled = true;
+    };
+  }, [props.open]);
 
   useEffect(() => {
     if (props.open) {
@@ -141,15 +171,23 @@ export function SkillAllocationDialog(props: {
         </header>
 
         <div style={{ flex: 1, overflowY: 'auto', padding: '0.5rem 1.5rem' }}>
-          {SKILLS.map((skill) => {
+          {specialtiesError ? (
+            <p role="alert" style={{ color: 'var(--color-warn)', fontSize: '0.75rem', margin: '0.4rem 0' }}>
+              {specialtiesError}
+            </p>
+          ) : null}
+          {skillRows(draft).map((skill) => {
             const classSkill = isClassSkill(props.classSkills, skill.name);
+            const family = SPECIALTY_FAMILIES.includes(skill.name);
             const ranks = draft[skill.name] ?? 0;
             const saved = ranks === (props.allocation[skill.name] ?? 0);
             const total = props.explanations && saved ? sheetSkillTotal(props.explanations, skill.name) : null;
             const max = classSkill ? maxClassSkillRanks(props.characterLevel) : maxCrossClassSkillRanks(props.characterLevel);
+            // A family row takes no rank of its own: its ranks are its specialties'.
+            const canAdd = !family && ranks < max && budget >= 1;
             return (
               <div key={skill.name} style={{ alignItems: 'center', borderBottom: '1px solid var(--color-border)', display: 'flex', gap: '0.5rem', padding: '0.4rem 0' }}>
-                <span style={{ flex: 1, fontSize: '0.85rem' }}>
+                <span style={{ flex: 1, fontSize: '0.85rem', paddingLeft: skill.specialtyOf ? '1rem' : 0 }}>
                   {skill.name}
                   {classSkill ? <span style={{ color: 'var(--color-accent)', fontSize: '0.68rem', fontWeight: 700 }}> · class</span> : null}
                   {classSkill && props.classSkills.isDefaultPick(skill.name) ? (
@@ -165,21 +203,43 @@ export function SkillAllocationDialog(props: {
                 >
                   −
                 </button>
+                {family ? (
+                  <select
+                    aria-label={`Add a ${skill.name} specialty`}
+                    value=""
+                    onChange={(event) => {
+                      const name = event.target.value;
+                      if (name) {
+                        setDraft((prev) => (name in prev ? prev : { ...prev, [name]: 0 }));
+                      }
+                    }}
+                    style={{ fontSize: '0.75rem' }}
+                  >
+                    <option value="">Add a specialty…</option>
+                    {specialties
+                      .filter((name) => name.startsWith(`${skill.name} (`) && !(name in draft))
+                      .map((name) => (
+                        <option key={name} value={name}>
+                          {name}
+                        </option>
+                      ))}
+                  </select>
+                ) : null}
                 <span style={{ minWidth: 20, textAlign: 'center' }}>{ranks}</span>
                 <button
                   type="button"
                   aria-label={`Increase ${skill.name}`}
                   onClick={() => adjustRank(skill.name, classSkill, 1)}
-                  disabled={ranks >= max || budget < 1}
+                  disabled={!canAdd}
                   style={{
                     background: 'var(--color-accent)',
                     border: '1px solid var(--color-border)',
                     borderRadius: 6,
                     color: 'var(--color-on-accent)',
-                    cursor: ranks < max && budget >= 1 ? 'pointer' : 'not-allowed',
+                    cursor: canAdd ? 'pointer' : 'not-allowed',
                     fontWeight: 800,
                     height: 22,
-                    opacity: ranks < max && budget >= 1 ? 1 : 0.5,
+                    opacity: canAdd ? 1 : 0.5,
                     width: 22,
                   }}
                 >

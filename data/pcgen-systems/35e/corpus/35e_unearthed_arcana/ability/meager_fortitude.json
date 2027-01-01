@@ -1,0 +1,68 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:30:32Z",
+  "data": {
+    "key": "Flaw ~ Meager Fortitude",
+    "name": "Meager Fortitude",
+    "description": "You are sickly and weak of stomach.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Flaw ~ Meager Fortitude"
+      },
+      {
+        "key": "SORTKEY",
+        "value": "Flaw"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Flaws.SpecialQuality"
+      },
+      {
+        "key": "DESC",
+        "value": "You are sickly and weak of stomach."
+      },
+      {
+        "key": "BONUS",
+        "value": "ABILITYPOOL|FEAT|1"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|Fortitude|-3"
+      },
+      {
+        "key": "COST",
+        "value": "0"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.91"
+      },
+      {
+        "key": "BENEFIT",
+        "value": "You take a -3 penalty on Fortitude saves."
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/wizards_of_the_coast/unearthed_arcana/ua_abilities.lst",
+    "sha256": "1bc02a89fbfa8806d9bdd110914cd369f00521a34e8f40efb6a1f2305fdab340",
+    "line": 265,
+    "record_key": "Flaw ~ Meager Fortitude"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

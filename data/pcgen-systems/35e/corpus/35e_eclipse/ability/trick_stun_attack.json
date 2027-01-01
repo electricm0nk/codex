@@ -1,0 +1,48 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:22:14Z",
+  "data": {
+    "key": "Trick ~ Stun Attack",
+    "name": "Trick / Stun Attack",
+    "description": "&nl;Stun Attack forces the victim to make a Ref save or becomes Stunned for 3 rounds. You may either use this 3/day or under specific circumstances. Stun Attack usually uses Dexterity bonus.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Trick ~ Stun Attack"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "EclipseAbilityOutput.TrickChoice"
+      },
+      {
+        "key": "DESC",
+        "value": " &nl;Stun Attack forces the victim to make a Ref save or becomes Stunned for 3 rounds. You may either use this 3/day or under specific circumstances. Stun Attack usually uses Dexterity bonus."
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.55"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/distant_horizons_games/eclipse_d20_classless/eclipse_abilities_combat_enhancements.lst",
+    "sha256": "636b07f45ec6835e97baf5c1063d1ac7733d6aa5b3f024f0afd82d4ef3a66644",
+    "line": 269,
+    "record_key": "Trick ~ Stun Attack"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

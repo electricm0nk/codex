@@ -1,0 +1,206 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:52:01Z",
+  "data": {
+    "key": "Taraston Apothecary",
+    "name": "Taraston Apothecary",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "HD",
+        "value": "6"
+      },
+      {
+        "key": "TYPE",
+        "value": "PC.Prestige"
+      },
+      {
+        "key": "MAXLEVEL",
+        "value": "5"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.29"
+      },
+      {
+        "key": "BONUS",
+        "value": "COMBAT|BASEAB|classlevel(\"APPLIEDAS=NONEPIC\")/2|TYPE=Base.REPLACE"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|BASE.Fortitude|classlevel(\"APPLIEDAS=NONEPIC\")/3"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|BASE.Reflex|classlevel(\"APPLIEDAS=NONEPIC\")/3"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|BASE.Will|classlevel(\"APPLIEDAS=NONEPIC\")/2+2"
+      },
+      {
+        "key": "FACT",
+        "value": "SpellType|Divine"
+      }
+    ],
+    "class_lines": [
+      {
+        "line": 76,
+        "head": "CLASS:Taraston Apothecary",
+        "raw_tokens": [
+          {
+            "key": "PRECHECK",
+            "value": "1,Fortitude=3"
+          },
+          {
+            "key": "PRESKILL",
+            "value": "3,Heal=1,Profession (Herbalist)=4,Profession (Apothecary)=8"
+          },
+          {
+            "key": "PRESTAT",
+            "value": "1,WIS=12"
+          }
+        ]
+      },
+      {
+        "line": 78,
+        "head": "CLASS:Taraston Apothecary",
+        "raw_tokens": [
+          {
+            "key": "STARTSKILLPTS",
+            "value": "4"
+          },
+          {
+            "key": "CSKILL",
+            "value": "Alchemy|Animal Empathy|Concentration|TYPE=Craft|Diplomacy|Handle Animal|Heal|Knowledge (Geography)|Knowledge (Nature)|TYPE=Profession|Sense Motive|Spellcraft|Use Magic Device|Wilderness Lore"
+          }
+        ]
+      },
+      {
+        "line": 80,
+        "head": "CLASS:Taraston Apothecary",
+        "raw_tokens": [
+          {
+            "key": "SPELLSTAT",
+            "value": "CHA"
+          },
+          {
+            "key": "MEMORIZE",
+            "value": "NO"
+          },
+          {
+            "key": "BONUS",
+            "value": "CASTERLEVEL|Taraston Apothecary|CL"
+          }
+        ]
+      },
+      {
+        "line": 81,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "0,0,0"
+          },
+          {
+            "key": "KNOWN",
+            "value": "0,0,0"
+          },
+          {
+            "key": "ABILITY",
+            "value": "FEAT|AUTOMATIC|Skill Focus(Profession (Apothecary))"
+          }
+        ]
+      },
+      {
+        "line": 82,
+        "head": "2",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "1,0,0"
+          },
+          {
+            "key": "KNOWN",
+            "value": "2,0,0"
+          },
+          {
+            "key": "ABILITY",
+            "value": "FEAT|AUTOMATIC|Craft Herbal Restoratives"
+          }
+        ]
+      },
+      {
+        "line": 83,
+        "head": "3",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "1,1,0"
+          },
+          {
+            "key": "KNOWN",
+            "value": "3,1,0"
+          },
+          {
+            "key": "ABILITY",
+            "value": "FEAT|AUTOMATIC|Bodily Awareness"
+          }
+        ]
+      },
+      {
+        "line": 84,
+        "head": "4",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "2,1,1"
+          },
+          {
+            "key": "KNOWN",
+            "value": "4,2,1"
+          },
+          {
+            "key": "ABILITY",
+            "value": "FEAT|AUTOMATIC|Diagnosis"
+          }
+        ]
+      },
+      {
+        "line": 85,
+        "head": "5",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "3,2,1"
+          },
+          {
+            "key": "KNOWN",
+            "value": "5,3,2"
+          },
+          {
+            "key": "ABILITY",
+            "value": "FEAT|AUTOMATIC|Craft Toxins"
+          }
+        ]
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/dragonwing_games/bastion_press/alchemy_and_herbalists/alchemyherbalistclasses.lst",
+    "sha256": "aaf4a302e0b1362f0aaf1442b919f4880dce2c728a186ef5a46e76d5c141a0b3",
+    "line": 74,
+    "record_key": "Taraston Apothecary"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

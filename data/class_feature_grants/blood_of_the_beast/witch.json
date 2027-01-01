@@ -1,0 +1,77 @@
+[
+  {
+    "key": "Jinx Witch ~ Class Skills",
+    "class": "Witch",
+    "level": 1,
+    "level_explicit": true,
+    "gate": "preclass",
+    "granted_via_archetype": true,
+    "corpus_record_exists": true,
+    "source": {
+      "kind": "class_feature_grant",
+      "path": "pathfinder/paizo/player_companion/blood_of_the_beast/botb_abilities_class.lst",
+      "sha256": "d2d24209b4a19a9f3fa7171cd3f015de0fe07c16a9dfeb9ebfa9a54b44707cc6",
+      "line": 881
+    }
+  },
+  {
+    "key": "Jinx Witch ~ Jinx-Eating",
+    "class": "Witch",
+    "level": 2,
+    "level_explicit": true,
+    "gate": "preclass",
+    "granted_via_archetype": true,
+    "corpus_record_exists": true,
+    "source": {
+      "kind": "class_feature_grant",
+      "path": "pathfinder/paizo/player_companion/blood_of_the_beast/botb_abilities_class.lst",
+      "sha256": "d2d24209b4a19a9f3fa7171cd3f015de0fe07c16a9dfeb9ebfa9a54b44707cc6",
+      "line": 881
+    }
+  },
+  {
+    "key": "Jinx Witch ~ Jinx-Feast",
+    "class": "Witch",
+    "level": 10,
+    "level_explicit": true,
+    "gate": "preclass",
+    "granted_via_archetype": true,
+    "corpus_record_exists": true,
+    "source": {
+      "kind": "class_feature_grant",
+      "path": "pathfinder/paizo/player_companion/blood_of_the_beast/botb_abilities_class.lst",
+      "sha256": "d2d24209b4a19a9f3fa7171cd3f015de0fe07c16a9dfeb9ebfa9a54b44707cc6",
+      "line": 881
+    }
+  },
+  {
+    "key": "Jinx Witch ~ Jinx-Gorging",
+    "class": "Witch",
+    "level": 6,
+    "level_explicit": true,
+    "gate": "preclass",
+    "granted_via_archetype": true,
+    "corpus_record_exists": true,
+    "source": {
+      "kind": "class_feature_grant",
+      "path": "pathfinder/paizo/player_companion/blood_of_the_beast/botb_abilities_class.lst",
+      "sha256": "d2d24209b4a19a9f3fa7171cd3f015de0fe07c16a9dfeb9ebfa9a54b44707cc6",
+      "line": 881
+    }
+  },
+  {
+    "key": "Jinx Witch ~ Spell Awareness",
+    "class": "Witch",
+    "level": 1,
+    "level_explicit": true,
+    "gate": "preclass",
+    "granted_via_archetype": true,
+    "corpus_record_exists": true,
+    "source": {
+      "kind": "class_feature_grant",
+      "path": "pathfinder/paizo/player_companion/blood_of_the_beast/botb_abilities_class.lst",
+      "sha256": "d2d24209b4a19a9f3fa7171cd3f015de0fe07c16a9dfeb9ebfa9a54b44707cc6",
+      "line": 881
+    }
+  }
+]

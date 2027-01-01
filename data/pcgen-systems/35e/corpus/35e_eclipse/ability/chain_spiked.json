@@ -1,0 +1,60 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:22:14Z",
+  "data": {
+    "key": "Chain (Spiked)",
+    "name": "Chain (Spiked)",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "SpiritWeaponChoice"
+      },
+      {
+        "key": "PREABILITY",
+        "value": "1,CATEGORY=Special Ability,Spirit Weapon ~ Melee"
+      },
+      {
+        "key": "PREWEAPONPROF",
+        "value": "1,Chain (Spiked)"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|SpiritWeaponMeleeCritMult|2"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|SpiritWeaponMeleeCritRange|20"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|SpiritWeaponMeleeDie|2"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|SpiritWeaponMeleeDieSize|4"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/distant_horizons_games/eclipse_d20_classless/eclipse_abilities_misc.lst",
+    "sha256": "150c30fea0b5abc3eb8e5d9d6e0fb71f4ebe4c7019691b81b8e265d015b554d8",
+    "line": 110,
+    "record_key": "Chain (Spiked)"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

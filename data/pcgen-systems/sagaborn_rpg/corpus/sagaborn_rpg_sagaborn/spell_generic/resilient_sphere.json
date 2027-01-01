@@ -1,0 +1,56 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T18:13:41Z",
+  "data": {
+    "key": "Resilient Sphere",
+    "name": "Resilient Sphere",
+    "description": "A globe of shimmering force encloses a creature, provided the creature is small enough to fit within the diameter of the Sphere. The Sphere contains its subject for the spell's duration. The Resilient Sphere is not subject to damage of any sort except from a rod of cancellation, a rod of negation, a Disintegrate spell, or a targeted Dispel Magic spell. These effects destroy the Sphere without harm to the subject. Nothing can pass through the sphere, inside or out, though the subject can breathe normally. The subject may struggle, but the Sphere cannot be physically moved either by people outside it or by the struggles of those within.",
+    "raw_tokens": [
+      {
+        "key": "CLASSES",
+        "value": "Mana=7"
+      },
+      {
+        "key": "CASTTIME",
+        "value": "1 standard action"
+      },
+      {
+        "key": "RANGE",
+        "value": "Close (30')"
+      },
+      {
+        "key": "DURATION",
+        "value": "1 minute per level"
+      },
+      {
+        "key": "SAVEINFO",
+        "value": "Reflex negates"
+      },
+      {
+        "key": "DESC",
+        "value": "A globe of shimmering force encloses a creature, provided the creature is small enough to fit within the diameter of the Sphere. The Sphere contains its subject for the spell's duration. The Resilient Sphere is not subject to damage of any sort except from a rod of cancellation, a rod of negation, a Disintegrate spell, or a targeted Dispel Magic spell. These effects destroy the Sphere without harm to the subject. Nothing can pass through the sphere, inside or out, though the subject can breathe normally. The subject may struggle, but the Sphere cannot be physically moved either by people outside it or by the struggles of those within."
+      },
+      {
+        "key": "FACT",
+        "value": "MANA|7"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "sagaborn_rpg/lone_wanderer_entertainment/campaign/srs_spells.lst",
+    "sha256": "930a4475adeca2e0da1245f1cb5f70b29a74ae6e76149e08134a73feff9f1a39",
+    "line": 161,
+    "record_key": "Resilient Sphere"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

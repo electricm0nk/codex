@@ -1,0 +1,284 @@
+{
+  "campaign": "Merchant's Manifest",
+  "generated_by": "scripts/book_lane.py",
+  "id": "merchants_manifest",
+  "kinds": {
+    "class_feature": {
+      "excluded": {},
+      "files": [
+        "mmf_abilities_class.lst"
+      ],
+      "held": 29,
+      "pcgen": 29
+    },
+    "equipment": {
+      "excluded": {},
+      "files": [
+        "mmf_equip_arms_armor.lst",
+        "mmf_equip_general.lst",
+        "mmf_equip_magic_items.lst",
+        "support/mmf_equip_arms_armor_iswg.lst"
+      ],
+      "held": 103,
+      "pcgen": 103
+    },
+    "equipment_modifier": {
+      "excluded": {
+        "join: made by the whole-tree generators at the batch join (workflow-instruction.md 4.1)": [
+          "merchants_manifest:equipment_modifier:material_blackwood",
+          "merchants_manifest:equipment_modifier:material_liquid_glass_item",
+          "merchants_manifest:equipment_modifier:material_liquid_glass_weapon",
+          "merchants_manifest:equipment_modifier:special_ability_heatstone_plating_light",
+          "merchants_manifest:equipment_modifier:special_ability_heatstone_plating_medium",
+          "merchants_manifest:equipment_modifier:special_ability_uses_per_day_20"
+        ]
+      },
+      "files": [
+        "mmf_equipmods.lst"
+      ],
+      "held": 0,
+      "pcgen": 6
+    },
+    "feat": {
+      "excluded": {},
+      "files": [
+        "mmf_feats.lst"
+      ],
+      "held": 2,
+      "pcgen": 2
+    },
+    "spell": {
+      "excluded": {},
+      "files": [
+        "mmf_spells.lst"
+      ],
+      "held": 2,
+      "pcgen": 2
+    },
+    "template": {
+      "excluded": {},
+      "files": [
+        "mmf_templates.lst"
+      ],
+      "held": 4,
+      "pcgen": 4
+    }
+  },
+  "license": {
+    "copyright_lines": 6,
+    "isogl": true,
+    "records_processed": 140,
+    "records_redacted": 42,
+    "third_party_copyright_lines": [
+      3,
+      4
+    ]
+  },
+  "needs": [
+    {
+      "campaign": "Bestiary",
+      "path": "pathfinder/paizo/roleplaying_game/bestiary",
+      "status": "held:bestiary"
+    },
+    {
+      "campaign": "Advanced Player's Guide",
+      "path": "pathfinder/paizo/roleplaying_game/advanced_players_guide",
+      "status": "held:advanced_players_guide"
+    },
+    {
+      "campaign": "Ultimate Magic",
+      "path": "pathfinder/paizo/roleplaying_game/ultimate_magic",
+      "status": "held:ultimate_magic"
+    },
+    {
+      "campaign": "Inner Sea World Guide",
+      "path": "pathfinder/paizo/campaign_setting/inner_sea_world_guide",
+      "status": "held:inner_sea_world_guide"
+    }
+  ],
+  "oracle_sha": "7f818006e371188e5717fd18d74d18a420747fc6",
+  "pcgen_path": "pathfinder/paizo/player_companion/merchants_manifest",
+  "registry": {
+    "book_dirs": [
+      {}
+    ],
+    "book_source_dates": [
+      {
+        "at": 129,
+        "date": "2018-03"
+      }
+    ],
+    "catalog_module": [
+      {
+        "at": 85,
+        "module": "merchants_manifest"
+      }
+    ],
+    "class_feature_primary_files": [
+      {
+        "at": 67,
+        "file": "mmf_abilities_class.lst"
+      }
+    ],
+    "equipment_catalog_book": [
+      {
+        "at": 93,
+        "code": "MMF"
+      }
+    ],
+    "equipment_gap_chain": [
+      {
+        "at": 103
+      }
+    ],
+    "equipment_gap_package": [
+      {
+        "at": 103
+      }
+    ],
+    "equipment_gap_replaced": [
+      {
+        "at": 103
+      }
+    ],
+    "equipment_gap_routing": [
+      {
+        "at": 103,
+        "code": "MMF"
+      }
+    ],
+    "equipment_gap_static": [
+      {
+        "at": 103
+      }
+    ],
+    "equipment_raw_token_books": [
+      {
+        "at": 99
+      }
+    ],
+    "feat_gap_arm": [
+      {
+        "at": 81,
+        "variant": "MerchantsManifest"
+      }
+    ],
+    "feat_gap_package": [
+      {
+        "at": 81
+      }
+    ],
+    "feat_gap_replaced": [
+      {
+        "at": 81
+      }
+    ],
+    "feat_gap_static": [
+      {
+        "at": 81
+      }
+    ],
+    "ingest_diagnostic_book": [
+      {
+        "at": 40
+      }
+    ],
+    "ingest_diagnostic_order": [
+      {
+        "at": 40
+      }
+    ],
+    "rule_set_book_content_dump": [
+      {
+        "at": 98,
+        "variant": "MerchantsManifest"
+      }
+    ],
+    "rule_set_book_feat_catalog": [
+      {
+        "at": 98,
+        "variant": "MerchantsManifest"
+      }
+    ],
+    "rule_set_variant": [
+      {
+        "at": 98,
+        "variant": "MerchantsManifest"
+      }
+    ],
+    "spell_catalog_book": [
+      {
+        "at": 76,
+        "code": "MMF"
+      }
+    ],
+    "spell_catalog_expected": [
+      {
+        "at": 40,
+        "code": "MMF"
+      }
+    ],
+    "spell_catalog_known_book": [
+      {
+        "at": 40,
+        "code": "MMF"
+      }
+    ],
+    "spell_ingest_books": [
+      {
+        "already_ingested": "None",
+        "at": 70,
+        "copy_variants": "false",
+        "dedup_within_book": "false",
+        "display_name": "Merchant's Manifest",
+        "lst_rel": "pathfinder/paizo/player_companion/merchants_manifest/mmf_spells.lst",
+        "spell_id": "merchants_manifest",
+        "table_id": "merchants_manifest/spell_list/SPELL_LIST"
+      }
+    ],
+    "spell_ingest_ids": [
+      {
+        "at": 40,
+        "spell_id": "merchants_manifest"
+      }
+    ],
+    "spell_lane_books": [
+      {
+        "at": 40,
+        "spell_file": "mmf_spells.lst"
+      }
+    ],
+    "spell_list_package": [
+      {
+        "at": 40
+      }
+    ],
+    "spell_list_replaced": [
+      {
+        "at": 40
+      }
+    ],
+    "spell_module": [
+      {}
+    ],
+    "spell_resolver_rows": [
+      {
+        "at": 40,
+        "code": "MMF"
+      }
+    ]
+  },
+  "schema_version": 1,
+  "todo": [
+    {
+      "command": "python3 scripts/book_lane.py run --id merchants_manifest --pcgen-path pathfinder/paizo/player_companion/merchants_manifest (after the join's generators), then check",
+      "what": "equipment_modifier: 6 unit(s) not made in the lane",
+      "where": "data/corpus/merchants_manifest/equipment_modifier/"
+    },
+    {
+      "command": "grep -h '^COPYRIGHT:' \"$PCGEN_CORPUS_ROOT/pathfinder/paizo/player_companion/merchants_manifest\"/*.pcc",
+      "what": "third-party COPYRIGHT line(s) [3, 4] (1-based, among the COPYRIGHT: lines): review the units they name before records ship",
+      "where": "pathfinder/paizo/player_companion/merchants_manifest/*.pcc"
+    }
+  ]
+}

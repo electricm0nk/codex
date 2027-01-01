@@ -1,0 +1,48 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:21:05Z",
+  "data": {
+    "key": "Knowledge Local ~ Questing Knight",
+    "name": "Knowledge Local",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Knowledge Local ~ Questing Knight"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "SpecialQuality"
+      },
+      {
+        "key": "DEFINE",
+        "value": "KnowledgeLocal|0"
+      },
+      {
+        "key": "BONUS",
+        "value": "SKILL|Knowledge (Local)|KnowledgeLocal"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/alea_publishing_group/game_enhancement/quests/quests_abilities_class.lst",
+    "sha256": "aeee33ab9a617221ad7d73ef0e7bb8b9692d1a1eadc64b8c1723b8cdc1052875",
+    "line": 27,
+    "record_key": "Knowledge Local ~ Questing Knight"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

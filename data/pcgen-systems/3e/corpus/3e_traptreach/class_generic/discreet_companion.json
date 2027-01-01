@@ -1,0 +1,170 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:54:02Z",
+  "data": {
+    "key": "Discreet Companion",
+    "name": "Discreet Companion",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "HD",
+        "value": "4"
+      },
+      {
+        "key": "TYPE",
+        "value": "PC.Prestige"
+      },
+      {
+        "key": "MAXLEVEL",
+        "value": "10"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.20-23"
+      },
+      {
+        "key": "BONUS",
+        "value": "COMBAT|BASEAB|classlevel(\"APPLIEDAS=NONEPIC\")/3|TYPE=Base.REPLACE"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|BASE.Reflex|(classlevel(\"APPLIEDAS=NONEPIC\")+1)/2"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|BASE.Fortitude|classlevel(\"APPLIEDAS=NONEPIC\")/3"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|BASE.Will|classlevel(\"APPLIEDAS=NONEPIC\")/2+2"
+      },
+      {
+        "key": "FACT",
+        "value": "Abb|DCO"
+      }
+    ],
+    "class_lines": [
+      {
+        "line": 9,
+        "head": "CLASS:Discreet Companion",
+        "raw_tokens": [
+          {
+            "key": "PREABILITY",
+            "value": "2,CATEGORY=FEAT,Alertness,Skill Focus (Gather Information)"
+          },
+          {
+            "key": "PREALIGN",
+            "value": "NG,TN,NE,CG,CN,CE"
+          },
+          {
+            "key": "PRESKILL",
+            "value": "1,Bluff=6"
+          },
+          {
+            "key": "PRESKILL",
+            "value": "1,Diplomacy=8"
+          },
+          {
+            "key": "PRESKILL",
+            "value": "1,Gather Information=10"
+          },
+          {
+            "key": "PRESKILL",
+            "value": "1,Profession (Escort)=5,Profession (Courtesan)=5,Profession (Prostitute)=5"
+          },
+          {
+            "key": "PRESKILL",
+            "value": "2,Innuendo=4,Perform=4"
+          }
+        ]
+      },
+      {
+        "line": 11,
+        "head": "CLASS:Discreet Companion",
+        "raw_tokens": [
+          {
+            "key": "STARTSKILLPTS",
+            "value": "6"
+          },
+          {
+            "key": "CSKILL",
+            "value": "Bluff|Diplomacy|Disguise|Forgery|Gather Information|Innuendo|Intimidate|Listen|Mimic Voice|Perform|TYPE=Profession|Read Lips|Search|Sense Motive|Spot|Urban Lore"
+          }
+        ]
+      },
+      {
+        "line": 12,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "SAB",
+            "value": "Secret %|Secret"
+          },
+          {
+            "key": "BONUS",
+            "value": "ABILITYPOOL|Discreet Companion|1"
+          },
+          {
+            "key": "BONUS",
+            "value": "VAR|Secret|(CL+2)/3"
+          },
+          {
+            "key": "DEFINE",
+            "value": "Secret|0"
+          }
+        ]
+      },
+      {
+        "line": 13,
+        "head": "2",
+        "raw_tokens": [
+          {
+            "key": "SAB",
+            "value": "Resist Charm"
+          }
+        ]
+      },
+      {
+        "line": 14,
+        "head": "5",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "ABILITYPOOL|Discreet Companion|1"
+          }
+        ]
+      },
+      {
+        "line": 15,
+        "head": "10",
+        "raw_tokens": [
+          {
+            "key": "SAB",
+            "value": "Charmtouch"
+          },
+          {
+            "key": "BONUS",
+            "value": "ABILITYPOOL|Discreet Companion|1"
+          }
+        ]
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/fantasy_flight_games/legends_and_lairs/traps_and_treachery/traptreach_classes.lst",
+    "sha256": "8d54d5f02d71eba875016cb51aba275d2d163409381661b31ab578ae90fd9113",
+    "line": 7,
+    "record_key": "Discreet Companion"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

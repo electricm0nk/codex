@@ -1,0 +1,150 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:42:39Z",
+  "data": {
+    "key": "Scrying",
+    "name": "Scrying",
+    "description": "Spies on subject from a distance.",
+    "raw_tokens": [
+      {
+        "key": "TYPE",
+        "value": "Arcane.Divine"
+      },
+      {
+        "key": "CLASSES",
+        "value": "Bard=3|Druid,Sorcerer,Wizard=4|Cleric=5"
+      },
+      {
+        "key": "SCHOOL",
+        "value": "Divination"
+      },
+      {
+        "key": "SUBSCHOOL",
+        "value": "Scrying"
+      },
+      {
+        "key": "COMPS",
+        "value": "V, S, M/DF, F"
+      },
+      {
+        "key": "CASTTIME",
+        "value": "1 hour"
+      },
+      {
+        "key": "RANGE",
+        "value": "See text"
+      },
+      {
+        "key": "TARGETAREA",
+        "value": "Magical sensor"
+      },
+      {
+        "key": "DURATION",
+        "value": "(CASTERLEVEL) minutes"
+      },
+      {
+        "key": "SAVEINFO",
+        "value": "Will negates"
+      },
+      {
+        "key": "SPELLRES",
+        "value": "Yes"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "SpellsS"
+      },
+      {
+        "key": "DESC",
+        "value": "Spies on subject from a distance.|!PRERULE:1,DisplayFullSpell"
+      }
+    ],
+    "mods": [
+      {
+        "path": "35e/wizards_of_the_coast/rsrd/basics/rsrd_spells.lst",
+        "line": 1212,
+        "raw_tokens": [
+          {
+            "key": "DESC",
+            "value": "You can see and hear some creature, which may be at any distance. If the subject succeeds on a Will save, the scrying attempt simply fails. The difficulty of the save depends on how well you know the subject and what sort of physical connection [if any] you have to that creature. Furthermore, if the subject is on another plane, it gets a +5 bonus on its Will save. &nl;Knowledge &pipe;Will Save Modifier &nl;None1 &pipe;+10 &nl;Secondhand [you have heard of the subject] &pipe;+5 &nl;Firsthand [you have met the subject] &pipe;+0 &nl;Familiar [you know the subject well] &pipe;-5 &nl;1 You must have some sort of connection to a creature you have no knowledge of. &nl;Connection &pipe;Will Save Modifier &nl;Likeness or picture &pipe;-2 &nl;Possession or garment &pipe;-4 &nl;Body part, lock of hair, bit of nail, etc. &pipe;-10 &nl;If the save fails, you can see and hear the subject and the subject's immediate surroundings [approximately 10 feet in all directions of the subject]. If the subject moves, the sensor follows at a speed of up to 150 feet. As with all divination [scrying] spells, the sensor has your full visual acuity, including any magical effects. In addition, the following spells have a 5%% chance per caster level of operating through the sensor: detect chaos, detect evil, detect good, detect law, detect magic, and message. If the save succeeds, you can't attempt to scry on that subject again for at least 24 hours. Arcane Material Component: The eye of a hawk, an eagle, or a roc, plus nitric acid, copper, and zinc. Wizard, Sorcerer, or Bard Focus: A mirror of finely wrought and highly polished silver costing not less than 1,000 gp. The mirror must be at least 2 feet by 4 feet. Cleric Focus: A holy water font costing not less than 100 gp. Druid Focus: A natural pool of water. |PRERULE:1,DisplayFullSpell"
+          }
+        ]
+      }
+    ],
+    "effective_tokens": [
+      {
+        "key": "TYPE",
+        "value": "Arcane.Divine"
+      },
+      {
+        "key": "CLASSES",
+        "value": "Bard=3|Druid,Sorcerer,Wizard=4|Cleric=5"
+      },
+      {
+        "key": "SCHOOL",
+        "value": "Divination"
+      },
+      {
+        "key": "SUBSCHOOL",
+        "value": "Scrying"
+      },
+      {
+        "key": "COMPS",
+        "value": "V, S, M/DF, F"
+      },
+      {
+        "key": "CASTTIME",
+        "value": "1 hour"
+      },
+      {
+        "key": "RANGE",
+        "value": "See text"
+      },
+      {
+        "key": "TARGETAREA",
+        "value": "Magical sensor"
+      },
+      {
+        "key": "DURATION",
+        "value": "(CASTERLEVEL) minutes"
+      },
+      {
+        "key": "SAVEINFO",
+        "value": "Will negates"
+      },
+      {
+        "key": "SPELLRES",
+        "value": "Yes"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "SpellsS"
+      },
+      {
+        "key": "DESC",
+        "value": "Spies on subject from a distance.|!PRERULE:1,DisplayFullSpell"
+      },
+      {
+        "key": "DESC",
+        "value": "You can see and hear some creature, which may be at any distance. If the subject succeeds on a Will save, the scrying attempt simply fails. The difficulty of the save depends on how well you know the subject and what sort of physical connection [if any] you have to that creature. Furthermore, if the subject is on another plane, it gets a +5 bonus on its Will save. &nl;Knowledge &pipe;Will Save Modifier &nl;None1 &pipe;+10 &nl;Secondhand [you have heard of the subject] &pipe;+5 &nl;Firsthand [you have met the subject] &pipe;+0 &nl;Familiar [you know the subject well] &pipe;-5 &nl;1 You must have some sort of connection to a creature you have no knowledge of. &nl;Connection &pipe;Will Save Modifier &nl;Likeness or picture &pipe;-2 &nl;Possession or garment &pipe;-4 &nl;Body part, lock of hair, bit of nail, etc. &pipe;-10 &nl;If the save fails, you can see and hear the subject and the subject's immediate surroundings [approximately 10 feet in all directions of the subject]. If the subject moves, the sensor follows at a speed of up to 150 feet. As with all divination [scrying] spells, the sensor has your full visual acuity, including any magical effects. In addition, the following spells have a 5%% chance per caster level of operating through the sensor: detect chaos, detect evil, detect good, detect law, detect magic, and message. If the save succeeds, you can't attempt to scry on that subject again for at least 24 hours. Arcane Material Component: The eye of a hawk, an eagle, or a roc, plus nitric acid, copper, and zinc. Wizard, Sorcerer, or Bard Focus: A mirror of finely wrought and highly polished silver costing not less than 1,000 gp. The mirror must be at least 2 feet by 4 feet. Cleric Focus: A holy water font costing not less than 100 gp. Druid Focus: A natural pool of water. |PRERULE:1,DisplayFullSpell"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/wizards_of_the_coast/rsrd/basics/rsrd_spells.lst",
+    "sha256": "3abaea061bdf4de70b8b2bfc4b6578f1ac5e34cc32d4abe31a891d87a0cd7b4e",
+    "line": 470,
+    "record_key": "Scrying"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

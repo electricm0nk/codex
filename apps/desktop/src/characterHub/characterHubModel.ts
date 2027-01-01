@@ -69,6 +69,8 @@ export interface RaceOption {
    * race at all — see `RACE_BODY_PROFILES`.
    */
   body: Record<Sex, BodyProfile> | null;
+  /** A monster race, listed in the picker's Monster group (`raceRoster.raceOptionGroups`). */
+  monster?: boolean;
 }
 
 /**

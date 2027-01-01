@@ -1,0 +1,60 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T18:02:03Z",
+  "data": {
+    "key": "Shadow Scholar",
+    "name": "Shadow Scholar",
+    "description": "Shadow scholars fall into two categories, learned Shadowkind and mundane folk who have spent time studying Shadow culture, magic, and other supernatural occurrences.",
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "Starting Occupation"
+      },
+      {
+        "key": "TYPE",
+        "value": "Occupation"
+      },
+      {
+        "key": "VISIBLE",
+        "value": "DISPLAY"
+      },
+      {
+        "key": "DESC",
+        "value": "Shadow scholars fall into two categories, learned Shadowkind and mundane folk who have spent time studying Shadow culture, magic, and other supernatural occurrences."
+      },
+      {
+        "key": "BONUS",
+        "value": "ABILITYPOOL|Shadow Scholar Feat|1"
+      },
+      {
+        "key": "BONUS",
+        "value": "ABILITYPOOL|Shadow Scholar Occupation Skills|3"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|WealthBonus|1"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "ArcanaOccupationsandFeats"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "modern/wizards_of_the_coast/msrd/arcana/basics/arcanabasics_abilities_occupations.lst",
+    "sha256": "299f32794deef299f47444b066b17fb20c2c0ea8b1a9f1ae9491f6d0b1189a31",
+    "line": 10,
+    "record_key": "Shadow Scholar"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

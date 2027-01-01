@@ -1,0 +1,92 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T06:47:31Z",
+  "data": {
+    "key": "Alley Witch ~ Crowd Patron",
+    "name": "Crowd Patron",
+    "class": "Witch",
+    "description": "An alley witch draws power not from a patron, but from the crowd of minds around her. She doesn't select a patron at 1st level; the city itself grants her bonus spells.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Alley Witch ~ Crowd Patron"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Witch Class Features.Alley WitchClassFeatures.SpecialQuality"
+      },
+      {
+        "key": "DESC",
+        "value": "An alley witch draws power not from a patron, but from the crowd of minds around her. She doesn't select a patron at 1st level; the city itself grants her bonus spells."
+      },
+      {
+        "key": "BONUS",
+        "value": "ABILITYPOOL|Witch Patron|-1"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.20"
+      },
+      {
+        "key": "SPELLKNOWN",
+        "value": "CLASS|Witch=1|Ears of the City|PREVARGTEQ:WitchPatronLVL,2"
+      },
+      {
+        "key": "SPELLKNOWN",
+        "value": "CLASS|Witch=2|Alter Self|PREVARGTEQ:WitchPatronLVL,4"
+      },
+      {
+        "key": "SPELLKNOWN",
+        "value": "CLASS|Witch=3|Witness|PREVARGTEQ:WitchPatronLVL,6"
+      },
+      {
+        "key": "SPELLKNOWN",
+        "value": "CLASS|Witch=4|Shadow Step|PREVARGTEQ:WitchPatronLVL,8"
+      },
+      {
+        "key": "SPELLKNOWN",
+        "value": "CLASS|Witch=5|Mage's Private Sanctum|PREVARGTEQ:WitchPatronLVL,10"
+      },
+      {
+        "key": "SPELLKNOWN",
+        "value": "CLASS|Witch=6|Heroes' Feast|PREVARGTEQ:WitchPatronLVL,12"
+      },
+      {
+        "key": "SPELLKNOWN",
+        "value": "CLASS|Witch=7|Limited Wish|PREVARGTEQ:WitchPatronLVL,14"
+      },
+      {
+        "key": "SPELLKNOWN",
+        "value": "CLASS|Witch=8|Create Demiplane|PREVARGTEQ:WitchPatronLVL,16"
+      },
+      {
+        "key": "SPELLKNOWN",
+        "value": "CLASS|Witch=9|Shades|PREVARGTEQ:WitchPatronLVL,18"
+      },
+      {
+        "key": "SPELLKNOWN",
+        "value": "CLASS|Witch=1|Ventriloquism|PREVARGTEQ:WitchPatronLVL,2"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/heroes_of_the_street/hots_abilities_class.lst",
+    "sha256": "80a96127ce8866c27d5a11e67f0bfb3644ba3ede42ca96853f59339f7a0bae3c",
+    "line": 208,
+    "record_key": "Alley Witch ~ Crowd Patron"
+  },
+  "wiring_class": "computed",
+  "wiring_class_signals": [
+    "computed:pre_guard"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

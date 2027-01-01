@@ -1,0 +1,1 @@
+{"var":"vb622738630f2ec26","label":"Smart Armor Deactivated","declared_by":["technology_guide:class_feature:equipment_smart_armor","technology_guide:equipment:smart_armor"],"contributions":[{"rule_id":"technology_guide:class_feature:equipment_smart_armor","expr":{"Const":1},"when":{"Situational":{"text":"when active"}}}],"provenance":{}}

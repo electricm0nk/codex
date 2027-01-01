@@ -1,0 +1,69 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "data": {
+    "key": "Monk",
+    "name": "Monk",
+    "description": null,
+    "mod_of": {
+      "kind": "class",
+      "key": "Monk",
+      "category": null
+    },
+    "raw_tokens": [],
+    "class_lines": [
+      {
+        "line": 325,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "ABILITYPOOL|Monk Fighting Style|1"
+          }
+        ]
+      },
+      {
+        "line": 326,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "VAR|MonkFeatCount|-1|PREABILITY:1,CATEGORY=Special Ability,TYPE.MonkFightingStyleAlt"
+          }
+        ]
+      },
+      {
+        "line": 327,
+        "head": "2",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "VAR|MonkFeatCount|-1|PREABILITY:1,CATEGORY=Special Ability,TYPE.MonkFightingStyleAlt"
+          }
+        ]
+      },
+      {
+        "line": 328,
+        "head": "6",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "VAR|MonkFeatCount|-1|PREABILITY:1,CATEGORY=Special Ability,TYPE.MonkFightingStyleAlt"
+          }
+        ]
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/wizards_of_the_coast/unearthed_arcana/ua_classes.lst",
+    "sha256": "d1336b89b8176a02ef798f7a9babe19ad501844f34f8b96f2e3d10a0845d995c",
+    "line": 324,
+    "record_key": "CLASS:Monk.MOD"
+  },
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

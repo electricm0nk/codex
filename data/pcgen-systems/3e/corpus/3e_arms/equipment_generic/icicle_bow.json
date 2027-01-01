@@ -1,0 +1,88 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:52:07Z",
+  "data": {
+    "key": "Icicle Bow",
+    "name": "Icicle Bow",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "PROFICIENCY",
+        "value": "WEAPON|Longbow (Composite)"
+      },
+      {
+        "key": "TYPE",
+        "value": "Magic.Weapon.Martial.Ranged.Piercing.Specific.Container"
+      },
+      {
+        "key": "CONTAINS",
+        "value": "1|Arrow=1"
+      },
+      {
+        "key": "COST",
+        "value": "39380"
+      },
+      {
+        "key": "WT",
+        "value": "3"
+      },
+      {
+        "key": "PRESTAT",
+        "value": "1,STR=18"
+      },
+      {
+        "key": "CRITMULT",
+        "value": "x3"
+      },
+      {
+        "key": "CRITRANGE",
+        "value": "1"
+      },
+      {
+        "key": "DAMAGE",
+        "value": "1d8"
+      },
+      {
+        "key": "EQMOD",
+        "value": "PLUS4W"
+      },
+      {
+        "key": "RANGE",
+        "value": "110"
+      },
+      {
+        "key": "SIZE",
+        "value": "L"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.48"
+      },
+      {
+        "key": "BONUS",
+        "value": "WEAPON|DAMAGE|min(STR,4)"
+      },
+      {
+        "key": "SPROP",
+        "value": "Once per day the wielder can imbue a single arrow with the power to deal 10d6 points of damage on impact (Fortitude Save DC 17 Half)."
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/dragonwing_games/bastion_press/arms_and_armor/arms_equip_weap_ranged_specific.lst",
+    "sha256": "47247c655a0614ca2a4c464a4dae573886792f6bf7d96461ace5c6b4f9f7f27f",
+    "line": 7,
+    "record_key": "Icicle Bow"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

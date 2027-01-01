@@ -27,3 +27,5 @@ EQUIPMENT	dwarven waraxe	Waraxe (Dwarven)
 EQUIPMENT	Trail rations	Rations (Trail/Per Day)
 EQUIPMENT	Firearm bullet	Bullet (Firearm)
 EQUIPMENT	Ink	Ink (1 oz Vial)
+DEFAULTCHOICE	Slashing Grace	Longsword
+DEFAULTCHOICE	Expanded Knowledge	Adapt Body

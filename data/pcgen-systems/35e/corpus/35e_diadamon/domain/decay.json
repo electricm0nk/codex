@@ -1,0 +1,40 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:23:29Z",
+  "data": {
+    "key": "Decay",
+    "name": "Decay",
+    "raw_tokens": [
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.100"
+      },
+      {
+        "key": "DESC",
+        "value": "You can use a withering touch once per day. Your withering touch is a spell-like ability that will cause any non-living organic matter to rapidly decay into dirt. The materials effected include food, most drinks, wood, leather, bone, and fat. Up to 1 cu. ft. can be effected in this manner per level per day. Undead are not effected by this power, however, although it may be possible to ruin their leather armor with a successful touch attack."
+      },
+      {
+        "key": "SPELLLEVEL",
+        "value": "DOMAIN|Decay=1|Ray of Enfeeblement|Decay=2|Warp Wood|Decay=3|Hasten Rot|Decay=4|Pyosis|Decay=5|Insect Plague|Decay=6|Harm|Decay=7|Disintegrate|Decay=8|Creeping Doom|Decay=9|Shambler"
+      }
+    ],
+    "description": "You can use a withering touch once per day. Your withering touch is a spell-like ability that will cause any non-living organic matter to rapidly decay into dirt. The materials effected include food, most drinks, wood, leather, bone, and fat. Up to 1 cu. ft. can be effected in this manner per level per day. Undead are not effected by this power, however, although it may be possible to ruin their leather armor with a successful touch attack."
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/fantasy_community_council/diadamon_pantheon/diadamon_domain.lst",
+    "sha256": "c56dd00d84d847fbbac5f994bf1fe8c6d2d0551c7fb05d24a5eb0f7c7420012c",
+    "line": 5,
+    "record_key": "Decay"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:simple_filename_kind_ingest"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

@@ -1,0 +1,29 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-23T19:29:33Z",
+  "data": {
+    "key": "Ambush Awareness",
+    "category": "Combat",
+    "name": "Ambush Awareness",
+    "description": "You are always on your toes and rarely caught off guard. If you are unable to act in a surprise round because of failing a Perception check, you still roll initiative normally. You can act on your initiative count in the surprise round, but you can take only the total defense action.",
+    "prerequisites": [
+      "PREABILITY:1,CATEGORY=FEAT,Awareness",
+      "PRETEXT:Awareness."
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/dirty_tactics_toolbox/dtt_feats.lst",
+    "sha256": "c4d300c257737d06ce1ca1a668c5404b4bb7db4e6a804cabc1139b8a83d18b23",
+    "line": 14,
+    "record_key": "Ambush Awareness"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

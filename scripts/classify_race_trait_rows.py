@@ -58,7 +58,7 @@ def read_in_scope_races(repo_root=REPO_ROOT):
     app_race_corpus_books`: an empty roster makes every row report
     out-of-scope, the safe direction for a pre-ingest screening tool.
     """
-    path = os.path.join(repo_root, "src", "bin", "ingest_race_traits.rs")
+    path = os.path.join(repo_root, "crates", "codex-ingest", "src", "bin", "ingest_race_traits.rs")
     try:
         with open(path, encoding="utf-8") as handle:
             src = handle.read()

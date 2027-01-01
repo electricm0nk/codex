@@ -1,0 +1,137 @@
+{
+  "campaign": "Curse of the Crimson Throne, Chapter 2 - Seven Days to the Grave (Conversion)",
+  "generated_by": "scripts/book_lane.py",
+  "id": "curse_of_the_crimson_throne_ap8",
+  "kinds": {
+    "ability": {
+      "excluded": {},
+      "files": [
+        "ap8_abilities.lst"
+      ],
+      "held": 10,
+      "pcgen": 10
+    },
+    "equipment": {
+      "excluded": {},
+      "files": [
+        "ap8_equip_arms_armor.lst",
+        "ap8_equip_general.lst",
+        "ap8_equip_magic_items.lst"
+      ],
+      "held": 8,
+      "pcgen": 8
+    },
+    "skill": {
+      "excluded": {
+        "join: made by the whole-tree generators at the batch join (workflow-instruction.md 4.1)": [
+          "curse_of_the_crimson_throne_ap8:skill:profession_doctor",
+          "curse_of_the_crimson_throne_ap8:skill:profession_perfumer"
+        ]
+      },
+      "files": [
+        "ap8_skills.lst"
+      ],
+      "held": 0,
+      "pcgen": 2
+    },
+    "template": {
+      "excluded": {
+        "join: made by the whole-tree generators at the batch join (workflow-instruction.md 4.1)": [
+          "curse_of_the_crimson_throne_ap8:template:girrigz_s_magic_buffs",
+          "curse_of_the_crimson_throne_ap8:template:jolistina_susperio_s_magic_buffs",
+          "curse_of_the_crimson_throne_ap8:template:lady_andaisin_s_magic_buffs",
+          "curse_of_the_crimson_throne_ap8:template:lycanthrope_girrigz",
+          "curse_of_the_crimson_throne_ap8:template:nosferatu",
+          "curse_of_the_crimson_throne_ap8:template:nosferatu_humanoid",
+          "curse_of_the_crimson_throne_ap8:template:nosferatu_monstrous_humanoid",
+          "curse_of_the_crimson_throne_ap8:template:priest_of_urgathoa_s_magic_buffs",
+          "curse_of_the_crimson_throne_ap8:template:rolth_s_magic_buffs",
+          "curse_of_the_crimson_throne_ap8:template:yvicca_s_magic_buffs"
+        ]
+      },
+      "files": [
+        "ap8_templates.lst"
+      ],
+      "held": 0,
+      "pcgen": 10
+    }
+  },
+  "license": {
+    "copyright_lines": 5,
+    "isogl": true,
+    "records_processed": 18,
+    "records_redacted": 0,
+    "third_party_copyright_lines": [
+      3
+    ]
+  },
+  "needs": [],
+  "oracle_sha": "7f818006e371188e5717fd18d74d18a420747fc6",
+  "pcgen_path": "pathfinder/paizo/adventure_path/curse_of_the_crimson_throne/ap8",
+  "registry": {
+    "book_dirs": [
+      {}
+    ],
+    "book_source_dates": [
+      {
+        "at": 66,
+        "date": "2008-04"
+      }
+    ],
+    "equipment_catalog_book": [
+      {
+        "at": 47,
+        "code": "AP8"
+      }
+    ],
+    "equipment_gap_chain": [
+      {
+        "at": 57
+      }
+    ],
+    "equipment_gap_package": [
+      {
+        "at": 57
+      }
+    ],
+    "equipment_gap_replaced": [
+      {
+        "at": 57
+      }
+    ],
+    "equipment_gap_routing": [
+      {
+        "at": 57,
+        "code": "AP8"
+      }
+    ],
+    "equipment_gap_static": [
+      {
+        "at": 57
+      }
+    ],
+    "equipment_raw_token_books": [
+      {
+        "at": 53
+      }
+    ]
+  },
+  "schema_version": 1,
+  "todo": [
+    {
+      "command": "python3 scripts/book_lane.py run --id curse_of_the_crimson_throne_ap8 --pcgen-path pathfinder/paizo/adventure_path/curse_of_the_crimson_throne/ap8 (after the join's generators), then check",
+      "what": "skill: 2 unit(s) not made in the lane",
+      "where": "data/corpus/curse_of_the_crimson_throne_ap8/skill/"
+    },
+    {
+      "command": "python3 scripts/book_lane.py run --id curse_of_the_crimson_throne_ap8 --pcgen-path pathfinder/paizo/adventure_path/curse_of_the_crimson_throne/ap8 (after the join's generators), then check",
+      "what": "template: 10 unit(s) not made in the lane",
+      "where": "data/corpus/curse_of_the_crimson_throne_ap8/template/"
+    },
+    {
+      "command": "grep -h '^COPYRIGHT:' \"$PCGEN_CORPUS_ROOT/pathfinder/paizo/adventure_path/curse_of_the_crimson_throne/ap8\"/*.pcc",
+      "what": "third-party COPYRIGHT line(s) [3] (1-based, among the COPYRIGHT: lines): review the units they name before records ship",
+      "where": "pathfinder/paizo/adventure_path/curse_of_the_crimson_throne/ap8/*.pcc"
+    }
+  ]
+}

@@ -1,0 +1,222 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:24:14Z",
+  "data": {
+    "key": "Planar Turning",
+    "name": "Planar Turning",
+    "description": "Turn Planar (Su) %1/day (turn level %2) (turn damage %3d%4+%5)",
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "SpecialAttack.Turning.TurnPlanar"
+      },
+      {
+        "key": "DEFINE",
+        "value": "TurnTimesPlanar|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "TurnLevelPlanar|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "TurnDicePlanar|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "TurnDieSizePlanar|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "TurnDamagePlusPlanar|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "TurnCheckPlanar|0"
+      },
+      {
+        "key": "DESC",
+        "value": "Turn Planar (Su) %1/day (turn level %2) (turn damage %3d%4+%5)|TurnTimesPlanar|TurnLevelPlanar|TurnDicePlanar|TurnDieSizePlanar|TurnDamagePlusPlanar"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|TurnTimesPlanar|TurnTimesBase"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|TurnLevelPlanar|TurnLevelBase"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|TurnDicePlanar|TurnDiceBase"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|TurnDieSizePlanar|TurnDieSizeBase"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|TurnDamagePlusPlanar|TurnDamagePlusBase"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|TurnCheckPlanar|TurnCheckBase"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.7"
+      }
+    ],
+    "mods": [
+      {
+        "path": "35e/lions_den_press/secrets_of_the_planes/planar_magic/planarmagic_abilities.lst",
+        "line": 10,
+        "raw_tokens": [
+          {
+            "key": "ASPECT",
+            "value": "TurnType|Turn"
+          },
+          {
+            "key": "ASPECT",
+            "value": "TurnKind|Planar"
+          },
+          {
+            "key": "ASPECT",
+            "value": "TurnTimes|%1|TurnTimesPlanar"
+          },
+          {
+            "key": "ASPECT",
+            "value": "TurnLevel|%1|TurnLevelPlanar"
+          },
+          {
+            "key": "ASPECT",
+            "value": "TurnDamage|%1d%2+%3|TurnDicePlanar|TurnDieSizePlanar|TurnDamagePlusPlanar"
+          },
+          {
+            "key": "ASPECT",
+            "value": "TurnCheck|%1|TurnCheckPlanar"
+          },
+          {
+            "key": "ASPECT",
+            "value": "TurnNotes|You destroy Planar creatures with total hit dice up to %1.|TurnLevelPlanar/2"
+          }
+        ]
+      }
+    ],
+    "effective_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "SpecialAttack.Turning.TurnPlanar"
+      },
+      {
+        "key": "DEFINE",
+        "value": "TurnTimesPlanar|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "TurnLevelPlanar|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "TurnDicePlanar|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "TurnDieSizePlanar|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "TurnDamagePlusPlanar|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "TurnCheckPlanar|0"
+      },
+      {
+        "key": "DESC",
+        "value": "Turn Planar (Su) %1/day (turn level %2) (turn damage %3d%4+%5)|TurnTimesPlanar|TurnLevelPlanar|TurnDicePlanar|TurnDieSizePlanar|TurnDamagePlusPlanar"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|TurnTimesPlanar|TurnTimesBase"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|TurnLevelPlanar|TurnLevelBase"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|TurnDicePlanar|TurnDiceBase"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|TurnDieSizePlanar|TurnDieSizeBase"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|TurnDamagePlusPlanar|TurnDamagePlusBase"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|TurnCheckPlanar|TurnCheckBase"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.7"
+      },
+      {
+        "key": "ASPECT",
+        "value": "TurnType|Turn"
+      },
+      {
+        "key": "ASPECT",
+        "value": "TurnKind|Planar"
+      },
+      {
+        "key": "ASPECT",
+        "value": "TurnTimes|%1|TurnTimesPlanar"
+      },
+      {
+        "key": "ASPECT",
+        "value": "TurnLevel|%1|TurnLevelPlanar"
+      },
+      {
+        "key": "ASPECT",
+        "value": "TurnDamage|%1d%2+%3|TurnDicePlanar|TurnDieSizePlanar|TurnDamagePlusPlanar"
+      },
+      {
+        "key": "ASPECT",
+        "value": "TurnCheck|%1|TurnCheckPlanar"
+      },
+      {
+        "key": "ASPECT",
+        "value": "TurnNotes|You destroy Planar creatures with total hit dice up to %1.|TurnLevelPlanar/2"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/lions_den_press/secrets_of_the_planes/planar_magic/planarmagic_abilities.lst",
+    "sha256": "e7644c03dffc20b8323a48b46fb503f9419345cba84db3ad4e8d285a4c9fc133",
+    "line": 6,
+    "record_key": "Planar Turning"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

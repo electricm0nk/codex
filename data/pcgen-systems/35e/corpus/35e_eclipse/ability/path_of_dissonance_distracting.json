@@ -1,0 +1,56 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:22:14Z",
+  "data": {
+    "key": "Path of Dissonance ~ Distracting",
+    "name": "Path of Dissonance / Distracting",
+    "description": "(+6 CP). Your art is profoundly disturbing. Those exposed have great difficulty focusing, and must make Concentration checks (DC equal to the mystic artist's skill check) to focus on their tasks, including spellcasting. While this normally affects an area, artists may opt to target a specific individual within range.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Path of Dissonance ~ Distracting"
+      },
+      {
+        "key": "SORTKEY",
+        "value": "Mystic Artist_8f"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Paths.MysticArtistOutput.MysticArtistofDissonance"
+      },
+      {
+        "key": "DESC",
+        "value": "(+6 CP). Your art is profoundly disturbing. Those exposed have great difficulty focusing, and must make Concentration checks (DC equal to the mystic artist's skill check) to focus on their tasks, including spellcasting. While this normally affects an area, artists may opt to target a specific individual within range."
+      },
+      {
+        "key": "COST",
+        "value": "6"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.90"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/distant_horizons_games/eclipse_d20_classless/eclipse_abilities_paths.lst",
+    "sha256": "3f67f3883b6c75ba41ab60f4619ac522fd536197d3783e68a97c1a082beb50d5",
+    "line": 414,
+    "record_key": "Path of Dissonance ~ Distracting"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

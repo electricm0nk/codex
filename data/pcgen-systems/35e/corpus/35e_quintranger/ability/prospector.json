@@ -1,0 +1,52 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:24:29Z",
+  "data": {
+    "key": "Prospector",
+    "name": "Prospector",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Concept"
+      },
+      {
+        "key": "VISIBLE",
+        "value": "DISPLAY"
+      },
+      {
+        "key": "SAB",
+        "value": "Prospector"
+      },
+      {
+        "key": "BONUS",
+        "value": "SKILL|TYPE.Charisma|-1|TYPE=Competence"
+      },
+      {
+        "key": "CSKILL",
+        "value": "Appraise"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/mongoose_publishing/collectors_series/quintessential_ranger/quintranger_abilities_concepts.lst",
+    "sha256": "fff23fbf1f8a1e0e85f306e9ac11e6fdb66b9b0fcbd4cb6ed462aa50ba4bc353",
+    "line": 14,
+    "record_key": "Prospector"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

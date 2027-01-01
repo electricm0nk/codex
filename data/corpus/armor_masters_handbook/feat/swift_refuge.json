@@ -1,0 +1,30 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-23T16:39:31Z",
+  "data": {
+    "key": "Swift Refuge",
+    "category": "Combat",
+    "name": "Swift Refuge",
+    "description": "You quickly turn, forcing devastating blows to be blunted by the thickest part of your armor. Once per day when using Swift Iron Style, when you're hit by a weapon, unarmed attack, or natural weapon, you can treat all dice other than the weapon's base damage dice (including extra dice from sneak attack, critical hit, magic special weapon abilities, and Vital Strike) as having rolled 1s. You can use this ability a second time per day when your base attack bonus reaches +8, and a third time at +16.",
+    "prerequisites": [
+      "PREABILITY:1,CATEGORY=FEAT,Swift Iron Style",
+      "PREABILITY:1,CATEGORY=FEAT,Armor Proficiency (Medium)",
+      "PREVARGTEQ:PreStatScore_STR,13,PreStatScore_DEX,13"
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/armor_masters_handbook/amh_feats.lst",
+    "sha256": "059276051c6d9bd195147d96710e0c4a8a10cff3aa0c096b7f05e27609fad817",
+    "line": 34,
+    "record_key": "Swift Refuge"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

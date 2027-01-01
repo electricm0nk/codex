@@ -1,0 +1,32 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T03:04:07Z",
+  "data": {
+    "member_types": [
+      "Combat"
+    ],
+    "key": "Fearsome Finish",
+    "category": "General",
+    "name": "Fearsome Finish",
+    "description": "When you slay enemies, you frighten other opponents.",
+    "prerequisites": [
+      "PREABILITY:1,CATEGORY=FEAT,Intimidating Prowess",
+      "PREDEITY:[redacted PI]"
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/faiths_of_corruption/foc_feats.lst",
+    "sha256": "2262345ba38f8b3e8285916fcc7f77c1b9334c18018393a4eb2a98c5a330f5aa",
+    "line": 12,
+    "record_key": "Fearsome Finish"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

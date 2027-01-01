@@ -1,0 +1,60 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T18:02:38Z",
+  "data": {
+    "key": "Spell Mastery",
+    "name": "Spell Mastery",
+    "description": "Choose a number of spells equal to your Intelligence modifier, those spells may be prepared without a spell book",
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "SpellMastery"
+      },
+      {
+        "key": "SAB",
+        "value": "Spell Mastery (%CHOICE)"
+      },
+      {
+        "key": "DESC",
+        "value": "Choose a number of spells equal to your Intelligence modifier, those spells may be prepared without a spell book"
+      },
+      {
+        "key": "MULT",
+        "value": "YES"
+      },
+      {
+        "key": "CHOOSE",
+        "value": "SPELLS|CLASSLIST=Mage[KNOWN=YES]"
+      },
+      {
+        "key": "SELECT",
+        "value": "INT"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "msrdadvancedclassesII"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "modern/wizards_of_the_coast/msrd/basics/modern_fx/modernfx_abilities_class.lst",
+    "sha256": "5f459584b57da41394ddd15af4cea35dd3d2ab3f6eb23f887151969f4e1b3081",
+    "line": 45,
+    "record_key": "Spell Mastery"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

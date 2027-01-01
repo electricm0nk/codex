@@ -1,0 +1,60 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T18:01:21Z",
+  "data": {
+    "key": "Ashiko (Sandals)",
+    "name": "Ashiko (Sandals)",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "OUTPUTNAME",
+        "value": "Ashiko"
+      },
+      {
+        "key": "TYPE",
+        "value": "Goods.Boot"
+      },
+      {
+        "key": "COST",
+        "value": "8"
+      },
+      {
+        "key": "WT",
+        "value": "2"
+      },
+      {
+        "key": "DEFINE",
+        "value": "AshikoAndNekode|0"
+      },
+      {
+        "key": "BONUS",
+        "value": "SKILL|Climb|1|TYPE=Circumstance|!PREEQUIP:1,Climbing Gear"
+      },
+      {
+        "key": "BONUS",
+        "value": "SKILL|Move Silently|-5"
+      },
+      {
+        "key": "AUTO",
+        "value": "EQUIP|Ashiko (Weapon)"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "modern/the_game_mechanics/martial_arts_mayhem/martialmayhem_equip_weap_melee.lst",
+    "sha256": "82433a512b94c7685ebebf93ee455870e3338c537f38c8612143b656a49d6409",
+    "line": 160,
+    "record_key": "Ashiko (Sandals)"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

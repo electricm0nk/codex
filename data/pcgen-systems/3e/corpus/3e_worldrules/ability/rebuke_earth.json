@@ -1,0 +1,230 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:56:39Z",
+  "data": {
+    "key": "Rebuke Earth",
+    "name": "Rebuke Earth",
+    "description": "%1/day (turn level %2) (turn damage %3d%4+%5)",
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "SpecialAttack.Supernatural.Turning.TurnEarth"
+      },
+      {
+        "key": "VISIBLE",
+        "value": "YES"
+      },
+      {
+        "key": "DEFINE",
+        "value": "TurnTimesEarth|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "TurnLevelEarth|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "TurnDiceEarth|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "TurnDieSizeEarth|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "TurnDamagePlusEarth|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "TurnCheckEarth|0"
+      },
+      {
+        "key": "DESC",
+        "value": "%1/day (turn level %2) (turn damage %3d%4+%5)|TurnTimesEarth|TurnLevelEarth|TurnDiceEarth|TurnDieSizeEarth|TurnDamagePlusEarth"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|TurnTimesEarth|TurnTimesBase"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|TurnLevelEarth|TurnLevelBase"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|TurnDiceEarth|TurnDiceBase"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|TurnDieSizeEarth|TurnDieSizeBase"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|TurnDamagePlusEarth|TurnDamagePlusBase"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|TurnCheckEarth|TurnCheckBase"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "srdspellsi"
+      }
+    ],
+    "mods": [
+      {
+        "path": "3e/rpg_objects/darwins_world/world_rules/wr_abilities_srd.lst",
+        "line": 414,
+        "raw_tokens": [
+          {
+            "key": "ASPECT",
+            "value": "TurnType|Rebuke"
+          },
+          {
+            "key": "ASPECT",
+            "value": "TurnKind|Earth"
+          },
+          {
+            "key": "ASPECT",
+            "value": "TurnTimes|%1|TurnTimesEarth"
+          },
+          {
+            "key": "ASPECT",
+            "value": "TurnLevel|%1|TurnLevelEarth"
+          },
+          {
+            "key": "ASPECT",
+            "value": "TurnDamage|%1d%2+%3|TurnDiceEarth|TurnDieSizeEarth|TurnDamagePlusEarth"
+          },
+          {
+            "key": "ASPECT",
+            "value": "TurnCheck|%1|TurnCheckEarth"
+          },
+          {
+            "key": "ASPECT",
+            "value": "TurnNotes|You command Earth creatures with total hit dice up to %1.|TurnLevelEarth/2"
+          }
+        ]
+      }
+    ],
+    "effective_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "SpecialAttack.Supernatural.Turning.TurnEarth"
+      },
+      {
+        "key": "VISIBLE",
+        "value": "YES"
+      },
+      {
+        "key": "DEFINE",
+        "value": "TurnTimesEarth|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "TurnLevelEarth|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "TurnDiceEarth|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "TurnDieSizeEarth|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "TurnDamagePlusEarth|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "TurnCheckEarth|0"
+      },
+      {
+        "key": "DESC",
+        "value": "%1/day (turn level %2) (turn damage %3d%4+%5)|TurnTimesEarth|TurnLevelEarth|TurnDiceEarth|TurnDieSizeEarth|TurnDamagePlusEarth"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|TurnTimesEarth|TurnTimesBase"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|TurnLevelEarth|TurnLevelBase"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|TurnDiceEarth|TurnDiceBase"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|TurnDieSizeEarth|TurnDieSizeBase"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|TurnDamagePlusEarth|TurnDamagePlusBase"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|TurnCheckEarth|TurnCheckBase"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "srdspellsi"
+      },
+      {
+        "key": "ASPECT",
+        "value": "TurnType|Rebuke"
+      },
+      {
+        "key": "ASPECT",
+        "value": "TurnKind|Earth"
+      },
+      {
+        "key": "ASPECT",
+        "value": "TurnTimes|%1|TurnTimesEarth"
+      },
+      {
+        "key": "ASPECT",
+        "value": "TurnLevel|%1|TurnLevelEarth"
+      },
+      {
+        "key": "ASPECT",
+        "value": "TurnDamage|%1d%2+%3|TurnDiceEarth|TurnDieSizeEarth|TurnDamagePlusEarth"
+      },
+      {
+        "key": "ASPECT",
+        "value": "TurnCheck|%1|TurnCheckEarth"
+      },
+      {
+        "key": "ASPECT",
+        "value": "TurnNotes|You command Earth creatures with total hit dice up to %1.|TurnLevelEarth/2"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/rpg_objects/darwins_world/world_rules/wr_abilities_srd.lst",
+    "sha256": "e373cd0b91c239f9fbd09dcacedff8fc7ba82ea2aa83b8a387e44fc502d730f4",
+    "line": 395,
+    "record_key": "Rebuke Earth"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

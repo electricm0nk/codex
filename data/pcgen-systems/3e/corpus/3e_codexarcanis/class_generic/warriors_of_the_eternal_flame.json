@@ -1,0 +1,304 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:56:07Z",
+  "data": {
+    "key": "Warriors of the Eternal Flame",
+    "name": "Warriors of the Eternal Flame",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "HD",
+        "value": "10"
+      },
+      {
+        "key": "TYPE",
+        "value": "PC.Prestige"
+      },
+      {
+        "key": "MAXLEVEL",
+        "value": "10"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.173"
+      },
+      {
+        "key": "BONUS",
+        "value": "COMBAT|BASEAB|classlevel(\"APPLIEDAS=NONEPIC\")|TYPE=Base.REPLACE"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|BASE.Fortitude,BASE.Reflex|classlevel(\"APPLIEDAS=NONEPIC\")/3"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|BASE.Will|(classlevel(\"APPLIEDAS=NONEPIC\")/2)+2"
+      },
+      {
+        "key": "FACT",
+        "value": "Abb|WEF"
+      },
+      {
+        "key": "FACT",
+        "value": "SpellType|Divine"
+      }
+    ],
+    "class_lines": [
+      {
+        "line": 133,
+        "head": "CLASS:Warriors of the Eternal Flame",
+        "raw_tokens": [
+          {
+            "key": "PREABILITY",
+            "value": "1,CATEGORY=FEAT,Toughness"
+          },
+          {
+            "key": "PREDEITY",
+            "value": "1,[redacted PI]"
+          },
+          {
+            "key": "PRESKILL",
+            "value": "1,Knowledge (Religion)=5"
+          },
+          {
+            "key": "PRETOTALAB",
+            "value": "5"
+          }
+        ]
+      },
+      {
+        "line": 135,
+        "head": "CLASS:Warriors of the Eternal Flame",
+        "raw_tokens": [
+          {
+            "key": "STARTSKILLPTS",
+            "value": "4"
+          },
+          {
+            "key": "CSKILL",
+            "value": "Balance|Climb|Concentration|TYPE=Craft|Jump|Knowledge (Religion)|Knowledge (Arcana)|Knowledge (History)|TYPE=Profession|Ride|Sense Motive|Spellcraft|Swim"
+          }
+        ]
+      },
+      {
+        "line": 137,
+        "head": "CLASS:Warriors of the Eternal Flame",
+        "raw_tokens": [
+          {
+            "key": "SPELLSTAT",
+            "value": "WIS"
+          },
+          {
+            "key": "MEMORIZE",
+            "value": "YES"
+          },
+          {
+            "key": "BONUS",
+            "value": "CASTERLEVEL|Warriors of the Eternal Flame|CL"
+          }
+        ]
+      },
+      {
+        "line": 138,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "AUTO",
+            "value": "WEAPONPROF|TYPE=Simple|TYPE=Martial"
+          }
+        ]
+      },
+      {
+        "line": 139,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "FEAT|AUTOMATIC|Armor Proficiency (Heavy)|Armor Proficiency (Light)|Armor Proficiency (Medium)|Shield Proficiency"
+          }
+        ]
+      },
+      {
+        "line": 140,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "0,0"
+          },
+          {
+            "key": "KNOWN",
+            "value": "0,0"
+          },
+          {
+            "key": "SAB",
+            "value": "Child of [redacted PI]"
+          }
+        ]
+      },
+      {
+        "line": 141,
+        "head": "2",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "0,0"
+          },
+          {
+            "key": "KNOWN",
+            "value": "0,1"
+          }
+        ]
+      },
+      {
+        "line": 142,
+        "head": "3",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "0,1"
+          },
+          {
+            "key": "KNOWN",
+            "value": "0,1"
+          },
+          {
+            "key": "SAB",
+            "value": "Summon Minor Fire Elemental"
+          }
+        ]
+      },
+      {
+        "line": 143,
+        "head": "4",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "0,1,0"
+          },
+          {
+            "key": "KNOWN",
+            "value": "0,2,1"
+          }
+        ]
+      },
+      {
+        "line": 144,
+        "head": "5",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "0,1,1"
+          },
+          {
+            "key": "KNOWN",
+            "value": "0,2,1"
+          },
+          {
+            "key": "SAB",
+            "value": "Fire of Circle"
+          }
+        ]
+      },
+      {
+        "line": 145,
+        "head": "6",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "0,1,1,0"
+          },
+          {
+            "key": "KNOWN",
+            "value": "0,2,2,1"
+          }
+        ]
+      },
+      {
+        "line": 146,
+        "head": "7",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "0,2,1,1"
+          },
+          {
+            "key": "KNOWN",
+            "value": "0,3,2,1"
+          },
+          {
+            "key": "SAB",
+            "value": "Summon Major Fire Elemental"
+          }
+        ]
+      },
+      {
+        "line": 147,
+        "head": "8",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "0,2,2,1,0"
+          },
+          {
+            "key": "KNOWN",
+            "value": "0,3,2,2,1"
+          }
+        ]
+      },
+      {
+        "line": 148,
+        "head": "9",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "0,3,2,1,1"
+          },
+          {
+            "key": "KNOWN",
+            "value": "0,3,3,2,2"
+          },
+          {
+            "key": "SAB",
+            "value": "[redacted PI]'s Embrace"
+          }
+        ]
+      },
+      {
+        "line": 149,
+        "head": "10",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "0,3,3,2,2"
+          },
+          {
+            "key": "KNOWN",
+            "value": "0,4,3,3,3"
+          },
+          {
+            "key": "SAB",
+            "value": "[redacted PI]'s Gift"
+          }
+        ]
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/paradigm_concepts/arcanis/codex_arcanis/codexarcanis_classes.lst",
+    "sha256": "654ce091abdad2308d11eb0f883658f13a09cb0efea6459779e4ceb6c725b9b0",
+    "line": 131,
+    "record_key": "Warriors of the Eternal Flame"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "PI-REDACTED",
+  "pi_field": "class_lines",
+  "pi_marker": "redacted",
+  "codex_generated_name": false,
+  "rename": null
+}

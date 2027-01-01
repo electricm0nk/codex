@@ -4660,7 +4660,7 @@
         "var_bonuses": [],
         "weapon_enhancement": null,
         "weight_divisor": null,
-        "weight_lbs": null,
+        "weight_lbs": 40.0,
         "wield_category": null
       },
       "source_ref": {

@@ -1,0 +1,44 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "data": {
+    "key": "Two-Weapon Fighting",
+    "name": "Two-Weapon Fighting",
+    "description": "You can fight with both hands more effectively than most.",
+    "mod_of": {
+      "kind": "feat",
+      "key": "Two-Weapon Fighting",
+      "category": "FEAT"
+    },
+    "raw_tokens": [
+      {
+        "key": "TYPE",
+        "value": ".CLEAR"
+      },
+      {
+        "key": "TYPE",
+        "value": "General.Gunslinger.Rifleman"
+      },
+      {
+        "key": "DESC",
+        "value": "You can fight with both hands more effectively than most."
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.122"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "sidewinder/doghouse_rules/sidewinder_recoiled_rpg/sr_feats.lst",
+    "sha256": "4061faefcf1b83e6c7b0e4c1321d8b6d74153251ad1c674ddccfb681ae6f910c",
+    "line": 128,
+    "record_key": "CATEGORY=FEAT|Two-Weapon Fighting.MOD"
+  },
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

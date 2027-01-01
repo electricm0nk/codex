@@ -1,0 +1,29 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T03:04:07Z",
+  "data": {
+    "key": "Divine Fighting Technique",
+    "category": "Combat",
+    "name": "Divine Fighting Technique",
+    "description": "You have trained in the fighting technique of a deity. Select a deity. You can use that deity's fighting technique and receive any benefit for which you qualify, as described in the Divine Fighting Techniques section below. [Special] You can gain this feat multiple times. Each time you take this feat, it applies to a new deity's divine fighting technique.",
+    "prerequisites": [
+      "PREALIGN:Deity",
+      "PRETEXT:Prerequisite: Same alignment as chosen deity."
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/weapon_masters_handbook/wmh_feats.lst",
+    "sha256": "09993336f753ecfa0092c4f4595d6959af673c5939f1f0dbc5679b16083189ce",
+    "line": 8,
+    "record_key": "Divine Fighting Technique"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

@@ -1,0 +1,36 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:58:56Z",
+  "data": {
+    "key": "Sidekick Score",
+    "name": "Sidekick Score",
+    "raw_tokens": [
+      {
+        "key": "VISIBLE",
+        "value": "NO"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|SidekickScore|TL+CHA+(3*var(\"COUNT[FEATNAME=Renown]\"))+var(\"COUNT[FEATNAME=Sidekick]\")+(Wealth>=16)"
+      }
+    ],
+    "description": null
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "modern/battlefield_press/pulp_fantasy/pulp_fantasy_rpg/pulpfantasy_templates.lst",
+    "sha256": "59fa2fb16df97ac90d962a980e61fb7583524a113eeb859cb84fc6fa0d2b39c6",
+    "line": 8,
+    "record_key": "Sidekick Score"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:simple_filename_kind_ingest"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

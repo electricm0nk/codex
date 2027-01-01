@@ -1,0 +1,84 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:56:39Z",
+  "data": {
+    "key": "Human (DW)",
+    "name": "Human (DW)",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "XTRASKILLPTSPERLVL",
+        "value": "1"
+      },
+      {
+        "key": "STARTFEATS",
+        "value": "2"
+      },
+      {
+        "key": "SIZE",
+        "value": "M"
+      },
+      {
+        "key": "MOVE",
+        "value": "Walk,30"
+      },
+      {
+        "key": "FACE",
+        "value": "5,5"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|RacialAdjust|0"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|CMove|30"
+      },
+      {
+        "key": "ABILITY",
+        "value": "FEAT|AUTOMATIC|Fertile Potent"
+      },
+      {
+        "key": "SAB",
+        "value": "Medical Compatibility"
+      },
+      {
+        "key": "DEFINE",
+        "value": "RacialAdjust|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "CMove|0"
+      },
+      {
+        "key": "RACETYPE",
+        "value": "Humanoid"
+      },
+      {
+        "key": "TEMPLATE",
+        "value": "CHOOSE:[redacted PI]|[redacted PI]|[redacted PI]|Guardian|[redacted PI]|[redacted PI]"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.7"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/rpg_objects/darwins_world/world_rules/worldrulesraces.lst",
+    "sha256": "7b8a6327d8f781ca5ae1e9265b5d58c925193f758371cc8b726c897a3eb50589",
+    "line": 16,
+    "record_key": "Human (DW)"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "PI-REDACTED",
+  "pi_field": "raw_tokens",
+  "pi_marker": "redacted",
+  "codex_generated_name": false,
+  "rename": null
+}

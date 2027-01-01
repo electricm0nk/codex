@@ -1,0 +1,40 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:56:01Z",
+  "data": {
+    "key": "Infallible Direction ~ Navigator Wizard",
+    "name": "Infallible Direction",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Infallible Direction ~ Navigator Wizard"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "SpecialQuality"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/mongoose_publishing/travellers_tales/seas_of_blood/seablood_abilities.lst",
+    "sha256": "ba556bd234b9a5cf4edfd06fff51cad6ecad865b37082dabce42482421474185",
+    "line": 19,
+    "record_key": "Infallible Direction ~ Navigator Wizard"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

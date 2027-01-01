@@ -1,0 +1,60 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:53:16Z",
+  "data": {
+    "key": "Adroit III",
+    "name": "Adroit III",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "LAAdroit.SavantLAPL3"
+      },
+      {
+        "key": "VISIBLE",
+        "value": "NO"
+      },
+      {
+        "key": "!PREABILITY",
+        "value": "1,CATEGORY=FEAT,TYPE.LAAdroit"
+      },
+      {
+        "key": "PRECLASS",
+        "value": "1,Savant_PoS=3"
+      },
+      {
+        "key": "SAB",
+        "value": "Adroit III"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|DEX|3|TYPE=Legendary"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.107"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/fantasy_flight_games/legends_and_lairs/path_of_shadow/pathshadow_abilities_class_legendary.lst",
+    "sha256": "780050f209b70be45d870adb1dea72c057a16f5730ef392b5f490b6595da4a78",
+    "line": 465,
+    "record_key": "Adroit III"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

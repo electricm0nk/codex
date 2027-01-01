@@ -1,0 +1,382 @@
+{
+  "format": "codex.rules_tables/1",
+  "table": "equipment_gap_tables/CLASSIC_TREASURES_REVISITED_GAP_ROWS",
+  "licence": {
+    "license": "OGL",
+    "book": "equipment_gap_tables",
+    "screen": "pi_screening::classify_field",
+    "pi_hits": [],
+    "redacted": []
+  },
+  "rows": [
+    {
+      "book": "CTR",
+      "key": "Executioner's Hand",
+      "name": "Executioner's Hand",
+      "category": "ArmsArmor",
+      "cost_gp": 50.0,
+      "weight_lbs": 8.0,
+      "description": "Treated as a vorpal weapon during a coup de grace, confirms critical hits automatically in such a case",
+      "name_pi_citation": null
+    },
+    {
+      "book": "CTR",
+      "key": "Frostkiss Whip",
+      "name": "Frostkiss Whip",
+      "category": "ArmsArmor",
+      "cost_gp": 1.0,
+      "weight_lbs": 2.0,
+      "description": "Deals lethal damage, and it can deal damage even against creatures with armor bonuses greater than +1 or natural armor bonuses higher than +3.",
+      "name_pi_citation": null
+    },
+    {
+      "book": "CTR",
+      "key": "Jorngarl's Harm",
+      "name": "Jorngarl's Harm",
+      "category": "ArmsArmor",
+      "cost_gp": 20.0,
+      "weight_lbs": 24.0,
+      "description": "Creatures killed by this blade have their souls trapped within and cannot be raised from the dead while so trapped.",
+      "name_pi_citation": null
+    },
+    {
+      "book": "CTR",
+      "key": "Aligned Horn of Valhalla",
+      "name": "Aligned Horn of Valhalla",
+      "category": "MagicItems",
+      "cost_gp": 45000.0,
+      "weight_lbs": 2.0,
+      "description": "Once per week can summon 2d4+2 2nd level human barbarians to fight for the character who summoned them. Barbarians have same alignment as horn.",
+      "name_pi_citation": null
+    },
+    {
+      "book": "CTR",
+      "key": "Bag of Concealment (Type I)",
+      "name": "Bag of Concealment (Type I)",
+      "category": "MagicItems",
+      "cost_gp": 5000.0,
+      "weight_lbs": 15.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "CTR",
+      "key": "Bag of Concealment (Type II)",
+      "name": "Bag of Concealment (Type II)",
+      "category": "MagicItems",
+      "cost_gp": 10000.0,
+      "weight_lbs": 25.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "CTR",
+      "key": "Bag of Concealment (Type III)",
+      "name": "Bag of Concealment (Type III)",
+      "category": "MagicItems",
+      "cost_gp": 14800.0,
+      "weight_lbs": 35.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "CTR",
+      "key": "Bag of Concealment (Type IV)",
+      "name": "Bag of Concealment (Type IV)",
+      "category": "MagicItems",
+      "cost_gp": 20000.0,
+      "weight_lbs": 60.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "CTR",
+      "key": "Bag of Holding (Minor)",
+      "name": "Bag of Holding (Minor)",
+      "category": "MagicItems",
+      "cost_gp": 1000.0,
+      "weight_lbs": 3.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "CTR",
+      "key": "Corpse-Ferrying Bag",
+      "name": "Corpse-Ferrying Bag",
+      "category": "MagicItems",
+      "cost_gp": 4000.0,
+      "weight_lbs": 20.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "CTR",
+      "key": "Cube of Varied Force Walls",
+      "name": "Cube of Varied Force Walls",
+      "category": "MagicItems",
+      "cost_gp": 56000.0,
+      "weight_lbs": 0.5,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "CTR",
+      "key": "Discriminating Cube",
+      "name": "Discriminating Cube",
+      "category": "MagicItems",
+      "cost_gp": 40000.0,
+      "weight_lbs": 0.5,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "CTR",
+      "key": "Helm of Electric Radiance",
+      "name": "Helm of Electric Radiance",
+      "category": "MagicItems",
+      "cost_gp": 125000.0,
+      "weight_lbs": 3.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "CTR",
+      "key": "Helm of Reclamation",
+      "name": "Helm of Reclamation",
+      "category": "MagicItems",
+      "cost_gp": 80000.0,
+      "weight_lbs": 3.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "CTR",
+      "key": "Independent Cube of Force",
+      "name": "Independent Cube of Force",
+      "category": "MagicItems",
+      "cost_gp": 70000.0,
+      "weight_lbs": 0.5,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "CTR",
+      "key": "Lesser Helm of Brilliance",
+      "name": "Lesser Helm of Brilliance",
+      "category": "MagicItems",
+      "cost_gp": 36000.0,
+      "weight_lbs": 3.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "CTR",
+      "key": "Rechargeable Cube of Force",
+      "name": "Rechargeable Cube of Force",
+      "category": "MagicItems",
+      "cost_gp": 70000.0,
+      "weight_lbs": 0.5,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "CTR",
+      "key": "Remote Activation Cube",
+      "name": "Remote Activation Cube",
+      "category": "MagicItems",
+      "cost_gp": 70000.0,
+      "weight_lbs": 0.5,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "CTR",
+      "key": "Twinned Cubes of Force",
+      "name": "Twinned Cubes of Force",
+      "category": "MagicItems",
+      "cost_gp": 66000.0,
+      "weight_lbs": 0.5,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "CTR",
+      "key": "Liar's Well",
+      "name": "Liar's Well",
+      "category": "MagicItems",
+      "cost_gp": 84250.0,
+      "weight_lbs": 0.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "CTR",
+      "key": "Shadow Well",
+      "name": "Shadow Well",
+      "category": "MagicItems",
+      "cost_gp": 82000.0,
+      "weight_lbs": 0.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "CTR",
+      "key": "Well of Stars",
+      "name": "Well of Stars",
+      "category": "MagicItems",
+      "cost_gp": 60000.0,
+      "weight_lbs": 0.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "CTR",
+      "key": "Well of the Welcome Respite",
+      "name": "Well of the Welcome Respite",
+      "category": "MagicItems",
+      "cost_gp": 122000.0,
+      "weight_lbs": 0.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "CTR",
+      "key": "Elder Decks",
+      "name": "Elder Decks",
+      "category": "MagicItems",
+      "cost_gp": 0.0,
+      "weight_lbs": 0.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "CTR",
+      "key": "Codex-Named Unit (equipment_classic_treasures_revisited_ctr_equip_magic_items_lst_39)",
+      "name": "Codex-Named Unit (equipment_classic_treasures_revisited_ctr_equip_magic_items_lst_39)",
+      "category": "MagicItems",
+      "cost_gp": 0.0,
+      "weight_lbs": 0.0,
+      "description": null,
+      "name_pi_citation": [
+        "ctr_equip_magic_items",
+        39
+      ]
+    },
+    {
+      "book": "CTR",
+      "key": "Magi Staff of the Deep Black",
+      "name": "Magi Staff of the Deep Black",
+      "category": "MagicItems",
+      "cost_gp": 0.0,
+      "weight_lbs": 5.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "CTR",
+      "key": "Magi Staff of the Mammoth",
+      "name": "Magi Staff of the Mammoth",
+      "category": "MagicItems",
+      "cost_gp": 0.0,
+      "weight_lbs": 5.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "CTR",
+      "key": "Magi Staff of the Necromancer",
+      "name": "Magi Staff of the Necromancer",
+      "category": "MagicItems",
+      "cost_gp": 0.0,
+      "weight_lbs": 5.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "CTR",
+      "key": "Magi Staff of the Scholar",
+      "name": "Magi Staff of the Scholar",
+      "category": "MagicItems",
+      "cost_gp": 0.0,
+      "weight_lbs": 5.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "CTR",
+      "key": "Rift-Born Sphere",
+      "name": "Rift-Born Sphere",
+      "category": "MagicItems",
+      "cost_gp": 0.0,
+      "weight_lbs": 0.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "CTR",
+      "key": "Sphere of Bleeding Snowflakes",
+      "name": "Sphere of Bleeding Snowflakes",
+      "category": "MagicItems",
+      "cost_gp": 0.0,
+      "weight_lbs": 0.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "CTR",
+      "key": "Twin Spheres",
+      "name": "Twin Spheres",
+      "category": "MagicItems",
+      "cost_gp": 0.0,
+      "weight_lbs": 0.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "CTR",
+      "key": "Codex-Named Unit (equipment_classic_treasures_revisited_ctr_equip_magic_items_lst_52)",
+      "name": "Codex-Named Unit (equipment_classic_treasures_revisited_ctr_equip_magic_items_lst_52)",
+      "category": "MagicItems",
+      "cost_gp": 0.0,
+      "weight_lbs": 2.0,
+      "description": "As horn of Valhalla, but may be blown more often than 1/week. When user blows for 3rd time, he is destined to die by next morning.",
+      "name_pi_citation": [
+        "ctr_equip_magic_items",
+        52
+      ]
+    },
+    {
+      "book": "CTR",
+      "key": "Codex-Named Unit (equipment_classic_treasures_revisited_ctr_equip_magic_items_lst_53)",
+      "name": "Codex-Named Unit (equipment_classic_treasures_revisited_ctr_equip_magic_items_lst_53)",
+      "category": "MagicItems",
+      "cost_gp": 0.0,
+      "weight_lbs": 0.0,
+      "description": "CN; speech, telepathy, senses (30 ft.) INT 19, WIS 10, CHA 20; Ego 21.",
+      "name_pi_citation": [
+        "ctr_equip_magic_items",
+        53
+      ]
+    },
+    {
+      "book": "CTR",
+      "key": "Staff of Elemental Castigation",
+      "name": "Staff of Elemental Castigation",
+      "category": "MagicItems",
+      "cost_gp": 0.0,
+      "weight_lbs": 5.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "CTR",
+      "key": "Horn of Mayhem",
+      "name": "Horn of Mayhem",
+      "category": "MagicItems",
+      "cost_gp": 0.0,
+      "weight_lbs": 2.0,
+      "description": "When sounded, this horn emits an ear-splitting shriek that drives man and beast mad.",
+      "name_pi_citation": null
+    }
+  ]
+}

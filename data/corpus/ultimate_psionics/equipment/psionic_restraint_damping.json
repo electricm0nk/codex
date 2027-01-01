@@ -5,7 +5,7 @@
     "cost_gp": 24000.0,
     "description": "Wearer can use no PP",
     "key": "Psionic Restraint (Damping)",
-    "name": "Psionic Restraint, [NAME]",
+    "name": "Psionic Restraint (Damping)",
     "raw_bonus_chains": [],
     "raw_tokens": [
       {

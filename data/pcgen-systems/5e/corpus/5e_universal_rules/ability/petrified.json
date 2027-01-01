@@ -1,0 +1,44 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-26T20:02:18Z",
+  "data": {
+    "key": "Condition ~ Petrified",
+    "name": "Petrified",
+    "description": "A petrified creature is transformed, along with any nonmagical object it is wearing or carrying, into a solid inanimate substance (usually stone). Its weight increases by a factor often, and it ceases aging. * The creature is incapacitated (see the condition), can't move or speak, and is unaware of its surroundings. * Attack rolls against the creature have advantage. * The creature automatically fails Strength and Dexterity saving throws.  The creature has resistance to all damage.  The creature is immune to poison and disease, although a poison or disease already in its system is suspended, not neutralized.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Condition ~ Petrified"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "SpecialQuality.Condition"
+      },
+      {
+        "key": "DESC",
+        "value": "A petrified creature is transformed, along with any nonmagical object it is wearing or carrying, into a solid inanimate substance (usually stone). Its weight increases by a factor often, and it ceases aging. * The creature is incapacitated (see the condition), can't move or speak, and is unaware of its surroundings. * Attack rolls against the creature have advantage. * The creature automatically fails Strength and Dexterity saving throws.  The creature has resistance to all damage.  The creature is immune to poison and disease, although a poison or disease already in its system is suspended, not neutralized."
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "5e/wizards_of_the_coast/universal_rules/ur_abilities.lst",
+    "sha256": "e2aa9bba36311fd6f9b08856dc64015dbc59792efc6a3c8718bc52054ae9cf5f",
+    "line": 52,
+    "record_key": "Condition ~ Petrified"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

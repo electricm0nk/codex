@@ -1,0 +1,30 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-23T19:29:33Z",
+  "data": {
+    "key": "Vile Leadership",
+    "category": "General",
+    "name": "Vile Leadership",
+    "description": "You rule over your own cabal of minions with a villainous cohort as your lieutenant. You can attract a loyal cohort and a number of cowed followers to assist you in your journeys. This feat is similar to Leadership, except Vile Leadership rewards-rather than hinders-leaders who have cruel reputations or who cause the deaths of their followers. Once you take this feat, you cannot take the Leadership feat without retraining your feat selection.",
+    "prerequisites": [
+      "!PREABILITY:1,CATEGORY=FEAT,Leadership",
+      "PRELEVEL:MIN=7",
+      "PRETEXT:Character level 7th, good standing with an evil organization."
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/champions_of_corruption/coc_feats.lst",
+    "sha256": "8c192ddaa64e9a89fafcba66210d233a1ab0a29f5fa9bb24881b636843588e2b",
+    "line": 26,
+    "record_key": "Vile Leadership"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

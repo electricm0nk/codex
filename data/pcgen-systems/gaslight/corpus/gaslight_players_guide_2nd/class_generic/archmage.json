@@ -1,0 +1,160 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T18:11:23Z",
+  "data": {
+    "key": "Archmage",
+    "name": "Archmage",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "HD",
+        "value": "6"
+      },
+      {
+        "key": "TYPE",
+        "value": "PC.Prestige"
+      },
+      {
+        "key": "MAXLEVEL",
+        "value": "10"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.129"
+      },
+      {
+        "key": "DEFINE",
+        "value": "ArchmageLVL|0"
+      },
+      {
+        "key": "BONUS",
+        "value": "COMBAT|BASEAB|classlevel()/2|TYPE=Base.REPLACE"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|BASE.Fortitude|classlevel()/3"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|BASE.Reflex|classlevel()/3"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|BASE.Will|classlevel()/2+2"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|ClassDefense|(CL-1)/2+1"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|Reputation|(CL+5)/3"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|ArchmageLVL|CL"
+      }
+    ],
+    "class_lines": [
+      {
+        "line": 495,
+        "head": "CLASS:Archmage",
+        "raw_tokens": [
+          {
+            "key": "PRESKILL",
+            "value": "2,Knowledge (Occult Sciences)=12,Concentration=12"
+          },
+          {
+            "key": "PRESPELLTYPE",
+            "value": "1,Arcane=1"
+          },
+          {
+            "key": "PRETEXT",
+            "value": "Skills: Knowledge (Occult Sciences) 12 ranks, Concentration 12 ranks. Special: Ability to cast arcane spells."
+          }
+        ]
+      },
+      {
+        "line": 497,
+        "head": "CLASS:Archmage",
+        "raw_tokens": [
+          {
+            "key": "STARTSKILLPTS",
+            "value": "7"
+          },
+          {
+            "key": "CSKILL",
+            "value": "Concentration|Craft (Chemical)|Craft (Mechanical)|Decipher Script|Demolitions|Disable Device|Investigate|Knowledge (Art)|Knowledge (Behavioral Sciences)|Knowledge (Business)|Knowledge (Civics)|Knowledge (Current Events)|Knowledge (Earth and Life Sciences)|Knowledge (History)|Knowledge (Occult Sciences)|Knowledge (Physical Sciences)|Knowledge (Streetwise)|Knowledge (Technology)|Knowledge (Theology and Philosophy)|Profession|Read/Write Language|Repair|Research|Speak Language|Knowledge (Popular Culture)"
+          }
+        ]
+      },
+      {
+        "line": 499,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Archmage ~ Total Spellcasting"
+          }
+        ]
+      },
+      {
+        "line": 500,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Archmage ~ Increased Spells/Day"
+          }
+        ]
+      },
+      {
+        "line": 501,
+        "head": "5",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Archmage ~ Gifted Incantations"
+          }
+        ]
+      },
+      {
+        "line": 502,
+        "head": "9",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Archmage ~ Granted Incantations"
+          }
+        ]
+      },
+      {
+        "line": 503,
+        "head": "2",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Archmage ~ High Arcana"
+          }
+        ]
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "gaslight/battlefield_press/gaslight/gaslight_players_guide_2nd/gaslight_class.lst",
+    "sha256": "afe3e60fb3bb0c399f75675108bdd75103f3a81a8acd2430baf62798999fb777",
+    "line": 493,
+    "record_key": "Archmage"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

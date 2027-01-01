@@ -1,0 +1,32 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-23T16:39:11Z",
+  "data": {
+    "key": "Codex-Named Unit (equipment_arcane_anthology_arca_equip_general_lst_21)",
+    "category": "General",
+    "name": "Codex-Named Unit (equipment_arcane_anthology_arca_equip_general_lst_21)",
+    "cost_gp": 4670.0,
+    "weight_lbs": null,
+    "description": "Level 16 Magus with Bard spells"
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/arcane_anthology/arca_equip_general.lst",
+    "sha256": "75b51f8531c5cb866ca67ecb39448402ada0ca0607a3a7abb67c66a0ea1bcc35",
+    "line": 21,
+    "record_key": "Codex-Named Unit (equipment_arcane_anthology_arca_equip_general_lst_21)"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:literal_magnitudes_only"
+  ],
+  "license": "PI-REDACTED",
+  "pi_field": "name",
+  "pi_marker": "redacted",
+  "codex_generated_name": true,
+  "rename": {
+    "reason": "name_pi_blocked",
+    "coordinate": "arcane_anthology:arca_equip_general.lst:21"
+  }
+}

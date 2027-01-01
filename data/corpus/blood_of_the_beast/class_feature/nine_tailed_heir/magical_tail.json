@@ -1,0 +1,85 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-16T00:51:41Z",
+  "data": {
+    "key": "Nine-Tailed Heir ~ Magical Tail",
+    "name": "Magical Tail",
+    "class": "Sorcerer",
+    "description": "At 3rd level and every 4 levels thereafter, a nine-tailed heir gains Magical Tail as a bonus feat. If the nine-tailed heir already has nine tails, each additional time the feat is taken, the sorcerer gains one additional daily use of the lowest level Magical Tail ability not already affected by this effect.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Nine-Tailed Heir ~ Magical Tail"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Sorcerer Class Feature.Nine Tailed Heir Class Feature.SpecialQuality"
+      },
+      {
+        "key": "DEFINE",
+        "value": "NineTailHeirExtraTailCount|0"
+      },
+      {
+        "key": "DESC",
+        "value": "At 3rd level and every 4 levels thereafter, a nine-tailed heir gains Magical Tail as a bonus feat. If the nine-tailed heir already has nine tails, each additional time the feat is taken, the sorcerer gains one additional daily use of the lowest level Magical Tail ability not already affected by this effect."
+      },
+      {
+        "key": "ABILITY",
+        "value": "Internal|AUTOMATIC|Nine-Tailed Heir ~ First Tail|PRECLASS:1,Sorcerer=3"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Internal|AUTOMATIC|Nine-Tailed Heir ~ Second Tail|PRECLASS:1,Sorcerer=7"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Internal|AUTOMATIC|Nine-Tailed Heir ~ Third Tail|PRECLASS:1,Sorcerer=11"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Internal|AUTOMATIC|Nine-Tailed Heir ~ Fourth Tail|PRECLASS:1,Sorcerer=15"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Internal|AUTOMATIC|Nine-Tailed Heir ~ Fifth Tail|PRECLASS:1,Sorcerer=19"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Internal|AUTOMATIC|Nine-Tailed Heir ~ Extra Tail Tracker"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.13"
+      },
+      {
+        "key": "TYPE",
+        "value": "PFSLegal"
+      },
+      {
+        "key": "PRETYPE",
+        "value": "1,PFSLegal"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/blood_of_the_beast/botb_abilities_class.lst",
+    "sha256": "d2d24209b4a19a9f3fa7171cd3f015de0fe07c16a9dfeb9ebfa9a54b44707cc6",
+    "line": 793,
+    "record_key": "Nine-Tailed Heir ~ Magical Tail"
+  },
+  "wiring_class": "computed",
+  "wiring_class_signals": [
+    "ambiguous:prose_scaling_phrase",
+    "computed:pre_guard"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

@@ -1,0 +1,29 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-15T10:00:48Z",
+  "data": {
+    "key": "Gather Might",
+    "category": "General",
+    "name": "Gather Might",
+    "description": "You can feed your body when you gather power. When you gather power, instead of reducing the burn cost of a blast wild talent, you can send elemental energy flowing through your body to gain a +2 alchemical bonus to Strength, Dexterity, and Constitution until the end of your turn for each point of burn reduction your gather power would grant (to a maximum of +10 when spending a full round plus a move action to gather power with the supercharge class feature).",
+    "prerequisites": [
+      "PREABILITY:1,CATEGORY=Special Ability,Kineticist ~ Gather Power",
+      "PREVARGTEQ:KineticistLVL,8"
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/martial_arts_handbook/support/mah_feats_oa.lst",
+    "sha256": "cd53f48bcd4ee27ebec905688a2dea49d2752ae91aab9b76d65bd890d783a338",
+    "line": 14,
+    "record_key": "Gather Might"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

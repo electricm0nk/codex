@@ -1,0 +1,44 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:57:12Z",
+  "data": {
+    "key": "Travel",
+    "name": "Travel",
+    "raw_tokens": [
+      {
+        "key": "CSKILL",
+        "value": "Wilderness Lore"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "srdspelli"
+      },
+      {
+        "key": "DESC",
+        "value": "For a total of 1 round per your cleric level per day you can act normally regardless of magical effects that impede movement.  Wilderness Lore is a class skill."
+      },
+      {
+        "key": "SPELLLEVEL",
+        "value": "DOMAIN|Travel=1|Expeditious Retreat|Travel=2|Locate Object|Travel=3|Fly|Travel=4|Dimension Door|Travel=5|Teleport|Travel=6|Find the Path|Travel=7|Teleport without Error|Travel=8|Phase Door|Travel=9|Astral Projection"
+      }
+    ],
+    "description": "For a total of 1 round per your cleric level per day you can act normally regardless of magical effects that impede movement.  Wilderness Lore is a class skill."
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/wizards_of_the_coast/srd/basics/srd_domains.lst",
+    "sha256": "91b4d8842bac5893b818a9afdae982ab8da93f509f2d9d1af2a15e0f4185f767",
+    "line": 24,
+    "record_key": "Travel"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:simple_filename_kind_ingest"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

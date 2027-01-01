@@ -1,0 +1,60 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-15T03:27:11Z",
+  "data": {
+    "key": "Huntmaster ~ Bonus Feats",
+    "name": "Bonus Feats",
+    "class": "Huntmaster",
+    "description": "At 6th level, a huntmaster and all members of his hunting pack gain Step Up as a bonus feat. At 12th level, they gain Following Step (APG) and at i8th level, they gain Step Up and Strike (APG). This ability replaces a cavalier's standard bonus feats.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Huntmaster ~ Bonus Feats"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "ClassFeatures.CavalierClassFeatures.SpecialQuality"
+      },
+      {
+        "key": "DESC",
+        "value": "At 6th level, a huntmaster and all members of his hunting pack gain Step Up as a bonus feat. At 12th level, they gain Following Step (APG) and at i8th level, they gain Step Up and Strike (APG). This ability replaces a cavalier's standard bonus feats."
+      },
+      {
+        "key": "ABILITY",
+        "value": "FEAT|AUTOMATIC|Step Up"
+      },
+      {
+        "key": "ABILITY",
+        "value": "FEAT|AUTOMATIC|Following Step|PRECLASS:1,Cavalier=12"
+      },
+      {
+        "key": "ABILITY",
+        "value": "FEAT|AUTOMATIC|Step Up and Strike|PRECLASS:1,Cavalier=18"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.9"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/animal_archive/anar_abilities_class.lst",
+    "sha256": "0a46be4412bb93d052e0806f42518228c81800b439f5ac5ae710ac8681438fb7",
+    "line": 28,
+    "record_key": "Huntmaster ~ Bonus Feats"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

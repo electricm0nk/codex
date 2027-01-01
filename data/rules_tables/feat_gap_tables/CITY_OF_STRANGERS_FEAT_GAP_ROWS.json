@@ -1,0 +1,19 @@
+{
+  "format": "codex.rules_tables/1",
+  "table": "feat_gap_tables/CITY_OF_STRANGERS_FEAT_GAP_ROWS",
+  "licence": {
+    "license": "OGL",
+    "book": "feat_gap_tables",
+    "screen": "pi_screening::classify_field",
+    "pi_hits": [],
+    "redacted": []
+  },
+  "rows": [
+    {
+      "key": "Bloatmage Initiate",
+      "category": "General",
+      "name": "Bloatmage Initiate",
+      "description": "The practice of hemotheurgy is an ancient practice performed by those who believe that \"magic lies in the blood.\""
+    }
+  ]
+}

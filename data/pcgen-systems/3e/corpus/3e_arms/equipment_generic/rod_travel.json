@@ -1,0 +1,88 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:52:07Z",
+  "data": {
+    "key": "Rod (Travel)",
+    "name": "Rod (Travel)",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "OUTPUTNAME",
+        "value": "[NAME] Rod"
+      },
+      {
+        "key": "PROFICIENCY",
+        "value": "WEAPON|Battleaxe"
+      },
+      {
+        "key": "TYPE",
+        "value": "Magic.Rod.Weapon.Martial.Melee.Specific.Slashing.Metal"
+      },
+      {
+        "key": "COST",
+        "value": "122010"
+      },
+      {
+        "key": "WT",
+        "value": "7"
+      },
+      {
+        "key": "CRITMULT",
+        "value": "x3"
+      },
+      {
+        "key": "CRITRANGE",
+        "value": "1"
+      },
+      {
+        "key": "DAMAGE",
+        "value": "1d8"
+      },
+      {
+        "key": "EQMOD",
+        "value": "PLUS3W.STEEL"
+      },
+      {
+        "key": "SIZE",
+        "value": "M"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.40"
+      },
+      {
+        "key": "BONUS",
+        "value": "DC|DOMAIN.Travel|2"
+      },
+      {
+        "key": "BONUS",
+        "value": "MOVEADD|TYPE.Walk|20"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|TurnCheck|2|TYPE=Enhancement"
+      },
+      {
+        "key": "SPROP",
+        "value": "Wielder may store any Travel Domain spell in the rod."
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/dragonwing_games/bastion_press/arms_and_armor/arms_equip_rodstaffwand.lst",
+    "sha256": "ab496a52da57457c2338d9a8484c5c35d9a704aeea3c55ed00947bb73f07252e",
+    "line": 34,
+    "record_key": "Rod (Travel)"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

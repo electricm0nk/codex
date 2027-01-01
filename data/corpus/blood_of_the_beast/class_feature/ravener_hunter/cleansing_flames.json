@@ -1,0 +1,64 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-16T00:51:41Z",
+  "data": {
+    "key": "Ravener Hunter ~ Volcano Mystery ~ Cleansing Flames",
+    "name": "Cleansing Flames",
+    "class": "Inquisitor",
+    "description": "As a swift action, you can take %1d4-points of damage to gain a new saving throw against a single ongoing effect. The effect must be one for which you already failed a saving throw. If you succeed, the effect is removed.|InquisitorLVL You can use this ability one time per day.|!PRECLASS:1,Inquisitor=7 You can use this ability twice per day.|PRECLASS:1,Inquisitor=7|!PRECLASS:1,Inquisitor=15 You can use this ability three times per day.|PRECLASS:1,Inquisitor=15",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Ravener Hunter ~ Volcano Mystery ~ Cleansing Flames"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Inquisitor Class Feature.RavenerHunterRevelation.RavenerHunterVolcanoRevelation.SpecialQuality.Supernatural"
+      },
+      {
+        "key": "DESC",
+        "value": "As a swift action, you can take %1d4-points of damage to gain a new saving throw against a single ongoing effect. The effect must be one for which you already failed a saving throw. If you succeed, the effect is removed.|InquisitorLVL"
+      },
+      {
+        "key": "DESC",
+        "value": " You can use this ability one time per day.|!PRECLASS:1,Inquisitor=7"
+      },
+      {
+        "key": "DESC",
+        "value": " You can use this ability twice per day.|PRECLASS:1,Inquisitor=7|!PRECLASS:1,Inquisitor=15"
+      },
+      {
+        "key": "DESC",
+        "value": " You can use this ability three times per day.|PRECLASS:1,Inquisitor=15"
+      },
+      {
+        "key": "TYPE",
+        "value": "PFSLegal"
+      },
+      {
+        "key": "PRETYPE",
+        "value": "1,PFSLegal"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/blood_of_the_beast/botb_abilities_class.lst",
+    "sha256": "d2d24209b4a19a9f3fa7171cd3f015de0fe07c16a9dfeb9ebfa9a54b44707cc6",
+    "line": 570,
+    "record_key": "Ravener Hunter ~ Volcano Mystery ~ Cleansing Flames"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

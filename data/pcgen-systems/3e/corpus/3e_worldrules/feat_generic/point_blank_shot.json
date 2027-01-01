@@ -1,0 +1,48 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:56:39Z",
+  "data": {
+    "key": "Point Blank Shot",
+    "name": "Point Blank Shot",
+    "description": "The character gets a +1 bonus to attack and damage rolls with ranged weapons at ranges of up to 30 feet.",
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "FEAT"
+      },
+      {
+        "key": "TYPE",
+        "value": "General.Fighter"
+      },
+      {
+        "key": "DESC",
+        "value": "The character gets a +1 bonus to attack and damage rolls with ranged weapons at ranges of up to 30 feet."
+      },
+      {
+        "key": "BONUS",
+        "value": "COMBAT|TOHIT-SHORTRANGE,DAMAGE-SHORTRANGE|1"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "srdfeats"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/rpg_objects/darwins_world/world_rules/wr_feats_srd.lst",
+    "sha256": "afbfc67a5d4634f2aaba82c5f1d8506847ec1d1f6a140ec27389a3da3e1f063a",
+    "line": 46,
+    "record_key": "Point Blank Shot"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

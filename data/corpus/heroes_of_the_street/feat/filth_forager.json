@@ -1,0 +1,26 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T03:04:07Z",
+  "data": {
+    "key": "Filth Forager",
+    "category": "General",
+    "name": "Filth Forager",
+    "description": "Your regular exposure to the filth and unfortunate residues common to sewers and subterranean urban environs has caused you to develop a resistance to the effects of such conditions. You gain a +4 bonus on all saving throws against diseases and any effect that would cause you to become nauseated or sickened.",
+    "prerequisites": null
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/heroes_of_the_street/hots_feats.lst",
+    "sha256": "e1fbc8ce6aaa79a49a0e60a4929e9326c6d1591f68371653399d2f6275b1539b",
+    "line": 13,
+    "record_key": "Filth Forager"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

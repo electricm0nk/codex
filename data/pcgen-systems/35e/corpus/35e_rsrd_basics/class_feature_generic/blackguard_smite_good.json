@@ -1,0 +1,60 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:42:38Z",
+  "data": {
+    "key": "Blackguard ~ Smite Good",
+    "name": "Smite Good",
+    "description": "Once a day, a blackguard of 2nd level or higher may attempt to smite good with one normal melee attack. He adds his Charisma modifier (if positive) to his attack roll and deals 1 extra point of damage per class level. If a blackguard accidentally smites a creature that is not good, the smite has no effect but it is still used up for that day. At 5th level, and again at 10th level, a blackguard may smite good one additional time per day.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Blackguard ~ Smite Good"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Supernatural.ClassFeatures.BlackguardClassFeatures.SpecialQuality"
+      },
+      {
+        "key": "DESC",
+        "value": "Once a day, a blackguard of 2nd level or higher may attempt to smite good with one normal melee attack. He adds his Charisma modifier (if positive) to his attack roll and deals 1 extra point of damage per class level. If a blackguard accidentally smites a creature that is not good, the smite has no effect but it is still used up for that day. At 5th level, and again at 10th level, a blackguard may smite good one additional time per day."
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|SmiteGood|var(\"CL=Ex Paladin\")/4+1|PRECLASS:1,Ex Paladin=1"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|SmiteGood|BlackguardLVL/5+1"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|SmiteGoodDamage|BlackguardLVL+var(\"CL=Ex Paladin\")"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "PrestigeClasses"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/wizards_of_the_coast/rsrd/basics/rsrd_abilities_class.lst",
+    "sha256": "ca0bef1fcc6708cfcef9840bf114c26eae5b37fb0d5bf5c81e6b4e1cb7b31677",
+    "line": 675,
+    "record_key": "Blackguard ~ Smite Good"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

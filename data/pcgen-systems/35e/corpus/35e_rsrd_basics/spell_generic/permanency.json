@@ -1,0 +1,142 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:42:39Z",
+  "data": {
+    "key": "Permanency",
+    "name": "Permanency",
+    "description": "Makes certain spells permanent.",
+    "raw_tokens": [
+      {
+        "key": "TYPE",
+        "value": "Arcane"
+      },
+      {
+        "key": "CLASSES",
+        "value": "Sorcerer,Wizard=5"
+      },
+      {
+        "key": "SCHOOL",
+        "value": "Universal"
+      },
+      {
+        "key": "COMPS",
+        "value": "V, S, XP"
+      },
+      {
+        "key": "CASTTIME",
+        "value": "2 rounds"
+      },
+      {
+        "key": "RANGE",
+        "value": "See text"
+      },
+      {
+        "key": "TARGETAREA",
+        "value": "See text"
+      },
+      {
+        "key": "DURATION",
+        "value": "Permanent; see text"
+      },
+      {
+        "key": "SAVEINFO",
+        "value": "None"
+      },
+      {
+        "key": "SPELLRES",
+        "value": "No"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "SpellsP-R"
+      },
+      {
+        "key": "DESC",
+        "value": "Makes certain spells permanent.|!PRERULE:1,DisplayFullSpell"
+      }
+    ],
+    "mods": [
+      {
+        "path": "35e/wizards_of_the_coast/rsrd/basics/rsrd_spells.lst",
+        "line": 1131,
+        "raw_tokens": [
+          {
+            "key": "DESC",
+            "value": "This spell makes certain other spells permanent. Depending on the spell, you must be of a minimum caster level and must expend a number of XP. You can make the following spells permanent in regard to yourself. &nl;Spell &pipe;Minimum Caster Level &pipe;XP Cost &nl;Arcane sight &pipe;11th &pipe;1,500 XP &nl;Comprehend languages &pipe;9th &pipe;500 XP &nl;Darkvision &pipe;10th &pipe;1,000 XP &nl;Detect magic &pipe;9th &pipe;500 XP &nl;Read magic &pipe;9th &pipe;500 XP &nl;See invisibility &pipe;10th &pipe;1,000 XP &nl;Tongues &pipe;11th &pipe;1,500 XP &nl;You cast the desired spell and then follow it with the permanency spell. You cannot cast these spells on other creatures. This application of permanency can be dispelled only by a caster of higher level than you were when you cast the spell. In addition to personal use, permanency can be used to make the following spells permanent on yourself, another creature, or an object [as appropriate]. &nl;Spell &pipe;Minimum Caster Level &pipe;XP Cost &nl;Enlarge person &pipe;9th &pipe;500 XP &nl;Magic fang &pipe;9th &pipe;500 XP &nl;Magic fang, greater &pipe;11th &pipe;1,500 XP &nl;Reduce person &pipe;9th &pipe;500 XP &nl;Resistance &pipe;9th &pipe;500 XP &nl;Telepathic bond1 &pipe;13th &pipe;2,500 XP &nl;1 Only bonds two creatures per casting of permanency. &nl;Additionally, the following spells can be cast upon objects or areas only and rendered permanent. &nl;Spell &pipe;Minimum Caster Level &pipe;XP Cost &nl;Alarm &pipe;9th &pipe;500 XP &nl;Animate objects &pipe;14th &pipe;3,000 XP &nl;Dancing lights &pipe;9th &pipe;500 XP &nl;Ghost sound &pipe;9th &pipe;500 XP &nl;Gust of wind &pipe;11th &pipe;1,500 XP &nl;Invisibility &pipe;10th &pipe;1,000 XP &nl;Mage's private sanctum &pipe;13th &pipe;2,500 XP &nl;Magic mouth &pipe;10th &pipe;1,000 XP &nl;Phase door &pipe;15th &pipe;3,500 XP &nl;Prismatic sphere &pipe;17th &pipe;4,500 XP &nl;Prismatic wall &pipe;16th &pipe;4,000 XP &nl;Shrink item &pipe;11th &pipe;1,500 XP &nl;Solid fog &pipe;12th &pipe;2,000 XP &nl;Stinking cloud &pipe;11th &pipe;1,500 XP &nl;Symbol of death &pipe;16th &pipe;4,000 XP &nl;Symbol of fear &pipe;14th &pipe;3,000 XP &nl;Symbol of insanity &pipe;16th &pipe;4,000 XP &nl;Symbol of pain &pipe;13th &pipe;2,500 XP &nl;Symbol of persuasion &pipe;14th &pipe;3,000 XP &nl;Symbol of sleep &pipe;16th &pipe;4,000 XP &nl;Symbol of stunning &pipe;15th &pipe;3,500 XP &nl;Symbol of weakness &pipe;15th &pipe;3,500 XP &nl;Teleportation circle &pipe;17th &pipe;4,500 XP &nl;Wall of fire &pipe;12th &pipe;2,000 XP &nl;Wall of force &pipe;13th &pipe;2,500 XP &nl;Web &pipe;10th &pipe;1,000 XP &nl;Spells cast on other creatures, objects, or locations [not on you] are vulnerable to dispel magic as normal. XP Cost: See tables above.|PRERULE:1,DisplayFullSpell"
+          }
+        ]
+      }
+    ],
+    "effective_tokens": [
+      {
+        "key": "TYPE",
+        "value": "Arcane"
+      },
+      {
+        "key": "CLASSES",
+        "value": "Sorcerer,Wizard=5"
+      },
+      {
+        "key": "SCHOOL",
+        "value": "Universal"
+      },
+      {
+        "key": "COMPS",
+        "value": "V, S, XP"
+      },
+      {
+        "key": "CASTTIME",
+        "value": "2 rounds"
+      },
+      {
+        "key": "RANGE",
+        "value": "See text"
+      },
+      {
+        "key": "TARGETAREA",
+        "value": "See text"
+      },
+      {
+        "key": "DURATION",
+        "value": "Permanent; see text"
+      },
+      {
+        "key": "SAVEINFO",
+        "value": "None"
+      },
+      {
+        "key": "SPELLRES",
+        "value": "No"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "SpellsP-R"
+      },
+      {
+        "key": "DESC",
+        "value": "Makes certain spells permanent.|!PRERULE:1,DisplayFullSpell"
+      },
+      {
+        "key": "DESC",
+        "value": "This spell makes certain other spells permanent. Depending on the spell, you must be of a minimum caster level and must expend a number of XP. You can make the following spells permanent in regard to yourself. &nl;Spell &pipe;Minimum Caster Level &pipe;XP Cost &nl;Arcane sight &pipe;11th &pipe;1,500 XP &nl;Comprehend languages &pipe;9th &pipe;500 XP &nl;Darkvision &pipe;10th &pipe;1,000 XP &nl;Detect magic &pipe;9th &pipe;500 XP &nl;Read magic &pipe;9th &pipe;500 XP &nl;See invisibility &pipe;10th &pipe;1,000 XP &nl;Tongues &pipe;11th &pipe;1,500 XP &nl;You cast the desired spell and then follow it with the permanency spell. You cannot cast these spells on other creatures. This application of permanency can be dispelled only by a caster of higher level than you were when you cast the spell. In addition to personal use, permanency can be used to make the following spells permanent on yourself, another creature, or an object [as appropriate]. &nl;Spell &pipe;Minimum Caster Level &pipe;XP Cost &nl;Enlarge person &pipe;9th &pipe;500 XP &nl;Magic fang &pipe;9th &pipe;500 XP &nl;Magic fang, greater &pipe;11th &pipe;1,500 XP &nl;Reduce person &pipe;9th &pipe;500 XP &nl;Resistance &pipe;9th &pipe;500 XP &nl;Telepathic bond1 &pipe;13th &pipe;2,500 XP &nl;1 Only bonds two creatures per casting of permanency. &nl;Additionally, the following spells can be cast upon objects or areas only and rendered permanent. &nl;Spell &pipe;Minimum Caster Level &pipe;XP Cost &nl;Alarm &pipe;9th &pipe;500 XP &nl;Animate objects &pipe;14th &pipe;3,000 XP &nl;Dancing lights &pipe;9th &pipe;500 XP &nl;Ghost sound &pipe;9th &pipe;500 XP &nl;Gust of wind &pipe;11th &pipe;1,500 XP &nl;Invisibility &pipe;10th &pipe;1,000 XP &nl;Mage's private sanctum &pipe;13th &pipe;2,500 XP &nl;Magic mouth &pipe;10th &pipe;1,000 XP &nl;Phase door &pipe;15th &pipe;3,500 XP &nl;Prismatic sphere &pipe;17th &pipe;4,500 XP &nl;Prismatic wall &pipe;16th &pipe;4,000 XP &nl;Shrink item &pipe;11th &pipe;1,500 XP &nl;Solid fog &pipe;12th &pipe;2,000 XP &nl;Stinking cloud &pipe;11th &pipe;1,500 XP &nl;Symbol of death &pipe;16th &pipe;4,000 XP &nl;Symbol of fear &pipe;14th &pipe;3,000 XP &nl;Symbol of insanity &pipe;16th &pipe;4,000 XP &nl;Symbol of pain &pipe;13th &pipe;2,500 XP &nl;Symbol of persuasion &pipe;14th &pipe;3,000 XP &nl;Symbol of sleep &pipe;16th &pipe;4,000 XP &nl;Symbol of stunning &pipe;15th &pipe;3,500 XP &nl;Symbol of weakness &pipe;15th &pipe;3,500 XP &nl;Teleportation circle &pipe;17th &pipe;4,500 XP &nl;Wall of fire &pipe;12th &pipe;2,000 XP &nl;Wall of force &pipe;13th &pipe;2,500 XP &nl;Web &pipe;10th &pipe;1,000 XP &nl;Spells cast on other creatures, objects, or locations [not on you] are vulnerable to dispel magic as normal. XP Cost: See tables above.|PRERULE:1,DisplayFullSpell"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/wizards_of_the_coast/rsrd/basics/rsrd_spells.lst",
+    "sha256": "3abaea061bdf4de70b8b2bfc4b6578f1ac5e34cc32d4abe31a891d87a0cd7b4e",
+    "line": 387,
+    "record_key": "Permanency"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

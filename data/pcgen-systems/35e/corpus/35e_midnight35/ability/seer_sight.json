@@ -1,0 +1,64 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-26T22:38:44Z",
+  "data": {
+    "key": "Seer ~ Seer Sight",
+    "name": "Seer Sight",
+    "description": "The seer can divine information from an object, place, or person that she is touching.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Seer ~ Seer Sight"
+      },
+      {
+        "key": "SORTKEY",
+        "value": "HeroicPath_Seer"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Supernatural.SpecialQuality.HeroicPathAbilities.SeerAbilities"
+      },
+      {
+        "key": "VISIBLE",
+        "value": "YES"
+      },
+      {
+        "key": "DESC",
+        "value": "The seer can divine information from an object, place, or person that she is touching."
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "68"
+      },
+      {
+        "key": "ASPECT",
+        "value": "Times Per Day|%1/day|1+(TL>=6)+(TL>=12)+(TL>=18)"
+      },
+      {
+        "key": "ASPECT",
+        "value": "Day's Back|%1 days|1+((TL>=9)*-1)+((TL>=9)*30)+(((TL>=15)*30)*-1)+((TL>=15)*365)"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/fantasy_flight_games/midnight_campaign/campaign_setting/midnight_abilities_heroic_path.lst",
+    "sha256": "328194ada675d2e3487a8e04aa536e4f149b6af0d3a6310e05e63cc064a606bd",
+    "line": 523,
+    "record_key": "Seer ~ Seer Sight"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

@@ -1,0 +1,121 @@
+{
+  "format": "codex.rules_tables/1",
+  "table": "elemental_masters_handbook/monster_data/MONSTER_ABILITIES",
+  "licence": {
+    "license": "OGL",
+    "book": "elemental_masters_handbook",
+    "screen": "pi_screening::classify_field",
+    "pi_hits": [],
+    "redacted": []
+  },
+  "rows": [
+    {
+      "key": "Genie ~ Unchained Eidolon LVL01",
+      "name": "Eidolon Progession Lv.1",
+      "facet": "SpecialQuality",
+      "delivery": null,
+      "traits": [
+        "GenieLVL1"
+      ],
+      "description": "At 1st level, genie eidolons gain the 4-point weapon training evolution as well as the resistance evolution for any one energy type.",
+      "description_variables": [],
+      "source_page": null,
+      "owners": [],
+      "source_file": "emh_abilities_race_pu",
+      "source_line": 14,
+      "codex_generated_name": false,
+      "rename_reason": null,
+      "rename_coordinate": null
+    },
+    {
+      "key": "Genie ~ Unchained Eidolon LVL04",
+      "name": "Eidolon Progession Lv.4",
+      "facet": "SpecialQuality",
+      "delivery": null,
+      "traits": [
+        "GenieLVL4"
+      ],
+      "description": "At 4th level, genie eidolons gain the ability to grow in size twice per day as a full-round action. This grants them the large evolution for 1 round per Hit Die they have, increases the size of their equipment for the duration, and does not stack with other size-changing effects. Genie eidolons who later purchase the large evolution lose this ability, but they add 1 point to their evolution pools.",
+      "description_variables": [],
+      "source_page": null,
+      "owners": [],
+      "source_file": "emh_abilities_race_pu",
+      "source_line": 15,
+      "codex_generated_name": false,
+      "rename_reason": null,
+      "rename_coordinate": null
+    },
+    {
+      "key": "Genie ~ Unchained Eidolon LVL08",
+      "name": "Eidolon Progession Lv.8",
+      "facet": "SpecialQuality",
+      "delivery": null,
+      "traits": [
+        "GenieLVL8"
+      ],
+      "description": "At 8th level, genie eidolons gain either the flight evolution (using magic) with a speed equal to their base speed; the burrow evolution; or the gills evolution, plus the swim evolution twice, gaining a swim speed equal to their base speed + 20 feet.",
+      "description_variables": [],
+      "source_page": null,
+      "owners": [],
+      "source_file": "emh_abilities_race_pu",
+      "source_line": 16,
+      "codex_generated_name": false,
+      "rename_reason": null,
+      "rename_coordinate": null
+    },
+    {
+      "key": "Genie ~ Unchained Eidolon LVL12",
+      "name": "Eidolon Progession Lv.12",
+      "facet": "SpecialQuality",
+      "delivery": null,
+      "traits": [
+        "GenieLVL12"
+      ],
+      "description": "At 12th level, genie eidolons lose the resistance evolution gained at 1st level and instead gain the immunity evolution to the selected energy type. They can also cast plane shift as a spell-like ability once per day (CL 12th), but only to transport willing targets to the Astral Plane, Elemental Planes, or Material Plane.",
+      "description_variables": [],
+      "source_page": null,
+      "owners": [],
+      "source_file": "emh_abilities_race_pu",
+      "source_line": 17,
+      "codex_generated_name": false,
+      "rename_reason": null,
+      "rename_coordinate": null
+    },
+    {
+      "key": "Genie ~ Unchained Eidolon LVL16",
+      "name": "Eidolon Progession Lv.16",
+      "facet": "SpecialQuality",
+      "delivery": null,
+      "traits": [
+        "GenieLVL16"
+      ],
+      "description": "At 16th level, once per day as a standard action, genie eidolons can cast cleanse APG or greater evolution surge APG (CL 16th) on themselves as a spell-like ability, but only in response to their masters' spoken wish (such as \"I wish you were stronger\"). The master can make such a wish as a free action.",
+      "description_variables": [],
+      "source_page": null,
+      "owners": [],
+      "source_file": "emh_abilities_race_pu",
+      "source_line": 18,
+      "codex_generated_name": false,
+      "rename_reason": null,
+      "rename_coordinate": null
+    },
+    {
+      "key": "Genie ~ Unchained Eidolon LVL20",
+      "name": "Eidolon Progession Lv.20",
+      "facet": "SpecialQuality",
+      "delivery": null,
+      "traits": [
+        "GenieLVL20"
+      ],
+      "description": "At 20th level, genie eidolons gain the 20th-level base evolutions of an elemental eidolon of any one element.",
+      "description_variables": [],
+      "source_page": null,
+      "owners": [],
+      "source_file": "emh_abilities_race_pu",
+      "source_line": 19,
+      "codex_generated_name": false,
+      "rename_reason": null,
+      "rename_coordinate": null
+    }
+  ]
+}

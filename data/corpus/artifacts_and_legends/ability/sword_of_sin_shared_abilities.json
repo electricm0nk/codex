@@ -1,0 +1,44 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-23T09:30:11Z",
+  "data": {
+    "key": "Sword of Sin ~ Shared Abilities",
+    "name": "Sword of Sin Shared Abilities",
+    "description": "Each Sword of Sin is a lawful evil intelligent item with 18 Intelligence, 25 Ego, telepathy, senses up to 30 feet, the ability to speak and read Common and Thassilonian, and the ability to cast create food and water, endure elements, and cure serious wounds 3 times per day. They serve their respective Runelord fanatically!",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Sword of Sin ~ Shared Abilities"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Special Quality"
+      },
+      {
+        "key": "DESC",
+        "value": "Each Sword of Sin is a lawful evil intelligent item with 18 Intelligence, 25 Ego, telepathy, senses up to 30 feet, the ability to speak and read Common and Thassilonian, and the ability to cast create food and water, endure elements, and cure serious wounds 3 times per day. They serve their respective Runelord fanatically!"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/campaign_setting/artifacts_and_legends/aandl_abilities.lst",
+    "sha256": "4b88771f4de50f24c0fe908e82f2a8a5faac82e2d54c14991a67958756648d96",
+    "line": 5,
+    "record_key": "Sword of Sin ~ Shared Abilities"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

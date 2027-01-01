@@ -1,0 +1,30 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-23T19:29:33Z",
+  "data": {
+    "key": "Inspired Sneak Attack",
+    "category": "Combat",
+    "name": "Inspired Sneak Attack",
+    "description": "Your brilliant insight makes you more dangerous in combat. When dealing sneak attack or studied strike damage, you can expend a use of inspiration from your pool to reroll all of your sneak attack dice that resulted in 1s. If you have the powerful sneak rogue talent, you can reroll all your sneak attack dice that resulted in 1s rather than treat them as 2s. If you have the deadly sneak advanced rogue talent, all 1s and 2s on your sneak attack damage dice can be rerolled. In either case, you must take the result of the rerolls, even if it's worse than the original result.",
+    "prerequisites": [
+      "PREABILITY:1,CATEGORY=Special Ability,Investigator ~ Studied Strike,TYPE.Sneak Attack",
+      "PRETEXT:Inspiration pool; sneak attack or studied strike class feature.",
+      "PREVARGTEQ:InvestigatorInspirationPoolBonus,1"
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/dirty_tactics_toolbox/dtt_feats.lst",
+    "sha256": "c4d300c257737d06ce1ca1a668c5404b4bb7db4e6a804cabc1139b8a83d18b23",
+    "line": 32,
+    "record_key": "Inspired Sneak Attack"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

@@ -1,0 +1,76 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:22:50Z",
+  "data": {
+    "key": "Find Stray",
+    "name": "Find Stray",
+    "description": "Find Stray allows the user to sense the current location and approximate condition of an animal or child provided that he or she either starts out in the targets quarters or possesses some personal link to the target. Thus an animal can be traced starting from it's stall, a cow by a bit of it's milk or hair, a child from it's room of by using it's spare clothing, and so on. Creatures that are intentionally hiding from the caster receive a saving throw, those which are not so concealed - even if they are hiding from other creatures - do not. Adventurers usually find this useful for things like finding where the bandits are keeping their child-hostages, leading emergency search parties into sudden blizzards, and locating expensive beasts, such as trained hunting eagles.",
+    "raw_tokens": [
+      {
+        "key": "CLASSES",
+        "value": "ALL=2"
+      },
+      {
+        "key": "SCHOOL",
+        "value": "Divination"
+      },
+      {
+        "key": "COMPS",
+        "value": "V, S"
+      },
+      {
+        "key": "CASTTIME",
+        "value": "One Standard Action"
+      },
+      {
+        "key": "RANGE",
+        "value": "Ten miles"
+      },
+      {
+        "key": "TARGETAREA",
+        "value": "One domestic animal or child"
+      },
+      {
+        "key": "DURATION",
+        "value": "(CASTERLEVEL) hour"
+      },
+      {
+        "key": "SAVEINFO",
+        "value": "Will Negates"
+      },
+      {
+        "key": "SPELLRES",
+        "value": "Yes (Harmless)"
+      },
+      {
+        "key": "PRETEMPLATE",
+        "value": "1,01 - Allow Hedge Magic Spells for non-feat users"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.132"
+      },
+      {
+        "key": "DESC",
+        "value": "Find Stray allows the user to sense the current location and approximate condition of an animal or child provided that he or she either starts out in the targets quarters or possesses some personal link to the target. Thus an animal can be traced starting from it's stall, a cow by a bit of it's milk or hair, a child from it's room of by using it's spare clothing, and so on. Creatures that are intentionally hiding from the caster receive a saving throw, those which are not so concealed - even if they are hiding from other creatures - do not. Adventurers usually find this useful for things like finding where the bandits are keeping their child-hostages, leading emergency search parties into sudden blizzards, and locating expensive beasts, such as trained hunting eagles."
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/distant_horizons_games/the_practical_enchanter/practical_enchanter_spells.lst",
+    "sha256": "246d323484d4d225c6b33012838872f113a5f2c3df1cf0f4e942293d6bf84778",
+    "line": 671,
+    "record_key": "Find Stray"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

@@ -1,0 +1,57 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T06:20:11Z",
+  "data": {
+    "key": "Trait ~ Shadowsight",
+    "name": "Shadowsight",
+    "description": "As a swift action once per day, your eyes can pierce the surrounding darkness-you gain the benefit of lowlight vision for %1 rounds.|TL",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Trait ~ Shadowsight"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Trait.RegionalTrait"
+      },
+      {
+        "key": "PREMULT",
+        "value": "1,[PREVAREQ:BypassTraitRestriction,1],[!PREABILITY:1,CATEGORY=Special Ability,TYPE.RegionalTrait],[PREABILITY:1,CATEGORY=Special Ability,Trait ~ Shadowsight]"
+      },
+      {
+        "key": "PREREGION",
+        "value": "[redacted PI]"
+      },
+      {
+        "key": "DESC",
+        "value": "As a swift action once per day, your eyes can pierce the surrounding darkness-you gain the benefit of lowlight vision for %1 rounds.|TL"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.13"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/champions_of_corruption/coc_abilities.lst",
+    "sha256": "9a71b4ddb82957cd328e6deb26fac735714134c1791ff5d21643638f9cb02155",
+    "line": 22,
+    "record_key": "Trait ~ Shadowsight"
+  },
+  "wiring_class": "derived",
+  "wiring_class_signals": [
+    "derived:prose_formula_segment",
+    "display:no_magnitude_token"
+  ],
+  "license": "PI-REDACTED",
+  "pi_field": "raw_tokens",
+  "pi_marker": "redacted",
+  "codex_generated_name": false,
+  "rename": null
+}

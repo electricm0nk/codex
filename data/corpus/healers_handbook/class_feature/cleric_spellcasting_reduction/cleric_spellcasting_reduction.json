@@ -1,0 +1,72 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-24T06:47:31Z",
+  "data": {
+    "key": "Cleric SpellCasting Reduction",
+    "name": "Cleric SpellCasting Reduction",
+    "class": null,
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "Internal"
+      },
+      {
+        "key": "BONUS",
+        "value": "SPELLCAST|CLASS=Cleric;LEVEL=0|-1|PREVARGTEQ:ClericLvl,1"
+      },
+      {
+        "key": "BONUS",
+        "value": "SPELLCAST|CLASS=Cleric;LEVEL=1|-1|PREVARGTEQ:ClericLvl,1"
+      },
+      {
+        "key": "BONUS",
+        "value": "SPELLCAST|CLASS=Cleric;LEVEL=2|-1|PREVARGTEQ:ClericLvl,3"
+      },
+      {
+        "key": "BONUS",
+        "value": "SPELLCAST|CLASS=Cleric;LEVEL=3|-1|PREVARGTEQ:ClericLvl,5"
+      },
+      {
+        "key": "BONUS",
+        "value": "SPELLCAST|CLASS=Cleric;LEVEL=4|-1|PREVARGTEQ:ClericLvl,7"
+      },
+      {
+        "key": "BONUS",
+        "value": "SPELLCAST|CLASS=Cleric;LEVEL=5|-1|PREVARGTEQ:ClericLvl,9"
+      },
+      {
+        "key": "BONUS",
+        "value": "SPELLCAST|CLASS=Cleric;LEVEL=6|-1|PREVARGTEQ:ClericLvl,11"
+      },
+      {
+        "key": "BONUS",
+        "value": "SPELLCAST|CLASS=Cleric;LEVEL=7|-1|PREVARGTEQ:ClericLvl,13"
+      },
+      {
+        "key": "BONUS",
+        "value": "SPELLCAST|CLASS=Cleric;LEVEL=8|-1|PREVARGTEQ:ClericLvl,15"
+      },
+      {
+        "key": "BONUS",
+        "value": "SPELLCAST|CLASS=Cleric;LEVEL=9|-1|PREVARGTEQ:ClericLvl,17"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/healers_handbook/hhb_abilities_class.lst",
+    "sha256": "c2cd39ed2ebcd5e9cf9e78e8c5e9f8cd8d4d1f395ccc992cb6d5bccee2c20801",
+    "line": 171,
+    "record_key": "Cleric SpellCasting Reduction"
+  },
+  "wiring_class": "computed",
+  "wiring_class_signals": [
+    "computed:pre_guard"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

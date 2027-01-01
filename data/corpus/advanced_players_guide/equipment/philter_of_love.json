@@ -5,6 +5,7 @@
     "cost_gp": 3000.0,
     "description": "A potent preparation that causes a creature drinking it to fall madly in love with the first creature it perceives afterward.",
     "key": "Philter of Love",
+    "weight_lbs": 0.0,
     "name": "Philter of Love",
     "raw_bonus_chains": [],
     "raw_tokens": [

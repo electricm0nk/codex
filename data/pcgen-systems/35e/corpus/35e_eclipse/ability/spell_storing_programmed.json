@@ -1,0 +1,60 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:22:14Z",
+  "data": {
+    "key": "Spell Storing ~ Programmed",
+    "name": "Spell Storing / Programmed",
+    "description": "(+3 CP). The spell is self-activating. It has senses equal to the creator's base senses and is always aware of its bearer's physical condition, but has no special senses or sensory skills otherwise. It may be given up to 25 words' worth of instructions as to when and how to activate. Programmed magic is reasonably sensible, and can count, but cannot make complex value judgements. This upgrade can be applied to spells of any level, but increases the base cost by a factor of five.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Spell Storing ~ Programmed"
+      },
+      {
+        "key": "SORTKEY",
+        "value": "Spell Storing_1f"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Paths.EclipseAbilityOutput.SpellStoring"
+      },
+      {
+        "key": "PREABILITY",
+        "value": "1,CATEGORY=Special Ability,Spell Storing ~ Thought"
+      },
+      {
+        "key": "DESC",
+        "value": "(+3 CP). The spell is self-activating. It has senses equal to the creator's base senses and is always aware of its bearer's physical condition, but has no special senses or sensory skills otherwise. It may be given up to 25 words' worth of instructions as to when and how to activate. Programmed magic is reasonably sensible, and can count, but cannot make complex value judgements. This upgrade can be applied to spells of any level, but increases the base cost by a factor of five."
+      },
+      {
+        "key": "COST",
+        "value": "3"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.98"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/distant_horizons_games/eclipse_d20_classless/eclipse_abilities_paths.lst",
+    "sha256": "3f67f3883b6c75ba41ab60f4619ac522fd536197d3783e68a97c1a082beb50d5",
+    "line": 517,
+    "record_key": "Spell Storing ~ Programmed"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

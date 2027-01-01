@@ -1,0 +1,67 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-24T06:53:03Z",
+  "data": {
+    "ability_keys": [],
+    "challenge_rating": "5",
+    "corpus_key": "Eel (Sand)",
+    "external_ability_refs": [],
+    "has_spell_like_abilities": false,
+    "key": "dark_markets:monster:eel_sand",
+    "monster_class": "Animal:8",
+    "name": "Eel (Sand)",
+    "natural_attacks": [
+      {
+        "damage_dice": null,
+        "name": "Bite"
+      }
+    ],
+    "race_subtype": null,
+    "race_type": "Animal",
+    "size": "L",
+    "source_page": "p.61",
+    "speeds": [
+      {
+        "feet": 50,
+        "mode": "Walk"
+      }
+    ],
+    "stat_adjustments": [
+      {
+        "ability": "STR",
+        "amount": 10
+      },
+      {
+        "ability": "DEX",
+        "amount": 5
+      },
+      {
+        "ability": "CON",
+        "amount": 2
+      },
+      {
+        "ability": "INT",
+        "amount": -8
+      },
+      {
+        "ability": "WIS",
+        "amount": 1
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/campaign_setting/dark_markets/dm_races.lst",
+    "sha256": "5569bcb88fa7d1c7ed80ed3b18e64e21cfae0c9a86d60045a34a4fd97df2c17a",
+    "line": 9,
+    "record_key": "Eel (Sand)"
+  },
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "wiring_class": "derived",
+  "wiring_class_signals": [
+    "derived:bonus"
+  ]
+}

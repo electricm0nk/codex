@@ -57,6 +57,24 @@ pub struct ChosenWire {
     pub selected_choices: Vec<ChoiceWire>,
     pub selected_traits: Vec<String>,
     pub spells_selected: Vec<SpellWire>,
+    /// The picks of the Abilities tab (a rogue talent, a mercy), as the app saves them
+    /// (`character_hub.rs` `AbilitySelectionDto`).
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    pub ability_selections: Vec<AbilitySelectionWire>,
+}
+
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(rename_all = "camelCase")]
+pub struct AbilitySelectionWire {
+    /// The sub-tab id (`class_features`).
+    pub subtab: String,
+    pub pool: String,
+    /// The converted record's id (`book:kind:slug`).
+    pub record_key: String,
+    /// The character level the pick is taken at.
+    pub level: u8,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub target: Option<String>,
 }
 
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
@@ -126,6 +144,12 @@ pub struct BioWire {
     pub weight: String,
     pub hair: String,
     pub eyes: String,
+    /// The file's `LANGUAGE` tags, in file order, once each.
+    #[serde(default)]
+    pub languages: Vec<String>,
+    /// The file's biography and description, then its short facts, one `Label: value` line each.
+    #[serde(default)]
+    pub biography: String,
     /// The Notes block (`decisions.md §7`): every line the import could not map directly, once.
     #[serde(default)]
     pub notes: String,
@@ -175,6 +199,19 @@ pub struct CustomRecord {
     pub price_gp: Option<f64>,
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub container_capacity_lbs: Option<f64>,
+    /// The numbers the engine reads off a worn custom item (`CustomBonusDto`): an own armour's or
+    /// shield's `+N` (E4.9). Left out: a text record, as before.
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    pub bonuses: Vec<CustomBonus>,
+}
+
+/// One number a custom item states (`character_custom.rs` `CustomBonusDto`).
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(rename_all = "camelCase")]
+pub struct CustomBonus {
+    pub target: String,
+    pub bonus_type: String,
+    pub value: i32,
 }
 
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]

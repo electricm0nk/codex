@@ -1,0 +1,45 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T01:06:56Z",
+  "data": {
+    "key": "Dream Web",
+    "name": "Dream Web",
+    "description": "Any animal, humanoid, giant, or monstrous humanoid that comes in contact with these webs experiences strange hallucinations, taking 1 point of Wisdom damage per round of contact (DC %1 Fortitude save negates)|10+CON",
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "SpecialAttack.Extraordinary"
+      },
+      {
+        "key": "DESC",
+        "value": "Any animal, humanoid, giant, or monstrous humanoid that comes in contact with these webs experiences strange hallucinations, taking 1 point of Wisdom damage per round of contact (DC %1 Fortitude save negates)|10+CON"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.82"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/adventure_path/curse_of_the_crimson_throne/ap7/ap7_abilities.lst",
+    "sha256": "0c7cb923eea7cacd503f68482708554fd79369ccd89c6049e7cf29c0e9619007",
+    "line": 6,
+    "record_key": "Dream Web"
+  },
+  "wiring_class": "derived",
+  "wiring_class_signals": [
+    "derived:prose_formula_segment",
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

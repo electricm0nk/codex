@@ -1,0 +1,60 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:22:14Z",
+  "data": {
+    "key": "Chords of Fate ~ Spirit Summons",
+    "name": "Chords of Fate / Spirit Summons",
+    "description": "(+6 CP, Requires Harmonics). You may add your art skill to your Diplomacy skill check when attempting to negotiate with, or obtain favors from, any entity you can affect. Your art will also tend to draw out the creatures you're targeting if they're in the area. You could thus play in the forest to try and get a favor from the fey, for a dragon, or even at the gates of the Abyss. (Hopefully, your artistic and diplomacy skills are both very high).",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Chords of Fate ~ Spirit Summons"
+      },
+      {
+        "key": "SORTKEY",
+        "value": "Mystic Artist_7b"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Paths.MysticArtistOutput.MysticArtistSkillTotal.ChordsOfFate"
+      },
+      {
+        "key": "PREABILITY",
+        "value": "1,CATEGORY=Special Ability,Chords of Fate ~ Harmonics"
+      },
+      {
+        "key": "DESC",
+        "value": "(+6 CP, Requires Harmonics). You may add your art skill to your Diplomacy skill check when attempting to negotiate with, or obtain favors from, any entity you can affect. Your art will also tend to draw out the creatures you're targeting if they're in the area. You could thus play in the forest to try and get a favor from the fey, for a dragon, or even at the gates of the Abyss. (Hopefully, your artistic and diplomacy skills are both very high)."
+      },
+      {
+        "key": "COST",
+        "value": "6"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.89"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/distant_horizons_games/eclipse_d20_classless/eclipse_abilities_paths.lst",
+    "sha256": "3f67f3883b6c75ba41ab60f4619ac522fd536197d3783e68a97c1a082beb50d5",
+    "line": 401,
+    "record_key": "Chords of Fate ~ Spirit Summons"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

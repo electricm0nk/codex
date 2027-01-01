@@ -1,0 +1,56 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:54:15Z",
+  "data": {
+    "key": "ICEWD",
+    "name": "Icewood",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "ICEWD"
+      },
+      {
+        "key": "TYPE",
+        "value": "MasterworkQuality.Weapon"
+      },
+      {
+        "key": "COST",
+        "value": "0"
+      },
+      {
+        "key": "ITYPE",
+        "value": "Masterwork"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.127"
+      },
+      {
+        "key": "SPROP",
+        "value": "Cost one-half of the standard resources of time, components and energy to enchant"
+      },
+      {
+        "key": "ASSIGNTOALL",
+        "value": "YES"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/fantasy_flight_games/midnight_campaign/campaign_setting/midnight_equipmods.lst",
+    "sha256": "3e93f0cecd0621a4fa52c98f6d1ed03bc28e7af31665f5af0aeea21bdf97021b",
+    "line": 7,
+    "record_key": "ICEWD"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

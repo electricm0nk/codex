@@ -1,0 +1,32 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "data": {
+    "key": "Craft (Apothecary)",
+    "name": "Craft (Apothecary)",
+    "description": null,
+    "mod_of": {
+      "kind": "skill",
+      "key": "Craft (Apothecary)",
+      "category": null
+    },
+    "raw_tokens": [
+      {
+        "key": "BONUS",
+        "value": "SKILL|Craft (Alchemy)|SynergyBonus|PRESKILL:1,Craft (Apothecary)=5"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/nitehawk_interactive/adventurers_handbook/ahb_skills.lst",
+    "sha256": "ccf019ea447f4d02f4f093c88b19e78b5d3d644abeaf4171469fe2071104877e",
+    "line": 37,
+    "record_key": "Craft (Apothecary).MOD"
+  },
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

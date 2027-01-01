@@ -1,0 +1,32 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "data": {
+    "key": "Investigate(+1 to skill)",
+    "name": "Investigate(+1 to skill)",
+    "description": null,
+    "mod_of": {
+      "kind": "ability",
+      "key": "Investigate(+1 to skill)",
+      "category": "Starting Occupation"
+    },
+    "raw_tokens": [
+      {
+        "key": "TYPE",
+        "value": "Antiques_Dealer_Skills"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "modern/battlefield_press/pulp_fantasy/pulp_fantasy_rpg/pulpfantasy_abilities_occupations.lst",
+    "sha256": "4ad08f45459cf76d71ccd7ea61e7901b452768fb8186e92b847927b8a9bba51a",
+    "line": 146,
+    "record_key": "CATEGORY=Starting Occupation|Investigate(+1 to skill).MOD"
+  },
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

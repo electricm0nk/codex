@@ -1,0 +1,116 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T06:47:31Z",
+  "data": {
+    "key": "Warpriest Archetype ~ Proselytizer",
+    "name": "Proselytizer",
+    "class": "Warpriest Archetype",
+    "description": "The proselytizer is the perfect militant missionary. He seeks to win the hearts and lay claim to the souls of those he meets, and-failing that-spreads the word of his deity at the edge of the sword.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Warpriest Archetype ~ Proselytizer"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Archetype"
+      },
+      {
+        "key": "TYPE",
+        "value": "Archetype.WarpriestArchetype"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.24"
+      },
+      {
+        "key": "DESC",
+        "value": "The proselytizer is the perfect militant missionary. He seeks to win the hearts and lay claim to the souls of those he meets, and-failing that-spreads the word of his deity at the edge of the sword."
+      },
+      {
+        "key": "PRECLASS",
+        "value": "1,Warpriest=1"
+      },
+      {
+        "key": "PREMULT",
+        "value": "1,[PREABILITY:1,CATEGORY=Archetype,Warpriest Archetype ~ Proselytizer],[!PREFACT:1,ABILITIES,Warpriest_Archetype_Proficiencies=True,Warpriest_Archetype_SacredArmor=True,Warpriest_Archetype_BonusFeat3=True,Warpriest_Archetype_SacredWeapon=True,Warpriest_Archetype_Blessings=True]"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Internal|AUTOMATIC|Proselytizer ~ Proficiencies|PRECLASS:1,Warpriest=1"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Proselytizer ~ Emotional Appeal|PRECLASS:1,Warpriest=1"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Proselytizer ~ Sacred Subdual|PRECLASS:1,Warpriest=1"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Proselytizer ~ Blessing of Conversion|PRECLASS:1,Warpriest=1"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Proselytizer ~ Voice of the Faithful|PRECLASS:1,Warpriest=10"
+      },
+      {
+        "key": "FACT",
+        "value": "Warpriest_Archetype_Proficiencies|true"
+      },
+      {
+        "key": "FACT",
+        "value": "Warpriest_Archetype_SacredArmor|true"
+      },
+      {
+        "key": "FACT",
+        "value": "Warpriest_Archetype_BonusFeat3|true"
+      },
+      {
+        "key": "FACT",
+        "value": "Warpriest_Archetype_SacredWeapon|true"
+      },
+      {
+        "key": "FACT",
+        "value": "Warpriest_Archetype_Blessings|true"
+      },
+      {
+        "key": "FACT",
+        "value": "Warpriest_CF_HeavyArmorProficiency|true"
+      },
+      {
+        "key": "FACT",
+        "value": "Warpriest_CF_WeaponProficiencies|true"
+      },
+      {
+        "key": "FACT",
+        "value": "Warpriest_CF_SacredArmor|true"
+      },
+      {
+        "key": "FACT",
+        "value": "Warpriest_CF_BonusFeat3|true"
+      },
+      {
+        "key": "COST",
+        "value": "0"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/cohorts_and_companions/cac_abilities_class.lst",
+    "sha256": "f111ca0b7a9ba2483010743dd96db4dfa75b79d81fac760d54373ec7240fc664",
+    "line": 127,
+    "record_key": "Warpriest Archetype ~ Proselytizer"
+  },
+  "wiring_class": "computed",
+  "wiring_class_signals": [
+    "computed:pre_guard"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

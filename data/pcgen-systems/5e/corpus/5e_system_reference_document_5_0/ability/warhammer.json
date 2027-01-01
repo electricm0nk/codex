@@ -1,0 +1,48 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-27T01:05:02Z",
+  "data": {
+    "key": "Azer ~ Warhammer",
+    "name": "Warhammer",
+    "description": "Melee Weapon Attack: +5 to hit, reach 5 ft ., one target. Hit: 7 (1d8 + 3) bludgeoning damage, or 8 (1d10 + 3) bludgeoning damage if used with two hands to make a melee attack, plus 3 (1d6) fire damage.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Azer ~ Warhammer"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Azer Race Trait.SpecialQuality"
+      },
+      {
+        "key": "DESC",
+        "value": "Melee Weapon Attack: +5 to hit, reach 5 ft ., one target. Hit: 7 (1d8 + 3) bludgeoning damage, or 8 (1d10 + 3) bludgeoning damage if used with two hands to make a melee attack, plus 3 (1d6) fire damage."
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p."
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "5e/wizards_of_the_coast/srd5/srd5_abilities_monster.lst",
+    "sha256": "0b2e1d6a9b6c72c19f0e2a5daf0f144761da2f6b2ff1f797479569369d8896d2",
+    "line": 434,
+    "record_key": "Azer ~ Warhammer"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

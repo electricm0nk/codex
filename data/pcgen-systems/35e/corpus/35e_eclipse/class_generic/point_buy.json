@@ -1,0 +1,112 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:22:16Z",
+  "data": {
+    "key": "Point Buy",
+    "name": "Point Buy",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "HD",
+        "value": "4"
+      },
+      {
+        "key": "TYPE",
+        "value": "Base.PC.Eclipse"
+      },
+      {
+        "key": "MAXLEVEL",
+        "value": "20"
+      },
+      {
+        "key": "DEFINE",
+        "value": "EclipseClass|0"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|EclipseClass|1"
+      },
+      {
+        "key": "FACT",
+        "value": "Abb|Point"
+      }
+    ],
+    "class_lines": [
+      {
+        "line": 269,
+        "head": "CLASS:Point Buy",
+        "raw_tokens": [
+          {
+            "key": "STARTSKILLPTS",
+            "value": "0"
+          }
+        ]
+      },
+      {
+        "line": 271,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "HD|MAX|var(\"HDBonus\")"
+          }
+        ]
+      },
+      {
+        "line": 272,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "ABILITYPOOL|Character Points|var(\"CharacterPoints\")"
+          },
+          {
+            "key": "BONUS",
+            "value": "VAR|CharacterPointsLevelOffSet|24+(24*CL)"
+          },
+          {
+            "key": "DEFINE",
+            "value": "CharacterPoints|0"
+          }
+        ]
+      },
+      {
+        "line": 273,
+        "head": "1:REPEATLEVEL:1|SKIP=0|MAX=20",
+        "raw_tokens": [
+          {
+            "key": "DONOTADD",
+            "value": "SKILLPOINTS"
+          }
+        ]
+      },
+      {
+        "line": 274,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|All Automatic Abilities|All Automatic Proficiencies"
+          }
+        ]
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/distant_horizons_games/eclipse_d20_classless/eclipse_class.lst",
+    "sha256": "1f1c679cb9451b0730f8a154d25eefdd335a0d0addc15407ebe52e8a74524f7e",
+    "line": 267,
+    "record_key": "Point Buy"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

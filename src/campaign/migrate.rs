@@ -225,6 +225,7 @@ pub fn migrate(
         members,
         created_at: record.created_at.clone(),
         updated_at: now.to_owned(),
+        show_adventure_log_date: false,
     };
     folder::create_layout(target, &snapshot)?;
 

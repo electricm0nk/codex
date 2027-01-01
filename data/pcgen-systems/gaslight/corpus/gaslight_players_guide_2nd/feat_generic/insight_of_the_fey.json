@@ -1,0 +1,48 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T18:11:24Z",
+  "data": {
+    "key": "Insight of the Fey",
+    "name": "Insight of the Fey",
+    "description": "You are the distant relative of a fey, and have tapped into the mental insight that allows fey creatures to resist illusion and make their own illusion spells more believable.",
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "FEAT"
+      },
+      {
+        "key": "TYPE",
+        "value": "Initial"
+      },
+      {
+        "key": "PRECHECKBASE",
+        "value": "1,Will=2"
+      },
+      {
+        "key": "PRETEXT",
+        "value": "Prerequisite: base Will save +2"
+      },
+      {
+        "key": "DESC",
+        "value": "You are the distant relative of a fey, and have tapped into the mental insight that allows fey creatures to resist illusion and make their own illusion spells more believable."
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "gaslight/battlefield_press/gaslight/gaslight_players_guide_2nd/gaslight_feats.lst",
+    "sha256": "9345f80152d109e6bd503baabf732ade0601fc26d53d52cb90e5ed6771a9d375",
+    "line": 159,
+    "record_key": "Insight of the Fey"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

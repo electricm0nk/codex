@@ -1,0 +1,198 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-26T22:39:05Z",
+  "data": {
+    "key": "Whip of [redacted PI]",
+    "name": "Whip of [redacted PI]",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "HD",
+        "value": "8"
+      },
+      {
+        "key": "TYPE",
+        "value": "PC.Prestige"
+      },
+      {
+        "key": "MAXLEVEL",
+        "value": "10"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.122"
+      },
+      {
+        "key": "BONUS",
+        "value": "COMBAT|BASEAB|(classlevel(\"APPLIEDAS=NONEPIC\")-1)-(classlevel(\"APPLIEDAS=NONEPIC\")/5)-(classlevel(\"APPLIEDAS=NONEPIC\")/9)+(classlevel(\"APPLIEDAS=NONEPIC\")/10)"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|Fortitude|classlevel(\"APPLIEDAS=NONEPIC\")/2+2"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|Reflex,Will|classlevel(\"APPLIEDAS=NONEPIC\")/3"
+      },
+      {
+        "key": "FACT",
+        "value": "Abb|WpUr"
+      }
+    ],
+    "class_lines": [
+      {
+        "line": 428,
+        "head": "CLASS:Whip of [redacted PI]",
+        "raw_tokens": [
+          {
+            "key": "PREABILITY",
+            "value": "1,CATEGORY=FEAT,Toughness"
+          },
+          {
+            "key": "PREDOMAIN",
+            "value": "1,Fury"
+          },
+          {
+            "key": "PRESKILL",
+            "value": "1,Intimidate=4"
+          },
+          {
+            "key": "PRETOTALAB",
+            "value": "4"
+          }
+        ]
+      },
+      {
+        "line": 430,
+        "head": "CLASS:Whip of [redacted PI]",
+        "raw_tokens": [
+          {
+            "key": "STARTSKILLPTS",
+            "value": "2"
+          },
+          {
+            "key": "CSKILL",
+            "value": "Climb|TYPE=Craft|Handle Animal|Intimidate|Jump|Perform|Ride|Swim"
+          }
+        ]
+      },
+      {
+        "line": 432,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Internal|AUTOMATIC|TYPE=WeaponProfMartial"
+          }
+        ]
+      },
+      {
+        "line": 433,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "FEAT|AUTOMATIC|Armor Proficiency (Heavy)|Armor Proficiency (Light)|Armor Proficiency (Medium)"
+          }
+        ]
+      },
+      {
+        "line": 434,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "FEAT|AUTOMATIC|Shield Proficiency"
+          }
+        ]
+      },
+      {
+        "line": 436,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "SAB",
+            "value": "Channel [redacted PI] Might"
+          }
+        ]
+      },
+      {
+        "line": 437,
+        "head": "2",
+        "raw_tokens": [
+          {
+            "key": "SAB",
+            "value": "[redacted PI] Toughness"
+          }
+        ]
+      },
+      {
+        "line": 438,
+        "head": "3",
+        "raw_tokens": [
+          {
+            "key": "SAB",
+            "value": "[redacted PI] Strength"
+          }
+        ]
+      },
+      {
+        "line": 439,
+        "head": "5",
+        "raw_tokens": [
+          {
+            "key": "SAB",
+            "value": "[redacted PI] Aura"
+          }
+        ]
+      },
+      {
+        "line": 440,
+        "head": "6",
+        "raw_tokens": [
+          {
+            "key": "SAB",
+            "value": "Call of [redacted PI]"
+          }
+        ]
+      },
+      {
+        "line": 441,
+        "head": "8",
+        "raw_tokens": [
+          {
+            "key": "SAB",
+            "value": "[redacted PI] Battle Cry"
+          }
+        ]
+      },
+      {
+        "line": 442,
+        "head": "9",
+        "raw_tokens": [
+          {
+            "key": "SAB",
+            "value": "[redacted PI] Endurance"
+          }
+        ]
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/alderac_entertainment_group/gods/aeg_gods_classes_prestige.lst",
+    "sha256": "dfd00e2f7ee736f97cda8a9bf8b3fb5cb08cabc7a765460c4c5f4b0576946572",
+    "line": 426,
+    "record_key": "Whip of [redacted PI]"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "PI-REDACTED",
+  "pi_field": "class_lines,key,name",
+  "pi_marker": "redacted",
+  "codex_generated_name": false,
+  "rename": null
+}

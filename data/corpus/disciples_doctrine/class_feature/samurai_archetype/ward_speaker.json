@@ -1,0 +1,100 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T06:47:31Z",
+  "data": {
+    "key": "Samurai Archetype ~ Ward Speaker ",
+    "name": "Ward Speaker",
+    "class": "Samurai Archetype",
+    "description": "The ward speaker draws power from simple rituals to honor the spirits found throughout the world so that he might better protect those entrusted to his care.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Samurai Archetype ~ Ward Speaker "
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Archetype"
+      },
+      {
+        "key": "TYPE",
+        "value": "Archetype.SamuraiArchetype"
+      },
+      {
+        "key": "PREALIGN",
+        "value": "LG,LN,NG,TN,CG,CN"
+      },
+      {
+        "key": "PRECLASS",
+        "value": "1,Samurai=1"
+      },
+      {
+        "key": "PREMULT",
+        "value": "1,[PREABILITY:1,CATEGORY=Archetype,Samurai Archetype ~ Ward Speaker],[!PREFACT:1,ABILITIES,Samurai_Archetype_Resolve=True,Samurai_Archetype_GreaterResolve=True,Samurai_Archetype_TrueResolve=True,Samurai_Archetype_HonorableStand=True]"
+      },
+      {
+        "key": "DESC",
+        "value": "The ward speaker draws power from simple rituals to honor the spirits found throughout the world so that he might better protect those entrusted to his care."
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Ward Speaker ~ Propitiation|PRECLASS:1,Samurai=1"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Ward Speaker ~ Resilient Stand|PRECLASS:1,Samurai=5"
+      },
+      {
+        "key": "COST",
+        "value": "0"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.26"
+      },
+      {
+        "key": "FACT",
+        "value": "Samurai_Archetype_Resolve|true"
+      },
+      {
+        "key": "FACT",
+        "value": "Samurai_Archetype_GreaterResolve|true"
+      },
+      {
+        "key": "FACT",
+        "value": "Samurai_Archetype_TrueResolve|true"
+      },
+      {
+        "key": "FACT",
+        "value": "Samurai_Archetype_HonorableStand|true"
+      },
+      {
+        "key": "FACT",
+        "value": "Samurai_CF_Resolve|true"
+      },
+      {
+        "key": "FACT",
+        "value": "Samurai_CF_GreaterResolve|true"
+      },
+      {
+        "key": "FACT",
+        "value": "Samurai_CF_TrueResolve|true"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/disciples_doctrine/dd_abilities_class.lst",
+    "sha256": "e78d5da087d6d6c954c72a2f70acdfe74aa9a94d9d04a4e40a1495feb6f29ab1",
+    "line": 89,
+    "record_key": "Samurai Archetype ~ Ward Speaker "
+  },
+  "wiring_class": "computed",
+  "wiring_class_signals": [
+    "computed:pre_guard"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

@@ -1,0 +1,26 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T02:23:27Z",
+  "data": {
+    "key": "Tectonic Communion",
+    "school": "Divination",
+    "level": 7,
+    "description": "Tectonic communion functions as commune with nature with an even greater range. In outdoor or natural underground settings, the spell operates on a radius of (CASTERLEVEL*100) miles, extending even underground without penalty. You may glean an additional (floor((CASTERLEVEL-13)/2)) fact from the list presented in commune with nature. Communities, dungeons, and signs of civilization (such as roads, farms or other constructions and settlements) exist as dark and unknowable blots in your perception of the spell's area; you're aware of their location and existence, but can't discern any information regarding them."
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/faiths_and_philosophies/fap_spells.lst",
+    "sha256": "8dc453fc6d1349af3e168244f60d56f38ec7c10aa9f2803b9d3813ccb5bfed72",
+    "line": 17,
+    "record_key": "Tectonic Communion"
+  },
+  "wiring_class": "derived",
+  "wiring_class_signals": [
+    "derived:prose_expr"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

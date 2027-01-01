@@ -1,0 +1,147 @@
+{
+  "campaign": "Shattered Star, Part 1 - Shards of Sin",
+  "generated_by": "scripts/book_lane.py",
+  "id": "shattered_star_ap61",
+  "kinds": {
+    "ability": {
+      "excluded": {},
+      "files": [
+        "ap61_abilities.lst"
+      ],
+      "held": 8,
+      "pcgen": 8
+    },
+    "equipment": {
+      "excluded": {},
+      "files": [
+        "ap61_equip.lst"
+      ],
+      "held": 16,
+      "pcgen": 16
+    },
+    "equipment_modifier": {
+      "excluded": {
+        "join: made by the whole-tree generators at the batch join (workflow-instruction.md 4.1)": [
+          "shattered_star_ap61:equipment_modifier:horacalcum_armr_hvy",
+          "shattered_star_ap61:equipment_modifier:horacalcum_armr_lt",
+          "shattered_star_ap61:equipment_modifier:horacalcum_armr_med",
+          "shattered_star_ap61:equipment_modifier:horacalcum_weap",
+          "shattered_star_ap61:equipment_modifier:inubrix_ammo",
+          "shattered_star_ap61:equipment_modifier:inubrix_weap",
+          "shattered_star_ap61:equipment_modifier:material_horacalcum_armor_heavy",
+          "shattered_star_ap61:equipment_modifier:material_horacalcum_armor_light",
+          "shattered_star_ap61:equipment_modifier:material_horacalcum_armor_medium",
+          "shattered_star_ap61:equipment_modifier:material_horacalcum_weapon",
+          "shattered_star_ap61:equipment_modifier:material_inubrix_ammunition",
+          "shattered_star_ap61:equipment_modifier:material_inubrix_weapon",
+          "shattered_star_ap61:equipment_modifier:material_noqual_armor_heavy",
+          "shattered_star_ap61:equipment_modifier:material_noqual_armor_light",
+          "shattered_star_ap61:equipment_modifier:material_noqual_armor_medium",
+          "shattered_star_ap61:equipment_modifier:material_noqual_item",
+          "shattered_star_ap61:equipment_modifier:material_noqual_shield",
+          "shattered_star_ap61:equipment_modifier:material_noqual_weapon",
+          "shattered_star_ap61:equipment_modifier:material_siccatite_cold_armor",
+          "shattered_star_ap61:equipment_modifier:material_siccatite_cold_weapon",
+          "shattered_star_ap61:equipment_modifier:material_siccatite_hot_armor",
+          "shattered_star_ap61:equipment_modifier:material_siccatite_hot_weapon",
+          "shattered_star_ap61:equipment_modifier:noqual_armr_hvy",
+          "shattered_star_ap61:equipment_modifier:noqual_armr_lt",
+          "shattered_star_ap61:equipment_modifier:noqual_armr_med",
+          "shattered_star_ap61:equipment_modifier:noqual_shld",
+          "shattered_star_ap61:equipment_modifier:noqual_weap",
+          "shattered_star_ap61:equipment_modifier:sicc_cold_armr",
+          "shattered_star_ap61:equipment_modifier:sicc_cold_weap",
+          "shattered_star_ap61:equipment_modifier:sicc_hot_armr",
+          "shattered_star_ap61:equipment_modifier:sicc_hot_weap"
+        ]
+      },
+      "files": [
+        "ap61_equipmods.lst"
+      ],
+      "held": 0,
+      "pcgen": 31
+    }
+  },
+  "license": {
+    "copyright_lines": 13,
+    "isogl": true,
+    "records_processed": 24,
+    "records_redacted": 0,
+    "third_party_copyright_lines": [
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12
+    ]
+  },
+  "needs": [],
+  "oracle_sha": "7f818006e371188e5717fd18d74d18a420747fc6",
+  "pcgen_path": "pathfinder/paizo/adventure_path/shattered_star/ap61",
+  "registry": {
+    "book_dirs": [
+      {}
+    ],
+    "book_source_dates": [
+      {
+        "at": 94,
+        "date": "2013-02"
+      }
+    ],
+    "equipment_catalog_book": [
+      {
+        "at": 66,
+        "code": "AP61"
+      }
+    ],
+    "equipment_gap_chain": [
+      {
+        "at": 76
+      }
+    ],
+    "equipment_gap_package": [
+      {
+        "at": 76
+      }
+    ],
+    "equipment_gap_replaced": [
+      {
+        "at": 76
+      }
+    ],
+    "equipment_gap_routing": [
+      {
+        "at": 76,
+        "code": "AP61"
+      }
+    ],
+    "equipment_gap_static": [
+      {
+        "at": 76
+      }
+    ],
+    "equipment_raw_token_books": [
+      {
+        "at": 72
+      }
+    ]
+  },
+  "schema_version": 1,
+  "todo": [
+    {
+      "command": "python3 scripts/book_lane.py run --id shattered_star_ap61 --pcgen-path pathfinder/paizo/adventure_path/shattered_star/ap61 (after the join's generators), then check",
+      "what": "equipment_modifier: 31 unit(s) not made in the lane",
+      "where": "data/corpus/shattered_star_ap61/equipment_modifier/"
+    },
+    {
+      "command": "grep -h '^COPYRIGHT:' \"$PCGEN_CORPUS_ROOT/pathfinder/paizo/adventure_path/shattered_star/ap61\"/*.pcc",
+      "what": "third-party COPYRIGHT line(s) [3, 4, 5, 6, 7, 8, 9, 10, 11, 12] (1-based, among the COPYRIGHT: lines): review the units they name before records ship",
+      "where": "pathfinder/paizo/adventure_path/shattered_star/ap61/*.pcc"
+    }
+  ]
+}

@@ -1,0 +1,59 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T06:47:31Z",
+  "data": {
+    "member_types": [
+      "ClassFeatures"
+    ],
+    "key": "Pathfinder Savant ~ Sigil Master",
+    "name": "Sigil Master",
+    "class": "Pathfinder Savant",
+    "description": "You receive a +%1 bonus on saving throws against writing-based magical traps, and if the save is successful you do not trigger the trap. A trap that has already been triggered functions normally against you, though you still receive the saving throw bonus.|PaSSaveBonus",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Pathfinder Savant ~ Sigil Master"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "SpecialQuality.Supernatural"
+      },
+      {
+        "key": "DEFINE",
+        "value": "PaSSaveBonus|0"
+      },
+      {
+        "key": "DESC",
+        "value": "You receive a +%1 bonus on saving throws against writing-based magical traps, and if the save is successful you do not trigger the trap. A trap that has already been triggered functions normally against you, though you still receive the saving throw bonus.|PaSSaveBonus"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.60"
+      },
+      {
+        "key": "ASPECT",
+        "value": "SaveBonus|+%1 bonus against writing-based magical traps|PaSSaveBonus"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/campaign_setting/seekers_of_secrets/sos_abilities_class.lst",
+    "sha256": "d90675e84213530db91416393815972a2a7aa60969584556b43add8202431fcc",
+    "line": 31,
+    "record_key": "Pathfinder Savant ~ Sigil Master"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:literal_magnitudes_only"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

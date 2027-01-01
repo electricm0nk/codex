@@ -1,0 +1,49 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-15T17:53:56Z",
+  "data": {
+    "key": "Rivethun Spirit Channeler ~ Spiritual Invocation",
+    "name": "Spiritual Invocation",
+    "class": "Rivethun Spirit Channeler",
+    "description": "Rather than channel the legend of a single spirit for 24 hours, a rivethun spirit channeler can invite a nearby local spirit into her body for 24 hours. This functions exactly like the spirit dance ability of the spirit dancer medium archetype (Occult Adventures 94), except the rivethun spirit channeler doesn’t need to find an appropriate location to channel her spirits since she invites nearby spirits into her body instead of channeling a legend. - Each day during his seance, a rivethun spirit channeler makes all his spirit power choices as if he were channeling one spirit of each of the six legends. He does not always possess the seance boon, spirit bonus, spirit powers, or spirit surge ability from any of these six spirits. Instead, he can enter a spirit dance as a free action to gain the aforementioned abilities from one of the six spirits he prepared during his seance for the duration of his spirit dance. He can spirit dance for a total of %1 rounds per day; these rounds don’t need to be consecutive. After his spirit dance ends, the rivethun spirit channeler takes a –2 penalty on attack rolls, saving throws, and skill checks for 1 minute and can’t enter a spirit dance again during that time. He also can’t enter a spirit dance while shaken, frightened, or panicked. He combines all influence incurred during spirit dances into a single pool. At 3 points of influence or higher, he takes a –2 penalty on initiative checks even when he’s not in a spirit dance, and at 5 points of influence or higher, his current spirit takes control as it would for a normal medium (this control is not limited by rounds of spirit dance). A rivethun spirit channeler can accept 1 point of influence to recover 4 rounds of spirit dance, up to his normal daily maximum. A rivethun spirit channeler continues to track daily uses of abilities from each of his spirits even while he is not in a spirit dance. A rivethun spirit channeler with the supreme spirit power ability can use only one once-per-day ability from the supreme spirit power each day; he can’t use any other spirit’s once-per-day supreme spirit power until after his next seance. This alters spirit and replaces spirit bonus and spirit surge.|MediumLVL*2+WIS",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Rivethun Spirit Channeler ~ Spiritual Invocation"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Medium Class Feature.RivethunSpiritChannelerClassFeatures.SpecialQuality.Supernatural"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.21"
+      },
+      {
+        "key": "DESC",
+        "value": "Rather than channel the legend of a single spirit for 24 hours, a rivethun spirit channeler can invite a nearby local spirit into her body for 24 hours. This functions exactly like the spirit dance ability of the spirit dancer medium archetype (Occult Adventures 94), except the rivethun spirit channeler doesn’t need to find an appropriate location to channel her spirits since she invites nearby spirits into her body instead of channeling a legend. - Each day during his seance, a rivethun spirit channeler makes all his spirit power choices as if he were channeling one spirit of each of the six legends. He does not always possess the seance boon, spirit bonus, spirit powers, or spirit surge ability from any of these six spirits. Instead, he can enter a spirit dance as a free action to gain the aforementioned abilities from one of the six spirits he prepared during his seance for the duration of his spirit dance. He can spirit dance for a total of %1 rounds per day; these rounds don’t need to be consecutive. After his spirit dance ends, the rivethun spirit channeler takes a –2 penalty on attack rolls, saving throws, and skill checks for 1 minute and can’t enter a spirit dance again during that time. He also can’t enter a spirit dance while shaken, frightened, or panicked. He combines all influence incurred during spirit dances into a single pool. At 3 points of influence or higher, he takes a –2 penalty on initiative checks even when he’s not in a spirit dance, and at 5 points of influence or higher, his current spirit takes control as it would for a normal medium (this control is not limited by rounds of spirit dance). A rivethun spirit channeler can accept 1 point of influence to recover 4 rounds of spirit dance, up to his normal daily maximum. A rivethun spirit channeler continues to track daily uses of abilities from each of his spirits even while he is not in a spirit dance. A rivethun spirit channeler with the supreme spirit power ability can use only one once-per-day ability from the supreme spirit power each day; he can’t use any other spirit’s once-per-day supreme spirit power until after his next seance. This alters spirit and replaces spirit bonus and spirit surge.|MediumLVL*2+WIS"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/haunted_heroes_handbook/hhh_abilities_class.lst",
+    "sha256": "702536dc1341f2a4f0c4f2640dcad73cbad4271d36f094dbb7a3097c2e7ee93e",
+    "line": 81,
+    "record_key": "Rivethun Spirit Channeler ~ Spiritual Invocation"
+  },
+  "wiring_class": "derived",
+  "wiring_class_signals": [
+    "derived:prose_formula_segment",
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

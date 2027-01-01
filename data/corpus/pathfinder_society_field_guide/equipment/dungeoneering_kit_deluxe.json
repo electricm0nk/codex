@@ -1,0 +1,51 @@
+{
+  "codex_generated_name": false,
+  "completeness": "full",
+  "data": {
+    "category": "General",
+    "cost_gp": 130.0,
+    "description": "Contains: 2 candles, chalk, hammer, 4 pitons, 50 feet of silk rope, 2 sacks, 3 sunrods, 4 tindertwigs, everburning torch.",
+    "key": "Dungeoneering Kit (Deluxe)",
+    "name": "Dungeoneering Kit (Deluxe)",
+    "raw_bonus_chains": [],
+    "raw_tokens": [
+      {
+        "key": "TYPE",
+        "value": "Goods.General"
+      },
+      {
+        "key": "COST",
+        "value": "130"
+      },
+      {
+        "key": "WT",
+        "value": "15"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.47"
+      },
+      {
+        "key": "DESC",
+        "value": "Contains: 2 candles, chalk, hammer, 4 pitons, 50 feet of silk rope, 2 sacks, 3 sunrods, 4 tindertwigs, everburning torch."
+      }
+    ],
+    "weight_lbs": 15.0
+  },
+  "ingested_at": "2026-12-22T23:40:48Z",
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "population": "in_scope",
+  "source": {
+    "kind": "lst_token",
+    "line": 13,
+    "path": "pathfinder/paizo/campaign_setting/pathfinder_society_field_guide/pfsfg_equip.lst",
+    "record_key": "Dungeoneering Kit (Deluxe)",
+    "sha256": "06bf5211ee4cdc736a025c59384118134eb144b80b3b2770c5d4c7fd264f098b"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:literal_magnitudes_only"
+  ]
+}

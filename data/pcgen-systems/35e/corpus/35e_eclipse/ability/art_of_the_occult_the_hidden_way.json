@@ -1,0 +1,56 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:22:14Z",
+  "data": {
+    "key": "Art of the Occult ~ The Hidden Way",
+    "name": "Art of the Occult / The Hidden Way",
+    "description": "(+6 CP). The Hidden Way allows a character to cast a spell simply by creating a piece of art or playing music. This not only drastically increases the Spellcraft check (+10 DC) to determine what is being done, but usually won't be noticed as spellcasting at all!",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Art of the Occult ~ The Hidden Way"
+      },
+      {
+        "key": "SORTKEY",
+        "value": "Mystic Artist_9a"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Paths.MysticArtistOutput.MysticArtistSkillTotal.ArtoftheOccult"
+      },
+      {
+        "key": "DESC",
+        "value": "(+6 CP). The Hidden Way allows a character to cast a spell simply by creating a piece of art or playing music. This not only drastically increases the Spellcraft check (+10 DC) to determine what is being done, but usually won't be noticed as spellcasting at all!"
+      },
+      {
+        "key": "COST",
+        "value": "6"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.91"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/distant_horizons_games/eclipse_d20_classless/eclipse_abilities_paths.lst",
+    "sha256": "3f67f3883b6c75ba41ab60f4619ac522fd536197d3783e68a97c1a082beb50d5",
+    "line": 422,
+    "record_key": "Art of the Occult ~ The Hidden Way"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

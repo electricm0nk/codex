@@ -1,0 +1,52 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:57:03Z",
+  "data": {
+    "key": "Cloak of Elvenkind",
+    "name": "Cloak of Elvenkind",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "TYPE",
+        "value": "Magic.Wondrous.Cape"
+      },
+      {
+        "key": "COST",
+        "value": "2000"
+      },
+      {
+        "key": "WT",
+        "value": "1"
+      },
+      {
+        "key": "EQMOD",
+        "value": "CLOTH"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "srdmagicitemswondrousitems"
+      },
+      {
+        "key": "BONUS",
+        "value": "SKILL|Hide|10|TYPE=EquipmentCircumstance"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/wizards_of_the_coast/srd/advanced/srd_equip_wondrousitems.lst",
+    "sha256": "1ca7a084e8b15e1e18d8bfd9edbfde6553390e25597573952a920cef59589291",
+    "line": 73,
+    "record_key": "Cloak of Elvenkind"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

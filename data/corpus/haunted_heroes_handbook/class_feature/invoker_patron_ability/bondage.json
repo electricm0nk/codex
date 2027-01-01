@@ -1,0 +1,73 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-15T17:53:56Z",
+  "data": {
+    "key": "Invoker Patron Ability ~ Bondage",
+    "name": "Bondage",
+    "class": "Invoker Patron Ability",
+    "description": "Get +%1 enhancement bonus to Strength.|InvokerPatronBondageBonus",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Invoker Patron Ability ~ Bondage"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "InvokerPatronAbility"
+      },
+      {
+        "key": "VISIBLE",
+        "value": "DISPLAY"
+      },
+      {
+        "key": "DEFINE",
+        "value": "InvokerPatronBondageBonus|0"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.20"
+      },
+      {
+        "key": "DESC",
+        "value": "Get +%1 enhancement bonus to Strength.|InvokerPatronBondageBonus"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|STR|InvokerPatronBondageBonus|TYPE=Enhancement"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|InvokerPatronBondageBonus|2"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|InvokerPatronBondageBonus|2|PREVARGTEQ:WitchLVL,8"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|InvokerPatronBondageBonus|2|PREVARGTEQ:WitchLVL,16"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/haunted_heroes_handbook/hhh_abilities_class.lst",
+    "sha256": "702536dc1341f2a4f0c4f2640dcad73cbad4271d36f094dbb7a3097c2e7ee93e",
+    "line": 220,
+    "record_key": "Invoker Patron Ability ~ Bondage"
+  },
+  "wiring_class": "computed",
+  "wiring_class_signals": [
+    "computed:pre_guard",
+    "derived:bonus"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

@@ -5,7 +5,7 @@
     "cost_gp": 300.0,
     "description": "+4 enhancement bonus to Wisdom for 3 minutes",
     "key": "Potion of Owl's Wisdom",
-    "name": "Potion",
+    "name": "Potion of Owl's Wisdom",
     "raw_bonus_chains": [],
     "raw_tokens": [
       {

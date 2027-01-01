@@ -1,0 +1,148 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T18:02:03Z",
+  "data": {
+    "key": "Synchronicity",
+    "name": "Synchronicity",
+    "description": "Subject isn't delayed by the inconveniences of modern life.",
+    "raw_tokens": [
+      {
+        "key": "TYPE",
+        "value": "Arcane.Divine"
+      },
+      {
+        "key": "CLASSES",
+        "value": "Acolyte,Mage,Mystic,Techno Mage=5"
+      },
+      {
+        "key": "SCHOOL",
+        "value": "Abjuration"
+      },
+      {
+        "key": "COMPS",
+        "value": "V, S, F/DF"
+      },
+      {
+        "key": "CASTTIME",
+        "value": "Attack action"
+      },
+      {
+        "key": "RANGE",
+        "value": "Touch"
+      },
+      {
+        "key": "TARGETAREA",
+        "value": "Creature touched"
+      },
+      {
+        "key": "DURATION",
+        "value": "(CASTERLEVEL*10) minutes"
+      },
+      {
+        "key": "SAVEINFO",
+        "value": "Will negates (harmless)"
+      },
+      {
+        "key": "SPELLRES",
+        "value": "Yes (harmless)"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "ArcanaSpells"
+      }
+    ],
+    "mods": [
+      {
+        "path": "modern/wizards_of_the_coast/msrd/arcana/basics/arcanabasics_spells.lst",
+        "line": 134,
+        "raw_tokens": [
+          {
+            "key": "DESC",
+            "value": "Subject isn't delayed by the inconveniences of modern life.|!PRERULE:1,DisplayFullSpell"
+          }
+        ]
+      },
+      {
+        "path": "modern/wizards_of_the_coast/msrd/arcana/basics/arcanabasics_spells.lst",
+        "line": 196,
+        "raw_tokens": [
+          {
+            "key": "DESC",
+            "value": "The synchronicity spell subtly rearranges reality so that the subject isn't inconvenienced by the minor delays in modern life. For the subject of synchronicity, the traffic light is always green and there's always a waiting elevator. On a city street, synchronicity ensures that a taxicab pulls up within 1 round of the subject standing on the curb. The subway trains always run on time for the subject of synchronicity, and waiters and clerks promptly arrive whenever they're needed. Though designed for convenience, the synchronicity spell offers advantages for a caster in harm's way. The subject of synchronicity can run at full speed through even through a dense crowd, because people subconsciously move aside. The synchronicity spell also provides a +4 bonus to Defense when the subject's movement provokes an attack of opportunity (just like the Mobility feat), because even enemies have a tendency to stay out of the subject's way. Synchronicity is also useful during car chases. Because other cars naturally get out of the way and traffic lights always turn green, a driver with synchronicity gains a +8 inherent bonus on Drive checks in urban areas and can make an unlimited number of avoid hazard and hard turn stunts (drivers are ordinarily limited to one or two stunts). When engaged in vehicular hide-and-seek, the synchronicity spell provides a +8 inherent bonus on Bluff and Hide checks (if you're being chased) or Sense Motive and Spot checks (if you're pursuing another vehicle) because other cars and pedestrians naturally aid your efforts. Arcane Focus: A gold-level credit card or garage door remote control.|PRERULE:1,DisplayFullSpell"
+          }
+        ]
+      }
+    ],
+    "effective_tokens": [
+      {
+        "key": "TYPE",
+        "value": "Arcane.Divine"
+      },
+      {
+        "key": "CLASSES",
+        "value": "Acolyte,Mage,Mystic,Techno Mage=5"
+      },
+      {
+        "key": "SCHOOL",
+        "value": "Abjuration"
+      },
+      {
+        "key": "COMPS",
+        "value": "V, S, F/DF"
+      },
+      {
+        "key": "CASTTIME",
+        "value": "Attack action"
+      },
+      {
+        "key": "RANGE",
+        "value": "Touch"
+      },
+      {
+        "key": "TARGETAREA",
+        "value": "Creature touched"
+      },
+      {
+        "key": "DURATION",
+        "value": "(CASTERLEVEL*10) minutes"
+      },
+      {
+        "key": "SAVEINFO",
+        "value": "Will negates (harmless)"
+      },
+      {
+        "key": "SPELLRES",
+        "value": "Yes (harmless)"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "ArcanaSpells"
+      },
+      {
+        "key": "DESC",
+        "value": "Subject isn't delayed by the inconveniences of modern life.|!PRERULE:1,DisplayFullSpell"
+      },
+      {
+        "key": "DESC",
+        "value": "The synchronicity spell subtly rearranges reality so that the subject isn't inconvenienced by the minor delays in modern life. For the subject of synchronicity, the traffic light is always green and there's always a waiting elevator. On a city street, synchronicity ensures that a taxicab pulls up within 1 round of the subject standing on the curb. The subway trains always run on time for the subject of synchronicity, and waiters and clerks promptly arrive whenever they're needed. Though designed for convenience, the synchronicity spell offers advantages for a caster in harm's way. The subject of synchronicity can run at full speed through even through a dense crowd, because people subconsciously move aside. The synchronicity spell also provides a +4 bonus to Defense when the subject's movement provokes an attack of opportunity (just like the Mobility feat), because even enemies have a tendency to stay out of the subject's way. Synchronicity is also useful during car chases. Because other cars naturally get out of the way and traffic lights always turn green, a driver with synchronicity gains a +8 inherent bonus on Drive checks in urban areas and can make an unlimited number of avoid hazard and hard turn stunts (drivers are ordinarily limited to one or two stunts). When engaged in vehicular hide-and-seek, the synchronicity spell provides a +8 inherent bonus on Bluff and Hide checks (if you're being chased) or Sense Motive and Spot checks (if you're pursuing another vehicle) because other cars and pedestrians naturally aid your efforts. Arcane Focus: A gold-level credit card or garage door remote control.|PRERULE:1,DisplayFullSpell"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "modern/wizards_of_the_coast/msrd/arcana/basics/arcanabasics_spells.lst",
+    "sha256": "6da7840976d79a5d33ec3dc062ad67c46e55fa3861e685c59abe0f4cf5f22075",
+    "line": 56,
+    "record_key": "Synchronicity"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

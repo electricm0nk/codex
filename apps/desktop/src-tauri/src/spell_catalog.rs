@@ -75,11 +75,11 @@ use codex::rules_core::derived_evaluator_fixture_check::{
     spell_book_corpus_dir_for_short_code, CasterLevelLinearFormula, SpellRangeFormula,
 };
 use codex::rules_core::rules_catalog::{
-    acg, adventurers_guide, advanced_race_guide, apg, bestiary, bestiary_4,
+    acg, advanced_class_origins, occult_origins, haunted_heroes_handbook, blood_of_the_beast, adventurers_armory_2, adventurers_guide, advanced_race_guide, apg, bestiary, bestiary_4,
     book_of_the_damned_volume_1, book_of_the_damned_volume_2, crb, horror_adventures,
     inner_sea_faiths, inner_sea_gods, inner_sea_intrigue, inner_sea_magic, inner_sea_races,
-    inner_sea_temples, inner_sea_world_guide, monster_codex, mythic_adventures,
-    occult_adventures, ultimate_combat, ultimate_equipment, ultimate_intrigue, ultimate_magic,
+    inner_sea_temples, inner_sea_world_guide, melee_tactics_toolbox, monster_codex, mythic_adventures,
+    occult_adventures, monster_hunters_handbook, animal_archive, technology_guide, ultimate_combat, ultimate_equipment, ultimate_intrigue, ultimate_magic,
     ultimate_magic_wordsofpower, ultimate_wilderness,
 };
 use codex::rules_core::sheet_rule::{ProseFamily, ProsePiece};
@@ -107,6 +107,23 @@ const BOOK_AG: &str = "AG";
 /// precondition`, AT-32-G0-003): Inner Sea Faiths, the thirteenth book --
 /// this book's first record family of any kind.
 const BOOK_ISF: &str = "ISF";
+/// The two Player Companion books added through the one book table.
+const BOOK_AA2: &str = "AA2";
+const BOOK_MTT: &str = "MTT";
+/// Technology Guide, a Campaign Setting book added through the one book table.
+const BOOK_TG: &str = "TG";
+/// Monster Hunter's Handbook, a Player Companion book added through the one book table.
+const BOOK_MHH: &str = "MHH";
+/// Animal Archive, a Player Companion book added through the one book table.
+const BOOK_ANAR: &str = "ANAR";
+/// Advanced Class Origins, a Player Companion book added through the one book table.
+const BOOK_ACO: &str = "ACO";
+/// Occult Origins, a Player Companion book added through the one book table.
+const BOOK_OO: &str = "OO";
+/// Haunted Heroes Handbook, a Player Companion book added through the one book table.
+const BOOK_HHH: &str = "HHH";
+/// Blood of the Beast, a Player Companion book added through the one book table.
+const BOOK_BOTB: &str = "BOTB";
 /// SD-32 Gate 0 book-onboarding precondition (`gate-0-book-onboarding-
 /// precondition`, AT-32-G0-003): Inner Sea Magic, the fourteenth book --
 /// this book's first record family of any kind.
@@ -293,6 +310,7 @@ fn components_line(rule: &codex::rules_core::sheet_rule::SheetRule) -> Option<St
 /// it resolves to that book's directory.
 fn corpus_book_dir(short_code: &str) -> &'static str {
     match short_code {
+        // BEGIN GENERATED book_registry spell_catalog_book (scripts/book_registry.py --write; rows from data/corpus/*/book.json)
         "CRB" => "core_rulebook",
         "APG" => "advanced_players_guide",
         "ACG" => "advanced_class_guide",
@@ -304,6 +322,15 @@ fn corpus_book_dir(short_code: &str) -> &'static str {
         "ISG" => "inner_sea_gods",
         "UW" => "ultimate_wilderness",
         "AG" => "adventurers_guide",
+        "AA2" => "adventurers_armory_2",
+        "MTT" => "melee_tactics_toolbox",
+        "TG" => "technology_guide",
+        "MHH" => "monster_hunters_handbook",
+        "ANAR" => "animal_archive",
+        "ACO" => "advanced_class_origins",
+        "OO" => "occult_origins",
+        "HHH" => "haunted_heroes_handbook",
+        "BOTB" => "blood_of_the_beast",
         "ISF" => "inner_sea_faiths",
         "ISM" => "inner_sea_magic",
         "ISTEM" => "inner_sea_temples",
@@ -320,6 +347,95 @@ fn corpus_book_dir(short_code: &str) -> &'static str {
         "MYTHIC" => "mythic_adventures",
         "UE" => "ultimate_equipment",
         "UP" => "ultimate_psionics",
+        "ASoL" => "andoran_spirit_of_liberty",
+        "BOG" => "bastards_of_golarion",
+        "CEOD" => "cheliax_empire_of_devils",
+        "DUNG" => "dungeons_of_golarion",
+        "HVPG" => "hells_vengeance_players_guide",
+        "AP67" => "reign_of_winter_ap67",
+        "RotR" => "rise_of_the_runelords_rise_of_the_runelords_ae",
+        "AP14" => "second_darkness_ap14",
+        "AP16" => "second_darkness_ap16",
+        "AP17" => "second_darkness_ap17",
+        "SDPG" => "second_darkness_players_guide",
+        "AP115" => "ironfang_invasion_ap115",
+        "AP116" => "ironfang_invasion_ap116",
+        "AP117" => "ironfang_invasion_ap117",
+        "AP55" => "skull_and_shackles_ap55",
+        "DEP" => "dragon_empires_primer",
+        "DSH" => "dragonslayers_handbook",
+        "DH" => "dungeoneers_handbook",
+        "DOG" => "dwarves_of_golarion",
+        "EMH" => "elemental_masters_handbook",
+        "FAP" => "faiths_and_philosophies",
+        "FOB" => "faiths_of_balance",
+        "FOC" => "faiths_of_corruption",
+        "FOP" => "faiths_of_purity",
+        "FF" => "familiar_folio",
+        "GHH" => "giant_hunters_handbook",
+        "GNOG" => "gnomes_of_golarion",
+        "GOOG" => "goblins_of_golarion",
+        "HH" => "harrow_handbook",
+        "HHB" => "healers_handbook",
+        "HOTHC" => "heroes_of_the_high_court",
+        "HOTS" => "heroes_of_the_street",
+        "HOTW" => "heroes_of_the_wild",
+        "HOG" => "humans_of_golarion",
+        "KOTIS" => "knights_of_the_inner_sea",
+        "KOG" => "kobolds_of_golarion",
+        "LoD" => "legacy_of_dragons",
+        "LOTFW" => "legacy_of_the_first_world",
+        "MagTT" => "magic_tactics_toolbox",
+        "MM" => "magical_marketplace",
+        "MMF" => "merchants_manifest",
+        "MSH" => "monster_summoners_handbook",
+        "MO" => "mythic_origins",
+        "OOG" => "orcs_of_golarion",
+        "PFSP" => "pathfinder_society_primer",
+        "PATHR" => "paths_of_the_righteous",
+        "POTN" => "people_of_the_north",
+        "PotS" => "people_of_the_stars",
+        "POTIS" => "pirates_of_the_inner_sea",
+        "QAC" => "quests_and_campaigns",
+        "RTT" => "ranged_tactics_toolbox",
+        "PotR" => "people_of_the_river",
+        "PSand" => "people_of_the_sands",
+        "STLC" => "sargava_the_lost_colony",
+        "SMH" => "spymasters_handbook",
+        "TEOG" => "taldor_echoes_of_glory",
+        "USH" => "undead_slayers_handbook",
+        "AoE" => "agents_of_evil",
+        "ABOF" => "andoran_birthplace_of_freedom",
+        "AquA" => "aquatic_adventures",
+        "ArcA" => "arcane_anthology",
+        "AMH" => "armor_masters_handbook",
+        "AandL" => "artifacts_and_legends",
+        "BM" => "black_markets",
+        "BOA" => "blood_of_angels",
+        "BOF" => "blood_of_fiends",
+        "BOS" => "blood_of_shadows",
+        "BOTE" => "blood_of_the_elements",
+        "BotM" => "blood_of_the_moon",
+        "BOTN" => "blood_of_the_night",
+        "COB" => "champions_of_balance",
+        "COC" => "champions_of_corruption",
+        "COP" => "champions_of_purity",
+        "CotR" => "chronicle_of_the_righteous",
+        "CoG" => "cities_of_golarion",
+        "CTR" => "classic_treasures_revisited",
+        "CAC" => "cohorts_and_companions",
+        "DM" => "dark_markets",
+        "DHH" => "demon_hunters_handbook",
+        "DTT" => "dirty_tactics_toolbox",
+        "DD" => "disciples_doctrine",
+        "DW" => "distant_worlds",
+        "DA" => "divine_anthology",
+        "PCFG" => "faction_guide",
+        "GTTRK" => "guide_to_the_river_kingdoms",
+        "PFSFG" => "pathfinder_society_field_guide",
+        "RG" => "rival_guide",
+        "SOS" => "seekers_of_secrets",
+        // END GENERATED book_registry spell_catalog_book
         other => panic!(
             "spell_resolver::spell_catalog_rows() carries an unmapped book code {other:?} -- \
              add it to corpus_book_dir so the catalog does not silently serve no prose"
@@ -566,6 +682,141 @@ fn map_isf_entry(entry: &inner_sea_faiths::spell_list::SpellListEntry) -> SpellC
         duration: duration_for(BOOK_ISF, entry.key),
         range: range_for(BOOK_ISF, entry.key),
         components: components_for(BOOK_ISF, entry.key),
+        domains: Vec::new(),
+    }
+}
+
+/// adventurers_armory_2's table types `school`, `level` and `description` optionally, like ISF's above.
+fn map_aa2_entry(entry: &adventurers_armory_2::spell_list::SpellListEntry) -> SpellCatalogEntryDto {
+    SpellCatalogEntryDto {
+        key: entry.key.to_string(),
+        book: BOOK_AA2.to_string(),
+        school: entry.school.map(|school| format!("{school:?}")),
+        level: entry.level,
+        description: serve_description(BOOK_AA2, entry.key),
+        duration: duration_for(BOOK_AA2, entry.key),
+        range: range_for(BOOK_AA2, entry.key),
+        components: components_for(BOOK_AA2, entry.key),
+        domains: Vec::new(),
+    }
+}
+
+/// melee_tactics_toolbox's table types `school`, `level` and `description` optionally, like ISF's above.
+fn map_mtt_entry(entry: &melee_tactics_toolbox::spell_list::SpellListEntry) -> SpellCatalogEntryDto {
+    SpellCatalogEntryDto {
+        key: entry.key.to_string(),
+        book: BOOK_MTT.to_string(),
+        school: entry.school.map(|school| format!("{school:?}")),
+        level: entry.level,
+        description: serve_description(BOOK_MTT, entry.key),
+        duration: duration_for(BOOK_MTT, entry.key),
+        range: range_for(BOOK_MTT, entry.key),
+        components: components_for(BOOK_MTT, entry.key),
+        domains: Vec::new(),
+    }
+}
+
+/// technology_guide's table types `school`, `level` and `description` optionally, like MTT's above.
+fn map_tg_entry(entry: &technology_guide::spell_list::SpellListEntry) -> SpellCatalogEntryDto {
+    SpellCatalogEntryDto {
+        key: entry.key.to_string(),
+        book: BOOK_TG.to_string(),
+        school: entry.school.map(|school| format!("{school:?}")),
+        level: entry.level,
+        description: serve_description(BOOK_TG, entry.key),
+        duration: duration_for(BOOK_TG, entry.key),
+        range: range_for(BOOK_TG, entry.key),
+        components: components_for(BOOK_TG, entry.key),
+        domains: Vec::new(),
+    }
+}
+
+/// animal_archive's table types `school`, `level` and `description` optionally, like TG's above.
+fn map_anar_entry(entry: &animal_archive::spell_list::SpellListEntry) -> SpellCatalogEntryDto {
+    SpellCatalogEntryDto {
+        key: entry.key.to_string(),
+        book: BOOK_ANAR.to_string(),
+        school: entry.school.map(|school| format!("{school:?}")),
+        level: entry.level,
+        description: serve_description(BOOK_ANAR, entry.key),
+        duration: duration_for(BOOK_ANAR, entry.key),
+        range: range_for(BOOK_ANAR, entry.key),
+        components: components_for(BOOK_ANAR, entry.key),
+        domains: Vec::new(),
+    }
+}
+
+/// advanced_class_origins's table types `school`, `level` and `description` optionally, like TG's above.
+fn map_aco_entry(entry: &advanced_class_origins::spell_list::SpellListEntry) -> SpellCatalogEntryDto {
+    SpellCatalogEntryDto {
+        key: entry.key.to_string(),
+        book: BOOK_ACO.to_string(),
+        school: entry.school.map(|school| format!("{school:?}")),
+        level: entry.level,
+        description: serve_description(BOOK_ACO, entry.key),
+        duration: duration_for(BOOK_ACO, entry.key),
+        range: range_for(BOOK_ACO, entry.key),
+        components: components_for(BOOK_ACO, entry.key),
+        domains: Vec::new(),
+    }
+}
+
+/// haunted_heroes_handbook's table types `school`, `level` and `description` optionally, like TG's above.
+fn map_hhh_entry(entry: &haunted_heroes_handbook::spell_list::SpellListEntry) -> SpellCatalogEntryDto {
+    SpellCatalogEntryDto {
+        key: entry.key.to_string(),
+        book: BOOK_HHH.to_string(),
+        school: entry.school.map(|school| format!("{school:?}")),
+        level: entry.level,
+        description: serve_description(BOOK_HHH, entry.key),
+        duration: duration_for(BOOK_HHH, entry.key),
+        range: range_for(BOOK_HHH, entry.key),
+        components: components_for(BOOK_HHH, entry.key),
+        domains: Vec::new(),
+    }
+}
+
+/// blood_of_the_beast's table types `school`, `level` and `description` optionally, like TG's above.
+fn map_botb_entry(entry: &blood_of_the_beast::spell_list::SpellListEntry) -> SpellCatalogEntryDto {
+    SpellCatalogEntryDto {
+        key: entry.key.to_string(),
+        book: BOOK_BOTB.to_string(),
+        school: entry.school.map(|school| format!("{school:?}")),
+        level: entry.level,
+        description: serve_description(BOOK_BOTB, entry.key),
+        duration: duration_for(BOOK_BOTB, entry.key),
+        range: range_for(BOOK_BOTB, entry.key),
+        components: components_for(BOOK_BOTB, entry.key),
+        domains: Vec::new(),
+    }
+}
+
+/// occult_origins's table types `school`, `level` and `description` optionally, like TG's above.
+fn map_oo_entry(entry: &occult_origins::spell_list::SpellListEntry) -> SpellCatalogEntryDto {
+    SpellCatalogEntryDto {
+        key: entry.key.to_string(),
+        book: BOOK_OO.to_string(),
+        school: entry.school.map(|school| format!("{school:?}")),
+        level: entry.level,
+        description: serve_description(BOOK_OO, entry.key),
+        duration: duration_for(BOOK_OO, entry.key),
+        range: range_for(BOOK_OO, entry.key),
+        components: components_for(BOOK_OO, entry.key),
+        domains: Vec::new(),
+    }
+}
+
+/// monster_hunters_handbook's table types `school`, `level` and `description` optionally, like TG's above.
+fn map_mhh_entry(entry: &monster_hunters_handbook::spell_list::SpellListEntry) -> SpellCatalogEntryDto {
+    SpellCatalogEntryDto {
+        key: entry.key.to_string(),
+        book: BOOK_MHH.to_string(),
+        school: entry.school.map(|school| format!("{school:?}")),
+        level: entry.level,
+        description: serve_description(BOOK_MHH, entry.key),
+        duration: duration_for(BOOK_MHH, entry.key),
+        range: range_for(BOOK_MHH, entry.key),
+        components: components_for(BOOK_MHH, entry.key),
         domains: Vec::new(),
     }
 }
@@ -921,7 +1172,7 @@ pub fn filter_spell_catalog(filter: &SpellCatalogFilter) -> SpellCatalogResponse
 
 /// Returns the spell catalog narrowed by `filter` — see
 /// `SpellCatalogFilter`'s own doc comment for the supported fields.
-#[tauri::command]
+#[tauri::command(async)]
 pub fn list_spells(filter: SpellCatalogFilter) -> SpellCatalogResponse {
     filter_spell_catalog(&filter)
 }
@@ -968,16 +1219,19 @@ mod tests {
     }
 
     /// Every served row whose converted rule (own record, the description join, a neutral-name key's
-    /// source row, or a `.COPY` variant's base) states a `Components` line serves it. The 36 that do
+    /// source row, or a `.COPY` variant's base) states a `Components` line serves it. The 35 that do
     /// not are rows whose PCGen line holds no `COMPS:` at all (or that have no PCGen line), named
-    /// with their line in the Spells-tab card's `served-rows-without-components.tsv`.
+    /// with their line in the Spells-tab card's `served-rows-without-components.tsv`, less Fester
+    /// (Mass): its record now reads its plain row (`apg_spells.lst:111`, `COMPS:V, S, M`).
     #[test]
     fn every_row_whose_rule_states_components_serves_them() {
         let entries = build_spell_catalog().entries;
         let without = entries.iter().filter(|entry| entry.components.is_none()).count();
         // Plus Ultimate Psionics' 403 served powers (`power_entries`), 13 of them with no `Components`
         // line in their converted rule.
-        assert_eq!((entries.len(), without), (2481 + 403, 36 + 13));
+        // + the two Player Companion books' 16 spell rows (adventurers_armory_2 6 + melee_tactics_toolbox 10: its 11 less `Vine Strike`, an earlier book's key); one of them (the MTT masterpiece) states no `Components`.
+        // + technology_guide's 16 spells and monster_hunters_handbook's 9, each stating components.
+        assert_eq!((entries.len(), without), (2481 + 403 + 16 + 16 + 9 + 4 + 10 + 17 + 9 + 14 + 604, 35 + 13 + 1 + 35)); // + 604 rows (35 without components) of the STC-50 lane books (the land; this test's failing run) // + animal_archive's 4 keys no earlier book serves; + advanced_class_origins's 10, each stating components; + occult_origins's 17, each stating components; + haunted_heroes_handbook's 9, each stating components; + blood_of_the_beast's 14 (15 spells; Pouncing Fury is already served by the APG and ACG lists), each stating components
     }
 
     #[test]
@@ -1132,6 +1386,986 @@ mod tests {
             .chain(
                 ultimate_magic_wordsofpower::spell_list::SPELL_LIST.iter().map(map_umwp_entry),
             )
+            .chain(adventurers_armory_2::spell_list::SPELL_LIST.iter().map(map_aa2_entry))
+            // `Vine Strike` is also an earlier book's spell: the first key wins.
+            .chain(melee_tactics_toolbox::spell_list::SPELL_LIST.iter().filter(|e| e.key != "Vine Strike").map(map_mtt_entry))
+            .chain(technology_guide::spell_list::SPELL_LIST.iter().map(map_tg_entry))
+            .chain(monster_hunters_handbook::spell_list::SPELL_LIST.iter().map(map_mhh_entry))
+            .chain(animal_archive::spell_list::SPELL_LIST.iter().map(map_anar_entry))
+            .chain(advanced_class_origins::spell_list::SPELL_LIST.iter().map(map_aco_entry))
+            .chain(occult_origins::spell_list::SPELL_LIST.iter().map(map_oo_entry))
+            .chain(haunted_heroes_handbook::spell_list::SPELL_LIST.iter().map(map_hhh_entry))
+            .chain(blood_of_the_beast::spell_list::SPELL_LIST.iter().map(map_botb_entry))
+            // BEGIN GENERATED book_registry spell_catalog_expected (scripts/book_registry.py --write; rows from data/corpus/*/book.json)
+            .chain(codex::rules_core::rules_catalog::andoran_spirit_of_liberty::spell_list::SPELL_LIST.iter().map(|entry| SpellCatalogEntryDto {
+                key: entry.key.to_string(),
+                book: "ASoL".to_string(),
+                school: entry.school.map(|school| format!("{school:?}")),
+                level: entry.level,
+                description: serve_description("ASoL", entry.key),
+                duration: duration_for("ASoL", entry.key),
+                range: range_for("ASoL", entry.key),
+                components: components_for("ASoL", entry.key),
+                domains: Vec::new(),
+            }))
+            .chain(codex::rules_core::rules_catalog::bastards_of_golarion::spell_list::SPELL_LIST.iter().map(|entry| SpellCatalogEntryDto {
+                key: entry.key.to_string(),
+                book: "BOG".to_string(),
+                school: entry.school.map(|school| format!("{school:?}")),
+                level: entry.level,
+                description: serve_description("BOG", entry.key),
+                duration: duration_for("BOG", entry.key),
+                range: range_for("BOG", entry.key),
+                components: components_for("BOG", entry.key),
+                domains: Vec::new(),
+            }))
+            .chain(codex::rules_core::rules_catalog::cheliax_empire_of_devils::spell_list::SPELL_LIST.iter().map(|entry| SpellCatalogEntryDto {
+                key: entry.key.to_string(),
+                book: "CEOD".to_string(),
+                school: entry.school.map(|school| format!("{school:?}")),
+                level: entry.level,
+                description: serve_description("CEOD", entry.key),
+                duration: duration_for("CEOD", entry.key),
+                range: range_for("CEOD", entry.key),
+                components: components_for("CEOD", entry.key),
+                domains: Vec::new(),
+            }))
+            .chain(codex::rules_core::rules_catalog::dungeons_of_golarion::spell_list::SPELL_LIST.iter().map(|entry| SpellCatalogEntryDto {
+                key: entry.key.to_string(),
+                book: "DUNG".to_string(),
+                school: entry.school.map(|school| format!("{school:?}")),
+                level: entry.level,
+                description: serve_description("DUNG", entry.key),
+                duration: duration_for("DUNG", entry.key),
+                range: range_for("DUNG", entry.key),
+                components: components_for("DUNG", entry.key),
+                domains: Vec::new(),
+            }))
+            .chain(codex::rules_core::rules_catalog::hells_vengeance_players_guide::spell_list::SPELL_LIST.iter().map(|entry| SpellCatalogEntryDto {
+                key: entry.key.to_string(),
+                book: "HVPG".to_string(),
+                school: entry.school.map(|school| format!("{school:?}")),
+                level: entry.level,
+                description: serve_description("HVPG", entry.key),
+                duration: duration_for("HVPG", entry.key),
+                range: range_for("HVPG", entry.key),
+                components: components_for("HVPG", entry.key),
+                domains: Vec::new(),
+            }))
+            .chain(codex::rules_core::rules_catalog::reign_of_winter_ap67::spell_list::SPELL_LIST.iter().map(|entry| SpellCatalogEntryDto {
+                key: entry.key.to_string(),
+                book: "AP67".to_string(),
+                school: entry.school.map(|school| format!("{school:?}")),
+                level: entry.level,
+                description: serve_description("AP67", entry.key),
+                duration: duration_for("AP67", entry.key),
+                range: range_for("AP67", entry.key),
+                components: components_for("AP67", entry.key),
+                domains: Vec::new(),
+            }))
+            .chain(codex::rules_core::rules_catalog::rise_of_the_runelords_rise_of_the_runelords_ae::spell_list::SPELL_LIST.iter().map(|entry| SpellCatalogEntryDto {
+                key: entry.key.to_string(),
+                book: "RotR".to_string(),
+                school: entry.school.map(|school| format!("{school:?}")),
+                level: entry.level,
+                description: serve_description("RotR", entry.key),
+                duration: duration_for("RotR", entry.key),
+                range: range_for("RotR", entry.key),
+                components: components_for("RotR", entry.key),
+                domains: Vec::new(),
+            }))
+            .chain(codex::rules_core::rules_catalog::second_darkness_ap14::spell_list::SPELL_LIST.iter().map(|entry| SpellCatalogEntryDto {
+                key: entry.key.to_string(),
+                book: "AP14".to_string(),
+                school: entry.school.map(|school| format!("{school:?}")),
+                level: entry.level,
+                description: serve_description("AP14", entry.key),
+                duration: duration_for("AP14", entry.key),
+                range: range_for("AP14", entry.key),
+                components: components_for("AP14", entry.key),
+                domains: Vec::new(),
+            }))
+            .chain(codex::rules_core::rules_catalog::second_darkness_ap16::spell_list::SPELL_LIST.iter().map(|entry| SpellCatalogEntryDto {
+                key: entry.key.to_string(),
+                book: "AP16".to_string(),
+                school: entry.school.map(|school| format!("{school:?}")),
+                level: entry.level,
+                description: serve_description("AP16", entry.key),
+                duration: duration_for("AP16", entry.key),
+                range: range_for("AP16", entry.key),
+                components: components_for("AP16", entry.key),
+                domains: Vec::new(),
+            }))
+            .chain(codex::rules_core::rules_catalog::second_darkness_ap17::spell_list::SPELL_LIST.iter().map(|entry| SpellCatalogEntryDto {
+                key: entry.key.to_string(),
+                book: "AP17".to_string(),
+                school: entry.school.map(|school| format!("{school:?}")),
+                level: entry.level,
+                description: serve_description("AP17", entry.key),
+                duration: duration_for("AP17", entry.key),
+                range: range_for("AP17", entry.key),
+                components: components_for("AP17", entry.key),
+                domains: Vec::new(),
+            }))
+            .chain(codex::rules_core::rules_catalog::second_darkness_players_guide::spell_list::SPELL_LIST.iter().map(|entry| SpellCatalogEntryDto {
+                key: entry.key.to_string(),
+                book: "SDPG".to_string(),
+                school: entry.school.map(|school| format!("{school:?}")),
+                level: entry.level,
+                description: serve_description("SDPG", entry.key),
+                duration: duration_for("SDPG", entry.key),
+                range: range_for("SDPG", entry.key),
+                components: components_for("SDPG", entry.key),
+                domains: Vec::new(),
+            }))
+            .chain(codex::rules_core::rules_catalog::ironfang_invasion_ap115::spell_list::SPELL_LIST.iter().map(|entry| SpellCatalogEntryDto {
+                key: entry.key.to_string(),
+                book: "AP115".to_string(),
+                school: entry.school.map(|school| format!("{school:?}")),
+                level: entry.level,
+                description: serve_description("AP115", entry.key),
+                duration: duration_for("AP115", entry.key),
+                range: range_for("AP115", entry.key),
+                components: components_for("AP115", entry.key),
+                domains: Vec::new(),
+            }))
+            .chain(codex::rules_core::rules_catalog::ironfang_invasion_ap116::spell_list::SPELL_LIST.iter().map(|entry| SpellCatalogEntryDto {
+                key: entry.key.to_string(),
+                book: "AP116".to_string(),
+                school: entry.school.map(|school| format!("{school:?}")),
+                level: entry.level,
+                description: serve_description("AP116", entry.key),
+                duration: duration_for("AP116", entry.key),
+                range: range_for("AP116", entry.key),
+                components: components_for("AP116", entry.key),
+                domains: Vec::new(),
+            }))
+            .chain(codex::rules_core::rules_catalog::ironfang_invasion_ap117::spell_list::SPELL_LIST.iter().map(|entry| SpellCatalogEntryDto {
+                key: entry.key.to_string(),
+                book: "AP117".to_string(),
+                school: entry.school.map(|school| format!("{school:?}")),
+                level: entry.level,
+                description: serve_description("AP117", entry.key),
+                duration: duration_for("AP117", entry.key),
+                range: range_for("AP117", entry.key),
+                components: components_for("AP117", entry.key),
+                domains: Vec::new(),
+            }))
+            .chain(codex::rules_core::rules_catalog::skull_and_shackles_ap55::spell_list::SPELL_LIST.iter().map(|entry| SpellCatalogEntryDto {
+                key: entry.key.to_string(),
+                book: "AP55".to_string(),
+                school: entry.school.map(|school| format!("{school:?}")),
+                level: entry.level,
+                description: serve_description("AP55", entry.key),
+                duration: duration_for("AP55", entry.key),
+                range: range_for("AP55", entry.key),
+                components: components_for("AP55", entry.key),
+                domains: Vec::new(),
+            }))
+            .chain(codex::rules_core::rules_catalog::dragon_empires_primer::spell_list::SPELL_LIST.iter().map(|entry| SpellCatalogEntryDto {
+                key: entry.key.to_string(),
+                book: "DEP".to_string(),
+                school: entry.school.map(|school| format!("{school:?}")),
+                level: entry.level,
+                description: serve_description("DEP", entry.key),
+                duration: duration_for("DEP", entry.key),
+                range: range_for("DEP", entry.key),
+                components: components_for("DEP", entry.key),
+                domains: Vec::new(),
+            }))
+            .chain(codex::rules_core::rules_catalog::dragonslayers_handbook::spell_list::SPELL_LIST.iter().map(|entry| SpellCatalogEntryDto {
+                key: entry.key.to_string(),
+                book: "DSH".to_string(),
+                school: entry.school.map(|school| format!("{school:?}")),
+                level: entry.level,
+                description: serve_description("DSH", entry.key),
+                duration: duration_for("DSH", entry.key),
+                range: range_for("DSH", entry.key),
+                components: components_for("DSH", entry.key),
+                domains: Vec::new(),
+            }))
+            .chain(codex::rules_core::rules_catalog::dungeoneers_handbook::spell_list::SPELL_LIST.iter().map(|entry| SpellCatalogEntryDto {
+                key: entry.key.to_string(),
+                book: "DH".to_string(),
+                school: entry.school.map(|school| format!("{school:?}")),
+                level: entry.level,
+                description: serve_description("DH", entry.key),
+                duration: duration_for("DH", entry.key),
+                range: range_for("DH", entry.key),
+                components: components_for("DH", entry.key),
+                domains: Vec::new(),
+            }))
+            .chain(codex::rules_core::rules_catalog::dwarves_of_golarion::spell_list::SPELL_LIST.iter().map(|entry| SpellCatalogEntryDto {
+                key: entry.key.to_string(),
+                book: "DOG".to_string(),
+                school: entry.school.map(|school| format!("{school:?}")),
+                level: entry.level,
+                description: serve_description("DOG", entry.key),
+                duration: duration_for("DOG", entry.key),
+                range: range_for("DOG", entry.key),
+                components: components_for("DOG", entry.key),
+                domains: Vec::new(),
+            }))
+            .chain(codex::rules_core::rules_catalog::elemental_masters_handbook::spell_list::SPELL_LIST.iter().map(|entry| SpellCatalogEntryDto {
+                key: entry.key.to_string(),
+                book: "EMH".to_string(),
+                school: entry.school.map(|school| format!("{school:?}")),
+                level: entry.level,
+                description: serve_description("EMH", entry.key),
+                duration: duration_for("EMH", entry.key),
+                range: range_for("EMH", entry.key),
+                components: components_for("EMH", entry.key),
+                domains: Vec::new(),
+            }))
+            .chain(codex::rules_core::rules_catalog::faiths_and_philosophies::spell_list::SPELL_LIST.iter().map(|entry| SpellCatalogEntryDto {
+                key: entry.key.to_string(),
+                book: "FAP".to_string(),
+                school: entry.school.map(|school| format!("{school:?}")),
+                level: entry.level,
+                description: serve_description("FAP", entry.key),
+                duration: duration_for("FAP", entry.key),
+                range: range_for("FAP", entry.key),
+                components: components_for("FAP", entry.key),
+                domains: Vec::new(),
+            }))
+            .chain(codex::rules_core::rules_catalog::faiths_of_balance::spell_list::SPELL_LIST.iter().map(|entry| SpellCatalogEntryDto {
+                key: entry.key.to_string(),
+                book: "FOB".to_string(),
+                school: entry.school.map(|school| format!("{school:?}")),
+                level: entry.level,
+                description: serve_description("FOB", entry.key),
+                duration: duration_for("FOB", entry.key),
+                range: range_for("FOB", entry.key),
+                components: components_for("FOB", entry.key),
+                domains: Vec::new(),
+            }))
+            .chain(codex::rules_core::rules_catalog::faiths_of_corruption::spell_list::SPELL_LIST.iter().map(|entry| SpellCatalogEntryDto {
+                key: entry.key.to_string(),
+                book: "FOC".to_string(),
+                school: entry.school.map(|school| format!("{school:?}")),
+                level: entry.level,
+                description: serve_description("FOC", entry.key),
+                duration: duration_for("FOC", entry.key),
+                range: range_for("FOC", entry.key),
+                components: components_for("FOC", entry.key),
+                domains: Vec::new(),
+            }))
+            .chain(codex::rules_core::rules_catalog::faiths_of_purity::spell_list::SPELL_LIST.iter().map(|entry| SpellCatalogEntryDto {
+                key: entry.key.to_string(),
+                book: "FOP".to_string(),
+                school: entry.school.map(|school| format!("{school:?}")),
+                level: entry.level,
+                description: serve_description("FOP", entry.key),
+                duration: duration_for("FOP", entry.key),
+                range: range_for("FOP", entry.key),
+                components: components_for("FOP", entry.key),
+                domains: Vec::new(),
+            }))
+            .chain(codex::rules_core::rules_catalog::familiar_folio::spell_list::SPELL_LIST.iter().map(|entry| SpellCatalogEntryDto {
+                key: entry.key.to_string(),
+                book: "FF".to_string(),
+                school: entry.school.map(|school| format!("{school:?}")),
+                level: entry.level,
+                description: serve_description("FF", entry.key),
+                duration: duration_for("FF", entry.key),
+                range: range_for("FF", entry.key),
+                components: components_for("FF", entry.key),
+                domains: Vec::new(),
+            }))
+            .chain(codex::rules_core::rules_catalog::giant_hunters_handbook::spell_list::SPELL_LIST.iter().map(|entry| SpellCatalogEntryDto {
+                key: entry.key.to_string(),
+                book: "GHH".to_string(),
+                school: entry.school.map(|school| format!("{school:?}")),
+                level: entry.level,
+                description: serve_description("GHH", entry.key),
+                duration: duration_for("GHH", entry.key),
+                range: range_for("GHH", entry.key),
+                components: components_for("GHH", entry.key),
+                domains: Vec::new(),
+            }))
+            .chain(codex::rules_core::rules_catalog::gnomes_of_golarion::spell_list::SPELL_LIST.iter().map(|entry| SpellCatalogEntryDto {
+                key: entry.key.to_string(),
+                book: "GNOG".to_string(),
+                school: entry.school.map(|school| format!("{school:?}")),
+                level: entry.level,
+                description: serve_description("GNOG", entry.key),
+                duration: duration_for("GNOG", entry.key),
+                range: range_for("GNOG", entry.key),
+                components: components_for("GNOG", entry.key),
+                domains: Vec::new(),
+            }))
+            .chain(codex::rules_core::rules_catalog::goblins_of_golarion::spell_list::SPELL_LIST.iter().map(|entry| SpellCatalogEntryDto {
+                key: entry.key.to_string(),
+                book: "GOOG".to_string(),
+                school: entry.school.map(|school| format!("{school:?}")),
+                level: entry.level,
+                description: serve_description("GOOG", entry.key),
+                duration: duration_for("GOOG", entry.key),
+                range: range_for("GOOG", entry.key),
+                components: components_for("GOOG", entry.key),
+                domains: Vec::new(),
+            }))
+            .chain(codex::rules_core::rules_catalog::harrow_handbook::spell_list::SPELL_LIST.iter().map(|entry| SpellCatalogEntryDto {
+                key: entry.key.to_string(),
+                book: "HH".to_string(),
+                school: entry.school.map(|school| format!("{school:?}")),
+                level: entry.level,
+                description: serve_description("HH", entry.key),
+                duration: duration_for("HH", entry.key),
+                range: range_for("HH", entry.key),
+                components: components_for("HH", entry.key),
+                domains: Vec::new(),
+            }))
+            .chain(codex::rules_core::rules_catalog::healers_handbook::spell_list::SPELL_LIST.iter().map(|entry| SpellCatalogEntryDto {
+                key: entry.key.to_string(),
+                book: "HHB".to_string(),
+                school: entry.school.map(|school| format!("{school:?}")),
+                level: entry.level,
+                description: serve_description("HHB", entry.key),
+                duration: duration_for("HHB", entry.key),
+                range: range_for("HHB", entry.key),
+                components: components_for("HHB", entry.key),
+                domains: Vec::new(),
+            }))
+            .chain(codex::rules_core::rules_catalog::heroes_of_the_high_court::spell_list::SPELL_LIST.iter().map(|entry| SpellCatalogEntryDto {
+                key: entry.key.to_string(),
+                book: "HOTHC".to_string(),
+                school: entry.school.map(|school| format!("{school:?}")),
+                level: entry.level,
+                description: serve_description("HOTHC", entry.key),
+                duration: duration_for("HOTHC", entry.key),
+                range: range_for("HOTHC", entry.key),
+                components: components_for("HOTHC", entry.key),
+                domains: Vec::new(),
+            }))
+            .chain(codex::rules_core::rules_catalog::heroes_of_the_street::spell_list::SPELL_LIST.iter().map(|entry| SpellCatalogEntryDto {
+                key: entry.key.to_string(),
+                book: "HOTS".to_string(),
+                school: entry.school.map(|school| format!("{school:?}")),
+                level: entry.level,
+                description: serve_description("HOTS", entry.key),
+                duration: duration_for("HOTS", entry.key),
+                range: range_for("HOTS", entry.key),
+                components: components_for("HOTS", entry.key),
+                domains: Vec::new(),
+            }))
+            .chain(codex::rules_core::rules_catalog::heroes_of_the_wild::spell_list::SPELL_LIST.iter().map(|entry| SpellCatalogEntryDto {
+                key: entry.key.to_string(),
+                book: "HOTW".to_string(),
+                school: entry.school.map(|school| format!("{school:?}")),
+                level: entry.level,
+                description: serve_description("HOTW", entry.key),
+                duration: duration_for("HOTW", entry.key),
+                range: range_for("HOTW", entry.key),
+                components: components_for("HOTW", entry.key),
+                domains: Vec::new(),
+            }))
+            .chain(codex::rules_core::rules_catalog::humans_of_golarion::spell_list::SPELL_LIST.iter().map(|entry| SpellCatalogEntryDto {
+                key: entry.key.to_string(),
+                book: "HOG".to_string(),
+                school: entry.school.map(|school| format!("{school:?}")),
+                level: entry.level,
+                description: serve_description("HOG", entry.key),
+                duration: duration_for("HOG", entry.key),
+                range: range_for("HOG", entry.key),
+                components: components_for("HOG", entry.key),
+                domains: Vec::new(),
+            }))
+            .chain(codex::rules_core::rules_catalog::knights_of_the_inner_sea::spell_list::SPELL_LIST.iter().map(|entry| SpellCatalogEntryDto {
+                key: entry.key.to_string(),
+                book: "KOTIS".to_string(),
+                school: entry.school.map(|school| format!("{school:?}")),
+                level: entry.level,
+                description: serve_description("KOTIS", entry.key),
+                duration: duration_for("KOTIS", entry.key),
+                range: range_for("KOTIS", entry.key),
+                components: components_for("KOTIS", entry.key),
+                domains: Vec::new(),
+            }))
+            .chain(codex::rules_core::rules_catalog::kobolds_of_golarion::spell_list::SPELL_LIST.iter().map(|entry| SpellCatalogEntryDto {
+                key: entry.key.to_string(),
+                book: "KOG".to_string(),
+                school: entry.school.map(|school| format!("{school:?}")),
+                level: entry.level,
+                description: serve_description("KOG", entry.key),
+                duration: duration_for("KOG", entry.key),
+                range: range_for("KOG", entry.key),
+                components: components_for("KOG", entry.key),
+                domains: Vec::new(),
+            }))
+            .chain(codex::rules_core::rules_catalog::legacy_of_dragons::spell_list::SPELL_LIST.iter().map(|entry| SpellCatalogEntryDto {
+                key: entry.key.to_string(),
+                book: "LoD".to_string(),
+                school: entry.school.map(|school| format!("{school:?}")),
+                level: entry.level,
+                description: serve_description("LoD", entry.key),
+                duration: duration_for("LoD", entry.key),
+                range: range_for("LoD", entry.key),
+                components: components_for("LoD", entry.key),
+                domains: Vec::new(),
+            }))
+            .chain(codex::rules_core::rules_catalog::legacy_of_the_first_world::spell_list::SPELL_LIST.iter().map(|entry| SpellCatalogEntryDto {
+                key: entry.key.to_string(),
+                book: "LOTFW".to_string(),
+                school: entry.school.map(|school| format!("{school:?}")),
+                level: entry.level,
+                description: serve_description("LOTFW", entry.key),
+                duration: duration_for("LOTFW", entry.key),
+                range: range_for("LOTFW", entry.key),
+                components: components_for("LOTFW", entry.key),
+                domains: Vec::new(),
+            }))
+            .chain(codex::rules_core::rules_catalog::magic_tactics_toolbox::spell_list::SPELL_LIST.iter().map(|entry| SpellCatalogEntryDto {
+                key: entry.key.to_string(),
+                book: "MagTT".to_string(),
+                school: entry.school.map(|school| format!("{school:?}")),
+                level: entry.level,
+                description: serve_description("MagTT", entry.key),
+                duration: duration_for("MagTT", entry.key),
+                range: range_for("MagTT", entry.key),
+                components: components_for("MagTT", entry.key),
+                domains: Vec::new(),
+            }))
+            .chain(codex::rules_core::rules_catalog::magical_marketplace::spell_list::SPELL_LIST.iter().map(|entry| SpellCatalogEntryDto {
+                key: entry.key.to_string(),
+                book: "MM".to_string(),
+                school: entry.school.map(|school| format!("{school:?}")),
+                level: entry.level,
+                description: serve_description("MM", entry.key),
+                duration: duration_for("MM", entry.key),
+                range: range_for("MM", entry.key),
+                components: components_for("MM", entry.key),
+                domains: Vec::new(),
+            }))
+            .chain(codex::rules_core::rules_catalog::merchants_manifest::spell_list::SPELL_LIST.iter().map(|entry| SpellCatalogEntryDto {
+                key: entry.key.to_string(),
+                book: "MMF".to_string(),
+                school: entry.school.map(|school| format!("{school:?}")),
+                level: entry.level,
+                description: serve_description("MMF", entry.key),
+                duration: duration_for("MMF", entry.key),
+                range: range_for("MMF", entry.key),
+                components: components_for("MMF", entry.key),
+                domains: Vec::new(),
+            }))
+            .chain(codex::rules_core::rules_catalog::monster_summoners_handbook::spell_list::SPELL_LIST.iter().map(|entry| SpellCatalogEntryDto {
+                key: entry.key.to_string(),
+                book: "MSH".to_string(),
+                school: entry.school.map(|school| format!("{school:?}")),
+                level: entry.level,
+                description: serve_description("MSH", entry.key),
+                duration: duration_for("MSH", entry.key),
+                range: range_for("MSH", entry.key),
+                components: components_for("MSH", entry.key),
+                domains: Vec::new(),
+            }))
+            .chain(codex::rules_core::rules_catalog::mythic_origins::spell_list::SPELL_LIST.iter().map(|entry| SpellCatalogEntryDto {
+                key: entry.key.to_string(),
+                book: "MO".to_string(),
+                school: entry.school.map(|school| format!("{school:?}")),
+                level: entry.level,
+                description: serve_description("MO", entry.key),
+                duration: duration_for("MO", entry.key),
+                range: range_for("MO", entry.key),
+                components: components_for("MO", entry.key),
+                domains: Vec::new(),
+            }))
+            .chain(codex::rules_core::rules_catalog::orcs_of_golarion::spell_list::SPELL_LIST.iter().map(|entry| SpellCatalogEntryDto {
+                key: entry.key.to_string(),
+                book: "OOG".to_string(),
+                school: entry.school.map(|school| format!("{school:?}")),
+                level: entry.level,
+                description: serve_description("OOG", entry.key),
+                duration: duration_for("OOG", entry.key),
+                range: range_for("OOG", entry.key),
+                components: components_for("OOG", entry.key),
+                domains: Vec::new(),
+            }))
+            .chain(codex::rules_core::rules_catalog::pathfinder_society_primer::spell_list::SPELL_LIST.iter().map(|entry| SpellCatalogEntryDto {
+                key: entry.key.to_string(),
+                book: "PFSP".to_string(),
+                school: entry.school.map(|school| format!("{school:?}")),
+                level: entry.level,
+                description: serve_description("PFSP", entry.key),
+                duration: duration_for("PFSP", entry.key),
+                range: range_for("PFSP", entry.key),
+                components: components_for("PFSP", entry.key),
+                domains: Vec::new(),
+            }))
+            .chain(codex::rules_core::rules_catalog::paths_of_the_righteous::spell_list::SPELL_LIST.iter().map(|entry| SpellCatalogEntryDto {
+                key: entry.key.to_string(),
+                book: "PATHR".to_string(),
+                school: entry.school.map(|school| format!("{school:?}")),
+                level: entry.level,
+                description: serve_description("PATHR", entry.key),
+                duration: duration_for("PATHR", entry.key),
+                range: range_for("PATHR", entry.key),
+                components: components_for("PATHR", entry.key),
+                domains: Vec::new(),
+            }))
+            .chain(codex::rules_core::rules_catalog::people_of_the_north::spell_list::SPELL_LIST.iter().map(|entry| SpellCatalogEntryDto {
+                key: entry.key.to_string(),
+                book: "POTN".to_string(),
+                school: entry.school.map(|school| format!("{school:?}")),
+                level: entry.level,
+                description: serve_description("POTN", entry.key),
+                duration: duration_for("POTN", entry.key),
+                range: range_for("POTN", entry.key),
+                components: components_for("POTN", entry.key),
+                domains: Vec::new(),
+            }))
+            .chain(codex::rules_core::rules_catalog::people_of_the_stars::spell_list::SPELL_LIST.iter().map(|entry| SpellCatalogEntryDto {
+                key: entry.key.to_string(),
+                book: "PotS".to_string(),
+                school: entry.school.map(|school| format!("{school:?}")),
+                level: entry.level,
+                description: serve_description("PotS", entry.key),
+                duration: duration_for("PotS", entry.key),
+                range: range_for("PotS", entry.key),
+                components: components_for("PotS", entry.key),
+                domains: Vec::new(),
+            }))
+            .chain(codex::rules_core::rules_catalog::pirates_of_the_inner_sea::spell_list::SPELL_LIST.iter().map(|entry| SpellCatalogEntryDto {
+                key: entry.key.to_string(),
+                book: "POTIS".to_string(),
+                school: entry.school.map(|school| format!("{school:?}")),
+                level: entry.level,
+                description: serve_description("POTIS", entry.key),
+                duration: duration_for("POTIS", entry.key),
+                range: range_for("POTIS", entry.key),
+                components: components_for("POTIS", entry.key),
+                domains: Vec::new(),
+            }))
+            .chain(codex::rules_core::rules_catalog::quests_and_campaigns::spell_list::SPELL_LIST.iter().map(|entry| SpellCatalogEntryDto {
+                key: entry.key.to_string(),
+                book: "QAC".to_string(),
+                school: entry.school.map(|school| format!("{school:?}")),
+                level: entry.level,
+                description: serve_description("QAC", entry.key),
+                duration: duration_for("QAC", entry.key),
+                range: range_for("QAC", entry.key),
+                components: components_for("QAC", entry.key),
+                domains: Vec::new(),
+            }))
+            .chain(codex::rules_core::rules_catalog::ranged_tactics_toolbox::spell_list::SPELL_LIST.iter().map(|entry| SpellCatalogEntryDto {
+                key: entry.key.to_string(),
+                book: "RTT".to_string(),
+                school: entry.school.map(|school| format!("{school:?}")),
+                level: entry.level,
+                description: serve_description("RTT", entry.key),
+                duration: duration_for("RTT", entry.key),
+                range: range_for("RTT", entry.key),
+                components: components_for("RTT", entry.key),
+                domains: Vec::new(),
+            }))
+            .chain(codex::rules_core::rules_catalog::people_of_the_river::spell_list::SPELL_LIST.iter().map(|entry| SpellCatalogEntryDto {
+                key: entry.key.to_string(),
+                book: "PotR".to_string(),
+                school: entry.school.map(|school| format!("{school:?}")),
+                level: entry.level,
+                description: serve_description("PotR", entry.key),
+                duration: duration_for("PotR", entry.key),
+                range: range_for("PotR", entry.key),
+                components: components_for("PotR", entry.key),
+                domains: Vec::new(),
+            }))
+            .chain(codex::rules_core::rules_catalog::people_of_the_sands::spell_list::SPELL_LIST.iter().map(|entry| SpellCatalogEntryDto {
+                key: entry.key.to_string(),
+                book: "PSand".to_string(),
+                school: entry.school.map(|school| format!("{school:?}")),
+                level: entry.level,
+                description: serve_description("PSand", entry.key),
+                duration: duration_for("PSand", entry.key),
+                range: range_for("PSand", entry.key),
+                components: components_for("PSand", entry.key),
+                domains: Vec::new(),
+            }))
+            .chain(codex::rules_core::rules_catalog::sargava_the_lost_colony::spell_list::SPELL_LIST.iter().map(|entry| SpellCatalogEntryDto {
+                key: entry.key.to_string(),
+                book: "STLC".to_string(),
+                school: entry.school.map(|school| format!("{school:?}")),
+                level: entry.level,
+                description: serve_description("STLC", entry.key),
+                duration: duration_for("STLC", entry.key),
+                range: range_for("STLC", entry.key),
+                components: components_for("STLC", entry.key),
+                domains: Vec::new(),
+            }))
+            .chain(codex::rules_core::rules_catalog::spymasters_handbook::spell_list::SPELL_LIST.iter().map(|entry| SpellCatalogEntryDto {
+                key: entry.key.to_string(),
+                book: "SMH".to_string(),
+                school: entry.school.map(|school| format!("{school:?}")),
+                level: entry.level,
+                description: serve_description("SMH", entry.key),
+                duration: duration_for("SMH", entry.key),
+                range: range_for("SMH", entry.key),
+                components: components_for("SMH", entry.key),
+                domains: Vec::new(),
+            }))
+            .chain(codex::rules_core::rules_catalog::taldor_echoes_of_glory::spell_list::SPELL_LIST.iter().map(|entry| SpellCatalogEntryDto {
+                key: entry.key.to_string(),
+                book: "TEOG".to_string(),
+                school: entry.school.map(|school| format!("{school:?}")),
+                level: entry.level,
+                description: serve_description("TEOG", entry.key),
+                duration: duration_for("TEOG", entry.key),
+                range: range_for("TEOG", entry.key),
+                components: components_for("TEOG", entry.key),
+                domains: Vec::new(),
+            }))
+            .chain(codex::rules_core::rules_catalog::undead_slayers_handbook::spell_list::SPELL_LIST.iter().map(|entry| SpellCatalogEntryDto {
+                key: entry.key.to_string(),
+                book: "USH".to_string(),
+                school: entry.school.map(|school| format!("{school:?}")),
+                level: entry.level,
+                description: serve_description("USH", entry.key),
+                duration: duration_for("USH", entry.key),
+                range: range_for("USH", entry.key),
+                components: components_for("USH", entry.key),
+                domains: Vec::new(),
+            }))
+            .chain(codex::rules_core::rules_catalog::agents_of_evil::spell_list::SPELL_LIST.iter().map(|entry| SpellCatalogEntryDto {
+                key: entry.key.to_string(),
+                book: "AoE".to_string(),
+                school: entry.school.map(|school| format!("{school:?}")),
+                level: entry.level,
+                description: serve_description("AoE", entry.key),
+                duration: duration_for("AoE", entry.key),
+                range: range_for("AoE", entry.key),
+                components: components_for("AoE", entry.key),
+                domains: Vec::new(),
+            }))
+            .chain(codex::rules_core::rules_catalog::andoran_birthplace_of_freedom::spell_list::SPELL_LIST.iter().map(|entry| SpellCatalogEntryDto {
+                key: entry.key.to_string(),
+                book: "ABOF".to_string(),
+                school: entry.school.map(|school| format!("{school:?}")),
+                level: entry.level,
+                description: serve_description("ABOF", entry.key),
+                duration: duration_for("ABOF", entry.key),
+                range: range_for("ABOF", entry.key),
+                components: components_for("ABOF", entry.key),
+                domains: Vec::new(),
+            }))
+            .chain(codex::rules_core::rules_catalog::aquatic_adventures::spell_list::SPELL_LIST.iter().map(|entry| SpellCatalogEntryDto {
+                key: entry.key.to_string(),
+                book: "AquA".to_string(),
+                school: entry.school.map(|school| format!("{school:?}")),
+                level: entry.level,
+                description: serve_description("AquA", entry.key),
+                duration: duration_for("AquA", entry.key),
+                range: range_for("AquA", entry.key),
+                components: components_for("AquA", entry.key),
+                domains: Vec::new(),
+            }))
+            .chain(codex::rules_core::rules_catalog::arcane_anthology::spell_list::SPELL_LIST.iter().map(|entry| SpellCatalogEntryDto {
+                key: entry.key.to_string(),
+                book: "ArcA".to_string(),
+                school: entry.school.map(|school| format!("{school:?}")),
+                level: entry.level,
+                description: serve_description("ArcA", entry.key),
+                duration: duration_for("ArcA", entry.key),
+                range: range_for("ArcA", entry.key),
+                components: components_for("ArcA", entry.key),
+                domains: Vec::new(),
+            }))
+            .chain(codex::rules_core::rules_catalog::armor_masters_handbook::spell_list::SPELL_LIST.iter().map(|entry| SpellCatalogEntryDto {
+                key: entry.key.to_string(),
+                book: "AMH".to_string(),
+                school: entry.school.map(|school| format!("{school:?}")),
+                level: entry.level,
+                description: serve_description("AMH", entry.key),
+                duration: duration_for("AMH", entry.key),
+                range: range_for("AMH", entry.key),
+                components: components_for("AMH", entry.key),
+                domains: Vec::new(),
+            }))
+            .chain(codex::rules_core::rules_catalog::artifacts_and_legends::spell_list::SPELL_LIST.iter().map(|entry| SpellCatalogEntryDto {
+                key: entry.key.to_string(),
+                book: "AandL".to_string(),
+                school: entry.school.map(|school| format!("{school:?}")),
+                level: entry.level,
+                description: serve_description("AandL", entry.key),
+                duration: duration_for("AandL", entry.key),
+                range: range_for("AandL", entry.key),
+                components: components_for("AandL", entry.key),
+                domains: Vec::new(),
+            }))
+            .chain(codex::rules_core::rules_catalog::black_markets::spell_list::SPELL_LIST.iter().map(|entry| SpellCatalogEntryDto {
+                key: entry.key.to_string(),
+                book: "BM".to_string(),
+                school: entry.school.map(|school| format!("{school:?}")),
+                level: entry.level,
+                description: serve_description("BM", entry.key),
+                duration: duration_for("BM", entry.key),
+                range: range_for("BM", entry.key),
+                components: components_for("BM", entry.key),
+                domains: Vec::new(),
+            }))
+            .chain(codex::rules_core::rules_catalog::blood_of_angels::spell_list::SPELL_LIST.iter().map(|entry| SpellCatalogEntryDto {
+                key: entry.key.to_string(),
+                book: "BOA".to_string(),
+                school: entry.school.map(|school| format!("{school:?}")),
+                level: entry.level,
+                description: serve_description("BOA", entry.key),
+                duration: duration_for("BOA", entry.key),
+                range: range_for("BOA", entry.key),
+                components: components_for("BOA", entry.key),
+                domains: Vec::new(),
+            }))
+            .chain(codex::rules_core::rules_catalog::blood_of_fiends::spell_list::SPELL_LIST.iter().map(|entry| SpellCatalogEntryDto {
+                key: entry.key.to_string(),
+                book: "BOF".to_string(),
+                school: entry.school.map(|school| format!("{school:?}")),
+                level: entry.level,
+                description: serve_description("BOF", entry.key),
+                duration: duration_for("BOF", entry.key),
+                range: range_for("BOF", entry.key),
+                components: components_for("BOF", entry.key),
+                domains: Vec::new(),
+            }))
+            .chain(codex::rules_core::rules_catalog::blood_of_shadows::spell_list::SPELL_LIST.iter().map(|entry| SpellCatalogEntryDto {
+                key: entry.key.to_string(),
+                book: "BOS".to_string(),
+                school: entry.school.map(|school| format!("{school:?}")),
+                level: entry.level,
+                description: serve_description("BOS", entry.key),
+                duration: duration_for("BOS", entry.key),
+                range: range_for("BOS", entry.key),
+                components: components_for("BOS", entry.key),
+                domains: Vec::new(),
+            }))
+            .chain(codex::rules_core::rules_catalog::blood_of_the_elements::spell_list::SPELL_LIST.iter().map(|entry| SpellCatalogEntryDto {
+                key: entry.key.to_string(),
+                book: "BOTE".to_string(),
+                school: entry.school.map(|school| format!("{school:?}")),
+                level: entry.level,
+                description: serve_description("BOTE", entry.key),
+                duration: duration_for("BOTE", entry.key),
+                range: range_for("BOTE", entry.key),
+                components: components_for("BOTE", entry.key),
+                domains: Vec::new(),
+            }))
+            .chain(codex::rules_core::rules_catalog::blood_of_the_moon::spell_list::SPELL_LIST.iter().map(|entry| SpellCatalogEntryDto {
+                key: entry.key.to_string(),
+                book: "BotM".to_string(),
+                school: entry.school.map(|school| format!("{school:?}")),
+                level: entry.level,
+                description: serve_description("BotM", entry.key),
+                duration: duration_for("BotM", entry.key),
+                range: range_for("BotM", entry.key),
+                components: components_for("BotM", entry.key),
+                domains: Vec::new(),
+            }))
+            .chain(codex::rules_core::rules_catalog::blood_of_the_night::spell_list::SPELL_LIST.iter().map(|entry| SpellCatalogEntryDto {
+                key: entry.key.to_string(),
+                book: "BOTN".to_string(),
+                school: entry.school.map(|school| format!("{school:?}")),
+                level: entry.level,
+                description: serve_description("BOTN", entry.key),
+                duration: duration_for("BOTN", entry.key),
+                range: range_for("BOTN", entry.key),
+                components: components_for("BOTN", entry.key),
+                domains: Vec::new(),
+            }))
+            .chain(codex::rules_core::rules_catalog::champions_of_balance::spell_list::SPELL_LIST.iter().map(|entry| SpellCatalogEntryDto {
+                key: entry.key.to_string(),
+                book: "COB".to_string(),
+                school: entry.school.map(|school| format!("{school:?}")),
+                level: entry.level,
+                description: serve_description("COB", entry.key),
+                duration: duration_for("COB", entry.key),
+                range: range_for("COB", entry.key),
+                components: components_for("COB", entry.key),
+                domains: Vec::new(),
+            }))
+            .chain(codex::rules_core::rules_catalog::champions_of_corruption::spell_list::SPELL_LIST.iter().map(|entry| SpellCatalogEntryDto {
+                key: entry.key.to_string(),
+                book: "COC".to_string(),
+                school: entry.school.map(|school| format!("{school:?}")),
+                level: entry.level,
+                description: serve_description("COC", entry.key),
+                duration: duration_for("COC", entry.key),
+                range: range_for("COC", entry.key),
+                components: components_for("COC", entry.key),
+                domains: Vec::new(),
+            }))
+            .chain(codex::rules_core::rules_catalog::champions_of_purity::spell_list::SPELL_LIST.iter().map(|entry| SpellCatalogEntryDto {
+                key: entry.key.to_string(),
+                book: "COP".to_string(),
+                school: entry.school.map(|school| format!("{school:?}")),
+                level: entry.level,
+                description: serve_description("COP", entry.key),
+                duration: duration_for("COP", entry.key),
+                range: range_for("COP", entry.key),
+                components: components_for("COP", entry.key),
+                domains: Vec::new(),
+            }))
+            .chain(codex::rules_core::rules_catalog::chronicle_of_the_righteous::spell_list::SPELL_LIST.iter().map(|entry| SpellCatalogEntryDto {
+                key: entry.key.to_string(),
+                book: "CotR".to_string(),
+                school: entry.school.map(|school| format!("{school:?}")),
+                level: entry.level,
+                description: serve_description("CotR", entry.key),
+                duration: duration_for("CotR", entry.key),
+                range: range_for("CotR", entry.key),
+                components: components_for("CotR", entry.key),
+                domains: Vec::new(),
+            }))
+            .chain(codex::rules_core::rules_catalog::cities_of_golarion::spell_list::SPELL_LIST.iter().map(|entry| SpellCatalogEntryDto {
+                key: entry.key.to_string(),
+                book: "CoG".to_string(),
+                school: entry.school.map(|school| format!("{school:?}")),
+                level: entry.level,
+                description: serve_description("CoG", entry.key),
+                duration: duration_for("CoG", entry.key),
+                range: range_for("CoG", entry.key),
+                components: components_for("CoG", entry.key),
+                domains: Vec::new(),
+            }))
+            .chain(codex::rules_core::rules_catalog::classic_treasures_revisited::spell_list::SPELL_LIST.iter().map(|entry| SpellCatalogEntryDto {
+                key: entry.key.to_string(),
+                book: "CTR".to_string(),
+                school: entry.school.map(|school| format!("{school:?}")),
+                level: entry.level,
+                description: serve_description("CTR", entry.key),
+                duration: duration_for("CTR", entry.key),
+                range: range_for("CTR", entry.key),
+                components: components_for("CTR", entry.key),
+                domains: Vec::new(),
+            }))
+            .chain(codex::rules_core::rules_catalog::cohorts_and_companions::spell_list::SPELL_LIST.iter().map(|entry| SpellCatalogEntryDto {
+                key: entry.key.to_string(),
+                book: "CAC".to_string(),
+                school: entry.school.map(|school| format!("{school:?}")),
+                level: entry.level,
+                description: serve_description("CAC", entry.key),
+                duration: duration_for("CAC", entry.key),
+                range: range_for("CAC", entry.key),
+                components: components_for("CAC", entry.key),
+                domains: Vec::new(),
+            }))
+            .chain(codex::rules_core::rules_catalog::dark_markets::spell_list::SPELL_LIST.iter().map(|entry| SpellCatalogEntryDto {
+                key: entry.key.to_string(),
+                book: "DM".to_string(),
+                school: entry.school.map(|school| format!("{school:?}")),
+                level: entry.level,
+                description: serve_description("DM", entry.key),
+                duration: duration_for("DM", entry.key),
+                range: range_for("DM", entry.key),
+                components: components_for("DM", entry.key),
+                domains: Vec::new(),
+            }))
+            .chain(codex::rules_core::rules_catalog::demon_hunters_handbook::spell_list::SPELL_LIST.iter().map(|entry| SpellCatalogEntryDto {
+                key: entry.key.to_string(),
+                book: "DHH".to_string(),
+                school: entry.school.map(|school| format!("{school:?}")),
+                level: entry.level,
+                description: serve_description("DHH", entry.key),
+                duration: duration_for("DHH", entry.key),
+                range: range_for("DHH", entry.key),
+                components: components_for("DHH", entry.key),
+                domains: Vec::new(),
+            }))
+            .chain(codex::rules_core::rules_catalog::dirty_tactics_toolbox::spell_list::SPELL_LIST.iter().map(|entry| SpellCatalogEntryDto {
+                key: entry.key.to_string(),
+                book: "DTT".to_string(),
+                school: entry.school.map(|school| format!("{school:?}")),
+                level: entry.level,
+                description: serve_description("DTT", entry.key),
+                duration: duration_for("DTT", entry.key),
+                range: range_for("DTT", entry.key),
+                components: components_for("DTT", entry.key),
+                domains: Vec::new(),
+            }))
+            .chain(codex::rules_core::rules_catalog::disciples_doctrine::spell_list::SPELL_LIST.iter().map(|entry| SpellCatalogEntryDto {
+                key: entry.key.to_string(),
+                book: "DD".to_string(),
+                school: entry.school.map(|school| format!("{school:?}")),
+                level: entry.level,
+                description: serve_description("DD", entry.key),
+                duration: duration_for("DD", entry.key),
+                range: range_for("DD", entry.key),
+                components: components_for("DD", entry.key),
+                domains: Vec::new(),
+            }))
+            .chain(codex::rules_core::rules_catalog::distant_worlds::spell_list::SPELL_LIST.iter().map(|entry| SpellCatalogEntryDto {
+                key: entry.key.to_string(),
+                book: "DW".to_string(),
+                school: entry.school.map(|school| format!("{school:?}")),
+                level: entry.level,
+                description: serve_description("DW", entry.key),
+                duration: duration_for("DW", entry.key),
+                range: range_for("DW", entry.key),
+                components: components_for("DW", entry.key),
+                domains: Vec::new(),
+            }))
+            .chain(codex::rules_core::rules_catalog::divine_anthology::spell_list::SPELL_LIST.iter().map(|entry| SpellCatalogEntryDto {
+                key: entry.key.to_string(),
+                book: "DA".to_string(),
+                school: entry.school.map(|school| format!("{school:?}")),
+                level: entry.level,
+                description: serve_description("DA", entry.key),
+                duration: duration_for("DA", entry.key),
+                range: range_for("DA", entry.key),
+                components: components_for("DA", entry.key),
+                domains: Vec::new(),
+            }))
+            .chain(codex::rules_core::rules_catalog::faction_guide::spell_list::SPELL_LIST.iter().map(|entry| SpellCatalogEntryDto {
+                key: entry.key.to_string(),
+                book: "PCFG".to_string(),
+                school: entry.school.map(|school| format!("{school:?}")),
+                level: entry.level,
+                description: serve_description("PCFG", entry.key),
+                duration: duration_for("PCFG", entry.key),
+                range: range_for("PCFG", entry.key),
+                components: components_for("PCFG", entry.key),
+                domains: Vec::new(),
+            }))
+            .chain(codex::rules_core::rules_catalog::guide_to_the_river_kingdoms::spell_list::SPELL_LIST.iter().map(|entry| SpellCatalogEntryDto {
+                key: entry.key.to_string(),
+                book: "GTTRK".to_string(),
+                school: entry.school.map(|school| format!("{school:?}")),
+                level: entry.level,
+                description: serve_description("GTTRK", entry.key),
+                duration: duration_for("GTTRK", entry.key),
+                range: range_for("GTTRK", entry.key),
+                components: components_for("GTTRK", entry.key),
+                domains: Vec::new(),
+            }))
+            .chain(codex::rules_core::rules_catalog::pathfinder_society_field_guide::spell_list::SPELL_LIST.iter().map(|entry| SpellCatalogEntryDto {
+                key: entry.key.to_string(),
+                book: "PFSFG".to_string(),
+                school: entry.school.map(|school| format!("{school:?}")),
+                level: entry.level,
+                description: serve_description("PFSFG", entry.key),
+                duration: duration_for("PFSFG", entry.key),
+                range: range_for("PFSFG", entry.key),
+                components: components_for("PFSFG", entry.key),
+                domains: Vec::new(),
+            }))
+            .chain(codex::rules_core::rules_catalog::rival_guide::spell_list::SPELL_LIST.iter().map(|entry| SpellCatalogEntryDto {
+                key: entry.key.to_string(),
+                book: "RG".to_string(),
+                school: entry.school.map(|school| format!("{school:?}")),
+                level: entry.level,
+                description: serve_description("RG", entry.key),
+                duration: duration_for("RG", entry.key),
+                range: range_for("RG", entry.key),
+                components: components_for("RG", entry.key),
+                domains: Vec::new(),
+            }))
+            .chain(codex::rules_core::rules_catalog::seekers_of_secrets::spell_list::SPELL_LIST.iter().map(|entry| SpellCatalogEntryDto {
+                key: entry.key.to_string(),
+                book: "SOS".to_string(),
+                school: entry.school.map(|school| format!("{school:?}")),
+                level: entry.level,
+                description: serve_description("SOS", entry.key),
+                duration: duration_for("SOS", entry.key),
+                range: range_for("SOS", entry.key),
+                components: components_for("SOS", entry.key),
+                domains: Vec::new(),
+            }))
+            // END GENERATED book_registry spell_catalog_expected
             // `inner_sea_races`'s own table restates "Elemental Mastery" 5
             // times and `bestiary_4`'s own table restates two keys twice
             // each (confirmed real: `grep -oP 'key: "\K[^"]+'` on each
@@ -1202,8 +2436,25 @@ mod tests {
         // 10 MYTHIC + 1 UE + 3 UMWP (no collisions for these four).
         // Then Ultimate Psionics' powers: 421 converted `power` records, less the 18 whose name a
         // spell already serves, 2481 -> 2884.
-        assert_eq!(response.entries.len(), 2481 + 403);
-        assert_eq!(book_entries(BOOK_UP).len(), 403);
+        // + the two Player Companion books' 16 spell rows (adventurers_armory_2 6 + melee_tactics_toolbox 10: its 11 less `Vine Strike`, an earlier book's key): 2884 -> 2900.
+        // + technology_guide's 16 and monster_hunters_handbook's 9 (no key an earlier book serves).
+        // + animal_archive's 4 of 10 (Die for Your Master, Familiar Figment, Hunter's Friend, Share Shape;
+        // the other 6 keys are an earlier book's: ultimate_wilderness 5, acg 1).
+        // + advanced_class_origins's 10 (no key an earlier book serves).
+        // + occult_origins's 17 (18 rows; Ancestral Memory, which its table copies from Inner Sea World Guide, is served
+        // once, under the earlier book).
+        // + haunted_heroes_handbook's 9 (no key an earlier book serves).
+        assert_eq!(response.entries.len(), 2481 + 403 + 16 + 16 + 9 + 4 + 10 + 17 + 9 + 14 + 604); // + 604 rows of the STC-50 lane books (the land; this test's failing run)
+        assert_eq!(book_entries(BOOK_HHH).len(), 9);
+        assert_eq!(book_entries(BOOK_AA2).len(), 6);
+        assert_eq!(book_entries(BOOK_MTT).len(), 10);
+        assert_eq!(book_entries(BOOK_TG).len(), 16);
+        assert_eq!(book_entries(BOOK_MHH).len(), 9);
+        assert_eq!(book_entries(BOOK_OO).len(), 17);
+        assert_eq!(book_entries(BOOK_ANAR).len(), 4);
+        assert_eq!(book_entries(BOOK_ACO).len(), 10);
+        // 403 -> 402: orcs_of_golarion's spell Vigor takes the key of the power Vigor (the land; on the package work list).
+        assert_eq!(book_entries(BOOK_UP).len(), 402);
         assert_eq!(book_entries(BOOK_CRB).len(), 664);
         assert_eq!(book_entries(BOOK_APG).len(), 297);
         assert_eq!(book_entries(BOOK_ACG).len(), 144);
@@ -1263,7 +2514,98 @@ mod tests {
                     BOOK_CRB, BOOK_APG, BOOK_ACG, BOOK_ARG, BOOK_UI, BOOK_UM, BOOK_OA, BOOK_UC,
                     BOOK_ISG, BOOK_UW, BOOK_AG, BOOK_ISF, BOOK_ISM, BOOK_ISTEM, BOOK_HA, BOOK_B1,
                     BOOK_B4, BOOK_BOTD1, BOOK_BOTD2, BOOK_ISI, BOOK_ISR, BOOK_ISWG, BOOK_MC,
-                    BOOK_MYTHIC, BOOK_UE, BOOK_UMWP, BOOK_UP,
+                    BOOK_MYTHIC, BOOK_UE, BOOK_UMWP, BOOK_UP, BOOK_AA2, BOOK_MTT, BOOK_TG,
+                    BOOK_MHH, BOOK_ANAR, BOOK_ACO, BOOK_OO, BOOK_HHH, BOOK_BOTB,
+                    // BEGIN GENERATED book_registry spell_catalog_known_book (scripts/book_registry.py --write; rows from data/corpus/*/book.json)
+                    "ASoL",
+                    "BOG",
+                    "CEOD",
+                    "DUNG",
+                    "HVPG",
+                    "AP67",
+                    "RotR",
+                    "AP14",
+                    "AP16",
+                    "AP17",
+                    "SDPG",
+                    "AP115",
+                    "AP116",
+                    "AP117",
+                    "AP55",
+                    "DEP",
+                    "DSH",
+                    "DH",
+                    "DOG",
+                    "EMH",
+                    "FAP",
+                    "FOB",
+                    "FOC",
+                    "FOP",
+                    "FF",
+                    "GHH",
+                    "GNOG",
+                    "GOOG",
+                    "HH",
+                    "HHB",
+                    "HOTHC",
+                    "HOTS",
+                    "HOTW",
+                    "HOG",
+                    "KOTIS",
+                    "KOG",
+                    "LoD",
+                    "LOTFW",
+                    "MagTT",
+                    "MM",
+                    "MMF",
+                    "MSH",
+                    "MO",
+                    "OOG",
+                    "PFSP",
+                    "PATHR",
+                    "POTN",
+                    "PotS",
+                    "POTIS",
+                    "QAC",
+                    "RTT",
+                    "PotR",
+                    "PSand",
+                    "STLC",
+                    "SMH",
+                    "TEOG",
+                    "USH",
+                    "AoE",
+                    "ABOF",
+                    "AquA",
+                    "ArcA",
+                    "AMH",
+                    "AandL",
+                    "BM",
+                    "BOA",
+                    "BOF",
+                    "BOS",
+                    "BOTE",
+                    "BotM",
+                    "BOTN",
+                    "COB",
+                    "COC",
+                    "COP",
+                    "CotR",
+                    "CoG",
+                    "CTR",
+                    "CAC",
+                    "DM",
+                    "DHH",
+                    "DTT",
+                    "DD",
+                    "DW",
+                    "DA",
+                    "PCFG",
+                    "GTTRK",
+                    "PFSFG",
+                    "RG",
+                    "SOS",
+                    // END GENERATED book_registry spell_catalog_known_book
                 ]
                 .contains(&entry.book.as_str())
             );
@@ -1302,7 +2644,8 @@ mod tests {
         let entries = build_spell_catalog().entries;
         let described = entries.iter().filter(|e| e.description.as_deref().is_some_and(|d| !d.is_empty())).count();
         println!("spell catalog rows served={} with a description={}", entries.len(), described);
-        assert_eq!(entries.len(), 2481 + 403, "the served row count is the registry's and the 403 served powers, unchanged by this swap");
+        // + the two Player Companion books' 16 spell rows (adventurers_armory_2 6 + melee_tactics_toolbox 10: its 11 less `Vine Strike`, an earlier book's key).
+        assert_eq!(entries.len(), 2481 + 403 + 16 + 16 + 9 + 4 + 10 + 17 + 9 + 14 + 604, "the served row count is the registry's and the 403 served powers, unchanged by this swap");
         assert!(
             described >= 2410,
             "the converted package served {described} of {} descriptions; the floor \

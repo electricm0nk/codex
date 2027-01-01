@@ -1,0 +1,32 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T03:04:07Z",
+  "data": {
+    "key": "Distant Spell Link",
+    "category": "General",
+    "name": "Distant Spell Link",
+    "description": "You can share spells and grant touch spells to your companion creature over a great distance. The range of your allied creature's share spells ability increases to close ( feet) as long as you have line of effect to the creature when you cast the shared spell. This ability works with the deliver touch spells ability, as well.",
+    "prerequisites": [
+      "PREABILITY:2,CATEGORY=FEAT,Point-Blank Shot,Far Shot",
+      "PREABILITY:1,CATEGORY=Special Ability,TYPE.Animal Companion,TYPE.Special Mount,TYPE.Familiar,TYPE.Eidolon",
+      "PRETEXT:Enlarge Spell or Reach SpellAPG; animal companion, eidolon, familiar, or other allied creature with the share spells ability."
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/ranged_tactics_toolbox/rtt_feats.lst",
+    "sha256": "1a928e2bb49f1720fb7a60c5615dde5f2e822d82959ab1d882026e0b6f6b9b6d",
+    "line": 18,
+    "record_key": "Distant Spell Link"
+  },
+  "wiring_class": "derived",
+  "wiring_class_signals": [
+    "derived:prose_expr",
+    "derived:prose_formula_segment",
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

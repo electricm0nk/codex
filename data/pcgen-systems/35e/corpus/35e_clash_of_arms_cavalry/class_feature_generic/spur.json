@@ -1,0 +1,52 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:28:51Z",
+  "data": {
+    "key": "Spur",
+    "name": "Spur",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "SpecialQuality"
+      },
+      {
+        "key": "VISIBLE",
+        "value": "DISPLAY"
+      },
+      {
+        "key": "DEFINE",
+        "value": "SpurMount|0"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|SpurMount|5"
+      },
+      {
+        "key": "ASPECT",
+        "value": "NAME|Spur +%% ft|SpurMount"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/vigilance_press/clash_of_arms_cavalry/clash_of_arms_cavalry_ability_class.lst",
+    "sha256": "8469f1c9216a3ea05158449a861c29b7091d3412a73f1cfbd56e950371c4f4a5",
+    "line": 21,
+    "record_key": "Spur"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

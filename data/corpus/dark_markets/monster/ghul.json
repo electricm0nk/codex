@@ -1,0 +1,86 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-24T06:53:03Z",
+  "data": {
+    "ability_keys": [
+      "dark_markets:monster_ability:ghul_change_shape",
+      "dark_markets:monster_ability:ghul_cursed_claws",
+      "dark_markets:monster_ability:ghul_genie_kin",
+      "dark_markets:monster_ability:ghul_rend",
+      "dark_markets:monster_ability:ghul_skills",
+      "dark_markets:monster_ability:ghul_bleed"
+    ],
+    "challenge_rating": "5",
+    "corpus_key": "Ghul",
+    "external_ability_refs": [],
+    "has_spell_like_abilities": false,
+    "key": "dark_markets:monster:ghul",
+    "monster_class": "Undead:8",
+    "name": "Ghul",
+    "natural_attacks": [
+      {
+        "damage_dice": "1d6",
+        "name": "Claws"
+      },
+      {
+        "damage_dice": null,
+        "name": "Bite"
+      }
+    ],
+    "race_subtype": "Shapechanger",
+    "race_type": "Undead",
+    "size": "M",
+    "source_page": "p.62",
+    "speeds": [
+      {
+        "feet": 50,
+        "mode": "Walk"
+      },
+      {
+        "feet": 20,
+        "mode": "Climb"
+      }
+    ],
+    "stat_adjustments": [
+      {
+        "ability": "STR",
+        "amount": 12
+      },
+      {
+        "ability": "DEX",
+        "amount": 5
+      },
+      {
+        "ability": "CON",
+        "amount": -10
+      },
+      {
+        "ability": "INT",
+        "amount": 4
+      },
+      {
+        "ability": "WIS",
+        "amount": 5
+      },
+      {
+        "ability": "CHA",
+        "amount": 8
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/campaign_setting/dark_markets/dm_races.lst",
+    "sha256": "5569bcb88fa7d1c7ed80ed3b18e64e21cfae0c9a86d60045a34a4fd97df2c17a",
+    "line": 10,
+    "record_key": "Ghul"
+  },
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "wiring_class": "derived",
+  "wiring_class_signals": [
+    "derived:bonus"
+  ]
+}

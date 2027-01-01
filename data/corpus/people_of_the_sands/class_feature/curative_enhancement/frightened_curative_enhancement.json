@@ -1,0 +1,52 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T06:47:31Z",
+  "data": {
+    "key": "Curative Enhancement ~ Frightened",
+    "name": "Frightened Curative Enhancement",
+    "class": "Curative Enhancement",
+    "description": "This curative enhancement removes the frightened condition.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Curative Enhancement ~ Frightened"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "codex_named_unit_term_pi_blacklist_pi_screening_rs_52nCurativeEnhancement"
+      },
+      {
+        "key": "PREABILITY",
+        "value": "1,CATEGORY=Special Ability,Curative Enhancement ~ Shaken"
+      },
+      {
+        "key": "PREVARGTEQ",
+        "value": "codex_named_unit_term_pi_blacklist_pi_screening_rs_52nAlchemistLVL,7"
+      },
+      {
+        "key": "DESC",
+        "value": "This curative enhancement removes the frightened condition."
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/people_of_the_sands/psand_abilities_class.lst",
+    "sha256": "4835b407a7c086c110c3e73b3b49050b3c18168afc70ff8bb32c902f4c5b431e",
+    "line": 139,
+    "record_key": "Curative Enhancement ~ Frightened"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "PI-REDACTED",
+  "pi_field": "raw_tokens",
+  "pi_marker": "redacted",
+  "codex_generated_name": false
+}

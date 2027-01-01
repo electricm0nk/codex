@@ -1,0 +1,60 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:22:14Z",
+  "data": {
+    "key": "Celebrated Way ~ Wealth",
+    "name": "Celebrated Way / Wealth",
+    "description": "(+6 CP, Requires Fame). You are supported by your patrons, and may ignore normal monetary needs. You are considered to have an excellent lifestyle and can readily obtain fine food, housing, clothing, servants, and vehicles in any civilized area. You can even tow along your freeloading friends.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Celebrated Way ~ Wealth"
+      },
+      {
+        "key": "SORTKEY",
+        "value": "Mystic Artist_8b"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Paths.MysticArtistOutput.MysticArtistSkillTotal.CelebratedWay"
+      },
+      {
+        "key": "PREABILITY",
+        "value": "1,CATEGORY=Special Ability,Celebrated Way ~ Fame"
+      },
+      {
+        "key": "DESC",
+        "value": "(+6 CP, Requires Fame). You are supported by your patrons, and may ignore normal monetary needs. You are considered to have an excellent lifestyle and can readily obtain fine food, housing, clothing, servants, and vehicles in any civilized area. You can even tow along your freeloading friends."
+      },
+      {
+        "key": "COST",
+        "value": "6"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.90"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/distant_horizons_games/eclipse_d20_classless/eclipse_abilities_paths.lst",
+    "sha256": "3f67f3883b6c75ba41ab60f4619ac522fd536197d3783e68a97c1a082beb50d5",
+    "line": 408,
+    "record_key": "Celebrated Way ~ Wealth"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

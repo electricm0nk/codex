@@ -1,0 +1,72 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-27T01:05:02Z",
+  "data": {
+    "key": "Warlock ~ Spell Slots",
+    "name": "Spell Slots",
+    "description": "The Warlock table shows how many spell slots you have. The table also shows what the level of those slots is; all of your spell slots are the same level. To cast one of your warlock spells of 1st level or higher, you must expend a spell slot. You regain all expended spell slots when you finish a short or long rest. For example, when you are 5th level, you have two 3rd-level spell slots. To cast the 1st-level spell thunderwave, you must spend one of those slots, and you cast it as a 3rd-level spell. Slot Level: %1, spell slots %2",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Warlock ~ Spell Slots"
+      },
+      {
+        "key": "SORTKEY",
+        "value": "Class"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Warlock Class Feature.Class Feature.SpecialQuality"
+      },
+      {
+        "key": "DEFINE",
+        "value": "WarlockSlotLVL|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "WarlockSpellSlots|0"
+      },
+      {
+        "key": "DESC",
+        "value": "The Warlock table shows how many spell slots you have. The table also shows what the level of those slots is; all of your spell slots are the same level. To cast one of your warlock spells of 1st level or higher, you must expend a spell slot. You regain all expended spell slots when you finish a short or long rest. For example, when you are 5th level, you have two 3rd-level spell slots. To cast the 1st-level spell thunderwave, you must spend one of those slots, and you cast it as a 3rd-level spell."
+      },
+      {
+        "key": "DESC",
+        "value": " Slot Level: %1, spell slots %2|WarlockSlotLVL|WarlockSpellSlots"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|WarlockSlotLVL|1+(WarlockLVL>=3)+(WarlockLVL>=5)+(WarlockLVL>=7)+(WarlockLVL>=9)"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|WarlockSpellSlots|1+(WarlockLVL>=2)+(WarlockLVL>=11)+(WarlockLVL>=17)"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p."
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "5e/wizards_of_the_coast/srd5/srd5_abilities_class.lst",
+    "sha256": "615449ff06930c4c5adb0c0600296050aff7bb25b56d0a2e6c59674d7e603876",
+    "line": 841,
+    "record_key": "Warlock ~ Spell Slots"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

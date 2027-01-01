@@ -1,0 +1,49 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T06:47:31Z",
+  "data": {
+    "key": "Harrow Warden ~ Eclipse Strike",
+    "name": "Eclipse Strike",
+    "class": "Monk",
+    "description": "The harrow warden can strike a target with enough force to realign its place in the world. Foes damaged by the harrow warden's idiot strike can attempt a Fortitude save (DC %1). Those that fail are transmuted into a harmless form, as per the baleful polmorph spell.|10+MonkLVL/2+WIS",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Harrow Warden ~ Eclipse Strike"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Monk Class Feature.HarrowWardenClassFeatures.SpecialQuality.Supernatural"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.7"
+      },
+      {
+        "key": "DESC",
+        "value": "The harrow warden can strike a target with enough force to realign its place in the world. Foes damaged by the harrow warden's idiot strike can attempt a Fortitude save (DC %1). Those that fail are transmuted into a harmless form, as per the baleful polmorph spell.|10+MonkLVL/2+WIS"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/harrow_handbook/hh_abilities_class.lst",
+    "sha256": "a61c68708612ffabed931e701f599ffbb3691976ff50eff45ebdb0e030fcd1e8",
+    "line": 13,
+    "record_key": "Harrow Warden ~ Eclipse Strike"
+  },
+  "wiring_class": "derived",
+  "wiring_class_signals": [
+    "derived:prose_formula_segment",
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

@@ -1,0 +1,64 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:22:14Z",
+  "data": {
+    "key": "Hysteria ~ Mighty",
+    "name": "Hysteria / Mighty",
+    "description": "(+6 CP) lets the user invoke Hysteria to double the effect of a spell, attack, or ability. This doubles the Power or Mana cost of Hysteria and supersedes the normal +6 bonus.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Hysteria ~ Mighty"
+      },
+      {
+        "key": "SORTKEY",
+        "value": "Hysteria_1e"
+      },
+      {
+        "key": "OUTPUTNAME",
+        "value": "Hysteria / Mighty"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "General.EclipseAbilityOutput.Abilities.Corruptable"
+      },
+      {
+        "key": "PREABILITY",
+        "value": "1,CATEGORY=Special Ability,Hysteria"
+      },
+      {
+        "key": "DESC",
+        "value": "(+6 CP) lets the user invoke Hysteria to double the effect of a spell, attack, or ability. This doubles the Power or Mana cost of Hysteria and supersedes the normal +6 bonus."
+      },
+      {
+        "key": "COST",
+        "value": "6"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.33"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/distant_horizons_games/eclipse_d20_classless/eclipse_abilities.lst",
+    "sha256": "21e88645f8d6f1ba5d17efb01ba03ddfb8704cd56abbc8052133373690a6652c",
+    "line": 311,
+    "record_key": "Hysteria ~ Mighty"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

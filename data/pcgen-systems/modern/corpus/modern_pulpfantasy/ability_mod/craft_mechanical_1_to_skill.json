@@ -1,0 +1,32 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "data": {
+    "key": "Craft (Mechanical - +1 to skill)",
+    "name": "Craft (Mechanical - +1 to skill)",
+    "description": null,
+    "mod_of": {
+      "kind": "ability",
+      "key": "Craft (Mechanical - +1 to skill)",
+      "category": "Starting Occupation"
+    },
+    "raw_tokens": [
+      {
+        "key": "TYPE",
+        "value": "Craftsperson_Skills.Engineer_Skills.Escape_Artist_Skills.Laborer_Skills.Stage_Magician_Skills"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "modern/battlefield_press/pulp_fantasy/pulp_fantasy_rpg/pulpfantasy_abilities_occupations.lst",
+    "sha256": "4ad08f45459cf76d71ccd7ea61e7901b452768fb8186e92b847927b8a9bba51a",
+    "line": 95,
+    "record_key": "CATEGORY=Starting Occupation|Craft (Mechanical - +1 to skill).MOD"
+  },
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

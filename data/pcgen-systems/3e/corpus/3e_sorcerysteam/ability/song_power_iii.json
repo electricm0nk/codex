@@ -1,0 +1,60 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:53:49Z",
+  "data": {
+    "key": "Song Power III",
+    "name": "Song Power III",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "SongPower"
+      },
+      {
+        "key": "PREVARGTEQ",
+        "value": "SongOfPowerCount,2"
+      },
+      {
+        "key": "SAB",
+        "value": "Song Power III (Sp) (%CHOICE)"
+      },
+      {
+        "key": "MULT",
+        "value": "YES"
+      },
+      {
+        "key": "CHOOSE",
+        "value": "STRING|Charm Monster|Confusion|Dispell Magic|Displacement|Emotion|Fear|Lesser Geas|Phantom Steed|Remove Curse|Remove Disease|Sculpt Sound|Sommon Monster III"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|SongOfPowerCount|1"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|SongOfPowerCount|1"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/fantasy_flight_games/legends_and_lairs/sorcery_and_steam/ss_abilities.lst",
+    "sha256": "c135e7fd352b24eb85a1866edc04969d769ace2007182ae74ae0a41ae7a92256",
+    "line": 22,
+    "record_key": "Song Power III"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

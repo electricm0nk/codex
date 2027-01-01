@@ -1,0 +1,55 @@
+{
+  "format": "codex.rules_tables/1",
+  "table": "pathfinder_society_primer/spell_list/SPELL_LIST",
+  "licence": {
+    "license": "OGL",
+    "book": "pathfinder_society_primer",
+    "screen": "pi_screening::classify_field",
+    "pi_hits": [],
+    "redacted": []
+  },
+  "rows": [
+    {
+      "key": "Cauterizing Weapon",
+      "name_pi_line": null,
+      "school": "Transmutation",
+      "level": 2,
+      "description": "You infuse a weapon with faint but pernicious energy that stymies accelerated healing. Damage dealt by the weapon or ammunition is treated as acid, cold, electricity, and fire, but only for the purpose of negating a creature's regeneration. The weapon is also treated as silver and cold iron at 8th level and is treated as chaotic, evil, good, and lawful at 11th level for the purpose of negating regeneration."
+    },
+    {
+      "key": "Collaborative Thaumaturgy",
+      "name_pi_line": null,
+      "school": "Universal",
+      "level": 3,
+      "description": "You tap into the magical resonance between you and your allies to enhance one another's magic. Cast this spell when an ally casts a spell at least 1 level lower than the highest-level spell she can cast. The ally casts her spell as if one of the following metamagic feats were applied to it without increasing the spell level or casting time: Enlarge Spell, Extend Spell, Silent Spell, or Still Spell. If the ally is the target of two instances of this spell, she can instead apply the Empower Spell meta magic feat to a spell at least 2 levels lower than the highest-level spell she can cast. Finally, if three of this spell are affecting her when casting a spell, she can instead apply the Maximize Spell or Widen Spell metamagic feat to a spell at least 3 levels lower than the highest-level spell she can cast. You can't target yourself with collaborative thaumaturgy."
+    },
+    {
+      "key": "Codex-Named Unit (spell_pathfinder_society_primer_pfsp_spells_lst_14)",
+      "name_pi_line": 14,
+      "school": "Divination",
+      "level": 1,
+      "description": "You gain a brief but incomplete understanding of one book's contents, equivalent to having skimmed its pages for 1 hour. This insight is not sufficient to translate unknown languages, decipher codes, or memorize text, but it does allow the caster to learn what topics the book discusses-invaluable to a Pathfinder who must make a snap decision when performing research or deciding whether or not to abscond with a volume. In addition, you instantly benefit from any bonuses or effects the book would normally grant to anyone who reads it for 1 hour."
+    },
+    {
+      "key": "Page-Bound Epiphany",
+      "name_pi_line": null,
+      "school": "Divination",
+      "level": 2,
+      "description": "You magically scour the world's libraries for information that might refresh your memory about a topic. Upon casting this spell, the focus book's pages fill with snippets and selections from countless books. You can spend up to %1 rounds. You may cease reading at any time, and when you do you can immediately attempt one Knowledge check with a +1 circumstance bonus for each round you spent studying the book. The writing disappears when the spell ends, and if you fail to succeed at a Knowledge check on the round you stop reading the notes, you don't gain the benefits of this spell."
+    },
+    {
+      "key": "Sure Casting",
+      "name_pi_line": null,
+      "school": "Divination",
+      "level": 1,
+      "description": "You gain temporary insight into your enemies' magical defenses. When you next cast a spell before the end of the next round, treat your caster level as 5 higher than normal for the purpose of overcoming spell resistance. This bonus doesn't increase any other effects that depend on caster level, such as the spell's damage or range, and affects only the first spell cast after sure casting."
+    },
+    {
+      "key": "Tactical Miscalculation",
+      "name_pi_line": null,
+      "school": "Enchantment",
+      "level": 2,
+      "description": "The target becomes fixated on avoiding damage and fails to spot even the most opportune moments to attack. Whenever a creature the target threatens would provoke an attack of opportunity from the target, the target must succeed at a Will save or be unable to make the attack of opportunity against that creature."
+    }
+  ]
+}

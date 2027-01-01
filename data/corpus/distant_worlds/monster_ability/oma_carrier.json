@@ -1,0 +1,37 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T06:53:04Z",
+  "data": {
+    "codex_generated_name": false,
+    "corpus_key": "Oma ~ Carrier",
+    "delivery": "Extraordinary",
+    "description": "A creature swallowed whole by an oma can forgo attempts to cut itself out and instead make a DC 20 Reflex save on its turn. Success allows the creature to move into the creature's larger second stomach, where it can ride safely for an indefinite period without taking damage. When a passenger wishes to leave, it can cut its way free using the normal rules, or make an additional DC 20 Reflex save to be safely excreted in an adjacent square. An oma's carrier stomach can hold up to one Gargantuan creature (or twice as many creatures of the next smallest size, so two Huge creatures, four Large, etc.). At its option, an oma can choose to forgo the normal bite damage of swallowing whole, but not the acid damage of the first stomach.",
+    "description_variables": [],
+    "facet": "SpecialQuality",
+    "key": "distant_worlds:monster_ability:oma_carrier",
+    "name": "Carrier",
+    "owners": [
+      "distant_worlds:monster:oma"
+    ],
+    "rename": null,
+    "source_page": "p.62",
+    "traits": [
+      "Oma Racial Trait"
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/campaign_setting/distant_worlds/dw_abilities_race.lst",
+    "sha256": "79ecf39c67a4e0e006ea125b2d7f02153ccb6bdf1fcac7282bcdf26cae8d752a",
+    "line": 36,
+    "record_key": "Oma ~ Carrier"
+  },
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ]
+}

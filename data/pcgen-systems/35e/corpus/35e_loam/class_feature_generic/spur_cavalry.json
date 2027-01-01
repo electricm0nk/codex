@@ -1,0 +1,52 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:27:49Z",
+  "data": {
+    "key": "Spur ~ Cavalry",
+    "name": "Spur",
+    "description": "(nonlethal damage)",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Spur ~ Cavalry"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "SpecialQuality"
+      },
+      {
+        "key": "DEFINE",
+        "value": "CavalrySpur|0"
+      },
+      {
+        "key": "DESC",
+        "value": " +%1|CavalrySpur"
+      },
+      {
+        "key": "DESC",
+        "value": "(nonlethal damage)|PREVARGTEQ:SpurLvl,1"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/rpg_objects/legends_of_the_ancients/macedon/loam_abilities_class.lst",
+    "sha256": "d2171752d392cf982295a1a6c4122da1acf6027fa2c607bd7b002344d1116454",
+    "line": 12,
+    "record_key": "Spur ~ Cavalry"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

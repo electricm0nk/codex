@@ -1,0 +1,26 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T02:23:27Z",
+  "data": {
+    "key": "Trial by Fire",
+    "school": "Evocation",
+    "level": 3,
+    "description": "You test a creature's purity of convictions by exposing it to a sheet of divine fire. Unless the target's alignment is within one step of your deity's, the spell deals (min(5,CASTERLEVEL/2))d6 points of damage. Half the damage is fire damage, but the other half results directly from divine power and is therefore not subject to being reduced by resistance to fire-based attacks. Additionally, if the target has an element of its alignment that is in direct opposition to your deity's (chaos opposes law and evil opposes good), you can also attempt an Intimidate check to demoralize the target as a free action."
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/spymasters_handbook/smh_spells.lst",
+    "sha256": "b94157c05fb95d1b60c1486936cff42e99a04863b174eed14b9920b95444d86a",
+    "line": 13,
+    "record_key": "Trial by Fire"
+  },
+  "wiring_class": "derived",
+  "wiring_class_signals": [
+    "derived:prose_expr"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

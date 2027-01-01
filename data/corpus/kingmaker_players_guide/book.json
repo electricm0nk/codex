@@ -1,0 +1,121 @@
+{
+  "campaign": "Kingmaker Player's Guide",
+  "generated_by": "scripts/book_lane.py",
+  "id": "kingmaker_players_guide",
+  "kinds": {
+    "ability": {
+      "excluded": {},
+      "files": [
+        "kmpg_abilities.lst"
+      ],
+      "held": 6,
+      "pcgen": 6
+    },
+    "companion": {
+      "excluded": {},
+      "files": [
+        "kmpg_abilities_companion.lst",
+        "kmpg_races_companion.lst"
+      ],
+      "held": 5,
+      "pcgen": 5
+    },
+    "language": {
+      "excluded": {
+        "join: made by the whole-tree generators at the batch join (workflow-instruction.md 4.1)": [
+          "kingmaker_players_guide:language:hallit",
+          "kingmaker_players_guide:language:skald"
+        ]
+      },
+      "files": [
+        "kmpg_languages.lst"
+      ],
+      "held": 0,
+      "pcgen": 2
+    },
+    "skill": {
+      "excluded": {
+        "join: made by the whole-tree generators at the batch join (workflow-instruction.md 4.1)": [
+          "kingmaker_players_guide:skill:appraise_natural_stones_or_metals"
+        ]
+      },
+      "files": [
+        "kmpg_skills.lst"
+      ],
+      "held": 0,
+      "pcgen": 1
+    },
+    "trait": {
+      "excluded": {},
+      "files": [
+        "kmpg_abilities.lst"
+      ],
+      "held": 7,
+      "pcgen": 7
+    }
+  },
+  "license": {
+    "copyright_lines": 4,
+    "isogl": true,
+    "records_processed": 18,
+    "records_redacted": 13,
+    "third_party_copyright_lines": []
+  },
+  "needs": [
+    {
+      "campaign": "Advanced Player's Guide",
+      "path": "pathfinder/paizo/roleplaying_game/advanced_players_guide",
+      "status": "held:advanced_players_guide"
+    }
+  ],
+  "oracle_sha": "7f818006e371188e5717fd18d74d18a420747fc6",
+  "pcgen_path": "pathfinder/paizo/adventure_path/kingmaker/players_guide",
+  "registry": {
+    "book_dirs": [
+      {}
+    ],
+    "book_source_dates": [
+      {
+        "at": 74,
+        "date": "2010-03"
+      }
+    ],
+    "companion_data_package": [
+      {
+        "at": 1
+      }
+    ],
+    "companion_data_replaced": [
+      {
+        "at": 1
+      }
+    ],
+    "companion_screen_label": [
+      {
+        "at": 18,
+        "code": "KMPG",
+        "label": "Kingmaker Player's Guide",
+        "shape": 1
+      }
+    ],
+    "companion_wire_code": [
+      {
+        "at": 18,
+        "code": "KMPG"
+      }
+    ]
+  },
+  "schema_version": 1,
+  "todo": [
+    {
+      "command": "python3 scripts/book_lane.py run --id kingmaker_players_guide --pcgen-path pathfinder/paizo/adventure_path/kingmaker/players_guide (after the join's generators), then check",
+      "what": "language: 2 unit(s) not made in the lane",
+      "where": "data/corpus/kingmaker_players_guide/language/"
+    },
+    {
+      "command": "python3 scripts/book_lane.py run --id kingmaker_players_guide --pcgen-path pathfinder/paizo/adventure_path/kingmaker/players_guide (after the join's generators), then check",
+      "what": "skill: 1 unit(s) not made in the lane",
+      "where": "data/corpus/kingmaker_players_guide/skill/"
+    }
+  ]
+}

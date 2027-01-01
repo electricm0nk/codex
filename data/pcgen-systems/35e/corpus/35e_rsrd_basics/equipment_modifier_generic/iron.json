@@ -1,0 +1,64 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:42:42Z",
+  "data": {
+    "key": "IRON",
+    "name": "Iron",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "IRON"
+      },
+      {
+        "key": "NAMEOPT",
+        "value": "NORMAL"
+      },
+      {
+        "key": "TYPE",
+        "value": "BaseMaterial.Mundane.Ammunition.Armor.Shield.Weapon.Instruments.Tools.Goods"
+      },
+      {
+        "key": "COST",
+        "value": "0"
+      },
+      {
+        "key": "VISIBLE",
+        "value": "QUALIFY"
+      },
+      {
+        "key": "ITYPE",
+        "value": "Metal"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "RSRD CarryingandExploration"
+      },
+      {
+        "key": "PREMULT",
+        "value": "1,[PRETYPE:1,EQMOD=IRON],[!PRETYPE:1,EQMODTYPE=Mundane]"
+      },
+      {
+        "key": "!PRETYPE",
+        "value": "1,Wooden"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/wizards_of_the_coast/rsrd/basics/rsrd_equipmods.lst",
+    "sha256": "edf47287537460ced8cee63e0d2794266fb0644109ed7f56b61d2bc398890474",
+    "line": 22,
+    "record_key": "IRON"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

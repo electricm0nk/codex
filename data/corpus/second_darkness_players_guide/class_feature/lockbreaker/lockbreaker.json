@@ -1,0 +1,48 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T06:47:31Z",
+  "data": {
+    "key": "Lockbreaker",
+    "name": "Lockbreaker",
+    "class": null,
+    "description": "+%1 to checks made to escape bindings, shackles, and other restraints|LiberatorLockbreakerBonus",
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "SpecialQuality.Extraordinary"
+      },
+      {
+        "key": "DEFINE",
+        "value": "LiberatorLockbreakerBonus|0"
+      },
+      {
+        "key": "DESC",
+        "value": "+%1 to checks made to escape bindings, shackles, and other restraints|LiberatorLockbreakerBonus"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.22"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/adventure_path/second_darkness/players_guide/sdpg_abilities_class.lst",
+    "sha256": "8a1d140b3ff4221dc9fc7413c2ea6580bcbc19f988226f9a701fe3903bc12fcc",
+    "line": 10,
+    "record_key": "Lockbreaker"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:literal_magnitudes_only"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

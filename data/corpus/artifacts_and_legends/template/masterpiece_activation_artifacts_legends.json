@@ -1,0 +1,35 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-23T09:30:11Z",
+  "data": {
+    "key": "Masterpiece Activation Artifacts Legends",
+    "name": "Masterpiece Activation Artifacts Legends",
+    "raw_tokens": [
+      {
+        "key": "VISIBLE",
+        "value": "NO"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Masterpiece ~ Song of Extinction|PREMULT:1,[PRESPELL:1,Masterpiece (Song of Extinction)],[PREABILITY:1,CATEGORY=FEAT,Masterpiece (Song of Extinction)]"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/campaign_setting/artifacts_and_legends/aandl_templates.lst",
+    "sha256": "785f4a4121ac5b6a1c3293a6c29a762cb0d6be520f519e17d24de35ea32720f2",
+    "line": 5,
+    "record_key": "Masterpiece Activation Artifacts Legends"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:simple_filename_kind_ingest"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

@@ -1,0 +1,75 @@
+{
+  "codex_generated_name": false,
+  "completeness": "full",
+  "data": {
+    "category": "MagicItems",
+    "cost_gp": 5400.0,
+    "description": "This lightweight iron lantern houses a citrine gemstone that shines brightly with arcane energy as if affected by a permanent light spell. The bearer can suppress the lantern's light or cause it to resume with a command word. Additionally, once per day by saying a different command word, the bearer can use the lantern to cast glitterdust n a 10-foot-radius spread. Any creature caught in the effect must succeed at a DC 15 Will saving throw or be blinded for 3 rounds.",
+    "key": "Lantern of the Shining Truth",
+    "name": "Lantern of the Shining Truth",
+    "raw_bonus_chains": [],
+    "raw_tokens": [
+      {
+        "key": "TYPE",
+        "value": "Magic.Wondrous"
+      },
+      {
+        "key": "COST",
+        "value": "5400"
+      },
+      {
+        "key": "WT",
+        "value": "2"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.15"
+      },
+      {
+        "key": "EQMOD",
+        "value": "Special Ability ~ Uses per Day / 1|CHARGES[1]"
+      },
+      {
+        "key": "QUALITY",
+        "value": "Aura|faint conjuration and evocation"
+      },
+      {
+        "key": "QUALITY",
+        "value": "Caster Level|3rd"
+      },
+      {
+        "key": "QUALITY",
+        "value": "Slot|none"
+      },
+      {
+        "key": "QUALITY",
+        "value": "Construction Cost|2,700 gp"
+      },
+      {
+        "key": "QUALITY",
+        "value": "Construction Requirements|Craft Wondrous Item, glitterdust, light"
+      },
+      {
+        "key": "DESC",
+        "value": "This lightweight iron lantern houses a citrine gemstone that shines brightly with arcane energy as if affected by a permanent light spell. The bearer can suppress the lantern's light or cause it to resume with a command word. Additionally, once per day by saying a different command word, the bearer can use the lantern to cast glitterdust n a 10-foot-radius spread. Any creature caught in the effect must succeed at a DC 15 Will saving throw or be blinded for 3 rounds."
+      }
+    ],
+    "weight_lbs": 2.0
+  },
+  "ingested_at": "2026-12-24T03:03:29Z",
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "population": "in_scope",
+  "source": {
+    "kind": "lst_token",
+    "line": 48,
+    "path": "pathfinder/paizo/player_companion/merchants_manifest/mmf_equip_magic_items.lst",
+    "record_key": "Lantern of the Shining Truth",
+    "sha256": "c44eb5163022bfff9ce5eb161158be665edd1114864fabaa452a385fc0e222b7"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:literal_magnitudes_only"
+  ]
+}

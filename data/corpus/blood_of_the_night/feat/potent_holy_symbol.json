@@ -1,0 +1,30 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-23T19:29:33Z",
+  "data": {
+    "key": "Potent Holy Symbol",
+    "category": "General",
+    "name": "Potent Holy Symbol",
+    "description": "In your pious hands, your holy symbol is a shining light of faith. Any round in which you use your holy symbol as a divine focus for the casting of a spell or to channel positive energy, you count as presenting a holy symbol, chanting prayers, or ringing a hand bell for the purpose of keeping vampires at bay.",
+    "prerequisites": [
+      "PREALIGN:LG,CG,NG",
+      "PREDEITY:1,Y",
+      "PRETEXT:Good alignment, worshiper of a good deity."
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/blood_of_the_night/botn_feats.lst",
+    "sha256": "2ca11d07cf2d4af988ee837819a31b77346c8f3ada549902f01b8c5c0d0bcd73",
+    "line": 15,
+    "record_key": "Potent Holy Symbol"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

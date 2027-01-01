@@ -1,0 +1,52 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T06:47:31Z",
+  "data": {
+    "key": "Sidereal Arcana ~ The Wagon",
+    "name": "The Wagon",
+    "class": "Sidereal Arcana",
+    "description": "The stargazer's movement becomes swift and steady. He gains a +10-foot enhancement bonus to his movement speed, and can take 5-foot steps in difficult terrain. In addition, three times per day as a swift action, he can gain the effects of freedom of movement for 1 round, but only against effects created by demons.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Sidereal Arcana ~ The Wagon"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "SiderealArcana.SpecialQuality"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.31"
+      },
+      {
+        "key": "DESC",
+        "value": "The stargazer's movement becomes swift and steady. He gains a +10-foot enhancement bonus to his movement speed, and can take 5-foot steps in difficult terrain. In addition, three times per day as a swift action, he can gain the effects of freedom of movement for 1 round, but only against effects created by demons."
+      },
+      {
+        "key": "BONUS",
+        "value": "MOVEADD|TYPE.All|10"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/paths_of_the_righteous/support/pathr_abilities_class_ui.lst",
+    "sha256": "ed99190703d917f7a40ac1092c74c4f04c4f6421069d6990ec77852dd0ba58e2",
+    "line": 33,
+    "record_key": "Sidereal Arcana ~ The Wagon"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:literal_magnitudes_only"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

@@ -1,0 +1,284 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T18:01:32Z",
+  "data": {
+    "key": "Mentalist",
+    "name": "Mentalist",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "HD",
+        "value": "6"
+      },
+      {
+        "key": "TYPE",
+        "value": "PC.Prestige"
+      },
+      {
+        "key": "MAXLEVEL",
+        "value": "5"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.49"
+      },
+      {
+        "key": "BONUS",
+        "value": "COMBAT|BASEAB|classlevel(\"APPLIEDAS=NONEPIC\")/2"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|BASE.Fortitude|classlevel(\"APPLIEDAS=NONEPIC\")/3"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|BASE.Reflex|(classlevel(\"APPLIEDAS=NONEPIC\")+4)/3"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|BASE.Will|classlevel(\"APPLIEDAS=NONEPIC\")/2+2"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|ClassDefense|(CL+1)/3"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|Reputation|(CL)/3"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|Action|CL*7"
+      },
+      {
+        "key": "FACT",
+        "value": "Abb|Mntl"
+      },
+      {
+        "key": "FACT",
+        "value": "SpellType|Psionic"
+      }
+    ],
+    "class_lines": [
+      {
+        "line": 305,
+        "head": "CLASS:Mentalist",
+        "raw_tokens": [
+          {
+            "key": "PRESKILL",
+            "value": "2,Autohypnosis=14,Concentration=14"
+          },
+          {
+            "key": "PRESPELLTYPE",
+            "value": "1,Psionic=3"
+          }
+        ]
+      },
+      {
+        "line": 307,
+        "head": "CLASS:Mentalist",
+        "raw_tokens": [
+          {
+            "key": "STARTSKILLPTS",
+            "value": "7"
+          },
+          {
+            "key": "CSKILL",
+            "value": "Autohypnosis|Bluff|Concentration|Diplomacy|Gather Information|Knowledge (Behavioral Sciences)|Knowledge (Current Events)|Knowledge (Popular Culture)|Knowledge (Theology and Philosophy)|Profession|Psicraft|READ/WRITE LANGUAGE|Search|Sense Motive|SPEAK LANGUAGE"
+          }
+        ]
+      },
+      {
+        "line": 309,
+        "head": "CLASS:Mentalist",
+        "raw_tokens": [
+          {
+            "key": "SPELLSTAT",
+            "value": "SPELL"
+          },
+          {
+            "key": "MEMORIZE",
+            "value": "NO"
+          },
+          {
+            "key": "BONUS",
+            "value": "CASTERLEVEL|Mentalist|CL"
+          },
+          {
+            "key": "SPELLLIST",
+            "value": "2|Psionic Agent|Telepath"
+          }
+        ]
+      },
+      {
+        "line": 310,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|PsionicClass"
+          }
+        ]
+      },
+      {
+        "line": 311,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "VAR|MentalistML|CL"
+          },
+          {
+            "key": "BONUS",
+            "value": "VAR|MentalistML|var(\"BL=Mentalist\")"
+          },
+          {
+            "key": "DEFINE",
+            "value": "MentalistML|0"
+          }
+        ]
+      },
+      {
+        "line": 312,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "VAR|BasePowerPoints|7"
+          },
+          {
+            "key": "BONUS",
+            "value": "VAR|BasePowerPoints|8|PREVARGTEQ:MentalistML,2"
+          },
+          {
+            "key": "BONUS",
+            "value": "VAR|BasePowerPoints|9|PREVARGTEQ:MentalistML,3"
+          },
+          {
+            "key": "BONUS",
+            "value": "VAR|BasePowerPoints|10|PREVARGTEQ:MentalistML,4"
+          }
+        ]
+      },
+      {
+        "line": 313,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "VAR|BasePowerPoints|11|PREVARGTEQ:MentalistML,5"
+          }
+        ]
+      },
+      {
+        "line": 314,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "VAR|BonusPowerPoints|max(((CHA*2)-1),0)"
+          }
+        ]
+      },
+      {
+        "line": 316,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "KNOWN",
+            "value": "1,1,1,1,1"
+          },
+          {
+            "key": "SAB",
+            "value": "Draw Power (%)|Drw_Pwr"
+          },
+          {
+            "key": "BONUS",
+            "value": "VAR|Drw_Pwr|CL+var(\"CL=Psionic Agent\")+var(\"CL=Psionic Assassin\")"
+          },
+          {
+            "key": "DEFINE",
+            "value": "Drw_Pwr|0"
+          }
+        ]
+      },
+      {
+        "line": 317,
+        "head": "2",
+        "raw_tokens": [
+          {
+            "key": "KNOWN",
+            "value": "1,1,1,2,2"
+          },
+          {
+            "key": "SAB",
+            "value": "Power Crystal|PREVARLT:CL,5"
+          },
+          {
+            "key": "ADD",
+            "value": "ABILITY|FEAT|NORMAL|TYPE=Mentalist"
+          }
+        ]
+      },
+      {
+        "line": 318,
+        "head": "3",
+        "raw_tokens": [
+          {
+            "key": "KNOWN",
+            "value": "2,1,1,2,2,1"
+          },
+          {
+            "key": "ADD",
+            "value": "ABILITY|FEAT|NORMAL|Trigger Power"
+          }
+        ]
+      },
+      {
+        "line": 319,
+        "head": "4",
+        "raw_tokens": [
+          {
+            "key": "KNOWN",
+            "value": "2,2,2,2,3,2"
+          },
+          {
+            "key": "ADD",
+            "value": "ABILITY|FEAT|NORMAL|TYPE=Mentalist"
+          }
+        ]
+      },
+      {
+        "line": 320,
+        "head": "5",
+        "raw_tokens": [
+          {
+            "key": "KNOWN",
+            "value": "2,2,2,3,3,2"
+          },
+          {
+            "key": "SAB",
+            "value": "Improve Power Crystal"
+          }
+        ]
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "modern/the_game_mechanics/modern_players_companion/mpc_classes.lst",
+    "sha256": "0075a025beb2eb545ed8ec67c8ed9da097ad410e1ea9631083ddcbd8ae50c5eb",
+    "line": 303,
+    "record_key": "Mentalist"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

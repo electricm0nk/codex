@@ -1,0 +1,67 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T01:02:12Z",
+  "data": {
+    "key": "Codex-Named Unit (trait_pi_spirit_of_liberty_asol_abilities_traits_lst_14)",
+    "name": "Codex-Named Unit (trait_pi_spirit_of_liberty_asol_abilities_traits_lst_14)",
+    "description": "The time you spent leaping between slippery logs as they whirled down the Sellen River taught you how to keep your footing. You gain a +1 trait bonus on Acrobatics checks and a +1 trait bonus to your CMB when attempting to resist trip attacks.",
+    "raw_tokens": [
+      {
+        "key": "NAMEISPI",
+        "value": "YES"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Trait.RegionalTrait"
+      },
+      {
+        "key": "PREABILITY",
+        "value": "[redacted PI]"
+      },
+      {
+        "key": "PREMULT",
+        "value": "[redacted PI]"
+      },
+      {
+        "key": "DESC",
+        "value": "The time you spent leaping between slippery logs as they whirled down the Sellen River taught you how to keep your footing. You gain a +1 trait bonus on Acrobatics checks and a +1 trait bonus to your CMB when attempting to resist trip attacks."
+      },
+      {
+        "key": "BONUS",
+        "value": "SKILL|Acrobatics|1|TYPE=Trait"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|CMD_Trip|1|TYPE=Trait"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.18"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/andoran_spirit_of_liberty/asol_abilities_traits.lst",
+    "sha256": "95c4360cc483a5140861c13195d04e6a9c6cd6104f7305038f60adb728833bcf",
+    "line": 14,
+    "record_key": "Codex-Named Unit (trait_pi_spirit_of_liberty_asol_abilities_traits_lst_14)"
+  },
+  "wiring_class": "computed",
+  "wiring_class_signals": [
+    "computed:pre_guard"
+  ],
+  "license": "PI-REDACTED",
+  "pi_field": "raw_tokens,name",
+  "pi_marker": "redacted",
+  "codex_generated_name": true,
+  "rename": {
+    "reason": "name_pi_blocked",
+    "coordinate": "andoran_spirit_of_liberty:asol_abilities_traits.lst:14"
+  }
+}

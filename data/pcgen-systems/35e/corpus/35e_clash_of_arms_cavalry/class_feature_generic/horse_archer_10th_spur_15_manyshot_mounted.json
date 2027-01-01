@@ -1,0 +1,52 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:28:51Z",
+  "data": {
+    "key": "Horse Archer 10th Spur +15' Manyshot (mounted)",
+    "name": "Horse Archer 10th Spur +15' Manyshot (mounted)",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "MountedSpeciality"
+      },
+      {
+        "key": "VISIBLE",
+        "value": "DISPLAY"
+      },
+      {
+        "key": "PREABILITY",
+        "value": "1,CATEGORY=Special Ability,Horse Archer 9th Mounted Archer +3"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Manyshot ~ Mounted|!PREMULT:3,[PRESTAT:1,DEX=17],[PREABILITY:2,CATEGORY=FEAT,Point Blank Shot,Rapid Shot],[PRETOTALAB:6]"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|SpurMount|5|TYPE=Spur15"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/vigilance_press/clash_of_arms_cavalry/clash_of_arms_cavalry_ability_class.lst",
+    "sha256": "8469f1c9216a3ea05158449a861c29b7091d3412a73f1cfbd56e950371c4f4a5",
+    "line": 52,
+    "record_key": "Horse Archer 10th Spur +15' Manyshot (mounted)"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

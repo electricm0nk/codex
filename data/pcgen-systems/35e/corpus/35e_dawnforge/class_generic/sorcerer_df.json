@@ -1,0 +1,774 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:23:43Z",
+  "data": {
+    "key": "Sorcerer (DF)",
+    "name": "Sorcerer (DF)",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "HD",
+        "value": "4"
+      },
+      {
+        "key": "TYPE",
+        "value": "Base.PC"
+      },
+      {
+        "key": "MAXLEVEL",
+        "value": "20"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.93"
+      },
+      {
+        "key": "BONUS",
+        "value": "COMBAT|BASEAB|classlevel(\"APPLIEDAS=NONEPIC\")*1/2|TYPE=Base.REPLACE|PREVAREQ:UseFractionalBAB,0"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|BASE.Will|classlevel(\"APPLIEDAS=NONEPIC\")/2+2"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|BASE.Fortitude,BASE.Reflex|classlevel(\"APPLIEDAS=NONEPIC\")/3"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|ClassBABPoor|classlevel(\"APPLIEDAS=NONEPIC\")|PREVAREQ:UseFractionalBAB,1"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|FamiliarLVL|CL"
+      },
+      {
+        "key": "FACT",
+        "value": "Abb|Sor"
+      },
+      {
+        "key": "FACT",
+        "value": "SpellType|Arcane"
+      }
+    ],
+    "class_lines": [
+      {
+        "line": 139,
+        "head": "CLASS:Sorcerer (DF)",
+        "raw_tokens": [
+          {
+            "key": "STARTSKILLPTS",
+            "value": "2"
+          },
+          {
+            "key": "CSKILL",
+            "value": "Bluff|Concentration|TYPE=Craft|Knowledge (arcana)|TYPE=Profession|Spellcraft"
+          }
+        ]
+      },
+      {
+        "line": 141,
+        "head": "CLASS:Sorcerer (DF)",
+        "raw_tokens": [
+          {
+            "key": "SPELLSTAT",
+            "value": "CHA"
+          },
+          {
+            "key": "MEMORIZE",
+            "value": "NO"
+          },
+          {
+            "key": "BONUS",
+            "value": "CASTERLEVEL|Sorcerer (DF)|CL"
+          },
+          {
+            "key": "SPELLLIST",
+            "value": "1|Sorcerer"
+          }
+        ]
+      },
+      {
+        "line": 142,
+        "head": "SUBCLASS:Sorcerer (Life)",
+        "raw_tokens": [
+          {
+            "key": "COST",
+            "value": "0"
+          }
+        ]
+      },
+      {
+        "line": 143,
+        "head": "SUBCLASSLEVEL:1",
+        "raw_tokens": [
+          {
+            "key": "SAB",
+            "value": "Available Shools (Abjuration, Conjuration, Divination, Transmutation)"
+          }
+        ]
+      },
+      {
+        "line": 144,
+        "head": "SUBCLASSLEVEL:1",
+        "raw_tokens": [
+          {
+            "key": "SAB",
+            "value": "Spell Mastery feat can only be applied to spells available in his bonded aspect."
+          }
+        ]
+      },
+      {
+        "line": 145,
+        "head": "SUBCLASSLEVEL:1",
+        "raw_tokens": [
+          {
+            "key": "SAB",
+            "value": "+2 bonus on Spellcraft checks to learn new spells within his bonded aspect"
+          },
+          {
+            "key": "SAB",
+            "value": "Silent Spell (1/day)"
+          }
+        ]
+      },
+      {
+        "line": 146,
+        "head": "SUBCLASSLEVEL:1",
+        "raw_tokens": [
+          {
+            "key": "SAB",
+            "value": "The experience cost for creating magic items from available schools is reduced by 10pct and increased 20pct from others."
+          }
+        ]
+      },
+      {
+        "line": 147,
+        "head": "SUBCLASSLEVEL:5",
+        "raw_tokens": [
+          {
+            "key": "SAB",
+            "value": "Still Spell (1/day)"
+          }
+        ]
+      },
+      {
+        "line": 148,
+        "head": "SUBCLASSLEVEL:10",
+        "raw_tokens": [
+          {
+            "key": "SAB",
+            "value": "Empower Spell (1/day)"
+          }
+        ]
+      },
+      {
+        "line": 149,
+        "head": "SUBCLASSLEVEL:15",
+        "raw_tokens": [
+          {
+            "key": "SAB",
+            "value": "Widen Spell (1/day)"
+          }
+        ]
+      },
+      {
+        "line": 150,
+        "head": "SUBCLASSLEVEL:20",
+        "raw_tokens": [
+          {
+            "key": "SAB",
+            "value": "Quicken Spell (1/day)"
+          }
+        ]
+      },
+      {
+        "line": 151,
+        "head": "SUBCLASS:Sorcerer (Entropy)",
+        "raw_tokens": [
+          {
+            "key": "COST",
+            "value": "0"
+          }
+        ]
+      },
+      {
+        "line": 152,
+        "head": "SUBCLASSLEVEL:1",
+        "raw_tokens": [
+          {
+            "key": "SAB",
+            "value": "Available Shools (Evocation, Necromancy, Transmutation)"
+          }
+        ]
+      },
+      {
+        "line": 153,
+        "head": "SUBCLASSLEVEL:1",
+        "raw_tokens": [
+          {
+            "key": "SAB",
+            "value": "Spell Mastery feat can only be applied to spells available in his bonded aspect."
+          }
+        ]
+      },
+      {
+        "line": 154,
+        "head": "SUBCLASSLEVEL:1",
+        "raw_tokens": [
+          {
+            "key": "SAB",
+            "value": "+2 bonus on Spellcraft checks to learn new spells within his bonded aspect"
+          },
+          {
+            "key": "SAB",
+            "value": "Silent Spell (1/day)"
+          }
+        ]
+      },
+      {
+        "line": 155,
+        "head": "SUBCLASSLEVEL:1",
+        "raw_tokens": [
+          {
+            "key": "SAB",
+            "value": "The experience cost for creating magic items from available schools is reduced by 10pct and increased 20pct from others."
+          }
+        ]
+      },
+      {
+        "line": 156,
+        "head": "SUBCLASSLEVEL:5",
+        "raw_tokens": [
+          {
+            "key": "SAB",
+            "value": "Still Spell (1/day)"
+          }
+        ]
+      },
+      {
+        "line": 157,
+        "head": "SUBCLASSLEVEL:10",
+        "raw_tokens": [
+          {
+            "key": "SAB",
+            "value": "Empower Spell (1/day)"
+          }
+        ]
+      },
+      {
+        "line": 158,
+        "head": "SUBCLASSLEVEL:15",
+        "raw_tokens": [
+          {
+            "key": "SAB",
+            "value": "Widen Spell (1/day)"
+          }
+        ]
+      },
+      {
+        "line": 159,
+        "head": "SUBCLASSLEVEL:20",
+        "raw_tokens": [
+          {
+            "key": "SAB",
+            "value": "Quicken Spell (1/day)"
+          }
+        ]
+      },
+      {
+        "line": 160,
+        "head": "SUBCLASS:Sorcerer (Dreams)",
+        "raw_tokens": [
+          {
+            "key": "COST",
+            "value": "0"
+          }
+        ]
+      },
+      {
+        "line": 161,
+        "head": "SUBCLASSLEVEL:1",
+        "raw_tokens": [
+          {
+            "key": "SAB",
+            "value": "Available Shools (Abjuration, Enchantment, Illusion, Transmutation)"
+          }
+        ]
+      },
+      {
+        "line": 162,
+        "head": "SUBCLASSLEVEL:1",
+        "raw_tokens": [
+          {
+            "key": "SAB",
+            "value": "Spell Mastery feat can only be applied to spells available in his bonded aspect."
+          }
+        ]
+      },
+      {
+        "line": 163,
+        "head": "SUBCLASSLEVEL:1",
+        "raw_tokens": [
+          {
+            "key": "SAB",
+            "value": "+2 bonus on Spellcraft checks to learn new spells within his bonded aspect"
+          },
+          {
+            "key": "SAB",
+            "value": "Silent Spell (1/day)"
+          }
+        ]
+      },
+      {
+        "line": 164,
+        "head": "SUBCLASSLEVEL:1",
+        "raw_tokens": [
+          {
+            "key": "SAB",
+            "value": "The experience cost for creating magic items from available schools is reduced by 10pct and increased 20pct from others."
+          }
+        ]
+      },
+      {
+        "line": 165,
+        "head": "SUBCLASSLEVEL:5",
+        "raw_tokens": [
+          {
+            "key": "SAB",
+            "value": "Still Spell (1/day)"
+          }
+        ]
+      },
+      {
+        "line": 166,
+        "head": "SUBCLASSLEVEL:10",
+        "raw_tokens": [
+          {
+            "key": "SAB",
+            "value": "Empower Spell (1/day)"
+          }
+        ]
+      },
+      {
+        "line": 167,
+        "head": "SUBCLASSLEVEL:15",
+        "raw_tokens": [
+          {
+            "key": "SAB",
+            "value": "Widen Spell (1/day)"
+          }
+        ]
+      },
+      {
+        "line": 168,
+        "head": "SUBCLASSLEVEL:20",
+        "raw_tokens": [
+          {
+            "key": "SAB",
+            "value": "Quicken Spell (1/day)"
+          }
+        ]
+      },
+      {
+        "line": 169,
+        "head": "SUBCLASS:Sorcerer (Dominion)",
+        "raw_tokens": [
+          {
+            "key": "COST",
+            "value": "0"
+          }
+        ]
+      },
+      {
+        "line": 170,
+        "head": "SUBCLASSLEVEL:1",
+        "raw_tokens": [
+          {
+            "key": "SAB",
+            "value": "Available Shools (Conjuration, Divination, Enchantment, Necromancy)"
+          }
+        ]
+      },
+      {
+        "line": 171,
+        "head": "SUBCLASSLEVEL:1",
+        "raw_tokens": [
+          {
+            "key": "SAB",
+            "value": "Spell Mastery feat can only be applied to spells available in his bonded aspect."
+          }
+        ]
+      },
+      {
+        "line": 172,
+        "head": "SUBCLASSLEVEL:1",
+        "raw_tokens": [
+          {
+            "key": "SAB",
+            "value": "+2 bonus on Spellcraft checks to learn new spells within his bonded aspect"
+          },
+          {
+            "key": "SAB",
+            "value": "Silent Spell (1/day)"
+          }
+        ]
+      },
+      {
+        "line": 173,
+        "head": "SUBCLASSLEVEL:1",
+        "raw_tokens": [
+          {
+            "key": "SAB",
+            "value": "The experience cost for creating magic items from available schools is reduced by 10pct and increased 20pct from others."
+          }
+        ]
+      },
+      {
+        "line": 174,
+        "head": "SUBCLASSLEVEL:5",
+        "raw_tokens": [
+          {
+            "key": "SAB",
+            "value": "Still Spell (1/day)"
+          }
+        ]
+      },
+      {
+        "line": 175,
+        "head": "SUBCLASSLEVEL:10",
+        "raw_tokens": [
+          {
+            "key": "SAB",
+            "value": "Empower Spell (1/day)"
+          }
+        ]
+      },
+      {
+        "line": 176,
+        "head": "SUBCLASSLEVEL:15",
+        "raw_tokens": [
+          {
+            "key": "SAB",
+            "value": "Widen Spell (1/day)"
+          }
+        ]
+      },
+      {
+        "line": 177,
+        "head": "SUBCLASSLEVEL:20",
+        "raw_tokens": [
+          {
+            "key": "SAB",
+            "value": "Quicken Spell (1/day)"
+          }
+        ]
+      },
+      {
+        "line": 178,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "5,3"
+          },
+          {
+            "key": "KNOWN",
+            "value": "4,2"
+          },
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Sorcerer ~ Familiar"
+          },
+          {
+            "key": "ABILITY",
+            "value": "FEAT|AUTOMATIC|Simple Weapon Proficiency"
+          }
+        ]
+      },
+      {
+        "line": 179,
+        "head": "2",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "6,4"
+          },
+          {
+            "key": "KNOWN",
+            "value": "5,2"
+          }
+        ]
+      },
+      {
+        "line": 180,
+        "head": "3",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "6,5"
+          },
+          {
+            "key": "KNOWN",
+            "value": "5,3"
+          }
+        ]
+      },
+      {
+        "line": 181,
+        "head": "4",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "6,6,3"
+          },
+          {
+            "key": "KNOWN",
+            "value": "6,3,1"
+          }
+        ]
+      },
+      {
+        "line": 182,
+        "head": "5",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "6,6,4"
+          },
+          {
+            "key": "KNOWN",
+            "value": "6,4,2"
+          }
+        ]
+      },
+      {
+        "line": 183,
+        "head": "6",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "6,6,5,3"
+          },
+          {
+            "key": "KNOWN",
+            "value": "7,4,2,1"
+          }
+        ]
+      },
+      {
+        "line": 184,
+        "head": "7",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "6,6,6,4"
+          },
+          {
+            "key": "KNOWN",
+            "value": "7,5,3,2"
+          }
+        ]
+      },
+      {
+        "line": 185,
+        "head": "8",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "6,6,6,5,3"
+          },
+          {
+            "key": "KNOWN",
+            "value": "8,5,3,2,1"
+          }
+        ]
+      },
+      {
+        "line": 186,
+        "head": "9",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "6,6,6,6,4"
+          },
+          {
+            "key": "KNOWN",
+            "value": "8,5,4,3,2"
+          }
+        ]
+      },
+      {
+        "line": 187,
+        "head": "10",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "6,6,6,6,5,3"
+          },
+          {
+            "key": "KNOWN",
+            "value": "9,5,4,3,2,1"
+          }
+        ]
+      },
+      {
+        "line": 188,
+        "head": "11",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "6,6,6,6,6,4"
+          },
+          {
+            "key": "KNOWN",
+            "value": "9,5,5,4,3,2"
+          }
+        ]
+      },
+      {
+        "line": 189,
+        "head": "12",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "6,6,6,6,6,5,3"
+          },
+          {
+            "key": "KNOWN",
+            "value": "9,5,5,4,3,2,1"
+          }
+        ]
+      },
+      {
+        "line": 190,
+        "head": "13",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "6,6,6,6,6,6,4"
+          },
+          {
+            "key": "KNOWN",
+            "value": "9,5,5,4,4,3,2"
+          }
+        ]
+      },
+      {
+        "line": 191,
+        "head": "14",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "6,6,6,6,6,6,5,3"
+          },
+          {
+            "key": "KNOWN",
+            "value": "9,5,5,4,4,3,2,1"
+          }
+        ]
+      },
+      {
+        "line": 192,
+        "head": "15",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "6,6,6,6,6,6,6,4"
+          },
+          {
+            "key": "KNOWN",
+            "value": "9,5,5,4,4,4,3,2"
+          }
+        ]
+      },
+      {
+        "line": 193,
+        "head": "16",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "6,6,6,6,6,6,6,5,3"
+          },
+          {
+            "key": "KNOWN",
+            "value": "9,5,5,4,4,4,3,2,1"
+          }
+        ]
+      },
+      {
+        "line": 194,
+        "head": "17",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "6,6,6,6,6,6,6,6,4"
+          },
+          {
+            "key": "KNOWN",
+            "value": "9,5,5,4,4,4,3,3,2"
+          }
+        ]
+      },
+      {
+        "line": 195,
+        "head": "18",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "6,6,6,6,6,6,6,6,5,3"
+          },
+          {
+            "key": "KNOWN",
+            "value": "9,5,5,4,4,4,3,3,2,1"
+          }
+        ]
+      },
+      {
+        "line": 196,
+        "head": "19",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "6,6,6,6,6,6,6,6,6,4"
+          },
+          {
+            "key": "KNOWN",
+            "value": "9,5,5,4,4,4,3,3,3,2"
+          }
+        ]
+      },
+      {
+        "line": 197,
+        "head": "20",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "6,6,6,6,6,6,6,6,6,6"
+          },
+          {
+            "key": "KNOWN",
+            "value": "9,5,5,4,4,4,3,3,3,3"
+          }
+        ]
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/fantasy_flight_games/dawn_forge/dawn_forge_campaign_setting/dawnforge_classes.lst",
+    "sha256": "bbc1ac6d610147856767b1d5acd6234d08440dbedd1ec80e1df4d0a025d47b32",
+    "line": 137,
+    "record_key": "Sorcerer (DF)"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

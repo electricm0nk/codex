@@ -1,0 +1,150 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:57:34Z",
+  "data": {
+    "key": "Astral Steed",
+    "name": "Astral Steed",
+    "description": "Call a horselike creature from the astral plane to ride",
+    "raw_tokens": [
+      {
+        "key": "TYPE",
+        "value": "Psionic"
+      },
+      {
+        "key": "CLASSES",
+        "value": "Psion=3"
+      },
+      {
+        "key": "STAT",
+        "value": "DEX"
+      },
+      {
+        "key": "SCHOOL",
+        "value": "Psychoportation"
+      },
+      {
+        "key": "COMPS",
+        "value": "Ma"
+      },
+      {
+        "key": "CASTTIME",
+        "value": "10 minutes"
+      },
+      {
+        "key": "RANGE",
+        "value": "0 ft."
+      },
+      {
+        "key": "TARGETAREA",
+        "value": "One quasi-real, horselike creature"
+      },
+      {
+        "key": "DURATION",
+        "value": "(CASTERLEVEL) hours"
+      },
+      {
+        "key": "SAVEINFO",
+        "value": "None"
+      },
+      {
+        "key": "SPELLRES",
+        "value": "No"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "srdpsionicpowersabc"
+      },
+      {
+        "key": "DESC",
+        "value": "Call a horselike creature from the astral plane to ride|!PRERULE:1,DisplayFullSpell"
+      }
+    ],
+    "mods": [
+      {
+        "path": "3e/wizards_of_the_coast/srd/psionics/srd_spells_psionic.lst",
+        "line": 348,
+        "raw_tokens": [
+          {
+            "key": "DESC",
+            "value": "The manifester calls a quasi-real, horselike creature from the Astral Plane. The steed can be ridden only by the manifester or by the one person for whom the manifester specifically calls the mount. An astral steed does not fight, but all normal animals shun it and refuse to attack it. The mount has an Armor Class of 18 (-1 size, +4 natural armor, +5 Dex) and 7 hit points +1 hit point per manifester level. If it loses all its hit points, the steed disappears. A astral steed has a speed of 20 feet per manifester level, to a maximum of 240 feet. It can bear its rider's weight plus up to 10 pounds per manifester level. These mounts gain certain powers according to manifester level. A mount's abilities include those of mounts of lower manifester levels. 8th Level: The mount can ride over sandy, muddy, or even swampy ground without difficulty or decrease in speed. 10th Level: The mount can ride over water as if it were firm, dry ground. 12th Level: The mount can ride in the air as if it were firm land, so chasms and the like can be crossed without benefit of a bridge. The mount cannot simply take off and fly. It can only ride horizontally across the air. After 1 round in the air, the mount falls. 14th Level: The mount can fly at its speed. It has a maneuverability rating of average.|PRERULE:1,DisplayFullSpell"
+          }
+        ]
+      }
+    ],
+    "effective_tokens": [
+      {
+        "key": "TYPE",
+        "value": "Psionic"
+      },
+      {
+        "key": "CLASSES",
+        "value": "Psion=3"
+      },
+      {
+        "key": "STAT",
+        "value": "DEX"
+      },
+      {
+        "key": "SCHOOL",
+        "value": "Psychoportation"
+      },
+      {
+        "key": "COMPS",
+        "value": "Ma"
+      },
+      {
+        "key": "CASTTIME",
+        "value": "10 minutes"
+      },
+      {
+        "key": "RANGE",
+        "value": "0 ft."
+      },
+      {
+        "key": "TARGETAREA",
+        "value": "One quasi-real, horselike creature"
+      },
+      {
+        "key": "DURATION",
+        "value": "(CASTERLEVEL) hours"
+      },
+      {
+        "key": "SAVEINFO",
+        "value": "None"
+      },
+      {
+        "key": "SPELLRES",
+        "value": "No"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "srdpsionicpowersabc"
+      },
+      {
+        "key": "DESC",
+        "value": "Call a horselike creature from the astral plane to ride|!PRERULE:1,DisplayFullSpell"
+      },
+      {
+        "key": "DESC",
+        "value": "The manifester calls a quasi-real, horselike creature from the Astral Plane. The steed can be ridden only by the manifester or by the one person for whom the manifester specifically calls the mount. An astral steed does not fight, but all normal animals shun it and refuse to attack it. The mount has an Armor Class of 18 (-1 size, +4 natural armor, +5 Dex) and 7 hit points +1 hit point per manifester level. If it loses all its hit points, the steed disappears. A astral steed has a speed of 20 feet per manifester level, to a maximum of 240 feet. It can bear its rider's weight plus up to 10 pounds per manifester level. These mounts gain certain powers according to manifester level. A mount's abilities include those of mounts of lower manifester levels. 8th Level: The mount can ride over sandy, muddy, or even swampy ground without difficulty or decrease in speed. 10th Level: The mount can ride over water as if it were firm, dry ground. 12th Level: The mount can ride in the air as if it were firm land, so chasms and the like can be crossed without benefit of a bridge. The mount cannot simply take off and fly. It can only ride horizontally across the air. After 1 round in the air, the mount falls. 14th Level: The mount can fly at its speed. It has a maneuverability rating of average.|PRERULE:1,DisplayFullSpell"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/wizards_of_the_coast/srd/psionics/srd_spells_psionic.lst",
+    "sha256": "ed72e3f02073614a34e6876366c9caf6a1d53798152b4cff66f823979b85a4b6",
+    "line": 28,
+    "record_key": "Astral Steed"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

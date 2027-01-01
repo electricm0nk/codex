@@ -1,0 +1,31 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T03:04:07Z",
+  "data": {
+    "key": "Abeyance",
+    "category": "Blood Hex",
+    "name": "Abeyance",
+    "description": "You can disrupt your opponent's connection to its own magical power. As a standard action, you can drain the innate magical ability of a creature you've dealt damage to with a metal weapon since the beginning of your last turn. That creature must succeed at a Will save (DC) or be unable to access any spell-like abilities it can use more than once per day, until it is healed of all hit point damage, or up to a maximum duration of 1 minute. You can target a creature with the same blood hex at most once every 24 hours, whether it is affected by the blood hex or not. You can use blood hexes per day. You can use the same blood hex multiple times, as long as you don't exceed your total uses of blood hexes for the day. [Special] If a shaman or witch uses this blood hex, the target is unable to use any of its spell-like abilities for the hex's duration. A shaman or witch can use blood hexes an unlimited number of times per day, but still cannot target the same creature with the same blood hex more than once every 24 hours.",
+    "prerequisites": [
+      "PREVARGTEQ:PreStatScore_INT,13",
+      "PRESKILL:2,Spellcraft=5,Use Magic Device=1"
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/magic_tactics_toolbox/magtt_feats.lst",
+    "sha256": "f67788b5f4340cc66bd71a7f097386a4fd9dc96caf80741690918a5d05c6db7a",
+    "line": 9,
+    "record_key": "Abeyance"
+  },
+  "wiring_class": "derived",
+  "wiring_class_signals": [
+    "derived:prose_expr",
+    "derived:prose_formula_segment",
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

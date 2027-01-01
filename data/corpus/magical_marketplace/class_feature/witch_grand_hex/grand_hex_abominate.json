@@ -1,0 +1,72 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T06:47:31Z",
+  "data": {
+    "key": "Witch Grand Hex ~ Abominate",
+    "name": "Grand Hex - Abominate",
+    "class": "Witch Grand Hex",
+    "description": "DC %1 |WitchHexDC_Abominate The witch transforms a creature within 30 feet into an aberration. This hex acts as baleful polymorph, except the target is transmuted into a Small, Medium, or Large aberration. The target's abilities are modified as monstrous physique IV. Whether or not its save is successful, a creature cannot be the target of this hex again for 1 day.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Witch Grand Hex ~ Abominate"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "SpecialQuality.Spelllike.WitchHex.GrandHex"
+      },
+      {
+        "key": "PREMULT",
+        "value": "1,[PREVARGTEQ:WitchGrandHexQualify,1],[PREVARGTEQ:WitchHexAbilityLVL,18]"
+      },
+      {
+        "key": "DEFINE",
+        "value": "WitchHexDC_Abominate|0"
+      },
+      {
+        "key": "DESC",
+        "value": "DC %1 |WitchHexDC_Abominate"
+      },
+      {
+        "key": "DESC",
+        "value": "The witch transforms a creature within 30 feet into an aberration. This hex acts as baleful polymorph, except the target is transmuted into a Small, Medium, or Large aberration. The target's abilities are modified as monstrous physique IV. Whether or not its save is successful, a creature cannot be the target of this hex again for 1 day."
+      },
+      {
+        "key": "ABILITY",
+        "value": "Ability Focus|AUTOMATIC|Witch Hex ~ Abominate"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|WitchHexDC_Abominate|WitchHexDC"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|WitchHexDC_Abominate|2|PREABILITY:1,CATEGORY=FEAT,Ability Focus(Witch Hex ~ Abominate)"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.28"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/magical_marketplace/mm_abilities_class.lst",
+    "sha256": "846127760d48ac05a4f56b030eabb02cf15ddb6c81d750860ae52df90f052fa8",
+    "line": 60,
+    "record_key": "Witch Grand Hex ~ Abominate"
+  },
+  "wiring_class": "computed",
+  "wiring_class_signals": [
+    "computed:pre_guard"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

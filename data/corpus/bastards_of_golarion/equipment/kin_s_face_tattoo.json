@@ -1,0 +1,43 @@
+{
+  "codex_generated_name": false,
+  "completeness": "chassis_only",
+  "data": {
+    "category": "General",
+    "cost_gp": 1600.0,
+    "description": null,
+    "key": "Kin's Face Tattoo",
+    "name": "Kin's Face Tattoo",
+    "raw_bonus_chains": [],
+    "raw_tokens": [
+      {
+        "key": "TYPE",
+        "value": "Magic.Wondrous.Tattoo Head"
+      },
+      {
+        "key": "COST",
+        "value": "1600"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.11"
+      }
+    ],
+    "weight_lbs": null
+  },
+  "ingested_at": "2026-12-24T03:03:29Z",
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "population": "in_scope",
+  "source": {
+    "kind": "lst_token",
+    "line": 14,
+    "path": "pathfinder/paizo/player_companion/bastards_of_golarion/bog_equip_general.lst",
+    "record_key": "Kin's Face Tattoo",
+    "sha256": "cbb063f86e02b700ed8cce76659436f4942c18e2eceb2e743fd156e2e0bcd510"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:literal_magnitudes_only"
+  ]
+}

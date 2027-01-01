@@ -1,0 +1,32 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "data": {
+    "key": "Run",
+    "name": "Run",
+    "description": null,
+    "mod_of": {
+      "kind": "feat",
+      "key": "Run",
+      "category": "Feat"
+    },
+    "raw_tokens": [
+      {
+        "key": "TYPE",
+        "value": "QuestionerFeat"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/fantasy_flight_games/legends_and_lairs/path_of_shadow/pathshadow_feats_mod.lst",
+    "sha256": "1f68846679467d2ad26b4d70388ffe7bf2437f440ed82f6e08076de12abbcd04",
+    "line": 11,
+    "record_key": "CATEGORY=Feat|Run.MOD"
+  },
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

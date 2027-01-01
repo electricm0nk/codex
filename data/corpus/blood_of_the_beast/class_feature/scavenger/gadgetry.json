@@ -1,0 +1,64 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-16T00:51:41Z",
+  "data": {
+    "key": "Scavenger ~ Gadgetry",
+    "name": "Gadgetry",
+    "class": "Investigator",
+    "description": "A scavenger is a master of mechanical arts rather than alchemical ones, and he gains a competence bonus on Craft (clockwork) checks equal to his class level. He can use Knowledge (engineering) to identify wondrous items as if using detect magic and Spellcraft. A scavenger does not gain any bonuses to or special uses of the Craft (alchemy) skill. Rather than prepare his extracts as consumable liquids, a scavenger constructs small, single-use devices infused with bits of his own magic aura to achieve the same effects. Alchemist and investigator discoveries that affect extracts result in identical effects on a scavenger's gadgets (such as the infusion discovery, which would allow another creature to use a gadget, just as it would allow that creature to use an extract). This ability modifies alchemy.|ScavengerClockworkBonus",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Scavenger ~ Gadgetry"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Investigator Class Feature.ScavengerClassFeatures.SpecialQuality.Supernatural"
+      },
+      {
+        "key": "DEFINE",
+        "value": "ScavengerClockworkBonus|0"
+      },
+      {
+        "key": "DESC",
+        "value": "A scavenger is a master of mechanical arts rather than alchemical ones, and he gains a competence bonus on Craft (clockwork) checks equal to his class level. He can use Knowledge (engineering) to identify wondrous items as if using detect magic and Spellcraft. A scavenger does not gain any bonuses to or special uses of the Craft (alchemy) skill. Rather than prepare his extracts as consumable liquids, a scavenger constructs small, single-use devices infused with bits of his own magic aura to achieve the same effects. Alchemist and investigator discoveries that affect extracts result in identical effects on a scavenger's gadgets (such as the infusion discovery, which would allow another creature to use a gadget, just as it would allow that creature to use an extract). This ability modifies alchemy.|ScavengerClockworkBonus"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|ScavengerClockworkBonus|InvestigatorLVL"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.21"
+      },
+      {
+        "key": "TYPE",
+        "value": "PFSLegal"
+      },
+      {
+        "key": "PRETYPE",
+        "value": "1,PFSLegal"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/blood_of_the_beast/botb_abilities_class.lst",
+    "sha256": "d2d24209b4a19a9f3fa7171cd3f015de0fe07c16a9dfeb9ebfa9a54b44707cc6",
+    "line": 632,
+    "record_key": "Scavenger ~ Gadgetry"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:literal_magnitudes_only"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

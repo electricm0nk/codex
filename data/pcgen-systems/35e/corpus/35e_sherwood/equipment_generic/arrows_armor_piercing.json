@@ -1,0 +1,48 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:21:25Z",
+  "data": {
+    "key": "Arrows (Armor Piercing)",
+    "name": "Arrows (Armor Piercing)",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "OUTPUTNAME",
+        "value": "Arrows, Armor Piercing"
+      },
+      {
+        "key": "TYPE",
+        "value": "Invention.Lesser"
+      },
+      {
+        "key": "COST",
+        "value": "0.6"
+      },
+      {
+        "key": "WT",
+        "value": "3"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.37"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/battlefield_press/sherwood/sherwood_equip.lst",
+    "sha256": "f43f5cf8139b5d85168ea53c592ff5f6b0cae133bcaf320f9d9434403084aeae",
+    "line": 8,
+    "record_key": "Arrows (Armor Piercing)"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

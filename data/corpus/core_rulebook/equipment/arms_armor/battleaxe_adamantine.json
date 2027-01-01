@@ -5,10 +5,16 @@
   "data": {
     "key": "Battleaxe (Adamantine)",
     "category": "arms_armor",
-    "name": "Battleaxe (Base)",
+    "name": "Adamantine Battleaxe",
     "cost_gp": 3010.0,
     "weight_lbs": null,
-    "description": "This nonmagical axe is made out of adamantine. As a masterwork weapon, it has a +1 enhancement bonus on attack rolls."
+    "description": "This nonmagical axe is made out of adamantine. As a masterwork weapon, it has a +1 enhancement bonus on attack rolls.",
+    "raw_tokens": [
+      {
+        "key": "BASEITEM",
+        "value": "Battleaxe (Base)"
+      }
+    ]
   },
   "source": {
     "kind": "lst_corrected_ingest",

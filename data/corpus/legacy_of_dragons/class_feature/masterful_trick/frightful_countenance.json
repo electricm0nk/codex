@@ -1,0 +1,56 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T06:47:31Z",
+  "data": {
+    "key": "Masterful Trick ~ Frightful Countenance",
+    "name": "Frightful Countenance",
+    "class": "Masterful Trick",
+    "description": "The subject's appearance changes into that which frightens an attacker to the core. The mindwyrm mesmer can trigger this trick when the subject is targeted by an attack or by a spell that requires an attack roll. The attacker must succeed at a Will save (DC %1) or the attack misses and the attacker immediately becomes shaken for 1d4 rounds. This is a mind-affecting fear effect.|MesmeristTrickDC",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Masterful Trick ~ Frightful Countenance"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "MesmeristTrick.SpecialQuality"
+      },
+      {
+        "key": "PREABILITY",
+        "value": "1,CATEGORY=Special Ability,Mesmerist ~ Masterful Tricks"
+      },
+      {
+        "key": "PREABILITY",
+        "value": "1,CATEGORY=Archetype,Mesmerist Archetype ~ Mindwyrm Mesmer"
+      },
+      {
+        "key": "DESC",
+        "value": "The subject's appearance changes into that which frightens an attacker to the core. The mindwyrm mesmer can trigger this trick when the subject is targeted by an attack or by a spell that requires an attack roll. The attacker must succeed at a Will save (DC %1) or the attack misses and the attacker immediately becomes shaken for 1d4 rounds. This is a mind-affecting fear effect.|MesmeristTrickDC"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.13"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/legacy_of_dragons/support/lod_abilities_class_oa.lst",
+    "sha256": "aa9b5faa6c5d00fd9b87a875c9fd49c0322b08ce27fe2e647a1850243811b313",
+    "line": 18,
+    "record_key": "Masterful Trick ~ Frightful Countenance"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

@@ -1,0 +1,120 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:59:37Z",
+  "data": {
+    "key": "Slug Fiend",
+    "name": "Slug Fiend",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "SIZE",
+        "value": "H"
+      },
+      {
+        "key": "MOVE",
+        "value": "Walk,10"
+      },
+      {
+        "key": "FACE",
+        "value": "15"
+      },
+      {
+        "key": "REACH",
+        "value": "15"
+      },
+      {
+        "key": "VISION",
+        "value": "Darkvision (60')"
+      },
+      {
+        "key": "BONUS",
+        "value": "COMBAT|AC|16|TYPE=NaturalArmor"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|STR|20"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|DEX|-6"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|CON|8"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|WIS|-2"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|INT,CHA|-4"
+      },
+      {
+        "key": "MONCSKILL",
+        "value": "Intimidate|Knowledge (Arcane Lore)|Listen|Spot"
+      },
+      {
+        "key": "NATURALATTACKS",
+        "value": "Slam,Weapon.Melee.Bludgeoning,*1,2d6"
+      },
+      {
+        "key": "SAB",
+        "value": "Telepathy (Su)"
+      },
+      {
+        "key": "SAB",
+        "value": "Instill Sloth (Su)"
+      },
+      {
+        "key": "SAB",
+        "value": "Slow (Su)"
+      },
+      {
+        "key": "DR",
+        "value": "5/+1"
+      },
+      {
+        "key": "DR",
+        "value": "10/Bludgeoning"
+      },
+      {
+        "key": "MONSTERCLASS",
+        "value": "Outsider:8"
+      },
+      {
+        "key": "RACETYPE",
+        "value": "Fiend.Outsider"
+      },
+      {
+        "key": "TEMPLATE",
+        "value": "Outsider"
+      },
+      {
+        "key": "CR",
+        "value": "4"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.83"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "modern/rpg_objects/blood_and_relics/bnr2_race.lst",
+    "sha256": "f7dca7b89b863c373aed77747e1aafe8fbaf0cee8498956b1567ab997ad13d1e",
+    "line": 19,
+    "record_key": "Slug Fiend"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

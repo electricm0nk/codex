@@ -1,0 +1,64 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:22:14Z",
+  "data": {
+    "key": "Sanctum ~ Spirit-tie",
+    "name": "Sanctum / Spirit-tie",
+    "description": "(+3 CP) summons the character back to the Sanctum after dying, where he or she can hopefully be revived (or he or she has a pre-existing resurrection method). This prevents the character from moving on to the afterlife unless he or she wishes it.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Sanctum ~ Spirit-tie"
+      },
+      {
+        "key": "SORTKEY",
+        "value": "Sanctum_1d"
+      },
+      {
+        "key": "OUTPUTNAME",
+        "value": "Sanctum / Spirit-tie"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "General.EclipseAbilityOutput.Abilities.Corruptable"
+      },
+      {
+        "key": "PREABILITY",
+        "value": "1,CATEGORY=Special Ability,Sanctum"
+      },
+      {
+        "key": "DESC",
+        "value": "(+3 CP) summons the character back to the Sanctum after dying, where he or she can hopefully be revived (or he or she has a pre-existing resurrection method). This prevents the character from moving on to the afterlife unless he or she wishes it."
+      },
+      {
+        "key": "COST",
+        "value": "3"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.42"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/distant_horizons_games/eclipse_d20_classless/eclipse_abilities.lst",
+    "sha256": "21e88645f8d6f1ba5d17efb01ba03ddfb8704cd56abbc8052133373690a6652c",
+    "line": 688,
+    "record_key": "Sanctum ~ Spirit-tie"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

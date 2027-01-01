@@ -1,0 +1,44 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:20:42Z",
+  "data": {
+    "key": "Friends in high places",
+    "name": "Friends in high places",
+    "description": "Select a number of nobles or rulers equal to his Charisma bonus.  These rulers are staunch, close allies.  They have a +10 loyalty bonus toward the mastermind.  In game terms, the allies act as if under the effects of charm person.  They must have the same alignment as the mastermind along the good - neutral - evil axis.",
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "SpecialQuality"
+      },
+      {
+        "key": "VISIBLE",
+        "value": "YES"
+      },
+      {
+        "key": "DESC",
+        "value": "Select a number of nobles or rulers equal to his Charisma bonus.  These rulers are staunch, close allies.  They have a +10 loyalty bonus toward the mastermind.  In game terms, the allies act as if under the effects of charm person.  They must have the same alignment as the mastermind along the good - neutral - evil axis."
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/alderac_entertainment_group/empire/empire_abilities.lst",
+    "sha256": "2308d513d54606d1dd0c98bb5a660db9a0729da3ab1014ddb0e4d073e574b7cd",
+    "line": 24,
+    "record_key": "Friends in high places"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

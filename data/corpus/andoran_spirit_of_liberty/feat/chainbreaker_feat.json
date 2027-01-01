@@ -1,0 +1,30 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T03:04:07Z",
+  "data": {
+    "key": "Chainbreaker ~ Feat",
+    "category": "Achievement",
+    "name": "Chainbreaker",
+    "description": "When in combat with an opponent that you know owns or trades in slaves, once per round you may add to damage rolls for a melee attack, ranged attack, or targeted spell against that opponent. When in combat with an opponent that you know owns or trades in slaves, once per round you may add to damage rolls for a melee attack, ranged attack, or targeted spell against that opponent.",
+    "prerequisites": [
+      "PRETEXT:Over the course of at least five different occasions, free a cumulative total of 50+ sentient being held in unjust captivity."
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/andoran_spirit_of_liberty/asol_feats.lst",
+    "sha256": "265757f65c1da50c529945cbf7437f1f56f574ce0966cbfe562d111212ff498a",
+    "line": 10,
+    "record_key": "Chainbreaker ~ Feat"
+  },
+  "wiring_class": "derived",
+  "wiring_class_signals": [
+    "derived:prose_expr",
+    "derived:prose_formula_segment",
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

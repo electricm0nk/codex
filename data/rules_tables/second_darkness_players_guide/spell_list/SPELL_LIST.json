@@ -1,0 +1,41 @@
+{
+  "format": "codex.rules_tables/1",
+  "table": "second_darkness_players_guide/spell_list/SPELL_LIST",
+  "licence": {
+    "license": "OGL",
+    "book": "second_darkness_players_guide",
+    "screen": "pi_screening::classify_field",
+    "pi_hits": [],
+    "redacted": []
+  },
+  "rows": [
+    {
+      "key": "Codespeak",
+      "name_pi_line": null,
+      "school": "Transmutation",
+      "level": 2,
+      "description": "Upon casting this spell, all recipients gain the ability to speak a new language."
+    },
+    {
+      "key": "Hidden Knowledge",
+      "name_pi_line": null,
+      "school": "Transmutation",
+      "level": 2,
+      "description": "This subtle but useful spell allows the caster to safeguard important knowledge--even from himself."
+    },
+    {
+      "key": "Impede Speech",
+      "name_pi_line": null,
+      "school": "Necromancy",
+      "level": 2,
+      "description": "This minor curse interferes with the target's ability to speak."
+    },
+    {
+      "key": "Pattern Recognition",
+      "name_pi_line": null,
+      "school": "Transmutation",
+      "level": 1,
+      "description": "Pattern recognition allows you to notice unusual breaks in the patterns of stones in a wall, boards in a floor, cracks in glass, trees in a forest, or similar interruptions."
+    }
+  ]
+}

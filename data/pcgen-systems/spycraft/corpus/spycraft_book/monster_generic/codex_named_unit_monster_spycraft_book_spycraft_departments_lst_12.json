@@ -1,0 +1,99 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-26T20:03:45Z",
+  "data": {
+    "key": "Codex-Named Unit (monster_spycraft_book_spycraft_departments_lst_12)",
+    "name": "Codex-Named Unit (monster_spycraft_book_spycraft_departments_lst_12)",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "NAMEISPI",
+        "value": "YES"
+      },
+      {
+        "key": "STARTFEATS",
+        "value": "1"
+      },
+      {
+        "key": "SIZE",
+        "value": "M"
+      },
+      {
+        "key": "MOVE",
+        "value": "Walk,30"
+      },
+      {
+        "key": "REACH",
+        "value": "5"
+      },
+      {
+        "key": "LANGBONUS",
+        "value": "ALL"
+      },
+      {
+        "key": "BONUS",
+        "value": "ABILITYPOOL|[redacted PI] Feat|1"
+      },
+      {
+        "key": "BONUS",
+        "value": "ABILITYPOOL|Computer Espionage Selection|1"
+      },
+      {
+        "key": "BONUS",
+        "value": "SKILL|Computers,Electronics|(TL/4)+1|TYPE=Department"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|INT|2"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|WIS|-2"
+      },
+      {
+        "key": "CSKILL",
+        "value": "TYPE=Background"
+      },
+      {
+        "key": "AUTO",
+        "value": "LANG|English"
+      },
+      {
+        "key": "RACETYPE",
+        "value": "Department"
+      },
+      {
+        "key": "TEMPLATE",
+        "value": "Agent"
+      },
+      {
+        "key": "CR",
+        "value": "1/2"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.18"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "spycraft/crafty_games/spycraft/spycraft/spycraft_departments.lst",
+    "sha256": "c030dd60ebf7de7b5802f43e4cd8161b5dbea1e5f4d3a0b51c6db222445a1213",
+    "line": 12,
+    "record_key": "Codex-Named Unit (monster_spycraft_book_spycraft_departments_lst_12)"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "PI-REDACTED",
+  "pi_field": "name,raw_tokens",
+  "pi_marker": "redacted",
+  "codex_generated_name": true,
+  "rename": {
+    "reason": "name_pi_blocked",
+    "coordinate": "spycraft_book:spycraft_departments.lst:12"
+  }
+}

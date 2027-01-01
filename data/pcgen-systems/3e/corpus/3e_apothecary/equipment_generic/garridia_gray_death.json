@@ -1,0 +1,44 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:51:27Z",
+  "data": {
+    "key": "Garridia (Gray Death)",
+    "name": "Garridia (Gray Death)",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "TYPE",
+        "value": "Goods.Poison.Consumable.Nerve"
+      },
+      {
+        "key": "COST",
+        "value": "1200"
+      },
+      {
+        "key": "WT",
+        "value": "0"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.3 - apothecary_notes_vol1.pdf"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/auran_d20/apothecary_notes/apothecaryequippotionspoisons.lst",
+    "sha256": "7bfbafa096c4d3f98d63f4d7d105a3a9d0270b13b09500e12a61cb2c03e4ce9b",
+    "line": 7,
+    "record_key": "Garridia (Gray Death)"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

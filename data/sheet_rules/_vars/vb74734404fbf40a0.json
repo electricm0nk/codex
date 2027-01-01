@@ -1,0 +1,1 @@
+{"var":"vb74734404fbf40a0","label":"Animal Focus Frog Disabled","declared_by":["advanced_class_guide:class_feature:hunter_animal_focus_frog","disciples_doctrine:ability:hunter_animal_focus_frog"],"contributions":[{"rule_id":"disciples_doctrine:trait:codex_named_unit_trait_disciples_doctrine_dd_abilities_lst_27","expr":{"Const":1},"when":"Always"}],"provenance":{}}

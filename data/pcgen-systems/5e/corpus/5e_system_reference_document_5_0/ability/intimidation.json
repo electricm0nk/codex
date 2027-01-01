@@ -1,0 +1,48 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-27T01:05:02Z",
+  "data": {
+    "key": "Intimidation",
+    "name": "Intimidation",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "Skill"
+      },
+      {
+        "key": "TYPE",
+        "value": "Skill Proficiency"
+      },
+      {
+        "key": "!PRECSKILL",
+        "value": "1,Intimidation"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|SkillProf_Intimidation|Proficiency_Bonus|TYPE=Class"
+      },
+      {
+        "key": "CSKILL",
+        "value": "Intimidation"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "5e/wizards_of_the_coast/srd5/srd5_abilities.lst",
+    "sha256": "d70d846e11d73d2aa5e5ec74bd831ff7faef32eaaf9a10829a44544c3de11bdb",
+    "line": 236,
+    "record_key": "Intimidation"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

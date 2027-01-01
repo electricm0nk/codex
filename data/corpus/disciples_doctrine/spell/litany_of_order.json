@@ -1,0 +1,26 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T06:45:11Z",
+  "data": {
+    "key": "Litany of Order",
+    "school": "Evocation",
+    "level": 2,
+    "description": "By shouting a forceful litany of strictures, you make a chaotic creature more susceptible to the attacks of lawful creatures. If the target is chaotic, it takes double the normal damage from attacks made by creatures that have a lawful aura from a class feature or by creatures that have the lawful subtype. If the target also has the chaotic subtype, when it is hit with attacks made by creatures with a lawful aura, it is also sickened for 1 round. If this spell targets a nonchaotic creature (or one that lacks the chaotic subtype), it has no effect and the spell is wasted. While subject to this spell, the target cannot be the target of another spell that has the word \"litany\" in the title."
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/disciples_doctrine/dd_spells.lst",
+    "sha256": "a62be7dab2dd8625aef2e0e6d05c689db6ae0da1261b03819063647383fc2d37",
+    "line": 16,
+    "record_key": "Litany of Order"
+  },
+  "wiring_class": "derived",
+  "wiring_class_signals": [
+    "derived:range_keyword"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

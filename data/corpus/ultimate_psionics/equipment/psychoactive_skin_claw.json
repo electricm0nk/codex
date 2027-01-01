@@ -5,7 +5,7 @@
     "cost_gp": 16000.0,
     "description": "Claws of the Beast at will, as free action.  Only for Psychic Warrior.",
     "key": "Psychoactive Skin (Claw)",
-    "name": "Skin of the [NAME]",
+    "name": "Psychoactive Skin (Claw)",
     "raw_bonus_chains": [],
     "raw_tokens": [
       {

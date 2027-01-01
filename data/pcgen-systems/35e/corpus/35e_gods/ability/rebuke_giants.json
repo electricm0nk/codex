@@ -1,0 +1,92 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-26T22:38:24Z",
+  "data": {
+    "key": "Rebuke Giants",
+    "name": "Rebuke Giants",
+    "description": "%1/day (turn level %2) (turn damage %3d%4+%5)",
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Turning.TurnGiant"
+      },
+      {
+        "key": "VISIBLE",
+        "value": "NO"
+      },
+      {
+        "key": "DEFINE",
+        "value": "TurnTimesGiant|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "TurnLevelGiant|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "TurnDiceGiant|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "TurnDieSizeGiant|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "TurnDamagePlusGiant|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "TurnCheckGiant|0"
+      },
+      {
+        "key": "DESC",
+        "value": "%1/day (turn level %2) (turn damage %3d%4+%5)|TurnTimesGiant|TurnLevelGiant|TurnDiceGiant|TurnDieSizeGiant|TurnDamagePlusGiant"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|TurnTimesGiant|TurnTimesBase"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|TurnLevelGiant|TurnLevelBase"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|TurnDiceGiant|TurnDiceBase"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|TurnDieSizeGiant|TurnDieSizeBase"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|TurnDamagePlusGiant|TurnDamagePlusBase"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|TurnCheckGiant|TurnCheckBase"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/alderac_entertainment_group/gods/aeg_gods_abilities.lst",
+    "sha256": "e927c5ac70b5cef09e8bd00279e47c039c676b80128cba63bfbd5a53a52d795e",
+    "line": 6,
+    "record_key": "Rebuke Giants"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

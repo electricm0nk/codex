@@ -1,0 +1,48 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:22:14Z",
+  "data": {
+    "key": "Action Hero ~ Influence",
+    "name": "Action Hero / Influence",
+    "description": "allows you to spend AP to manipulate largescale events. For example, a minor change, such as getting the taxes on a village reduced or forgiven for a year, would cost 1 AP. Getting backing for an expedition or getting someone pardoned for a fairly serious offence might cost 3. Impressive requests, such as a raid or rescue expedition across a border, cost 6. Major changes, such as settling an inheritance dispute or getting a grant of lands might cost 10. Huge changes, such as getting a modest war started or settled, cost 15. Grandiose changes, such as changing a state religion or starting a crusade, cost 21. Influence is particularly useful when some of the players want to meddle in politics while the others simply want to fight things.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Action Hero ~ Influence"
+      },
+      {
+        "key": "SORTKEY",
+        "value": "Action Hero_1f"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "EclipseAbilityOutput.ActionHeroChoice"
+      },
+      {
+        "key": "DESC",
+        "value": "allows you to spend AP to manipulate largescale events. For example, a minor change, such as getting the taxes on a village reduced or forgiven for a year, would cost 1 AP. Getting backing for an expedition or getting someone pardoned for a fairly serious offence might cost 3. Impressive requests, such as a raid or rescue expedition across a border, cost 6. Major changes, such as settling an inheritance dispute or getting a grant of lands might cost 10. Huge changes, such as getting a modest war started or settled, cost 15. Grandiose changes, such as changing a state religion or starting a crusade, cost 21. Influence is particularly useful when some of the players want to meddle in politics while the others simply want to fight things."
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/distant_horizons_games/eclipse_d20_classless/eclipse_abilities.lst",
+    "sha256": "21e88645f8d6f1ba5d17efb01ba03ddfb8704cd56abbc8052133373690a6652c",
+    "line": 91,
+    "record_key": "Action Hero ~ Influence"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

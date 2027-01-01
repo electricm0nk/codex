@@ -1,0 +1,72 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-26T22:38:44Z",
+  "data": {
+    "key": "Heroic Path ~ Fellhunter",
+    "name": "Heroic Path ~ Fellhunter",
+    "raw_tokens": [
+      {
+        "key": "OUTPUTNAME",
+        "value": "Fellhunter Heroic Path"
+      },
+      {
+        "key": "VISIBLE",
+        "value": "YES"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.56"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|HeroicPath|1"
+      },
+      {
+        "key": "BONUS",
+        "value": "VISION|Sense of the dead|((TL>=1)*10)+((TL>=4)*10)+((TL>=6)*10)+((TL>=9)*10)+((TL>=11)*10)+((TL>=14)*10)+((TL>=16)*10)+((TL>=19)*10)"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Fellhunter ~ Touch of the Living|PREPCLEVEL:MIN=2"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Fellhunter ~ Ward of Life ~ Extraordinary Special Attacks|PREPCLEVEL:MIN=3"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Fellhunter ~ Disrupting Attack|PREPCLEVEL:MIN=5"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Fellhunter ~ Ward of Life ~ Ability Damage|PREPCLEVEL:MIN=8"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Fellhunter ~ Ward of Life ~ Ability Drain|PREPCLEVEL:MIN=13"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Fellhunter ~ Ward of Life ~ Energy Drain|PREPCLEVEL:MIN=18"
+      }
+    ],
+    "description": null
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/fantasy_flight_games/midnight_campaign/campaign_setting/midnight_templates.lst",
+    "sha256": "9756aae6261895b11b90229dd6cc9ac554c3ed315c8ed0be5eb0e5e2e8fbc76a",
+    "line": 17,
+    "record_key": "Heroic Path ~ Fellhunter"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:simple_filename_kind_ingest"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

@@ -1,0 +1,56 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:40:57Z",
+  "data": {
+    "key": "Summon Shark",
+    "name": "Summon Shark",
+    "description": "%1 HD of shark(s) with use of a tribal musical charm",
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "SpecialQuality.Supernatural"
+      },
+      {
+        "key": "DEFINE",
+        "value": "SummonSharkHD|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "SummonSharkLVL|0"
+      },
+      {
+        "key": "DESC",
+        "value": "%1 HD of shark(s) with use of a tribal musical charm|SummonSharkHD"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|SummonSharkHD|floor((SummonSharkLVL+1)/2)*4"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.137"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/nitehawk_interactive/adventurers_handbook/ahb_abilities_class_prestige.lst",
+    "sha256": "ae49c1b6c7e953ecd7764a14202e08eabb1d684d79b75449f011bc92e17ecbb0",
+    "line": 56,
+    "record_key": "Summon Shark"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

@@ -145,6 +145,31 @@ class ObjectDefinitionRulesTest(unittest.TestCase):
             self.assertEqual(counts["forget_directive"], 1)
             self.assertEqual(counts["copy_derivation"], 1)
 
+    def test_a_copy_row_with_no_tab_is_a_unit_and_a_forget_row_with_no_tab_a_directive(self):
+        # PCGen data writes bare `X.COPY=Y` and `X.FORGET` lines with no tag
+        # and so no tab; a bare name with no `.COPY=`/`.FORGET`/`.MOD` stays
+        # out (stray lines such as `1`).
+        with tempfile.TemporaryDirectory() as tmp:
+            root = os.path.join(tmp, "pathfinder")
+            book = "paizo/campaign_setting/tech_book"
+            _touch(os.path.join(root, book, "tech_book.pcc"), "SOURCELONG:x\n")
+            _touch(
+                os.path.join(root, book, "tb_equip.lst"),
+                "SOURCELONG:x\tSOURCESHORT:y\n"
+                "Suit\tTYPE:Armor\n"
+                "Suit.COPY=Suit (Brown)\n"
+                "Suit.COPY=Suit (Black)\r\n"
+                "Suit.FORGET\n"
+                "Suit.MOD\n"
+                "1\n",
+            )
+            bd = CI.BookDir(book, "tech_book", "paizo/campaign_setting")
+            counts = CI.count_objects(root, [bd])
+            self.assertEqual(counts["counts_by_kind"].get("equipment"), 3)
+            self.assertEqual(counts["copy_derivation"], 2)
+            self.assertEqual(counts["forget_directive"], 1)
+            self.assertEqual(counts["mod_continuation"], 1)
+
     def test_class_feature_files_are_named_kind_unenumerable_not_dropped(self):
         with tempfile.TemporaryDirectory() as tmp:
             root = os.path.join(tmp, "pathfinder")

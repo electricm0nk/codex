@@ -1,0 +1,87 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-26T22:38:54Z",
+  "data": {
+    "key": "Codex-Named Unit (spell_3e_dragons_dragonsspells_lst_7)",
+    "name": "Codex-Named Unit (spell_3e_dragons_dragonsspells_lst_7)",
+    "description": "See text",
+    "raw_tokens": [
+      {
+        "key": "NAMEISPI",
+        "value": "YES"
+      },
+      {
+        "key": "TYPE",
+        "value": "Arcane.Divine"
+      },
+      {
+        "key": "CLASSES",
+        "value": "Sorcerer,Wizard=6"
+      },
+      {
+        "key": "DOMAINS",
+        "value": "Destruction=5"
+      },
+      {
+        "key": "SCHOOL",
+        "value": "Enchantment"
+      },
+      {
+        "key": "COMPS",
+        "value": "V S XP"
+      },
+      {
+        "key": "CASTTIME",
+        "value": "5 minutes"
+      },
+      {
+        "key": "RANGE",
+        "value": "Special"
+      },
+      {
+        "key": "TARGETAREA",
+        "value": "Special"
+      },
+      {
+        "key": "DURATION",
+        "value": "Special"
+      },
+      {
+        "key": "SAVEINFO",
+        "value": "None"
+      },
+      {
+        "key": "SPELLRES",
+        "value": "Yes*"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.70-71"
+      },
+      {
+        "key": "DESC",
+        "value": "See text"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/alderac_entertainment_group/dragons/dragonsspells.lst",
+    "sha256": "2e1c72b8c13389ea5e194bd4f372ba1a3d38f8d26ce70771c5fbd51f6f993d01",
+    "line": 7,
+    "record_key": "Codex-Named Unit (spell_3e_dragons_dragonsspells_lst_7)"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "PI-REDACTED",
+  "pi_field": "name",
+  "pi_marker": "redacted",
+  "codex_generated_name": true,
+  "rename": {
+    "reason": "name_pi_blocked",
+    "coordinate": "3e_dragons:dragonsspells.lst:7"
+  }
+}

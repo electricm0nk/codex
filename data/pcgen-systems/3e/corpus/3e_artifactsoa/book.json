@@ -1,0 +1,115 @@
+{
+  "campaign": "RPGObjects - Darwin's World - Artifacts of the Ancients",
+  "files": {
+    "listed_but_absent": [],
+    "listed_from_other_books": [],
+    "not_enumerated": [
+      "a_abilitycategories.lst",
+      "artifactsoaprofsarmor.lst",
+      "artifactsoaweapprofs.lst"
+    ],
+    "not_ingested": {
+      "3e/rpg_objects/darwins_world/artifacts/a_abilitycategories.lst": {
+        "rows": 2,
+        "tag": "ABILITYCATEGORY"
+      },
+      "3e/rpg_objects/darwins_world/artifacts/artifactsoaprofsarmor.lst": {
+        "rows": 15,
+        "tag": "ARMORPROF"
+      },
+      "3e/rpg_objects/darwins_world/artifacts/artifactsoaweapprofs.lst": {
+        "rows": 69,
+        "tag": "WEAPONPROF"
+      }
+    },
+    "options_on_files_of_other_books": [],
+    "own": [
+      "3e/rpg_objects/darwins_world/artifacts/a_abilitycategories.lst",
+      "3e/rpg_objects/darwins_world/artifacts/artifactsoaequip.lst",
+      "3e/rpg_objects/darwins_world/artifacts/artifactsoaequiparmorshields.lst",
+      "3e/rpg_objects/darwins_world/artifacts/artifactsoaequipweapammo.lst",
+      "3e/rpg_objects/darwins_world/artifacts/artifactsoaequipweapmelee.lst",
+      "3e/rpg_objects/darwins_world/artifacts/artifactsoaequipweapranged.lst",
+      "3e/rpg_objects/darwins_world/artifacts/artifactsoafeats.lst",
+      "3e/rpg_objects/darwins_world/artifacts/artifactsoaweapprofs.lst",
+      "3e/rpg_objects/darwins_world/artifacts/artifactsoaprofsarmor.lst"
+    ],
+    "read_as_windows_1252": []
+  },
+  "game_mode": "3e",
+  "generated_by": "scripts/book_lane.py",
+  "id": "3e_artifactsoa",
+  "kinds": {
+    "equipment": {
+      "excluded": {},
+      "held": 353,
+      "pcgen": 353
+    },
+    "feat": {
+      "excluded": {},
+      "held": 28,
+      "pcgen": 28
+    }
+  },
+  "license": {
+    "copyright_lines": 4,
+    "islicensed": null,
+    "isogl": true,
+    "license_lines": 0,
+    "license_lines_claiming_names": [],
+    "pi_names": 9,
+    "pi_review": "not needed",
+    "records_processed": 381,
+    "records_redacted": 3,
+    "third_party_copyright_lines": [
+      2,
+      3
+    ]
+  },
+  "needs": [
+    {
+      "campaign": "RPGObjects - Darwin's World - Complete World Rules",
+      "path": "3e/rpg_objects/darwins_world/darwinworld.pcc",
+      "status": "campaign:3e_darwinworld"
+    },
+    {
+      "campaign": "RPGObjects - Darwin's World - World Rules",
+      "path": "3e/rpg_objects/darwins_world/world_rules/worldrules.pcc",
+      "status": "held:3e_worldrules"
+    }
+  ],
+  "oracle_sha": "7f818006e371188e5717fd18d74d18a420747fc6",
+  "pcgen_path": "3e/rpg_objects/darwins_world/artifacts/artifactsoa.pcc",
+  "rows": {
+    "mod_rows_as_records": 0,
+    "mod_rows_merged": 0,
+    "mod_rows_not_merged": [],
+    "not_units": {},
+    "pcc_rule_lines": [],
+    "source_rows": 381
+  },
+  "schema_version": 1,
+  "system": "3e",
+  "todo": [
+    {
+      "command": "grep -h '^COPYRIGHT:' \"$PCGEN_CORPUS_ROOT/3e/rpg_objects/darwins_world/artifacts/artifactsoa.pcc\"",
+      "what": "third-party COPYRIGHT line(s) [2, 3] (1-based, among the COPYRIGHT: lines): review the units they name before records ship",
+      "where": "3e/rpg_objects/darwins_world/artifacts/artifactsoa.pcc"
+    },
+    {
+      "command": "grep -c -v -E '^(#|[[:space:]]*$|SOURCE[A-Z]*:)' \"$PCGEN_CORPUS_ROOT/3e/rpg_objects/darwins_world/artifacts/a_abilitycategories.lst\"",
+      "what": "2 row(s) of 1 ABILITYCATEGORY file(s) not ingested: no record shape for the kind (book.json files.not_ingested)",
+      "where": "3e/rpg_objects/darwins_world/artifacts/a_abilitycategories.lst"
+    },
+    {
+      "command": "grep -c -v -E '^(#|[[:space:]]*$|SOURCE[A-Z]*:)' \"$PCGEN_CORPUS_ROOT/3e/rpg_objects/darwins_world/artifacts/artifactsoaprofsarmor.lst\"",
+      "what": "15 row(s) of 1 ARMORPROF file(s) not ingested: no record shape for the kind (book.json files.not_ingested)",
+      "where": "3e/rpg_objects/darwins_world/artifacts/artifactsoaprofsarmor.lst"
+    },
+    {
+      "command": "grep -c -v -E '^(#|[[:space:]]*$|SOURCE[A-Z]*:)' \"$PCGEN_CORPUS_ROOT/3e/rpg_objects/darwins_world/artifacts/artifactsoaweapprofs.lst\"",
+      "what": "69 row(s) of 1 WEAPONPROF file(s) not ingested: no record shape for the kind (book.json files.not_ingested)",
+      "where": "3e/rpg_objects/darwins_world/artifacts/artifactsoaweapprofs.lst"
+    }
+  ]
+}

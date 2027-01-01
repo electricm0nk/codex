@@ -1,0 +1,52 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:30:33Z",
+  "data": {
+    "key": "Paladin of Tyranny ~ Aura of Evil",
+    "name": "Aura of Evil",
+    "description": "The power of a paladin of tyranny's aura of evil (see the detect evil spell) is equal to his paladin of tyranny level, just as with the aura of a cleric of an evil deity.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Paladin of Tyranny ~ Aura of Evil"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "PaladinClassFeatures.SpecialQuality.Supernatural.Aura"
+      },
+      {
+        "key": "VISIBLE",
+        "value": "YES"
+      },
+      {
+        "key": "DESC",
+        "value": "The power of a paladin of tyranny's aura of evil (see the detect evil spell) is equal to his paladin of tyranny level, just as with the aura of a cleric of an evil deity."
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.54"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/wizards_of_the_coast/unearthed_arcana/ua_abilities_class.lst",
+    "sha256": "879da9ab9dad462548fe120ed788dd1e5e70ddcc61cbfeaffc36cfa0bc9aa7db",
+    "line": 103,
+    "record_key": "Paladin of Tyranny ~ Aura of Evil"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

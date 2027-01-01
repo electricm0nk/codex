@@ -1,0 +1,86 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:22:34Z",
+  "data": {
+    "key": "Alt Rule Skill ~ Perform",
+    "name": "Perform",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Alt Rule Skill ~ Perform"
+      },
+      {
+        "key": "KEYSTAT",
+        "value": "CHA"
+      },
+      {
+        "key": "TYPE",
+        "value": "Charisma.CHA.Base.Eclipse.Perform"
+      },
+      {
+        "key": "DESC",
+        "value": " Perform ranks apply to (3 + Int Mod) areas, as with Craft. Anyone with at least (Level/2) ranks in Perform can live a reasonable lifestyle for their level by spending a few hours a day using their skills. Anyone with at least (Level) ranks in Perform can live an excellent lifestyle for their level in the same way. A skilled performer can achieve basic bardic effects such as fascinating an audience up to (Cha Mod) times per day, but the minimum skill requirements are doubled."
+      }
+    ],
+    "mods": [
+      {
+        "path": "35e/distant_horizons_games/eclipse_d20_classless/rsrd_support/eclipse_rsrd_skills_modsalt.lst",
+        "line": 22,
+        "raw_tokens": [
+          {
+            "key": "TYPE",
+            "value": "AdeptChoice.NormalSkill"
+          },
+          {
+            "key": "ABILITY",
+            "value": "Internal|VIRTUAL|Make CSKILL ~ Alt Rule Skill ~ Perform|PREABILITY:6,CATEGORY=Skill Buy,Adept Skill Buy (Alt Rule Skill ~ Perform),Full Skill Buy (Alt Rule Skill ~ Perform)"
+          }
+        ]
+      }
+    ],
+    "effective_tokens": [
+      {
+        "key": "KEY",
+        "value": "Alt Rule Skill ~ Perform"
+      },
+      {
+        "key": "KEYSTAT",
+        "value": "CHA"
+      },
+      {
+        "key": "TYPE",
+        "value": "Charisma.CHA.Base.Eclipse.Perform"
+      },
+      {
+        "key": "DESC",
+        "value": " Perform ranks apply to (3 + Int Mod) areas, as with Craft. Anyone with at least (Level/2) ranks in Perform can live a reasonable lifestyle for their level by spending a few hours a day using their skills. Anyone with at least (Level) ranks in Perform can live an excellent lifestyle for their level in the same way. A skilled performer can achieve basic bardic effects such as fascinating an audience up to (Cha Mod) times per day, but the minimum skill requirements are doubled."
+      },
+      {
+        "key": "TYPE",
+        "value": "AdeptChoice.NormalSkill"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Internal|VIRTUAL|Make CSKILL ~ Alt Rule Skill ~ Perform|PREABILITY:6,CATEGORY=Skill Buy,Adept Skill Buy (Alt Rule Skill ~ Perform),Full Skill Buy (Alt Rule Skill ~ Perform)"
+      }
+    ],
+    "description": "Perform ranks apply to (3 + Int Mod) areas, as with Craft. Anyone with at least (Level/2) ranks in Perform can live a reasonable lifestyle for their level by spending a few hours a day using their skills. Anyone with at least (Level) ranks in Perform can live an excellent lifestyle for their level in the same way. A skilled performer can achieve basic bardic effects such as fascinating an audience up to (Cha Mod) times per day, but the minimum skill requirements are doubled."
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/distant_horizons_games/eclipse_d20_classless/rsrd_support/eclipse_rsrd_skills_altrules.lst",
+    "sha256": "f7589189174c581489f862c16183d8adfc0b120819d097c09673d2e97d5ae740",
+    "line": 17,
+    "record_key": "Alt Rule Skill ~ Perform"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:simple_filename_kind_ingest"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

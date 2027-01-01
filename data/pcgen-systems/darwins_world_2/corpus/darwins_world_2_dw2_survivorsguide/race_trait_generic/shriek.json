@@ -1,0 +1,82 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T18:05:33Z",
+  "data": {
+    "key": "Shriek",
+    "name": "Shriek",
+    "description": "You can generate a %1' radius shriek once per day doing %2d4 damage and deafness for %2d4+4 rounds (Fort DC:%3 to avoid)",
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "Mutation"
+      },
+      {
+        "key": "TYPE",
+        "value": "MutantAbility.Mutation"
+      },
+      {
+        "key": "VISIBLE",
+        "value": "YES"
+      },
+      {
+        "key": "DEFINE",
+        "value": "shrRad|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "shrDmg|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "shrDC|0"
+      },
+      {
+        "key": "DESC",
+        "value": "You can generate a %1' radius shriek once per day doing %2d4 damage and deafness for %2d4+4 rounds (Fort DC:%3 to avoid)|shrRad|shrDmg|shrDC"
+      },
+      {
+        "key": "STACK",
+        "value": "YES"
+      },
+      {
+        "key": "MULT",
+        "value": "YES"
+      },
+      {
+        "key": "CHOOSE",
+        "value": "NOCHOICE"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|shrRad|5+(5*count(\"ABILITIES\",\"CATEGORY=Mutation\",\"NAME=Shriek\"))"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|shrDmg|count(\"ABILITIES\",\"CATEGORY=Mutation\",\"NAME=Shriek\")"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|shrDC|(13+(2*count(\"ABILITIES\",\"CATEGORY=Mutation\",\"NAME=Shriek\")))"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.85"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "darwins_world_2/rpg_objects/darwins_world_2/survivors_guide/dw2sg_abilities_race.lst",
+    "sha256": "77bfc16bf65e67f33b50c7fed8d7613866864d32c4f5049e14313739984b328b",
+    "line": 425,
+    "record_key": "Shriek"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

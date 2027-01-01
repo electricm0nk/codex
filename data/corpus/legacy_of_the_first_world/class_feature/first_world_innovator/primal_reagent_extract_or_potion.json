@@ -1,0 +1,52 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T06:47:31Z",
+  "data": {
+    "key": "First World Innovator ~ Extract or Potion",
+    "name": "Primal Reagent (Extract or Potion)",
+    "class": "Alchemist",
+    "description": "Expending 1 dose of primal reagents increases the caster level of the extract or potion by 1.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "First World Innovator ~ Extract or Potion"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Alchemist Class Features.FirstWorldInnovatorClassFeatures.SpecialQuality"
+      },
+      {
+        "key": "SORTKEY",
+        "value": "Primal_Reagent_3"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.6"
+      },
+      {
+        "key": "DESC",
+        "value": "Expending 1 dose of primal reagents increases the caster level of the extract or potion by 1."
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/legacy_of_the_first_world/lotfw_abilities_class.lst",
+    "sha256": "d2e269a039a461a6d3751aac19a275cd41fe8c4ed63d0f63d4e8bf972cabb05b",
+    "line": 11,
+    "record_key": "First World Innovator ~ Extract or Potion"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

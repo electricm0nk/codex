@@ -1,0 +1,146 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T18:01:05Z",
+  "data": {
+    "key": "Fowling Piece",
+    "name": "Fowling Piece",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "PROFICIENCY",
+        "value": "WEAPON|Fowling Piece"
+      },
+      {
+        "key": "TYPE",
+        "value": "Weapon.Ranged.Simple.Gunpowder.Wheellock.Piercing"
+      },
+      {
+        "key": "COST",
+        "value": "280"
+      },
+      {
+        "key": "WT",
+        "value": "9"
+      },
+      {
+        "key": "CRITMULT",
+        "value": "x2"
+      },
+      {
+        "key": "CRITRANGE",
+        "value": "2"
+      },
+      {
+        "key": "DAMAGE",
+        "value": "2d6"
+      },
+      {
+        "key": "WIELD",
+        "value": "TwoHanded"
+      },
+      {
+        "key": "RANGE",
+        "value": "40"
+      },
+      {
+        "key": "SIZE",
+        "value": "L"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.3"
+      },
+      {
+        "key": "SPROP",
+        "value": " 2 charges"
+      }
+    ],
+    "mods": [
+      {
+        "path": "modern/swords_edge_publishing/modern_medieval/gunpowder_plots/modern/gunpowderplots_modern_equip_weap_ranged.lst",
+        "line": 15,
+        "raw_tokens": [
+          {
+            "key": "TYPE",
+            "value": ".CLEAR"
+          },
+          {
+            "key": "TYPE",
+            "value": "Weapon.Ranged.Simple.Gunpowder.Wheellock.Ballistic"
+          },
+          {
+            "key": "COST",
+            "value": "20"
+          }
+        ]
+      }
+    ],
+    "effective_tokens": [
+      {
+        "key": "PROFICIENCY",
+        "value": "WEAPON|Fowling Piece"
+      },
+      {
+        "key": "WT",
+        "value": "9"
+      },
+      {
+        "key": "CRITMULT",
+        "value": "x2"
+      },
+      {
+        "key": "CRITRANGE",
+        "value": "2"
+      },
+      {
+        "key": "DAMAGE",
+        "value": "2d6"
+      },
+      {
+        "key": "WIELD",
+        "value": "TwoHanded"
+      },
+      {
+        "key": "RANGE",
+        "value": "40"
+      },
+      {
+        "key": "SIZE",
+        "value": "L"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.3"
+      },
+      {
+        "key": "SPROP",
+        "value": " 2 charges"
+      },
+      {
+        "key": "TYPE",
+        "value": "Weapon.Ranged.Simple.Gunpowder.Wheellock.Ballistic"
+      },
+      {
+        "key": "COST",
+        "value": "20"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "modern/swords_edge_publishing/modern_medieval/gunpowder_plots/gunpowderplots_equip_weap_ranged.lst",
+    "sha256": "c2a8a73552a3e77815fab18086822f7e98414c5fe088ab4914eabf94dcc34e59",
+    "line": 15,
+    "record_key": "Fowling Piece"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

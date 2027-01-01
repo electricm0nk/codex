@@ -1,0 +1,23 @@
+{
+  "format": "codex.rules_tables/1",
+  "table": "equipment_gap_tables/PATHS_OF_THE_RIGHTEOUS_GAP_ROWS",
+  "licence": {
+    "license": "OGL",
+    "book": "equipment_gap_tables",
+    "screen": "pi_screening::classify_field",
+    "pi_hits": [],
+    "redacted": []
+  },
+  "rows": [
+    {
+      "book": "PATHR",
+      "key": "Everbloom Thorn",
+      "name": "Everbloom Thorn",
+      "category": "ArmsArmor",
+      "cost_gp": 6308.0,
+      "weight_lbs": null,
+      "description": "With command word, transforms into a pendant that does not radiate magic. 1/day as part of an initiative check, if holding pendant in one hand, it can instantaneously transform back into morningstar form and wielder adds Cha bonus (min +1) to initiative check.",
+      "name_pi_citation": null
+    }
+  ]
+}

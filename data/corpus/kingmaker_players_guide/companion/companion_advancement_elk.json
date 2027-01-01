@@ -1,0 +1,38 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T03:05:08Z",
+  "data": {
+    "corpus_key": "Companion Advancement ~ Elk",
+    "delivery": null,
+    "description": null,
+    "description_variables": [],
+    "description_variants": [],
+    "facet": "CompanionAdvancement",
+    "key": "kingmaker_players_guide:companion:companion_advancement_elk",
+    "name": "Companion Advancement (Elk)",
+    "owners": [
+      "kingmaker_players_guide:companion:companion_elk"
+    ],
+    "record_type": "ability",
+    "source_page": null,
+    "stat_adjustments": [],
+    "type_segments": [
+      "CompanionAdvancement"
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/adventure_path/kingmaker/players_guide/kmpg_abilities_companion.lst",
+    "sha256": "88e05c52bb2064eaf5230d570f0f37df9d42b26bd26b736a7b98e2e3c924735f",
+    "line": 8,
+    "record_key": "Companion Advancement ~ Elk"
+  },
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "wiring_class": "computed",
+  "wiring_class_signals": [
+    "computed:pre_guard"
+  ]
+}

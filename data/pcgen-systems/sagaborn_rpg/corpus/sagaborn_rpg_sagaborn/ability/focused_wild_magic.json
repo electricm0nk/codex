@@ -1,0 +1,44 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T18:13:41Z",
+  "data": {
+    "key": "Wylder ~ Focused Wild Magic",
+    "name": "Focused Wild Magic",
+    "description": "At level 8, a wylder has learned to control the wild magics that flow through them. Their wild magic ability allows them to cast a burst of wild force doing 4d4+4 points of damage. Now that they can focus this energy, they can change the energy type to any they choose - acid, fire, force, ice, water, or wind. Range 120'.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Wylder ~ Focused Wild Magic"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "SpecialQuality.Class Feature.Wylder Class Feature"
+      },
+      {
+        "key": "DESC",
+        "value": "At level 8, a wylder has learned to control the wild magics that flow through them. Their wild magic ability allows them to cast a burst of wild force doing 4d4+4 points of damage. Now that they can focus this energy, they can change the energy type to any they choose - acid, fire, force, ice, water, or wind. Range 120'."
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "sagaborn_rpg/lone_wanderer_entertainment/campaign/srs_abilities.lst",
+    "sha256": "edfacba0170dc0aeadd1a20817bf3b4326e6be6df34cdd43e4c7adfb56925be1",
+    "line": 175,
+    "record_key": "Wylder ~ Focused Wild Magic"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

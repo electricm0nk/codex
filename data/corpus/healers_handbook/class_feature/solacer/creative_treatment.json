@@ -1,0 +1,56 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T06:47:31Z",
+  "data": {
+    "key": "Solacer ~ Creative Treatment",
+    "name": "Creative Treatment",
+    "class": "Bard",
+    "description": "%1 times per day when a solacer attempts a Heal check and fails, he can immediately reroll the check and take the better result. &nl; Additionally, when acting as a confidante (or any other type of advisor), the solacer can reduce the effects of sanity damage and madness.|SolacerCreativeTreatmentTimes",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Solacer ~ Creative Treatment"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Bard Class Features.SolacerClassFeatures.SpecialQuality.Supernatural"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.18"
+      },
+      {
+        "key": "DEFINE",
+        "value": "SolacerCreativeTreatmentTimes|0"
+      },
+      {
+        "key": "DESC",
+        "value": "%1 times per day when a solacer attempts a Heal check and fails, he can immediately reroll the check and take the better result. &nl; Additionally, when acting as a confidante (or any other type of advisor), the solacer can reduce the effects of sanity damage and madness.|SolacerCreativeTreatmentTimes"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|SolacerCreativeTreatmentTimes|1+max(0,(classlevel(\"Bard\")-2)/4)"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/healers_handbook/hhb_abilities_class.lst",
+    "sha256": "c2cd39ed2ebcd5e9cf9e78e8c5e9f8cd8d4d1f395ccc992cb6d5bccee2c20801",
+    "line": 165,
+    "record_key": "Solacer ~ Creative Treatment"
+  },
+  "wiring_class": "derived",
+  "wiring_class_signals": [
+    "derived:bonus"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

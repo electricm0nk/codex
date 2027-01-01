@@ -1,0 +1,121 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-16T00:51:41Z",
+  "data": {
+    "key": "Naga Bloodrager Bloodline ~ Serpent Fangs",
+    "name": "Serpent Fangs",
+    "class": "Bloodrager",
+    "description": "You grow serpentine fangs. These fangs are treated as a natural weapon, granting you a bite attack as a primary natural weapon. This attack deals damage equal to 1d%1+%2.|NagaBloodlineFangDamage|STR Your fangs are considered magic weapons for the purpose of overcoming damage reduction.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Naga Bloodrager Bloodline ~ Serpent Fangs"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Class Feature.Bloodrager Class Feature.Naga Bloodrager Bloodline ~ Power LVL 01.Bloodrager Bloodline Power.SpecialAttack.Supernatural"
+      },
+      {
+        "key": "PREABILITY",
+        "value": "1,CATEGORY=Special Ability,Bloodrager Bloodline ~ Naga"
+      },
+      {
+        "key": "PREVARGTEQ",
+        "value": "Bloodrager_Naga_BloodlineProgressionLVL,1"
+      },
+      {
+        "key": "DEFINE",
+        "value": "Bloodrager_Naga_BloodlinePower1LVL|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "Bloodrager_Naga_BloodlinePower1Times|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "NagaBloodlineFangDamage|0"
+      },
+      {
+        "key": "DESC",
+        "value": "You grow serpentine fangs. These fangs are treated as a natural weapon, granting you a bite attack as a primary natural weapon. This attack deals damage equal to 1d%1+%2.|NagaBloodlineFangDamage|STR"
+      },
+      {
+        "key": "DESC",
+        "value": " Your fangs are considered magic weapons for the purpose of overcoming damage reduction."
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|NagaBloodlineFangDamage|6"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|NagaBloodlineFangDamage|2|PRESIZEGT:S"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|NagaBloodlineFangDamage|2|PREVARGTEQ:BloodlineLVL,8"
+      },
+      {
+        "key": "BONUS",
+        "value": "WEAPONPROF=Bite|DAMAGESIZE|1|PREVARGTEQ:BloodlineLVL,8"
+      },
+      {
+        "key": "BONUS",
+        "value": "WEAPONPROF=Bite|DAMAGESIZE|-1|PRESIZELT:M"
+      },
+      {
+        "key": "BONUS",
+        "value": "WEAPONPROF=Bite|DAMAGESIZE|1|PRESIZEGT:M"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.16"
+      },
+      {
+        "key": "NATURALATTACKS",
+        "value": "Bite,Weapon.Natural.Weapon Group Natural.Melee.Finesseable.Bludgeoning.Piercing.Slashing,*1,1d8"
+      },
+      {
+        "key": "ASPECT",
+        "value": "CheckCount|%1|Bloodrager_Naga_BloodlinePower1Times"
+      },
+      {
+        "key": "ASPECT",
+        "value": "CheckType|Uses per Day"
+      },
+      {
+        "key": "ASPECT",
+        "value": "ChildAbility|NagaBloodragerBloodlinePowers"
+      },
+      {
+        "key": "TYPE",
+        "value": "PFSLegal"
+      },
+      {
+        "key": "PRETYPE",
+        "value": "1,PFSLegal"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/blood_of_the_beast/botb_abilities_class.lst",
+    "sha256": "d2d24209b4a19a9f3fa7171cd3f015de0fe07c16a9dfeb9ebfa9a54b44707cc6",
+    "line": 261,
+    "record_key": "Naga Bloodrager Bloodline ~ Serpent Fangs"
+  },
+  "wiring_class": "computed",
+  "wiring_class_signals": [
+    "computed:pre_guard",
+    "derived:prose_formula_segment"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

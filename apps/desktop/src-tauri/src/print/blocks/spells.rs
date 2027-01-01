@@ -211,20 +211,25 @@ pub fn spells(sources: &SheetSources) -> SheetBlock {
             let derived = caster.powers.values().map(|row| derivation(row)).chain(grants).collect();
             rows.push(SheetRow::new("Power points per day", [points.value.to_string(), format!("{held} of {known}"), highest]).of_kind("powers").derived(derived));
         }
-        let known_levels = caster.known.iter().filter(|(_, row)| row.value > 0).map(|(level, _)| *level);
+        // A manifester's cap is its one powers-known row (the line above); its class record's per-level
+        // known table is no per-level cap (the Spells tab's rule), and its levels are power levels.
+        let manifester = !caster.powers.is_empty();
+        let known_of = |level: u8| caster.known.get(&level).filter(|_| !manifester);
+        let known_levels = caster.known.iter().filter(|(_, row)| !manifester && row.value > 0).map(|(level, _)| *level);
         let levels: std::collections::BTreeSet<u8> = caster.per_day.keys().copied().chain(known_levels).chain(caster.spells.iter().filter_map(|(_, level, _)| *level)).collect();
         for level in levels {
             let count = |mode: &str| caster.spells.iter().filter(|(_, at, modes)| *at == Some(level) && modes.contains(&mode)).count();
             let per_day = caster.per_day.get(&level);
             let dc = caster.dc.get(&level);
-            let known = caster.known.get(&level);
+            let known = known_of(level);
             let value = |row: Option<&&ExplanationDto>| row.map_or_else(|| NO_VALUE.to_owned(), |row| row.value.to_string());
             // A caster who knows spells: the number known is the engine's row, beside the count held.
             let held = match known {
                 Some(row) => format!("{} of {} / {}", count("Known"), row.value, count("Prepared")),
                 None => format!("{} / {}", count("Known"), count("Prepared")),
             };
-            let mut line = SheetRow::new(format!("Level {level}"), [value(dc), value(per_day), held]).of_kind("level");
+            let label = if manifester { format!("Power level {level}") } else { format!("Level {level}") };
+            let mut line = SheetRow::new(label,[value(dc), value(per_day), held]).of_kind("level");
             if per_day.is_some_and(|row| !row.id.contains(".total_")) {
                 line = line.with_notes(["Spells per day: the class table only, bonus spells not included.".to_owned()]);
             }
@@ -273,7 +278,16 @@ pub fn spellbook(sources: &SheetSources) -> SheetBlock {
     let catalog = codex::rules_core::spell_resolver::spell_catalog_rows();
     let mut rows = Vec::new();
     for (spell, _, classes) in held_spells(sources) {
-        let line = sources.loaded.sheet_lines.iter().find(|line| matches!(line.kind.as_str(), "spell" | "power") && line.label.eq_ignore_ascii_case(&spell));
+        // By the rule's id first (`<book>:spell:<slug>`): a rule's label can carry a suffix the name lacks.
+        let (spell_tail, power_tail) = (format!(":spell:{}", super::feats::feat_slug(&spell)), format!(":power:{}", super::feats::feat_slug(&spell)));
+        let is_spell_line = |line: &&crate::character_hub::SheetLineDto| matches!(line.kind.as_str(), "spell" | "power");
+        let line = sources
+            .loaded
+            .sheet_lines
+            .iter()
+            .filter(is_spell_line)
+            .find(|line| line.id.ends_with(&spell_tail) || line.id.ends_with(&power_tail))
+            .or_else(|| sources.loaded.sheet_lines.iter().filter(is_spell_line).find(|line| line.label.eq_ignore_ascii_case(&spell)));
         let record = catalog.iter().find(|row| row.key.eq_ignore_ascii_case(&spell));
         let power = crate::spell_catalog::power_entries().iter().find(|row| row.key.eq_ignore_ascii_case(&spell));
         let mut fields: Vec<String> = vec![String::new(); CARD_FIELDS.len()];

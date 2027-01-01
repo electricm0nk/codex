@@ -1,0 +1,52 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:21:25Z",
+  "data": {
+    "key": "Maneuver (Lasso and Drag)",
+    "name": "Maneuver (Lasso and Drag)",
+    "raw_tokens": [
+      {
+        "key": "KEYSTAT",
+        "value": "DEX"
+      },
+      {
+        "key": "TYPE",
+        "value": "MountedManeuver"
+      },
+      {
+        "key": "VISIBLE",
+        "value": "EXPORT"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.47"
+      },
+      {
+        "key": "BONUS",
+        "value": "SKILL|Maneuver (Lasso and Drag)|skillinfo(\"MODIFIER\", \"Ride\")-DEX"
+      },
+      {
+        "key": "BONUS",
+        "value": "SKILL|Maneuver (Lasso and Drag)|2|PRESKILL:1,Use Rope=5"
+      }
+    ],
+    "description": null
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/battlefield_press/sherwood/sherwood_skills.lst",
+    "sha256": "efba0149e72ff0cb578230963bbcbc61effc1225052ccfa62872df625c0f35fd",
+    "line": 30,
+    "record_key": "Maneuver (Lasso and Drag)"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:simple_filename_kind_ingest"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

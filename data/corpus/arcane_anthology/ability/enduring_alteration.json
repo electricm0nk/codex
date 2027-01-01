@@ -1,0 +1,48 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-23T09:33:27Z",
+  "data": {
+    "key": "Preparation Ritual ~ Enduring Alteration",
+    "name": "Enduring Alteration",
+    "description": "Your spells resist reality's attempts to restore the things you change. You can spend this boon to apply the benefits of the Extend Spell feat to a transmutation spell as you cast it. This also increases the DC to dispel that spell (via dispel magic or similar abilities) by 4. This boon does not increase the spell level or casting time of your spell.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Preparation Ritual ~ Enduring Alteration"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "SpecialQuality.Supernatural.PreparationRitual"
+      },
+      {
+        "key": "DESC",
+        "value": "Your spells resist reality's attempts to restore the things you change. You can spend this boon to apply the benefits of the Extend Spell feat to a transmutation spell as you cast it. This also increases the DC to dispel that spell (via dispel magic or similar abilities) by 4. This boon does not increase the spell level or casting time of your spell."
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.18"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/arcane_anthology/arca_abilities.lst",
+    "sha256": "438da97b7ccfe56f3366c8b553563e491e1fc7861731b700d8bd85de5ee5f324",
+    "line": 20,
+    "record_key": "Preparation Ritual ~ Enduring Alteration"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

@@ -1,0 +1,53 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-15T01:31:58Z",
+  "data": {
+    "key": "Abolisher ~ Revealing Gaze",
+    "name": "Revealing Gaze",
+    "class": "Inquisitor",
+    "description": "An abolisher receives a +%1 morale bonus on opposed Perception checks against other creatures' Disguise and Stealth checks. She grants this bonus to all adjacent allies.|max(1,InquisitorLVL/2)",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Abolisher ~ Revealing Gaze"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Inquisitor Class Feature.AbolisherClassFeatures.SpecialQuality.Extraordinary"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.7"
+      },
+      {
+        "key": "DESC",
+        "value": "An abolisher receives a +%1 morale bonus on opposed Perception checks against other creatures' Disguise and Stealth checks. She grants this bonus to all adjacent allies.|max(1,InquisitorLVL/2)"
+      },
+      {
+        "key": "BONUS",
+        "value": "SITUATION|Perception=See Through Disguise,Perception=Oppose Stealth Checks|max(1,InquisitorLVL/2)|TYPE=Morale"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/monster_hunters_handbook/mhh_abilities_class.lst",
+    "sha256": "0f8e541b370c0b4256fc77239bf1ab3d771c48dd5777316bb5df10b9de1f1354",
+    "line": 94,
+    "record_key": "Abolisher ~ Revealing Gaze"
+  },
+  "wiring_class": "derived",
+  "wiring_class_signals": [
+    "derived:bonus",
+    "derived:prose_formula_segment"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

@@ -1,0 +1,174 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:41:07Z",
+  "data": {
+    "key": "Word of Healing",
+    "name": "Word of Healing",
+    "description": "This spell functions like word of healing, lesser, except that it cures 2d8 points of damage +1 point per caster level (maximum +15).",
+    "raw_tokens": [
+      {
+        "key": "CLASSES",
+        "value": "Elocutionist=3|Metaphysician,Paladin,Ranger=4"
+      },
+      {
+        "key": "SCHOOL",
+        "value": "Conjuration"
+      },
+      {
+        "key": "SUBSCHOOL",
+        "value": "Healing"
+      },
+      {
+        "key": "DESCRIPTOR",
+        "value": "Power|Sonic"
+      },
+      {
+        "key": "COMPS",
+        "value": "V"
+      },
+      {
+        "key": "CASTTIME",
+        "value": "1 standard action"
+      },
+      {
+        "key": "RANGE",
+        "value": "10 feet"
+      },
+      {
+        "key": "TARGETAREA",
+        "value": "One Creature"
+      },
+      {
+        "key": "DURATION",
+        "value": "Instantaneous"
+      },
+      {
+        "key": "SAVEINFO",
+        "value": "Will half (harmless); see text"
+      },
+      {
+        "key": "SPELLRES",
+        "value": "Yes (harmless); see text"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.222"
+      },
+      {
+        "key": "DESC",
+        "value": "This spell functions like word of healing, lesser, except that it cures 2d8 points of damage +1 point per caster level (maximum +15)."
+      }
+    ],
+    "mods": [
+      {
+        "path": "35e/nitehawk_interactive/outcastia_campaign_setting/players_guidebook/ocs_book_2_spells_mod.lst",
+        "line": 177,
+        "raw_tokens": [
+          {
+            "key": "CLASSES",
+            "value": "Metaphysician=4"
+          }
+        ]
+      },
+      {
+        "path": "35e/nitehawk_interactive/outcastia_campaign_setting/players_guidebook/ocs_book_2_spells_mod.lst",
+        "line": 233,
+        "raw_tokens": [
+          {
+            "key": "CLASSES",
+            "value": "Elocutionist=3"
+          }
+        ]
+      },
+      {
+        "path": "35e/nitehawk_interactive/outcastia_campaign_setting/players_guidebook/ocs_book_2_spells_mod.lst",
+        "line": 522,
+        "raw_tokens": [
+          {
+            "key": "CLASSES",
+            "value": "Metaphysician=4"
+          }
+        ]
+      }
+    ],
+    "effective_tokens": [
+      {
+        "key": "CLASSES",
+        "value": "Elocutionist=3|Metaphysician,Paladin,Ranger=4"
+      },
+      {
+        "key": "SCHOOL",
+        "value": "Conjuration"
+      },
+      {
+        "key": "SUBSCHOOL",
+        "value": "Healing"
+      },
+      {
+        "key": "DESCRIPTOR",
+        "value": "Power|Sonic"
+      },
+      {
+        "key": "COMPS",
+        "value": "V"
+      },
+      {
+        "key": "CASTTIME",
+        "value": "1 standard action"
+      },
+      {
+        "key": "RANGE",
+        "value": "10 feet"
+      },
+      {
+        "key": "TARGETAREA",
+        "value": "One Creature"
+      },
+      {
+        "key": "DURATION",
+        "value": "Instantaneous"
+      },
+      {
+        "key": "SAVEINFO",
+        "value": "Will half (harmless); see text"
+      },
+      {
+        "key": "SPELLRES",
+        "value": "Yes (harmless); see text"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.222"
+      },
+      {
+        "key": "DESC",
+        "value": "This spell functions like word of healing, lesser, except that it cures 2d8 points of damage +1 point per caster level (maximum +15)."
+      },
+      {
+        "key": "CLASSES",
+        "value": "Metaphysician=4"
+      },
+      {
+        "key": "CLASSES",
+        "value": "Elocutionist=3"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/nitehawk_interactive/outcastia_campaign_setting/players_guidebook/ocs_book_2_spells.lst",
+    "sha256": "cf27afffe500a2ae298eb4658571de8e3abb6414287e79219543806c1ac3d387",
+    "line": 126,
+    "record_key": "Word of Healing"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

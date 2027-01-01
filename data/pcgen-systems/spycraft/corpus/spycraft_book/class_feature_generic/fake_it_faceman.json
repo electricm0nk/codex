@@ -1,0 +1,48 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-26T20:03:45Z",
+  "data": {
+    "key": "Fake it ~ Faceman",
+    "name": "Fake it",
+    "description": "(%1/session)",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Fake it ~ Faceman"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "SpecialQuality"
+      },
+      {
+        "key": "DEFINE",
+        "value": "Fakeit|0"
+      },
+      {
+        "key": "DESC",
+        "value": " (%1/session)|Fakeit"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "spycraft/crafty_games/spycraft/spycraft/spycraft_abilities_class.lst",
+    "sha256": "9a1726b10ad96717eb28eb3f26558efbeaa20163a371898b2802537e7e000d11",
+    "line": 9,
+    "record_key": "Fake it ~ Faceman"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

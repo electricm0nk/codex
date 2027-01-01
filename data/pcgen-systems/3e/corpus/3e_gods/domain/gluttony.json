@@ -1,0 +1,40 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-26T22:39:05Z",
+  "data": {
+    "key": "Gluttony",
+    "name": "Gluttony",
+    "raw_tokens": [
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.137"
+      },
+      {
+        "key": "DESC",
+        "value": "Immunity to all ingested poisons and any diseases or effects from eating rotten or spoiled food."
+      },
+      {
+        "key": "SPELLLEVEL",
+        "value": "DOMAIN|Gluttony=1|Goodberry|Gluttony=2|Create Food and Water|Gluttony=3|Neutralize Poison|Gluttony=4|Stinking Cloud|Gluttony=5|Contagion|Gluttony=6|Heroes' Feast|Gluttony=7|Stone to Flesh|Gluttony=8|Flesh to Stone|Gluttony=9|Magnificent Mansion"
+      }
+    ],
+    "description": "Immunity to all ingested poisons and any diseases or effects from eating rotten or spoiled food."
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/alderac_entertainment_group/gods/aeg_gods_domains.lst",
+    "sha256": "77d232cf27b7f554100ee088905d49fee7b27cebfd3d55afc16b29c07605788f",
+    "line": 24,
+    "record_key": "Gluttony"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:simple_filename_kind_ingest"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

@@ -1,0 +1,32 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "data": {
+    "key": "Katana",
+    "name": "Katana",
+    "description": null,
+    "mod_of": {
+      "kind": "equipment",
+      "key": "Katana",
+      "category": null
+    },
+    "raw_tokens": [
+      {
+        "key": "TYPE",
+        "value": "Katana"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "modern/wizards_of_the_coast/msrd/arcana/basics/arcanabasics_equip_organizations.lst",
+    "sha256": "d87308f7351cc476b1d9461b4e2f58e6bca80cb36c24392071de2c4ba89d93c1",
+    "line": 34,
+    "record_key": "Katana.MOD"
+  },
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

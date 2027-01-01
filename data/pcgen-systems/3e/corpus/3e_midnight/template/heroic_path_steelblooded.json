@@ -1,0 +1,96 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:54:15Z",
+  "data": {
+    "key": "Heroic Path (Steelblooded)",
+    "name": "Heroic Path (Steelblooded)",
+    "raw_tokens": [
+      {
+        "key": "OUTPUTNAME",
+        "value": "Steelblooded Heroic Path"
+      },
+      {
+        "key": "VISIBLE",
+        "value": "YES"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.67"
+      },
+      {
+        "key": "SAB",
+        "value": "Weapon Sence (Ex) +%|1+(TL>=5)+((TL>=10)*2)"
+      },
+      {
+        "key": "SAB",
+        "value": "Offensive Tactics (Ex) +%|1+(TL>=11)|PREPCLEVEL:MIN=3"
+      },
+      {
+        "key": "SAB",
+        "value": "Combat Endurance (Ex) +% HP|TL|PREPCLEVEL:MIN=6"
+      },
+      {
+        "key": "SAB",
+        "value": "Furious Attacks (Ex)|PREPCLEVEL:MIN=7"
+      },
+      {
+        "key": "SAB",
+        "value": "Strategic Blow (Ex) +%|1+(TL>=13)+(TL>=17)+(TL>=20)|PREPCLEVEL:MIN=2"
+      },
+      {
+        "key": "SAB",
+        "value": "Defensive Tactics (Ex) -2 to hit while fighting defensively|PREVAREQ:DefensiveTacticsProgression,1"
+      },
+      {
+        "key": "SAB",
+        "value": "Defensive Tactics (Ex) -2 to hit while fighting defensively, +6 AC while useing total defense|PREVAREQ:DefensiveTacticsProgression,2"
+      },
+      {
+        "key": "SAB",
+        "value": "Defensive Tactics (Ex) -2 to hit while fighting defensively, +6 AC while useing total defense, can move up to base speed and not suffer attacks of opportunity while armed|PREVAREQ:DefensiveTacticsProgression,3"
+      },
+      {
+        "key": "SAB",
+        "value": "Defensive Tactics (Ex) -2 to hit while fighting defensively, +6 AC while useing total defense, never suffers attacks of opportunity while armed|PREVAREQ:DefensiveTacticsProgression,4"
+      },
+      {
+        "key": "DEFINE",
+        "value": "HeroicPath|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "DefensiveTacticsProgression|0"
+      },
+      {
+        "key": "PREVAREQ",
+        "value": "HeroicPath,0"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|HeroicPath|1"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|DefensiveTacticsProgression|(TL+1)/5"
+      }
+    ],
+    "description": null
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/fantasy_flight_games/midnight_campaign/campaign_setting/midnight_templates.lst",
+    "sha256": "d171c5a4fbfe2ca3b51cbfaa2f1f36e65f7e1d5b4ea1607bdbf1116444a143c5",
+    "line": 30,
+    "record_key": "Heroic Path (Steelblooded)"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:simple_filename_kind_ingest"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

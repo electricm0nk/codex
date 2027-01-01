@@ -1,0 +1,44 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:26:34Z",
+  "data": {
+    "key": "Charm (ES)",
+    "name": "Charm",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Charm (ES)"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.17"
+      },
+      {
+        "key": "DESC",
+        "value": "You cast all compulsion spells at +1 caster level."
+      },
+      {
+        "key": "SPELLLEVEL",
+        "value": "DOMAIN|Charm (ES)=1|Charm Person|Charm (ES)=2|Enthrall|Charm (ES)=3|Geas (Lesser)|Charm (ES)=4|Suggestion|Charm (ES)=5|Charm Monster|Charm (ES)=6|Dominate Person|Charm (ES)=7|Suggestion (Mass)|Charm (ES)=8|Dominate Monster|Charm (ES)=9|Demand"
+      }
+    ],
+    "description": "You cast all compulsion spells at +1 caster level."
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/necromancer_games/eldritch_sorcery/eldritchsorcery_domains.lst",
+    "sha256": "6220ed6947010b6525073cf926ab11bccd9a41472dbcd19c5442a8f9b81c46e6",
+    "line": 17,
+    "record_key": "Charm (ES)"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:simple_filename_kind_ingest"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

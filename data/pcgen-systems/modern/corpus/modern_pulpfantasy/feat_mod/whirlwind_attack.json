@@ -1,0 +1,52 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "data": {
+    "key": "Whirlwind Attack",
+    "name": "Whirlwind Attack",
+    "description": null,
+    "mod_of": {
+      "kind": "feat",
+      "key": "Whirlwind Attack",
+      "category": "FEAT"
+    },
+    "raw_tokens": [
+      {
+        "key": "TYPE",
+        "value": "Operator"
+      },
+      {
+        "key": "PRE",
+        "value": ".CLEAR"
+      },
+      {
+        "key": "PREABILITY",
+        "value": "3,CATEGORY=FEAT,Mobility,Spring Attack,Combat Expertise"
+      },
+      {
+        "key": "PREABILITY",
+        "value": "1,CATEGORY=FEAT,Dodge,Fancy Footwork"
+      },
+      {
+        "key": "PRESTAT",
+        "value": "2,DEX=13,INT=13"
+      },
+      {
+        "key": "PRETOTALAB",
+        "value": "4"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "modern/battlefield_press/pulp_fantasy/pulp_fantasy_rpg/pulpfantasy_feats_mod.lst",
+    "sha256": "d8bd14bee239e696603a6add4ea172fa62733db291a3177c6f955200e5457241",
+    "line": 94,
+    "record_key": "CATEGORY=FEAT|Whirlwind Attack.MOD"
+  },
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

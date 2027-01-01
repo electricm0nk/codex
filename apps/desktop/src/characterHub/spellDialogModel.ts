@@ -70,10 +70,21 @@ export interface Quota {
   count: number;
 }
 
+/** The spells a class knows without choosing them: `class_chassis.hunter.spontaneous.spells_known.automatic.spell_level_1`. */
+const AUTOMATIC_ID = /\.spells_known\.automatic\.spell_level_(\d+)$/;
+
+/** Each class's quota of spells to choose: its spells known less the ones it knows automatically. */
 export function knownQuotas(known: readonly ExplanationDto[]): Quota[] {
+  const automatic = new Map<string, number>();
+  for (const row of known) {
+    const match = AUTOMATIC_ID.exec(row.id);
+    if (match) automatic.set(`${row.id.slice(0, match.index)}:${match[1]}`, row.value);
+  }
   return known.flatMap((row) => {
     const match = KNOWN_ID.exec(row.id);
-    return match ? [{ classToken: match[1]!, spellLevel: Number(match[2]), count: row.value }] : [];
+    if (!match) return [];
+    const head = row.id.slice(0, row.id.lastIndexOf('.spells_known.'));
+    return [{ classToken: match[1]!, spellLevel: Number(match[2]), count: row.value - (automatic.get(`${head}:${match[2]}`) ?? 0) }];
   });
 }
 

@@ -1,0 +1,226 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:59:42Z",
+  "data": {
+    "key": "Starship Gunner",
+    "name": "Starship Gunner",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "HD",
+        "value": "8"
+      },
+      {
+        "key": "TYPE",
+        "value": "PC.Advanced"
+      },
+      {
+        "key": "MAXLEVEL",
+        "value": "10"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.5"
+      },
+      {
+        "key": "BONUS",
+        "value": "COMBAT|BASEAB|classlevel(\"APPLIEDAS=NONEPIC\")*3/4"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|BASE.Fortitude|(classlevel(\"APPLIEDAS=NONEPIC\")+3)*2/5"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|BASE.Reflex|classlevel(\"APPLIEDAS=NONEPIC\")/2+2"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|BASE.Will|classlevel(\"APPLIEDAS=NONEPIC\")/3"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|ClassDefense|(CL+1)/2"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|Reputation|(CL-1)/4"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|Action|CL*6"
+      }
+    ],
+    "class_lines": [
+      {
+        "line": 20,
+        "head": "CLASS:Starship Gunner",
+        "raw_tokens": [
+          {
+            "key": "PREABILITY",
+            "value": "2,CATEGORY=FEAT,Starship Gunnery,Teamwork"
+          },
+          {
+            "key": "PRESKILL",
+            "value": "1,Knowledge (Tactics)=3"
+          },
+          {
+            "key": "PRETOTALAB",
+            "value": "3"
+          }
+        ]
+      },
+      {
+        "line": 22,
+        "head": "CLASS:Starship Gunner",
+        "raw_tokens": [
+          {
+            "key": "STARTSKILLPTS",
+            "value": "2"
+          },
+          {
+            "key": "CSKILL",
+            "value": "Computer Use|Demolitions|Disable Device|Intimidate|Knowledge (Current Events)|Knowledge (History)|Knowledge (Tactics)|Pilot|Repair|Spot"
+          }
+        ]
+      },
+      {
+        "line": 23,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "SAB",
+            "value": "Weapon Focus (all starship weapons)"
+          },
+          {
+            "key": "BONUS",
+            "value": "COMBAT|TOHIT.Starship|1"
+          }
+        ]
+      },
+      {
+        "line": 24,
+        "head": "2",
+        "raw_tokens": [
+          {
+            "key": "SAB",
+            "value": "Weapon Specialization (all starship weapons)"
+          },
+          {
+            "key": "BONUS",
+            "value": "COMBAT|DAMAGE.Starship|2"
+          }
+        ]
+      },
+      {
+        "line": 25,
+        "head": "3",
+        "raw_tokens": [
+          {
+            "key": "ADD",
+            "value": "ABILITY|FEAT|NORMAL|TYPE=StarshipGunner"
+          }
+        ]
+      },
+      {
+        "line": 26,
+        "head": "4",
+        "raw_tokens": [
+          {
+            "key": "SAB",
+            "value": "Far Shot (all starship weapons)"
+          },
+          {
+            "key": "BONUS",
+            "value": "RANGEMULT|TYPE=Starship|50"
+          }
+        ]
+      },
+      {
+        "line": 27,
+        "head": "5",
+        "raw_tokens": [
+          {
+            "key": "SAB",
+            "value": "Disabling Shot"
+          }
+        ]
+      },
+      {
+        "line": 28,
+        "head": "6",
+        "raw_tokens": [
+          {
+            "key": "ADD",
+            "value": "ABILITY|FEAT|NORMAL|TYPE=StarshipGunner"
+          }
+        ]
+      },
+      {
+        "line": 29,
+        "head": "7",
+        "raw_tokens": [
+          {
+            "key": "SAB",
+            "value": "Improved Disabling Shot"
+          }
+        ]
+      },
+      {
+        "line": 30,
+        "head": "8",
+        "raw_tokens": [
+          {
+            "key": "SAB",
+            "value": "Improved Weapon Focus (all starship weapons)"
+          },
+          {
+            "key": "BONUS",
+            "value": "COMBAT|TOHIT.Starship|1"
+          }
+        ]
+      },
+      {
+        "line": 31,
+        "head": "9",
+        "raw_tokens": [
+          {
+            "key": "ADD",
+            "value": "ABILITY|FEAT|NORMAL|TYPE=StarshipGunner"
+          }
+        ]
+      },
+      {
+        "line": 32,
+        "head": "10",
+        "raw_tokens": [
+          {
+            "key": "SAB",
+            "value": "Improved Weapon Specialization (all starship weapons)"
+          },
+          {
+            "key": "BONUS",
+            "value": "COMBAT|DAMAGE.Starship|2"
+          }
+        ]
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "modern/rpg_objects/blood_and_space/high_flyers_and_ground_pounders/bns_hfngp_classes_advanced.lst",
+    "sha256": "ac996999e74765251a80642c0bb77ec318dbf078a991065ee65da395f70ff687",
+    "line": 18,
+    "record_key": "Starship Gunner"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

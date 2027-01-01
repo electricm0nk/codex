@@ -1,0 +1,56 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:52:07Z",
+  "data": {
+    "key": "Guided Arrow of Seeing",
+    "name": "Guided Arrow of Seeing",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "TYPE",
+        "value": "Magic.Ammunition.Specific"
+      },
+      {
+        "key": "COST",
+        "value": "163"
+      },
+      {
+        "key": "WT",
+        "value": "0.05"
+      },
+      {
+        "key": "EQMOD",
+        "value": "PLUS2W"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.48"
+      },
+      {
+        "key": "BONUS",
+        "value": "WEAPON|TOHIT|6|TYPE=Circumstance"
+      },
+      {
+        "key": "SPROP",
+        "value": "Wearer of attuned enchanted necklace and ring may see the flight of the arrow as if from the arrowhead and guide it."
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/dragonwing_games/bastion_press/arms_and_armor/arms_equip_weap_ammo_specific.lst",
+    "sha256": "829e7b9adb66c6ff7687b9e958d77f7f3580548727cd7db839f15f1c72ee2cd8",
+    "line": 11,
+    "record_key": "Guided Arrow of Seeing"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

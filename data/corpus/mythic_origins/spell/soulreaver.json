@@ -1,0 +1,27 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T02:23:27Z",
+  "data": {
+    "key": "Soulreaver",
+    "school": "Necromancy",
+    "level": 8,
+    "description": "This potent death spell deals 1d6 points of damage per caster level (maximum 20d6) to living creatures in the area of effect."
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/mythic_origins/mo_spells.lst",
+    "sha256": "349588a2c78a05adeb880105151dcc1d90cfdb8611d3903bae2ba10beee9cd1a",
+    "line": 16,
+    "record_key": "Soulreaver"
+  },
+  "wiring_class": "derived",
+  "wiring_class_signals": [
+    "ambiguous:prose_scaling_phrase",
+    "derived:range_keyword"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

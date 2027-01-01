@@ -1,0 +1,40 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:26:34Z",
+  "data": {
+    "key": "Torment",
+    "name": "Torment",
+    "raw_tokens": [
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.19"
+      },
+      {
+        "key": "DESC",
+        "value": "You can inflict tremendous pain on a single living creature by making a successful melee touch attack.  If your attack succeeds, the target must succeed on a Will save (DC 15+ your cleric class level) or be stunned for 1 round per 5 caster levels you possess (maximum 4 at 20th level).  A stunned creature can attempt a Will save each round to break free.  This supernatural ability is useable once per day."
+      },
+      {
+        "key": "SPELLLEVEL",
+        "value": "DOMAIN|Torment=1|Inflict Light Wounds|Torment=2|Inflict Moderate Wounds|Torment=3|Inflict Serious Wounds|Torment=4|Inflict Critical Wounds|Torment=5|Inflict Light Wounds (Mass)|Torment=6|Destruction|Torment=7|Blasphemy|Torment=8|Horrid Wilting|Torment=9|Rot to the Core"
+      }
+    ],
+    "description": "You can inflict tremendous pain on a single living creature by making a successful melee touch attack.  If your attack succeeds, the target must succeed on a Will save (DC 15+ your cleric class level) or be stunned for 1 round per 5 caster levels you possess (maximum 4 at 20th level).  A stunned creature can attempt a Will save each round to break free.  This supernatural ability is useable once per day."
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/necromancer_games/eldritch_sorcery/eldritchsorcery_domains.lst",
+    "sha256": "6220ed6947010b6525073cf926ab11bccd9a41472dbcd19c5442a8f9b81c46e6",
+    "line": 32,
+    "record_key": "Torment"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:simple_filename_kind_ingest"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

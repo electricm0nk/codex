@@ -1,0 +1,48 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T18:00:21Z",
+  "data": {
+    "key": "Bullet (4.73mm)",
+    "name": "Bullet (4.73mm)",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "OUTPUTNAME",
+        "value": "4.73mm Bullet"
+      },
+      {
+        "key": "TYPE",
+        "value": "Ammunition.Standard.Caseless.Bullet.Individual"
+      },
+      {
+        "key": "COST",
+        "value": "8"
+      },
+      {
+        "key": "WT",
+        "value": "0"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.5"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "modern/rpg_objects/modern_dispatch/010_near_future_firearms/moderndispatch010_equip_weap_ammo.lst",
+    "sha256": "8511e8431b2cc8566166f949e2946316f03563e776dbc6f86f11046d79857c59",
+    "line": 17,
+    "record_key": "Bullet (4.73mm)"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

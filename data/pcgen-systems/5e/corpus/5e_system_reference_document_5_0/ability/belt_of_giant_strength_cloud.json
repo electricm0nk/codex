@@ -1,0 +1,64 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-27T01:05:02Z",
+  "data": {
+    "key": "Belt Of Giant Strength (Cloud)",
+    "name": "Belt Of Giant Strength (Cloud)",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "Attunement"
+      },
+      {
+        "key": "TYPE",
+        "value": "Attunement"
+      },
+      {
+        "key": "PREVARGTEQ",
+        "value": "Attunement_Belt_of_Giant_Strength_Cloud,1"
+      },
+      {
+        "key": "PREVARLTEQ",
+        "value": "Attuned_Item_Count,Attuned_Item_Max"
+      },
+      {
+        "key": "DEFINESTAT",
+        "value": "MINVALUE|STR|27"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|This Character is Violating a Rule (Belt Of Giant Strength (Cloud))|PREVAREQ:Attunement_Belt_of_Giant_Strength_Cloud,0"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|Attuned_Item_Count|1"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|StatCapStr|7"
+      },
+      {
+        "key": "COST",
+        "value": "0"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "5e/wizards_of_the_coast/srd5/srd5_abilities.lst",
+    "sha256": "d70d846e11d73d2aa5e5ec74bd831ff7faef32eaaf9a10829a44544c3de11bdb",
+    "line": 329,
+    "record_key": "Belt Of Giant Strength (Cloud)"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

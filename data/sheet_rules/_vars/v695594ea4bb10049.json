@@ -1,0 +1,1 @@
+{"var":"v695594ea4bb10049","label":"Companion Is Construct","declared_by":["cohorts_and_companions:class_feature:construct_rider_craft_mount"],"contributions":[{"rule_id":"cohorts_and_companions:class_feature:construct_rider_craft_mount","expr":{"Const":1},"when":"Always"}],"provenance":{}}

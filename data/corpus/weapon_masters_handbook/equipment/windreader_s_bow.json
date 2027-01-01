@@ -1,0 +1,51 @@
+{
+  "codex_generated_name": false,
+  "completeness": "chassis_only",
+  "data": {
+    "category": "General",
+    "cost_gp": 54400.0,
+    "description": null,
+    "key": "Windreader's Bow",
+    "name": "Windreader's Bow",
+    "raw_bonus_chains": [],
+    "raw_tokens": [
+      {
+        "key": "EQMOD",
+        "value": "Material ~ Wood"
+      },
+      {
+        "key": "VISIBLE",
+        "value": "YES"
+      },
+      {
+        "key": "COST",
+        "value": "54400"
+      },
+      {
+        "key": "EQMOD",
+        "value": "Special Ability ~ Adaptive ~ Ranged.Special Ability ~ +1 ~ Weapon.Special Ability ~ Seeking ~ Ranged"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.31"
+      }
+    ],
+    "weight_lbs": null
+  },
+  "ingested_at": "2026-12-24T03:03:29Z",
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "population": "in_scope",
+  "source": {
+    "kind": "lst_token",
+    "line": 16,
+    "path": "pathfinder/paizo/player_companion/weapon_masters_handbook/wmh_equip.lst",
+    "record_key": "Windreader's Bow",
+    "sha256": "700a8b1b1f34dd8b1d3b25c48208d9d331022538a274629d6604cccbc916c21e"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:literal_magnitudes_only"
+  ]
+}

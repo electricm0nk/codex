@@ -1,0 +1,50 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T18:11:23Z",
+  "data": {
+    "key": "Pixie ~ Spell-Like Abilities",
+    "name": "Spell-Like Abilities",
+    "description": "1/day-confusion, dancing lights, dispel magic. Caster level 8th. The save DCs are Charisma-based. These abilities follow the same rules as standard spellcasting.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Pixie ~ Spell-Like Abilities"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Pixie Race Trait.SpecialQuality"
+      },
+      {
+        "key": "SPELLS",
+        "value": "Pixie|TIMES=1|CASTERLEVEL=8|Confusion,13+CHA|Dancing Lights,11+CHA|Dispel Magic,13+CHA"
+      },
+      {
+        "key": "DESC",
+        "value": "1/day-confusion, dancing lights, dispel magic. Caster level 8th. The save DCs are Charisma-based. These abilities follow the same rules as standard spellcasting."
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p."
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "gaslight/battlefield_press/gaslight/gaslight_players_guide_2nd/gaslight_abilities_racial.lst",
+    "sha256": "4a08a1fd13366100916bb6f89c43000f52ed2621bed79d3f41480048950da7b6",
+    "line": 52,
+    "record_key": "Pixie ~ Spell-Like Abilities"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

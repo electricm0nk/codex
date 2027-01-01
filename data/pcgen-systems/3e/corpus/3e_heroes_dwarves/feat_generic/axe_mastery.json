@@ -1,0 +1,76 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:51:55Z",
+  "data": {
+    "key": "Axe Mastery",
+    "name": "Axe Mastery",
+    "description": "Your continued studies in the mastery of your chosen weapon extends to the use of other, similar weapons.",
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "FEAT"
+      },
+      {
+        "key": "TYPE",
+        "value": "General.Fighter"
+      },
+      {
+        "key": "PREABILITY",
+        "value": "1,CATEGORY=FEAT,Weapon Specialization (Axe),Weapon Specialization (Battleaxe),Weapon Specialization (Axe (Throwing)),Weapon Specialization (Axe (Orc Double)),Weapon Specialization (Waraxe (Dwarven)),Weapon Specialization (Handaxe),Weapon Specialization (Greataxe)"
+      },
+      {
+        "key": "DESC",
+        "value": "Your continued studies in the mastery of your chosen weapon extends to the use of other, similar weapons."
+      },
+      {
+        "key": "BONUS",
+        "value": "WEAPONPROF=Axe|TOHIT|1"
+      },
+      {
+        "key": "BONUS",
+        "value": "WEAPONPROF=Battleaxe|TOHIT|1"
+      },
+      {
+        "key": "BONUS",
+        "value": "WEAPONPROF=Axe (Throwing)|TOHIT|1"
+      },
+      {
+        "key": "BONUS",
+        "value": "WEAPONPROF=Axe (Orc Double)|TOHIT|1"
+      },
+      {
+        "key": "BONUS",
+        "value": "WEAPONPROF=Waraxe (Dwarven)|TOHIT|1"
+      },
+      {
+        "key": "BONUS",
+        "value": "WEAPONPROF=Handaxe|TOHIT|1"
+      },
+      {
+        "key": "BONUS",
+        "value": "WEAPONPROF=Greataxe|TOHIT|1"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.3"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/badaxe_games/heroes_of_high_favor/dwarves/heroes_dwarves_feats.lst",
+    "sha256": "61ecd6154a761c2b12eccce70dca5d48beef1151e1cb7c47ef7bc4b090ef0e25",
+    "line": 8,
+    "record_key": "Axe Mastery"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

@@ -1,0 +1,48 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:22:50Z",
+  "data": {
+    "key": "Arcanum Minimus ~ Powers of Chaos",
+    "name": "Arcanum Minimus / Powers of Chaos",
+    "description": "Calling on the powers of Chaos to aid you is straightforward, but reckless. The caster must save against his or her own spell (use Will if no save is specified): On a \"1\", it goes drastically wrong and produces a wild magical effect rather than what you want. On a failure, or a \"2\" in any case, it is somewhat distorted or has strange side effects (treat as a secondary spell of up to one-half of the original spell's power level).",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Arcanum Minimus ~ Powers of Chaos"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "SpecialQuality.ArcanumMinimusFeatChoice"
+      },
+      {
+        "key": "DESC",
+        "value": "Calling on the powers of Chaos to aid you is straightforward, but reckless. The caster must save against his or her own spell (use Will if no save is specified): On a \"1\", it goes drastically wrong and produces a wild magical effect rather than what you want. On a failure, or a \"2\" in any case, it is somewhat distorted or has strange side effects (treat as a secondary spell of up to one-half of the original spell's power level)."
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.126"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/distant_horizons_games/the_practical_enchanter/practical_enchanter_abilities.lst",
+    "sha256": "1eef29cb1bff86fa4f870bd157adc605646ad9202fb589604366903eb5849226",
+    "line": 157,
+    "record_key": "Arcanum Minimus ~ Powers of Chaos"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

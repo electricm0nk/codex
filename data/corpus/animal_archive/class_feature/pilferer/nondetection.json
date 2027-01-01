@@ -1,0 +1,48 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-15T03:27:11Z",
+  "data": {
+    "key": "Pilferer ~ Nondetection",
+    "name": "Nondetection",
+    "class": "Pilferer",
+    "description": "A pilferer is under the constant effect of nondetection with a caster level equal to its master's class level. The DC of the caster level check to penetrate the nondetection effect is equal to 15 + the master's caster level. This ability replaces improved evasion.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Pilferer ~ Nondetection"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "FamiliarClassFeatures.ArchetypeAbility.SpecialQuality.SpellLike"
+      },
+      {
+        "key": "DESC",
+        "value": "A pilferer is under the constant effect of nondetection with a caster level equal to its master's class level. The DC of the caster level check to penetrate the nondetection effect is equal to 15 + the master's caster level. This ability replaces improved evasion."
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.21"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/animal_archive/anar_abilities_class.lst",
+    "sha256": "0a46be4412bb93d052e0806f42518228c81800b439f5ac5ae710ac8681438fb7",
+    "line": 184,
+    "record_key": "Pilferer ~ Nondetection"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

@@ -1,0 +1,62 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-23T09:42:50Z",
+  "data": {
+    "key": "Elf ~ Fey Wisdom",
+    "name": "Fey Wisdom",
+    "description": "Elves with this racial trait gain a +1 racial bonus on Diplomacy and Knowledge (nature) checks, and Knowledge (nature) is a class skill for them.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Elf ~ Fey Wisdom"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "RacialTrait.SpecialQuality.Extraordinary.Elf Racial Trait.ElfKeenSenses"
+      },
+      {
+        "key": "PREMULT",
+        "value": "1,[PREABILITY:1,CATEGORY=Special Ability,Elf ~ Fey Wisdom],[!PREABILITY:1,CATEGORY=Special Ability,TYPE.ElfKeenSenses]"
+      },
+      {
+        "key": "COST",
+        "value": "0"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.14"
+      },
+      {
+        "key": "DESC",
+        "value": "Elves with this racial trait gain a +1 racial bonus on Diplomacy and Knowledge (nature) checks, and Knowledge (nature) is a class skill for them."
+      },
+      {
+        "key": "BONUS",
+        "value": "SKILL|Diplomacy,Knowledge (nature)|1|TYPE=Racial"
+      },
+      {
+        "key": "CSKILL",
+        "value": "Knowledge (nature)"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/heroes_of_the_high_court/hothc_abilities_race.lst",
+    "sha256": "a37828e88c8ce743cc72f4877b6d94f92057dea50296b470abb8420ab3d2b1d2",
+    "line": 8,
+    "record_key": "Elf ~ Fey Wisdom"
+  },
+  "wiring_class": "computed",
+  "wiring_class_signals": [
+    "computed:pre_guard"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

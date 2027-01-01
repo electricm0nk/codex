@@ -1,0 +1,71 @@
+{
+  "codex_generated_name": false,
+  "completeness": "full",
+  "data": {
+    "category": "General",
+    "cost_gp": 1000.0,
+    "description": "This small star is made of a brittle metal alloy and attaches easily to armor or a gauntlet. Each of the star's points is keyed to a specific god and can serve as a holy symbol for that god. As a standard action, the wearer can break off one of the star's points to activate an effect unique to that point. Once a point has been broken off, it can't be activated again and can no longer be used as a holy symbol for the deity to which it is keyed.",
+    "key": "Godstar",
+    "name": "Godstar",
+    "raw_bonus_chains": [],
+    "raw_tokens": [
+      {
+        "key": "TYPE",
+        "value": "Magic.Wondrous"
+      },
+      {
+        "key": "COST",
+        "value": "1000"
+      },
+      {
+        "key": "WT",
+        "value": "5"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.29"
+      },
+      {
+        "key": "DESC",
+        "value": "This small star is made of a brittle metal alloy and attaches easily to armor or a gauntlet. Each of the star's points is keyed to a specific god and can serve as a holy symbol for that god. As a standard action, the wearer can break off one of the star's points to activate an effect unique to that point. Once a point has been broken off, it can't be activated again and can no longer be used as a holy symbol for the deity to which it is keyed."
+      },
+      {
+        "key": "QUALITY",
+        "value": "Aura|faint transmutation"
+      },
+      {
+        "key": "QUALITY",
+        "value": "Caster Level|3rd"
+      },
+      {
+        "key": "QUALITY",
+        "value": "Slot|none"
+      },
+      {
+        "key": "QUALITY",
+        "value": "Construction Cost|500 gp"
+      },
+      {
+        "key": "QUALITY",
+        "value": "Construction Requirements|Craft Wondrous Item, burst of insight, magic weapon, remove fear, resist energy, zone of truth"
+      }
+    ],
+    "weight_lbs": 5.0
+  },
+  "ingested_at": "2026-12-23T19:29:26Z",
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "population": "in_scope",
+  "source": {
+    "kind": "lst_token",
+    "line": 21,
+    "path": "pathfinder/paizo/player_companion/disciples_doctrine/dd_equip_general.lst",
+    "record_key": "Godstar",
+    "sha256": "c981284b0cfd4663b5be234f2af5d9e2c3a68bc7f723bad0211192062e311f0f"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:literal_magnitudes_only"
+  ]
+}

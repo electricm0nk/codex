@@ -1,0 +1,48 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-23T09:45:40Z",
+  "data": {
+    "key": "Voices of Solid Things ~ Disable Device",
+    "name": "Disable Device",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Voices of Solid Things ~ Disable Device"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "VoicesOfSolidThings"
+      },
+      {
+        "key": "BONUS",
+        "value": "SKILL|Disable Device|CHA-DEX"
+      },
+      {
+        "key": "CSKILL",
+        "value": "Disable Device"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/legacy_of_the_first_world/lotfw_abilities.lst",
+    "sha256": "046956083ee46ba5aaebca44f1ac66ce45df6cfbe99ba2394b18fc1308b1bf32",
+    "line": 15,
+    "record_key": "Voices of Solid Things ~ Disable Device"
+  },
+  "wiring_class": "derived",
+  "wiring_class_signals": [
+    "derived:bonus"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

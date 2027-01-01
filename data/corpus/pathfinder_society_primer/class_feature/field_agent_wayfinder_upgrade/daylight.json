@@ -1,0 +1,69 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T06:47:31Z",
+  "data": {
+    "key": "Field Agent Wayfinder Upgrade ~ Daylight",
+    "name": "Daylight",
+    "class": "Field Agent Wayfinder Upgrade",
+    "description": "Once per day, the Pathfinder field agent can use her wayfinder to cast daylight. This upgrade can be selected more than once. Each additional time it's selected, the Pathfinder field agent gains another use of the spell per day.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Field Agent Wayfinder Upgrade ~ Daylight"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Field Agent Wayfinder Upgrade.SpecialQuality"
+      },
+      {
+        "key": "DEFINE",
+        "value": "WayfinderDaylightTimes|0"
+      },
+      {
+        "key": "SPELLS",
+        "value": "Innate|TIMES=WayfinderDaylightTimes|CASTERLEVEL=FieldAgentWayfinderCasterLevel|Daylight"
+      },
+      {
+        "key": "DESC",
+        "value": "Once per day, the Pathfinder field agent can use her wayfinder to cast daylight. This upgrade can be selected more than once. Each additional time it's selected, the Pathfinder field agent gains another use of the spell per day."
+      },
+      {
+        "key": "STACK",
+        "value": "YES"
+      },
+      {
+        "key": "MULT",
+        "value": "YES"
+      },
+      {
+        "key": "CHOOSE",
+        "value": "NOCHOICE"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|WayfinderDaylightTimes|1"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/pathfinder_society_primer/pfsp_abilities_class.lst",
+    "sha256": "d3370606e8a9daa497193f55bcee0dad143c7dd46881e086a1c9bed99c155251",
+    "line": 34,
+    "record_key": "Field Agent Wayfinder Upgrade ~ Daylight"
+  },
+  "wiring_class": "computed",
+  "wiring_class_signals": [
+    "computed:choice",
+    "derived:spells"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

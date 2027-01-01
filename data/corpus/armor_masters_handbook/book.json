@@ -1,0 +1,301 @@
+{
+  "campaign": "Armor Master's Handbook",
+  "generated_by": "scripts/book_lane.py",
+  "id": "armor_masters_handbook",
+  "kinds": {
+    "ability": {
+      "excluded": {},
+      "files": [
+        "amh_abilities.lst",
+        "support/amh_abilities_pu.lst",
+        "support/amh_abilities_pu_dsh.lst",
+        "support/amh_abilities_pu_mm.lst",
+        "support/amh_abilities_pu_mtt.lst",
+        "support/amh_abilities_pu_rtt.lst"
+      ],
+      "held": 85,
+      "pcgen": 85
+    },
+    "class_feature": {
+      "excluded": {},
+      "files": [
+        "amh_abilities_class.lst"
+      ],
+      "held": 38,
+      "pcgen": 38
+    },
+    "equipment": {
+      "excluded": {},
+      "files": [
+        "amh_equip_arms_armor.lst"
+      ],
+      "held": 19,
+      "pcgen": 19
+    },
+    "equipment_modifier": {
+      "excluded": {},
+      "files": [
+        "amh_equipmods.lst"
+      ],
+      "held": 30,
+      "pcgen": 30
+    },
+    "feat": {
+      "excluded": {},
+      "files": [
+        "amh_feats.lst"
+      ],
+      "held": 52,
+      "pcgen": 52
+    },
+    "spell": {
+      "excluded": {},
+      "files": [
+        "amh_spells.lst"
+      ],
+      "held": 4,
+      "pcgen": 4
+    },
+    "trait": {
+      "excluded": {},
+      "files": [
+        "amh_abilities.lst"
+      ],
+      "held": 9,
+      "pcgen": 9
+    }
+  },
+  "license": {
+    "copyright_lines": 4,
+    "isogl": true,
+    "records_processed": 237,
+    "records_redacted": 16,
+    "third_party_copyright_lines": []
+  },
+  "needs": [
+    {
+      "campaign": "Bestiary",
+      "path": "pathfinder/paizo/roleplaying_game/bestiary",
+      "status": "held:bestiary"
+    },
+    {
+      "campaign": "Advanced Player's Guide",
+      "path": "pathfinder/paizo/roleplaying_game/advanced_players_guide",
+      "status": "held:advanced_players_guide"
+    },
+    {
+      "campaign": "Ultimate Magic",
+      "path": "pathfinder/paizo/roleplaying_game/ultimate_magic",
+      "status": "held:ultimate_magic"
+    },
+    {
+      "campaign": "Ultimate Combat",
+      "path": "pathfinder/paizo/roleplaying_game/ultimate_combat",
+      "status": "held:ultimate_combat"
+    },
+    {
+      "campaign": "Advanced Class Guide",
+      "path": "pathfinder/paizo/roleplaying_game/advanced_class_guide",
+      "status": "held:advanced_class_guide"
+    },
+    {
+      "campaign": "Pathfinder Unchained",
+      "path": "pathfinder/paizo/roleplaying_game/pathfinder_unchained",
+      "status": "held:pathfinder_unchained"
+    },
+    {
+      "campaign": "Dragonslayer's Handbook",
+      "path": "pathfinder/paizo/player_companion/dragonslayers_handbook",
+      "status": "held:dragonslayers_handbook"
+    },
+    {
+      "campaign": "Magical Marketplace",
+      "path": "pathfinder/paizo/player_companion/magical_marketplace",
+      "status": "held:magical_marketplace"
+    },
+    {
+      "campaign": "Melee Tactics Toolbox",
+      "path": "pathfinder/paizo/player_companion/melee_tactics_toolbox",
+      "status": "held:melee_tactics_toolbox"
+    },
+    {
+      "campaign": "Ranged Tactics Toolbox",
+      "path": "pathfinder/paizo/player_companion/ranged_tactics_toolbox",
+      "status": "held:ranged_tactics_toolbox"
+    }
+  ],
+  "oracle_sha": "7f818006e371188e5717fd18d74d18a420747fc6",
+  "pcgen_path": "pathfinder/paizo/player_companion/armor_masters_handbook",
+  "registry": {
+    "book_dirs": [
+      {}
+    ],
+    "book_source_dates": [
+      {
+        "at": 65,
+        "date": "2016-05"
+      }
+    ],
+    "catalog_module": [
+      {
+        "at": 106,
+        "module": "armor_masters_handbook"
+      }
+    ],
+    "class_feature_primary_files": [
+      {
+        "at": 42,
+        "file": "amh_abilities_class.lst"
+      }
+    ],
+    "equipment_catalog_book": [
+      {
+        "at": 49,
+        "code": "AMH"
+      }
+    ],
+    "equipment_gap_chain": [
+      {
+        "at": 59
+      }
+    ],
+    "equipment_gap_package": [
+      {
+        "at": 59
+      }
+    ],
+    "equipment_gap_replaced": [
+      {
+        "at": 59
+      }
+    ],
+    "equipment_gap_routing": [
+      {
+        "at": 59,
+        "code": "AMH"
+      }
+    ],
+    "equipment_gap_static": [
+      {
+        "at": 59
+      }
+    ],
+    "equipment_raw_token_books": [
+      {
+        "at": 55
+      }
+    ],
+    "feat_gap_arm": [
+      {
+        "at": 48,
+        "variant": "ArmorMastersHandbook"
+      }
+    ],
+    "feat_gap_package": [
+      {
+        "at": 48
+      }
+    ],
+    "feat_gap_replaced": [
+      {
+        "at": 48
+      }
+    ],
+    "feat_gap_static": [
+      {
+        "at": 48
+      }
+    ],
+    "ingest_diagnostic_book": [
+      {
+        "at": 61
+      }
+    ],
+    "ingest_diagnostic_order": [
+      {
+        "at": 61
+      }
+    ],
+    "rule_set_book_content_dump": [
+      {
+        "at": 65,
+        "variant": "ArmorMastersHandbook"
+      }
+    ],
+    "rule_set_book_feat_catalog": [
+      {
+        "at": 65,
+        "variant": "ArmorMastersHandbook"
+      }
+    ],
+    "rule_set_variant": [
+      {
+        "at": 65,
+        "variant": "ArmorMastersHandbook"
+      }
+    ],
+    "spell_catalog_book": [
+      {
+        "at": 97,
+        "code": "AMH"
+      }
+    ],
+    "spell_catalog_expected": [
+      {
+        "at": 61,
+        "code": "AMH"
+      }
+    ],
+    "spell_catalog_known_book": [
+      {
+        "at": 61,
+        "code": "AMH"
+      }
+    ],
+    "spell_ingest_books": [
+      {
+        "already_ingested": "None",
+        "at": 91,
+        "copy_variants": "false",
+        "dedup_within_book": "false",
+        "display_name": "Armor Master's Handbook",
+        "lst_rel": "pathfinder/paizo/player_companion/armor_masters_handbook/amh_spells.lst",
+        "spell_id": "armor_masters_handbook",
+        "table_id": "armor_masters_handbook/spell_list/SPELL_LIST"
+      }
+    ],
+    "spell_ingest_ids": [
+      {
+        "at": 61,
+        "spell_id": "armor_masters_handbook"
+      }
+    ],
+    "spell_lane_books": [
+      {
+        "at": 61,
+        "spell_file": "amh_spells.lst"
+      }
+    ],
+    "spell_list_package": [
+      {
+        "at": 61
+      }
+    ],
+    "spell_list_replaced": [
+      {
+        "at": 61
+      }
+    ],
+    "spell_module": [
+      {}
+    ],
+    "spell_resolver_rows": [
+      {
+        "at": 61,
+        "code": "AMH"
+      }
+    ]
+  },
+  "schema_version": 1,
+  "todo": []
+}

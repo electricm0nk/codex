@@ -1,0 +1,30 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T03:04:07Z",
+  "data": {
+    "key": "Foebane Magic",
+    "category": "General",
+    "name": "Foebane Magic",
+    "description": "Your spells are particularly effective against your favored enemies. Your favored enemies take a -1 penalty on saving throws against spells you cast. Furthermore, you gain your favored enemy bonus on Spellcraft checks to identify spells cast by favored enemies.",
+    "prerequisites": [
+      "PREABILITY:1,CATEGORY=Special Ability,TYPE.FavoredEnemy,TYPE.Favored Enemy",
+      "PRECLASS:1,SPELLCASTER=1",
+      "PRETEXT:Ability to cast 1st-level spells, favored enemy class feature."
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/heroes_of_the_wild/hotw_feats.lst",
+    "sha256": "79bbe813d42825c80cefb2f7ad5df444a0a5d89a01b08ad8982d7547e7aa95bd",
+    "line": 19,
+    "record_key": "Foebane Magic"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

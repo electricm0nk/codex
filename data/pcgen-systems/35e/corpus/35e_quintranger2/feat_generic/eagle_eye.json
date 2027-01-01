@@ -1,0 +1,56 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:24:37Z",
+  "data": {
+    "key": "Eagle Eye",
+    "name": "Eagle Eye",
+    "description": "Your eyes are keen, your aim true. While other archers can only strike with precision at very short distances, you can loose arrows at an ant's head a hundred yards away and reasonably expect to hit it. Point Blank Range is now 60 ft.",
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "FEAT"
+      },
+      {
+        "key": "TYPE",
+        "value": "Ranger"
+      },
+      {
+        "key": "PREABILITY",
+        "value": "2,CATEGORY=FEAT,Point Blank Shot,Alertness"
+      },
+      {
+        "key": "PRECLASS",
+        "value": "1,Ranger=1"
+      },
+      {
+        "key": "PRESTAT",
+        "value": "1,DEX=15"
+      },
+      {
+        "key": "DESC",
+        "value": "Your eyes are keen, your aim true. While other archers can only strike with precision at very short distances, you can loose arrows at an ant's head a hundred yards away and reasonably expect to hit it. Point Blank Range is now 60 ft."
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.107"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/mongoose_publishing/collectors_series/quintessential_ranger_2/quintranger2_feats.lst",
+    "sha256": "7bba6316ae4a4510b2f5bd9219bf0fae397d340a017e418858bc32fbba302d69",
+    "line": 16,
+    "record_key": "Eagle Eye"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

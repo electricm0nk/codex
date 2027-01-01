@@ -5,7 +5,7 @@
     "cost_gp": 375.0,
     "description": "Electricity deals 1d6/level damage.",
     "key": "Scroll of Lightning Bolt",
-    "name": "Scroll",
+    "name": "Scroll of Lightning Bolt",
     "raw_bonus_chains": [],
     "raw_tokens": [
       {

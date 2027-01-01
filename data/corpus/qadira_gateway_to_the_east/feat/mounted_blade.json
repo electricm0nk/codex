@@ -1,0 +1,30 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T03:04:07Z",
+  "data": {
+    "key": "Mounted Blade",
+    "category": "General",
+    "name": "Mounted Blade",
+    "description": "When you use the Ride-By Attack feat, if your attack hits, you may also make an attack against a target adjacent to your original target. This additional attack has a -5 penalty to the attack roll. You may use this feat whether riding a mount or using a flying item such as a broom of flying or carpet of flying.",
+    "prerequisites": [
+      "PREABILITY:2,CATEGORY=FEAT,Mounted Combat,Ride-By Attack",
+      "PRESKILL:1,Ride=3",
+      "PRETOTALAB:1"
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/qadira_gateway_to_the_east/qgtte_feats.lst",
+    "sha256": "f032e0b525dc082f0c47fc991a4ace453078fb5d760b8df1505561bd6349c0ca",
+    "line": 9,
+    "record_key": "Mounted Blade"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

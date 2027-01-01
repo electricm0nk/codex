@@ -1,4 +1,4 @@
-import { readFileSync } from 'node:fs';
+import { readdirSync, readFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { createElement } from 'react';
@@ -64,6 +64,20 @@ assert(!app.includes('⚙') && !/aria-label="Open\s+settings"/.test(app), 'the f
 assert(/openOptions:\s*\(\)\s*=>\s*setSettingsOpen\(true\)/.test(app), 'the menu host opens the existing SettingsModal');
 assert(/screenMenus === 0 \? <AppMenu items=\{\[\]\} fixed \/>/.test(app), 'App shows its own ☰ menu on every screen that has none');
 
+// The fixed copy sits top-left and its dropdown opens to the right (operator, decisions.md D-15).
+const menuSource = read('layout/AppMenu.tsx');
+assert(/props\.fixed \? \{ position: 'fixed', left: 18, top: 18, zIndex: 950 \}/.test(menuSource), "the fixed ☰ menu's style is left: 18, top: 18");
+assert(!/position: 'fixed', right:/.test(menuSource), 'the fixed ☰ menu is not pinned to the right');
+assert(/\{ \.\.\.DROPDOWN_STYLE, left: 0 \}/.test(menuSource), "the dropdown is left-anchored (opens to the right)");
+assert(!/top-right/.test(app + menuSource), 'no comment still says top-right');
+// A sheet in SheetFrame that draws no bar menu of its own shows the fixed copy over its bar, so its bar name clears it on the left.
+const framed = readdirSync(join(srcRoot, 'characterHub')).filter((name) => name.endsWith('CharacterSheet.tsx') && read(`characterHub/${name}`).includes('<SheetFrame') && !read(`characterHub/${name}`).includes('<AppMenu '));
+assert(framed.length === 2, `two framed sheets have no menu of their own: ${framed.join()}`);
+for (const name of framed) {
+  const source = read(`characterHub/${name}`);
+  assert(/marginLeft: '5rem'/.test(source) && !/marginRight: '4rem'/.test(source), `${name}: the bar name leaves room on the left for the menu`);
+}
+
 // Every screen kind the hub renders (CharacterHubPage's Mode union → its component) has a ☰ menu:
 // its own (with Options) or App's.
 const hub = read('characterHub/CharacterHubPage.tsx');
@@ -92,11 +106,18 @@ for (const other of [
 }
 assert(!read('characterHub/CharacterSheet.tsx').includes('setMenuOpen'), "the sheet's dropdown is the lifted AppMenu, not a copy");
 
-// The hub claims Main menu whenever it is off the main screen; App's host holds the claim.
+// The hub claims Main menu whenever it is off the main screen; App's host holds the claim. Leaving the pack
+// build screen that way asks the build screen's Close question first (its `mustAskRef`).
 assert(
-  /useLayoutEffect\(\s*\(\)\s*=>\s*\(offMain \? claimMain\(\(\) => setMode\('landing'\)\) : undefined\)/.test(hub) &&
+  /useLayoutEffect\(\s*\(\)\s*=>\s*\(offMain \? claimMain\(\(\) => \{ if \(closeAfterAsking\(packMustAsk\.current, \(q\) => window\.confirm\(q\)\)\) setMode\('landing'\); \}\) : undefined\)/.test(hub) &&
     /const offMain = mode !== 'landing';/.test(hub),
-  "CharacterHubPage.tsx claims claimMain under mode !== 'landing' with () => setMode('landing')"
+  "CharacterHubPage.tsx claims claimMain under mode !== 'landing', asking closeAfterAsking(packMustAsk.current, ...) before setMode('landing')"
+);
+const build = read('packs/build/PackBuildScreen.tsx');
+assert(/mustAskRef=\{packMustAsk\}/.test(hub), 'the hub hands the pack build screen its must-ask ref');
+assert(
+  /props\.mustAskRef\.current = mustAskBeforeClose\(answers, buildSaved\)/.test(build) && /props\.mustAskRef\.current = false/.test(build),
+  'the pack build screen keeps the ref at mustAskBeforeClose and clears it when it goes'
 );
 assert(/claimMain:\s*\(next\b/.test(app) && /\{ \.\.\.menuCallbacks, goMain \}/.test(app) && /<CharacterHubPage claimMain=\{menuCallbacks\.claimMain\}[ />]/.test(app), "App's menu host implements claimMain and hands AppMenu the claimed goMain");
 

@@ -1,0 +1,166 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:42:39Z",
+  "data": {
+    "key": "Dictum",
+    "name": "Dictum",
+    "description": "Kills, paralyzes, slows, or deafens nonlawful subjects.",
+    "raw_tokens": [
+      {
+        "key": "TYPE",
+        "value": "Divine"
+      },
+      {
+        "key": "CLASSES",
+        "value": "Cleric=7"
+      },
+      {
+        "key": "DOMAINS",
+        "value": "Law=7"
+      },
+      {
+        "key": "SCHOOL",
+        "value": "Evocation"
+      },
+      {
+        "key": "DESCRIPTOR",
+        "value": "Lawful|Sonic"
+      },
+      {
+        "key": "COMPS",
+        "value": "V"
+      },
+      {
+        "key": "CASTTIME",
+        "value": "1 standard action"
+      },
+      {
+        "key": "RANGE",
+        "value": "40 ft."
+      },
+      {
+        "key": "ITEM",
+        "value": "Potion"
+      },
+      {
+        "key": "TARGETAREA",
+        "value": "Nonlawful creatures in a 40-ft.-radius spread centered on you"
+      },
+      {
+        "key": "DURATION",
+        "value": "Instantaneous"
+      },
+      {
+        "key": "SAVEINFO",
+        "value": "None or Will negates; see text"
+      },
+      {
+        "key": "SPELLRES",
+        "value": "Yes"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "SpellsD-E"
+      },
+      {
+        "key": "DESC",
+        "value": "Kills, paralyzes, slows, or deafens nonlawful subjects.|!PRERULE:1,DisplayFullSpell"
+      }
+    ],
+    "mods": [
+      {
+        "path": "35e/wizards_of_the_coast/rsrd/basics/rsrd_spells.lst",
+        "line": 899,
+        "raw_tokens": [
+          {
+            "key": "DESC",
+            "value": "Any nonlawful creature within the area of a dictum spell suffers the following ill effects. &nl;HD &pipe;Effect &nl;Equal to caster level &pipe;Deafened &nl;Up to caster level -1 &pipe;Slowed, deafened &nl;Up to caster level -5 &pipe;Paralyzed, slowed, deafened &nl;Up to caster level -10 &pipe;Killed, paralyzed, slowed, deafened &nl;The effects are cumulative and concurrent. No saving throw is allowed against these effects. &nl;Deafened: The creature is deafened for 1d4 rounds. &nl;Slowed: The creature is slowed, as by the slow spell, for 2d4 rounds. &nl;Paralyzed: The creature is paralyzed and helpless for 1d10 minutes. &nl;Killed: Living creatures die. Undead creatures are destroyed. &nl;Furthermore, if you are on your home plane when you cast this spell, nonlawful extraplanar creatures within the area are instantly banished back to their home planes. Creatures so banished cannot return for at least 24 hours. This effect takes place regardless of whether the creatures hear the dictum. The banishment effect allows a Will save [at a -4 penalty] to negate. Creatures whose HD exceed your caster level are unaffected by dictum.|PRERULE:1,DisplayFullSpell"
+          }
+        ]
+      }
+    ],
+    "effective_tokens": [
+      {
+        "key": "TYPE",
+        "value": "Divine"
+      },
+      {
+        "key": "CLASSES",
+        "value": "Cleric=7"
+      },
+      {
+        "key": "DOMAINS",
+        "value": "Law=7"
+      },
+      {
+        "key": "SCHOOL",
+        "value": "Evocation"
+      },
+      {
+        "key": "DESCRIPTOR",
+        "value": "Lawful|Sonic"
+      },
+      {
+        "key": "COMPS",
+        "value": "V"
+      },
+      {
+        "key": "CASTTIME",
+        "value": "1 standard action"
+      },
+      {
+        "key": "RANGE",
+        "value": "40 ft."
+      },
+      {
+        "key": "ITEM",
+        "value": "Potion"
+      },
+      {
+        "key": "TARGETAREA",
+        "value": "Nonlawful creatures in a 40-ft.-radius spread centered on you"
+      },
+      {
+        "key": "DURATION",
+        "value": "Instantaneous"
+      },
+      {
+        "key": "SAVEINFO",
+        "value": "None or Will negates; see text"
+      },
+      {
+        "key": "SPELLRES",
+        "value": "Yes"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "SpellsD-E"
+      },
+      {
+        "key": "DESC",
+        "value": "Kills, paralyzes, slows, or deafens nonlawful subjects.|!PRERULE:1,DisplayFullSpell"
+      },
+      {
+        "key": "DESC",
+        "value": "Any nonlawful creature within the area of a dictum spell suffers the following ill effects. &nl;HD &pipe;Effect &nl;Equal to caster level &pipe;Deafened &nl;Up to caster level -1 &pipe;Slowed, deafened &nl;Up to caster level -5 &pipe;Paralyzed, slowed, deafened &nl;Up to caster level -10 &pipe;Killed, paralyzed, slowed, deafened &nl;The effects are cumulative and concurrent. No saving throw is allowed against these effects. &nl;Deafened: The creature is deafened for 1d4 rounds. &nl;Slowed: The creature is slowed, as by the slow spell, for 2d4 rounds. &nl;Paralyzed: The creature is paralyzed and helpless for 1d10 minutes. &nl;Killed: Living creatures die. Undead creatures are destroyed. &nl;Furthermore, if you are on your home plane when you cast this spell, nonlawful extraplanar creatures within the area are instantly banished back to their home planes. Creatures so banished cannot return for at least 24 hours. This effect takes place regardless of whether the creatures hear the dictum. The banishment effect allows a Will save [at a -4 penalty] to negate. Creatures whose HD exceed your caster level are unaffected by dictum.|PRERULE:1,DisplayFullSpell"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/wizards_of_the_coast/rsrd/basics/rsrd_spells.lst",
+    "sha256": "3abaea061bdf4de70b8b2bfc4b6578f1ac5e34cc32d4abe31a891d87a0cd7b4e",
+    "line": 153,
+    "record_key": "Dictum"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

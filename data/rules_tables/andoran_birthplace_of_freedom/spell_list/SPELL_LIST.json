@@ -1,0 +1,62 @@
+{
+  "format": "codex.rules_tables/1",
+  "table": "andoran_birthplace_of_freedom/spell_list/SPELL_LIST",
+  "licence": {
+    "license": "OGL",
+    "book": "andoran_birthplace_of_freedom",
+    "screen": "pi_screening::classify_field",
+    "pi_hits": [],
+    "redacted": []
+  },
+  "rows": [
+    {
+      "key": "Alter Self (male human only)",
+      "name_pi_line": null,
+      "school": "Transmutation",
+      "level": null,
+      "description": "You can assume the form of any human male. You gain a +2 size bonus to your Strength."
+    },
+    {
+      "key": "Alter Self (Small humanoid child only)",
+      "name_pi_line": null,
+      "school": "Transmutation",
+      "level": null,
+      "description": "You can assume the form of any Small humanoid child. You gain a +2 size bonus to your Dexterity."
+    },
+    {
+      "key": "Displacement (Self only)",
+      "name_pi_line": null,
+      "school": "Illusion",
+      "level": null,
+      "description": "You appear to be about 2 feet away from its your location granting a 50%% miss chance as if you had total concealment."
+    },
+    {
+      "key": "Quickened Empowered Chain Lightning",
+      "name_pi_line": null,
+      "school": "Evocation",
+      "level": null,
+      "description": "This spell creates an electrical discharge that begins as a single stroke commencing from your fingertips."
+    },
+    {
+      "key": "Summon Nature's Ally III (Cervapral)",
+      "name_pi_line": null,
+      "school": "Conjuration",
+      "level": null,
+      "description": "This spell functions as summon nature's ally I, except that you summon one auroch or 1d3 stags."
+    },
+    {
+      "key": "Summon Nature's Ally IV (Bee-Man)",
+      "name_pi_line": null,
+      "school": "Conjuration",
+      "level": null,
+      "description": "This spell functions as summon nature's ally I, except that you summon 1 wasp swarm or 1d4+1 giant bees."
+    },
+    {
+      "key": "Summon Monster IX (Talmandor)",
+      "name_pi_line": null,
+      "school": "Conjuration",
+      "level": null,
+      "description": "This spell functions like summon monster I, except that you can summon 1d4+1 advanced avorals"
+    }
+  ]
+}

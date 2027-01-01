@@ -1,0 +1,110 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:23:43Z",
+  "data": {
+    "key": "Enhanced Constitution III",
+    "name": "Enhanced Constitution III",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "LegendaryEnhancedCON"
+      },
+      {
+        "key": "VISIBLE",
+        "value": "DISPLAY"
+      },
+      {
+        "key": "!PREABILITY",
+        "value": "1,CATEGORY=Special Ability,TYPE.LegendaryEnhancedCON"
+      },
+      {
+        "key": "PREVARGTEQ",
+        "value": "LegendaryEnhanced,3"
+      },
+      {
+        "key": "SAB",
+        "value": "Enhanced Constitution III"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|CON|3|TYPE=Legendary"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p46"
+      }
+    ],
+    "mods": [
+      {
+        "path": "35e/fantasy_flight_games/dawn_forge/dawn_forge_campaign_setting/dawnforge_abilities_class_legendary_mod.lst",
+        "line": 22,
+        "raw_tokens": [
+          {
+            "key": "TYPE",
+            "value": "FleetwindLPL3.UnsufferingLPL3"
+          }
+        ]
+      }
+    ],
+    "effective_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "LegendaryEnhancedCON"
+      },
+      {
+        "key": "VISIBLE",
+        "value": "DISPLAY"
+      },
+      {
+        "key": "!PREABILITY",
+        "value": "1,CATEGORY=Special Ability,TYPE.LegendaryEnhancedCON"
+      },
+      {
+        "key": "PREVARGTEQ",
+        "value": "LegendaryEnhanced,3"
+      },
+      {
+        "key": "SAB",
+        "value": "Enhanced Constitution III"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|CON|3|TYPE=Legendary"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p46"
+      },
+      {
+        "key": "TYPE",
+        "value": "FleetwindLPL3.UnsufferingLPL3"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/fantasy_flight_games/dawn_forge/dawn_forge_campaign_setting/dawnforge_abilities_class_legendary.lst",
+    "sha256": "e5521efd1bc9776093e608b39f26a2d6f7217b14319dfbe7546c3b1c0e6ff609",
+    "line": 65,
+    "record_key": "Enhanced Constitution III"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

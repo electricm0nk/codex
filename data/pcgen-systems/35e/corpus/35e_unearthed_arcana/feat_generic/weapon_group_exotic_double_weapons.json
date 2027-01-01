@@ -1,0 +1,52 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:30:33Z",
+  "data": {
+    "key": "Weapon Group (Exotic Double Weapons)",
+    "name": "Weapon Group (Exotic Double Weapons)",
+    "description": "[Not Implemented] You understand how to use the exotic double weapons associated with the weapon groups that you have mastered.",
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "FEAT"
+      },
+      {
+        "key": "TYPE",
+        "value": "Weapon Group"
+      },
+      {
+        "key": "PRETEXT",
+        "value": "Prerequisite: Base attack bonus +1."
+      },
+      {
+        "key": "DESC",
+        "value": "[Not Implemented] You understand how to use the exotic double weapons associated with the weapon groups that you have mastered."
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.95"
+      },
+      {
+        "key": "BENEFIT",
+        "value": "Whenever you take a Weapon Group profi ciency feat, you also gain profi ciency in the exotic double weapons associated with that group. When you take this feat, you gain profi ciency in the exotic double weapons associated with the weapon groups that you already know how to use. Some exotic double weapons require you to be profi cient with two weapon groups to gain profi ciency in their use from this feat. Axes: orc double axe, dwarven urgrosh (must also have Weapon Group [spears and lances]). Flails and Chains: dire fl ail, gyrspikeA (must also have Weapon Group [heavy blades]). Heavy Blades: double scimitarA, gyrspikeA (must also have Weapon Group [fl ails and chains]), two-bladed sword. Maces and Clubs: double maceA. Picks and Hammers: double hammerW, gnome hooked hammer. Spears and Lances: dwarven urgrosh (must also have Weapon Group [axes]). Normal: When using a weapon with which you are not profi cient, you take a -4 penalty on attack rolls. Special: If you include exotic double weapons from sources other than the Player's Handbook, the DM should assign those weapons to a weapon group as appropriate for the campaign. The lists above includes weapons featured in the Arms and Equipment Guide (marked A) and Complete Warrior (marked W)."
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/wizards_of_the_coast/unearthed_arcana/ua_feats.lst",
+    "sha256": "a603b20ecd9b1ce419b2face7d8632614347c904d30818fefb2acb25cbc37aba",
+    "line": 48,
+    "record_key": "Weapon Group (Exotic Double Weapons)"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

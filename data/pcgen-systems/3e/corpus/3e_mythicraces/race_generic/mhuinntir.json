@@ -1,0 +1,108 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T20:31:13Z",
+  "data": {
+    "key": "Mhuinntir",
+    "name": "Mhuinntir",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "FAVCLASS",
+        "value": "Ranger"
+      },
+      {
+        "key": "STARTFEATS",
+        "value": "1"
+      },
+      {
+        "key": "SIZE",
+        "value": "M"
+      },
+      {
+        "key": "MOVE",
+        "value": "Walk,30"
+      },
+      {
+        "key": "FACE",
+        "value": "5,5"
+      },
+      {
+        "key": "REACH",
+        "value": "5"
+      },
+      {
+        "key": "VISION",
+        "value": "Low-Light Vision"
+      },
+      {
+        "key": "LANGBONUS",
+        "value": "Elven,Gnome,Halfling,Orc,Sylvan"
+      },
+      {
+        "key": "BONUS",
+        "value": "SKILL|Balance,Climb,Hide,Jump,Move Silently|2"
+      },
+      {
+        "key": "BONUS",
+        "value": "SKILLRANK|Control Shape|4"
+      },
+      {
+        "key": "AUTO",
+        "value": "LANG|Common|Mhuinntean"
+      },
+      {
+        "key": "LEGS",
+        "value": "2"
+      },
+      {
+        "key": "HANDS",
+        "value": "3"
+      },
+      {
+        "key": "NATURALATTACKS",
+        "value": "Bite,Weapon.Natural.Melee.Bludgeoning.Piercing.Slashing,1,1d6|Claw,Weapon.Natural.Melee.Piercing.Slashing,*2,1d3"
+      },
+      {
+        "key": "SAB",
+        "value": "Animal Form"
+      },
+      {
+        "key": "RACETYPE",
+        "value": "Shapechanger"
+      },
+      {
+        "key": "TEMPLATE",
+        "value": "Mhuinntir"
+      },
+      {
+        "key": "LEVELADJUSTMENT",
+        "value": "2"
+      },
+      {
+        "key": "CR",
+        "value": "2"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.73"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/fantasy_flight_games/legends_and_lairs/mythic_races/mythicracesraces.lst",
+    "sha256": "343f92cbee9756f3db5f87585a041c533aff4b454c79ea240af83ed6538d4344",
+    "line": 20,
+    "record_key": "Mhuinntir"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

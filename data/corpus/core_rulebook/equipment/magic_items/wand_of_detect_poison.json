@@ -5,7 +5,7 @@
     "cost_gp": 375.0,
     "description": "You determine whether a creature, object, or area has been poisoned or is poisonous.",
     "key": "Wand of Detect Poison",
-    "name": "Wand",
+    "name": "Wand of Detect Poison",
     "raw_bonus_chains": [],
     "raw_tokens": [
       {

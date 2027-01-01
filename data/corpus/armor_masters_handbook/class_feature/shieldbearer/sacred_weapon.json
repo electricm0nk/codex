@@ -1,0 +1,117 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T06:47:31Z",
+  "data": {
+    "key": "Shieldbearer ~ Sacred Weapon",
+    "name": "Sacred Weapon",
+    "class": "Warpriest",
+    "description": "Sacred weapons (including his shield and all weapons with Weapon Focus) can do base %1d%2 damage instead of the weapons normal base damage.|ShieldbearerSacredWeaponBaseDice|ShieldbearerSacredWeaponBaseDiceSize Shields wielded by a shieldbearer are charged with the power of his faith. In addition to shields, the shieldbearer can designate a weapon as a sacred weapon by selecting that weapon with the Weapon Focus feat; if he has multiple Weapon Focus feats, this ability applies to all of them. Whenever the shieldbearer hits with his sacred weapon, the weapon damage is based on his level and not the weapon type. The shieldbearer can decide to use the weapon's base damage instead of the sacred weapon damage-this must be declared before the attack roll is made. (If the weapon's base damage exceeds the sacred weapon damage, its damage is unchanged.) The shieldbearer's sacred weapon damage applies only to attacks when used with shields. This increase in damage does not affect any other aspect of the weapon, and doesn't apply to alchemical items, bombs, or other weapons that only deal energy damage. Sacred weapon enhancement of +%1 for %2 rounds per day.|ShieldbearerSacredWeaponEnhancement|ShieldbearerSacredWeaponEnhancementUses|PRECLASS:1,Warpriest=7 At 7th level, the shieldbearer gains the ability to enhance one of his sacred weapons with divine power as a swift action. This power grants the weapon a +%1 enhancement bonus. If the shieldbearer has more than one sacred weapon, he can enhance another on the following round by using another swift action. The shieldbearer can use this ability %2 rounds per day, but these rounds need not be consecutive. These bonuses stack with any existing bonuses the weapon might have, to a maximum of +5. The shieldbearer can enhance a weapon with any of the following weapon special abilities: brilliant energy, defending, disruption, flaming, frost, keen, and shock. In addition, if the shieldbearer is chaotic, he can add anarchic and vicious. If he is evil, he can add mighty cleaving and unholy. If he is good, he can add ghost touch and holy. If he is lawful, he can add axiomatic and merciful. If he is neutral (with no other alignment components), he can add spell storing and thundering. Adding any of these special abilities replaces an amount of bonus equal to the special ability's base cost (see Table 15-9 on page 469 of the Core Rulebook). Duplicate abilities do not stack. The weapon must have at least a +1 enhancement bonus before any other special abilities can be added. If multiple weapons are enhanced, each one consumes rounds of use individually. The enhancement bonus and special abilities are determined the first time the ability is used each day, and cannot be changed until the next day. These bonuses do not apply if another creature is wielding the weapon, but they continue to be in effect if the weapon otherwise leaves the shieldbearer's possession (such as if the weapon is thrown). This ability can be ended as a free action at the start of the shieldbearer's turn (that round does not count against the total duration, unless the ability is resumed during the same round). If the shieldbearer uses this ability on a double weapon, the effects apply to only one end of the weapon.|PRECLASS:1,Warpriest=7",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Shieldbearer ~ Sacred Weapon"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Warpriest Class Features.ShieldbearerClassFeatures.SpecialQuality.Supernatural"
+      },
+      {
+        "key": "DEFINE",
+        "value": "ShieldbearerSacredWeaponBaseDice|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "ShieldbearerSacredWeaponBaseDiceSize|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "ShieldbearerSacredWeaponLVL|0"
+      },
+      {
+        "key": "DESC",
+        "value": "Sacred weapons (including his shield and all weapons with Weapon Focus) can do base %1d%2 damage instead of the weapons normal base damage.|ShieldbearerSacredWeaponBaseDice|ShieldbearerSacredWeaponBaseDiceSize"
+      },
+      {
+        "key": "DESC",
+        "value": " Shields wielded by a shieldbearer are charged with the power of his faith. In addition to shields, the shieldbearer can designate a weapon as a sacred weapon by selecting that weapon with the Weapon Focus feat; if he has multiple Weapon Focus feats, this ability applies to all of them. Whenever the shieldbearer hits with his sacred weapon, the weapon damage is based on his level and not the weapon type. The shieldbearer can decide to use the weapon's base damage instead of the sacred weapon damage-this must be declared before the attack roll is made. (If the weapon's base damage exceeds the sacred weapon damage, its damage is unchanged.) The shieldbearer's sacred weapon damage applies only to attacks when used with shields. This increase in damage does not affect any other aspect of the weapon, and doesn't apply to alchemical items, bombs, or other weapons that only deal energy damage."
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|ShieldbearerSacredWeaponBaseDice|1+min(1,ShieldbearerSacredWeaponLVL/20)|PREBASESIZELT:M"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|ShieldbearerSacredWeaponBaseDice|1+min(1,ShieldbearerSacredWeaponLVL/15)|PREBASESIZEEQ:M"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|ShieldbearerSacredWeaponBaseDice|1+min(2,((ShieldbearerSacredWeaponLVL+5)/10))|PREBASESIZEGT:M"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|ShieldbearerSacredWeaponBaseDiceSize|if(ShieldbearerSacredWeaponLVL<5,4,if(ShieldbearerSacredWeaponLVL<10,6,if(ShieldbearerSacredWeaponLVL<15,8,if(ShieldbearerSacredWeaponLVL<20,10,6))))|PREBASESIZELT:M"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|ShieldbearerSacredWeaponBaseDiceSize|if(ShieldbearerSacredWeaponLVL<5,6,if(ShieldbearerSacredWeaponLVL<10,8,if(ShieldbearerSacredWeaponLVL<15,10,if(ShieldbearerSacredWeaponLVL<20,6,8))))|PREBASESIZEEQ:M"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|ShieldbearerSacredWeaponBaseDiceSize|if(ShieldbearerSacredWeaponLVL<5,8,if(ShieldbearerSacredWeaponLVL<10,6,if(ShieldbearerSacredWeaponLVL<15,8,if(ShieldbearerSacredWeaponLVL<20,6,8))))|PREBASESIZEGT:M"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|ShieldbearerSacredWeaponLVL|WarpriestLVL"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.7"
+      },
+      {
+        "key": "DEFINE",
+        "value": "ShieldbearerSacredWeaponEnhancement|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "ShieldbearerSacredWeaponEnhancementUses|0"
+      },
+      {
+        "key": "DESC",
+        "value": "Sacred weapon enhancement of +%1 for %2 rounds per day.|ShieldbearerSacredWeaponEnhancement|ShieldbearerSacredWeaponEnhancementUses|PRECLASS:1,Warpriest=7"
+      },
+      {
+        "key": "DESC",
+        "value": " At 7th level, the shieldbearer gains the ability to enhance one of his sacred weapons with divine power as a swift action. This power grants the weapon a +%1 enhancement bonus. If the shieldbearer has more than one sacred weapon, he can enhance another on the following round by using another swift action. The shieldbearer can use this ability %2 rounds per day, but these rounds need not be consecutive. These bonuses stack with any existing bonuses the weapon might have, to a maximum of +5. The shieldbearer can enhance a weapon with any of the following weapon special abilities: brilliant energy, defending, disruption, flaming, frost, keen, and shock. In addition, if the shieldbearer is chaotic, he can add anarchic and vicious. If he is evil, he can add mighty cleaving and unholy. If he is good, he can add ghost touch and holy. If he is lawful, he can add axiomatic and merciful. If he is neutral (with no other alignment components), he can add spell storing and thundering. Adding any of these special abilities replaces an amount of bonus equal to the special ability's base cost (see Table 15-9 on page 469 of the Core Rulebook). Duplicate abilities do not stack. The weapon must have at least a +1 enhancement bonus before any other special abilities can be added. If multiple weapons are enhanced, each one consumes rounds of use individually. The enhancement bonus and special abilities are determined the first time the ability is used each day, and cannot be changed until the next day. These bonuses do not apply if another creature is wielding the weapon, but they continue to be in effect if the weapon otherwise leaves the shieldbearer's possession (such as if the weapon is thrown). This ability can be ended as a free action at the start of the shieldbearer's turn (that round does not count against the total duration, unless the ability is resumed during the same round). If the shieldbearer uses this ability on a double weapon, the effects apply to only one end of the weapon.|PRECLASS:1,Warpriest=7"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|ShieldbearerSacredWeaponEnhancement|min(5,(WarpriestLVL-4)/3)"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|ShieldbearerSacredWeaponEnhancementUses|WarpriestLvl"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/armor_masters_handbook/amh_abilities_class.lst",
+    "sha256": "e26ad0a26ee1ba8ad4370a9218b67d850a87ecdebac9028c64842a8c9d976caa",
+    "line": 82,
+    "record_key": "Shieldbearer ~ Sacred Weapon"
+  },
+  "wiring_class": "computed",
+  "wiring_class_signals": [
+    "computed:pre_guard",
+    "derived:bonus"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

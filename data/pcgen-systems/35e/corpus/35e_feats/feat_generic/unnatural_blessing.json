@@ -1,0 +1,52 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:20:49Z",
+  "data": {
+    "key": "Unnatural Blessing",
+    "name": "Unnatural Blessing",
+    "description": "Through dire need, a powerful creature has given you a portion of its essence.",
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "FEAT"
+      },
+      {
+        "key": "TYPE",
+        "value": "Quest"
+      },
+      {
+        "key": "!PREABILITY",
+        "value": "1,CATEGORY=FEAT,Unclean Soul"
+      },
+      {
+        "key": "PRETEXT",
+        "value": "Compatible (no alignments in opposition, at least one in common) alignment with a powerful (CR 15+) NPC or creature. You need not be aware of this other character, but he must be aware of you, and must be willing to lend you such a mighty boon, typically by an illustration of how important and/or useful you are to his cause, or (for good creatures only) feel that he has wronged you deeply."
+      },
+      {
+        "key": "DESC",
+        "value": "Through dire need, a powerful creature has given you a portion of its essence."
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.141"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/alderac_entertainment_group/feats/35e/aeg_feats_35e_feats_quest.lst",
+    "sha256": "8086c14e21b3614ea27da4c0003a71a964fd5d3d1d63ab5c255c03a9fbc9ccd7",
+    "line": 44,
+    "record_key": "Unnatural Blessing"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

@@ -1,0 +1,68 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:59:04Z",
+  "data": {
+    "key": "GDGT_SPL_CMD9",
+    "name": "|9th level Spell Effect (50 Uses/Gadget)",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "GDGT_SPL_CMD9"
+      },
+      {
+        "key": "NAMEOPT",
+        "value": "SPELL"
+      },
+      {
+        "key": "TYPE",
+        "value": "Gadget"
+      },
+      {
+        "key": "VISIBLE",
+        "value": "QUALIFY"
+      },
+      {
+        "key": "ITYPE",
+        "value": "Enhancement.Magic"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.89"
+      },
+      {
+        "key": "PRETYPE",
+        "value": "1,Weird"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|InventionLevel|9"
+      },
+      {
+        "key": "CHOOSE",
+        "value": "EQBUILDER.SPELL|ANY|9|9"
+      },
+      {
+        "key": "CHARGES",
+        "value": "1|50"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "modern/battlefield_press/pulp_fantasy/rocket_rangers/rocketrangers_equipmods.lst",
+    "sha256": "b14e3fffffd420c5942cb991d0546aff278225464608b8b850bda9ab5bba30ed",
+    "line": 31,
+    "record_key": "GDGT_SPL_CMD9"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

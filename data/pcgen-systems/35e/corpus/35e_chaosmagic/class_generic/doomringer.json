@@ -1,0 +1,221 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:24:53Z",
+  "data": {
+    "key": "Doomringer",
+    "name": "Doomringer",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "HD",
+        "value": "4"
+      },
+      {
+        "key": "MAXLEVEL",
+        "value": "5"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.50"
+      },
+      {
+        "key": "BONUS",
+        "value": "COMBAT|BASEAB|classlevel(\"APPLIEDAS=NONEPIC\")/2|TYPE=Base.REPLACE"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|BASE.Fortitude,BASE.Will|classlevel(\"APPLIEDAS=NONEPIC\")/2+2"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|BASE.Reflex|classlevel(\"APPLIEDAS=NONEPIC\")/3"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|ChaosCasting|classlevel(\"APPLIEDAS=NONEPIC\")"
+      },
+      {
+        "key": "FACT",
+        "value": "Abb|dmc"
+      },
+      {
+        "key": "FACT",
+        "value": "SpellType|Chaos"
+      }
+    ],
+    "mods": [
+      {
+        "path": "35e/mongoose_publishing/encyclopaedia_arcane/chaos_magic/chaosmagic_35e/chaosmagic_classes_35e.lst",
+        "line": 12,
+        "raw_tokens": [
+          {
+            "key": "CSKILL",
+            "value": ".CLEAR.Alchemy"
+          },
+          {
+            "key": "CSKILL",
+            "value": "Craft (Alchemy)"
+          }
+        ],
+        "class_lines": []
+      }
+    ],
+    "effective_tokens": [
+      {
+        "key": "HD",
+        "value": "4"
+      },
+      {
+        "key": "MAXLEVEL",
+        "value": "5"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.50"
+      },
+      {
+        "key": "BONUS",
+        "value": "COMBAT|BASEAB|classlevel(\"APPLIEDAS=NONEPIC\")/2|TYPE=Base.REPLACE"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|BASE.Fortitude,BASE.Will|classlevel(\"APPLIEDAS=NONEPIC\")/2+2"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|BASE.Reflex|classlevel(\"APPLIEDAS=NONEPIC\")/3"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|ChaosCasting|classlevel(\"APPLIEDAS=NONEPIC\")"
+      },
+      {
+        "key": "FACT",
+        "value": "Abb|dmc"
+      },
+      {
+        "key": "FACT",
+        "value": "SpellType|Chaos"
+      },
+      {
+        "key": "CSKILL",
+        "value": "Craft (Alchemy)"
+      }
+    ],
+    "class_lines": [
+      {
+        "line": 38,
+        "head": "CLASS:Doomringer",
+        "raw_tokens": [
+          {
+            "key": "PREALIGN",
+            "value": "CE"
+          },
+          {
+            "key": "PRESKILL",
+            "value": "1,Concentration=12"
+          },
+          {
+            "key": "PREVARGTEQ",
+            "value": "ChaosCasting,2"
+          }
+        ]
+      },
+      {
+        "line": 40,
+        "head": "CLASS:Doomringer",
+        "raw_tokens": [
+          {
+            "key": "STARTSKILLPTS",
+            "value": "2"
+          },
+          {
+            "key": "CSKILL",
+            "value": "Alchemy|Concentration|Craft (Coppersmith)|Knowledge (Necrology)|Sense Motive|Spellcraft"
+          }
+        ]
+      },
+      {
+        "line": 42,
+        "head": "CLASS:Doomringer",
+        "raw_tokens": [
+          {
+            "key": "SPELLSTAT",
+            "value": "CHA"
+          },
+          {
+            "key": "BONUS",
+            "value": "CASTERLEVEL|Doomringer|CL"
+          }
+        ]
+      },
+      {
+        "line": 43,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Corpse Pact ~ Doomringer"
+          }
+        ]
+      },
+      {
+        "line": 44,
+        "head": "2",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Preserve Corpse ~ Doomringer"
+          }
+        ]
+      },
+      {
+        "line": 45,
+        "head": "3",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Blood Shunt ~ Doomringer"
+          }
+        ]
+      },
+      {
+        "line": 46,
+        "head": "4",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Walking Death ~ Doomringer"
+          }
+        ]
+      },
+      {
+        "line": 47,
+        "head": "5",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Avatar of Death ~ Doomringer"
+          }
+        ]
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/mongoose_publishing/encyclopaedia_arcane/chaos_magic/chaosmagic_classes.lst",
+    "sha256": "88e5523ac5e35f2d9737ef0facbb00a38479468ef12075dd817460e4affa13d3",
+    "line": 36,
+    "record_key": "Doomringer"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

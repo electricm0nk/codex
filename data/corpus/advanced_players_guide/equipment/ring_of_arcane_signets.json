@@ -5,6 +5,7 @@
     "cost_gp": 1000.0,
     "description": "A plain copper ring whose amorphous crystal setting forms into a specific rune or sigil the first time each wearer puts it on, letting them stamp that mark onto objects.",
     "key": "Ring of Arcane Signets",
+    "weight_lbs": 0.0,
     "name": "Ring of Arcane Signets",
     "raw_bonus_chains": [],
     "raw_tokens": [

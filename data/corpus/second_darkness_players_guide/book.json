@@ -1,0 +1,296 @@
+{
+  "campaign": "Second Darkness Player's Guide (Conversion)",
+  "generated_by": "scripts/book_lane.py",
+  "id": "second_darkness_players_guide",
+  "kinds": {
+    "class": {
+      "excluded": {
+        "join: made by the whole-tree generators at the batch join (workflow-instruction.md 4.1)": [
+          "second_darkness_players_guide:class:liberator"
+        ]
+      },
+      "files": [
+        "sdpg_classes.lst"
+      ],
+      "held": 0,
+      "pcgen": 1
+    },
+    "class_feature": {
+      "excluded": {},
+      "files": [
+        "sdpg_abilities_class.lst"
+      ],
+      "held": 9,
+      "pcgen": 9
+    },
+    "equipment": {
+      "excluded": {},
+      "files": [
+        "sdpg_equip_arms_armor.lst",
+        "sdpg_equip_general.lst",
+        "sdpg_equip_magic_items.lst"
+      ],
+      "held": 13,
+      "pcgen": 13
+    },
+    "feat": {
+      "excluded": {},
+      "files": [
+        "sdpg_feats.lst"
+      ],
+      "held": 3,
+      "pcgen": 3
+    },
+    "language": {
+      "excluded": {
+        "join: made by the whole-tree generators at the batch join (workflow-instruction.md 4.1)": [
+          "second_darkness_players_guide:language:varisian"
+        ]
+      },
+      "files": [
+        "sdpg_languages.lst"
+      ],
+      "held": 0,
+      "pcgen": 1
+    },
+    "spell": {
+      "excluded": {},
+      "files": [
+        "sdpg_spells.lst"
+      ],
+      "held": 4,
+      "pcgen": 4
+    },
+    "template": {
+      "excluded": {
+        "join: made by the whole-tree generators at the batch join (workflow-instruction.md 4.1)": [
+          "second_darkness_players_guide:template:liberator_bonus_darkvision",
+          "second_darkness_players_guide:template:liberator_darkvision",
+          "second_darkness_players_guide:template:liberator_new_darkvision"
+        ]
+      },
+      "files": [
+        "sdpg_templates.lst"
+      ],
+      "held": 0,
+      "pcgen": 3
+    },
+    "trait": {
+      "excluded": {},
+      "files": [
+        "sdpg_abilities.lst"
+      ],
+      "held": 6,
+      "pcgen": 6
+    }
+  },
+  "license": {
+    "copyright_lines": 5,
+    "isogl": true,
+    "records_processed": 35,
+    "records_redacted": 0,
+    "third_party_copyright_lines": []
+  },
+  "needs": [
+    {
+      "campaign": "Advanced Player's Guide",
+      "path": "pathfinder/paizo/roleplaying_game/advanced_players_guide",
+      "status": "held:advanced_players_guide"
+    }
+  ],
+  "oracle_sha": "7f818006e371188e5717fd18d74d18a420747fc6",
+  "pcgen_path": "pathfinder/paizo/adventure_path/second_darkness/players_guide",
+  "registry": {
+    "book_dirs": [
+      {}
+    ],
+    "book_source_dates": [
+      {
+        "at": 88,
+        "date": "2008-08"
+      }
+    ],
+    "catalog_module": [
+      {
+        "at": 55,
+        "module": "second_darkness_players_guide"
+      }
+    ],
+    "class_family_books": [
+      {
+        "at": 23
+      }
+    ],
+    "class_feature_primary_files": [
+      {
+        "at": 43,
+        "file": "sdpg_abilities_class.lst"
+      }
+    ],
+    "equipment_catalog_book": [
+      {
+        "at": 60,
+        "code": "SDPG"
+      }
+    ],
+    "equipment_gap_chain": [
+      {
+        "at": 70
+      }
+    ],
+    "equipment_gap_package": [
+      {
+        "at": 70
+      }
+    ],
+    "equipment_gap_replaced": [
+      {
+        "at": 70
+      }
+    ],
+    "equipment_gap_routing": [
+      {
+        "at": 70,
+        "code": "SDPG"
+      }
+    ],
+    "equipment_gap_static": [
+      {
+        "at": 70
+      }
+    ],
+    "equipment_raw_token_books": [
+      {
+        "at": 66
+      }
+    ],
+    "feat_gap_arm": [
+      {
+        "at": 52,
+        "variant": "SecondDarknessPlayersGuide"
+      }
+    ],
+    "feat_gap_package": [
+      {
+        "at": 52
+      }
+    ],
+    "feat_gap_replaced": [
+      {
+        "at": 52
+      }
+    ],
+    "feat_gap_static": [
+      {
+        "at": 52
+      }
+    ],
+    "ingest_diagnostic_book": [
+      {
+        "at": 10
+      }
+    ],
+    "ingest_diagnostic_order": [
+      {
+        "at": 10
+      }
+    ],
+    "rule_set_book_content_dump": [
+      {
+        "at": 69,
+        "variant": "SecondDarknessPlayersGuide"
+      }
+    ],
+    "rule_set_book_feat_catalog": [
+      {
+        "at": 69,
+        "variant": "SecondDarknessPlayersGuide"
+      }
+    ],
+    "rule_set_variant": [
+      {
+        "at": 69,
+        "variant": "SecondDarknessPlayersGuide"
+      }
+    ],
+    "spell_catalog_book": [
+      {
+        "at": 46,
+        "code": "SDPG"
+      }
+    ],
+    "spell_catalog_expected": [
+      {
+        "at": 10,
+        "code": "SDPG"
+      }
+    ],
+    "spell_catalog_known_book": [
+      {
+        "at": 10,
+        "code": "SDPG"
+      }
+    ],
+    "spell_ingest_books": [
+      {
+        "already_ingested": "None",
+        "at": 40,
+        "copy_variants": "false",
+        "dedup_within_book": "false",
+        "display_name": "Second Darkness Player's Guide (Conversion)",
+        "lst_rel": "pathfinder/paizo/adventure_path/second_darkness/players_guide/sdpg_spells.lst",
+        "spell_id": "second_darkness_players_guide",
+        "table_id": "second_darkness_players_guide/spell_list/SPELL_LIST"
+      }
+    ],
+    "spell_ingest_ids": [
+      {
+        "at": 10,
+        "spell_id": "second_darkness_players_guide"
+      }
+    ],
+    "spell_lane_books": [
+      {
+        "at": 10,
+        "spell_file": "sdpg_spells.lst"
+      }
+    ],
+    "spell_list_package": [
+      {
+        "at": 10
+      }
+    ],
+    "spell_list_replaced": [
+      {
+        "at": 10
+      }
+    ],
+    "spell_module": [
+      {}
+    ],
+    "spell_resolver_rows": [
+      {
+        "at": 10,
+        "code": "SDPG"
+      }
+    ]
+  },
+  "schema_version": 1,
+  "todo": [
+    {
+      "command": "python3 scripts/book_lane.py run --id second_darkness_players_guide --pcgen-path pathfinder/paizo/adventure_path/second_darkness/players_guide (after the join's generators), then check",
+      "what": "class: 1 unit(s) not made in the lane",
+      "where": "data/corpus/second_darkness_players_guide/class/"
+    },
+    {
+      "command": "python3 scripts/book_lane.py run --id second_darkness_players_guide --pcgen-path pathfinder/paizo/adventure_path/second_darkness/players_guide (after the join's generators), then check",
+      "what": "language: 1 unit(s) not made in the lane",
+      "where": "data/corpus/second_darkness_players_guide/language/"
+    },
+    {
+      "command": "python3 scripts/book_lane.py run --id second_darkness_players_guide --pcgen-path pathfinder/paizo/adventure_path/second_darkness/players_guide (after the join's generators), then check",
+      "what": "template: 3 unit(s) not made in the lane",
+      "where": "data/corpus/second_darkness_players_guide/template/"
+    }
+  ]
+}

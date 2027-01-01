@@ -1,0 +1,44 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T06:47:31Z",
+  "data": {
+    "key": "Knight Blessing ~ Blessing of Awareness",
+    "name": "Blessing of Awareness",
+    "class": "Warpriest",
+    "description": "The target gains a +4 sacred bonus on Perception checks and to CMD against disarm and steal combat maneuvers.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Knight Blessing ~ Blessing of Awareness"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "KnightOfCoinsClassFeatures.SpecialQuality.Supernatural.KnightBlessings"
+      },
+      {
+        "key": "DESC",
+        "value": "The target gains a +4 sacred bonus on Perception checks and to CMD against disarm and steal combat maneuvers."
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/merchants_manifest/mmf_abilities_class.lst",
+    "sha256": "c74592baf46d3cf6a284cf4fa78d5e45ff5b512b6f5db4487e2329f04969836e",
+    "line": 25,
+    "record_key": "Knight Blessing ~ Blessing of Awareness"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

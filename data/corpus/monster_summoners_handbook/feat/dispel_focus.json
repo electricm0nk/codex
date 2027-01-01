@@ -1,0 +1,29 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T03:04:07Z",
+  "data": {
+    "key": "Dispel Focus",
+    "category": "General",
+    "name": "Dispel Focus",
+    "description": "You are skilled at the art of dispelling. Whenever you attempt a dispel check based on your caster level, you gain a +2 bonus on the check.",
+    "prerequisites": [
+      "PRESPELL:1,Dispel Magic",
+      "PRETEXT:Ability to cast Dispel Magic."
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/monster_summoners_handbook/msh_feats.lst",
+    "sha256": "77b4e48802e1a9ecb930ccc06118b6e7324c2fbcdf23f40e9d86289d452a09f4",
+    "line": 11,
+    "record_key": "Dispel Focus"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

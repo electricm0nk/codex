@@ -1,0 +1,458 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:20:58Z",
+  "data": {
+    "key": "Knight Chaplain",
+    "name": "Knight Chaplain",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "HD",
+        "value": "8"
+      },
+      {
+        "key": "TYPE",
+        "value": "PC.Prestige"
+      },
+      {
+        "key": "MAXLEVEL",
+        "value": "10"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.63"
+      },
+      {
+        "key": "BONUS",
+        "value": "COMBAT|BASEAB|classlevel(\"APPLIEDAS=NONEPIC\")*3/4|TYPE=Base.REPLACE|PREVAREQ:UseFractionalBAB,0"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|BASE.Fortitude,BASE.Will|classlevel(\"APPLIEDAS=NONEPIC\")/2+2"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|BASE.Reflex|classlevel(\"APPLIEDAS=NONEPIC\")/3"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|ClassBABModerate|classlevel(\"APPLIEDAS=NONEPIC\")|PREVAREQ:UseFractionalBAB,1"
+      },
+      {
+        "key": "FACT",
+        "value": "Abb|KCh"
+      },
+      {
+        "key": "FACT",
+        "value": "SpellType|Arcane"
+      }
+    ],
+    "mods": [
+      {
+        "path": "35e/alderac_entertainment_group/war/war_35e/warclasses_35e.lst",
+        "line": 24,
+        "raw_tokens": [
+          {
+            "key": "CSKILL",
+            "value": ".CLEAR"
+          },
+          {
+            "key": "CSKILL",
+            "value": "Concentration|TYPE=Craft|Heal|Listen|Ride|Search|Spot"
+          }
+        ],
+        "class_lines": [
+          {
+            "line": 25,
+            "head": "1",
+            "raw_tokens": [
+              {
+                "key": "SPELLLEVEL",
+                "value": "CLASS|Knight Chaplain=1|Enlarge Person,Reduce Person"
+              }
+            ]
+          },
+          {
+            "line": 26,
+            "head": "1",
+            "raw_tokens": [
+              {
+                "key": "SPELLLEVEL",
+                "value": "CLASS|Knight Chaplain=2|Bear's Endurance,Restoration (Lesser)"
+              }
+            ]
+          },
+          {
+            "line": 27,
+            "head": "1",
+            "raw_tokens": [
+              {
+                "key": "SPELLLEVEL",
+                "value": "CLASS|Knight Chaplain=4|Globe of Invulnerability (Lesser)"
+              }
+            ]
+          },
+          {
+            "line": 28,
+            "head": "1",
+            "raw_tokens": [
+              {
+                "key": "SPELLLEVEL",
+                "value": "CLASS|Knight Chaplain=5|Cure Light Wounds (Mass)"
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "effective_tokens": [
+      {
+        "key": "HD",
+        "value": "8"
+      },
+      {
+        "key": "TYPE",
+        "value": "PC.Prestige"
+      },
+      {
+        "key": "MAXLEVEL",
+        "value": "10"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.63"
+      },
+      {
+        "key": "BONUS",
+        "value": "COMBAT|BASEAB|classlevel(\"APPLIEDAS=NONEPIC\")*3/4|TYPE=Base.REPLACE|PREVAREQ:UseFractionalBAB,0"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|BASE.Fortitude,BASE.Will|classlevel(\"APPLIEDAS=NONEPIC\")/2+2"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|BASE.Reflex|classlevel(\"APPLIEDAS=NONEPIC\")/3"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|ClassBABModerate|classlevel(\"APPLIEDAS=NONEPIC\")|PREVAREQ:UseFractionalBAB,1"
+      },
+      {
+        "key": "FACT",
+        "value": "Abb|KCh"
+      },
+      {
+        "key": "FACT",
+        "value": "SpellType|Arcane"
+      },
+      {
+        "key": "CSKILL",
+        "value": "Concentration|TYPE=Craft|Heal|Listen|Ride|Search|Spot"
+      }
+    ],
+    "class_lines": [
+      {
+        "line": 124,
+        "head": "CLASS:Knight Chaplain",
+        "raw_tokens": [
+          {
+            "key": "PREABILITY",
+            "value": "1,CATEGORY=FEAT,Skill Focus (Heal)"
+          },
+          {
+            "key": "PRESKILL",
+            "value": "2,Concentration=4,Heal=4"
+          },
+          {
+            "key": "PRETOTALAB",
+            "value": "5"
+          }
+        ]
+      },
+      {
+        "line": 126,
+        "head": "CLASS:Knight Chaplain",
+        "raw_tokens": [
+          {
+            "key": "STARTSKILLPTS",
+            "value": "4"
+          },
+          {
+            "key": "CSKILL",
+            "value": "Alchemy|Concentration|TYPE=Craft|Heal|Listen|Ride|Search|Spot"
+          }
+        ]
+      },
+      {
+        "line": 128,
+        "head": "CLASS:Knight Chaplain",
+        "raw_tokens": [
+          {
+            "key": "SPELLSTAT",
+            "value": "INT"
+          },
+          {
+            "key": "MEMORIZE",
+            "value": "YES"
+          },
+          {
+            "key": "BONUS",
+            "value": "CASTERLEVEL|Knight Chaplain|CL"
+          }
+        ]
+      },
+      {
+        "line": 130,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "SPELLLEVEL",
+            "value": "CLASS|Knight Chaplain=0|Create Water,Cure Minor Wounds,Detect Poison,Light,Mage Hand,Mending,Resistance"
+          }
+        ]
+      },
+      {
+        "line": 131,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "SPELLLEVEL",
+            "value": "CLASS|Knight Chaplain=1|Alarm,Bless,Cure Light Wounds,Deathwatch,Enlarge,Entropic Shield,Expeditious Retreat,Message,Obscuring Mist,Reduce,Sanctuary,Shield,Unseen Servant"
+          }
+        ]
+      },
+      {
+        "line": 132,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "SPELLLEVEL",
+            "value": "CLASS|Knight Chaplain=2|Aid,Blur,Calm Emotions,Cure Moderate Wounds,Delay Poison,Endurance,Gentle Repose,Lesser Restoration,Protection from Arrows,Remove Paralysis,Shield Other,Whispering Wind"
+          }
+        ]
+      },
+      {
+        "line": 133,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "SPELLLEVEL",
+            "value": "CLASS|Knight Chaplain=3|Create Food and Water,Cure Serious Wounds,Displacement,Fly,Negative Energy Protection,Remove Blindness/Deafness,Remove Disease,Slow,Speak with Dead"
+          }
+        ]
+      },
+      {
+        "line": 134,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "SPELLLEVEL",
+            "value": "CLASS|Knight Chaplain=4|Cure Critical Wounds,Death Ward,Freedom of Movement,Locate Creature,Minor Globe of Invulnerability,Neutralize Poison,Status"
+          }
+        ]
+      },
+      {
+        "line": 135,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "SPELLLEVEL",
+            "value": "CLASS|Knight Chaplain=5|Break Enchantment,Healing Circle,Prying Eyes,Raise Dead,Remove Curse,Sending,Spell Resistance"
+          }
+        ]
+      },
+      {
+        "line": 137,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Internal|AUTOMATIC|TYPE=WeaponProfMartial"
+          },
+          {
+            "key": "ABILITY",
+            "value": "FEAT|AUTOMATIC|Simple Weapon Proficiency"
+          }
+        ]
+      },
+      {
+        "line": 138,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "FEAT|AUTOMATIC|Armor Proficiency (Heavy)|Armor Proficiency (Light)|Armor Proficiency (Medium)"
+          }
+        ]
+      },
+      {
+        "line": 139,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "FEAT|AUTOMATIC|Shield Proficiency"
+          }
+        ]
+      },
+      {
+        "line": 141,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "3,1"
+          },
+          {
+            "key": "ABILITY",
+            "value": "FEAT|AUTOMATIC|Combat Casting|Skill Focus(Concentration)"
+          }
+        ]
+      },
+      {
+        "line": 142,
+        "head": "2",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "4,2"
+          },
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Healing Focus ~ Knight Chaplain"
+          }
+        ]
+      },
+      {
+        "line": 143,
+        "head": "3",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "4,2,1"
+          },
+          {
+            "key": "BONUS",
+            "value": "ABILITYPOOL|Fighter Feat|1"
+          }
+        ]
+      },
+      {
+        "line": 144,
+        "head": "4",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "5,3,2"
+          },
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Field Medic ~ Knight Chaplain"
+          }
+        ]
+      },
+      {
+        "line": 145,
+        "head": "5",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "5,3,2,1"
+          },
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Healing Under Fire ~ Knight Chaplain"
+          }
+        ]
+      },
+      {
+        "line": 146,
+        "head": "6",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "5,3,3,2"
+          },
+          {
+            "key": "BONUS",
+            "value": "ABILITYPOOL|Fighter Feat|1"
+          }
+        ]
+      },
+      {
+        "line": 147,
+        "head": "7",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "6,4,3,2,1"
+          },
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Healing Touch ~ Knight Chaplain"
+          }
+        ]
+      },
+      {
+        "line": 148,
+        "head": "8",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "6,4,3,3,2"
+          },
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Last Rites ~ Knight Chaplain"
+          }
+        ]
+      },
+      {
+        "line": 149,
+        "head": "9",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "6,4,4,3,2,1"
+          },
+          {
+            "key": "BONUS",
+            "value": "ABILITYPOOL|Fighter Feat|1"
+          }
+        ]
+      },
+      {
+        "line": 150,
+        "head": "10",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "6,4,4,3,3,2"
+          },
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Combat Healing ~ Knight Chaplain"
+          }
+        ]
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/alderac_entertainment_group/war/warclasses.lst",
+    "sha256": "95dbf6ba5a9632648561f740f1fbff439e07bf7df59538afae87fe9fc01263a8",
+    "line": 122,
+    "record_key": "Knight Chaplain"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

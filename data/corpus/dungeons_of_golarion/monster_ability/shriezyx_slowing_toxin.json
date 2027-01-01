@@ -1,0 +1,40 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T05:02:50Z",
+  "data": {
+    "codex_generated_name": false,
+    "corpus_key": "Shriezyx ~ Slowing Toxin",
+    "delivery": "Supernatural",
+    "description": "A shriezyx's web is coated with a supernatural toxin that numbs and deadens the nerves on contact. Any creature struck by a shriezyx's web must make a DC %1 Fortitude save or become slowed (as per the spell) for 1 minute. Each round, a victim may attempt a new DC %1 Fortitude save to end the effect early. This toxin fades quickly from spun webs-it can only affect targets on the round the web is spun. Existing webs, while they remain sticky and tangled, do not have this slowing effect.",
+    "description_variables": [
+      "10+HD/2+CON"
+    ],
+    "facet": "SpecialAttack",
+    "key": "dungeons_of_pi:monster_ability:shriezyx_slowing_toxin",
+    "name": "Slowing Toxin",
+    "owners": [
+      "dungeons_of_pi:monster:shriezyx"
+    ],
+    "rename": null,
+    "source_page": "p.32",
+    "traits": [
+      "Shriezyx"
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/campaign_setting/dungeons_of_golarion/dung_abilities_race.lst",
+    "sha256": "950304a9a7e5ad36e13c2a01f9a026bdddda1e67dc19d50b5aecd06e984a41e7",
+    "line": 19,
+    "record_key": "Shriezyx ~ Slowing Toxin"
+  },
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "wiring_class": "derived",
+  "wiring_class_signals": [
+    "derived:prose_formula_segment",
+    "display:no_magnitude_token"
+  ]
+}

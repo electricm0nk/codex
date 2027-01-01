@@ -1,0 +1,192 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:27:56Z",
+  "data": {
+    "key": "Deepwood Guardian",
+    "name": "Deepwood Guardian",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "HD",
+        "value": "8"
+      },
+      {
+        "key": "TYPE",
+        "value": "PC.Prestige.ArcaneArcher"
+      },
+      {
+        "key": "MAXLEVEL",
+        "value": "10"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.15"
+      },
+      {
+        "key": "BONUS",
+        "value": "COMBAT|BASEAB|classlevel(\"APPLIEDAS=NONEPIC\")|TYPE=Base.REPLACE"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|BASE.Fortitude,BASE.Reflex|classlevel(\"APPLIEDAS=NONEPIC\")/2+2"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|BASE.Will|classlevel(\"APPLIEDAS=NONEPIC\")/3"
+      }
+    ],
+    "class_lines": [
+      {
+        "line": 52,
+        "head": "CLASS:Deepwood Guardian",
+        "raw_tokens": [
+          {
+            "key": "PREMULT",
+            "value": "1,[PRECLASS:1,Deepwood Guardian=1],[!PRECLASS:1,TYPE.ArcaneArcher=1]"
+          },
+          {
+            "key": "PREMULT",
+            "value": "7,[PRETOTALAB:6],[PREABILITY:1,CATEGORY=FEAT,Point Blank Shot],[PREABILITY:1,CATEGORY=FEAT,Precise Shot],[PREABILITY:1,CATEGORY=FEAT,Track],[PRESKILL:1,Hide=8],[PRESKILL:1,Move Silently=8],[PREABILITY:1,CATEGORY=FEAT,TYPE.ArcherySchool],[PRESPELLTYPE:1,Arcane=1]"
+          },
+          {
+            "key": "PRERACE",
+            "value": "1,Elf (Wood),Half-Elf"
+          }
+        ]
+      },
+      {
+        "line": 54,
+        "head": "CLASS:Deepwood Guardian",
+        "raw_tokens": [
+          {
+            "key": "STARTSKILLPTS",
+            "value": "4"
+          },
+          {
+            "key": "CSKILL",
+            "value": "TYPE=Craft|Hide|Listen|Move Silently|Search|Spot|Survival|Use Rope"
+          }
+        ]
+      },
+      {
+        "line": 56,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Internal|AUTOMATIC|TYPE=WeaponProfMartial"
+          },
+          {
+            "key": "ABILITY",
+            "value": "FEAT|AUTOMATIC|Simple Weapon Proficiency"
+          }
+        ]
+      },
+      {
+        "line": 57,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "FEAT|AUTOMATIC|Armor Proficiency (Light)"
+          }
+        ]
+      },
+      {
+        "line": 58,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "FEAT|AUTOMATIC|Shield Proficiency"
+          }
+        ]
+      },
+      {
+        "line": 60,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "VAR|ArrowEnhancementBonus|(CL+1)/2"
+          },
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Arcane Archer ~ Enhance Arrow"
+          }
+        ]
+      },
+      {
+        "line": 61,
+        "head": "2",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Arcane Archer ~ Imbue Arrow"
+          }
+        ]
+      },
+      {
+        "line": 62,
+        "head": "4",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Deepwood Guardian ~ True Strike"
+          },
+          {
+            "key": "SPELLS",
+            "value": "Class|TIMES=1|True Strike"
+          }
+        ]
+      },
+      {
+        "line": 63,
+        "head": "6",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Deepwood Guardian ~ Arrow of Sleep"
+          }
+        ]
+      },
+      {
+        "line": 64,
+        "head": "8",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Deepwood Guardian ~ Arrow of Slow"
+          }
+        ]
+      },
+      {
+        "line": 65,
+        "head": "10",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Arcane Archer ~ Arrow of Death"
+          }
+        ]
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/secular_games/arcane_archer/arcanearcher_classes_prestige.lst",
+    "sha256": "a669d99c3178b62ac9e7af590de7702ec752a001bdd6a97d6264c76cf951cf00",
+    "line": 50,
+    "record_key": "Deepwood Guardian"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

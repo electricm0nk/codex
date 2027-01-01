@@ -1,0 +1,52 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-24T01:08:22Z",
+  "data": {
+    "key": "Eager Performer Spell",
+    "name": "Eager Performer Spell",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "EagerPerformer"
+      },
+      {
+        "key": "STACK",
+        "value": "NO"
+      },
+      {
+        "key": "MULT",
+        "value": "YES"
+      },
+      {
+        "key": "CHOOSE",
+        "value": "SPELLS|SCHOOL=Enchantment"
+      },
+      {
+        "key": "BONUS",
+        "value": "DC|SPELL.%LIST|1"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/adventure_path/rise_of_the_runelords/players_guide_ae/rotrpgae_abilities.lst",
+    "sha256": "315535e14baf6a1b769087032155e493ee20a83179db6762038979fd8d9b45dd",
+    "line": 19,
+    "record_key": "Eager Performer Spell"
+  },
+  "wiring_class": "computed",
+  "wiring_class_signals": [
+    "computed:choice"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

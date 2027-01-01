@@ -1,0 +1,210 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T18:01:32Z",
+  "data": {
+    "key": "Survivalist",
+    "name": "Survivalist",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "HD",
+        "value": "10"
+      },
+      {
+        "key": "TYPE",
+        "value": "PC.Advanced"
+      },
+      {
+        "key": "MAXLEVEL",
+        "value": "10"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.39"
+      },
+      {
+        "key": "BONUS",
+        "value": "COMBAT|BASEAB|classlevel(\"APPLIEDAS=NONEPIC\")*3/4"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|BASE.Fortitude,BASE.Will|classlevel(\"APPLIEDAS=NONEPIC\")/2+2"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|BASE.Reflex|(classlevel(\"APPLIEDAS=NONEPIC\")+3)*2/5"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|ClassDefense|(CL+1)/2"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|Reputation|(CL-1)/4"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|Action|CL*6"
+      },
+      {
+        "key": "FACT",
+        "value": "Abb|Survl"
+      }
+    ],
+    "class_lines": [
+      {
+        "line": 219,
+        "head": "CLASS:Survivalist",
+        "raw_tokens": [
+          {
+            "key": "PRECHECK",
+            "value": "1,Fortitude=2"
+          },
+          {
+            "key": "PRESKILL",
+            "value": "3,Climb=6,Survival=6,Navigate=3"
+          },
+          {
+            "key": "PREVARGTEQ",
+            "value": "ClassDefense,2"
+          }
+        ]
+      },
+      {
+        "line": 221,
+        "head": "CLASS:Survivalist",
+        "raw_tokens": [
+          {
+            "key": "STARTSKILLPTS",
+            "value": "5"
+          },
+          {
+            "key": "CSKILL",
+            "value": "Balance|Climb|Craft (Structural)|Handle Animal|Hide|Jump|Knowledge (Current Events)|Knowledge (Earth and Life Sciences)|Knowledge (History)|Knowledge (Popular Culture)|Listen|Move Silently|Navigate|Ride|Search|SPEAK LANGUAGE|Survival|Swim|Treat Injury"
+          }
+        ]
+      },
+      {
+        "line": 222,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "SAB",
+            "value": "Athletic"
+          },
+          {
+            "key": "BONUS",
+            "value": "SKILL|Climb,Swim|2"
+          }
+        ]
+      },
+      {
+        "line": 223,
+        "head": "2",
+        "raw_tokens": [
+          {
+            "key": "ADD",
+            "value": "ABILITY|FEAT|NORMAL|Naturalist"
+          }
+        ]
+      },
+      {
+        "line": 224,
+        "head": "3",
+        "raw_tokens": [
+          {
+            "key": "ADD",
+            "value": "ABILITY|FEAT|NORMAL|TYPE=Survivalist"
+          }
+        ]
+      },
+      {
+        "line": 225,
+        "head": "4",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "FEAT|VIRTUAL|Endurance"
+          }
+        ]
+      },
+      {
+        "line": 226,
+        "head": "5",
+        "raw_tokens": [
+          {
+            "key": "ADD",
+            "value": "ABILITY|FEAT|NORMAL|Naturalist"
+          }
+        ]
+      },
+      {
+        "line": 227,
+        "head": "6",
+        "raw_tokens": [
+          {
+            "key": "ADD",
+            "value": "ABILITY|FEAT|NORMAL|TYPE=Survivalist"
+          }
+        ]
+      },
+      {
+        "line": 228,
+        "head": "7",
+        "raw_tokens": [
+          {
+            "key": "SAB",
+            "value": "Orienteering"
+          }
+        ]
+      },
+      {
+        "line": 229,
+        "head": "8",
+        "raw_tokens": [
+          {
+            "key": "ADD",
+            "value": "ABILITY|FEAT|NORMAL|Naturalist"
+          }
+        ]
+      },
+      {
+        "line": 230,
+        "head": "9",
+        "raw_tokens": [
+          {
+            "key": "ADD",
+            "value": "ABILITY|FEAT|NORMAL|TYPE=Survivalist"
+          }
+        ]
+      },
+      {
+        "line": 231,
+        "head": "10",
+        "raw_tokens": [
+          {
+            "key": "SAB",
+            "value": "Live off the Land"
+          }
+        ]
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "modern/the_game_mechanics/modern_players_companion/mpc_classes.lst",
+    "sha256": "0075a025beb2eb545ed8ec67c8ed9da097ad410e1ea9631083ddcbd8ae50c5eb",
+    "line": 217,
+    "record_key": "Survivalist"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

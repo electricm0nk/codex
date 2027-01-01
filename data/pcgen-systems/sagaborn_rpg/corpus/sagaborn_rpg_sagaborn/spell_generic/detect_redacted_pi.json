@@ -1,0 +1,60 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T20:14:42Z",
+  "data": {
+    "key": "Detect [redacted PI]",
+    "name": "Detect [redacted PI]",
+    "description": "You can detect the aura that surrounds creatures from the Navirim. The amount of information revealed depends on how long you study a particular area:1st Round Presence or absence of [redacted PI] auras. 2nd Round Number of [redacted PI] auras in the area and the strength of the strongest aura present. 3rd Round The strength and location of each [redacted PI] aura. If an aura is outside your line of sight, then you discern its direction but not its exact location. Aura Strength The strength of an aura is determined by the HD of the creature, as given on the following table:HD  Strength 1 or lower Faint 2-4  Moderate 5-10  Strong 11 or higher Overwhelming Lingering Aura A [redacted PI] aura lingers after its original source is destroyed. If Detect [redacted PI] is cast and directed at such a location, the spell indicates an aura strength of dim (even weaker than a faint aura). How long the aura lingers at this dim level depends on its original power:Original Strength Duration of Lingering Aura Faint   1d6 rounds Moderate  1d6 minutes Strong   1d6x10 minutes Overwhelming  1d6 days Each round, you can turn to detect [redacted PI] in a new area. The spell can penetrate barriers, but one foot of stone, one inch of common metal, a thin sheet of lead, or three feet of wood or dirt blocks it.",
+    "raw_tokens": [
+      {
+        "key": "CLASSES",
+        "value": "Mana=1"
+      },
+      {
+        "key": "CASTTIME",
+        "value": "1 standard action"
+      },
+      {
+        "key": "RANGE",
+        "value": "60'"
+      },
+      {
+        "key": "TARGETAREA",
+        "value": "Area around caster"
+      },
+      {
+        "key": "DURATION",
+        "value": "Concentration up to 1 minute per level"
+      },
+      {
+        "key": "SAVEINFO",
+        "value": "No"
+      },
+      {
+        "key": "DESC",
+        "value": "You can detect the aura that surrounds creatures from the Navirim. The amount of information revealed depends on how long you study a particular area:1st Round Presence or absence of [redacted PI] auras. 2nd Round Number of [redacted PI] auras in the area and the strength of the strongest aura present. 3rd Round The strength and location of each [redacted PI] aura. If an aura is outside your line of sight, then you discern its direction but not its exact location. Aura Strength The strength of an aura is determined by the HD of the creature, as given on the following table:HD  Strength 1 or lower Faint 2-4  Moderate 5-10  Strong 11 or higher Overwhelming Lingering Aura A [redacted PI] aura lingers after its original source is destroyed. If Detect [redacted PI] is cast and directed at such a location, the spell indicates an aura strength of dim (even weaker than a faint aura). How long the aura lingers at this dim level depends on its original power:Original Strength Duration of Lingering Aura Faint   1d6 rounds Moderate  1d6 minutes Strong   1d6x10 minutes Overwhelming  1d6 days Each round, you can turn to detect [redacted PI] in a new area. The spell can penetrate barriers, but one foot of stone, one inch of common metal, a thin sheet of lead, or three feet of wood or dirt blocks it."
+      },
+      {
+        "key": "FACT",
+        "value": "MANA|1"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "sagaborn_rpg/lone_wanderer_entertainment/campaign/srs_spells.lst",
+    "sha256": "930a4475adeca2e0da1245f1cb5f70b29a74ae6e76149e08134a73feff9f1a39",
+    "line": 41,
+    "record_key": "Detect [redacted PI]"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "PI-REDACTED",
+  "pi_field": "description,key,name,raw_tokens",
+  "pi_marker": "redacted",
+  "codex_generated_name": false,
+  "rename": null
+}

@@ -5,7 +5,7 @@
     "cost_gp": 750.0,
     "description": "This spell gives you a +10 foot enhancement bonus to your base speed.",
     "key": "Wand of Longstrider",
-    "name": "Wand",
+    "name": "Wand of Longstrider",
     "raw_bonus_chains": [],
     "raw_tokens": [
       {

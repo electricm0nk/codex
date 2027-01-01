@@ -35,6 +35,11 @@ permissions:
   contents: read
   pull-requests: read
 
+concurrency:
+  # one run per PR: a new push cancels the superseded run (pull_request_target's github.ref is the base branch)
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
 jobs:
   check-release-manifest:
     name: Validate bound release manifest(s)

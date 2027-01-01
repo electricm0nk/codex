@@ -1,0 +1,56 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:20:29Z",
+  "data": {
+    "key": "Spell Focus - Curse/Greater",
+    "name": "Spell Focus - Curse/Greater",
+    "description": "The spells of the curse subtype that you cast are now even more potent than before.",
+    "raw_tokens": [
+      {
+        "key": "OUTPUTNAME",
+        "value": "Spell Focus: Curse, Greater"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "FEAT"
+      },
+      {
+        "key": "TYPE",
+        "value": "General"
+      },
+      {
+        "key": "PREABILITY",
+        "value": "1,CATEGORY=FEAT,Spell Focus - Curse"
+      },
+      {
+        "key": "DESC",
+        "value": "The spells of the curse subtype that you cast are now even more potent than before."
+      },
+      {
+        "key": "BONUS",
+        "value": "DC|DESCRIPTOR.Curse|1"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.13"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/12_to_midnight/curses/curses_feats.lst",
+    "sha256": "e5269ac77a6f412cf85cdf557fe1f61e46106041e19298300741434d8cc58273",
+    "line": 16,
+    "record_key": "Spell Focus - Curse/Greater"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

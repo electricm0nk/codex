@@ -1,0 +1,101 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-15T17:53:56Z",
+  "data": {
+    "key": "Codex-Named Unit (class_feature_haunted_heroes_handbook_hhh_abilities_class_lst_36)",
+    "name": "Codex-Named Unit (class_feature_haunted_heroes_handbook_hhh_abilities_class_lst_36)",
+    "class": null,
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Codex-Named Unit (class_feature_haunted_heroes_handbook_hhh_abilities_class_lst_36) ~ Codex-Named Unit (class_feature_haunted_heroes_handbook_hhh_abilities_class_lst_36) ~ codex_named_unit_term_pi_blacklist_pi_screening_rs_19"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "InquisitorDomain"
+      },
+      {
+        "key": "PREDEITY",
+        "value": "[redacted PI]"
+      },
+      {
+        "key": "PREMULT",
+        "value": "1,[PREABILITY:1,CATEGORY=Special Ability,Codex-Named Unit (class_feature_haunted_heroes_handbook_hhh_abilities_class_lst_36) ~ Codex-Named Unit (class_feature_haunted_heroes_handbook_hhh_abilities_class_lst_36) ~ codex_named_unit_term_pi_blacklist_pi_screening_rs_19],[PREVARLT:DeathDomain,1]"
+      },
+      {
+        "key": "PREMULT",
+        "value": "1,[PREVARGTEQ:BypassInquisititorDomain,1],[PREVARGTEQ:InquisitorDomainDeath,1]"
+      },
+      {
+        "key": "DEFINE",
+        "value": "DomainDeathLVL|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "DomainDeathDC|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "DomainDeathTimes|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "DeathDomain|0"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Domain Power ~ Necrotic Tending"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Codex-Named Unit (class_feature_haunted_heroes_handbook_hhh_abilities_class_lst_36) Domain ~ Codex-Named Unit (class_feature_haunted_heroes_handbook_hhh_abilities_class_lst_36)'s Embrace|PREVARGTEQ:DomainDeathLVL,8"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|DomainDeathLVL|DomainLVL|TYPE=Domain"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|DomainDeathDC|10+(DomainDeathLVL/2)+CHA|TYPE=Domain"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|DomainDeathTimes|DomainPowerTimes|TYPE=Domain"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|DeathDomain|1"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.9"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/haunted_heroes_handbook/hhh_abilities_class.lst",
+    "sha256": "702536dc1341f2a4f0c4f2640dcad73cbad4271d36f094dbb7a3097c2e7ee93e",
+    "line": 36,
+    "record_key": "Codex-Named Unit (class_feature_haunted_heroes_handbook_hhh_abilities_class_lst_36)"
+  },
+  "wiring_class": "computed",
+  "wiring_class_signals": [
+    "computed:pre_guard",
+    "derived:bonus"
+  ],
+  "license": "PI-REDACTED",
+  "pi_field": "name,raw_tokens",
+  "pi_marker": "redacted",
+  "codex_generated_name": true,
+  "rename": {
+    "reason": "name_pi_blocked",
+    "coordinate": "haunted_heroes_handbook:hhh_abilities_class.lst:36"
+  }
+}

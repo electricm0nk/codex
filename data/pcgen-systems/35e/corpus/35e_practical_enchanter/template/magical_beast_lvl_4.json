@@ -1,0 +1,40 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:22:50Z",
+  "data": {
+    "key": "Magical Beast Lvl 4",
+    "name": "Magical Beast Lvl 4",
+    "raw_tokens": [
+      {
+        "key": "VISIBLE",
+        "value": "DISPLAY"
+      },
+      {
+        "key": "PREVARGTEQ",
+        "value": "CompanionMaxLvls,4"
+      },
+      {
+        "key": "ADDLEVEL",
+        "value": "Magical Beast|4"
+      }
+    ],
+    "description": null
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/distant_horizons_games/the_practical_enchanter/practical_enchanter_templates.lst",
+    "sha256": "d5e8960bd227e9471ef40444284d1277fae53fe0c75fa61f3ef6b8c2f7894ee0",
+    "line": 60,
+    "record_key": "Magical Beast Lvl 4"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:simple_filename_kind_ingest"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

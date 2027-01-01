@@ -1,0 +1,84 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T18:01:40Z",
+  "data": {
+    "key": "Benelli M4 Super Black Eagle (12-Gauge Dual-Action Shotgun)",
+    "name": "Benelli M4 Super Black Eagle (12-Gauge Dual-Action Shotgun)",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "OUTPUTNAME",
+        "value": "Benelli M4 Super Black Eagle (12-Gauge Dual-Action Shotgun)"
+      },
+      {
+        "key": "PROFICIENCY",
+        "value": "WEAPON|Benelli M4 Super Black Eagle"
+      },
+      {
+        "key": "TYPE",
+        "value": "Weapon.Ranged.Standard.Firearm.Shotgun.Container.Ballistic.Police.Dual-Action.Projectile.Personal.Longarm"
+      },
+      {
+        "key": "CONTAINS",
+        "value": "1|Bullet=6"
+      },
+      {
+        "key": "COST",
+        "value": "18"
+      },
+      {
+        "key": "WT",
+        "value": "9"
+      },
+      {
+        "key": "CRITMULT",
+        "value": "x2"
+      },
+      {
+        "key": "CRITRANGE",
+        "value": "1"
+      },
+      {
+        "key": "DAMAGE",
+        "value": "2d8"
+      },
+      {
+        "key": "RANGE",
+        "value": "40"
+      },
+      {
+        "key": "SIZE",
+        "value": "L"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.144"
+      },
+      {
+        "key": "SPROP",
+        "value": "Tube 6,Semi when firing Buckshot/Pump-Action for everything else,Lic(+1)"
+      },
+      {
+        "key": "FACT",
+        "value": "RateOfFire|Single/S"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "modern/wizards_of_the_coast/d20_modern_weapons_locker/weaponslocker_equip_weap_shotguns.lst",
+    "sha256": "7f8bb2635e68d6c43c3d989c88eaaa480b19b275083d5e98e04bc168a9cda9db",
+    "line": 142,
+    "record_key": "Benelli M4 Super Black Eagle (12-Gauge Dual-Action Shotgun)"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

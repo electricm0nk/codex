@@ -1,0 +1,56 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:42:42Z",
+  "data": {
+    "key": "Keen Scent",
+    "name": "Keen Scent",
+    "description": "Range %1",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Keen Scent"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "SpecialQuality.Extraordinary.Vision"
+      },
+      {
+        "key": "DEFINE",
+        "value": "KeenScentRange|0"
+      },
+      {
+        "key": "DESC",
+        "value": "Range %1|KeenScentRange"
+      },
+      {
+        "key": "VISION",
+        "value": "Keen Scent (KeenScentRange)"
+      },
+      {
+        "key": "ASPECT",
+        "value": "Vision|Keen Scent %1'|KeenScentRange"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/wizards_of_the_coast/rsrd/basics/rsrd_abilities_race.lst",
+    "sha256": "7de9eb26fecc48989a24b8ae1815a34795fa4bdd638078a45da02a3f654a8023",
+    "line": 12,
+    "record_key": "Keen Scent"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

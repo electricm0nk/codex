@@ -1,0 +1,60 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:22:14Z",
+  "data": {
+    "key": "Guises",
+    "name": "Guises",
+    "description": "(3 CP). Guises allows a character to create an alternate identity, complete with whatever documents, references, legal history, or acquaintances might be necessary. This identity must be of the character's species (and often ethnicity) but may have a different public face or personality. Creating such an identity takes a minimum of several weeks.",
+    "raw_tokens": [
+      {
+        "key": "SORTKEY",
+        "value": "Guises_1a"
+      },
+      {
+        "key": "OUTPUTNAME",
+        "value": "Guises"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "General.EclipseAbilityOutput.Abilities.Corruptable"
+      },
+      {
+        "key": "DESC",
+        "value": "(3 CP). Guises allows a character to create an alternate identity, complete with whatever documents, references, legal history, or acquaintances might be necessary. This identity must be of the character's species (and often ethnicity) but may have a different public face or personality. Creating such an identity takes a minimum of several weeks."
+      },
+      {
+        "key": "DESC",
+        "value": "Character has %1 identities to use.|1+var(\"GuisesBonusNumber\")|PREABILITY:1,CATEGORY=Special Ability,Guises ~ Many"
+      },
+      {
+        "key": "COST",
+        "value": "3"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.33"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/distant_horizons_games/eclipse_d20_classless/eclipse_abilities.lst",
+    "sha256": "21e88645f8d6f1ba5d17efb01ba03ddfb8704cd56abbc8052133373690a6652c",
+    "line": 291,
+    "record_key": "Guises"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

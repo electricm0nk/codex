@@ -1,0 +1,82 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-24T06:53:11Z",
+  "data": {
+    "ability_keys": [
+      "heart_of_the_jungle:monster_ability:tobongo_animate_trees",
+      "heart_of_the_jungle:monster_ability:tobongo_curse_of_barkflesh",
+      "heart_of_the_jungle:monster_ability:tobongo_double_damage",
+      "heart_of_the_jungle:monster_ability:tobongo_shake_the_earth",
+      "heart_of_the_jungle:monster_ability:tobongo_treespeech"
+    ],
+    "challenge_rating": "12",
+    "corpus_key": "Treant (Tobongo)",
+    "external_ability_refs": [
+      "Grab",
+      "Rock Throwing",
+      "Trample",
+      "Vulnerability to Fire"
+    ],
+    "has_spell_like_abilities": false,
+    "key": "heart_of_the_jungle:monster:treant_tobongo",
+    "monster_class": "Plant:14",
+    "name": "Treant (Tobongo)",
+    "natural_attacks": [
+      {
+        "damage_dice": null,
+        "name": "Slam"
+      }
+    ],
+    "race_subtype": null,
+    "race_type": "Plant",
+    "size": "G",
+    "source_page": "p.61",
+    "speeds": [
+      {
+        "feet": 40,
+        "mode": "Walk"
+      }
+    ],
+    "stat_adjustments": [
+      {
+        "ability": "STR",
+        "amount": 24
+      },
+      {
+        "ability": "DEX",
+        "amount": -2
+      },
+      {
+        "ability": "CON",
+        "amount": 16
+      },
+      {
+        "ability": "INT",
+        "amount": 4
+      },
+      {
+        "ability": "WIS",
+        "amount": 6
+      },
+      {
+        "ability": "CHA",
+        "amount": 8
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/campaign_setting/heart_of_the_jungle/hotj_races.lst",
+    "sha256": "cea04009738a614642ff94e1a179f58d879531c2c1a0c7076adbb14d0623a348",
+    "line": 11,
+    "record_key": "Treant (Tobongo)"
+  },
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "wiring_class": "derived",
+  "wiring_class_signals": [
+    "derived:spells"
+  ]
+}

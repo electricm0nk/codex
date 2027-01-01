@@ -1,0 +1,288 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T18:01:21Z",
+  "data": {
+    "key": "Combination 3",
+    "name": "Combination 3",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "FEAT"
+      },
+      {
+        "key": "TYPE",
+        "value": "KobujutsuCombi"
+      },
+      {
+        "key": "VISIBLE",
+        "value": "NO"
+      },
+      {
+        "key": "SAB",
+        "value": "Kobujutsu Weapons - Club, Chakram, Punching Dagger, Flying Claw, Gada, Hatchet, Urumi, Whip"
+      }
+    ],
+    "mods": [
+      {
+        "path": "modern/the_game_mechanics/martial_arts_mayhem/martialmayhem_feats_hidden.lst",
+        "line": 121,
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "WEAPONPROF=Club|TOHIT|1|TYPE=WeaponFocus|PREWEAPONPROF:1,Club"
+          }
+        ]
+      },
+      {
+        "path": "modern/the_game_mechanics/martial_arts_mayhem/martialmayhem_feats_hidden.lst",
+        "line": 122,
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "WEAPONPROF=Chakram|TOHIT|1|TYPE=WeaponFocus|PREWEAPONPROF:1,Chakram"
+          }
+        ]
+      },
+      {
+        "path": "modern/the_game_mechanics/martial_arts_mayhem/martialmayhem_feats_hidden.lst",
+        "line": 123,
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "WEAPONPROF=Punching Dagger|TOHIT|1|TYPE=WeaponFocus|PREWEAPONPROF:1,Punching Dagger"
+          }
+        ]
+      },
+      {
+        "path": "modern/the_game_mechanics/martial_arts_mayhem/martialmayhem_feats_hidden.lst",
+        "line": 124,
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "WEAPONPROF=Flying Claw|TOHIT|1|TYPE=WeaponFocus|PREWEAPONPROF:1,Flying Claw"
+          }
+        ]
+      },
+      {
+        "path": "modern/the_game_mechanics/martial_arts_mayhem/martialmayhem_feats_hidden.lst",
+        "line": 125,
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "WEAPONPROF=Gada|TOHIT|1|TYPE=WeaponFocus|PREWEAPONPROF:1,Gada"
+          }
+        ]
+      },
+      {
+        "path": "modern/the_game_mechanics/martial_arts_mayhem/martialmayhem_feats_hidden.lst",
+        "line": 126,
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "WEAPONPROF=Hatchet|TOHIT|1|TYPE=WeaponFocus|PREWEAPONPROF:1,Hatchet"
+          }
+        ]
+      },
+      {
+        "path": "modern/the_game_mechanics/martial_arts_mayhem/martialmayhem_feats_hidden.lst",
+        "line": 127,
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "WEAPONPROF=Urumi|TOHIT|1|TYPE=WeaponFocus|PREWEAPONPROF:1,Urumi"
+          }
+        ]
+      },
+      {
+        "path": "modern/the_game_mechanics/martial_arts_mayhem/martialmayhem_feats_hidden.lst",
+        "line": 128,
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "WEAPONPROF=Whip|TOHIT|1|TYPE=WeaponFocus|PREWEAPONPROF:1,Whip"
+          }
+        ]
+      },
+      {
+        "path": "modern/the_game_mechanics/martial_arts_mayhem/martialmayhem_feats_hidden.lst",
+        "line": 129,
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "WEAPONPROF=Club|DAMAGE|2|PREWEAPONPROF:1,Club|PREABILITY:1,CATEGORY=FEAT,3rd Degree Mastery - Kobujutsu"
+          }
+        ]
+      },
+      {
+        "path": "modern/the_game_mechanics/martial_arts_mayhem/martialmayhem_feats_hidden.lst",
+        "line": 130,
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "WEAPONPROF=Chakram|DAMAGE|2|PREWEAPONPROF:1,Chakram|PREABILITY:1,CATEGORY=FEAT,3rd Degree Mastery - Kobujutsu"
+          }
+        ]
+      },
+      {
+        "path": "modern/the_game_mechanics/martial_arts_mayhem/martialmayhem_feats_hidden.lst",
+        "line": 131,
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "WEAPONPROF=Punching Dagger|DAMAGE|2|PREWEAPONPROF:1,Punching Dagger|PREABILITY:1,CATEGORY=FEAT,3rd Degree Mastery - Kobujutsu"
+          }
+        ]
+      },
+      {
+        "path": "modern/the_game_mechanics/martial_arts_mayhem/martialmayhem_feats_hidden.lst",
+        "line": 132,
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "WEAPONPROF=Flying Claw|DAMAGE|2|PREWEAPONPROF:1,Flying Claw|PREABILITY:1,CATEGORY=FEAT,3rd Degree Mastery - Kobujutsu"
+          }
+        ]
+      },
+      {
+        "path": "modern/the_game_mechanics/martial_arts_mayhem/martialmayhem_feats_hidden.lst",
+        "line": 133,
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "WEAPONPROF=Gada|DAMAGE|2|PREWEAPONPROF:1,Gada|PREABILITY:1,CATEGORY=FEAT,3rd Degree Mastery - Kobujutsu"
+          }
+        ]
+      },
+      {
+        "path": "modern/the_game_mechanics/martial_arts_mayhem/martialmayhem_feats_hidden.lst",
+        "line": 134,
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "WEAPONPROF=Hatchet|DAMAGE|2|PREWEAPONPROF:1,Hatchet|PREABILITY:1,CATEGORY=FEAT,3rd Degree Mastery - Kobujutsu"
+          }
+        ]
+      },
+      {
+        "path": "modern/the_game_mechanics/martial_arts_mayhem/martialmayhem_feats_hidden.lst",
+        "line": 135,
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "WEAPONPROF=Urumi|DAMAGE|2|PREWEAPONPROF:1,Urumi|PREABILITY:1,CATEGORY=FEAT,3rd Degree Mastery - Kobujutsu"
+          }
+        ]
+      },
+      {
+        "path": "modern/the_game_mechanics/martial_arts_mayhem/martialmayhem_feats_hidden.lst",
+        "line": 136,
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "WEAPONPROF=Whip|DAMAGE|2|PREWEAPONPROF:1,Whip|PREABILITY:1,CATEGORY=FEAT,3rd Degree Mastery - Kobujutsu"
+          }
+        ]
+      }
+    ],
+    "effective_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "FEAT"
+      },
+      {
+        "key": "TYPE",
+        "value": "KobujutsuCombi"
+      },
+      {
+        "key": "VISIBLE",
+        "value": "NO"
+      },
+      {
+        "key": "SAB",
+        "value": "Kobujutsu Weapons - Club, Chakram, Punching Dagger, Flying Claw, Gada, Hatchet, Urumi, Whip"
+      },
+      {
+        "key": "BONUS",
+        "value": "WEAPONPROF=Club|TOHIT|1|TYPE=WeaponFocus|PREWEAPONPROF:1,Club"
+      },
+      {
+        "key": "BONUS",
+        "value": "WEAPONPROF=Chakram|TOHIT|1|TYPE=WeaponFocus|PREWEAPONPROF:1,Chakram"
+      },
+      {
+        "key": "BONUS",
+        "value": "WEAPONPROF=Punching Dagger|TOHIT|1|TYPE=WeaponFocus|PREWEAPONPROF:1,Punching Dagger"
+      },
+      {
+        "key": "BONUS",
+        "value": "WEAPONPROF=Flying Claw|TOHIT|1|TYPE=WeaponFocus|PREWEAPONPROF:1,Flying Claw"
+      },
+      {
+        "key": "BONUS",
+        "value": "WEAPONPROF=Gada|TOHIT|1|TYPE=WeaponFocus|PREWEAPONPROF:1,Gada"
+      },
+      {
+        "key": "BONUS",
+        "value": "WEAPONPROF=Hatchet|TOHIT|1|TYPE=WeaponFocus|PREWEAPONPROF:1,Hatchet"
+      },
+      {
+        "key": "BONUS",
+        "value": "WEAPONPROF=Urumi|TOHIT|1|TYPE=WeaponFocus|PREWEAPONPROF:1,Urumi"
+      },
+      {
+        "key": "BONUS",
+        "value": "WEAPONPROF=Whip|TOHIT|1|TYPE=WeaponFocus|PREWEAPONPROF:1,Whip"
+      },
+      {
+        "key": "BONUS",
+        "value": "WEAPONPROF=Club|DAMAGE|2|PREWEAPONPROF:1,Club|PREABILITY:1,CATEGORY=FEAT,3rd Degree Mastery - Kobujutsu"
+      },
+      {
+        "key": "BONUS",
+        "value": "WEAPONPROF=Chakram|DAMAGE|2|PREWEAPONPROF:1,Chakram|PREABILITY:1,CATEGORY=FEAT,3rd Degree Mastery - Kobujutsu"
+      },
+      {
+        "key": "BONUS",
+        "value": "WEAPONPROF=Punching Dagger|DAMAGE|2|PREWEAPONPROF:1,Punching Dagger|PREABILITY:1,CATEGORY=FEAT,3rd Degree Mastery - Kobujutsu"
+      },
+      {
+        "key": "BONUS",
+        "value": "WEAPONPROF=Flying Claw|DAMAGE|2|PREWEAPONPROF:1,Flying Claw|PREABILITY:1,CATEGORY=FEAT,3rd Degree Mastery - Kobujutsu"
+      },
+      {
+        "key": "BONUS",
+        "value": "WEAPONPROF=Gada|DAMAGE|2|PREWEAPONPROF:1,Gada|PREABILITY:1,CATEGORY=FEAT,3rd Degree Mastery - Kobujutsu"
+      },
+      {
+        "key": "BONUS",
+        "value": "WEAPONPROF=Hatchet|DAMAGE|2|PREWEAPONPROF:1,Hatchet|PREABILITY:1,CATEGORY=FEAT,3rd Degree Mastery - Kobujutsu"
+      },
+      {
+        "key": "BONUS",
+        "value": "WEAPONPROF=Urumi|DAMAGE|2|PREWEAPONPROF:1,Urumi|PREABILITY:1,CATEGORY=FEAT,3rd Degree Mastery - Kobujutsu"
+      },
+      {
+        "key": "BONUS",
+        "value": "WEAPONPROF=Whip|DAMAGE|2|PREWEAPONPROF:1,Whip|PREABILITY:1,CATEGORY=FEAT,3rd Degree Mastery - Kobujutsu"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "modern/the_game_mechanics/martial_arts_mayhem/martialmayhem_feats_hidden.lst",
+    "sha256": "ef0274d7403637a125b7e770865062b225b0b166e366505e161dce24acc850ad",
+    "line": 120,
+    "record_key": "Combination 3"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

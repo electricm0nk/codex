@@ -5,10 +5,7 @@
  * directly in prose instead of pointing at an external tranche/audit-ID
  * ledger.
  *
- * The `sd-16-e8` GitHub *label* string in controlledDefectPayload.ts /
- * .test.ts is real external taxonomy (an actual label applied to filed
- * issues), not a doc-comment tag, so it is deliberately excluded from this
- * sweep rather than rewritten. Likewise, a literal source
+ * A literal source
  * path mentioned in a rendered issue body is a real directory reference
  * (the directory is now named `feedback/` for what it does), not a
  * tranche/audit-ID tag and is not
@@ -34,10 +31,7 @@ const FORBIDDEN_PATTERNS: readonly RegExp[] = [/\bSD-?16\b(?!\/)/i, /\bAV-PAY-\d
 
 function verifiesNoTrancheOrAuditIdTagsRemainInComments() {
   for (const name of FILES) {
-    const raw = readFileSync(join(here, name), 'utf8');
-    // The `sd-16-e8` GitHub label literal is real data, not a doc-comment
-    // tag — strip it before scanning so it can't produce a false positive.
-    const text = raw.replace(/sd-16-e8/gi, '');
+    const text = readFileSync(join(here, name), 'utf8');
     for (const pattern of FORBIDDEN_PATTERNS) {
       assert(
         !pattern.test(text),

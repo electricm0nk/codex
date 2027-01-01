@@ -1,0 +1,143 @@
+{
+  "format": "codex.rules_tables/1",
+  "table": "equipment_gap_tables/BLOOD_OF_THE_ELEMENTS_GAP_ROWS",
+  "licence": {
+    "license": "OGL",
+    "book": "equipment_gap_tables",
+    "screen": "pi_screening::classify_field",
+    "pi_hits": [],
+    "redacted": []
+  },
+  "rows": [
+    {
+      "book": "BOTE",
+      "key": "Dead Air Vial",
+      "name": "Dead Air Vial",
+      "category": "General",
+      "cost_gp": 200.0,
+      "weight_lbs": null,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "BOTE",
+      "key": "Elemental Brine",
+      "name": "Elemental Brine",
+      "category": "General",
+      "cost_gp": 500.0,
+      "weight_lbs": 1.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "BOTE",
+      "key": "Planar Alchemical Catalyst",
+      "name": "Planar Alchemical Catalyst",
+      "category": "General",
+      "cost_gp": 200.0,
+      "weight_lbs": 2.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "BOTE",
+      "key": "Stagnant Fog Sack",
+      "name": "Stagnant Fog Sack",
+      "category": "General",
+      "cost_gp": 80.0,
+      "weight_lbs": 1.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "BOTE",
+      "key": "Thunder Kettle",
+      "name": "Thunder Kettle",
+      "category": "General",
+      "cost_gp": 275.0,
+      "weight_lbs": 3.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "BOTE",
+      "key": "Emissary's Sash",
+      "name": "Emissary's Sash",
+      "category": "General",
+      "cost_gp": 500.0,
+      "weight_lbs": 3.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "BOTE",
+      "key": "Drug (Fireskin Elixir)",
+      "name": "Drug (Fireskin Elixir)",
+      "category": "General",
+      "cost_gp": 100.0,
+      "weight_lbs": null,
+      "description": "Ingested; Addiction major, Fortitude DC 20; Effect 1 day; +10 alchemical bonus on Disguise checks to appear as an efreeti, -1 penalty on all saves; 1d2 Wis damage",
+      "name_pi_citation": null
+    },
+    {
+      "book": "BOTE",
+      "key": "Phlogiston Vial",
+      "name": "Phlogiston Vial",
+      "category": "General",
+      "cost_gp": 1000.0,
+      "weight_lbs": null,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "BOTE",
+      "key": "Lamp of Fiery Visions",
+      "name": "Lamp of Fiery Visions",
+      "category": "General",
+      "cost_gp": 22200.0,
+      "weight_lbs": 1.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "BOTE",
+      "key": "Sandstorm Dust",
+      "name": "Sandstorm Dust",
+      "category": "General",
+      "cost_gp": 9000.0,
+      "weight_lbs": 1.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "BOTE",
+      "key": "Snowfall Orb",
+      "name": "Snowfall Orb",
+      "category": "General",
+      "cost_gp": 14000.0,
+      "weight_lbs": 1.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "BOTE",
+      "key": "Windsong Lute",
+      "name": "Windsong Lute",
+      "category": "General",
+      "cost_gp": 42500.0,
+      "weight_lbs": 3.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "BOTE",
+      "key": "Wintertide Candle",
+      "name": "Wintertide Candle",
+      "category": "General",
+      "cost_gp": 1500.0,
+      "weight_lbs": 0.5,
+      "description": null,
+      "name_pi_citation": null
+    }
+  ]
+}

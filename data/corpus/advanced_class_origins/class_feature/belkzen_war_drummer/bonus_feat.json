@@ -1,0 +1,48 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-15T11:51:14Z",
+  "data": {
+    "key": "Belkzen War Drummer ~ Bonus Feat",
+    "name": "Bonus Feat",
+    "class": "Skald",
+    "description": "A war drummer receives their choice of Extra Performance, Skill Focus (Perform [percussion]), or Weapon Focus (club or greatclub) as a bonus feat.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Belkzen War Drummer ~ Bonus Feat"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Skald Class Features.BelkzenWarDrummerClassFeatures.SpecialQuality.Extraordinary"
+      },
+      {
+        "key": "DESC",
+        "value": "A war drummer receives their choice of Extra Performance, Skill Focus (Perform [percussion]), or Weapon Focus (club or greatclub) as a bonus feat."
+      },
+      {
+        "key": "BONUS",
+        "value": "ABILITYPOOL|PFS Wardrummer Feat Choice|1"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/advanced_class_origins/_pfs/pfs_aco_abilities_class.lst",
+    "sha256": "66f0abef63178b2d5605604ea9598e898874534bcb3cba7fc2e7a04a541e9bdf",
+    "line": 13,
+    "record_key": "Belkzen War Drummer ~ Bonus Feat"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:literal_magnitudes_only"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

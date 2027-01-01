@@ -1,0 +1,64 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:22:16Z",
+  "data": {
+    "key": "Master ~ Animal Companion",
+    "name": "Animal Companion",
+    "description": "You have an Animal Companion Handling or \"pushing\" an animal companion is a free action and the master gains a +4 bonus on Handle Animal checks or \"social\" checks involving the companion. Their master opt to share the effects of spells and powers used on him or her with them if they're within five feet.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Master ~ Animal Companion"
+      },
+      {
+        "key": "SORTKEY",
+        "value": "Companion_2_a"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "DEFINE",
+        "value": "CompanionLvl|0"
+      },
+      {
+        "key": "DESC",
+        "value": "You have an Animal Companion"
+      },
+      {
+        "key": "DESC",
+        "value": "Handling or \"pushing\" an animal companion is a free action and the master gains a +4 bonus on Handle Animal checks or \"social\" checks involving the companion."
+      },
+      {
+        "key": "DESC",
+        "value": "Their master opt to share the effects of spells and powers used on him or her with them if they're within five feet."
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|CompanionLvl|BaseCompanionLvl|TYPE=Companion"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.27"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/distant_horizons_games/eclipse_d20_classless/eclipse_abilities_companion.lst",
+    "sha256": "17e5ca8ebb10edbb8f8287a641faad96f95ab112322b6dff2fab4526a53d33fd",
+    "line": 14,
+    "record_key": "Master ~ Animal Companion"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

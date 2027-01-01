@@ -1,0 +1,52 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:59:20Z",
+  "data": {
+    "key": "Hedonistic",
+    "name": "Hedonistic",
+    "description": "You love a good time. You party too much, drink too much, and eat too much. You have trouble resisting an invitation to join someone in a drink and sometimes shirk your duties if offered a more enjoyable time elsewhere.",
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "FEAT"
+      },
+      {
+        "key": "TYPE",
+        "value": "Flaws"
+      },
+      {
+        "key": "!PREABILITY",
+        "value": "1,CATEGORY=FEAT,TYPE=Flaws"
+      },
+      {
+        "key": "DESC",
+        "value": "You love a good time. You party too much, drink too much, and eat too much. You have trouble resisting an invitation to join someone in a drink and sometimes shirk your duties if offered a more enjoyable time elsewhere."
+      },
+      {
+        "key": "COST",
+        "value": "-1"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.18"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "modern/rpg_objects/blood_and_blades/bloodandblades_feats_flaws.lst",
+    "sha256": "50d1823de1732373641d950180a74a63a8df5738cbf9ca22e159e35ff2bcab54",
+    "line": 14,
+    "record_key": "Hedonistic"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

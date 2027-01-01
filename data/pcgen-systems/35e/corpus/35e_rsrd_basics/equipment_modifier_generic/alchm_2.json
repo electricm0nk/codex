@@ -1,0 +1,88 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:42:42Z",
+  "data": {
+    "key": "ALCHM/2",
+    "name": "1/2 Alchemical Silver",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "ALCHM/2"
+      },
+      {
+        "key": "COST",
+        "value": "0"
+      },
+      {
+        "key": "VISIBLE",
+        "value": "QUALIFY"
+      },
+      {
+        "key": "ITYPE",
+        "value": "Metal.Silver"
+      },
+      {
+        "key": "REPLACES",
+        "value": "STEEL"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "RSRD SpecialMaterials"
+      },
+      {
+        "key": "PRETYPE",
+        "value": "3,Metal,Weapon,Double"
+      },
+      {
+        "key": "!PRETYPE",
+        "value": "1,Mithral,Adamantine,ColdIron,Silver"
+      },
+      {
+        "key": "BONUS",
+        "value": "ITEMCOST|TYPE.Ammunition|2"
+      },
+      {
+        "key": "BONUS",
+        "value": "ITEMCOST|TYPE.Weapon|20|PREWIELD:1,Light"
+      },
+      {
+        "key": "BONUS",
+        "value": "ITEMCOST|TYPE.Weapon|90|PREWIELD:1,OneHanded"
+      },
+      {
+        "key": "BONUS",
+        "value": "ITEMCOST|TYPE.Weapon|180|PREWIELD:1,TwoHanded"
+      },
+      {
+        "key": "BONUS",
+        "value": "WEAPON|DAMAGE|-1|TYPE=Enhancement.STACK"
+      },
+      {
+        "key": "SPROP",
+        "value": "10hp/inch and 8 hardness"
+      },
+      {
+        "key": "ASSIGNTOALL",
+        "value": "NO"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/wizards_of_the_coast/rsrd/basics/rsrd_equipmods.lst",
+    "sha256": "edf47287537460ced8cee63e0d2794266fb0644109ed7f56b61d2bc398890474",
+    "line": 905,
+    "record_key": "ALCHM/2"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

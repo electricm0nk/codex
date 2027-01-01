@@ -1,0 +1,82 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-15T20:51:08Z",
+  "data": {
+    "key": "Sphinx Bloodrager Bloodline ~ Rending Rage",
+    "name": "Rending Rage",
+    "class": "Bloodrager",
+    "description": "At 12th level, you gain a rend attack, as the universal monster rule, that deals extra damage equal to 2d4 + 1-1/2 times your Strength modifier. At 18th level, this damage increases to 2d6 + 1-1/2 times your Strength modifier.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Sphinx Bloodrager Bloodline ~ Rending Rage"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.23"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Class Feature.Bloodrager Class Feature.Sphinx Bloodrager Bloodline ~ Power LVL 12.Bloodrager Bloodline Power.SpecialAttack.Supernatural"
+      },
+      {
+        "key": "PREABILITY",
+        "value": "1,CATEGORY=Special Ability,Bloodrager Bloodline ~ Sphinx"
+      },
+      {
+        "key": "PREVARGTEQ",
+        "value": "Bloodrager_Sphinx_BloodlineProgressionLVL,12"
+      },
+      {
+        "key": "DEFINE",
+        "value": "Bloodrager_Sphinx_BloodlinePower12LVL|0"
+      },
+      {
+        "key": "DESC",
+        "value": "At 12th level, you gain a rend attack, as the universal monster rule, that deals extra damage equal to 2d4 + 1-1/2 times your Strength modifier. At 18th level, this damage increases to 2d6 + 1-1/2 times your Strength modifier."
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Rend"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|RendDamageDieSize|if(BloodragerBloodlineLVL<18,4,6)"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|RendBonusDamage|1.5*STR"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|RendDamageDice|1"
+      },
+      {
+        "key": "ASPECT",
+        "value": "ChildAbility|SphinxBloodragerBloodlinePowers"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/heroes_of_golarion/heog_abilities_class.lst",
+    "sha256": "dd1cf1089516e3f51a57c06da70954c3cf2a4c255ab95ce00245c90d81d0aeac",
+    "line": 138,
+    "record_key": "Sphinx Bloodrager Bloodline ~ Rending Rage"
+  },
+  "wiring_class": "computed",
+  "wiring_class_signals": [
+    "ambiguous:prose_ability_scaling",
+    "computed:pre_guard",
+    "derived:bonus"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

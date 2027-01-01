@@ -1,0 +1,63 @@
+{
+  "codex_generated_name": false,
+  "completeness": "full",
+  "data": {
+    "category": "Equipmods",
+    "cost_gp": null,
+    "description": "When used with the Dazzling Display feat, creatures within 15 feet are blinded for 2 rounds, dazzled for an additional 1d4 rounds; Fort DC 17 to avoid blindness.",
+    "key": "DAZZL_RAD_AMF",
+    "name": "DAZZL_RAD_AMF",
+    "raw_bonus_chains": [],
+    "raw_tokens": [
+      {
+        "key": "VISIBLE",
+        "value": "NO"
+      },
+      {
+        "key": "KEY",
+        "value": "Special Ability ~ Dazzling Radiance ~ Amulet of Mighty Fists"
+      },
+      {
+        "key": "TYPE",
+        "value": "Amulet of Mighty Fists"
+      },
+      {
+        "key": "PLUS",
+        "value": "1"
+      },
+      {
+        "key": "VISIBLE",
+        "value": "QUALIFY"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "24"
+      },
+      {
+        "key": "PRETYPE",
+        "value": "1,EQMOD=Special Ability ~ Amulet of Mighty Fists Base"
+      },
+      {
+        "key": "SPROP",
+        "value": "When used with the Dazzling Display feat, creatures within 15 feet are blinded for 2 rounds, dazzled for an additional 1d4 rounds; Fort DC 17 to avoid blindness."
+      }
+    ],
+    "weight_lbs": null
+  },
+  "ingested_at": "2026-12-23T19:29:26Z",
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "population": "in_scope",
+  "source": {
+    "kind": "lst_token",
+    "line": 45,
+    "path": "pathfinder/paizo/player_companion/dirty_tactics_toolbox/dtt_equipmods.lst",
+    "record_key": "DAZZL_RAD_AMF",
+    "sha256": "90e65613897c029d1378d1a9c56fe950c3e3757787fe49116e9adf32e8dcf99b"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ]
+}

@@ -1,0 +1,64 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-26T20:03:45Z",
+  "data": {
+    "key": "Athletic",
+    "name": "Athletic",
+    "description": "A natural athlete, you perform simple athletic feats with ease.",
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "FEAT"
+      },
+      {
+        "key": "TYPE",
+        "value": "BasicSkill"
+      },
+      {
+        "key": "PRESKILL",
+        "value": "3,Climb=1,Swim=1,TYPE.Sport=1"
+      },
+      {
+        "key": "DESC",
+        "value": "A natural athlete, you perform simple athletic feats with ease."
+      },
+      {
+        "key": "BONUS",
+        "value": "SKILL|Climb,Swim,TYPE.Sport|2"
+      },
+      {
+        "key": "BONUS",
+        "value": "SKILL|Climb,Swim,TYPE.Sport|1|PREABILITY:1,CATEGORY=FEAT,Advanced Skill Mastery (Athletic)"
+      },
+      {
+        "key": "BONUS",
+        "value": "SKILL|Climb,Swim,TYPE.Sport|1|PREABILITY:1,CATEGORY=FEAT,Grand Skill Mastery (Athletic)"
+      },
+      {
+        "key": "BONUS",
+        "value": "SKILL|Climb,Swim,TYPE.Sport|1|PREABILITY:1,CATEGORY=FEAT,Perfect Skill Mastery (Athletic)"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.87"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "spycraft/crafty_games/spycraft/spycraft/spycraft_feats.lst",
+    "sha256": "f26d3897086580c1854aa9fd7048034d68afe6ee482dbab4c504ab7c47abcbb5",
+    "line": 183,
+    "record_key": "Athletic"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

@@ -1,0 +1,18 @@
+test the_commoner_pick_is_linked_to_the_simple_tier ... ok
+test an_unchained_class_is_taken_on_its_base_class ... ok
+test every_census_class_has_a_converted_class_record ... FAILED
+test the_real_package_attests_complete_closures_only ... ok
+
+failures:
+
+---- every_census_class_has_a_converted_class_record stdout ----
+
+thread 'every_census_class_has_a_converted_class_record' (22620) panicked at crates/codex-ingest/tests/class_records_and_closure_attestation.rs:22:5:
+assertion `left == right` failed: census carries 138 class ids
+  left: 141
+ right: 138
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+
+failures:
+    every_census_class_has_a_converted_class_record

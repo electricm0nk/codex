@@ -1,0 +1,48 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T06:47:31Z",
+  "data": {
+    "key": "Urban Skald ~ Controlled Inspired Rage",
+    "name": "Controlled Inspired Rage",
+    "class": "Skald",
+    "description": "When the urban skald inspires rage, he does not grant the normal benefits. Instead, he can apply a +2 morale bonus to his allies' Strength, Dexterity, or Constitution. This bonus increases to +4 at 8th level and to +6 at 16th level. The urban skald can apply the full bonus to one ability score or split the bonus between several scores in increments of 2. The choice applies to all affected allies. The controlled inspired rage grants no bonus on Will saves, imposes no penalties to AC, and does not prevent affected allies from using Intelligence-, Dexterity-, or Charisma-based skills.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Urban Skald ~ Controlled Inspired Rage"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Skald Class Features.UrbanSkaldClassFeatures.SpecialQuality.Supernatural"
+      },
+      {
+        "key": "DESC",
+        "value": "When the urban skald inspires rage, he does not grant the normal benefits. Instead, he can apply a +2 morale bonus to his allies' Strength, Dexterity, or Constitution. This bonus increases to +4 at 8th level and to +6 at 16th level. The urban skald can apply the full bonus to one ability score or split the bonus between several scores in increments of 2. The choice applies to all affected allies. The controlled inspired rage grants no bonus on Will saves, imposes no penalties to AC, and does not prevent affected allies from using Intelligence-, Dexterity-, or Charisma-based skills."
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.25"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/heroes_of_the_street/hots_abilities_class.lst",
+    "sha256": "80a96127ce8866c27d5a11e67f0bfb3644ba3ede42ca96853f59339f7a0bae3c",
+    "line": 196,
+    "record_key": "Urban Skald ~ Controlled Inspired Rage"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

@@ -1,0 +1,48 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:51:44Z",
+  "data": {
+    "key": "Dual Weapon Attack",
+    "name": "Dual Weapon Attack",
+    "description": "Now do full STR bonus with off-handed weapons",
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "FEAT"
+      },
+      {
+        "key": "TYPE",
+        "value": "General.Fighter"
+      },
+      {
+        "key": "PREABILITY",
+        "value": "3,CATEGORY=FEAT,Ambidexterity,Two-Weapon Fighting,Improved Two-Weapon Fighting"
+      },
+      {
+        "key": "DESC",
+        "value": "Now do full STR bonus with off-handed weapons"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.21"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/avalanche_press/jade_and_steel/jadesteelfeats.lst",
+    "sha256": "59a40a26d6c75bd4d2148e54102b70c13a7804b241e40473b99b836769452463",
+    "line": 6,
+    "record_key": "Dual Weapon Attack"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

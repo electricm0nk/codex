@@ -1,3 +1,4 @@
 [
-  "pathfinder_unchained\u003arace_trait\u003aeidolon_subtype_elemental\u003a raises the unchained_eidolon_form pool (pathfinder/paizo/roleplaying_game/pathfinder_unchained/pu_abilitycategories.lst\u003a13), but the record already offers another choice"
+  "pathfinder_unchained\u003arace_trait\u003aeidolon_subtype_elemental\u003a raises the unchained_eidolon_form pool (pathfinder/paizo/roleplaying_game/pathfinder_unchained/pu_abilitycategories.lst\u003a13), but the record already offers another choice",
+  "taldor_echoes_of_glory\u003atrait\u003atrait_dilettante_artist\u003a raises the dilettante_artist_perform_skill pool (pathfinder/paizo/player_companion/taldor_echoes_of_glory/teog_abilitycategories.lst\u003a9), but the record already offers another choice"
 ]

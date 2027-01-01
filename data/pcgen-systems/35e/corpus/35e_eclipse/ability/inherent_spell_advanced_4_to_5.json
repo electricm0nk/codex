@@ -1,0 +1,60 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:22:14Z",
+  "data": {
+    "key": "Inherent Spell ~ Advanced ~ 4 to 5",
+    "name": "Inherent Spell / Advanced / 4 to 5",
+    "description": "adds a related (GMO) spell or power of level (3 + the number of times Advanced has been taken so far) to the character's repertoire. Grades 4 and 5 cost +12 CP each. Each spell is usable once per day as a base, but the number of uses may be increased normally. XP and other special costs remain unchanged.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Inherent Spell ~ Advanced ~ 4 to 5"
+      },
+      {
+        "key": "SORTKEY",
+        "value": "Inherent Spell_1g"
+      },
+      {
+        "key": "OUTPUTNAME",
+        "value": "Inherent Spell / Advanced (4 to 5)"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "General.EclipseAbilityOutput.Abilities.Corruptable"
+      },
+      {
+        "key": "DESC",
+        "value": "adds a related (GMO) spell or power of level (3 + the number of times Advanced has been taken so far) to the character's repertoire. Grades 4 and 5 cost +12 CP each. Each spell is usable once per day as a base, but the number of uses may be increased normally. XP and other special costs remain unchanged."
+      },
+      {
+        "key": "COST",
+        "value": "12"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.33"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/distant_horizons_games/eclipse_d20_classless/eclipse_abilities.lst",
+    "sha256": "21e88645f8d6f1ba5d17efb01ba03ddfb8704cd56abbc8052133373690a6652c",
+    "line": 319,
+    "record_key": "Inherent Spell ~ Advanced ~ 4 to 5"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

@@ -1,0 +1,81 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-16T00:51:41Z",
+  "data": {
+    "key": "Ravener Hunter ~ Waves Mystery ~ Blizzard",
+    "name": "Blizzard",
+    "class": "Inquisitor",
+    "description": "As a standard action, you can create a blizzard of snow and ice. You can create %1 10-foot-cube(s) of storm. These cubes can be arranged in any pattern you desire, but each cube must be adjacent to another and one must be adjacent to you. Any creature caught in the blizzard takes %2d4 points of cold damage (Reflex; DC %3; half damage). The storm lasts for %4 rounds; the ground remains icy (+5 to Acrobatics DCs) as long as local conditions permit. The blizzard obscures sight beyond 5 feet, providing total concealment. A creature within 5 feet has concealment. You can use this ability once per day.|RavenerHunterBlizzardAreaofEffect|RavenerHunterBlizzardDamageDice|RavenerHunterRevelationDC|RavenerHunterBlizzardDuration",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Ravener Hunter ~ Waves Mystery ~ Blizzard"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Inquisitor Class Feature.RavenerHunterRevelation.RavenerHunterWavesRevelation.SpecialAttack.Supernatural"
+      },
+      {
+        "key": "PRECLASS",
+        "value": "1,Inquisitor=11"
+      },
+      {
+        "key": "DEFINE",
+        "value": "RavenerHunterBlizzardAreaofEffect|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "RavenerHunterBlizzardDamageDice|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "RavenerHunterBlizzardDuration|0"
+      },
+      {
+        "key": "DESC",
+        "value": "As a standard action, you can create a blizzard of snow and ice. You can create %1 10-foot-cube(s) of storm. These cubes can be arranged in any pattern you desire, but each cube must be adjacent to another and one must be adjacent to you. Any creature caught in the blizzard takes %2d4 points of cold damage (Reflex; DC %3; half damage). The storm lasts for %4 rounds; the ground remains icy (+5 to Acrobatics DCs) as long as local conditions permit. The blizzard obscures sight beyond 5 feet, providing total concealment. A creature within 5 feet has concealment. You can use this ability once per day.|RavenerHunterBlizzardAreaofEffect|RavenerHunterBlizzardDamageDice|RavenerHunterRevelationDC|RavenerHunterBlizzardDuration"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|RavenerHunterBlizzardAreaofEffect|InquisitorLVL"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|RavenerHunterBlizzardDamageDice|InquisitorLVL"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|RavenerHunterBlizzardDuration|CHA"
+      },
+      {
+        "key": "TYPE",
+        "value": "PFSLegal"
+      },
+      {
+        "key": "PRETYPE",
+        "value": "1,PFSLegal"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/blood_of_the_beast/botb_abilities_class.lst",
+    "sha256": "d2d24209b4a19a9f3fa7171cd3f015de0fe07c16a9dfeb9ebfa9a54b44707cc6",
+    "line": 583,
+    "record_key": "Ravener Hunter ~ Waves Mystery ~ Blizzard"
+  },
+  "wiring_class": "computed",
+  "wiring_class_signals": [
+    "computed:pre_guard",
+    "derived:bonus"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

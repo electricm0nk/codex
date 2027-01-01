@@ -1,0 +1,280 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:23:43Z",
+  "data": {
+    "key": "Spirit Adept",
+    "name": "Spirit Adept",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "HD",
+        "value": "10"
+      },
+      {
+        "key": "TYPE",
+        "value": "Base.PC"
+      },
+      {
+        "key": "MAXLEVEL",
+        "value": "20"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.70"
+      },
+      {
+        "key": "BONUS",
+        "value": "COMBAT|BASEAB|classlevel(\"APPLIEDAS=NONEPIC\")*3/4|TYPE=Base.REPLACE|PREVAREQ:UseFractionalBAB,0"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|BASE.Fortitude,BASE.Will,BASE.Reflex|classlevel(\"APPLIEDAS=NONEPIC\")/2+2"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|ClassBABModerate|classlevel(\"APPLIEDAS=NONEPIC\")|PREVAREQ:UseFractionalBAB,1"
+      },
+      {
+        "key": "FACT",
+        "value": "Abb|SpA"
+      }
+    ],
+    "class_lines": [
+      {
+        "line": 116,
+        "head": "CLASS:Spirit Adept",
+        "raw_tokens": [
+          {
+            "key": "STARTSKILLPTS",
+            "value": "4"
+          },
+          {
+            "key": "CSKILL",
+            "value": "Balance|Climb|Diplomacy|Escape Artist|Hide|Jump|Knowledge (arcana)|Listen|Move Silently|TYPE=Profession|Sense Motive|Spot|Swim|Tumble"
+          }
+        ]
+      },
+      {
+        "line": 117,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Internal|AUTOMATIC|TYPE=WeaponProfMartial"
+          },
+          {
+            "key": "ABILITY",
+            "value": "FEAT|AUTOMATIC|Simple Weapon Proficiency"
+          },
+          {
+            "key": "AUTO",
+            "value": "WEAPONPROF|TYPE=Simple|TYPE=Martial"
+          }
+        ]
+      },
+      {
+        "line": 118,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "FEAT|AUTOMATIC|Shield Proficiency"
+          }
+        ]
+      },
+      {
+        "line": 119,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "FEAT|AUTOMATIC|Armor Proficiency (Light)|Armor Proficiency (Medium)"
+          }
+        ]
+      },
+      {
+        "line": 121,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "SAB",
+            "value": "Spirit Sense I"
+          },
+          {
+            "key": "SAB",
+            "value": "Spirit Strength (%)|SpiritStrength"
+          },
+          {
+            "key": "BONUS",
+            "value": "ABILITYPOOL|Spirit Adept Powers Choice|1"
+          },
+          {
+            "key": "BONUS",
+            "value": "VAR|SpiritStrength|2*min(var(\"CL=Spirit Adept\"),5)"
+          },
+          {
+            "key": "DEFINE",
+            "value": "SpiritStrength|0"
+          }
+        ]
+      },
+      {
+        "line": 122,
+        "head": "2",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Evasion"
+          }
+        ]
+      },
+      {
+        "line": 123,
+        "head": "3",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "ABILITYPOOL|Spirit Adept Powers Choice|1"
+          }
+        ]
+      },
+      {
+        "line": 124,
+        "head": "4",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "FEAT|POOL|CL/4"
+          }
+        ]
+      },
+      {
+        "line": 125,
+        "head": "5",
+        "raw_tokens": [
+          {
+            "key": "SAB",
+            "value": "Feather Fall (Sp)"
+          },
+          {
+            "key": "BONUS",
+            "value": "ABILITYPOOL|Spirit Adept Powers Choice|1"
+          }
+        ]
+      },
+      {
+        "line": 126,
+        "head": "6",
+        "raw_tokens": [
+          {
+            "key": "SAB",
+            "value": "Spirit Sense II"
+          },
+          {
+            "key": "BONUS",
+            "value": "VAR|SpiritStrength|5*min(var(\"CL=Spirit Adept\")-5,5)"
+          }
+        ]
+      },
+      {
+        "line": 127,
+        "head": "7",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "ABILITYPOOL|Spirit Adept Powers Choice|1"
+          }
+        ]
+      },
+      {
+        "line": 128,
+        "head": "9",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "ABILITYPOOL|Spirit Adept Powers Choice|1"
+          },
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Improved Evasion"
+          }
+        ]
+      },
+      {
+        "line": 129,
+        "head": "11",
+        "raw_tokens": [
+          {
+            "key": "SAB",
+            "value": "Spirit Sense III"
+          },
+          {
+            "key": "BONUS",
+            "value": "ABILITYPOOL|Spirit Adept Powers Choice|1"
+          },
+          {
+            "key": "BONUS",
+            "value": "VAR|SpiritStrength|10*min(var(\"CL=Spirit Adept\")-10,10)"
+          }
+        ]
+      },
+      {
+        "line": 130,
+        "head": "13",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "ABILITYPOOL|Spirit Adept Powers Choice|1"
+          }
+        ]
+      },
+      {
+        "line": 131,
+        "head": "15",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "ABILITYPOOL|Spirit Adept Powers Choice|1"
+          }
+        ]
+      },
+      {
+        "line": 132,
+        "head": "17",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "ABILITYPOOL|Spirit Adept Powers Choice|1"
+          }
+        ]
+      },
+      {
+        "line": 133,
+        "head": "19",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "ABILITYPOOL|Spirit Adept Powers Choice|1"
+          }
+        ]
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/fantasy_flight_games/dawn_forge/dawn_forge_campaign_setting/dawnforge_classes.lst",
+    "sha256": "bbc1ac6d610147856767b1d5acd6234d08440dbedd1ec80e1df4d0a025d47b32",
+    "line": 114,
+    "record_key": "Spirit Adept"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

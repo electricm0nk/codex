@@ -5,7 +5,7 @@
     "cost_gp": 300.0,
     "description": "Conceals target's alignment from divination spells and effects for 24 hours",
     "key": "Potion of Undetectable Alignment",
-    "name": "Potion",
+    "name": "Potion of Undetectable Alignment",
     "raw_bonus_chains": [],
     "raw_tokens": [
       {

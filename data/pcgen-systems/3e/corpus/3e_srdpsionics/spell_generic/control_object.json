@@ -1,0 +1,150 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:57:34Z",
+  "data": {
+    "key": "Control Object",
+    "name": "Control Object",
+    "description": "You telekinetically control inanimate objects",
+    "raw_tokens": [
+      {
+        "key": "TYPE",
+        "value": "Psionic"
+      },
+      {
+        "key": "CLASSES",
+        "value": "Psion=1"
+      },
+      {
+        "key": "STAT",
+        "value": "CON"
+      },
+      {
+        "key": "SCHOOL",
+        "value": "Psychokinesis"
+      },
+      {
+        "key": "COMPS",
+        "value": "Ma"
+      },
+      {
+        "key": "CASTTIME",
+        "value": "1 action"
+      },
+      {
+        "key": "RANGE",
+        "value": "Medium"
+      },
+      {
+        "key": "TARGETAREA",
+        "value": "One nonmagical, unattended object weighing up to 100 pounds"
+      },
+      {
+        "key": "DURATION",
+        "value": "Concentration up to (CASTERLEVEL) rounds"
+      },
+      {
+        "key": "SAVEINFO",
+        "value": "None"
+      },
+      {
+        "key": "SPELLRES",
+        "value": "No"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "srdpsionicpowersabc"
+      },
+      {
+        "key": "DESC",
+        "value": "You telekinetically control inanimate objects|!PRERULE:1,DisplayFullSpell"
+      }
+    ],
+    "mods": [
+      {
+        "path": "3e/wizards_of_the_coast/srd/psionics/srd_spells_psionic.lst",
+        "line": 390,
+        "raw_tokens": [
+          {
+            "key": "DESC",
+            "value": "The manifester can move inanimate objects, almost as if they were alive. Live vegetation may not be controlled in this fashion, nor may already animate objects or undead. The controlled object moves like a puppet, with jerky and clumsy movements. If rigid, it makes creaking, groaning, or grating sounds as the character controls it. The object can move with a speed of 10 feet. A controlled object that attacks an opponent has one slam attack with an attack bonus of +0, dealing 1d4 points of bludgeoning damage. Note: The manifester may attempt to \"control\" a normal lock, making it move in such a way as to attempt to unlock itself. Using this power in this fashion grants a +4 competence bonus on Open Lock checks involving that particular lock.|PRERULE:1,DisplayFullSpell"
+          }
+        ]
+      }
+    ],
+    "effective_tokens": [
+      {
+        "key": "TYPE",
+        "value": "Psionic"
+      },
+      {
+        "key": "CLASSES",
+        "value": "Psion=1"
+      },
+      {
+        "key": "STAT",
+        "value": "CON"
+      },
+      {
+        "key": "SCHOOL",
+        "value": "Psychokinesis"
+      },
+      {
+        "key": "COMPS",
+        "value": "Ma"
+      },
+      {
+        "key": "CASTTIME",
+        "value": "1 action"
+      },
+      {
+        "key": "RANGE",
+        "value": "Medium"
+      },
+      {
+        "key": "TARGETAREA",
+        "value": "One nonmagical, unattended object weighing up to 100 pounds"
+      },
+      {
+        "key": "DURATION",
+        "value": "Concentration up to (CASTERLEVEL) rounds"
+      },
+      {
+        "key": "SAVEINFO",
+        "value": "None"
+      },
+      {
+        "key": "SPELLRES",
+        "value": "No"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "srdpsionicpowersabc"
+      },
+      {
+        "key": "DESC",
+        "value": "You telekinetically control inanimate objects|!PRERULE:1,DisplayFullSpell"
+      },
+      {
+        "key": "DESC",
+        "value": "The manifester can move inanimate objects, almost as if they were alive. Live vegetation may not be controlled in this fashion, nor may already animate objects or undead. The controlled object moves like a puppet, with jerky and clumsy movements. If rigid, it makes creaking, groaning, or grating sounds as the character controls it. The object can move with a speed of 10 feet. A controlled object that attacks an opponent has one slam attack with an attack bonus of +0, dealing 1d4 points of bludgeoning damage. Note: The manifester may attempt to \"control\" a normal lock, making it move in such a way as to attempt to unlock itself. Using this power in this fashion grants a +4 competence bonus on Open Lock checks involving that particular lock.|PRERULE:1,DisplayFullSpell"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/wizards_of_the_coast/srd/psionics/srd_spells_psionic.lst",
+    "sha256": "ed72e3f02073614a34e6876366c9caf6a1d53798152b4cff66f823979b85a4b6",
+    "line": 73,
+    "record_key": "Control Object"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

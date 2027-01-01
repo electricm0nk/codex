@@ -1,0 +1,76 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:22:14Z",
+  "data": {
+    "key": "Augmented Bonus ~ Improved",
+    "name": "Augmented Bonus / Improved",
+    "description": "(+6 CP) makes the attribute bonus apply in a fairly common situation. For example, saving throws occur regularly in most games. The Paladin has Improved Augmented Bonus for each saving throw, adding his or her Charisma bonus to his or her relevant saving throw bonus.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Augmented Bonus ~ Improved"
+      },
+      {
+        "key": "SORTKEY",
+        "value": "Augmented Bonus_1b"
+      },
+      {
+        "key": "OUTPUTNAME",
+        "value": "Augmented Bonus - Improved"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "General.EclipseAbilityOutput.Abilities.Corruptable"
+      },
+      {
+        "key": "PREABILITY",
+        "value": "1,CATEGORY=Special Ability,Augmented Bonus"
+      },
+      {
+        "key": "DESC",
+        "value": "(+6 CP) makes the attribute bonus apply in a fairly common situation. For example, saving throws occur regularly in most games. The Paladin has Improved Augmented Bonus for each saving throw, adding his or her Charisma bonus to his or her relevant saving throw bonus."
+      },
+      {
+        "key": "MULT",
+        "value": "YES"
+      },
+      {
+        "key": "CHOOSE",
+        "value": "USERINPUT|TITLE=Augment Choice"
+      },
+      {
+        "key": "BONUS",
+        "value": "ABILITYPOOL|Augmented Bonus Choice|6"
+      },
+      {
+        "key": "COST",
+        "value": "6"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.25"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/distant_horizons_games/eclipse_d20_classless/eclipse_abilities.lst",
+    "sha256": "21e88645f8d6f1ba5d17efb01ba03ddfb8704cd56abbc8052133373690a6652c",
+    "line": 105,
+    "record_key": "Augmented Bonus ~ Improved"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

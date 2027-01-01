@@ -1,0 +1,79 @@
+{
+  "codex_generated_name": false,
+  "completeness": "full",
+  "data": {
+    "category": "Equipmods",
+    "cost_gp": 6000.0,
+    "description": "deals 1 point of cold damage per round to wearer and creatures grappling the wearer",
+    "key": "Material ~ Siccatite / Cold ~ Armor",
+    "name": "Siccatite (Cold)",
+    "raw_bonus_chains": [
+      {
+        "qualifiers": [
+          "VAR",
+          "FireResistanceBonus",
+          "5"
+        ]
+      }
+    ],
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Material ~ Siccatite / Cold ~ Armor"
+      },
+      {
+        "key": "TYPE",
+        "value": "BaseMaterial.Armor"
+      },
+      {
+        "key": "COST",
+        "value": "6000"
+      },
+      {
+        "key": "VISIBLE",
+        "value": "QUALIFY"
+      },
+      {
+        "key": "ITYPE",
+        "value": "Metal.Siccatite.ColdSiccatite"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.57"
+      },
+      {
+        "key": "PRETYPE",
+        "value": "1,Metal"
+      },
+      {
+        "key": "PRETYPE",
+        "value": "1,Light,Medium,Heavy"
+      },
+      {
+        "key": "SPROP",
+        "value": "deals 1 point of cold damage per round to wearer and creatures grappling the wearer"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Resistance to Fire"
+      }
+    ],
+    "weight_lbs": null
+  },
+  "ingested_at": "2026-12-14T11:41:02Z",
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "population": "in_scope",
+  "source": {
+    "kind": "lst_token",
+    "line": 19,
+    "path": "pathfinder/paizo/campaign_setting/technology_guide/tg_equipmods.lst",
+    "record_key": "Material ~ Siccatite / Cold ~ Armor",
+    "sha256": "d5a2ec9e9d5db1b2d2bb2d16b7230298b0960976b2b81df59171b6d94d870508"
+  },
+  "wiring_class": "computed",
+  "wiring_class_signals": [
+    "computed:pre_guard"
+  ]
+}

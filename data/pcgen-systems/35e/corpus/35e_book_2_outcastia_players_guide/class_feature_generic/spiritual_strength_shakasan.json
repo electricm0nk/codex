@@ -1,0 +1,48 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:41:07Z",
+  "data": {
+    "key": "Spiritual Strength ~ Shakasan",
+    "name": "Spiritual Strength",
+    "description": "1/day the shakasan may add 3d4 x his Charisma modifier to his damage for one melee strike. Doing so leaves the warrior in a fatigued state and he temporarily loses 4 points of Strength and Constitution. This loss occurs whether he actually hits his target or not. The drained ability points fully return after 8 hours of complete rest.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Spiritual Strength ~ Shakasan"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "SpecialQuality.Supernatural"
+      },
+      {
+        "key": "DESC",
+        "value": "1/day the shakasan may add 3d4 x his Charisma modifier to his damage for one melee strike. Doing so leaves the warrior in a fatigued state and he temporarily loses 4 points of Strength and Constitution. This loss occurs whether he actually hits his target or not. The drained ability points fully return after 8 hours of complete rest."
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.134"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/nitehawk_interactive/outcastia_campaign_setting/players_guidebook/ocs_book_2_abilities_class_prestige.lst",
+    "sha256": "dddff8fa7364f47afa665a64e26cdd6698a520298fcac8e41d31b40491968a7a",
+    "line": 325,
+    "record_key": "Spiritual Strength ~ Shakasan"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

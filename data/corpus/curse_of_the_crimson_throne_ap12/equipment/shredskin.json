@@ -1,0 +1,76 @@
+{
+  "codex_generated_name": false,
+  "completeness": "full",
+  "data": {
+    "category": "MagicItems",
+    "cost_gp": 0.0,
+    "description": "The mantle allows the user to speak with shadows.",
+    "key": "Shredskin",
+    "name": "Shredskin",
+    "raw_bonus_chains": [
+      {
+        "qualifiers": [
+          "SAVE",
+          "ALL",
+          "5",
+          "TYPE=Resistance"
+        ]
+      },
+      {
+        "qualifiers": [
+          "STAT",
+          "WIS",
+          "6",
+          "TYPE=Enhancement"
+        ]
+      }
+    ],
+    "raw_tokens": [
+      {
+        "key": "TYPE",
+        "value": "Artifact.Clothing"
+      },
+      {
+        "key": "COST",
+        "value": "0"
+      },
+      {
+        "key": "WT",
+        "value": "20"
+      },
+      {
+        "key": "MODS",
+        "value": "NO"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.65"
+      },
+      {
+        "key": "SPELLS",
+        "value": "Magic Item|TIMES=3|CASTERLEVEL=20|Deeper Darkness|Shadow Walk|Symbol of Pain"
+      },
+      {
+        "key": "SPROP",
+        "value": "The mantle allows the user to speak with shadows."
+      }
+    ],
+    "weight_lbs": 20.0
+  },
+  "ingested_at": "2026-12-24T03:03:29Z",
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "population": "in_scope",
+  "source": {
+    "kind": "lst_token",
+    "line": 8,
+    "path": "pathfinder/paizo/adventure_path/curse_of_the_crimson_throne/ap12/ap12_equip_magic_items.lst",
+    "record_key": "Shredskin",
+    "sha256": "d1026378bf6339c80e63ba9d816367a2d0f38ace8a68897f7ddcca7e882ca925"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:literal_magnitudes_only"
+  ]
+}

@@ -1,0 +1,55 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-22T23:32:00Z",
+  "data": {
+    "key": "Codex-Named Unit (ability_dragon_empires_gazetteer_deg_abilities_lst_11)",
+    "name": "Codex-Named Unit (ability_dragon_empires_gazetteer_deg_abilities_lst_11)",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "NAMEISPI",
+        "value": "YES"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Background"
+      },
+      {
+        "key": "TYPE",
+        "value": "HumanEthnicity"
+      },
+      {
+        "key": "VISIBLE",
+        "value": "DISPLAY"
+      },
+      {
+        "key": "TEMPLATE",
+        "value": "[redacted PI]"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.6"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/campaign_setting/dragon_empires_gazetteer/deg_abilities.lst",
+    "sha256": "ec178a0c22fd934471769ba09f6dd94aa4da9c0dd8dddf9622d36ac198d62a35",
+    "line": 11,
+    "record_key": "Codex-Named Unit (ability_dragon_empires_gazetteer_deg_abilities_lst_11)"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "PI-REDACTED",
+  "pi_field": "name,raw_tokens",
+  "pi_marker": "redacted",
+  "codex_generated_name": true,
+  "rename": {
+    "reason": "name_pi_blocked",
+    "coordinate": "dragon_empires_gazetteer:deg_abilities.lst:11"
+  }
+}

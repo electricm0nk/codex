@@ -1,0 +1,49 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T06:47:31Z",
+  "data": {
+    "key": "Psychic Discipline Sorrow ~ Despair",
+    "name": "Despair",
+    "class": "Psychic Discipline Sorrow",
+    "description": "When a creature within 30 feet rolls for an attack, a save against a fear effect, or a skill check, you can flood its mind with a feeling of hopelessness as an immediate action before the roll is made. The target takes a -%1 penalty on the roll. If the target fails its attack roll, save, or skill check, you regain 1 point in your phrenic pool. You can use this ability %2 times per day. This is a mind-affecting emotion effect.|min(4,1+(PsychicLVL-1)/6)|3+CHA",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Psychic Discipline Sorrow ~ Despair"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "SpecialQuality.Supernatural"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.22"
+      },
+      {
+        "key": "DESC",
+        "value": "When a creature within 30 feet rolls for an attack, a save against a fear effect, or a skill check, you can flood its mind with a feeling of hopelessness as an immediate action before the roll is made. The target takes a -%1 penalty on the roll. If the target fails its attack roll, save, or skill check, you regain 1 point in your phrenic pool. You can use this ability %2 times per day. This is a mind-affecting emotion effect.|min(4,1+(PsychicLVL-1)/6)|3+CHA"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/legacy_of_the_first_world/support/lotfw_abilities_class_oa.lst",
+    "sha256": "1b5b5ad6b52d2c6f15b3cba669f70feb8813018189d3b0ed07a91f6f035d29ce",
+    "line": 11,
+    "record_key": "Psychic Discipline Sorrow ~ Despair"
+  },
+  "wiring_class": "derived",
+  "wiring_class_signals": [
+    "derived:prose_formula_segment",
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

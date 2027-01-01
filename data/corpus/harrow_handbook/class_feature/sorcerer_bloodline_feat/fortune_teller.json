@@ -1,0 +1,72 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T06:47:31Z",
+  "data": {
+    "key": "Sorcerer Bloodline Feat ~ Fortune Teller",
+    "name": "Fortune Teller",
+    "class": "Sorcerer Bloodline Feat",
+    "description": "As a result of being raised in a land steeped in tradition and superstition, you are skilled at communicating with the spirit world. Cast some divination spells at +1 caster level.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Sorcerer Bloodline Feat ~ Fortune Teller"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Internal"
+      },
+      {
+        "key": "TYPE",
+        "value": "Sorcerer Bloodline Feat.HarrowBloodline"
+      },
+      {
+        "key": "PREVARGTEQ",
+        "value": "Sorcerer_BloodlineFeat_FortuneTeller,1"
+      },
+      {
+        "key": "PRESPELLSCHOOL",
+        "value": "1,Divination=0"
+      },
+      {
+        "key": "ABILITY",
+        "value": "FEAT|AUTOMATIC|Fortune Teller"
+      },
+      {
+        "key": "DESC",
+        "value": "As a result of being raised in a land steeped in tradition and superstition, you are skilled at communicating with the spirit world. Cast some divination spells at +1 caster level."
+      },
+      {
+        "key": "MULT",
+        "value": "YES"
+      },
+      {
+        "key": "CHOOSE",
+        "value": "USERINPUT|TITLE=Divination Focus Item"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.286"
+      },
+      {
+        "key": "BENEFIT",
+        "value": "As a result of being raised in a land steeped in tradition and superstition, you are skilled at communicating with the spirit world. Whenever you cast a spell from the divination school, you may use your %1 instead of the spell's material component, as long as the cost of the material component is no more than 1,000 gp. If you choose to perform the spell using your %1 and the spell's normal material component (regardless of that component's cost), you cast the spell at +1 caster level.|%LIST"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/harrow_handbook/hh_abilities_class.lst",
+    "sha256": "a61c68708612ffabed931e701f599ffbb3691976ff50eff45ebdb0e030fcd1e8",
+    "line": 164,
+    "record_key": "Sorcerer Bloodline Feat ~ Fortune Teller"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

@@ -4540,7 +4540,16 @@ mod companion_skill_seam_tests {
                          module doc's zero-variance claim needs re-deriving",
                         book.corpus_book, c.key
                     );
-                    assert_eq!(b.skills, ["Climb", "Swim"]);
+                    // The one corpus row with other skills: the giant wasp familiar flies
+                    // (`dtt_races_companion.lst:11`, `BONUS:SKILL|Fly,Swim|DEX-STR`).
+                    let skills: &[&str] = if (book.corpus_book, c.key)
+                        == ("dirty_tactics_toolbox", "Familiar (Wasp (Giant))")
+                    {
+                        &["Fly", "Swim"]
+                    } else {
+                        &["Climb", "Swim"]
+                    };
+                    assert_eq!(b.skills, skills, "{}:{:?}", book.corpus_book, c.key);
                 }
             }
         }

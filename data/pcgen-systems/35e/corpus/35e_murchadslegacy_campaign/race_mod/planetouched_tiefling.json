@@ -1,0 +1,40 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "data": {
+    "key": "Planetouched (Tiefling)",
+    "name": "Planetouched (Tiefling)",
+    "description": null,
+    "mod_of": {
+      "kind": "race",
+      "key": "Planetouched (Tiefling)",
+      "category": null
+    },
+    "raw_tokens": [
+      {
+        "key": "LANGBONUS",
+        "value": ".CLEAR"
+      },
+      {
+        "key": "LANGBONUS",
+        "value": "Aeylamdyarian,Calisian,Desolati,Galkarnic,Homish,Launhymian"
+      },
+      {
+        "key": "AUTO",
+        "value": "LANG|Remarian"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/parents_basement_games/murchads_legacy/campaign/murchadslegacy_races_alt.lst",
+    "sha256": "60c3d10220294ce2e4dfb9564ca068fcfc54dfefbef885ed5bfb5b0c68be423b",
+    "line": 31,
+    "record_key": "Planetouched (Tiefling).MOD"
+  },
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

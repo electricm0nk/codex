@@ -1,0 +1,52 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:53:16Z",
+  "data": {
+    "key": "Thieves' Guild - Rank 5 - Master Thief",
+    "name": "Thieves' Guild - Rank 5 - Master Thief",
+    "raw_tokens": [
+      {
+        "key": "VISIBLE",
+        "value": "YES"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.169"
+      },
+      {
+        "key": "PRELEVEL",
+        "value": "MIN=8"
+      },
+      {
+        "key": "PRESKILL",
+        "value": "5,Disable Device=5,Climb=7,Hide=9,Move Silently=9,Open Lock=9"
+      },
+      {
+        "key": "PRETEMPLATE",
+        "value": "1,Thieves' Guild - Rank 4 - Thief"
+      },
+      {
+        "key": "REMOVABLE",
+        "value": "YES"
+      }
+    ],
+    "description": null
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/fantasy_flight_games/legends_and_lairs/path_of_shadow/pathshadow_templates.lst",
+    "sha256": "be93a0083ae6040b61390afced1f1cdd8543252c60cf4f2fd974a08d51734350",
+    "line": 159,
+    "record_key": "Thieves' Guild - Rank 5 - Master Thief"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:simple_filename_kind_ingest"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

@@ -5,7 +5,7 @@
     "cost_gp": 700.0,
     "description": "Grants sonic resistance 20 for 70 minutes.",
     "key": "Potion of Resist Energy 20 (Sonic)",
-    "name": "Potion",
+    "name": "Potion of Resist Sonic (CL 7th)",
     "raw_bonus_chains": [],
     "raw_tokens": [
       {

@@ -5,7 +5,7 @@
     "cost_gp": 150.0,
     "description": "Rolling ball of fire deals 3d6 fire damage.",
     "key": "Scroll of Flaming Sphere",
-    "name": "Scroll",
+    "name": "Scroll of Flaming Sphere",
     "raw_bonus_chains": [],
     "raw_tokens": [
       {

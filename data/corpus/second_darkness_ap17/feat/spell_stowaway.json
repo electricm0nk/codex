@@ -1,0 +1,30 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T03:04:07Z",
+  "data": {
+    "key": "Spell Stowaway",
+    "category": "Epic",
+    "name": "Spell Stowaway",
+    "description": "If another spellcaster within 300 feet of you uses the ability you selected, you also immediately gains the magic's effect.",
+    "prerequisites": [
+      "PRELEVEL:MIN=21",
+      "PREMULT:1,[PRECLASS:1,SPELLCASTER=12],[PREVARGTEQ:CasterLevel_Highest,12]",
+      "PRESKILL:1,Spellcraft=24"
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/adventure_path/second_darkness/ap17/ap17_feats.lst",
+    "sha256": "646c431f2b2545e58e2263cbe2c662ab85ab8667ac58a15e6283795f90249afa",
+    "line": 6,
+    "record_key": "Spell Stowaway"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

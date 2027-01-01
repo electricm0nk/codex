@@ -1,0 +1,70 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-23T09:47:55Z",
+  "data": {
+    "key": "Cavalier Archetype ~ Qabarat Outrider",
+    "name": "Qabarat Outrider",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Cavalier Archetype ~ Qabarat Outrider"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Archetype"
+      },
+      {
+        "key": "TYPE",
+        "value": "CavalierArchetype.CavalierBanner.CavalierGreaterBanner.CavalierTactician.CavalierGreaterTactician.CavalierMasterTactician.CavalierArmorProficiency"
+      },
+      {
+        "key": "PRECLASS",
+        "value": "1,Cavalier=1"
+      },
+      {
+        "key": "PREMULT",
+        "value": "1,[PREABILITY:1,CATEGORY=Archetype,Cavalier Archetype ~ Qabarat Outrider],[!PREABILITY:1,CATEGORY=Archetype,TYPE.CavalierBanner,TYPE.CavalierGreaterBanner,TYPE.CavalierTactician,TYPE.CavalierGreaterTactician,TYPE.CavalierMasterTactician,TYPE.CavalierArmorProficiency]"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Cavalier Class Feature|AUTOMATIC|Qabarat Outrider ~ Armor Proficiency|PRECLASS:1,Cavalier=1"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Cavalier Class Feature|AUTOMATIC|Qabarat Outrider ~ Combat Expertise|PRECLASS:1,Cavalier=1"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Cavalier Class Feature|AUTOMATIC|Qabarat Outrider ~ Maneuver Tactics|PRECLASS:1,Cavalier=1"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Cavalier Class Feature|AUTOMATIC|Qabarat Outrider ~ Mindlink|PRECLASS:1,Cavalier=5"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Cavalier Class Feature|AUTOMATIC|Qabarat Outrider ~ Mindlink Pulse|PRECLASS:1,Cavalier=14"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.11"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/people_of_the_stars/pots_abilities_race.lst",
+    "sha256": "d5ef6764e7192a65e5f9485bb7612dc0874fb0dbd9038340a6206389be248556",
+    "line": 117,
+    "record_key": "Cavalier Archetype ~ Qabarat Outrider"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

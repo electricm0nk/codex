@@ -1,0 +1,52 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:30:33Z",
+  "data": {
+    "key": "Thug ~ Bonus Feats",
+    "name": "Bonus Feats",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Thug ~ Bonus Feats"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "SpecialQuality"
+      },
+      {
+        "key": "DEFINE",
+        "value": "ThugBonusFeatCount|0"
+      },
+      {
+        "key": "BONUS",
+        "value": "ABILITYPOOL|Thug Feat|ThugBonusFeatCount"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|ThugBonusFeatCount|ThugLVL/2"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/wizards_of_the_coast/unearthed_arcana/ua_abilities_class.lst",
+    "sha256": "879da9ab9dad462548fe120ed788dd1e5e70ddcc61cbfeaffc36cfa0bc9aa7db",
+    "line": 175,
+    "record_key": "Thug ~ Bonus Feats"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

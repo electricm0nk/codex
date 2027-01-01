@@ -1,0 +1,164 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:57:12Z",
+  "data": {
+    "key": "Dwarf Racial Trait Default",
+    "name": "Dwarf Racial Trait Default",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "Internal"
+      }
+    ],
+    "mods": [
+      {
+        "path": "3e/wizards_of_the_coast/srd/basics/srd_abilities_racial.lst",
+        "line": 81,
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Dwarf Racial Trait|AUTOMATIC|Dodge Giant|!PREABILITY:1,CATEGORY=Special Ability,TYPE.DwarfDodgeGiant"
+          }
+        ]
+      },
+      {
+        "path": "3e/wizards_of_the_coast/srd/basics/srd_abilities_racial.lst",
+        "line": 82,
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Dwarf Racial Trait|AUTOMATIC|Dwarf Attacks|!PREABILITY:1,CATEGORY=Special Ability,TYPE.DwarfAttacks"
+          }
+        ]
+      },
+      {
+        "path": "3e/wizards_of_the_coast/srd/basics/srd_abilities_racial.lst",
+        "line": 83,
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Dwarf Racial Trait|AUTOMATIC|Dwarf Poison Resistance|!PREABILITY:1,CATEGORY=Special Ability,TYPE.DwarfPoisonResistance"
+          }
+        ]
+      },
+      {
+        "path": "3e/wizards_of_the_coast/srd/basics/srd_abilities_racial.lst",
+        "line": 84,
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Dwarf Racial Trait|AUTOMATIC|Stability|!PREABILITY:1,CATEGORY=Special Ability,TYPE.DwarfStability"
+          }
+        ]
+      },
+      {
+        "path": "3e/wizards_of_the_coast/srd/basics/srd_abilities_racial.lst",
+        "line": 85,
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Dwarf Racial Trait|AUTOMATIC|Stonecunning|!PREABILITY:1,CATEGORY=Special Ability,TYPE.DwarfStonecunning"
+          }
+        ]
+      },
+      {
+        "path": "3e/wizards_of_the_coast/srd/basics/srd_abilities_racial.lst",
+        "line": 86,
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Dwarf Racial Trait|AUTOMATIC|Darkvision ~ Dwarf|!PREABILITY:1,CATEGORY=Special Ability,TYPE.DwarfRacialVision"
+          }
+        ]
+      },
+      {
+        "path": "3e/wizards_of_the_coast/srd/basics/srd_abilities_racial.lst",
+        "line": 87,
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Dwarf Racial Trait|AUTOMATIC|Dwarf Appraise|!PREABILITY:1,CATEGORY=Special Ability,TYPE.DwarfAppraise"
+          }
+        ]
+      },
+      {
+        "path": "3e/wizards_of_the_coast/srd/basics/srd_abilities_racial.lst",
+        "line": 88,
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Dwarf Racial Trait|AUTOMATIC|Dwarf Craft|!PREABILITY:1,CATEGORY=Special Ability,TYPE.DwarfCraft"
+          }
+        ]
+      },
+      {
+        "path": "3e/wizards_of_the_coast/srd/basics/srd_abilities_racial.lst",
+        "line": 90,
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Dwarf Racial Trait|AUTOMATIC|Racial Traits ~ Dwarf"
+          }
+        ]
+      }
+    ],
+    "effective_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "Internal"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Dwarf Racial Trait|AUTOMATIC|Dodge Giant|!PREABILITY:1,CATEGORY=Special Ability,TYPE.DwarfDodgeGiant"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Dwarf Racial Trait|AUTOMATIC|Dwarf Attacks|!PREABILITY:1,CATEGORY=Special Ability,TYPE.DwarfAttacks"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Dwarf Racial Trait|AUTOMATIC|Dwarf Poison Resistance|!PREABILITY:1,CATEGORY=Special Ability,TYPE.DwarfPoisonResistance"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Dwarf Racial Trait|AUTOMATIC|Stability|!PREABILITY:1,CATEGORY=Special Ability,TYPE.DwarfStability"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Dwarf Racial Trait|AUTOMATIC|Stonecunning|!PREABILITY:1,CATEGORY=Special Ability,TYPE.DwarfStonecunning"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Dwarf Racial Trait|AUTOMATIC|Darkvision ~ Dwarf|!PREABILITY:1,CATEGORY=Special Ability,TYPE.DwarfRacialVision"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Dwarf Racial Trait|AUTOMATIC|Dwarf Appraise|!PREABILITY:1,CATEGORY=Special Ability,TYPE.DwarfAppraise"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Dwarf Racial Trait|AUTOMATIC|Dwarf Craft|!PREABILITY:1,CATEGORY=Special Ability,TYPE.DwarfCraft"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Dwarf Racial Trait|AUTOMATIC|Racial Traits ~ Dwarf"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/wizards_of_the_coast/srd/basics/srd_abilities_racial.lst",
+    "sha256": "fa5fcdf1a0b86012798192eca7bdfef22f2218ae0ec97dadf792ba86ea840aa5",
+    "line": 48,
+    "record_key": "Dwarf Racial Trait Default"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

@@ -1,0 +1,44 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:30:33Z",
+  "data": {
+    "key": "Swift Scion Ability ~ Improved Unarmed Damage",
+    "name": "Improved Unarmed Damage",
+    "description": "If a swift scion has the Improved Unarmed Strike feat, she may choose to increase the damage dealt by her unarmed strikes. Treat this as if the character's monk level had increased by four. For instance, a 6th-level monk/2nd-level swift scion who selects this ability would increase her unarmed strike damage from 1d8 to 1d10. (If the character has no monk levels, she gains unarmed damage as a 4th-level monk.)",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Swift Scion Ability ~ Improved Unarmed Damage"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "SwiftScionAbility.SpecialQuality"
+      },
+      {
+        "key": "DESC",
+        "value": "If a swift scion has the Improved Unarmed Strike feat, she may choose to increase the damage dealt by her unarmed strikes. Treat this as if the character's monk level had increased by four. For instance, a 6th-level monk/2nd-level swift scion who selects this ability would increase her unarmed strike damage from 1d8 to 1d10. (If the character has no monk levels, she gains unarmed damage as a 4th-level monk.)"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/wizards_of_the_coast/unearthed_arcana/ua_abilities_class.lst",
+    "sha256": "879da9ab9dad462548fe120ed788dd1e5e70ddcc61cbfeaffc36cfa0bc9aa7db",
+    "line": 382,
+    "record_key": "Swift Scion Ability ~ Improved Unarmed Damage"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

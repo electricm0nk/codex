@@ -1,0 +1,32 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "data": {
+    "key": "Uncanny Dodge II",
+    "name": "Uncanny Dodge II",
+    "description": null,
+    "mod_of": {
+      "kind": "ability",
+      "key": "Uncanny Dodge II",
+      "category": "Talent"
+    },
+    "raw_tokens": [
+      {
+        "key": "TYPE",
+        "value": "CovertHeroTalent.DefensiveTalent"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "modern/swords_edge_publishing/roles_and_classes/covert_hero/coverthero_feats_hidden.lst",
+    "sha256": "95d5990aa4d6f6221a49bcb86b6a63ca19acc2e088da216e34f150b113860461",
+    "line": 8,
+    "record_key": "CATEGORY=Talent|Uncanny Dodge II.MOD"
+  },
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

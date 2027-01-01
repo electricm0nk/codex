@@ -1,0 +1,210 @@
+## adventurers_armory (pool 297, seed 20261216)
+equipment	aa_equip_arms_armor.lst:104	Boomerang	name:ok	desc:none-both	COST 3->3.0 WT 3->3.0	pi:ok	NAMEISPI=False DESCISPI=False license=OGL pi_field=None pi_marker=None
+equipment	aa_equip.lst:280	Shoanti Barbarian Chew	name:ok	desc:ok	COST 1->1.0 WT 0->0.0	pi:ok	NAMEISPI=False DESCISPI=False license=OGL pi_field=None pi_marker=None
+equipment	aa_equip.lst:274	Flayleaf	name:ok	desc:ok	COST 20->20.0 WT 2->2.0	pi:ok	NAMEISPI=False DESCISPI=False license=OGL pi_field=None pi_marker=None
+equipment	aa_equip.lst:128	Water Purification Sponge	name:ok	desc:ok	COST 25->25.0 WT 1->1.0	pi:ok	NAMEISPI=False DESCISPI=False license=OGL pi_field=None pi_marker=None
+equipment	aa_equip.lst:82	Thurible Herbs	name:ok	desc:ok	COST 0.2->0.2 WT 0->0.0	pi:ok	NAMEISPI=False DESCISPI=False license=OGL pi_field=None pi_marker=None
+equipment	aa_equip_arms_armor.lst:81	Swordbreaker (Dagger)	name:ok	desc:none-both	COST 10->10.0 WT 3->3.0	pi:ok	NAMEISPI=False DESCISPI=False license=OGL pi_field=None pi_marker=None
+equipment	aa_equip_arms_armor.lst:33	Stake (Wood)	name:ok	desc:none-both	COST 0->0.0 WT 1->1.0	pi:ok	NAMEISPI=False DESCISPI=False license=OGL pi_field=None pi_marker=None
+equipment	aa_equip.lst:187	Corentyn Wine (Bottle)	name:ok	desc:none-both	COST 15->15.0 WT 0.5->0.5	pi:ok	NAMEISPI=False DESCISPI=False license=OGL pi_field=None pi_marker=None
+equipment	aa_equip.lst:37	Hourglass (6 seconds)	name:ok	desc:none-both	COST 10->10.0 WT 0->0.0	pi:ok	NAMEISPI=False DESCISPI=False license=OGL pi_field=None pi_marker=None
+equipment	aa_equip_arms_armor.lst:46	Blade Boot	name:ok	desc:ok	COST 25->25.0 WT 2->2.0	pi:ok	NAMEISPI=False DESCISPI=False license=OGL pi_field=None pi_marker=None
+equipment	aa_equip.lst:140	Bear Trap	name:ok	desc:none-both	COST 2->2.0 WT 10->10.0	pi:ok	NAMEISPI=False DESCISPI=False license=OGL pi_field=None pi_marker=None
+equipment	aa_equip.lst:125	Smoke Pellet	name:ok	desc:none-both	COST 25->25.0 WT 0->0.0	pi:ok	NAMEISPI=False DESCISPI=False license=OGL pi_field=None pi_marker=None
+equipment	aa_equip.lst:196	Tea (Ceremonial/Cup)	name:ok	desc:none-both	COST 0.04->0.04 WT 0.5->0.5	pi:ok	NAMEISPI=False DESCISPI=False license=OGL pi_field=None pi_marker=None
+equipment	aa_equip_arms_armor.lst:21	Madu (Steel)	name:ok	desc:none-both	COST 50->50.0 WT 6->6.0	pi:ok	NAMEISPI=False DESCISPI=False license=OGL pi_field=None pi_marker=None
+feat	aa_feats.lst:11	Rapid Reload (Spear-thrower)	name:ok	desc:ok		pi:ok	NAMEISPI=False DESCISPI=False license=OGL pi_field=None pi_marker=None
+equipment	aa_equip.lst:194	Rumboozle (Glass)	name:ok	desc:none-both	COST 0.1->0.1 WT 0.5->0.5	pi:ok	NAMEISPI=False DESCISPI=False license=OGL pi_field=None pi_marker=None
+equipment	aa_equip.lst:45	Manacles (Mithral)	name:ok	desc:ok	COST 1000->1000.0 WT 2->1.0	pi:ok	NAMEISPI=False DESCISPI=False license=OGL pi_field=None pi_marker=None
+equipment	aa_equip.lst:297	Authoritative Vestments	name:ok	desc:ok	COST 450->450.0 WT 15->15.0	pi:ok	NAMEISPI=False DESCISPI=False license=OGL pi_field=None pi_marker=None
+equipment	aa_equip.lst:124	Scent Cloak	name:ok	desc:ok	COST 20->20.0 WT 2->2.0	pi:ok	NAMEISPI=False DESCISPI=False license=OGL pi_field=None pi_marker=None
+feat	aa_feats.lst:15	Sly Draw	name:ok	desc:ok		pi:ok	NAMEISPI=False DESCISPI=False license=OGL pi_field=None pi_marker=None
+## technology_guide (pool 307, seed 20261216)
+equipment	tg_equip.lst:251	Robojack	name:ok	desc:none-both	COST 30000->30000.0 WT 3->3.0	pi:ok	NAMEISPI=False DESCISPI=False license=OGL pi_field=None pi_marker=None
+equipment	tg_equip.lst:130	Chipfinder (Black)	name:ok	desc:none-both	COST 3000->3000.0 WT 4->4.0	pi:ok	NAMEISPI=False DESCISPI=False license=OGL pi_field=None pi_marker=None
+equipment	tg_equip.lst:45	Inssuit	name:ok	desc:ok	COST 19250->19250.0 WT 10->10.0	pi:ok	NAMEISPI=False DESCISPI=False license=OGL pi_field=None pi_marker=None
+equipment	tg_equip.lst:8	Chainsaw	name:ok	desc:none-both	COST 2700->2700.0 WT 10->10.0	pi:ok	NAMEISPI=False DESCISPI=False license=OGL pi_field=None pi_marker=None
+equipment	tg_equip.lst:136	Chipfinder (Orange)	name:ok	desc:none-both	COST 60000->60000.0 WT 4->4.0	pi:ok	NAMEISPI=False DESCISPI=False license=OGL pi_field=None pi_marker=None
+equipment	tg_equip.lst:27	Rocket Launcher	name:ok	desc:ok	COST 10800->10800.0 WT 10->10.0	pi:ok	NAMEISPI=False DESCISPI=False license=OGL pi_field=None pi_marker=None
+equipment	tg_equip.lst:29	Sonic Rifle	name:ok	desc:ok	COST 26000->26000.0 WT 6->6.0	pi:ok	NAMEISPI=False DESCISPI=False license=OGL pi_field=None pi_marker=None
+equipment	tg_equip.lst:9	Dart Gun	name:ok	desc:none-both	COST 3000->3000.0 WT 2->2.0	pi:ok	NAMEISPI=False DESCISPI=False license=OGL pi_field=None pi_marker=None
+equipment	tg_equip.lst:272	Zipstick	name:ok	desc:none-both	COST 20->20.0 WT 1->1.0	pi:ok	NAMEISPI=False DESCISPI=False license=OGL pi_field=None pi_marker=None
+feat	tg_abilities_feat.lst:13	Technophobe	name:ok	desc:ok		pi:ok	NAMEISPI=False DESCISPI=False license=OGL pi_field=None pi_marker=None
+equipment	tg_equip.lst:186	Plasma grenade	name:ok	desc:none-both	COST None->1600.0 WT None->1.0	pi:ok	NAMEISPI=False DESCISPI=False license=OGL pi_field=None pi_marker=None
+class_feature	tg_abilities_class.lst:70	Efficient Construction	name:ok	desc:ok+placeholder		pi:ok	NAMEISPI=False DESCISPI=False license=OGL pi_field=None pi_marker=None
+equipment	tg_equip.lst:6	Atom Gun	name:ok	desc:ok	COST 144000->144000.0 WT 24->24.0	pi:ok	NAMEISPI=False DESCISPI=False license=OGL pi_field=None pi_marker=None
+equipment	tg_equip.lst:4	Arc Pistol	name:ok	desc:ok	COST 10000->10000.0 WT 2->2.0	pi:ok	NAMEISPI=False DESCISPI=False license=OGL pi_field=None pi_marker=None
+equipment	tg_equip.lst:255	Skillchip (Mark II)	name:ok	desc:none-both	COST None->1600.0 WT None->None	pi:ok	NAMEISPI=False DESCISPI=False license=OGL pi_field=None pi_marker=None
+equipment	tg_equip.lst:157	Emergency Raft	name:ok	desc:none-both	COST 3600->3600.0 WT 10->10.0	pi:ok	NAMEISPI=False DESCISPI=False license=OGL pi_field=None pi_marker=None
+equipment	tg_equip.lst:150	E-Pick (Gray)	name:ok	desc:none-both	COST 900->900.0 WT 1->1.0	pi:ok	NAMEISPI=False DESCISPI=False license=OGL pi_field=None pi_marker=None
+equipment	tg_equip.lst:266	Veemod (Green)	name:ok	desc:ok	COST 10000->10000.0 WT None->None	pi:ok	NAMEISPI=False DESCISPI=False license=OGL pi_field=None pi_marker=None
+equipment	tg_equip.lst:22	Monowhip	name:ok	desc:ok	COST 70000->70000.0 WT 1->1.0	pi:ok	NAMEISPI=False DESCISPI=False license=OGL pi_field=None pi_marker=None
+equipment	tg_equip.lst:175	Arc grenade	name:ok	desc:none-both	COST None->750.0 WT None->1.0	pi:ok	NAMEISPI=False DESCISPI=False license=OGL pi_field=None pi_marker=None
+## monster_hunters_handbook (pool 250, seed 20261216)
+equipment	mhh_equip_general.lst:41	Monster Bait (Plant)	name:ok	desc:none-both	COST 60->60.0 WT None->None	pi:ok	NAMEISPI=False DESCISPI=False license=OGL pi_field=None pi_marker=None
+feat	mhh_feats.lst:9	Creature Focus	name:ok	desc:ok		pi:ok	NAMEISPI=False DESCISPI=False license=OGL pi_field=None pi_marker=None
+class_feature	mhh_abilities_class.lst:40	Disciple of the Pike	name:ok	desc:redacted		pi:ok	NAMEISPI=False DESCISPI=True license=PI-REDACTED pi_field=description pi_marker=redacted
+class_feature	mhh_abilities_class.lst:78	Beguiling Immunity	name:ok	desc:ok		pi:ok	NAMEISPI=False DESCISPI=False license=OGL pi_field=None pi_marker=None
+equipment	mhh_equip_magic_items.lst:43	Necklace of Beast's Might (Hair/Magical Beast)	name:ok	desc:ok	COST 8000->8000.0 WT None->None	pi:ok	NAMEISPI=False DESCISPI=False license=OGL pi_field=None pi_marker=None
+class_feature	mhh_abilities_class.lst:72	Class Skills	name:ok	desc:none-both		pi:ok	NAMEISPI=False DESCISPI=False license=OGL pi_field=None pi_marker=None
+equipment	mhh_equip_general.lst:54	Odor Stalk (Undead)	name:ok	desc:none-both	COST 70->70.0 WT 0.1->0.1	pi:ok	NAMEISPI=False DESCISPI=False license=OGL pi_field=None pi_marker=None
+equipment	mhh_equip_magic_items.lst:10	Necklace of Beast's Might (Bones/Magical Beast)	name:ok	desc:ok	COST 12000->12000.0 WT None->None	pi:ok	NAMEISPI=False DESCISPI=False license=OGL pi_field=None pi_marker=None
+equipment	mhh_equip_magic_items.lst:54	Necklace of Beast's Might (Horns/Magical Beast)	name:ok	desc:ok	COST 8000->8000.0 WT None->None	pi:ok	NAMEISPI=False DESCISPI=False license=OGL pi_field=None pi_marker=None
+class_feature	mhh_abilities_class.lst:34	Piper's Attention	name:ok	desc:ok		pi:ok	NAMEISPI=False DESCISPI=False license=OGL pi_field=None pi_marker=None
+equipment	mhh_equip_general.lst:25	Hunter's Manual (Fey)	name:ok	desc:none-both	COST 90->90.0 WT 1->1.0	pi:ok	NAMEISPI=False DESCISPI=False license=OGL pi_field=None pi_marker=None
+equipment	mhh_equip_general.lst:49	Odor Stalk (Magical Beast)	name:ok	desc:none-both	COST 70->70.0 WT 0.1->0.1	pi:ok	NAMEISPI=False DESCISPI=False license=OGL pi_field=None pi_marker=None
+feat	mhh_feats.lst:35	Pacify Animal	name:ok	desc:ok		pi:ok	NAMEISPI=False DESCISPI=False license=OGL pi_field=None pi_marker=None
+equipment	mhh_equip_general.lst:44	Monster Dummy	name:ok	desc:none-both	COST 10->10.0 WT 40->40.0	pi:ok	NAMEISPI=False DESCISPI=False license=OGL pi_field=None pi_marker=None
+class_feature	mhh_abilities_class.lst:84	Scentless	name:ok	desc:ok		pi:ok	NAMEISPI=False DESCISPI=False license=OGL pi_field=None pi_marker=None
+equipment	mhh_equip_general.lst:55	Odor Stalk (Vermin)	name:ok	desc:none-both	COST 70->70.0 WT 0.1->0.1	pi:ok	NAMEISPI=False DESCISPI=False license=OGL pi_field=None pi_marker=None
+class_feature	mhh_abilities_class.lst:7	Oozemaster	name:ok	desc:ok		pi:ok	NAMEISPI=False DESCISPI=False license=OGL pi_field=None pi_marker=None
+equipment	mhh_equip_general.lst:39	Monster Bait (Ooze)	name:ok	desc:none-both	COST 60->60.0 WT None->None	pi:ok	NAMEISPI=False DESCISPI=False license=OGL pi_field=None pi_marker=None
+class_feature	mhh_abilities_class.lst:33	Fey-Wounding Song	name:ok	desc:ok		pi:ok	NAMEISPI=False DESCISPI=False license=OGL pi_field=None pi_marker=None
+class_feature	mhh_abilities_class.lst:28	Class Skills	name:ok	desc:none-both		pi:ok	NAMEISPI=False DESCISPI=False license=OGL pi_field=None pi_marker=None
+## animal_archive (pool 280, seed 20261216)
+equipment	anar_equipment.lst:19	Noxious Aromatic (Flask)	name:ok	desc:none-both	COST 15->15.0 WT 1->1.0	pi:ok	NAMEISPI=False DESCISPI=False license=OGL pi_field=None pi_marker=None
+equipment	anar_equipment.lst:59	Pteranodon	name:ok	desc:none-both	COST 750->750.0 WT None->None	pi:ok	NAMEISPI=False DESCISPI=False license=OGL pi_field=None pi_marker=None
+class_feature	anar_abilities_class.lst:62	Huntmaster Follower ~ 6	name:ok	desc:none-both		pi:ok	NAMEISPI=False DESCISPI=False license=OGL pi_field=None pi_marker=None
+equipment	anar_equipment.lst:61	Stegosaurus	name:ok	desc:none-both	COST 4200->4200.0 WT None->None	pi:ok	NAMEISPI=False DESCISPI=False license=OGL pi_field=None pi_marker=None
+equipment	anar_equipment.lst:144	Pull-Ring of Scent	name:ok	desc:none-both	COST 11000->11000.0 WT 1->1.0	pi:ok	NAMEISPI=False DESCISPI=False license=OGL pi_field=None pi_marker=None
+equipment	anar_equipment.lst:119	Gorilla	name:ok	desc:none-both	COST 175->175.0 WT None->None	pi:ok	NAMEISPI=False DESCISPI=False license=OGL pi_field=None pi_marker=None
+spell	anar_spells.lst:10	Hunter's Friend	name:ok	desc:none-both	level 2	pi:ok	NAMEISPI=False DESCISPI=False license=OGL pi_field=None pi_marker=None
+class_feature	anar_abilities_class.lst:91	Ferocious Beast	name:ok	desc:ok		pi:ok	NAMEISPI=False DESCISPI=False license=OGL pi_field=None pi_marker=None
+class_feature	anar_abilities_class.lst:165	Combat Patrol	name:ok	desc:ok		pi:ok	NAMEISPI=False DESCISPI=False license=OGL pi_field=None pi_marker=None
+class_feature	anar_abilities_class.lst:132	Barding Training	name:ok	desc:ok		pi:ok	NAMEISPI=False DESCISPI=False license=OGL pi_field=None pi_marker=None
+equipment	anar_equipment.lst:122	Hippopotamus	name:ok	desc:none-both	COST 1050->1050.0 WT None->None	pi:ok	NAMEISPI=False DESCISPI=False license=OGL pi_field=None pi_marker=None
+class_feature	anar_abilities_class.lst:73	Huntmaster Follower ~ 17	name:ok	desc:none-both		pi:ok	NAMEISPI=False DESCISPI=False license=OGL pi_field=None pi_marker=None
+class_feature	anar_abilities_class.lst:65	Huntmaster Follower ~ 9	name:ok	desc:none-both		pi:ok	NAMEISPI=False DESCISPI=False license=OGL pi_field=None pi_marker=None
+class_feature	anar_abilities_class.lst:5	Carnivalist	name:ok	desc:ok		pi:ok	NAMEISPI=False DESCISPI=False license=OGL pi_field=None pi_marker=None
+equipment	anar_equipment.lst:68	Crimson Whale	name:ok	desc:none-both	COST 8000->8000.0 WT None->None	pi:ok	NAMEISPI=False DESCISPI=False license=OGL pi_field=None pi_marker=None
+class_feature	anar_abilities_class.lst:24	Tactician	name:ok	desc:ok		pi:ok	NAMEISPI=False DESCISPI=False license=OGL pi_field=None pi_marker=None
+equipment	anar_equipment.lst:75	Giant Gar	name:ok	desc:none-both	COST 1200->1200.0 WT None->None	pi:ok	NAMEISPI=False DESCISPI=False license=OGL pi_field=None pi_marker=None
+class_feature	anar_abilities_class.lst:182	Class Skills	name:ok	desc:ok		pi:ok	NAMEISPI=False DESCISPI=False license=OGL pi_field=None pi_marker=None
+feat	anar_feats.lst:9	Familiar Focus	name:ok	desc:none-both		pi:ok	NAMEISPI=False DESCISPI=False license=OGL pi_field=None pi_marker=None
+equipment	anar_equipment.lst:143	Horseshoes of Sacred Silver	name:ok	desc:none-both	COST 20000->20000.0 WT 4->4.0	pi:ok	NAMEISPI=False DESCISPI=False license=OGL pi_field=None pi_marker=None
+## martial_arts_handbook (pool 295, seed 20261216)
+class_feature	mah_abilities_class.lst:155	Dramatic Slam	name:ok	desc:none-both		pi:ok	NAMEISPI=False DESCISPI=False license=OGL pi_field=None pi_marker=None
+class_feature	mah_abilities_class.lst:17	Sparring Partners	name:ok	desc:ok+placeholder		pi:ok	NAMEISPI=False DESCISPI=False license=OGL pi_field=None pi_marker=None
+feat	mah_feats.lst:86	Practical Kata	name:ok	desc:ok		pi:ok	NAMEISPI=False DESCISPI=False license=OGL pi_field=None pi_marker=None
+class_feature	mah_abilities_class_oa.lst:129	Divide Mind	name:ok	desc:ok+placeholder		pi:ok	NAMEISPI=False DESCISPI=False license=OGL pi_field=None pi_marker=None
+class_feature	mah_abilities_class.lst:142	Joint Lock	name:ok	desc:ok		pi:ok	NAMEISPI=False DESCISPI=False license=OGL pi_field=None pi_marker=None
+class_feature	mah_abilities_class_ui.lst:32	True Prognostication	name:ok	desc:ok+placeholder		pi:ok	NAMEISPI=False DESCISPI=False license=OGL pi_field=None pi_marker=None
+class_feature	mah_abilities_class.lst:15	Rolling Flurry	name:ok	desc:ok		pi:ok	NAMEISPI=False DESCISPI=False license=OGL pi_field=None pi_marker=None
+class_feature	mah_abilities_class.lst:101	Ki Panache	name:ok	desc:ok		pi:ok	NAMEISPI=False DESCISPI=False license=OGL pi_field=None pi_marker=None
+class_feature	mah_abilities_class_oa.lst:49	Shaitan Style	name:ok	desc:none-both		pi:ok	NAMEISPI=False DESCISPI=False license=OGL pi_field=None pi_marker=None
+feat	mah_feats.lst:17	Improvised Defenses	name:ok	desc:ok		pi:ok	NAMEISPI=False DESCISPI=False license=OGL pi_field=None pi_marker=None
+feat	mah_feats.lst:51	Dramatic Slam	name:ok	desc:ok		pi:ok	NAMEISPI=False DESCISPI=False license=OGL pi_field=None pi_marker=None
+class_feature	mah_abilities_class.lst:28	Dimished Spellcasting	name:ok	desc:ok		pi:ok	NAMEISPI=False DESCISPI=False license=OGL pi_field=None pi_marker=None
+class_feature	mah_abilities_class_oa.lst:33	Master's Style	name:ok	desc:ok		pi:ok	NAMEISPI=False DESCISPI=False license=OGL pi_field=None pi_marker=None
+class_feature	mah_abilities_class_oa.lst:99	Mental Barrier II	name:ok	desc:ok+placeholder		pi:ok	NAMEISPI=False DESCISPI=False license=OGL pi_field=None pi_marker=None
+class_feature	mah_abilities_class_oa.lst:55	Grabbing Style	name:ok	desc:none-both		pi:ok	NAMEISPI=False DESCISPI=False license=OGL pi_field=None pi_marker=None
+feat	mah_feats.lst:23	Dragonfly Wings	name:ok	desc:ok		pi:ok	NAMEISPI=False DESCISPI=False license=OGL pi_field=None pi_marker=None
+feat	mah_feats.lst:28	Octopus Style	name:ok	desc:ok		pi:ok	NAMEISPI=False DESCISPI=False license=OGL pi_field=None pi_marker=None
+feat	mah_feats.lst:26	Linnorm Hunter Style	name:ok	desc:ok		pi:ok	NAMEISPI=False DESCISPI=False license=OGL pi_field=None pi_marker=None
+feat	mah_feats.lst:21	Dragonfly Flight	name:ok	desc:ok		pi:ok	NAMEISPI=False DESCISPI=False license=OGL pi_field=None pi_marker=None
+class_feature	mah_abilities_class_oa.lst:91	Enshroud Thoughts	name:ok	desc:ok+placeholder		pi:ok	NAMEISPI=False DESCISPI=False license=OGL pi_field=None pi_marker=None
+## advanced_class_origins (pool 289, seed 20261216)
+class_feature	aco_abilities_class.lst:144	Magical Beast	name:ok	desc:ok+placeholder		pi:ok	NAMEISPI=False DESCISPI=False license=OGL pi_field=None pi_marker=None
+class_feature	aco_abilities_class.lst:104	Armor of Chains	name:ok	desc:ok+placeholder		pi:ok	NAMEISPI=False DESCISPI=False license=OGL pi_field=None pi_marker=None
+class_feature	aco_abilities_class.lst:322	Weapon Proficiency	name:ok	desc:ok		pi:ok	NAMEISPI=False DESCISPI=False license=OGL pi_field=None pi_marker=None
+class_feature	aco_abilities_class.lst:325	Weapon Master	name:ok	desc:ok		pi:ok	NAMEISPI=False DESCISPI=False license=OGL pi_field=None pi_marker=None
+class_feature	aco_abilities_class.lst:86	Black Tentacles	name:ok	desc:none-both		pi:ok	NAMEISPI=False DESCISPI=False license=OGL pi_field=None pi_marker=None
+class_feature	aco_abilities_class.lst:299	Megafauna Companion Intelligence	name:ok	desc:none-both		pi:ok	NAMEISPI=False DESCISPI=False license=OGL pi_field=None pi_marker=None
+class_feature	aco_abilities_class.lst:51	Black Blood Transfusion	name:ok	desc:ok		pi:ok	NAMEISPI=False DESCISPI=False license=OGL pi_field=None pi_marker=None
+equipment	aco_equip_magic_items.lst:14	Beast Wrestler's Gauntlets (Fey)	name:ok	desc:none-both	COST 7500->7500.0 WT 1->1.0	pi:ok	NAMEISPI=False DESCISPI=False license=OGL pi_field=None pi_marker=None
+class_feature	aco_abilities_class.lst:334	Wind Whistler	name:ok	desc:ok		pi:ok	NAMEISPI=False DESCISPI=False license=OGL pi_field=None pi_marker=None
+class_feature	aco_abilities_class.lst:391	Deeds	name:ok	desc:none-both		pi:ok	NAMEISPI=False DESCISPI=False license=OGL pi_field=None pi_marker=None
+class_feature	aco_abilities_class.lst:248	Lore of the Blight	name:ok	desc:redacted		pi:ok	NAMEISPI=False DESCISPI=True license=PI-REDACTED pi_field=description pi_marker=redacted
+class_feature	aco_abilities_class.lst:180	Plant	name:ok	desc:none-both		pi:ok	NAMEISPI=False DESCISPI=False license=OGL pi_field=None pi_marker=None
+class_feature	aco_abilities_class.lst:170	Ooze	name:ok	desc:none-both		pi:ok	NAMEISPI=False DESCISPI=False license=OGL pi_field=None pi_marker=None
+class_feature	aco_abilities_class.lst:388	Dervish Finesse	name:ok	desc:ok		pi:ok	NAMEISPI=False DESCISPI=False license=OGL pi_field=None pi_marker=None
+class_feature	aco_abilities_class.lst:96	Kyton Bloodrager Bloodline ~ Feat Tracker	name:ok	desc:none-both		pi:ok	NAMEISPI=False DESCISPI=False license=OGL pi_field=None pi_marker=None
+class_feature	aco_abilities_class.lst:84	Unshakable Chill	name:ok	desc:none-both		pi:ok	NAMEISPI=False DESCISPI=False license=OGL pi_field=None pi_marker=None
+feat	aco_feats.lst:17	Pack Tactics	name:ok	desc:ok		pi:ok	NAMEISPI=False DESCISPI=False license=OGL pi_field=None pi_marker=None
+equipment	aco_equip_magic_items.lst:24	Beast Wrestler's Gauntlets (Humanoids/Reptilian)	name:ok	desc:none-both	COST 7500->7500.0 WT 1->1.0	pi:ok	NAMEISPI=False DESCISPI=False license=OGL pi_field=None pi_marker=None
+class_feature	aco_abilities_class.lst:355	Codex-Named Unit (class_feature_advanced_class_origins_aco_abilities_class_lst_355)	name:redacted	desc:ok		pi:ok	NAMEISPI=True DESCISPI=False license=PI-REDACTED pi_field=name,raw_tokens pi_marker=redacted
+class_feature	aco_abilities_class.lst:268	Domino Effect*	name:ok	desc:ok		pi:ok	NAMEISPI=False DESCISPI=False license=OGL pi_field=None pi_marker=None
+## occult_origins (pool 249, seed 20261216)
+spell	oo_spells.lst:5	Ectoplasmic Hand	name:ok	desc:ok	level 4	pi:ok	NAMEISPI=False DESCISPI=False license=OGL pi_field=None pi_marker=None
+class_feature	oo_abilities_class.lst:198	Physical Regression	name:ok	desc:ok		pi:ok	NAMEISPI=False DESCISPI=False license=OGL pi_field=None pi_marker=None
+class_feature	oo_abilities_class.lst:294	Devoted Servant	name:ok	desc:ok		pi:ok	NAMEISPI=False DESCISPI=False license=OGL pi_field=None pi_marker=None
+class_feature	oo_abilities_class.lst:357	Scarab of the Second Throne	name:ok	desc:ok		pi:ok	NAMEISPI=False DESCISPI=False license=OGL pi_field=None pi_marker=None
+class_feature	oo_abilities_class.lst:150	Cinder-Stained Banyan	name:ok	desc:redacted		pi:ok	NAMEISPI=False DESCISPI=True license=PI-REDACTED pi_field=description pi_marker=redacted
+class_feature	oo_abilities_class.lst:57	Gravity Master	name:ok	desc:ok		pi:ok	NAMEISPI=False DESCISPI=False license=OGL pi_field=None pi_marker=None
+class_feature	oo_abilities_class.lst:127	Willful Ignorance	name:ok	desc:ok+placeholder		pi:ok	NAMEISPI=False DESCISPI=False license=OGL pi_field=None pi_marker=None
+class_feature	oo_abilities_class.lst:41	Darkness Infusion	name:ok	desc:ok		pi:ok	NAMEISPI=False DESCISPI=False license=OGL pi_field=None pi_marker=None
+class_feature	oo_abilities_class.lst:280	Zeal	name:ok	desc:none-both		pi:ok	NAMEISPI=False DESCISPI=False license=OGL pi_field=None pi_marker=None
+class_feature	oo_abilities_class.lst:33	Spring Blast	name:ok	desc:ok		pi:ok	NAMEISPI=False DESCISPI=False license=OGL pi_field=None pi_marker=None
+class_feature	oo_abilities_class.lst:163	Wake	name:ok	desc:ok+placeholder		pi:ok	NAMEISPI=False DESCISPI=False license=OGL pi_field=None pi_marker=None
+class_feature	oo_abilities_class.lst:15	Gravity Blast	name:ok	desc:ok		pi:ok	NAMEISPI=False DESCISPI=False license=OGL pi_field=None pi_marker=None
+class_feature	oo_abilities_class.lst:242	Chakra Adept	name:ok	desc:ok		pi:ok	NAMEISPI=False DESCISPI=False license=OGL pi_field=None pi_marker=None
+class_feature	oo_abilities_class.lst:44	Pulling Infusion	name:ok	desc:ok		pi:ok	NAMEISPI=False DESCISPI=False license=OGL pi_field=None pi_marker=None
+class_feature	oo_abilities_class.lst:314	Hateful Aura	name:ok	desc:ok+placeholder		pi:ok	NAMEISPI=False DESCISPI=False license=OGL pi_field=None pi_marker=None
+class_feature	oo_abilities_class_arg.lst:16	Pack Leader	name:ok	desc:ok		pi:ok	NAMEISPI=False DESCISPI=False license=OGL pi_field=None pi_marker=None
+class_feature	oo_abilities_class.lst:328	Keening	name:ok	desc:ok		pi:ok	NAMEISPI=False DESCISPI=False license=OGL pi_field=None pi_marker=None
+class_feature	oo_abilities_class.lst:243	Linked Chakras	name:ok	desc:ok		pi:ok	NAMEISPI=False DESCISPI=False license=OGL pi_field=None pi_marker=None
+feat	oo_feats.lst:6	Cranial Implantation	name:ok	desc:ok		pi:ok	NAMEISPI=False DESCISPI=False license=OGL pi_field=None pi_marker=None
+class_feature	oo_abilities_class.lst:286	Aura of Fury	name:ok	desc:ok		pi:ok	NAMEISPI=False DESCISPI=False license=OGL pi_field=None pi_marker=None
+## haunted_heroes_handbook (pool 240, seed 20261216)
+class_feature	hhh_abilities_class.lst:249	Strength Patron	name:ok	desc:none-both		pi:ok	NAMEISPI=False DESCISPI=False license=OGL pi_field=None pi_marker=None
+class_feature	hhh_abilities_class.lst:250	Transformation Patron	name:ok	desc:none-both		pi:ok	NAMEISPI=False DESCISPI=False license=OGL pi_field=None pi_marker=None
+class_feature	hhh_abilities_class.lst:263	Portents Patron	name:ok	desc:none-both		pi:ok	NAMEISPI=False DESCISPI=False license=OGL pi_field=None pi_marker=None
+class_feature	hhh_abilities_class.lst:224	Decisions	name:ok	desc:ok+placeholder		pi:ok	NAMEISPI=False DESCISPI=False license=OGL pi_field=None pi_marker=None
+class_feature	hhh_abilities_class_uw.lst:5	Spring Patron	name:ok	desc:none-both		pi:ok	NAMEISPI=False DESCISPI=False license=OGL pi_field=None pi_marker=None
+class_feature	hhh_abilities_class_uw.lst:12	Erosion Domain	name:ok	desc:none-both		pi:ok	NAMEISPI=False DESCISPI=False license=OGL pi_field=None pi_marker=None
+feat	hhh_feats.lst:18	Spirit Ally	name:ok	desc:ok		pi:ok	NAMEISPI=False DESCISPI=False license=OGL pi_field=None pi_marker=None
+class_feature	hhh_abilities_class.lst:77	Uda Wendo	name:ok	desc:redacted		pi:ok	NAMEISPI=False DESCISPI=True license=PI-REDACTED pi_field=description pi_marker=redacted
+class_feature	hhh_abilities_class.lst:181	Possessed Bloodline	name:ok	desc:none-both		pi:ok	NAMEISPI=False DESCISPI=False license=OGL pi_field=None pi_marker=None
+class_feature	hhh_abilities_class.lst:86	Wisdom	name:ok	desc:none-both		pi:ok	NAMEISPI=False DESCISPI=False license=OGL pi_field=None pi_marker=None
+class_feature	hhh_abilities_class_botc.lst:5	Mercy	name:ok	desc:none-both		pi:ok	NAMEISPI=False DESCISPI=False license=OGL pi_field=None pi_marker=None
+class_feature	hhh_abilities_class.lst:102	Healing Domain	name:ok	desc:none-both		pi:ok	NAMEISPI=False DESCISPI=False license=OGL pi_field=None pi_marker=None
+class_feature	hhh_abilities_class.lst:115	Cave Domain	name:ok	desc:none-both		pi:ok	NAMEISPI=False DESCISPI=False license=OGL pi_field=None pi_marker=None
+class_feature	hhh_abilities_class.lst:39	Codex-Named Unit (class_feature_haunted_heroes_handbook_hhh_abilities_class_lst_39)	name:redacted	desc:none-both		pi:ok	NAMEISPI=False DESCISPI=False license=PI-REDACTED pi_field=name,raw_tokens pi_marker=redacted
+class_feature	hhh_abilities_class.lst:145	Ghost Slayer	name:ok	desc:ok+placeholder		pi:ok	NAMEISPI=False DESCISPI=False license=OGL pi_field=None pi_marker=None
+class_feature	hhh_abilities_class.lst:120	Monkey Domain	name:ok	desc:none-both		pi:ok	NAMEISPI=False DESCISPI=False license=OGL pi_field=None pi_marker=None
+feat	hhh_feats.lst:21	Spiritual Training	name:ok	desc:ok		pi:ok	NAMEISPI=False DESCISPI=False license=OGL pi_field=None pi_marker=None
+class_feature	hhh_abilities_class_uw.lst:13	Vermin Domain	name:ok	desc:none-both		pi:ok	NAMEISPI=False DESCISPI=False license=OGL pi_field=None pi_marker=None
+class_feature	hhh_abilities_class.lst:142	Spiritslayer	name:ok	desc:redacted		pi:ok	NAMEISPI=False DESCISPI=True license=PI-REDACTED pi_field=description pi_marker=redacted
+class_feature	hhh_abilities_class.lst:19	Codex-Named Unit (class_feature_haunted_heroes_handbook_hhh_abilities_class_lst_19)	name:redacted	desc:none-both		pi:ok	NAMEISPI=False DESCISPI=False license=PI-REDACTED pi_field=name,raw_tokens pi_marker=redacted
+## heroes_of_golarion (pool 265, seed 20261216)
+class_feature	heog_abilities_class.lst:122	Sphinx Bloodrager Bloodline ~ Bonus Spells	name:ok	desc:none-both		pi:ok	NAMEISPI=False DESCISPI=False license=OGL pi_field=None pi_marker=None
+class_feature	heog_abilities_class.lst:305	Aspect of the Peafowl	name:ok	desc:ok		pi:ok	NAMEISPI=False DESCISPI=False license=OGL pi_field=None pi_marker=None
+feat	heog_feats.lst:19	Expressionless	name:ok	desc:ok		pi:ok	NAMEISPI=False DESCISPI=False license=OGL pi_field=None pi_marker=None
+class_feature	heog_abilities_class.lst:360	The Unseen World	name:ok	desc:ok		pi:ok	NAMEISPI=False DESCISPI=False license=OGL pi_field=None pi_marker=None
+class_feature	heog_abilities_class.lst:416	Beast Friend	name:ok	desc:ok		pi:ok	NAMEISPI=False DESCISPI=False license=OGL pi_field=None pi_marker=None
+feat	heog_feats.lst:11	Mental Stare	name:ok	desc:ok		pi:ok	NAMEISPI=False DESCISPI=False license=OGL pi_field=None pi_marker=None
+class_feature	heog_abilities_class.lst:364	Rebirth	name:ok	desc:ok		pi:ok	NAMEISPI=False DESCISPI=False license=OGL pi_field=None pi_marker=None
+class_feature	heog_abilities_class.lst:418	Owl's Sight	name:ok	desc:ok		pi:ok	NAMEISPI=False DESCISPI=False license=OGL pi_field=None pi_marker=None
+class_feature	heog_abilities_class.lst:252	Hide God-Meddled Curse Table	name:ok	desc:none-both		pi:ok	NAMEISPI=False DESCISPI=False license=OGL pi_field=None pi_marker=None
+class_feature	heog_abilities_class.lst:205	Voice of Reason	name:ok	desc:ok+placeholder		pi:ok	NAMEISPI=False DESCISPI=False license=OGL pi_field=None pi_marker=None
+class_feature	heog_abilities_class.lst:182	Venom Speaker	name:ok	desc:ok		pi:ok	NAMEISPI=False DESCISPI=False license=OGL pi_field=None pi_marker=None
+equipment	heog_equip.lst:17	Breech-Loader	name:ok	desc:ok	COST 3000->3000.0 WT 4->4.0	pi:ok	NAMEISPI=False DESCISPI=False license=OGL pi_field=None pi_marker=None
+class_feature	heog_abilities_class_oa.lst:70	Song of Valor	name:ok	desc:ok+placeholder		pi:ok	NAMEISPI=False DESCISPI=False license=OGL pi_field=None pi_marker=None
+class_feature	heog_abilities_class.lst:186	Swift Poisoning	name:ok	desc:none-both		pi:ok	NAMEISPI=False DESCISPI=False license=OGL pi_field=None pi_marker=None
+class_feature	heog_abilities_class.lst:455	Major Hex - Drugged	name:ok	desc:ok+placeholder		pi:ok	NAMEISPI=False DESCISPI=False license=OGL pi_field=None pi_marker=None
+class_feature	heog_abilities_class.lst:26	Corpse Speaker	name:ok	desc:ok+placeholder		pi:ok	NAMEISPI=False DESCISPI=False license=OGL pi_field=None pi_marker=None
+class_feature	heog_abilities_class.lst:308	Minor Aspect of the Elephant	name:ok	desc:ok+placeholder		pi:ok	NAMEISPI=False DESCISPI=False license=OGL pi_field=None pi_marker=None
+class_feature	heog_abilities_class.lst:332	Major Snapping Turtle Natural Attack	name:ok	desc:none-both		pi:ok	NAMEISPI=False DESCISPI=False license=OGL pi_field=None pi_marker=None
+feat	heog_feats.lst:30	Mental Derail	name:ok	desc:ok		pi:ok	NAMEISPI=False DESCISPI=False license=OGL pi_field=None pi_marker=None
+class_feature	heog_abilities_class.lst:89	Gift of the Ancients	name:ok	desc:ok+placeholder		pi:ok	NAMEISPI=False DESCISPI=False license=OGL pi_field=None pi_marker=None
+## blood_of_the_beast (pool 601, seed 20261216)
+class_feature	botb_abilities_class.lst:79	Use Magic Device (Perform (String Instruments))	name:ok	desc:none-both		pi:ok	NAMEISPI=False DESCISPI=False license=OGL pi_field=None pi_marker=None
+class_feature	botb_abilities_class.lst:845	Wall Run	name:ok	desc:ok		pi:ok	NAMEISPI=False DESCISPI=False license=OGL pi_field=None pi_marker=None
+class_feature	botb_abilities_class.lst:539	Mighty Pebble	name:ok	desc:ok+placeholder		pi:ok	NAMEISPI=False DESCISPI=False license=OGL pi_field=None pi_marker=None
+class_feature	botb_abilities_class.lst:44	Use Magic Device (Perform (Dance))	name:ok	desc:none-both		pi:ok	NAMEISPI=False DESCISPI=False license=OGL pi_field=None pi_marker=None
+class_feature	botb_abilities_class.lst:24	Escape Artist (Perform (Act))	name:ok	desc:none-both		pi:ok	NAMEISPI=False DESCISPI=False license=OGL pi_field=None pi_marker=None
+class_feature	botb_abilities_class.lst:383	Charged by Nature	name:ok	desc:DIFF		pi:ok	NAMEISPI=False DESCISPI=False license=PI-REDACTED pi_field=description pi_marker=redacted
+class_feature	botb_abilities_class.lst:180	Knockout Training (Natural)	name:ok	desc:ok		pi:ok	NAMEISPI=False DESCISPI=False license=OGL pi_field=None pi_marker=None
+class_feature	botb_abilities_class.lst:30	Diplomacy (Perform (Comedy))	name:ok	desc:none-both		pi:ok	NAMEISPI=False DESCISPI=False license=OGL pi_field=None pi_marker=None
+class_feature	botb_abilities_class.lst:163	Effortless Dual-Wielding (Thrown)	name:ok	desc:ok		pi:ok	NAMEISPI=False DESCISPI=False license=OGL pi_field=None pi_marker=None
+class_feature	botb_abilities_class.lst:404	Battle Mysteries	name:ok	desc:ok		pi:ok	NAMEISPI=False DESCISPI=False license=OGL pi_field=None pi_marker=None
+class_feature	botb_abilities_class.lst:301	Exotic Melee Weapon Choice	name:ok	desc:none-both		pi:ok	NAMEISPI=False DESCISPI=False license=OGL pi_field=None pi_marker=None
+class_feature	botb_abilities_class.lst:302	Exotic Ranged Weapon Choice	name:ok	desc:none-both		pi:ok	NAMEISPI=False DESCISPI=False license=OGL pi_field=None pi_marker=None
+class_feature	botb_abilities_class.lst:409	Combat Healer	name:ok	desc:ok+placeholder		pi:ok	NAMEISPI=False DESCISPI=False license=OGL pi_field=None pi_marker=None
+feat	botb_feats_fap.lst:15	Mindfulness Mastery	name:ok	desc:ok		pi:ok	NAMEISPI=False DESCISPI=False license=OGL pi_field=None pi_marker=None
+class_feature	botb_abilities_class.lst:524	Solar Wind	name:ok	desc:ok+placeholder		pi:ok	NAMEISPI=False DESCISPI=False license=OGL pi_field=None pi_marker=None
+class_feature	botb_abilities_class.lst:212	Absorb Blow	name:ok	desc:ok		pi:ok	NAMEISPI=False DESCISPI=False license=OGL pi_field=None pi_marker=None
+class_feature	botb_abilities_class_bos.lst:11	Rogue Talent ~ Improved Shadow's Chill	name:ok	desc:none-both		pi:ok	NAMEISPI=False DESCISPI=False license=OGL pi_field=None pi_marker=None
+class_feature	botb_abilities_class.lst:420	Maneuver Mastery (Dirty Trick)	name:ok	desc:ok		pi:ok	NAMEISPI=False DESCISPI=False license=OGL pi_field=None pi_marker=None
+class_feature	botb_abilities_class.lst:129	Martial Performance (Sing/Close) Proficiency	name:ok	desc:none-both		pi:ok	NAMEISPI=False DESCISPI=False license=OGL pi_field=None pi_marker=None
+class_feature	botb_abilities_class.lst:210	Leopard Seance Boon	name:ok	desc:ok		pi:ok	NAMEISPI=False DESCISPI=False license=OGL pi_field=None pi_marker=None

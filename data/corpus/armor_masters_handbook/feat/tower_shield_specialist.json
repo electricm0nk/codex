@@ -1,0 +1,33 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-23T16:39:31Z",
+  "data": {
+    "member_types": [
+      "ShieldMastery"
+    ],
+    "key": "Tower Shield Specialist",
+    "category": "Combat",
+    "name": "Tower Shield Specialist",
+    "description": "You wield tower shields with ease. You reduce the armor check penalty for tower shields by 3, and if you have the armor training class feature, you modify the armor check penalty and maximum Dexterity bonus of tower shields as if they were armor.",
+    "prerequisites": [
+      "PREMULT:1,[PREABILITY:1,CATEGORY=FEAT,Shield Focus],[PREABILITY:1,CATEGORY=Special Ability,Fighter ~ Armor Training]",
+      "PREMULT:1,[PRETOTALAB:11],[PRECLASS:1,Fighter=8],[PREVARGTEQ:ImprovedShieldFocusBonus,11]",
+      "PREABILITY:1,CATEGORY=FEAT,Tower Shield Proficiency"
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/armor_masters_handbook/amh_feats.lst",
+    "sha256": "059276051c6d9bd195147d96710e0c4a8a10cff3aa0c096b7f05e27609fad817",
+    "line": 54,
+    "record_key": "Tower Shield Specialist"
+  },
+  "wiring_class": "computed",
+  "wiring_class_signals": [
+    "computed:pre_guard"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

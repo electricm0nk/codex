@@ -1,0 +1,60 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:40:57Z",
+  "data": {
+    "key": "Kiriton Artistic Skills",
+    "name": "Kiriton Artistic Skills",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "OUTPUTNAME",
+        "value": "+1 racial bonus to Craft focusing on artistic pursuits such as artistry or sculpting"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "SpecialQuality"
+      },
+      {
+        "key": "VISIBLE",
+        "value": "YES"
+      },
+      {
+        "key": "BONUS",
+        "value": "SKILL|Craft (Armorsmithing),Craft (Blacksmithing),Craft (Metalworking),Craft (Stonemasonry),Craft (Stoneworking),Craft (Weaponsmithing),Craft (Gemcutting),Craft (Lapidary),Craft (Stonemasonry),Craft (Whitesmithing)|1|TYPE=Racial"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.14"
+      },
+      {
+        "key": "TEMPDESC",
+        "value": "Adjusts Craft skill bonuses by 1"
+      },
+      {
+        "key": "TEMPBONUS",
+        "value": "PC|SKILL|TYPE.Craft|1|TYPE=Racial"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/nitehawk_interactive/adventurers_handbook/ahb_abilities_race.lst",
+    "sha256": "d88082144ad43944e3449b40dbfba5751bca5079f55afa580dcb160a25910770",
+    "line": 27,
+    "record_key": "Kiriton Artistic Skills"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

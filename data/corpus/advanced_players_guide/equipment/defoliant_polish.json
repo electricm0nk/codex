@@ -5,6 +5,7 @@
     "cost_gp": 800.0,
     "description": "A gray paste coated on armor that produces fumes causing natural plants to wilt, letting the wearer move through vegetation without difficulty.",
     "key": "Defoliant Polish",
+    "weight_lbs": 0.0,
     "name": "Defoliant Polish",
     "raw_bonus_chains": [],
     "raw_tokens": [

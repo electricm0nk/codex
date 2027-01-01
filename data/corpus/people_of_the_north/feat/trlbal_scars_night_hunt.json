@@ -1,0 +1,28 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T03:04:07Z",
+  "data": {
+    "key": "Trlbal Scars (Night Hunt)",
+    "category": "General",
+    "name": "Trlbal Scars (Night Hunt)",
+    "description": "You endured the grueling coming-of-age rituals of your tribe or following, and proudly bear the scars that grant you the blessings of your tribe's ancestors or totem. You gain 6 hit points. In addition, you gain a +2 bonus on Perception and Survival checks.",
+    "prerequisites": [
+      "PRETEXT:Member of a Mammoth Lords tribe or following."
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/people_of_the_north/potn_feats.lst",
+    "sha256": "a02f6eac47f117ed12f0403784f894f744cc7100baf7c0f55af237a435efb32e",
+    "line": 16,
+    "record_key": "Trlbal Scars (Night Hunt)"
+  },
+  "wiring_class": "computed",
+  "wiring_class_signals": [
+    "computed:pre_guard"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

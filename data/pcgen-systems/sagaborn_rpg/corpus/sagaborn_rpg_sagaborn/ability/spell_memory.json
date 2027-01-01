@@ -1,0 +1,44 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T18:13:41Z",
+  "data": {
+    "key": "Wylder ~ Spell Memory",
+    "name": "Spell Memory",
+    "description": "Unable to record spells in a spellbook, wylders are limited to a number of spells they can know at a given time. This is based on class, level, and ability score.  A wylder may have committed to memory a number of spells equal to their Spell Memory Allotment for a given spell level plus their primary ability score modifier.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Wylder ~ Spell Memory"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "SpecialQuality.Class Feature.Wylder Class Feature"
+      },
+      {
+        "key": "DESC",
+        "value": "Unable to record spells in a spellbook, wylders are limited to a number of spells they can know at a given time. This is based on class, level, and ability score.  A wylder may have committed to memory a number of spells equal to their Spell Memory Allotment for a given spell level plus their primary ability score modifier."
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "sagaborn_rpg/lone_wanderer_entertainment/campaign/srs_abilities.lst",
+    "sha256": "edfacba0170dc0aeadd1a20817bf3b4326e6be6df34cdd43e4c7adfb56925be1",
+    "line": 170,
+    "record_key": "Wylder ~ Spell Memory"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

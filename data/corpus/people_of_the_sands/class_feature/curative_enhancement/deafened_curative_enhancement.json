@@ -1,0 +1,48 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T06:47:31Z",
+  "data": {
+    "key": "Curative Enhancement ~ Deafened",
+    "name": "Deafened Curative Enhancement",
+    "class": "Curative Enhancement",
+    "description": "This curative enhancement removes the deafened condition.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Curative Enhancement ~ Deafened"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "codex_named_unit_term_pi_blacklist_pi_screening_rs_52nCurativeEnhancement"
+      },
+      {
+        "key": "PREVARGTEQ",
+        "value": "codex_named_unit_term_pi_blacklist_pi_screening_rs_52nAlchemistLVL,9"
+      },
+      {
+        "key": "DESC",
+        "value": "This curative enhancement removes the deafened condition."
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/people_of_the_sands/psand_abilities_class.lst",
+    "sha256": "4835b407a7c086c110c3e73b3b49050b3c18168afc70ff8bb32c902f4c5b431e",
+    "line": 135,
+    "record_key": "Curative Enhancement ~ Deafened"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "PI-REDACTED",
+  "pi_field": "raw_tokens",
+  "pi_marker": "redacted",
+  "codex_generated_name": false
+}

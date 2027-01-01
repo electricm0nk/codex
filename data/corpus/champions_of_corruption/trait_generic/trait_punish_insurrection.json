@@ -1,0 +1,52 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T06:20:11Z",
+  "data": {
+    "key": "Trait ~ Punish Insurrection",
+    "name": "Punish Insurrection",
+    "description": "Against members of the same organization who formally answer to you, you gain a +1 bonus on attack and damage rolls. You also gain this bonus against members who have openly defied the authority or rules of that body, provided that their standing is now less than yours.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Trait ~ Punish Insurrection"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Trait.BasicTrait.CombatTrait"
+      },
+      {
+        "key": "PREMULT",
+        "value": "1,[PREVAREQ:BypassTraitRestriction,1],[!PREABILITY:1,CATEGORY=Special Ability,TYPE.CombatTrait],[PREABILITY:1,CATEGORY=Special Ability,Trait ~ Punish Insurrection]"
+      },
+      {
+        "key": "DESC",
+        "value": "Against members of the same organization who formally answer to you, you gain a +1 bonus on attack and damage rolls. You also gain this bonus against members who have openly defied the authority or rules of that body, provided that their standing is now less than yours."
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.7"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/champions_of_corruption/coc_abilities.lst",
+    "sha256": "9a71b4ddb82957cd328e6deb26fac735714134c1791ff5d21643638f9cb02155",
+    "line": 16,
+    "record_key": "Trait ~ Punish Insurrection"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

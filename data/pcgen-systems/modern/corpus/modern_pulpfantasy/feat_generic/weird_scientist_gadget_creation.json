@@ -1,0 +1,52 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:58:56Z",
+  "data": {
+    "key": "Weird Scientist Gadget Creation",
+    "name": "Weird Scientist Gadget Creation",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "TYPE",
+        "value": "WeirdInventorAbility"
+      },
+      {
+        "key": "VISIBLE",
+        "value": "NO"
+      },
+      {
+        "key": "SAB",
+        "value": "Weird Science Gadget Creation (% Invention Levels)|InventionLevels"
+      },
+      {
+        "key": "DEFINE",
+        "value": "InventionLevels|0"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|InventionLevels|var(\"CL=Weird Inventor\")+2+max(0,INTSCORE-12)"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.123"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "modern/battlefield_press/pulp_fantasy/pulp_fantasy_rpg/pulpfantasy_feats_hidden.lst",
+    "sha256": "877a842c7ce8e56255ef3c6a6a23c5924130057557180919535345c85aceeae8",
+    "line": 355,
+    "record_key": "Weird Scientist Gadget Creation"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

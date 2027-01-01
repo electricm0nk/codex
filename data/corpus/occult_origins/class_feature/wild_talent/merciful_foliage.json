@@ -1,0 +1,56 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-15T15:21:15Z",
+  "data": {
+    "key": "Wild Talent ~ Merciful Foliage",
+    "name": "Merciful Foliage",
+    "class": "Wild Talent",
+    "description": "Element wood; Type utility (Su); Level 2; Burn 0 &nl; The First World is a place of rampant life, and you can use some of its energy to ease the danger of your attacks. You can deal nonlethal damage without taking a penalty on attack rolls with your wood blasts or composite blasts that include wood.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Wild Talent ~ Merciful Foliage"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "SpecialQuality.Wild Talent.Utility Wild Talent.Utility Wild Talent Wood"
+      },
+      {
+        "key": "PREVARGTEQ",
+        "value": "KineticistLVL_Wood,4"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.8"
+      },
+      {
+        "key": "DESC",
+        "value": "Element wood; Type utility (Su); Level 2; Burn 0"
+      },
+      {
+        "key": "DESC",
+        "value": "&nl; The First World is a place of rampant life, and you can use some of its energy to ease the danger of your attacks. You can deal nonlethal damage without taking a penalty on attack rolls with your wood blasts or composite blasts that include wood."
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/occult_origins/oo_abilities_class.lst",
+    "sha256": "3939510143ab2e494ca8048a7bc6a314a0c8f665271b64218ff5d6bf37f97a39",
+    "line": 60,
+    "record_key": "Wild Talent ~ Merciful Foliage"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

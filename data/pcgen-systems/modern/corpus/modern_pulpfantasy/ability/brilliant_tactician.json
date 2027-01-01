@@ -1,0 +1,64 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:58:56Z",
+  "data": {
+    "key": "Brilliant Tactician",
+    "name": "Brilliant Tactician",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "Talent"
+      },
+      {
+        "key": "TYPE",
+        "value": "Talent.SmartTalent.BrainsOverBrawn"
+      },
+      {
+        "key": "VISIBLE",
+        "value": "YES"
+      },
+      {
+        "key": "PREABILITY",
+        "value": "1,CATEGORY=Talent,Expert Tactician"
+      },
+      {
+        "key": "PRESKILL",
+        "value": "1,Knowledge (Military Science)=4"
+      },
+      {
+        "key": "SAB",
+        "value": "Brilliant Tactician (% rounds)|BrilliantTacticianRounds"
+      },
+      {
+        "key": "DEFINE",
+        "value": "BrilliantTacticianRounds|0"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|BrilliantTacticianRounds|3+var(\"CL=Smart\")"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.21"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "modern/battlefield_press/pulp_fantasy/pulp_fantasy_rpg/pulpfantasy_abilities.lst",
+    "sha256": "6748a8edbc6b720ff7070c97343b6b6fc81e39a07fa9c4fc390bd1dc888c9f1f",
+    "line": 95,
+    "record_key": "Brilliant Tactician"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

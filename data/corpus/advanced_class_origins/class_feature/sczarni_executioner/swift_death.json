@@ -1,0 +1,56 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-15T11:51:14Z",
+  "data": {
+    "key": "Sczarni Executioner ~ Swift Death",
+    "name": "Swift Death",
+    "class": "Slayer",
+    "description": "A Sczarni executioner can attempt to assassinate a foe without studying his foe beforehand. He must still succeed at a sneak attack against the target. He can make one such attack per day.|!PRECLASS:1,Slayer=19 He can make two such attacks per day.|PRECLASS:1,Slayer=19",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Sczarni Executioner ~ Swift Death"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Slayer Class Features.SczarniExecutionerClassFeatures.SpecialQuality.Extraordinary"
+      },
+      {
+        "key": "DESC",
+        "value": "A Sczarni executioner can attempt to assassinate a foe without studying his foe beforehand. He must still succeed at a sneak attack against the target."
+      },
+      {
+        "key": "DESC",
+        "value": " He can make one such attack per day.|!PRECLASS:1,Slayer=19"
+      },
+      {
+        "key": "DESC",
+        "value": " He can make two such attacks per day.|PRECLASS:1,Slayer=19"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.21"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/advanced_class_origins/aco_abilities_class.lst",
+    "sha256": "774655ff930b470196459b838950bf0e7ec0a32ba615056e9608d2a13abd3f5a",
+    "line": 361,
+    "record_key": "Sczarni Executioner ~ Swift Death"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

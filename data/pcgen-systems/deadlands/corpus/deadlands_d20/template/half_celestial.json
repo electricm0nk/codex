@@ -1,0 +1,128 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:47:34Z",
+  "data": {
+    "key": "Half-Celestial",
+    "name": "Half-Celestial",
+    "raw_tokens": [
+      {
+        "key": "CR",
+        "value": "1"
+      },
+      {
+        "key": "LEVELADJUSTMENT",
+        "value": "3"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.213"
+      },
+      {
+        "key": "SAB",
+        "value": "+4 Saves vs. Poison"
+      },
+      {
+        "key": "SAB",
+        "value": "Immune to Acid, Cold, Disease, and Electricity"
+      },
+      {
+        "key": "SAB",
+        "value": "Protection From Evil 3/day, Bless"
+      },
+      {
+        "key": "LEVEL",
+        "value": "11:SAB:Holy Word"
+      },
+      {
+        "key": "LEVEL",
+        "value": "13:SAB:Holy Aura 3/day, Hallow"
+      },
+      {
+        "key": "LEVEL",
+        "value": "15:SAB:Symbol"
+      },
+      {
+        "key": "LEVEL",
+        "value": "17:SAB:Summon Monster IX (Celestials only)"
+      },
+      {
+        "key": "LEVEL",
+        "value": "19:SAB:Ressurection"
+      },
+      {
+        "key": "LEVEL",
+        "value": "3:SAB:Aid, Detect Evil"
+      },
+      {
+        "key": "LEVEL",
+        "value": "5:SAB:Cure Serious Wounds, Neutralize Poison"
+      },
+      {
+        "key": "LEVEL",
+        "value": "7:SAB:Holy Smite, Remove Disease"
+      },
+      {
+        "key": "LEVEL",
+        "value": "9:SAB:Dispel Evil"
+      },
+      {
+        "key": "PREALIGN",
+        "value": "LG,NG,CG"
+      },
+      {
+        "key": "BONUS",
+        "value": "COMBAT|AC|1|TYPE=Natural"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|STR|4"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|DEX|2"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|CON|4"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|INT|2"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|WIS|4"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|CHA|4"
+      },
+      {
+        "key": "REMOVABLE",
+        "value": "YES"
+      },
+      {
+        "key": "VISION",
+        "value": "Low-light"
+      }
+    ],
+    "description": null
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "deadlands/pinnacle_entertainment/deadlands/deadlands_d20/deadlands_mon_templates.lst",
+    "sha256": "2e29ab08cb2b0034e2f0ea870d0d41869757380a4439401a785d8f22f7b5b7fb",
+    "line": 11,
+    "record_key": "Half-Celestial"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:simple_filename_kind_ingest"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

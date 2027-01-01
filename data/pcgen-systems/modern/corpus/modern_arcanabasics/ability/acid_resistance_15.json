@@ -1,0 +1,52 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T18:02:03Z",
+  "data": {
+    "key": "Vivilor ~ Acid Resistance 15",
+    "name": "Acid Resistance 15",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Vivilor ~ Acid Resistance 15"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "VivB"
+      },
+      {
+        "key": "VISIBLE",
+        "value": "DISPLAY"
+      },
+      {
+        "key": "!PREABILITY",
+        "value": "1,CATEGORY=Special Ability,Vivilor Acid Resistance 5"
+      },
+      {
+        "key": "SAB",
+        "value": "Acid Resistance 5 (Ex)"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "modern/wizards_of_the_coast/msrd/arcana/basics/arcanabasics_abilities_monsters.lst",
+    "sha256": "8cf128ee5d6fd0ba144f69b7bb4cee8544e218ee12f109ebff4538c20805da62",
+    "line": 50,
+    "record_key": "Vivilor ~ Acid Resistance 15"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

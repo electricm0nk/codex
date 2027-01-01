@@ -1,0 +1,29 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T03:04:07Z",
+  "data": {
+    "key": "Cold Celerity",
+    "category": "General",
+    "name": "Cold Celerity",
+    "description": "You are a child of the frozen north, and you draw your strength from the biting cold and unforgiving conditions. When you are in conditions of severe cold (below 0° F), you gain a +2 bonus on initiative checks and a +1 bonus on attack rolls . In addition, you gain the same bonuses for 1 round after any round in which you take cold damage.",
+    "prerequisites": [
+      "PREABILITY:1,CATEGORY=FEAT,Endurance",
+      "PRETEXT:Endurance."
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/people_of_the_north/potn_feats.lst",
+    "sha256": "a02f6eac47f117ed12f0403784f894f744cc7100baf7c0f55af237a435efb32e",
+    "line": 12,
+    "record_key": "Cold Celerity"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

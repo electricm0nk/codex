@@ -1,0 +1,29 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T03:04:07Z",
+  "data": {
+    "key": "Nimble Natural Summons",
+    "category": "General",
+    "name": "Nimble Natural Summons",
+    "description": "Your summoned natural allies ignore difficult terrain in undergrowth.",
+    "prerequisites": [
+      "PREABILITY:2,CATEGORY=FEAT,Augment Summoning,Spell Focus (Conjuration)",
+      "PREMULT:1,[PRECLASS:1,SPELLCASTER=6],[PREVARGTEQ:CasterLevel_Highest,6]"
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/faiths_of_purity/fop_feats.lst",
+    "sha256": "453eb61cc286fb5e7288cac3f8305d02fde3d200c65e6bcf69447a3d0cfaae18",
+    "line": 13,
+    "record_key": "Nimble Natural Summons"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

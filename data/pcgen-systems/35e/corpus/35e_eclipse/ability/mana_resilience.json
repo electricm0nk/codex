@@ -1,0 +1,56 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:22:14Z",
+  "data": {
+    "key": "Mana ~ Resilience",
+    "name": "Mana / Resilience",
+    "description": "You may spend Mana to counteract or buy off attribute drains or damage at a 1 to 1 ratio, level drains at 2 Mana per level drained, and to resist mindaffecting powers at 2/3/4/6 Mana for effects of levels 0- 3/4-6/7-8/9. This is especially popular in Martial Arts based games (see page 80).",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Mana ~ Resilience"
+      },
+      {
+        "key": "SORTKEY",
+        "value": "Mana_2b"
+      },
+      {
+        "key": "OUTPUTNAME",
+        "value": "Resilience"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "NaturalMagicChoice.EclipseAbilityOutput"
+      },
+      {
+        "key": "DESC",
+        "value": "You may spend Mana to counteract or buy off attribute drains or damage at a 1 to 1 ratio, level drains at 2 Mana per level drained, and to resist mindaffecting powers at 2/3/4/6 Mana for effects of levels 0- 3/4-6/7-8/9. This is especially popular in Martial Arts based games (see page 80)."
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.36"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/distant_horizons_games/eclipse_d20_classless/eclipse_abilities.lst",
+    "sha256": "21e88645f8d6f1ba5d17efb01ba03ddfb8704cd56abbc8052133373690a6652c",
+    "line": 568,
+    "record_key": "Mana ~ Resilience"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

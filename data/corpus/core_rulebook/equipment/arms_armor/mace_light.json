@@ -5,10 +5,16 @@
   "data": {
     "key": "Mace (Light)",
     "category": "arms_armor",
-    "name": "Light Mace (Base)",
+    "name": "Mace, Light",
     "cost_gp": 5.0,
     "weight_lbs": null,
-    "description": "A mace is made up of an ornate metal head attached to a simple wooden or metal shaft."
+    "description": "A mace is made up of an ornate metal head attached to a simple wooden or metal shaft.",
+    "raw_tokens": [
+      {
+        "key": "BASEITEM",
+        "value": "Light Mace (Base)"
+      }
+    ]
   },
   "source": {
     "kind": "lst_inherited_copy",

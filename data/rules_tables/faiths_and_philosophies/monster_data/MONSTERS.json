@@ -1,0 +1,113 @@
+{
+  "format": "codex.rules_tables/1",
+  "table": "faiths_and_philosophies/monster_data/MONSTERS",
+  "licence": {
+    "license": "OGL",
+    "book": "faiths_and_philosophies",
+    "screen": "pi_screening::classify_field",
+    "pi_hits": [],
+    "redacted": []
+  },
+  "rows": [
+    {
+      "key": "Familiar (Dwarf Caiman)",
+      "name": "Familiar (Dwarf Caiman)",
+      "size": "S",
+      "speeds": [
+        {
+          "mode": "Walk",
+          "feet": 10
+        },
+        {
+          "mode": "Swim",
+          "feet": 30
+        }
+      ],
+      "race_type": "Animal",
+      "race_subtype": "Familiar|Augmented Magical Beast|FamiliarBase",
+      "challenge_rating": "1/3",
+      "monster_class": "Animal:1",
+      "source_page": null,
+      "natural_attacks": [
+        {
+          "name": "Bite",
+          "damage_dice": "1d4"
+        }
+      ],
+      "stat_adjustments": [
+        {
+          "ability": "CON",
+          "amount": 4
+        },
+        {
+          "ability": "INT",
+          "amount": -8
+        },
+        {
+          "ability": "CHA",
+          "amount": -8
+        }
+      ],
+      "has_spell_like_abilities": false,
+      "sla_cl_token": null,
+      "spell_like_abilities": [],
+      "ability_keys": [
+        "Dwarf Caiman ~ Hold Breath",
+        "Dwarf Caiman ~ Sprint"
+      ],
+      "external_ability_refs": [],
+      "source_file": "fap_races",
+      "source_line": 12
+    },
+    {
+      "key": "Dwarf Caiman",
+      "name": "Dwarf Caiman",
+      "size": "S",
+      "speeds": [
+        {
+          "mode": "Walk",
+          "feet": 10
+        },
+        {
+          "mode": "Swim",
+          "feet": 30
+        }
+      ],
+      "race_type": "Animal",
+      "race_subtype": null,
+      "challenge_rating": "1/3",
+      "monster_class": "Animal:1",
+      "source_page": null,
+      "natural_attacks": [
+        {
+          "name": "Bite",
+          "damage_dice": "1d4"
+        }
+      ],
+      "stat_adjustments": [
+        {
+          "ability": "CON",
+          "amount": 4
+        },
+        {
+          "ability": "INT",
+          "amount": -8
+        },
+        {
+          "ability": "CHA",
+          "amount": -8
+        }
+      ],
+      "has_spell_like_abilities": false,
+      "sla_cl_token": null,
+      "spell_like_abilities": [],
+      "ability_keys": [
+        "Dwarf Caiman ~ Hold Breath",
+        "Dwarf Caiman ~ Sprint"
+      ],
+      "external_ability_refs": [],
+      "source_file": "fap_races",
+      "source_line": 14
+    }
+  ]
+}

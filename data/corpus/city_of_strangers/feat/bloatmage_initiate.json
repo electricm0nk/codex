@@ -1,0 +1,30 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-23T10:32:29Z",
+  "data": {
+    "key": "Bloatmage Initiate",
+    "category": "General",
+    "name": "Bloatmage Initiate",
+    "description": "The practice of hemotheurgy is an ancient practice performed by those who believe that \"magic lies in the blood.\"",
+    "prerequisites": [
+      "PREABILITY:1,CATEGORY=FEAT,Spell Focus"
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/campaign_setting/city_of_strangers/cos_feats.lst",
+    "sha256": "dbfc30bd5cc6d0d138de1f4bdabe0f54dca5332d692842db7adf4f5e2835b11f",
+    "line": 4,
+    "record_key": "Bloatmage Initiate"
+  },
+  "wiring_class": "computed",
+  "wiring_class_signals": [
+    "computed:choice",
+    "computed:pre_guard",
+    "derived:bonus"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

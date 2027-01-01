@@ -1,0 +1,68 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:23:29Z",
+  "data": {
+    "key": "Fel shire",
+    "name": "Fel shire",
+    "raw_tokens": [
+      {
+        "key": "OUTPUTNAME",
+        "value": "Fel'shire"
+      },
+      {
+        "key": "DOMAINS",
+        "value": "Passage,Plant,Sun|PREALIGN:LN,NG,TN,NE,CN"
+      },
+      {
+        "key": "DESC",
+        "value": "Intermediate Deity"
+      },
+      {
+        "key": "FACT",
+        "value": "Symbol|Five-sided wild flower or a vine wreath."
+      },
+      {
+        "key": "FACT",
+        "value": "Title|Caretaker of the Sleeping One, Flower Empress, Lady of Blossoms, Silent Hand."
+      },
+      {
+        "key": "FACT",
+        "value": "Worshippers|Hermits, rangers, woodsmen, herbalists, gardeners, and druids."
+      },
+      {
+        "key": "FACTSET",
+        "value": "Pantheon|Diadamon"
+      },
+      {
+        "key": "DEITYWEAP",
+        "value": "Club"
+      },
+      {
+        "key": "ALIGN",
+        "value": "TN"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.64"
+      }
+    ],
+    "description": "Intermediate Deity"
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/fantasy_community_council/diadamon_pantheon/diadamon_deity.lst",
+    "sha256": "31ccb183d8bed36ea4186e6295e447568396e1bcf6c8241e29f0aaff2eb97522",
+    "line": 40,
+    "record_key": "Fel shire"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:simple_filename_kind_ingest"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

@@ -1,0 +1,43 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-23T09:39:30Z",
+  "data": {
+    "key": "Alchemy Subdomain (Magic)",
+    "name": "Alchemy Subdomain (Magic)",
+    "raw_tokens": [
+      {
+        "key": "PREMULT",
+        "value": "2,[PREMULT:1,[PREDOMAIN:1,Alchemy Subdomain (Magic)],[PREVARLT:MagicDomain,1]],[!PREDOMAIN:1,Alchemy Subdomain (Artifice)]"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Internal|AUTOMATIC|Core Domain ~ Alchemy Subdomain (Magic)"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.22"
+      },
+      {
+        "key": "SPELLLEVEL",
+        "value": "DOMAIN|Alchemy Subdomain (Magic)=1|Identify|Alchemy Subdomain (Magic)=2|Touch Injection|Alchemy Subdomain (Magic)=3|Dispel Magic|Alchemy Subdomain (Magic)=4|Amplify Elixir|Alchemy Subdomain (Magic)=5|Spell Resistance|Alchemy Subdomain (Magic)=6|Delayed Consumption|Alchemy Subdomain (Magic)=7|Spell Turning|Alchemy Subdomain (Magic)=8|Protection from Spells|Alchemy Subdomain (Magic)=9|Mage's Disjunction"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/divine_anthology/da_domains.lst",
+    "sha256": "0c242ba51790e129964f4169510f574efbaf738e72c56b4950eea1f18156d23e",
+    "line": 6,
+    "record_key": "Alchemy Subdomain (Magic)"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

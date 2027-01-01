@@ -1,0 +1,32 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "data": {
+    "key": "Knowledge (Business - +1 to skill)",
+    "name": "Knowledge (Business - +1 to skill)",
+    "description": null,
+    "mod_of": {
+      "kind": "ability",
+      "key": "Knowledge (Business - +1 to skill)",
+      "category": "Starting Occupation"
+    },
+    "raw_tokens": [
+      {
+        "key": "TYPE",
+        "value": "Corporate_Employee_Skills.Hauler_Skills"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "modern/rpg_objects/blood_and_space/prometheus_rising/bns_pr_abilities_occupation.lst",
+    "sha256": "9f090af501c02111efcab644044711ce9297bd66c056549b4af15572b7d08f1c",
+    "line": 62,
+    "record_key": "CATEGORY=Starting Occupation|Knowledge (Business - +1 to skill).MOD"
+  },
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

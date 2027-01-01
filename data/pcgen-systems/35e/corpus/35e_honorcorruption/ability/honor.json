@@ -1,0 +1,52 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:21:11Z",
+  "data": {
+    "key": "Honor ~ Knight Subclass",
+    "name": "Honor",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Honor ~ Knight Subclass"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "SpecialQuality"
+      },
+      {
+        "key": "DEFINE",
+        "value": "HonorScore|0"
+      },
+      {
+        "key": "DESC",
+        "value": "+%1|HonorScore|PREVARGTEQ:HonorScore,0"
+      },
+      {
+        "key": "DESC",
+        "value": "%1|HonorScore|PREVARLT:HonorScore,0"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/alea_publishing_group/honor_and_corruption/honorcorruption_abilities_template.lst",
+    "sha256": "383952e0fef08b54b4b3ca434475b8dd02228f89c5c71cee8c47d9dc5b64a017",
+    "line": 38,
+    "record_key": "Honor ~ Knight Subclass"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

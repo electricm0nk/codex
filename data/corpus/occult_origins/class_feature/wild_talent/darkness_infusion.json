@@ -1,0 +1,56 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-15T15:21:15Z",
+  "data": {
+    "key": "Wild Talent ~ Darkness Infusion",
+    "name": "Darkness Infusion",
+    "class": "Wild Talent",
+    "description": "Element void; Type substance infusion; Level 3; Burn 2 &nl; Associated Blasts gravity, negative, void; Saving Throw none; Your kinetic blast creates darkness. Treat each square of the path of your ranged attack kinetic blast, the target square of your melee attack kinetic blast, or the area of your area of effect kinetic blast as the center of a darkness effect that lasts until the end of your next turn. This effect counts as a 3rd-level darkness spell.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Wild Talent ~ Darkness Infusion"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "SpecialAttack.Wild Talent.Infusion Wild Talent.Infusion Wild Talent Void"
+      },
+      {
+        "key": "PREVARGTEQ",
+        "value": "KineticistLVL_Void,6"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.6"
+      },
+      {
+        "key": "DESC",
+        "value": "Element void; Type substance infusion; Level 3; Burn 2"
+      },
+      {
+        "key": "DESC",
+        "value": "&nl; Associated Blasts gravity, negative, void; Saving Throw none; Your kinetic blast creates darkness. Treat each square of the path of your ranged attack kinetic blast, the target square of your melee attack kinetic blast, or the area of your area of effect kinetic blast as the center of a darkness effect that lasts until the end of your next turn. This effect counts as a 3rd-level darkness spell."
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/occult_origins/oo_abilities_class.lst",
+    "sha256": "3939510143ab2e494ca8048a7bc6a314a0c8f665271b64218ff5d6bf37f97a39",
+    "line": 41,
+    "record_key": "Wild Talent ~ Darkness Infusion"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

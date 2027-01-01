@@ -1,0 +1,212 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T18:02:58Z",
+  "data": {
+    "key": "Dreadnought",
+    "name": "Dreadnought",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "TYPE",
+        "value": "Goods.Transportation.Starship.Superheavy.PL7.Container"
+      },
+      {
+        "key": "CONTAINS",
+        "value": "*UNLIM"
+      },
+      {
+        "key": "COST",
+        "value": "80"
+      },
+      {
+        "key": "DEFINE",
+        "value": "sDefense|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "sDefenseFlat|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "sDefenseAuto|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "sHard|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "sHDpre|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "sHDpost|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "sInit|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "sPilotCB|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "sPilotDEX|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "sGunnerAB|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "sSize|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "sTacSpeed|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "sLength|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "sWeight|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "sTargetingSB|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "sCrewNUM|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "sCrewTrain|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "sPass|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "sCargo|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "sGrapple|0"
+      },
+      {
+        "key": "EQMOD",
+        "value": "AASTARSHIP_TON.AOO_PNT_DEF_SYS.ARMR_NEUTRONITE.ATTK_HMASS_CANN_4B.ATTK_MASS_MISSL_2L.ATTK_MINELAYER.ATTK_QUNTM_CANN_4L.COMM_DRIVESAT.COMM_MASS_TRNSCVR.DFNS_CHAFF_LNCH_8.DFNS_DECOY_LNCH_8.DFNS_DISPLACER.DFNS_IMP_AUTOPILOT.DFNS_IMP_DMG_CTRL.DFNS_LGHT_FRTFCTN.DFNS_MGNT_FLD.DFNS_PRTCL_FLD.DFNS_RAD_SHLD.DFNS_REPAIR_DRONE.DFNS_SLF_DSTR_SYS.ENGN_INDCTN.ENGN_THRUST.GRAP_TRACTOR_BEAM.SNSR_CLASS_5.SNSR_IMP_TRGT_SYS"
+      },
+      {
+        "key": "SIZE",
+        "value": "C"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "FutureStarships"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|sDefense|11"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|sDefenseFlat|7"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|sDefenseAuto|2"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|sHard|20"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|sHDpre|1200"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|sHDpost|20"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|sInit|4"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|sPilotCB|5"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|sPilotDEX|4"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|sGunnerAB|-1"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|sSize|8"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|sTacSpeed|6"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|sLength|2750"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|sWeight|540000"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|sTargetingSB|5"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|sCrewNUM|2000"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|sCrewTrain|8"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|sPass|1600"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|sCargo|120000"
+      },
+      {
+        "key": "SPROP",
+        "value": "equipped with 100 gravitic mines with displacers, magnetic fields, and particle fields, Mil(+3)"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "modern/wizards_of_the_coast/msrd/future/future_equipment/futureequipment_starships.lst",
+    "sha256": "9c52296992f9525abc8cf3e97b9037091e26cf3890e0d6604cb98aaa1d84ebc5",
+    "line": 54,
+    "record_key": "Dreadnought"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

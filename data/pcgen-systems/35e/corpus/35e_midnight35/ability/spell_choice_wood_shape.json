@@ -1,0 +1,60 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-26T22:38:44Z",
+  "data": {
+    "key": "Jack of all Trades ~ Spell Choice ~ Wood Shape",
+    "name": "Spell Choice ~ Wood Shape",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Jack of all Trades ~ Spell Choice ~ Wood Shape"
+      },
+      {
+        "key": "SORTKEY",
+        "value": "HeroicPath_JackofallTrades"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Extraordinary.SpecialQuality.HeroicPathAbilities.JackOfAllTradesPathAbilities.JackOfAllTradesSpellChoice"
+      },
+      {
+        "key": "VISIBLE",
+        "value": "YES"
+      },
+      {
+        "key": "PREVAREQ",
+        "value": "SpellChoiceLvl,2"
+      },
+      {
+        "key": "SPELLS",
+        "value": "Innate|TIMES=1|CASTERLEVEL=TL|Wood Shape"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "61"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/fantasy_flight_games/midnight_campaign/campaign_setting/midnight_abilities_heroic_path.lst",
+    "sha256": "328194ada675d2e3487a8e04aa536e4f149b6af0d3a6310e05e63cc064a606bd",
+    "line": 319,
+    "record_key": "Jack of all Trades ~ Spell Choice ~ Wood Shape"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

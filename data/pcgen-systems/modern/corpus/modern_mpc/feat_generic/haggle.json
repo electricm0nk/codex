@@ -1,0 +1,48 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T18:01:32Z",
+  "data": {
+    "key": "Haggle",
+    "name": "Haggle",
+    "description": "When purchasing or selling equipment, you may attempt a Bluff or Diplomacy check with a DC equal to the item's Purchase DC. If you are successful, you may raise or lower the item's purchase DC by 1 point.",
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "FEAT"
+      },
+      {
+        "key": "TYPE",
+        "value": "General.ConArtist.Fixer"
+      },
+      {
+        "key": "PREABILITY",
+        "value": "1,CATEGORY=FEAT,Deceptive,Trustworthy"
+      },
+      {
+        "key": "DESC",
+        "value": "When purchasing or selling equipment, you may attempt a Bluff or Diplomacy check with a DC equal to the item's Purchase DC. If you are successful, you may raise or lower the item's purchase DC by 1 point."
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.57"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "modern/the_game_mechanics/modern_players_companion/mpc_feats.lst",
+    "sha256": "d0b6654e7f7876688f8ba6150d9f5c80fb420b8c08e8625c5d3dbb08dd536b08",
+    "line": 24,
+    "record_key": "Haggle"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

@@ -5,6 +5,7 @@
     "cost_gp": 45000.0,
     "description": "A ring set with garnets that lets its wearer delay a harmful saving-throw effect by destroying a garnet, for up to nine total one-minute delays.",
     "key": "Ring of Delayed Doom",
+    "weight_lbs": 0.0,
     "name": "Ring of Delayed Doom",
     "raw_bonus_chains": [],
     "raw_tokens": [

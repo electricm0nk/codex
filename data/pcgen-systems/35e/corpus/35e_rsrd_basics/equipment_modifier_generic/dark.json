@@ -1,0 +1,92 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:42:42Z",
+  "data": {
+    "key": "DARK",
+    "name": "Darkwood",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "DARK"
+      },
+      {
+        "key": "TYPE",
+        "value": "BaseMaterial.MasterworkQuality.Ammunition.Weapon.Shield"
+      },
+      {
+        "key": "COST",
+        "value": "WT*10"
+      },
+      {
+        "key": "VISIBLE",
+        "value": "QUALIFY"
+      },
+      {
+        "key": "ITYPE",
+        "value": "Wooden.Darkwood.Masterwork"
+      },
+      {
+        "key": "REPLACES",
+        "value": "MWORKA,MWORKW"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "RSRD SpecialMaterials"
+      },
+      {
+        "key": "PRETYPE",
+        "value": "1,Wooden"
+      },
+      {
+        "key": "BONUS",
+        "value": "EQM|WEIGHTDIV|2"
+      },
+      {
+        "key": "BONUS",
+        "value": "EQMARMOR|ACCHECK|2|TYPE=Enhancement|PRETYPE:1,Shield"
+      },
+      {
+        "key": "BONUS",
+        "value": "ITEMCOST|TYPE.Ammunition|6"
+      },
+      {
+        "key": "BONUS",
+        "value": "ITEMCOST|TYPE.Weapon|300"
+      },
+      {
+        "key": "BONUS",
+        "value": "ITEMCOST|TYPE.Shield|150"
+      },
+      {
+        "key": "BONUS",
+        "value": "WEAPON|TOHIT|1|TYPE=Enhancement|PRETYPE:1,Weapon"
+      },
+      {
+        "key": "SPROP",
+        "value": "10hp/inch and 5 hardness"
+      },
+      {
+        "key": "ASSIGNTOALL",
+        "value": "YES"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/wizards_of_the_coast/rsrd/basics/rsrd_equipmods.lst",
+    "sha256": "edf47287537460ced8cee63e0d2794266fb0644109ed7f56b61d2bc398890474",
+    "line": 299,
+    "record_key": "DARK"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

@@ -1,0 +1,32 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "data": {
+    "key": "Appraise",
+    "name": "Appraise",
+    "description": null,
+    "mod_of": {
+      "kind": "skill",
+      "key": "Appraise",
+      "category": null
+    },
+    "raw_tokens": [
+      {
+        "key": "SITUATION",
+        "value": "In the Central Erenland region|In the Endless Ocean region|In the Erethor region|In the Northern Marches region|In the Northlands region|In the Kaladrun Mountains region|In the Icewall Mountains region|In the Pale Ocean region|In the Sea of Pelluria region|In the Southern Erenland region|Trading|Smuggling|Stone or Metal"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/fantasy_flight_games/midnight_campaign/campaign_setting/midnight_skills.lst",
+    "sha256": "8169bbcf2b587af999d3074fbf3e89c5ef49d3a2dbc25e2846cf9849d6568c6c",
+    "line": 27,
+    "record_key": "Appraise.MOD"
+  },
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

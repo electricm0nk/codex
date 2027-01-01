@@ -1,0 +1,28 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T03:04:07Z",
+  "data": {
+    "key": "Fortune Teller",
+    "category": "General",
+    "name": "Fortune Teller",
+    "description": "As a result of being raised in a land steeped in tradition and superstition, you are skilled at communicating with the spirit world. Cast some divination spells at +1 caster level. As a result of being raised in a land steeped in tradition and superstition, you are skilled at communicating with the spirit world. Whenever you cast a spell from the divination school, you may use your Focus Item instead of the spell's material component, as long as the cost of the material component is no more than 1,000 gp. If you choose to perform the spell using your Focus Item and the spell's normal material component (regardless of that component's cost), you cast the spell at +1 caster level.",
+    "prerequisites": [
+      "PRESPELLSCHOOL:1,Divination=0"
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/harrow_handbook/hh_feats.lst",
+    "sha256": "da55454ebfd59e3998bb4713064b52b26dc080aab9d73754daaca36ac30268d6",
+    "line": 15,
+    "record_key": "Fortune Teller"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

@@ -21,7 +21,7 @@
 //! whose member's weapon options depend on the character (`PC`, a deity's weapon) and every
 //! non-weapon pool are left as they were, and named by mechanism in the F1c-3 receipt.
 
-use std::collections::BTreeMap;
+use std::collections::{BTreeMap, BTreeSet};
 
 use codex::rules_core::sheet_rule::{Applies, Choice, Expr, OptionSet, SheetRule, SheetValue};
 
@@ -214,15 +214,47 @@ pub type CategoryDeclarations = BTreeMap<String, CategoryDeclaration>;
 pub type CategoryDeclaration = (String, Vec<String>, Vec<String>);
 
 /// The [`CategoryDeclarations`] of `tree`.
-/// Declarations of one slug merge (tags and keys unite); one slug declared under two parents is left out.
+/// Declarations of one slug merge (tags and keys unite). One slug declared under two parents takes the
+/// declarations of the newest printing (`SOURCEDATE:`, the supersession ruling, `reprint.rs`): the Viking Bonus
+/// Feat of `uw_abilitycategories.lst:47` over `potn_abilitycategories.lst:12`. With no single newest
+/// book (a book undated, or one date) it is left out.
 pub fn category_declarations(tree: &PinnedTree) -> CategoryDeclarations {
     let mut out: BTreeMap<String, Option<CategoryDeclaration>> = BTreeMap::new();
+    // slug -> (book, parent) pairs, to settle a slug declared under two parents.
+    let mut parents: BTreeMap<String, BTreeSet<(&str, String)>> = BTreeMap::new();
+    for file in tree.files.iter().filter(|f| !f.is_pfs) {
+        for raw in &file.lines {
+            let (head, tokens) = super::closure::tokenize_row(raw);
+            let Some(name) = head.trim().strip_prefix("ABILITYCATEGORY:").map(str::trim).filter(|n| !n.is_empty()) else { continue };
+            let parent = tokens.iter().find(|(k, _)| k.eq_ignore_ascii_case("CATEGORY")).map(|(_, v)| v.trim()).filter(|p| !p.is_empty() && !p.eq_ignore_ascii_case(name));
+            if let Some(parent) = parent {
+                parents.entry(slug(name)).or_default().insert((file.book.as_str(), parent.to_ascii_uppercase()));
+            }
+        }
+    }
+    // The parent of the one newest book, for a slug its books declare under two parents.
+    let newest_parent = |books: &BTreeSet<(&str, String)>| -> Option<String> {
+        let dated: Vec<(&String, &String)> = books.iter().map(|(book, parent)| tree.source_dates.get(*book).map(|d| (d, parent))).collect::<Option<_>>()?;
+        let latest = dated.iter().map(|(d, _)| *d).max()?;
+        match dated.iter().filter(|(d, _)| *d == latest).collect::<Vec<_>>()[..] {
+            [(_, parent)] => Some((*parent).clone()),
+            _ => None,
+        }
+    };
+    let settled: BTreeMap<String, String> = parents
+        .iter()
+        .filter(|(_, books)| books.iter().map(|(_, parent)| parent).collect::<BTreeSet<_>>().len() > 1)
+        .filter_map(|(s, books)| newest_parent(books).map(|p| (s.clone(), p)))
+        .collect();
     for file in tree.files.iter().filter(|f| !f.is_pfs) {
         for raw in &file.lines {
             let (head, tokens) = super::closure::tokenize_row(raw);
             let Some(name) = head.trim().strip_prefix("ABILITYCATEGORY:").map(str::trim).filter(|n| !n.is_empty()) else { continue };
             let token = |key: &'static str| tokens.iter().filter(move |(k, _)| k.eq_ignore_ascii_case(key)).map(|(_, v)| v.trim());
             let Some(parent) = token("CATEGORY").next().filter(|p| !p.is_empty() && !p.eq_ignore_ascii_case(name)) else { continue };
+            if settled.get(&slug(name)).is_some_and(|newest| !newest.eq_ignore_ascii_case(parent)) {
+                continue;
+            }
             let tags: Vec<String> = token("TYPE").flat_map(|v| v.split('.')).map(str::trim).filter(|t| !t.is_empty() && *t != "*").map(str::to_string).collect();
             let keys: Vec<String> = token("ABILITYLIST").flat_map(|v| v.split('|')).map(str::trim).filter(|k| !k.is_empty()).map(str::to_string).collect();
             let entry = out.entry(slug(name)).or_insert_with(|| Some((parent.to_string(), Vec::new(), Vec::new())));
@@ -464,6 +496,51 @@ mod tests {
             [("revelation".to_string(), ("Special Ability".to_string(), vec!["GeneralRevelation".to_string()], Vec::new()))].into_iter().collect();
         neutralize_category_tags(&mut inside_a_word, &[("GENERALR".to_string(), "codex_named_unit_x_1".to_string())].into_iter().collect());
         assert_eq!(inside_a_word["revelation"].1, vec!["GeneralRevelation".to_string()], "a name is never read inside a word of the tag");
+    }
+
+    fn tree_of(files: &[(&str, &str)], dates: &[(&str, &str)]) -> PinnedTree {
+        use super::super::closure::{FileFamily, LstFile};
+        PinnedTree {
+            system: codex::rules_core::game_system::GameSystem::Pathfinder1e,
+            root: std::path::PathBuf::new(),
+            book_paths: BTreeMap::new(),
+            source_dates: dates.iter().map(|(b, d)| (b.to_string(), d.to_string())).collect(),
+            files: files
+                .iter()
+                .map(|(book, line)| LstFile { rel_path: format!("{book}/x_abilitycategories.lst"), book: book.to_string(), family: FileFamily::Other, is_pfs: false, lines: vec![line.to_string()] })
+                .collect(),
+            mod_index: BTreeMap::new(),
+            base_index: BTreeMap::new(),
+            keyed_index: BTreeMap::new(),
+            define_index: BTreeMap::new(),
+            bonus_var_index: BTreeMap::new(),
+            class_rows: BTreeMap::new(),
+            level_lines: BTreeMap::new(),
+            fact_index: BTreeMap::new(),
+            pfs_base_keys: Default::default(),
+            pfs_mod_index: BTreeMap::new(),
+            ability_category_parent: BTreeMap::new(),
+            ability_category_type: BTreeMap::new(),
+            ability_category_pool: BTreeMap::new(),
+            armor_class_split: BTreeMap::new(),
+            foreign: Default::default(),
+        }
+    }
+
+    /// One category declared by two books under two parents (Viking Bonus Feat: `CATEGORY:FEAT` in
+    /// `uw_abilitycategories.lst:47`, `CATEGORY:Special Ability` in `potn_abilitycategories.lst:12`) takes the
+    /// newest printing's declaration (`SOURCEDATE:`); with no single newest date it is left out.
+    #[test]
+    fn a_category_declared_under_two_parents_takes_the_newest_printing() {
+        let older = ("older", "ABILITYCATEGORY:Viking Bonus Feat\tCATEGORY:Special Ability\tTYPE:VikingBonusFeatChoice");
+        let newer = ("newer", "ABILITYCATEGORY:Viking Bonus Feat\tCATEGORY:FEAT\tTYPE:VikingBonusFeatChoice");
+        let want: CategoryDeclaration = ("FEAT".into(), vec!["VikingBonusFeatChoice".into()], Vec::new());
+        for files in [[older, newer], [newer, older]] {
+            let decls = category_declarations(&tree_of(&files, &[("older", "2015-07"), ("newer", "2017-02")]));
+            assert_eq!(decls.get("viking_bonus_feat"), Some(&want), "either file order");
+        }
+        assert_eq!(category_declarations(&tree_of(&[older, newer], &[("older", "2017-02"), ("newer", "2017-02")])).get("viking_bonus_feat"), None, "one date");
+        assert_eq!(category_declarations(&tree_of(&[older, newer], &[("newer", "2017-02")])).get("viking_bonus_feat"), None, "an undated book");
     }
 
     #[test]

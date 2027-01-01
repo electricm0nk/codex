@@ -1,0 +1,64 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-15T20:51:08Z",
+  "data": {
+    "key": "Medusa Bloodrager Bloodline ~ True Petrification",
+    "name": "True Petrification",
+    "class": "Bloodrager",
+    "description": "At 20th level, you can use your gaze bloodline ability to permanently turn a creature to stone, as flesh to stone. You can still use the less powerful versions of your gaze if you do not wish to turn the target to stone, but you must declare this at the time of the attack.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Medusa Bloodrager Bloodline ~ True Petrification"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.17"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Class Feature.Bloodrager Class Feature.Medusa Bloodrager Bloodline ~ Power LVL 20.Bloodrager Bloodline Power.SpecialAttack.Supernatural"
+      },
+      {
+        "key": "PREABILITY",
+        "value": "1,CATEGORY=Special Ability,Bloodrager Bloodline ~ Medusa"
+      },
+      {
+        "key": "PREVARGTEQ",
+        "value": "Bloodrager_Medusa_BloodlineProgressionLVL,20"
+      },
+      {
+        "key": "DEFINE",
+        "value": "Bloodrager_Medusa_BloodlinePower20LVL|0"
+      },
+      {
+        "key": "DESC",
+        "value": "At 20th level, you can use your gaze bloodline ability to permanently turn a creature to stone, as flesh to stone. You can still use the less powerful versions of your gaze if you do not wish to turn the target to stone, but you must declare this at the time of the attack."
+      },
+      {
+        "key": "ASPECT",
+        "value": "ChildAbility|MedusaBloodragerBloodlinePowers"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/heroes_of_golarion/heog_abilities_class.lst",
+    "sha256": "dd1cf1089516e3f51a57c06da70954c3cf2a4c255ab95ce00245c90d81d0aeac",
+    "line": 93,
+    "record_key": "Medusa Bloodrager Bloodline ~ True Petrification"
+  },
+  "wiring_class": "computed",
+  "wiring_class_signals": [
+    "computed:pre_guard"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

@@ -1,0 +1,47 @@
+{
+  "codex_generated_name": false,
+  "completeness": "full",
+  "data": {
+    "category": "MagicItems",
+    "cost_gp": 2400.0,
+    "description": "At start of day, owner rolls 3 d20s, keeping the results. During the day, owner can replace a d20 roll with one of these results.",
+    "key": "Charm of the Thriceborn",
+    "name": "Charm of the Thriceborn",
+    "raw_bonus_chains": [],
+    "raw_tokens": [
+      {
+        "key": "TYPE",
+        "value": "Magic.Wondrous"
+      },
+      {
+        "key": "COST",
+        "value": "2400"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.25"
+      },
+      {
+        "key": "SPROP",
+        "value": "At start of day, owner rolls 3 d20s, keeping the results. During the day, owner can replace a d20 roll with one of these results."
+      }
+    ],
+    "weight_lbs": null
+  },
+  "ingested_at": "2026-12-24T03:03:29Z",
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "population": "in_scope",
+  "source": {
+    "kind": "lst_token",
+    "line": 3,
+    "path": "pathfinder/paizo/player_companion/legacy_of_the_first_world/lotfw_equip_magic_items.lst",
+    "record_key": "Charm of the Thriceborn",
+    "sha256": "00ab38a986478fc915cd10fe02c9c86169cf435b9e1c780600cd77016513850c"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:literal_magnitudes_only"
+  ]
+}

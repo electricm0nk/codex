@@ -1,0 +1,92 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T06:47:31Z",
+  "data": {
+    "key": "Monk Archetype ~ Terra-Cotta Monk",
+    "name": "Terra-Cotta Monk",
+    "class": "Monk Archetype",
+    "description": "Possessing a natural affinity for all things earthen, Terra-Cotta Monks are experts at turning the stone around them against their enemies.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Monk Archetype ~ Terra-Cotta Monk"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Archetype"
+      },
+      {
+        "key": "TYPE",
+        "value": "Archetype.MonkArchetype.MonkEvasion.MonkHighJump.MonkImprovedEvasion.MonkAbundantStep.MonkQuiveringPalm.MonkEmptyBody"
+      },
+      {
+        "key": "PRECLASS",
+        "value": "1,Monk=1"
+      },
+      {
+        "key": "PREMULT",
+        "value": "1,[PREABILITY:1,CATEGORY=Archetype,Monk Archetype ~ Terra-Cotta Monk],[!PREABILITY:1,CATEGORY=Archetype,TYPE.MonkEvasion,TYPE.MonkHighJump,TYPE.MonkImprovedEvasion,TYPE.MonkAbundantStep,TYPE.MonkQuiveringPalm,TYPE.MonkEmptyBody]"
+      },
+      {
+        "key": "DESC",
+        "value": "Possessing a natural affinity for all things earthen, Terra-Cotta Monks are experts at turning the stone around them against their enemies."
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Terra-Cotta Monk ~ Class Skills|PRECLASS:1,Monk=1"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Terra-Cotta Monk ~ Trap Intuition|PRECLASS:1,Monk=2"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Terra-Cotta Monk ~ Stone Grip|PRECLASS:1,Monk=5"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Terra-Cotta Monk ~ Trap Dodge|PRECLASS:1,Monk=10"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Terra-Cotta Monk ~ Sudden Adit|PRECLASS:1,Monk=12"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Terra-Cotta Monk ~ Petrifying Strike|PRECLASS:1,Monk=15"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Terra-Cotta Monk ~ Rainmaker|PRECLASS:1,Monk=19"
+      },
+      {
+        "key": "COST",
+        "value": "0"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.22"
+      },
+      {
+        "key": "ASPECT",
+        "value": "Archetype Base Class|Monk"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/dungeoneers_handbook/dh_abilities_class.lst",
+    "sha256": "9a1163c48c3c793d5e274e7e7d7582b63f0b9d0fce8d41e90ccebd64693f4976",
+    "line": 27,
+    "record_key": "Monk Archetype ~ Terra-Cotta Monk"
+  },
+  "wiring_class": "computed",
+  "wiring_class_signals": [
+    "computed:pre_guard"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

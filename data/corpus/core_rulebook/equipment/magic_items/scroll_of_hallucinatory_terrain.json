@@ -5,7 +5,7 @@
     "cost_gp": 700.0,
     "description": "Makes one type of terrain appear like another (field as forest, or the like).",
     "key": "Scroll of Hallucinatory Terrain",
-    "name": "Scroll",
+    "name": "Scroll of Hallucinatory Terrain",
     "raw_bonus_chains": [],
     "raw_tokens": [
       {

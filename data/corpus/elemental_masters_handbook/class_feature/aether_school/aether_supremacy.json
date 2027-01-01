@@ -1,0 +1,75 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T06:47:31Z",
+  "data": {
+    "key": "Aether School ~ Aether Supremacy",
+    "name": "Aether Supremacy",
+    "class": "Aether School",
+    "description": "You gain a +%1 enhancement bonus on Sleight of Hand checks. In addition, you can cast mage hand at will as a spell-like ability that uses your caster level.|2+WizardLVL/5 You can attempt Sleight of Hand checks against a target within 30 feet, though the skill check DC increases by 5, and any creature within line of sight of either you or the target can attempt an opposed Perception check to notice the attempt.|PRECLASS:1,Wizard=5 You can attempt a Sleight of Hand check as a move action with only a -10 penalty.|PRECLASS:1,Wizard=10 Whenever you attempt a Sleight of Hand check, assume the roll resulted in a natural 20.|PRECLASS:1,Wizard=20",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Aether School ~ Aether Supremacy"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "WizardClassFeatures.SpecialQuality.Supernatural"
+      },
+      {
+        "key": "SPELLS",
+        "value": "Innate|TIMES=ATWILL|CASTERLEVEL=WizardLVL|Mage Hand"
+      },
+      {
+        "key": "DESC",
+        "value": "You gain a +%1 enhancement bonus on Sleight of Hand checks. In addition, you can cast mage hand at will as a spell-like ability that uses your caster level.|2+WizardLVL/5"
+      },
+      {
+        "key": "DESC",
+        "value": "You can attempt Sleight of Hand checks against a target within 30 feet, though the skill check DC increases by 5, and any creature within line of sight of either you or the target can attempt an opposed Perception check to notice the attempt.|PRECLASS:1,Wizard=5"
+      },
+      {
+        "key": "DESC",
+        "value": "You can attempt a Sleight of Hand check as a move action with only a -10 penalty.|PRECLASS:1,Wizard=10"
+      },
+      {
+        "key": "DESC",
+        "value": "Whenever you attempt a Sleight of Hand check, assume the roll resulted in a natural 20.|PRECLASS:1,Wizard=20"
+      },
+      {
+        "key": "BONUS",
+        "value": "SKILL|Sleight of Hand|2+WizardLVL/5|TYPE=Enhancement"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.20"
+      },
+      {
+        "key": "PREVARLT",
+        "value": "Wizard_CF_SchoolPower1,1"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/elemental_masters_handbook/emh_abilities_class.lst",
+    "sha256": "ba9afb047cece05f5a5c4e31b6173fdd3593f563fd2f5d315fccde12f8a99b05",
+    "line": 285,
+    "record_key": "Aether School ~ Aether Supremacy"
+  },
+  "wiring_class": "computed",
+  "wiring_class_signals": [
+    "computed:pre_guard",
+    "derived:bonus",
+    "derived:prose_formula_segment",
+    "derived:spells"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

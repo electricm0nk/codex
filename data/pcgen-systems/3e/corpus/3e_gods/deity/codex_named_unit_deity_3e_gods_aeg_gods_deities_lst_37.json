@@ -1,0 +1,71 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-26T22:39:05Z",
+  "data": {
+    "key": "Codex-Named Unit (deity_3e_gods_aeg_gods_deities_lst_37)",
+    "name": "Codex-Named Unit (deity_3e_gods_aeg_gods_deities_lst_37)",
+    "raw_tokens": [
+      {
+        "key": "NAMEISPI",
+        "value": "YES"
+      },
+      {
+        "key": "DOMAINS",
+        "value": "Animal,Nature,Protection,War"
+      },
+      {
+        "key": "FACT",
+        "value": "Symbol|Stones, or crystals, orbiting a glowing green sphere"
+      },
+      {
+        "key": "FACT",
+        "value": "Title|The Horned Hunter, Guardian of Life"
+      },
+      {
+        "key": "FACT",
+        "value": "Worshippers|Sylvan Forces"
+      },
+      {
+        "key": "FACTSET",
+        "value": "Pantheon|AEG_Gods"
+      },
+      {
+        "key": "DEITYWEAP",
+        "value": "Shortspear|Claw|Bite"
+      },
+      {
+        "key": "ALIGN",
+        "value": "CG"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.152"
+      },
+      {
+        "key": "PREALIGN",
+        "value": "NG,CG,CN"
+      }
+    ],
+    "description": null
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/alderac_entertainment_group/gods/aeg_gods_deities.lst",
+    "sha256": "498d673bcd2ae9d613ffc88e87d697268e3a85674e9de16cc194cc759b295db6",
+    "line": 37,
+    "record_key": "Codex-Named Unit (deity_3e_gods_aeg_gods_deities_lst_37)"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:simple_filename_kind_ingest"
+  ],
+  "license": "PI-REDACTED",
+  "pi_field": "name",
+  "pi_marker": "redacted",
+  "codex_generated_name": true,
+  "rename": {
+    "reason": "name_pi_blocked",
+    "coordinate": "3e_gods:aeg_gods_deities.lst:37"
+  }
+}

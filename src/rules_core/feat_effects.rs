@@ -114,11 +114,34 @@ const TOUGHNESS_HP_BONUS: i16 = 3;
 /// or for any feat this engine does not yet ground. `hit_dice` is the
 /// character's total Hit Dice (Toughness gives `max(3, hit_dice)`).
 pub fn hp_bonus_from_feats(selected_feats: &[String], hit_dice: u8) -> i16 {
+    hp_bonus_from_held_feats(selected_feats, &[], hit_dice)
+}
+
+/// [`hp_bonus_from_feats`] with the feats the character's held records grant and it did not choose
+/// (`granted_feats`, each a feat id tail such as `psionic_talent`), which Psionic Body counts too.
+pub fn hp_bonus_from_held_feats(selected_feats: &[String], granted_feats: &[String], hit_dice: u8) -> i16 {
     let mut bonus = 0;
     if feat_identity::holds(selected_feats, TOUGHNESS_FEAT_KEY) {
         bonus += TOUGHNESS_HP_BONUS.max(i16::from(hit_dice));
     }
-    bonus
+    bonus + psionic_body_hp_bonus(selected_feats, granted_feats)
+}
+
+/// Ultimate Psionics, Psionic Body: "+2 hit points for each psionic feat you have", this one
+/// included. Every held feat counts, chosen or granted, as the record's count over the feat pool
+/// does. A feat is psionic when its converted record carries the `Psionic` tag. 0 when the package
+/// does not load.
+fn psionic_body_hp_bonus(selected_feats: &[String], granted_feats: &[String]) -> i16 {
+    use crate::rules_core::sheet_rule::id_slug;
+    let Ok(package) = crate::rules_core::sheet_rule_package::package() else { return 0 };
+    let held = || selected_feats.iter().chain(granted_feats);
+    let psionic = |feat: &String| {
+        package.find("feat", &id_slug(feat)).and_then(|id| package.rule(id)).is_some_and(|rule| rule.tags.iter().any(|tag| tag == "Psionic"))
+    };
+    if !held().any(|feat| id_slug(feat) == "psionic_body") {
+        return 0;
+    }
+    2 * held().filter(|feat| psionic(feat)).count() as i16
 }
 
 /// The real PF1 Core Rulebook catalog keys for the three save-boosting
@@ -927,6 +950,20 @@ const IMPROVED_CRITICAL_TARGET_CHOICE_SET: &str = "choice:improved_critical_targ
 const SLASHING_GRACE_FEAT_KEY: &str = "Slashing Grace";
 const SLASHING_GRACE_TARGET_CHOICE_SET: &str = "choice:slashing_grace_target";
 
+/// Rapid Reload's and Improved Natural Attack's catalog keys and the weapon each chose. The feat line
+/// prints the pick (`Rapid Reload (Pistol)`, `Improved Natural Attack (Bite)`): the rule is printed,
+/// not simulated, so the sheet's feat line is the reader.
+const RAPID_RELOAD_FEAT_KEY: &str = "Rapid Reload";
+const RAPID_RELOAD_TARGET_CHOICE_SET: &str = "choice:rapid_reload_target";
+const IMPROVED_NATURAL_ATTACK_FEAT_KEY: &str = "Improved Natural Attack";
+const IMPROVED_NATURAL_ATTACK_TARGET_CHOICE_SET: &str = "choice:improved_natural_attack_target";
+
+/// Expanded Knowledge's catalog key and the power it adds to the powers known. The feat line prints
+/// the pick (`Expanded Knowledge (Adapt Body)`): the sheet's feat line is the reader.
+const EXPANDED_KNOWLEDGE_FEAT_KEY: &str = "Expanded Knowledge";
+const EXPANDED_KNOWLEDGE_TARGET_CHOICE_SET: &str = "choice:expanded_knowledge_target";
+const POWER_SELECTION_PREFIX: &str = "power:";
+
 /// Every weapon explicitly named by an Improved Critical selection, deduplicated
 /// case-insensitively, in first-seen order.
 ///
@@ -1060,6 +1097,17 @@ pub fn weapon_proficiency_grants_from_feats(
         grants_simple_tier: holds(SIMPLE_WEAPON_PROFICIENCY_FEAT_KEY),
         named_weapons: dedup_targets(named).into_iter().map(str::to_owned).collect(),
     }
+}
+
+/// The weapons the character's Exotic Weapon Proficiency names, verbatim from each `weapon:<name>`
+/// selection. Empty without the feat or with no recorded target. A weapon whose record makes it
+/// lighter with the feat in it (`damage_total::held_wield_category`) reads this.
+pub fn exotic_weapon_proficiency_targets(selected_feats: &[String], selected_choices: &[SelectedChoice]) -> Vec<String> {
+    if !feat_identity::holds(selected_feats, EXOTIC_WEAPON_PROFICIENCY_FEAT_KEY) {
+        return Vec::new();
+    }
+    let targets = chosen_targets(selected_choices, EXOTIC_WEAPON_PROFICIENCY_TARGET_CHOICE_SET, WEAPON_SELECTION_PREFIX);
+    dedup_targets(targets).into_iter().map(str::to_owned).collect()
 }
 
 /// Weapon Finesse's catalog key. It takes no target: unlike the five
@@ -1539,6 +1587,8 @@ pub enum ChooserTargetKind {
     Skill,
     /// A school of magic, e.g. `school:Evocation`.
     SpellSchool,
+    /// A psionic power, e.g. `power:Adapt Body`.
+    Power,
 }
 
 /// One chooser feat's complete Mechanism-B contract: how to recognise the
@@ -1569,8 +1619,10 @@ pub struct ChooserFeatContract {
 /// **Deliberately not the corpus-wide set of `CHOOSE:` feats.** Many more
 /// corpus feats carry a `CHOOSE:` token, but a target recorded for a feat no
 /// producer reads would be decorative -- it would render in a UI and change
-/// nothing. This table is exactly the feats with a live producer above, so
-/// anything a caller records against it reaches real arithmetic.
+/// nothing. This table is the feats with a live producer above, plus the
+/// feats whose rule the sheet prints with its pick and computes nothing from
+/// (Rapid Reload, Improved Natural Attack, Expanded Knowledge): there the printed feat line is
+/// the reader.
 ///
 /// Every field references the same private constant its producer uses rather
 /// than repeating the literal, so a contract cannot drift from the code that
@@ -1637,6 +1689,19 @@ pub const CHOOSER_FEAT_CONTRACTS: &[ChooserFeatContract] = &[
         selection_prefix: WEAPON_SELECTION_PREFIX,
         target_kind: ChooserTargetKind::Weapon,
     },
+    ChooserFeatContract {
+        feat_key: RAPID_RELOAD_FEAT_KEY,
+        choice_set_id: RAPID_RELOAD_TARGET_CHOICE_SET,
+        selection_prefix: WEAPON_SELECTION_PREFIX,
+        target_kind: ChooserTargetKind::Weapon,
+    },
+    // A natural attack (Bite, Claw) is a weapon target here, as Weapon Focus (Bite) already is.
+    ChooserFeatContract {
+        feat_key: IMPROVED_NATURAL_ATTACK_FEAT_KEY,
+        choice_set_id: IMPROVED_NATURAL_ATTACK_TARGET_CHOICE_SET,
+        selection_prefix: WEAPON_SELECTION_PREFIX,
+        target_kind: ChooserTargetKind::Weapon,
+    },
     // The two proficiency-granting chooser feats. Simple Weapon
     // Proficiency is deliberately absent: it grants a whole tier and
     // carries no `CHOOSE:` token, so offering a weapon picker for it would
@@ -1652,6 +1717,12 @@ pub const CHOOSER_FEAT_CONTRACTS: &[ChooserFeatContract] = &[
         choice_set_id: EXOTIC_WEAPON_PROFICIENCY_TARGET_CHOICE_SET,
         selection_prefix: WEAPON_SELECTION_PREFIX,
         target_kind: ChooserTargetKind::Weapon,
+    },
+    ChooserFeatContract {
+        feat_key: EXPANDED_KNOWLEDGE_FEAT_KEY,
+        choice_set_id: EXPANDED_KNOWLEDGE_TARGET_CHOICE_SET,
+        selection_prefix: POWER_SELECTION_PREFIX,
+        target_kind: ChooserTargetKind::Power,
     },
 ];
 
@@ -1805,11 +1876,12 @@ pub fn chosen_feat_targets(
 // §24: no interpreter, one corpus-verified formula per feat, each pinned by its
 // own test.
 //
-// **The ledger, as of 2026-08-01: 24 of ARG's 49 move a number, 25 do not.**
+// **The ledger: 26 of ARG's 49 move a number, 23 do not (24 and 25 on 2026-08-01, before two feats' FEAT target resolved).**
 // Derived, not declared: `tests/corpus_catalogs/race_guide_and_unchained_feats_apply_their_bonuses.rs`'s
-// `twenty_four_of_args_forty_nine_unconditionally_bonused_feats_now_move_a_number`
+// `twenty_six_of_args_forty_nine_unconditionally_bonused_feats_now_move_a_number`
 // runs the real pipeline once per catalog key and fails if the count drifts in
-// either direction. The 25 still deferred, by the engine dimension that does not
+// either direction. The still-deferred feats (Gnome Weapon Focus and Tree Hanger move a number and are in
+// no row below), by the engine dimension that does not
 // exist for them:
 //
 // | dimension that does not exist | feats |
@@ -2732,6 +2804,28 @@ mod tests {
     #[test]
     fn grounds_toughness_from_the_engine_token_shape_too() {
         assert_eq!(hp_bonus_from_feats(&["feat:toughness".to_owned()], 1), 3);
+    }
+
+    /// Ultimate Psionics, Psionic Body: +2 hit points for each psionic feat, this one included.
+    #[test]
+    fn psionic_body_adds_two_hit_points_per_psionic_feat() {
+        let feats = |list: &[&str]| list.iter().map(|f| (*f).to_owned()).collect::<Vec<String>>();
+        assert_eq!(hp_bonus_from_feats(&feats(&["feat:psionic_body"]), 5), 2);
+        assert_eq!(hp_bonus_from_feats(&feats(&["feat:psionic_body", "feat:psionic_meditation"]), 5), 4);
+        assert_eq!(hp_bonus_from_feats(&feats(&["feat:psionic_meditation"]), 5), 0, "no Psionic Body, no bonus");
+        assert_eq!(hp_bonus_from_feats(&feats(&["feat:psionic_body", "feat:toughness"]), 5), 2 + 5, "Toughness is not psionic");
+    }
+
+    /// Psionic Body counts every psionic feat the character holds, as its record's count over the feat
+    /// pool does: a feat a class feature grants counts beside the chosen ones, and a granted Psionic
+    /// Body counts itself.
+    #[test]
+    fn psionic_body_counts_granted_psionic_feats_too() {
+        let feats = |list: &[&str]| list.iter().map(|f| (*f).to_owned()).collect::<Vec<String>>();
+        assert_eq!(hp_bonus_from_held_feats(&feats(&["feat:psionic_body"]), &feats(&["psionic_talent"]), 5), 4);
+        assert_eq!(hp_bonus_from_held_feats(&[], &feats(&["psionic_body", "psionic_talent"]), 5), 4);
+        assert_eq!(hp_bonus_from_held_feats(&[], &feats(&["psionic_talent"]), 5), 0, "no Psionic Body, no bonus");
+        assert_eq!(hp_bonus_from_held_feats(&feats(&["feat:psionic_body"]), &[], 5), hp_bonus_from_feats(&feats(&["feat:psionic_body"]), 5));
     }
 
     /// The fold must not turn a *different* feat into Toughness.
@@ -4068,6 +4162,19 @@ mod chooser_feat_contract_tests {
             assert_eq!(resolved[0].target_kind, kind, "{feat} target kind");
             assert_eq!(resolved[0].targets.len(), 1, "{feat} must carry its target");
         }
+    }
+
+    /// Expanded Knowledge's pick is a power (`APPLIEDTO:Adapt Body`): its own choice set holds it, and
+    /// the engine resolves it as a power target, so the feat line can print it.
+    #[test]
+    fn expanded_knowledge_holds_its_chosen_power() {
+        let resolved = chosen_feat_targets(
+            &feats(&["Expanded Knowledge"]),
+            &[choice("choice:expanded_knowledge_target", "power:Adapt Body")],
+        );
+        assert_eq!(resolved.len(), 1);
+        assert_eq!(format!("{:?}", resolved[0].target_kind), "Power");
+        assert_eq!(resolved[0].targets, vec!["Adapt Body".to_owned()]);
     }
 
     /// A target recorded against the wrong choice set must not be picked up

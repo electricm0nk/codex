@@ -1,0 +1,48 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T18:02:52Z",
+  "data": {
+    "key": "Activated Rage Implant",
+    "name": "Activated Rage Implant",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "VISIBLE",
+        "value": "NO"
+      },
+      {
+        "key": "TEMPBONUS",
+        "value": "PC|SAVE|Will|2|TYPE=CyberRage"
+      },
+      {
+        "key": "TEMPBONUS",
+        "value": "PC|COMBAT|AC|-2|TYPE=CyberRage"
+      },
+      {
+        "key": "TEMPBONUS",
+        "value": "PC|STAT|CON,STR|4|TYPE=CyberRage"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "modern/wizards_of_the_coast/msrd/future/future_cybernetics/futurecybernetics_abilities.lst",
+    "sha256": "0f6aebf8224c8534aaffc63d7dd6c65346a3ccab9aeb62091e65cc2f481092a6",
+    "line": 7,
+    "record_key": "Activated Rage Implant"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

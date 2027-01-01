@@ -1,0 +1,56 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:30:33Z",
+  "data": {
+    "key": "Tainted Warrior ~ Damage Reduction",
+    "name": "Damage Reduction",
+    "description": "At 2nd level, a tainted warrior gains damage reduction 1/good. The value of the character's damage reduction increases by 1 point at every even-numbered level thereafter.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Tainted Warrior ~ Damage Reduction"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Tainted WarriorClassFeature.SpecialQuality.Extraordinary"
+      },
+      {
+        "key": "DEFINE",
+        "value": "TaintedWarriorDR|0"
+      },
+      {
+        "key": "DESC",
+        "value": "At 2nd level, a tainted warrior gains damage reduction 1/good. The value of the character's damage reduction increases by 1 point at every even-numbered level thereafter."
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|TaintedWarriorDR|TaintedWarriorLVL/2"
+      },
+      {
+        "key": "DR",
+        "value": "TaintedWarriorDR/6"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/wizards_of_the_coast/unearthed_arcana/ua_abilities_class.lst",
+    "sha256": "879da9ab9dad462548fe120ed788dd1e5e70ddcc61cbfeaffc36cfa0bc9aa7db",
+    "line": 401,
+    "record_key": "Tainted Warrior ~ Damage Reduction"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

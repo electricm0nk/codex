@@ -1,0 +1,679 @@
+{
+  "format": "codex.rules_tables/1",
+  "table": "second_darkness_ap17/monster_data/MONSTERS",
+  "licence": {
+    "license": "OGL",
+    "book": "second_darkness_ap17",
+    "screen": "pi_screening::classify_field",
+    "pi_hits": [],
+    "redacted": []
+  },
+  "rows": [
+    {
+      "key": "Banshee",
+      "name": "Banshee",
+      "size": "M",
+      "speeds": [
+        {
+          "mode": "Fly",
+          "feet": 60
+        }
+      ],
+      "race_type": "Undead",
+      "race_subtype": "Incorporeal",
+      "challenge_rating": "13",
+      "monster_class": "Undead:14",
+      "source_page": "p.80",
+      "natural_attacks": [
+        {
+          "name": "Touch",
+          "damage_dice": "3d6"
+        }
+      ],
+      "stat_adjustments": [
+        {
+          "ability": "DEX",
+          "amount": 22
+        },
+        {
+          "ability": "INT",
+          "amount": -6
+        },
+        {
+          "ability": "WIS",
+          "amount": 10
+        },
+        {
+          "ability": "CHA",
+          "amount": 10
+        }
+      ],
+      "has_spell_like_abilities": false,
+      "sla_cl_token": null,
+      "spell_like_abilities": [],
+      "ability_keys": [
+        "Banshee ~ Hear Heartbeat",
+        "Banshee ~ Unholy Fortitude",
+        "Banshee ~ Wail",
+        "Banshee ~ Fear",
+        "Banshee ~ Sunlight Powerlessness"
+      ],
+      "external_ability_refs": [
+        "Flight Maneuverability",
+        "Immunity To Critical Hits",
+        "Immunity To Death Effects",
+        "Immunity To Disease",
+        "Immunity To Energy Drain",
+        "Immunity to Mind-Affecting Effects",
+        "Immunity To Poison",
+        "Immunity To Sleep",
+        "Immunity To Sonic",
+        "Immunity To Stunning"
+      ],
+      "source_file": "ap17_races",
+      "source_line": 7
+    },
+    {
+      "key": "Leucrotta",
+      "name": "Leucrotta",
+      "size": "L",
+      "speeds": [
+        {
+          "mode": "Walk",
+          "feet": 80
+        },
+        {
+          "mode": "Climb",
+          "feet": 50
+        }
+      ],
+      "race_type": "Magical Beast",
+      "race_subtype": null,
+      "challenge_rating": "5",
+      "monster_class": "Magical Beast:6",
+      "source_page": "p.82",
+      "natural_attacks": [
+        {
+          "name": "Bite",
+          "damage_dice": "2d6"
+        },
+        {
+          "name": "Kick",
+          "damage_dice": "1d6"
+        }
+      ],
+      "stat_adjustments": [
+        {
+          "ability": "STR",
+          "amount": 10
+        },
+        {
+          "ability": "DEX",
+          "amount": 2
+        },
+        {
+          "ability": "CON",
+          "amount": 8
+        },
+        {
+          "ability": "WIS",
+          "amount": 4
+        },
+        {
+          "ability": "CHA",
+          "amount": 6
+        }
+      ],
+      "has_spell_like_abilities": false,
+      "sla_cl_token": null,
+      "spell_like_abilities": [],
+      "ability_keys": [
+        "Lure",
+        "Powerful Bite",
+        "Voice Mimicry"
+      ],
+      "external_ability_refs": [
+        "Immunity To Disease",
+        "Immunity To Poison",
+        "Scent"
+      ],
+      "source_file": "ap17_races",
+      "source_line": 8
+    },
+    {
+      "key": "Mandragora",
+      "name": "Mandragora",
+      "size": "S",
+      "speeds": [
+        {
+          "mode": "Walk",
+          "feet": 40
+        },
+        {
+          "mode": "Burrow",
+          "feet": 10
+        },
+        {
+          "mode": "Climb",
+          "feet": 40
+        }
+      ],
+      "race_type": "Plant",
+      "race_subtype": null,
+      "challenge_rating": "4",
+      "monster_class": "Plant:5",
+      "source_page": "p.84",
+      "natural_attacks": [
+        {
+          "name": "Vine Whip",
+          "damage_dice": "1d4"
+        },
+        {
+          "name": "Bite",
+          "damage_dice": "1d4"
+        }
+      ],
+      "stat_adjustments": [
+        {
+          "ability": "STR",
+          "amount": 6
+        },
+        {
+          "ability": "CON",
+          "amount": 6
+        },
+        {
+          "ability": "DEX",
+          "amount": 12
+        },
+        {
+          "ability": "INT",
+          "amount": -2
+        },
+        {
+          "ability": "WIS",
+          "amount": 2
+        }
+      ],
+      "has_spell_like_abilities": false,
+      "sla_cl_token": null,
+      "spell_like_abilities": [],
+      "ability_keys": [
+        "Blood Drain ~ Mandragora",
+        "Shriek ~ Mandragora",
+        "Vulnerability To Darkness"
+      ],
+      "external_ability_refs": [
+        "Fast Healing",
+        "Immunity To Critical Hits",
+        "Immunity to Mind-Affecting Effects",
+        "Immunity To Paralysis",
+        "Immunity To Poison",
+        "Immunity To Polymorph",
+        "Immunity To Sleep",
+        "Immunity To Stunning",
+        "Poison",
+        "Resistance To Acid",
+        "Resistance To Cold",
+        "Resistance To Electricity"
+      ],
+      "source_file": "ap17_races",
+      "source_line": 9
+    },
+    {
+      "key": "Menotherian",
+      "name": "Menotherian",
+      "size": "L",
+      "speeds": [
+        {
+          "mode": "Walk",
+          "feet": 50
+        },
+        {
+          "mode": "Climb",
+          "feet": 20
+        },
+        {
+          "mode": "Fly",
+          "feet": 50
+        }
+      ],
+      "race_type": "Outsider",
+      "race_subtype": "Chaotic|Elf|Extraplanar|Shapechanger",
+      "challenge_rating": "15",
+      "monster_class": "Outsider (Fort/Ref):14",
+      "source_page": "p.86",
+      "natural_attacks": [
+        {
+          "name": "Sting",
+          "damage_dice": "2d10"
+        },
+        {
+          "name": "Claw",
+          "damage_dice": "1d4"
+        },
+        {
+          "name": "Bite",
+          "damage_dice": "1d8"
+        }
+      ],
+      "stat_adjustments": [
+        {
+          "ability": "STR",
+          "amount": 18
+        },
+        {
+          "ability": "CON",
+          "amount": 18
+        },
+        {
+          "ability": "DEX",
+          "amount": 10
+        },
+        {
+          "ability": "CHA",
+          "amount": 10
+        },
+        {
+          "ability": "INT",
+          "amount": 8
+        },
+        {
+          "ability": "WIS",
+          "amount": 8
+        }
+      ],
+      "has_spell_like_abilities": false,
+      "sla_cl_token": null,
+      "spell_like_abilities": [
+        {
+          "label": "Innate",
+          "times": "ATWILL",
+          "time_unit": null,
+          "caster_level_token": "(max(TL,1))",
+          "spell": "Dimension Door",
+          "save_dc_token": null
+        },
+        {
+          "label": "Innate",
+          "times": "ATWILL",
+          "time_unit": null,
+          "caster_level_token": "(max(TL,1))",
+          "spell": "Dispel Magic",
+          "save_dc_token": null
+        },
+        {
+          "label": "Innate",
+          "times": "ATWILL",
+          "time_unit": null,
+          "caster_level_token": "(max(TL,1))",
+          "spell": "Lover's Vengeance",
+          "save_dc_token": "13+CHA"
+        },
+        {
+          "label": "Innate",
+          "times": "ATWILL",
+          "time_unit": null,
+          "caster_level_token": "(max(TL,1))",
+          "spell": "Message",
+          "save_dc_token": null
+        },
+        {
+          "label": "Innate",
+          "times": "ATWILL",
+          "time_unit": null,
+          "caster_level_token": "(max(TL,1))",
+          "spell": "Neutralize Poison",
+          "save_dc_token": null
+        },
+        {
+          "label": "Innate",
+          "times": "ATWILL",
+          "time_unit": null,
+          "caster_level_token": "(max(TL,1))",
+          "spell": "Rage",
+          "save_dc_token": null
+        },
+        {
+          "label": "Innate",
+          "times": "ATWILL",
+          "time_unit": null,
+          "caster_level_token": "(max(TL,1))",
+          "spell": "Secret Speech",
+          "save_dc_token": "12+CHA"
+        },
+        {
+          "label": "Innate",
+          "times": "5",
+          "time_unit": null,
+          "caster_level_token": "(max(TL,1))",
+          "spell": "Cat's Grace",
+          "save_dc_token": null
+        },
+        {
+          "label": "Innate",
+          "times": "5",
+          "time_unit": null,
+          "caster_level_token": "(max(TL,1))",
+          "spell": "Crushing Despair",
+          "save_dc_token": "14+CHA"
+        },
+        {
+          "label": "Innate",
+          "times": "5",
+          "time_unit": null,
+          "caster_level_token": "(max(TL,1))",
+          "spell": "Cure Moderate Wounds",
+          "save_dc_token": "12+CHA"
+        },
+        {
+          "label": "Innate",
+          "times": "5",
+          "time_unit": null,
+          "caster_level_token": "(max(TL,1))",
+          "spell": "Remove Disease",
+          "save_dc_token": null
+        },
+        {
+          "label": "Innate",
+          "times": "5",
+          "time_unit": null,
+          "caster_level_token": "(max(TL,1))",
+          "spell": "Suggestion",
+          "save_dc_token": "13+CHA"
+        },
+        {
+          "label": "Innate",
+          "times": "5",
+          "time_unit": null,
+          "caster_level_token": "(max(TL,1))",
+          "spell": "Summon Swarm",
+          "save_dc_token": null
+        },
+        {
+          "label": "Innate",
+          "times": "5",
+          "time_unit": null,
+          "caster_level_token": "(max(TL,1))",
+          "spell": "Telekinesis",
+          "save_dc_token": null
+        },
+        {
+          "label": "Innate",
+          "times": "5",
+          "time_unit": null,
+          "caster_level_token": "(max(TL,1))",
+          "spell": "Teleport",
+          "save_dc_token": null
+        },
+        {
+          "label": "Innate",
+          "times": "5",
+          "time_unit": null,
+          "caster_level_token": "(max(TL,1))",
+          "spell": "Wall of Thorns",
+          "save_dc_token": null
+        },
+        {
+          "label": "Innate",
+          "times": "1",
+          "time_unit": null,
+          "caster_level_token": "(max(TL,1))",
+          "spell": "Heal",
+          "save_dc_token": "16+CHA"
+        },
+        {
+          "label": "Innate",
+          "times": "1",
+          "time_unit": null,
+          "caster_level_token": "(max(TL,1))",
+          "spell": "Insect Plague",
+          "save_dc_token": null
+        },
+        {
+          "label": "Innate",
+          "times": "1",
+          "time_unit": null,
+          "caster_level_token": "(max(TL,1))",
+          "spell": "Scrying",
+          "save_dc_token": "14+CHA"
+        }
+      ],
+      "ability_keys": [
+        "Alluring Scent",
+        "Alternate Form ~ Menotherian",
+        "Implant Swarm",
+        "Mind Control"
+      ],
+      "external_ability_refs": [
+        "Flight Maneuverability",
+        "Immunity To Disease",
+        "Poison",
+        "Resistance To Electricity",
+        "Resistance To Fire",
+        "Telepathy"
+      ],
+      "source_file": "ap17_races",
+      "source_line": 10
+    },
+    {
+      "key": "Treerazer",
+      "name": "Treerazer",
+      "size": "H",
+      "speeds": [
+        {
+          "mode": "Walk",
+          "feet": 60
+        },
+        {
+          "mode": "Fly",
+          "feet": 40
+        }
+      ],
+      "race_type": "Outsider",
+      "race_subtype": "Demon|Native",
+      "challenge_rating": "25",
+      "monster_class": "Outsider (Fort/Ref):31",
+      "source_page": "p.88",
+      "natural_attacks": [
+        {
+          "name": "Claw",
+          "damage_dice": "1d8"
+        },
+        {
+          "name": "Bite",
+          "damage_dice": "2d6"
+        },
+        {
+          "name": "Wing",
+          "damage_dice": "1d8"
+        }
+      ],
+      "stat_adjustments": [
+        {
+          "ability": "STR",
+          "amount": 26
+        },
+        {
+          "ability": "DEX",
+          "amount": 20
+        },
+        {
+          "ability": "CON",
+          "amount": 28
+        },
+        {
+          "ability": "INT",
+          "amount": 10
+        },
+        {
+          "ability": "WIS",
+          "amount": 14
+        },
+        {
+          "ability": "CHA",
+          "amount": 14
+        }
+      ],
+      "has_spell_like_abilities": true,
+      "sla_cl_token": "20",
+      "spell_like_abilities": [
+        {
+          "label": "Innate",
+          "times": "ATWILL",
+          "time_unit": null,
+          "caster_level_token": "20",
+          "spell": "Antiplant Shell",
+          "save_dc_token": null
+        },
+        {
+          "label": "Innate",
+          "times": "ATWILL",
+          "time_unit": null,
+          "caster_level_token": "20",
+          "spell": "Contagion",
+          "save_dc_token": "10+CHA"
+        },
+        {
+          "label": "Innate",
+          "times": "ATWILL",
+          "time_unit": null,
+          "caster_level_token": "20",
+          "spell": "Desecrate",
+          "save_dc_token": null
+        },
+        {
+          "label": "Innate",
+          "times": "ATWILL",
+          "time_unit": null,
+          "caster_level_token": "20",
+          "spell": "Detect Good",
+          "save_dc_token": null
+        },
+        {
+          "label": "Innate",
+          "times": "ATWILL",
+          "time_unit": null,
+          "caster_level_token": "20",
+          "spell": "Detect Law",
+          "save_dc_token": null
+        },
+        {
+          "label": "Innate",
+          "times": "ATWILL",
+          "time_unit": null,
+          "caster_level_token": "20",
+          "spell": "Dispel Magic (Greater)",
+          "save_dc_token": null
+        },
+        {
+          "label": "Innate",
+          "times": "ATWILL",
+          "time_unit": null,
+          "caster_level_token": "20",
+          "spell": "Telekinesis",
+          "save_dc_token": "10+CHA"
+        },
+        {
+          "label": "Innate",
+          "times": "ATWILL",
+          "time_unit": null,
+          "caster_level_token": "20",
+          "spell": "Teleport (Greater)",
+          "save_dc_token": null
+        },
+        {
+          "label": "Innate",
+          "times": "ATWILL",
+          "time_unit": null,
+          "caster_level_token": "20",
+          "spell": "Unholy Aura",
+          "save_dc_token": null
+        },
+        {
+          "label": "Innate",
+          "times": "ATWILL",
+          "time_unit": null,
+          "caster_level_token": "20",
+          "spell": "Unholy Blight",
+          "save_dc_token": null
+        },
+        {
+          "label": "Innate",
+          "times": "ATWILL",
+          "time_unit": null,
+          "caster_level_token": "20",
+          "spell": "Water Breathing",
+          "save_dc_token": null
+        },
+        {
+          "label": "Innate",
+          "times": "3",
+          "time_unit": null,
+          "caster_level_token": "20",
+          "spell": "Control Plants",
+          "save_dc_token": "10+CHA"
+        },
+        {
+          "label": "Innate",
+          "times": "3",
+          "time_unit": null,
+          "caster_level_token": "20",
+          "spell": "Dispel Magic (Greater)",
+          "save_dc_token": "10+CHA"
+        },
+        {
+          "label": "Innate",
+          "times": "3",
+          "time_unit": null,
+          "caster_level_token": "20",
+          "spell": "Wall of Thorns",
+          "save_dc_token": null
+        },
+        {
+          "label": "Innate",
+          "times": "1",
+          "time_unit": null,
+          "caster_level_token": "20",
+          "spell": "Horrid Wilting",
+          "save_dc_token": "10+CHA"
+        },
+        {
+          "label": "Innate",
+          "times": "1",
+          "time_unit": null,
+          "caster_level_token": "20",
+          "spell": "Symbol of Death",
+          "save_dc_token": "10+CHA"
+        },
+        {
+          "label": "Innate",
+          "times": "1",
+          "time_unit": null,
+          "caster_level_token": "20",
+          "spell": "Time Stop",
+          "save_dc_token": null
+        }
+      ],
+      "ability_keys": [
+        "Aura of Corruption",
+        "Freedom of Movement ~ Treerazer",
+        "Summon Demon ~ Treerazer",
+        "Unholy Aura"
+      ],
+      "external_ability_refs": [
+        "Immunity To Disease",
+        "Immunity To Electricity",
+        "Immunity To Poison",
+        "Regeneration",
+        "Resistance To Acid",
+        "Resistance To Cold",
+        "Resistance To Fire",
+        "Telepathy",
+        "True Seeing ~ Constant"
+      ],
+      "source_file": "ap17_races",
+      "source_line": 11
+    }
+  ]
+}

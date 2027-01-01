@@ -1,0 +1,68 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-16T00:51:41Z",
+  "data": {
+    "key": "Ravener Hunter ~ Stone Mystery ~ Shard Explosion",
+    "name": "Shard Explosion",
+    "class": "Inquisitor",
+    "description": "As a swift action, you can cause jagged pieces of stone to explode outward from your body. These shards deal %1d6 points of piercing damage to all creatures within a 10-foot burst. A Reflex save (DC %2) halves this damage. In addition, the broken shards make the area difficult terrain until your next turn. You can use this ability %3 Time(s) per day.|RavenerHunterShardExplosionDamageDice|RavenerHunterRevelationDC|RavenerHunterShardExplosionTimes",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Ravener Hunter ~ Stone Mystery ~ Shard Explosion"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Inquisitor Class Feature.RavenerHunterRevelation.RavenerHunterStoneRevelation.SpecialAttack.Supernatural"
+      },
+      {
+        "key": "DEFINE",
+        "value": "RavenerHunterShardExplosionDamageDice|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "RavenerHunterShardExplosionTimes|0"
+      },
+      {
+        "key": "DESC",
+        "value": "As a swift action, you can cause jagged pieces of stone to explode outward from your body. These shards deal %1d6 points of piercing damage to all creatures within a 10-foot burst. A Reflex save (DC %2) halves this damage. In addition, the broken shards make the area difficult terrain until your next turn. You can use this ability %3 Time(s) per day.|RavenerHunterShardExplosionDamageDice|RavenerHunterRevelationDC|RavenerHunterShardExplosionTimes"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|RavenerHunterShardExplosionDamageDice|max(1,InquisitorLVL/2)"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|RavenerHunterShardExplosionTimes|1+InquisitorLVL/5"
+      },
+      {
+        "key": "TYPE",
+        "value": "PFSLegal"
+      },
+      {
+        "key": "PRETYPE",
+        "value": "1,PFSLegal"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/blood_of_the_beast/botb_abilities_class.lst",
+    "sha256": "d2d24209b4a19a9f3fa7171cd3f015de0fe07c16a9dfeb9ebfa9a54b44707cc6",
+    "line": 541,
+    "record_key": "Ravener Hunter ~ Stone Mystery ~ Shard Explosion"
+  },
+  "wiring_class": "derived",
+  "wiring_class_signals": [
+    "derived:bonus"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

@@ -1,0 +1,30 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-23T19:29:33Z",
+  "data": {
+    "key": "Master Sniper",
+    "category": "Combat",
+    "name": "Master Sniper",
+    "description": "Your sniping is quick enough that you can fire a small volley unnoticed. While hiding, you can make two ranged attacks at your highest attack bonus as a full-round action and then immediately use Stealth again. You take the normal penalties on your Stealth check to remain hidden. Effects that modify sniping apply to this full-round action. These attack rolls take a -2 penalty.",
+    "prerequisites": [
+      "PREABILITY:2,CATEGORY=FEAT,Expert Sniper,Rapid Shot",
+      "PRESKILL:1,Stealth=6",
+      "PRETEXT:Expert Sniper, Rapid Shot, Stealth 6 ranks."
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/dirty_tactics_toolbox/dtt_feats.lst",
+    "sha256": "c4d300c257737d06ce1ca1a668c5404b4bb7db4e6a804cabc1139b8a83d18b23",
+    "line": 37,
+    "record_key": "Master Sniper"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

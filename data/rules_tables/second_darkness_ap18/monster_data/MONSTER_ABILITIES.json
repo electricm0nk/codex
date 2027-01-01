@@ -1,0 +1,360 @@
+{
+  "format": "codex.rules_tables/1",
+  "table": "second_darkness_ap18/monster_data/MONSTER_ABILITIES",
+  "licence": {
+    "license": "OGL",
+    "book": "second_darkness_ap18",
+    "screen": "pi_screening::classify_field",
+    "pi_hits": [],
+    "redacted": []
+  },
+  "rows": [
+    {
+      "key": "Black-Blooded Breath Weapon",
+      "name": "Black-Blooded Breath Weapon",
+      "facet": "SpecialAttack",
+      "delivery": "Supernatural",
+      "traits": [],
+      "description": "Cone of black blood, reflex save (DC %1) for half",
+      "description_variables": [
+        "BlackBloodedBreathWeaponDC"
+      ],
+      "source_page": "p.82",
+      "owners": [],
+      "source_file": "ap18_abilities_race",
+      "source_line": 6,
+      "codex_generated_name": false,
+      "rename_reason": null,
+      "rename_coordinate": null
+    },
+    {
+      "key": "Blood Rain",
+      "name": "Blood Rain",
+      "facet": "SpecialAttack",
+      "delivery": "Supernatural",
+      "traits": [
+        "Aura"
+      ],
+      "description": "Black-blooded creatures constantly leak and spray bursts of freezing black blood (%1 Cold Damage)",
+      "description_variables": [
+        "CON"
+      ],
+      "source_page": "p.82",
+      "owners": [],
+      "source_file": "ap18_abilities_race",
+      "source_line": 7,
+      "codex_generated_name": false,
+      "rename_reason": null,
+      "rename_coordinate": null
+    },
+    {
+      "key": "Tainted Life",
+      "name": "Tainted Life",
+      "facet": "SpecialQuality",
+      "delivery": "Extraordinary",
+      "traits": [
+        "Weakness"
+      ],
+      "description": "The black blood is antithetical to all life and consumes all but the heartiest hosts.",
+      "description_variables": [],
+      "source_page": "p.82",
+      "owners": [],
+      "source_file": "ap18_abilities_race",
+      "source_line": 8,
+      "codex_generated_name": false,
+      "rename_reason": null,
+      "rename_coordinate": null
+    },
+    {
+      "key": "Cold Damage",
+      "name": "Cold Damage",
+      "facet": "SpecialAttack",
+      "delivery": null,
+      "traits": [],
+      "description": "A black-blooded creature deals additional cold damage on all attacks",
+      "description_variables": [],
+      "source_page": "p.82",
+      "owners": [],
+      "source_file": "ap18_abilities_race",
+      "source_line": 9,
+      "codex_generated_name": false,
+      "rename_reason": null,
+      "rename_coordinate": null
+    },
+    {
+      "key": "Immunity To Black Blood",
+      "name": "Immunity To Black Blood",
+      "facet": "SpecialQuality",
+      "delivery": "Extraordinary",
+      "traits": [
+        "Immunity"
+      ],
+      "description": "You are unaffected by black blood",
+      "description_variables": [],
+      "source_page": "p.84",
+      "owners": [
+        "Charda"
+      ],
+      "source_file": "ap18_abilities_race",
+      "source_line": 13,
+      "codex_generated_name": false,
+      "rename_reason": null,
+      "rename_coordinate": null
+    },
+    {
+      "key": "Black Bile",
+      "name": "Black Bile",
+      "facet": "SpecialAttack",
+      "delivery": "Extraordinary",
+      "traits": [],
+      "description": "All chardas retain a store of black blood in muscular organs attached to their mouths.",
+      "description_variables": [],
+      "source_page": "p.84",
+      "owners": [
+        "Charda"
+      ],
+      "source_file": "ap18_abilities_race",
+      "source_line": 14,
+      "codex_generated_name": false,
+      "rename_reason": null,
+      "rename_coordinate": null
+    },
+    {
+      "key": "Blood Bite",
+      "name": "Blood Bite",
+      "facet": "SpecialAttack",
+      "delivery": "Extraordinary",
+      "traits": [
+        "AttackOption"
+      ],
+      "description": "On a successfully bite attack, a charda can choose to deal additional cold damage.",
+      "description_variables": [],
+      "source_page": "p.84",
+      "owners": [
+        "Charda"
+      ],
+      "source_file": "ap18_abilities_race",
+      "source_line": 15,
+      "codex_generated_name": false,
+      "rename_reason": null,
+      "rename_coordinate": null
+    },
+    {
+      "key": "Bile Blast",
+      "name": "Bile Blast",
+      "facet": "SpecialAttack",
+      "delivery": "Extraordinary",
+      "traits": [
+        "AttackOption"
+      ],
+      "description": "A charda can spit a concentrated stream of black blood.",
+      "description_variables": [],
+      "source_page": "p.84",
+      "owners": [
+        "Charda"
+      ],
+      "source_file": "ap18_abilities_race",
+      "source_line": 16,
+      "codex_generated_name": false,
+      "rename_reason": null,
+      "rename_coordinate": null
+    },
+    {
+      "key": "Bile Spray",
+      "name": "Bile Spray",
+      "facet": "SpecialAttack",
+      "delivery": "Extraordinary",
+      "traits": [
+        "AttackOption"
+      ],
+      "description": "Chardas can also unleash a cone of black blood, DC %1",
+      "description_variables": [
+        "BileSprayDC"
+      ],
+      "source_page": "p.84",
+      "owners": [
+        "Charda"
+      ],
+      "source_file": "ap18_abilities_race",
+      "source_line": 17,
+      "codex_generated_name": false,
+      "rename_reason": null,
+      "rename_coordinate": null
+    },
+    {
+      "key": "Blood Born",
+      "name": "Blood Born",
+      "facet": "SpecialQuality",
+      "delivery": "Extraordinary",
+      "traits": [],
+      "description": "The chardas are children of the black blood.",
+      "description_variables": [],
+      "source_page": "p.85",
+      "owners": [
+        "Charda"
+      ],
+      "source_file": "ap18_abilities_race",
+      "source_line": 18,
+      "codex_generated_name": false,
+      "rename_reason": null,
+      "rename_coordinate": null
+    },
+    {
+      "key": "Body Slam",
+      "name": "Body Slam",
+      "facet": "SpecialAttack",
+      "delivery": "Extraordinary",
+      "traits": [
+        "AttackOption"
+      ],
+      "description": "Small and dense, chardas excel at rushing into opponents and bowling them over.",
+      "description_variables": [],
+      "source_page": "p.85",
+      "owners": [
+        "Charda"
+      ],
+      "source_file": "ap18_abilities_race",
+      "source_line": 19,
+      "codex_generated_name": false,
+      "rename_reason": null,
+      "rename_coordinate": null
+    },
+    {
+      "key": "Metalmorph",
+      "name": "Metalmorph",
+      "facet": "SpecialAttack",
+      "delivery": "Supernatural",
+      "traits": [],
+      "description": "A shaitan may touch any single metal object and transform it into any other metal as a standard action",
+      "description_variables": [],
+      "source_page": "p.86",
+      "owners": [
+        "Shaitan"
+      ],
+      "source_file": "ap18_abilities_race",
+      "source_line": 23,
+      "codex_generated_name": false,
+      "rename_reason": null,
+      "rename_coordinate": null
+    },
+    {
+      "key": "Stone Curse",
+      "name": "Stone Curse",
+      "facet": "SpecialAttack",
+      "delivery": "Supernatural",
+      "traits": [
+        "AttackOption"
+      ],
+      "description": "If a shaitan wins a bull rush check and pushes its target into a stone, metal, or crystal barrier, the target must make a DC %1 Reflex save or be forced into the barrier as if the target had cast meld into stone to merge with the object",
+      "description_variables": [
+        "10+(HD/2)+STR"
+      ],
+      "source_page": "p.86",
+      "owners": [
+        "Shaitan"
+      ],
+      "source_file": "ap18_abilities_race",
+      "source_line": 24,
+      "codex_generated_name": false,
+      "rename_reason": null,
+      "rename_coordinate": null
+    },
+    {
+      "key": "Stone Glide",
+      "name": "Stone Glide",
+      "facet": "SpecialQuality",
+      "delivery": "Supernatural",
+      "traits": [],
+      "description": "Shaitans can move through stone, dirt, crystal, or metal as easily as a fish swims through water, using their burrow speed.",
+      "description_variables": [],
+      "source_page": "p.86",
+      "owners": [
+        "Shaitan"
+      ],
+      "source_file": "ap18_abilities_race",
+      "source_line": 25,
+      "codex_generated_name": false,
+      "rename_reason": null,
+      "rename_coordinate": null
+    },
+    {
+      "key": "Aura of Voices",
+      "name": "Aura of Voices",
+      "facet": "SpecialQuality",
+      "delivery": "Supernatural",
+      "traits": [
+        "Aura"
+      ],
+      "description": "A xacarba has three voices that constantly murmur to, taunt, and distract anything that comes near, DC %1",
+      "description_variables": [
+        "10+(HD/2)+WIS"
+      ],
+      "source_page": "p.88",
+      "owners": [
+        "Xacarba"
+      ],
+      "source_file": "ap18_abilities_race",
+      "source_line": 29,
+      "codex_generated_name": false,
+      "rename_reason": null,
+      "rename_coordinate": null
+    },
+    {
+      "key": "Serpentine Mask",
+      "name": "Serpentine Mask",
+      "facet": "SpecialQuality",
+      "delivery": "Supernatural",
+      "traits": [],
+      "description": "A xacarba can transform itself into any humanoid shape of its size or smaller.",
+      "description_variables": [],
+      "source_page": "p.88",
+      "owners": [
+        "Xacarba"
+      ],
+      "source_file": "ap18_abilities_race",
+      "source_line": 30,
+      "codex_generated_name": false,
+      "rename_reason": null,
+      "rename_coordinate": null
+    },
+    {
+      "key": "Xacarba Summon Demon",
+      "name": "Xacarba Summon Demon",
+      "facet": "SpecialQuality",
+      "delivery": "SpellLike",
+      "traits": [],
+      "description": "Once per day a xacarba can attempt to summon Demons with a 50%% chance of success.",
+      "description_variables": [],
+      "source_page": "p.88",
+      "owners": [
+        "Xacarba"
+      ],
+      "source_file": "ap18_abilities_race",
+      "source_line": 31,
+      "codex_generated_name": false,
+      "rename_reason": null,
+      "rename_coordinate": null
+    },
+    {
+      "key": "Tri-Venom",
+      "name": "Tri-Venom",
+      "facet": "SpecialAttack",
+      "delivery": "Supernatural",
+      "traits": [],
+      "description": "A xacarba's bite can afflict an opponent with one of three separate poisons, DC %1",
+      "description_variables": [
+        "10+(HD/2)+CON",
+        "Base"
+      ],
+      "source_page": "p.88",
+      "owners": [
+        "Xacarba"
+      ],
+      "source_file": "ap18_abilities_race",
+      "source_line": 32,
+      "codex_generated_name": false,
+      "rename_reason": null,
+      "rename_coordinate": null
+    }
+  ]
+}

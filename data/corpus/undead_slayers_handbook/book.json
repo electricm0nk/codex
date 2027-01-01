@@ -1,0 +1,295 @@
+{
+  "campaign": "Undead Slayer's Handbook",
+  "generated_by": "scripts/book_lane.py",
+  "id": "undead_slayers_handbook",
+  "kinds": {
+    "ability": {
+      "excluded": {},
+      "files": [
+        "ush_abilities.lst"
+      ],
+      "held": 6,
+      "pcgen": 6
+    },
+    "class": {
+      "excluded": {
+        "join: made by the whole-tree generators at the batch join (workflow-instruction.md 4.1)": [
+          "undead_slayers_handbook:class:arcane_trickster",
+          "undead_slayers_handbook:class:soul_warden"
+        ]
+      },
+      "files": [
+        "ush_classes.lst"
+      ],
+      "held": 0,
+      "pcgen": 2
+    },
+    "class_feature": {
+      "excluded": {},
+      "files": [
+        "ush_abilities_class.lst"
+      ],
+      "held": 54,
+      "pcgen": 54
+    },
+    "equipment": {
+      "excluded": {},
+      "files": [
+        "ush_equip_arms_armor.lst",
+        "ush_equip_general.lst"
+      ],
+      "held": 26,
+      "pcgen": 26
+    },
+    "feat": {
+      "excluded": {},
+      "files": [
+        "ush_feats.lst"
+      ],
+      "held": 7,
+      "pcgen": 7
+    },
+    "spell": {
+      "excluded": {},
+      "files": [
+        "ush_spells.lst"
+      ],
+      "held": 8,
+      "pcgen": 8
+    },
+    "trait": {
+      "excluded": {},
+      "files": [
+        "ush_abilities.lst"
+      ],
+      "held": 8,
+      "pcgen": 8
+    }
+  },
+  "license": {
+    "copyright_lines": 5,
+    "isogl": true,
+    "records_processed": 109,
+    "records_redacted": 7,
+    "third_party_copyright_lines": [
+      3
+    ]
+  },
+  "needs": [
+    {
+      "campaign": "Bestiary",
+      "path": "pathfinder/paizo/roleplaying_game/bestiary",
+      "status": "held:bestiary"
+    },
+    {
+      "campaign": "Advanced Player's Guide",
+      "path": "pathfinder/paizo/roleplaying_game/advanced_players_guide",
+      "status": "held:advanced_players_guide"
+    },
+    {
+      "campaign": "Ultimate Magic",
+      "path": "pathfinder/paizo/roleplaying_game/ultimate_magic",
+      "status": "held:ultimate_magic"
+    },
+    {
+      "campaign": "Ultimate Combat",
+      "path": "pathfinder/paizo/roleplaying_game/ultimate_combat",
+      "status": "held:ultimate_combat"
+    },
+    {
+      "campaign": "Ultimate Equipment",
+      "path": "pathfinder/paizo/roleplaying_game/ultimate_equipment",
+      "status": "held:ultimate_equipment"
+    }
+  ],
+  "oracle_sha": "7f818006e371188e5717fd18d74d18a420747fc6",
+  "pcgen_path": "pathfinder/paizo/player_companion/undead_slayers_handbook",
+  "registry": {
+    "book_dirs": [
+      {}
+    ],
+    "book_source_dates": [
+      {
+        "at": 146,
+        "date": "2014-04"
+      }
+    ],
+    "catalog_module": [
+      {
+        "at": 101,
+        "module": "undead_slayers_handbook"
+      }
+    ],
+    "class_family_books": [
+      {
+        "at": 34
+      }
+    ],
+    "class_feature_primary_files": [
+      {
+        "at": 80,
+        "file": "ush_abilities_class.lst"
+      }
+    ],
+    "equipment_catalog_book": [
+      {
+        "at": 109,
+        "code": "USH"
+      }
+    ],
+    "equipment_gap_chain": [
+      {
+        "at": 119
+      }
+    ],
+    "equipment_gap_package": [
+      {
+        "at": 119
+      }
+    ],
+    "equipment_gap_replaced": [
+      {
+        "at": 119
+      }
+    ],
+    "equipment_gap_routing": [
+      {
+        "at": 119,
+        "code": "USH"
+      }
+    ],
+    "equipment_gap_static": [
+      {
+        "at": 119
+      }
+    ],
+    "equipment_raw_token_books": [
+      {
+        "at": 115
+      }
+    ],
+    "feat_gap_arm": [
+      {
+        "at": 96,
+        "variant": "UndeadSlayersHandbook"
+      }
+    ],
+    "feat_gap_package": [
+      {
+        "at": 96
+      }
+    ],
+    "feat_gap_replaced": [
+      {
+        "at": 96
+      }
+    ],
+    "feat_gap_static": [
+      {
+        "at": 96
+      }
+    ],
+    "ingest_diagnostic_book": [
+      {
+        "at": 56
+      }
+    ],
+    "ingest_diagnostic_order": [
+      {
+        "at": 56
+      }
+    ],
+    "rule_set_book_content_dump": [
+      {
+        "at": 113,
+        "variant": "UndeadSlayersHandbook"
+      }
+    ],
+    "rule_set_book_feat_catalog": [
+      {
+        "at": 113,
+        "variant": "UndeadSlayersHandbook"
+      }
+    ],
+    "rule_set_variant": [
+      {
+        "at": 113,
+        "variant": "UndeadSlayersHandbook"
+      }
+    ],
+    "spell_catalog_book": [
+      {
+        "at": 92,
+        "code": "USH"
+      }
+    ],
+    "spell_catalog_expected": [
+      {
+        "at": 56,
+        "code": "USH"
+      }
+    ],
+    "spell_catalog_known_book": [
+      {
+        "at": 56,
+        "code": "USH"
+      }
+    ],
+    "spell_ingest_books": [
+      {
+        "already_ingested": "None",
+        "at": 86,
+        "copy_variants": "false",
+        "dedup_within_book": "false",
+        "display_name": "Undead Slayer's Handbook",
+        "lst_rel": "pathfinder/paizo/player_companion/undead_slayers_handbook/ush_spells.lst",
+        "spell_id": "undead_slayers_handbook",
+        "table_id": "undead_slayers_handbook/spell_list/SPELL_LIST"
+      }
+    ],
+    "spell_ingest_ids": [
+      {
+        "at": 56,
+        "spell_id": "undead_slayers_handbook"
+      }
+    ],
+    "spell_lane_books": [
+      {
+        "at": 56,
+        "spell_file": "ush_spells.lst"
+      }
+    ],
+    "spell_list_package": [
+      {
+        "at": 56
+      }
+    ],
+    "spell_list_replaced": [
+      {
+        "at": 56
+      }
+    ],
+    "spell_module": [
+      {}
+    ],
+    "spell_resolver_rows": [
+      {
+        "at": 56,
+        "code": "USH"
+      }
+    ]
+  },
+  "schema_version": 1,
+  "todo": [
+    {
+      "command": "python3 scripts/book_lane.py run --id undead_slayers_handbook --pcgen-path pathfinder/paizo/player_companion/undead_slayers_handbook (after the join's generators), then check",
+      "what": "class: 2 unit(s) not made in the lane",
+      "where": "data/corpus/undead_slayers_handbook/class/"
+    },
+    {
+      "command": "grep -h '^COPYRIGHT:' \"$PCGEN_CORPUS_ROOT/pathfinder/paizo/player_companion/undead_slayers_handbook\"/*.pcc",
+      "what": "third-party COPYRIGHT line(s) [3] (1-based, among the COPYRIGHT: lines): review the units they name before records ship",
+      "where": "pathfinder/paizo/player_companion/undead_slayers_handbook/*.pcc"
+    }
+  ]
+}

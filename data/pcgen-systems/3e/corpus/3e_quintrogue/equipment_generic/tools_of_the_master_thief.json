@@ -1,0 +1,52 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:54:33Z",
+  "data": {
+    "key": "Tools of the Master Thief",
+    "name": "Tools of the Master Thief",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "TYPE",
+        "value": "Magic.Wondrous.Tools"
+      },
+      {
+        "key": "COST",
+        "value": "4000"
+      },
+      {
+        "key": "WT",
+        "value": "0"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.60"
+      },
+      {
+        "key": "BONUS",
+        "value": "SKILL|Disable Device,Open Lock|CircumstanceAdjustment|TYPE=Circumstance"
+      },
+      {
+        "key": "BONUS",
+        "value": "SKILL|Disable Device,Open Lock|10|TYPE=Competence"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/mongoose_publishing/collectors_series/quintessential_rogue/quintrogueequipwondrousitems.lst",
+    "sha256": "697037b3fa46a0b50a2ea660f5f15c0beb45945cc0edf5a658d860f575cf0ba8",
+    "line": 8,
+    "record_key": "Tools of the Master Thief"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

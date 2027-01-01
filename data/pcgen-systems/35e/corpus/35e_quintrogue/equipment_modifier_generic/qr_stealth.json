@@ -1,0 +1,52 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:24:45Z",
+  "data": {
+    "key": "QR_STEALTH",
+    "name": "Stealth",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "QR_STEALTH"
+      },
+      {
+        "key": "TYPE",
+        "value": "Weapon"
+      },
+      {
+        "key": "PLUS",
+        "value": "4"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.59"
+      },
+      {
+        "key": "PRETYPE",
+        "value": "1,EQMOD=MagicalEnhancement"
+      },
+      {
+        "key": "SPROP",
+        "value": "Emits silence in 5' radius"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/mongoose_publishing/collectors_series/quintessential_rogue/quintrogueequipmods.lst",
+    "sha256": "8a26695a051d361b1c21ee685c1ae89f83028bb233d9c1d3ded3814fa38c0504",
+    "line": 15,
+    "record_key": "QR_STEALTH"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

@@ -1,0 +1,71 @@
+{
+  "codex_generated_name": false,
+  "completeness": "full",
+  "data": {
+    "category": "MagicItems",
+    "cost_gp": 30800.0,
+    "description": "This adamantine ring contains a moving, notched golden circle that whirs with healing energy when activated. Once per day when the wearer takes hit point damage by any means, she can activate the ring as an immediate action. This immediately allows a living wearer to regain 5 hit points per round and recover from an equal amount of nonlethal damage. The wearer regenerates a total number of hit points equal only to the damage taken when the ring was activated, and only a single attack (or another single instance) can activate the ring. If the wearer sustains damage from multiple sources simultaneously, she must pick which source activates the ring. When either all of this damage is healed or the wearer’s hit points reach her hit point maximum (whichever comes first), the hit point regeneration ceases. In addition, the wearer is immune to bleed damage while the ring’s regeneration is active. If the wearer lost a limb, an organ, or any other body part as a result of the effect she used to activate the ring, the ring regenerates it as per regenerate. As with the spell, if the severed members are not present and touching the creature, this regenerate effect takes 2d10 rounds (this may cause the regenerate effect affecting a lost limb or organ to last longer than the hit point regeneration).",
+    "key": "Ring of Resumption",
+    "name": "Ring of Resumption",
+    "raw_bonus_chains": [],
+    "raw_tokens": [
+      {
+        "key": "TYPE",
+        "value": "Magic.Wondrous.Ring.LesserMajor"
+      },
+      {
+        "key": "COST",
+        "value": "30800"
+      },
+      {
+        "key": "WT",
+        "value": "0"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.30"
+      },
+      {
+        "key": "DESC",
+        "value": "This adamantine ring contains a moving, notched golden circle that whirs with healing energy when activated. Once per day when the wearer takes hit point damage by any means, she can activate the ring as an immediate action. This immediately allows a living wearer to regain 5 hit points per round and recover from an equal amount of nonlethal damage. The wearer regenerates a total number of hit points equal only to the damage taken when the ring was activated, and only a single attack (or another single instance) can activate the ring. If the wearer sustains damage from multiple sources simultaneously, she must pick which source activates the ring. When either all of this damage is healed or the wearer’s hit points reach her hit point maximum (whichever comes first), the hit point regeneration ceases. In addition, the wearer is immune to bleed damage while the ring’s regeneration is active. If the wearer lost a limb, an organ, or any other body part as a result of the effect she used to activate the ring, the ring regenerates it as per regenerate. As with the spell, if the severed members are not present and touching the creature, this regenerate effect takes 2d10 rounds (this may cause the regenerate effect affecting a lost limb or organ to last longer than the hit point regeneration). "
+      },
+      {
+        "key": "QUALITY",
+        "value": "Aura|moderate conjuration"
+      },
+      {
+        "key": "QUALITY",
+        "value": "Caster Level|11th"
+      },
+      {
+        "key": "QUALITY",
+        "value": "Slot|ring"
+      },
+      {
+        "key": "QUALITY",
+        "value": "Construction Cost|15,400 gp"
+      },
+      {
+        "key": "QUALITY",
+        "value": "Construction Requirements|Forge Ring, regenerate"
+      }
+    ],
+    "weight_lbs": 0.0
+  },
+  "ingested_at": "2026-12-24T03:03:29Z",
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "population": "in_scope",
+  "source": {
+    "kind": "lst_token",
+    "line": 19,
+    "path": "pathfinder/paizo/player_companion/healers_handbook/hhb_equip_magic_items.lst",
+    "record_key": "Ring of Resumption",
+    "sha256": "871cb5f271363cc5bddd0774df39b22e736155eab012cfc0f6e6bd8699cae556"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:literal_magnitudes_only"
+  ]
+}

@@ -1,0 +1,83 @@
+{
+  "format": "codex.rules_tables/1",
+  "table": "animal_archive/spell_list/SPELL_LIST",
+  "licence": {
+    "license": "OGL",
+    "book": "animal_archive",
+    "screen": "pi_screening::classify_field",
+    "pi_hits": [],
+    "redacted": []
+  },
+  "rows": [
+    {
+      "key": "Bleed for Your Master",
+      "name_pi_line": null,
+      "school": "Enchantment",
+      "level": 2,
+      "description": null
+    },
+    {
+      "key": "Die for Your Master",
+      "name_pi_line": null,
+      "school": "Enchantment",
+      "level": 4,
+      "description": null
+    },
+    {
+      "key": "Familiar Figment",
+      "name_pi_line": null,
+      "school": "Illusion",
+      "level": 2,
+      "description": null
+    },
+    {
+      "key": "Hunter's Friend",
+      "name_pi_line": null,
+      "school": "Transmutation",
+      "level": 2,
+      "description": null
+    },
+    {
+      "key": "Scamper",
+      "name_pi_line": null,
+      "school": "Transmutation",
+      "level": 2,
+      "description": null
+    },
+    {
+      "key": "Sea Stallion",
+      "name_pi_line": null,
+      "school": "Transmutation",
+      "level": 4,
+      "description": null
+    },
+    {
+      "key": "Sea Steed",
+      "name_pi_line": null,
+      "school": "Transmutation",
+      "level": 2,
+      "description": null
+    },
+    {
+      "key": "Share Shape",
+      "name_pi_line": null,
+      "school": "Transmutation",
+      "level": 3,
+      "description": null
+    },
+    {
+      "key": "Shield Companion",
+      "name_pi_line": null,
+      "school": "Abjuration",
+      "level": 1,
+      "description": null
+    },
+    {
+      "key": "Sky Steed",
+      "name_pi_line": null,
+      "school": "Transmutation",
+      "level": 3,
+      "description": null
+    }
+  ]
+}

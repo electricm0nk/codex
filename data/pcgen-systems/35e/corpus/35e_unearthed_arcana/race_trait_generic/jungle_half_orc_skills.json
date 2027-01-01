@@ -1,0 +1,46 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:30:33Z",
+  "data": {
+    "key": "Jungle Half-Orc ~ Skills",
+    "name": "Skills",
+    "description": "+2 racial bonus on Climb and Jump checks: Jungle half-orcs move almost as easily through the trees of their jungle home as they do on the ground.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Jungle Half-Orc ~ Skills"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Half-OrcRaceTrait.HalfOrcRaceTrait.SpecialQuality"
+      },
+      {
+        "key": "DESC",
+        "value": "+2 racial bonus on Climb and Jump checks: Jungle half-orcs move almost as easily through the trees of their jungle home as they do on the ground."
+      },
+      {
+        "key": "BONUS",
+        "value": "SKILL|Climb,Jump|2|TYPE=Racial"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/wizards_of_the_coast/unearthed_arcana/ua_abilities_race.lst",
+    "sha256": "2ac4b4d1a684faf5d0e0d939acfe9f6de6323ef5bc418cb59e698ca0641c9c12",
+    "line": 117,
+    "record_key": "Jungle Half-Orc ~ Skills"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

@@ -1,0 +1,199 @@
+{
+  "campaign": "Mongoose - Encyclopaedia Divine - Fey Magic - 3.5 Conversion",
+  "files": {
+    "listed_but_absent": [],
+    "listed_from_other_books": [],
+    "not_enumerated": [
+      "fey_abilitycategories.lst"
+    ],
+    "not_ingested": {
+      "35e/mongoose_publishing/encyclopaedia_divine/fey_magic/fey_abilitycategories.lst": {
+        "rows": 3,
+        "tag": "ABILITYCATEGORY"
+      }
+    },
+    "options_on_files_of_other_books": [],
+    "own": [
+      "35e/mongoose_publishing/encyclopaedia_divine/fey_magic/fey_abilities_class.lst",
+      "35e/mongoose_publishing/encyclopaedia_divine/fey_magic/fey_abilitycategories.lst",
+      "35e/mongoose_publishing/encyclopaedia_divine/fey_magic/fey_classes.lst",
+      "35e/mongoose_publishing/encyclopaedia_divine/fey_magic/fey_domains.lst",
+      "35e/mongoose_publishing/encyclopaedia_divine/fey_magic/fey_equip_armor.lst",
+      "35e/mongoose_publishing/encyclopaedia_divine/fey_magic/fey_equip_weap.lst",
+      "35e/mongoose_publishing/encyclopaedia_divine/fey_magic/fey_equip_wondrous_items.lst",
+      "35e/mongoose_publishing/encyclopaedia_divine/fey_magic/fey_equip_artifacts.lst",
+      "35e/mongoose_publishing/encyclopaedia_divine/fey_magic/fey_equip_mod.lst",
+      "35e/mongoose_publishing/encyclopaedia_divine/fey_magic/fey_feats.lst",
+      "35e/mongoose_publishing/encyclopaedia_divine/fey_magic/fey_skills.lst",
+      "35e/mongoose_publishing/encyclopaedia_divine/fey_magic/fey_spells.lst",
+      "35e/mongoose_publishing/encyclopaedia_divine/fey_magic/fey_templates.lst",
+      "35e/mongoose_publishing/encyclopaedia_divine/fey_magic/feymagic_35e/fey_classes_35e.lst",
+      "35e/mongoose_publishing/encyclopaedia_divine/fey_magic/feymagic_35e/fey_feats_35e.lst"
+    ],
+    "read_as_windows_1252": []
+  },
+  "game_mode": "35e",
+  "generated_by": "scripts/book_lane.py",
+  "id": "35e_fey",
+  "kinds": {
+    "class": {
+      "excluded": {},
+      "held": 4,
+      "pcgen": 4
+    },
+    "class_feature": {
+      "excluded": {},
+      "held": 18,
+      "pcgen": 18
+    },
+    "domain": {
+      "excluded": {},
+      "held": 1,
+      "pcgen": 1
+    },
+    "equipment": {
+      "excluded": {},
+      "held": 15,
+      "pcgen": 15
+    },
+    "equipment_modifier": {
+      "excluded": {},
+      "held": 5,
+      "pcgen": 5
+    },
+    "feat": {
+      "excluded": {},
+      "held": 10,
+      "pcgen": 10
+    },
+    "skill": {
+      "excluded": {},
+      "held": 3,
+      "pcgen": 3
+    },
+    "spell": {
+      "excluded": {},
+      "held": 13,
+      "pcgen": 13
+    },
+    "template": {
+      "excluded": {},
+      "held": 3,
+      "pcgen": 3
+    }
+  },
+  "license": {
+    "copyright_lines": 5,
+    "islicensed": null,
+    "isogl": true,
+    "license_lines": 0,
+    "license_lines_claiming_names": [],
+    "pi_names": 1,
+    "pi_review": "not needed",
+    "records_processed": 75,
+    "records_redacted": 1,
+    "third_party_copyright_lines": [
+      2,
+      3,
+      5
+    ]
+  },
+  "needs": [],
+  "oracle_sha": "7f818006e371188e5717fd18d74d18a420747fc6",
+  "pcgen_path": "35e/mongoose_publishing/encyclopaedia_divine/fey_magic/feymagic_35e/fey_35e.pcc",
+  "rows": {
+    "mod_rows_as_records": 3,
+    "mod_rows_merged": 7,
+    "mod_rows_not_merged": [],
+    "not_units": {
+      "class level or SUBCLASS line (in its class record: data.class_lines)": [
+        "fey_classes.lst:10",
+        "fey_classes.lst:11",
+        "fey_classes.lst:12",
+        "fey_classes.lst:13",
+        "fey_classes.lst:14",
+        "fey_classes.lst:15",
+        "fey_classes.lst:16",
+        "fey_classes.lst:17",
+        "fey_classes.lst:18",
+        "fey_classes.lst:19",
+        "fey_classes.lst:28",
+        "fey_classes.lst:29",
+        "fey_classes.lst:30",
+        "fey_classes.lst:31",
+        "fey_classes.lst:32",
+        "fey_classes.lst:33",
+        "fey_classes.lst:34",
+        "fey_classes.lst:35",
+        "fey_classes.lst:36",
+        "fey_classes.lst:37",
+        "fey_classes.lst:46",
+        "fey_classes.lst:47",
+        "fey_classes.lst:48",
+        "fey_classes.lst:49",
+        "fey_classes.lst:50",
+        "fey_classes.lst:51",
+        "fey_classes.lst:52",
+        "fey_classes.lst:53",
+        "fey_classes.lst:54",
+        "fey_classes.lst:55",
+        "fey_classes.lst:64",
+        "fey_classes.lst:65",
+        "fey_classes.lst:66",
+        "fey_classes.lst:67",
+        "fey_classes.lst:68",
+        "fey_classes.lst:69",
+        "fey_classes.lst:70",
+        "fey_classes.lst:71",
+        "fey_classes.lst:72",
+        "fey_classes.lst:73"
+      ],
+      "class level or SUBCLASS line under a class .MOD row (in data.mods[].class_lines of the class's record, or in data.class_lines of this book's class_mod record when the class is of another book)": [
+        "fey_classes.lst:78",
+        "fey_classes.lst:83"
+      ],
+      "further CLASS: line of the class above (in its class record: data.class_lines)": [
+        "fey_classes.lst:25",
+        "fey_classes.lst:27",
+        "fey_classes.lst:43",
+        "fey_classes.lst:45",
+        "fey_classes.lst:61",
+        "fey_classes.lst:63",
+        "fey_classes.lst:7",
+        "fey_classes.lst:9"
+      ]
+    },
+    "pcc_rule_lines": [
+      {
+        "line": 53,
+        "tag": "FORWARDREF",
+        "text": "FORWARDREF:SKILL|Alchemy,Animal Empathy,Intuit Direction,Perform,Wilderness Lore"
+      }
+    ],
+    "source_rows": 132
+  },
+  "schema_version": 1,
+  "system": "35e",
+  "todo": [
+    {
+      "command": "grep -h '^COPYRIGHT:' \"$PCGEN_CORPUS_ROOT/35e/mongoose_publishing/encyclopaedia_divine/fey_magic/feymagic_35e/fey_35e.pcc\"",
+      "what": "third-party COPYRIGHT line(s) [2, 3, 5] (1-based, among the COPYRIGHT: lines): review the units they name before records ship",
+      "where": "35e/mongoose_publishing/encyclopaedia_divine/fey_magic/feymagic_35e/fey_35e.pcc"
+    },
+    {
+      "command": "grep -c -v -E '^(#|[[:space:]]*$|SOURCE[A-Z]*:)' \"$PCGEN_CORPUS_ROOT/35e/mongoose_publishing/encyclopaedia_divine/fey_magic/fey_abilitycategories.lst\"",
+      "what": "3 row(s) of 1 ABILITYCATEGORY file(s) not ingested: no record shape for the kind (book.json files.not_ingested)",
+      "where": "35e/mongoose_publishing/encyclopaedia_divine/fey_magic/fey_abilitycategories.lst"
+    },
+    {
+      "command": "find data/pcgen-systems/35e/corpus/35e_fey -path '*_mod/*.json' | wc -l",
+      "what": "3 .MOD row(s) of another book's records held as <kind>_mod/ records of this book, not merged into the record they change (book.json rows.mod_rows_as_records)",
+      "where": "fey_classes.lst"
+    },
+    {
+      "command": "grep -n -E '(^|\t)(FORWARDREF):' \"$PCGEN_CORPUS_ROOT/35e/mongoose_publishing/encyclopaedia_divine/fey_magic/feymagic_35e/fey_35e.pcc\"",
+      "what": "1 .pcc rule line(s) (FORWARDREF) not ingested: rules stated in the .pcc itself, in no record (book.json rows.pcc_rule_lines)",
+      "where": "35e/mongoose_publishing/encyclopaedia_divine/fey_magic/feymagic_35e/fey_35e.pcc"
+    }
+  ]
+}

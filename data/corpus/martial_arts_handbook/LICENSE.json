@@ -1,0 +1,25 @@
+{
+  "book": "martial_arts_handbook",
+  "classified_at": "2026-12-15T10:10:19Z",
+  "license_declaration": {
+    "open_game_content": "OGL 1.0a (Wizards of the Coast), inlined verbatim per docs/governance/ogl-pi-blacklist.md §2.2; the book's own _martial_arts_handbook.pcc carries ISOGL:YES, a live COPYRIGHT block and a real OGL.txt",
+    "product_identity_note": "Named deities, NPCs and unique places are Product Identity; item, feat, spell and class-feature rules text is Open Game Content.",
+    "product_identity_source": "the book's OGL Section 15 Product Identity section (_martial_arts_handbook.pcc COPYRIGHT block)"
+  },
+  "operator_sign_off": {
+    "note": "Set true only after an operator has reviewed this book's classification pass, per docs/governance/ogl-pi-blacklist.md's DRAFT header.",
+    "signed_off": false,
+    "signed_off_at": null
+  },
+  "records_processed": 297,
+  "records_redacted": 9,
+  "redaction_policy": {
+    "blacklist_source": "docs/governance/ogl-pi-blacklist.md",
+    "blacklist_version_reviewed": "2026-07-27",
+    "marker": "[redacted PI]",
+    "pi_field_recorded": true,
+    "schema_preserving": true
+  },
+  "redistribution_posture": "ogl-notice-attached",
+  "screening_method_note": "records_processed 297 = find data/corpus/martial_arts_handbook -mindepth 2 -name '*.json' ! -name LICENSE.json -not -path '*/_parity/*' -not -path '*/_settled/*' | wc -l (per kind: equipment: 15 (13 items + 2 in equipment/equipmods), feat: 67 (62 of mah_feats.lst + 5 of support/mah_feats_oa.lst), class_feature: 215); records_redacted 9 = the records among them whose pi_marker or pi_field is set or whose license is not OGL (3 equipment: Broken-Back Seax, Secure Sheath, Meels; 6 class features: the archetype rows Style Shifter, Black Powder Vaulter, Spear Fighter, Iron-Ring Striker, Strong-Side Boxer, Battle Dancer; descriptions redacted by the generators' term screen; the book's .lst files carry no NAMEISPI:YES or DESCISPI:YES token). Every record was written by a generator that screens each field against docs/governance/ogl-pi-blacklist.md's term list and the row's own NAMEISPI:/DESCISPI: declaration (gen_cache_equipment_gap, gen_cache_feat_gap, gen_cache_class_feature). This is NOT an exhaustive human legal review; it is a bounded term scan plus the corpus's own declared-PI tokens. The book's .pcc COPYRIGHT block carries no third-party publisher line (the Wizards OGL, the SRD, the book's own Paizo line and the PCGen data team's conversion credit), so no record is left out for a third-party copyright."
+}

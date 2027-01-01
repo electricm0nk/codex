@@ -1,0 +1,47 @@
+{
+  "codex_generated_name": false,
+  "completeness": "full",
+  "data": {
+    "category": "General",
+    "cost_gp": 14600.0,
+    "description": "Ring of Mind Shielding, lawful good, INT 12, WIS 15, CHA 12, EGO 7, Senses 60 ft, Language (empathy), can read script in any language, timely inspiration 3/day",
+    "key": "Wary Ring",
+    "name": "Wary Ring",
+    "raw_bonus_chains": [],
+    "raw_tokens": [
+      {
+        "key": "TYPE",
+        "value": "Magic.Ring.Intelligent"
+      },
+      {
+        "key": "COST",
+        "value": "14600"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.17"
+      },
+      {
+        "key": "SPROP",
+        "value": "Ring of Mind Shielding, lawful good, INT 12, WIS 15, CHA 12, EGO 7, Senses 60 ft, Language (empathy), can read script in any language, timely inspiration 3/day"
+      }
+    ],
+    "weight_lbs": null
+  },
+  "ingested_at": "2026-12-24T03:03:29Z",
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "population": "in_scope",
+  "source": {
+    "kind": "lst_token",
+    "line": 46,
+    "path": "pathfinder/paizo/player_companion/magical_marketplace/mm_equip_general.lst",
+    "record_key": "Wary Ring",
+    "sha256": "4d51a5ffc84efb63564cb3f350312a955b655667ff463c1c7d52561b3f67d9ba"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:literal_magnitudes_only"
+  ]
+}

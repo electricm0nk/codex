@@ -1,0 +1,92 @@
+{
+  "campaign": "Modern Dispatch - #67 - The Precinct",
+  "files": {
+    "listed_but_absent": [],
+    "listed_from_other_books": [],
+    "not_enumerated": [],
+    "not_ingested": {},
+    "options_on_files_of_other_books": [],
+    "own": [
+      "modern/rpg_objects/modern_dispatch/067_the_precinct/moderndispatch067_classes.lst",
+      "modern/rpg_objects/modern_dispatch/067_the_precinct/moderndispatch067_feats_mod.lst"
+    ],
+    "read_as_windows_1252": []
+  },
+  "game_mode": "Modern",
+  "generated_by": "scripts/book_lane.py",
+  "id": "modern_moderndispatch067",
+  "kinds": {
+    "class": {
+      "excluded": {},
+      "held": 2,
+      "pcgen": 2
+    }
+  },
+  "license": {
+    "copyright_lines": 4,
+    "islicensed": null,
+    "isogl": true,
+    "license_lines": 0,
+    "license_lines_claiming_names": [],
+    "pi_names": 0,
+    "pi_review": "not needed",
+    "records_processed": 26,
+    "records_redacted": 0,
+    "third_party_copyright_lines": [
+      3
+    ]
+  },
+  "needs": [],
+  "oracle_sha": "7f818006e371188e5717fd18d74d18a420747fc6",
+  "pcgen_path": "modern/rpg_objects/modern_dispatch/067_the_precinct/moderndispatch067.pcc",
+  "rows": {
+    "mod_rows_as_records": 24,
+    "mod_rows_merged": 0,
+    "mod_rows_not_merged": [],
+    "not_units": {
+      "class level or SUBCLASS line (in its class record: data.class_lines)": [
+        "moderndispatch067_classes.lst:10",
+        "moderndispatch067_classes.lst:11",
+        "moderndispatch067_classes.lst:12",
+        "moderndispatch067_classes.lst:13",
+        "moderndispatch067_classes.lst:14",
+        "moderndispatch067_classes.lst:15",
+        "moderndispatch067_classes.lst:16",
+        "moderndispatch067_classes.lst:17",
+        "moderndispatch067_classes.lst:18",
+        "moderndispatch067_classes.lst:26",
+        "moderndispatch067_classes.lst:27",
+        "moderndispatch067_classes.lst:28",
+        "moderndispatch067_classes.lst:29",
+        "moderndispatch067_classes.lst:30",
+        "moderndispatch067_classes.lst:31",
+        "moderndispatch067_classes.lst:32",
+        "moderndispatch067_classes.lst:33",
+        "moderndispatch067_classes.lst:34",
+        "moderndispatch067_classes.lst:35"
+      ],
+      "further CLASS: line of the class above (in its class record: data.class_lines)": [
+        "moderndispatch067_classes.lst:23",
+        "moderndispatch067_classes.lst:25",
+        "moderndispatch067_classes.lst:7",
+        "moderndispatch067_classes.lst:9"
+      ]
+    },
+    "pcc_rule_lines": [],
+    "source_rows": 49
+  },
+  "schema_version": 1,
+  "system": "modern",
+  "todo": [
+    {
+      "command": "grep -h '^COPYRIGHT:' \"$PCGEN_CORPUS_ROOT/modern/rpg_objects/modern_dispatch/067_the_precinct/moderndispatch067.pcc\"",
+      "what": "third-party COPYRIGHT line(s) [3] (1-based, among the COPYRIGHT: lines): review the units they name before records ship",
+      "where": "modern/rpg_objects/modern_dispatch/067_the_precinct/moderndispatch067.pcc"
+    },
+    {
+      "command": "find data/pcgen-systems/modern/corpus/modern_moderndispatch067 -path '*_mod/*.json' | wc -l",
+      "what": "24 .MOD row(s) of another book's records held as <kind>_mod/ records of this book, not merged into the record they change (book.json rows.mod_rows_as_records)",
+      "where": "moderndispatch067_feats_mod.lst"
+    }
+  ]
+}

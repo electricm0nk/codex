@@ -1,0 +1,60 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:28:06Z",
+  "data": {
+    "key": "Strength of the Chosen",
+    "name": "Strength of the Chosen",
+    "description": "Strength of the Chosen (Su) Resistance to Electricity 15 Immunity to Poison",
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "SpecialQuality.ClassAbility.Supernatural"
+      },
+      {
+        "key": "DEFINE",
+        "value": "ThrallGaul|0"
+      },
+      {
+        "key": "DESC",
+        "value": "Strength of the Chosen (Su)"
+      },
+      {
+        "key": "DESC",
+        "value": "Resistance to Electricity 15"
+      },
+      {
+        "key": "DESC",
+        "value": "Immunity to Poison"
+      },
+      {
+        "key": "DR",
+        "value": "5/Cold Iron and Good|PREVARGTEQ:ThrallGaul,10"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.25"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/secular_games/lines_of_legend/winter_elves/winterelves_abilities_class.lst",
+    "sha256": "8f9ad074231e7512610c282630c535d1e918bdfb5628a42f3510b30cc8759de7",
+    "line": 40,
+    "record_key": "Strength of the Chosen"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

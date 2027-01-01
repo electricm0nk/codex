@@ -1,0 +1,91 @@
+{
+  "codex_generated_name": false,
+  "completeness": "full",
+  "data": {
+    "category": "General",
+    "cost_gp": null,
+    "description": "Powered armor protects against energy and the environment as if it were a spacesuit (see page 32). Powered armor has hardness 20 and 300 hit points. Powered armor is fitted with numerous small booster jets that grant the wearer a fly speed of 60 feet (with average maneuverability) in areas of no gravity and 20 feet (with poor maneuverability) in gravity. As a standard action, the wearer may activate the armor's self-repair system . The armor consumes a single charge and repairs 2d6 points of damage. Only 1 charge can be consumed per turn for this effect. In addition, the following technological wonders are integrated into a suit of powered armor-each of these devices drains power from the suit's charges as appropriate when they are activated and used. Camera (see page 40) in the helmet. Commset (see page 42) in the helmet. Fire extinguisher (see page 44) mounted on the left wrist. Flashlight (see page 45) mounted on the helmet. Gloves that can function as grippers (see page 47). Laser pistol (see page 2 5) mounted on the right forearm that leaves the hand free. Firing this laser pistol is always considered an off-hand attack, and the number of times it can be fired cannot be increased by feats like Improved Two Weapon Fighting. Magboots (see page 49). Three medlances (see page 49). Each medlance can be loaded with a single potion or pharmaceutical; activating an integrated med lance is an immediate action. Power receiver (see page 51). Prismatic force field (see page 45) located on hips; activating this force field is a swift action. Radiation detector (see page 51) on the right wrist. Custom veemods (see page 53) in the visor grant a +10 bonus on Perception checks, lowlight vision, darkvision up to 120 feet, and all-around vision.",
+    "key": "Powered Armor",
+    "name": "Powered Armor",
+    "raw_bonus_chains": [
+      {
+        "qualifiers": [
+          "COMBAT",
+          "AC",
+          "10"
+        ]
+      },
+      {
+        "qualifiers": [
+          "MOVEADD",
+          "TYPE.Walk",
+          "10",
+          "TYPE=Enhancement"
+        ]
+      },
+      {
+        "qualifiers": [
+          "STAT",
+          "STR,DEX",
+          "6",
+          "TYPE=Enhancement"
+        ]
+      }
+    ],
+    "raw_tokens": [
+      {
+        "key": "TYPE",
+        "value": "Technological Artifact.Armor.Light.ArmorProfHeavy"
+      },
+      {
+        "key": "WT",
+        "value": "50"
+      },
+      {
+        "key": "ACCHECK",
+        "value": "-2"
+      },
+      {
+        "key": "MAXDEX",
+        "value": "4"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.61"
+      },
+      {
+        "key": "SPELLFAILURE",
+        "value": "60"
+      },
+      {
+        "key": "QUALITY",
+        "value": "Capacity|100"
+      },
+      {
+        "key": "QUALITY",
+        "value": "Usage|see text"
+      },
+      {
+        "key": "SPROP",
+        "value": "Powered armor protects against energy and the environment as if it were a spacesuit (see page 32). Powered armor has hardness 20 and 300 hit points. Powered armor is fitted with numerous small booster jets that grant the wearer a fly speed of 60 feet (with average maneuverability) in areas of no gravity and 20 feet (with poor maneuverability) in gravity. As a standard action, the wearer may activate the armor's self-repair system . The armor consumes a single charge and repairs 2d6 points of damage. Only 1 charge can be consumed per turn for this effect. In addition, the following technological wonders are integrated into a suit of powered armor-each of these devices drains power from the suit's charges as appropriate when they are activated and used. Camera (see page 40) in the helmet. Commset (see page 42) in the helmet. Fire extinguisher (see page 44) mounted on the left wrist. Flashlight (see page 45) mounted on the helmet. Gloves that can function as grippers (see page 47). Laser pistol (see page 2 5) mounted on the right forearm that leaves the hand free. Firing this laser pistol is always considered an off-hand attack, and the number of times it can be fired cannot be increased by feats like Improved Two Weapon Fighting. Magboots (see page 49). Three medlances (see page 49). Each medlance can be loaded with a single potion or pharmaceutical; activating an integrated med lance is an immediate action. Power receiver (see page 51). Prismatic force field (see page 45) located on hips; activating this force field is a swift action. Radiation detector (see page 51) on the right wrist. Custom veemods (see page 53) in the visor grant a +10 bonus on Perception checks, lowlight vision, darkvision up to 120 feet, and all-around vision."
+      }
+    ],
+    "weight_lbs": 50.0
+  },
+  "ingested_at": "2026-12-14T11:41:02Z",
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "population": "in_scope",
+  "source": {
+    "kind": "lst_token",
+    "line": 280,
+    "path": "pathfinder/paizo/campaign_setting/technology_guide/tg_equip.lst",
+    "record_key": "Powered Armor",
+    "sha256": "35116313758e99884225a61c845e333d10e82abe2a902ee2d43acdd8ccaabc26"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:literal_magnitudes_only"
+  ]
+}

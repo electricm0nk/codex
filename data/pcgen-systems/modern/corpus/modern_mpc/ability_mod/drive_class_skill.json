@@ -1,0 +1,32 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "data": {
+    "key": "Drive(class skill)",
+    "name": "Drive(class skill)",
+    "description": null,
+    "mod_of": {
+      "kind": "ability",
+      "key": "Drive(class skill)",
+      "category": "Starting Occupation"
+    },
+    "raw_tokens": [
+      {
+        "key": "TYPE",
+        "value": "Domestic_Skills"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "modern/the_game_mechanics/modern_players_companion/mpc_abilities_occupations.lst",
+    "sha256": "d29c0688262fcb01fed6eeed330f765fd04bfeb99ed3df4ad514d5e9284c267c",
+    "line": 75,
+    "record_key": "CATEGORY=Starting Occupation|Drive(class skill).MOD"
+  },
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

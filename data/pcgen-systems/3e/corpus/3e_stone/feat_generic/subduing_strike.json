@@ -1,0 +1,52 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:56:49Z",
+  "data": {
+    "key": "Subduing Strike",
+    "name": "Subduing Strike",
+    "description": "You learned to better use normally lethal weapons to knock your opponents unconscious.",
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "FEAT"
+      },
+      {
+        "key": "TYPE",
+        "value": "General"
+      },
+      {
+        "key": "PRESTAT",
+        "value": "1,DEX=13"
+      },
+      {
+        "key": "PRETOTALAB",
+        "value": "2"
+      },
+      {
+        "key": "DESC",
+        "value": "You learned to better use normally lethal weapons to knock your opponents unconscious."
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p."
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/sovereign_press/sovereign_stone/sovereignfeats.lst",
+    "sha256": "949bc96ad9d0b79546470e66d40eab11cd0563cea8b61ca8ff2f27557044f857",
+    "line": 16,
+    "record_key": "Subduing Strike"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

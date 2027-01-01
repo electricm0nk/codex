@@ -1,0 +1,57 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T06:47:31Z",
+  "data": {
+    "key": "Masterpiece ~ Lingering Leitmotif",
+    "name": "Lingering Leitmotif",
+    "class": "Masterpiece",
+    "description": "Your clever turn of words or catchy musical jingle sticks in people's heads long after they have heard it. You sing or chant simple phrases or a distinctive series of notes that you associate with a specific trade good or service. While you perform these jingles, allies within 30 feet are affected by this performance's effects and are treated as being affected by your inspire confidence bardic performance. Furthermore, if an affected creature purchases the associated good or service, that creature immediately gains %1 temporary hit points.  Use: 3 bardic performance rounds, plus 1 round per additional person affected. Action: Standard action.|MasterpieceLVL/2",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Masterpiece ~ Lingering Leitmotif"
+      },
+      {
+        "key": "OUTPUTNAME",
+        "value": "The Lingering Leitmotif"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "SpecialQuality.Supernatural.Masterpiece"
+      },
+      {
+        "key": "DESC",
+        "value": "Your clever turn of words or catchy musical jingle sticks in people's heads long after they have heard it."
+      },
+      {
+        "key": "DESC",
+        "value": " You sing or chant simple phrases or a distinctive series of notes that you associate with a specific trade good or service. While you perform these jingles, allies within 30 feet are affected by this performance's effects and are treated as being affected by your inspire confidence bardic performance. Furthermore, if an affected creature purchases the associated good or service, that creature immediately gains %1 temporary hit points.  Use: 3 bardic performance rounds, plus 1 round per additional person affected. Action: Standard action.|MasterpieceLVL/2"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.31"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/merchants_manifest/mmf_abilities_class.lst",
+    "sha256": "c74592baf46d3cf6a284cf4fa78d5e45ff5b512b6f5db4487e2329f04969836e",
+    "line": 9,
+    "record_key": "Masterpiece ~ Lingering Leitmotif"
+  },
+  "wiring_class": "derived",
+  "wiring_class_signals": [
+    "derived:prose_formula_segment",
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

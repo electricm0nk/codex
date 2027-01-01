@@ -5,7 +5,7 @@
     "cost_gp": 9000.0,
     "description": "A metamagic rod letting its wielder cast up to three spells per day that sicken affected creatures, as though using the Sickening Spell feat.",
     "key": "Rod (Sickening/Lesser)",
-    "name": "Metamagic Rod of [NAME]",
+    "name": "Rod (Sickening/Lesser)",
     "raw_bonus_chains": [],
     "raw_tokens": [
       {

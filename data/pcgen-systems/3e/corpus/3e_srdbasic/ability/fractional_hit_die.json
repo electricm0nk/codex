@@ -1,0 +1,72 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:57:12Z",
+  "data": {
+    "key": "Fractional Hit Die",
+    "name": "Fractional Hit Die",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "Internal"
+      },
+      {
+        "key": "TYPE",
+        "value": "FractionalHD"
+      },
+      {
+        "key": "DEFINE",
+        "value": "FractionalHDTier|0"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Internal|AUTOMATIC|Hitdie ~ Half|PREVAREQ:FractionalHDTier,1"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Internal|AUTOMATIC|Hitdie ~ Quarter|PREVAREQ:FractionalHDTier,2"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Internal|AUTOMATIC|Hitdie ~ Eighth|PREVAREQ:FractionalHDTier,3"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|FractionalHDTier|FractionalHD"
+      },
+      {
+        "key": "ASPECT",
+        "value": "NAME|Hit Die Fraction Removed|PREVAREQ:FractionalHDTier,0"
+      },
+      {
+        "key": "ASPECT",
+        "value": "NAME|Hit Die Fraction 1/2|PREVAREQ:FractionalHDTier,1"
+      },
+      {
+        "key": "ASPECT",
+        "value": "NAME|Hit Die Fraction 1/4|PREVAREQ:FractionalHDTier,2"
+      },
+      {
+        "key": "ASPECT",
+        "value": "NAME|Hit Die Fraction 1/8|PREVAREQ:FractionalHDTier,3"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/wizards_of_the_coast/srd/basics/srd_abilities_common.lst",
+    "sha256": "0fe14be815f26398d1dd5ba80473250feded3fb23d60e3d36166fba917a8b556",
+    "line": 9,
+    "record_key": "Fractional Hit Die"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

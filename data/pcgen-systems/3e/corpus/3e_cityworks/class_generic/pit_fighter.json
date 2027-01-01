@@ -1,0 +1,254 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:52:57Z",
+  "data": {
+    "key": "Pit Fighter",
+    "name": "Pit Fighter",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "HD",
+        "value": "10"
+      },
+      {
+        "key": "TYPE",
+        "value": "Base.PC"
+      },
+      {
+        "key": "MAXLEVEL",
+        "value": "20"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.23"
+      },
+      {
+        "key": "BONUS",
+        "value": "COMBAT|BASEAB|classlevel(\"APPLIEDAS=NONEPIC\")|TYPE=Base.REPLACE"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|BASE.Fortitude,BASE.Reflex|classlevel(\"APPLIEDAS=NONEPIC\")/2+2"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|BASE.Will|classlevel(\"APPLIEDAS=NONEPIC\")/3"
+      },
+      {
+        "key": "FACT",
+        "value": "Abb|Ptf"
+      }
+    ],
+    "class_lines": [
+      {
+        "line": 56,
+        "head": "CLASS:Pit Fighter",
+        "raw_tokens": [
+          {
+            "key": "STARTSKILLPTS",
+            "value": "2"
+          },
+          {
+            "key": "CSKILL",
+            "value": "Climb|TYPE=Craft|Escape Artist|Heal|Intimidate|Jump|Perform"
+          }
+        ]
+      },
+      {
+        "line": 57,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "FEAT|AUTOMATIC|Armor Proficiency (Light)|Improved Unarmed Strike|Shield Proficiency|Simple Weapon Proficiency"
+          },
+          {
+            "key": "AUTO",
+            "value": "WEAPONPROF|TYPE=Simple"
+          }
+        ]
+      },
+      {
+        "line": 59,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "UDAM",
+            "value": "1,1,1d2,1d3,1d4,1d6,1d8,1d10,1d12,1d12"
+          },
+          {
+            "key": "SAB",
+            "value": "Expert Pugilist"
+          },
+          {
+            "key": "BONUS",
+            "value": "ABILITYPOOL|Exotic Weapon Proficiency|2"
+          }
+        ]
+      },
+      {
+        "line": 60,
+        "head": "2",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "VAR|RageTimes|CL/5+1"
+          },
+          {
+            "key": "DEFINE",
+            "value": "RageTimes|0"
+          },
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Rage"
+          }
+        ]
+      },
+      {
+        "line": 61,
+        "head": "3",
+        "raw_tokens": [
+          {
+            "key": "SAB",
+            "value": "Low Cunning (Expertise)"
+          },
+          {
+            "key": "ABILITY",
+            "value": "FEAT|AUTOMATIC|Expertise"
+          }
+        ]
+      },
+      {
+        "line": 62,
+        "head": "4",
+        "raw_tokens": [
+          {
+            "key": "UDAM",
+            "value": "1,1d2,1d3,1d4,1d6,1d8,1d10,1d12,2d8,2d8"
+          },
+          {
+            "key": "BONUS",
+            "value": "ABILITYPOOL|Exotic Weapon Proficiency|1"
+          }
+        ]
+      },
+      {
+        "line": 63,
+        "head": "6",
+        "raw_tokens": [
+          {
+            "key": "SAB",
+            "value": "Low Cunning (Dodge +%)|PitFighterDodge"
+          },
+          {
+            "key": "BONUS",
+            "value": "COMBAT|AC|PitFighterDodge|TYPE=Dodge|!PREEQUIP:2,TYPE=Armor,TYPE=Heavy"
+          },
+          {
+            "key": "BONUS",
+            "value": "VAR|PitFighterDodge|CL/6"
+          },
+          {
+            "key": "DEFINE",
+            "value": "PitFighterDodge|0"
+          }
+        ]
+      },
+      {
+        "line": 64,
+        "head": "8",
+        "raw_tokens": [
+          {
+            "key": "UDAM",
+            "value": "1d2,1d3,1d4,1d6,1d8,1d10,1d12,2d8,2d10,2d10"
+          },
+          {
+            "key": "BONUS",
+            "value": "ABILITYPOOL|Exotic Weapon Proficiency|1"
+          }
+        ]
+      },
+      {
+        "line": 65,
+        "head": "9",
+        "raw_tokens": [
+          {
+            "key": "SAB",
+            "value": "Low Cunning (Can't be flanked)"
+          }
+        ]
+      },
+      {
+        "line": 66,
+        "head": "12",
+        "raw_tokens": [
+          {
+            "key": "UDAM",
+            "value": "1d3,1d4,1d6,1d8,1d10,1d12,2d8,2d10,2d12,2d12"
+          },
+          {
+            "key": "BONUS",
+            "value": "ABILITYPOOL|Exotic Weapon Proficiency|1"
+          }
+        ]
+      },
+      {
+        "line": 67,
+        "head": "15",
+        "raw_tokens": [
+          {
+            "key": "SAB",
+            "value": "Low Cunning (Critical Action)"
+          }
+        ]
+      },
+      {
+        "line": 68,
+        "head": "16",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "ABILITYPOOL|Exotic Weapon Proficiency|1"
+          }
+        ]
+      },
+      {
+        "line": 69,
+        "head": "17",
+        "raw_tokens": [
+          {
+            "key": "UDAM",
+            "value": "1d4,1d6,1d8,1d10,1d12,2d8,2d10,2d12,4d8,4d8"
+          }
+        ]
+      },
+      {
+        "line": 70,
+        "head": "20",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "ABILITYPOOL|Exotic Weapon Proficiency|1"
+          }
+        ]
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/fantasy_flight_games/legends_and_lairs/cityworks/cityworks_classes.lst",
+    "sha256": "4978d20287e6e7491ca19f558ee4d0c53962d5cdb3eeace675a7b94d86174f92",
+    "line": 54,
+    "record_key": "Pit Fighter"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

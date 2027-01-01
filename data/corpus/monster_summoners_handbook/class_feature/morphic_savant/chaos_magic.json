@@ -1,0 +1,72 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-24T06:47:31Z",
+  "data": {
+    "key": "Morphic Savant ~ Chaos Magic",
+    "name": "Chaos Magic",
+    "class": "Summoner",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Morphic Savant ~ Chaos Magic"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Summoner Class Features.MorphicSavantClassFeatures.SpecialQuality"
+      },
+      {
+        "key": "BONUS",
+        "value": "SPELLCAST|CLASS=Summoner;LEVEL=1|-1|PREVAREQ:SummonerLvl,1"
+      },
+      {
+        "key": "BONUS",
+        "value": "SPELLCAST|CLASS=Summoner;LEVEL=2|-1|PREVAREQ:SummonerLvl,4"
+      },
+      {
+        "key": "BONUS",
+        "value": "SPELLCAST|CLASS=Summoner;LEVEL=3|-1|PREVAREQ:SummonerLvl,7"
+      },
+      {
+        "key": "BONUS",
+        "value": "SPELLCAST|CLASS=Summoner;LEVEL=4|-1|PREVAREQ:SummonerLvl,10"
+      },
+      {
+        "key": "BONUS",
+        "value": "SPELLCAST|CLASS=Summoner;LEVEL=5|-1|PREVAREQ:SummonerLvl,13"
+      },
+      {
+        "key": "BONUS",
+        "value": "SPELLCAST|CLASS=Summoner;LEVEL=6|-1|PREVAREQ:SummonerLvl,16"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.17"
+      },
+      {
+        "key": "SPELLKNOWN",
+        "value": "CLASS|Summoner=1|Protection from Law|Summoner=2|Shard of Chaos|Summoner=3|Magic Circle against Law|Summoner=4|Chaos Hammer|Summoner=5|Dispel Law|Summoner=6|Word of Chaos"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/monster_summoners_handbook/msh_abilities_class.lst",
+    "sha256": "959629307456ac22e77fc56193849fd2fd89e480c6b67a2c0bf6d09489d47b7c",
+    "line": 94,
+    "record_key": "Morphic Savant ~ Chaos Magic"
+  },
+  "wiring_class": "computed",
+  "wiring_class_signals": [
+    "computed:pre_guard"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

@@ -1,0 +1,350 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:47:34Z",
+  "data": {
+    "key": "Black Magician",
+    "name": "Black Magician",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "HD",
+        "value": "6"
+      },
+      {
+        "key": "TYPE",
+        "value": "NPC"
+      },
+      {
+        "key": "MAXLEVEL",
+        "value": "20"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.124"
+      },
+      {
+        "key": "BONUS",
+        "value": "COMBAT|BASEAB|classlevel(\"APPLIEDAS=NONEPIC\")*3/4|TYPE=Base.REPLACE"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|BASE.Fortitude|classlevel(\"APPLIEDAS=NONEPIC\")/2+2"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|BASE.Reflex|classlevel(\"APPLIEDAS=NONEPIC\")/3"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|BASE.Will|1+floor(classlevel(\"APPLIEDAS=NONEPIC\")/5)+floor((classlevel(\"APPLIEDAS=NONEPIC\")+3)/5)"
+      },
+      {
+        "key": "FACT",
+        "value": "Abb|Blm"
+      },
+      {
+        "key": "FACT",
+        "value": "SpellType|Arcane"
+      }
+    ],
+    "class_lines": [
+      {
+        "line": 22,
+        "head": "CLASS:Black Magician",
+        "raw_tokens": [
+          {
+            "key": "PREALIGN",
+            "value": "LE,NE,CE"
+          }
+        ]
+      },
+      {
+        "line": 24,
+        "head": "CLASS:Black Magician",
+        "raw_tokens": [
+          {
+            "key": "STARTSKILLPTS",
+            "value": "2"
+          },
+          {
+            "key": "CSKILL",
+            "value": "Alchemy|Black Magic|Concentration|TYPE=Craft|Intimidate|TYPE=Knowledge|TYPE=Profession|Ridicule|Scry|Spellcraft"
+          }
+        ]
+      },
+      {
+        "line": 26,
+        "head": "CLASS:Black Magician",
+        "raw_tokens": [
+          {
+            "key": "SPELLSTAT",
+            "value": "INT"
+          },
+          {
+            "key": "BONUSSPELLSTAT",
+            "value": "NONE"
+          },
+          {
+            "key": "BONUS",
+            "value": "CASTERLEVEL|Black Magician|CL"
+          }
+        ]
+      },
+      {
+        "line": 27,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "FEAT|AUTOMATIC|Simple Weapon Proficiency"
+          },
+          {
+            "key": "AUTO",
+            "value": "WEAPONPROF|TYPE=Simple|TYPE=Pistol|TYPE=Rifle|TYPE=Shotgun"
+          }
+        ]
+      },
+      {
+        "line": 29,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "ABILITYPOOL|Black Magician up to 1st level Black Magic|4"
+          },
+          {
+            "key": "BONUS",
+            "value": "VAR|BlackMagicPoints|(CL*INT)+INTSCORE"
+          },
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Black Magician Black Magic Points"
+          }
+        ]
+      },
+      {
+        "line": 30,
+        "head": "2",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "ABILITYPOOL|Black Magician up to 1st level Black Magic|INT"
+          }
+        ]
+      },
+      {
+        "line": 31,
+        "head": "3",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "ABILITYPOOL|Black Magician up to 2nd level Black Magic|INT"
+          }
+        ]
+      },
+      {
+        "line": 32,
+        "head": "4",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "ABILITYPOOL|Black Magician up to 2nd level Black Magic|INT"
+          }
+        ]
+      },
+      {
+        "line": 33,
+        "head": "5",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "ABILITYPOOL|Black Magician up to 3rd level Black Magic|INT"
+          },
+          {
+            "key": "BONUS",
+            "value": "ABILITYPOOL|Black Magician Feat|1"
+          }
+        ]
+      },
+      {
+        "line": 34,
+        "head": "6",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "ABILITYPOOL|Black Magician up to 3rd level Black Magic|INT"
+          }
+        ]
+      },
+      {
+        "line": 35,
+        "head": "7",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "ABILITYPOOL|Black Magician up to 4th level Black Magic|INT"
+          }
+        ]
+      },
+      {
+        "line": 36,
+        "head": "8",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "ABILITYPOOL|Black Magician up to 4th level Black Magic|INT"
+          }
+        ]
+      },
+      {
+        "line": 37,
+        "head": "9",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "ABILITYPOOL|Black Magician up to 5th level Black Magic|INT"
+          }
+        ]
+      },
+      {
+        "line": 38,
+        "head": "10",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "ABILITYPOOL|Black Magician up to 5th level Black Magic|INT"
+          },
+          {
+            "key": "BONUS",
+            "value": "ABILITYPOOL|Black Magician Feat|1"
+          }
+        ]
+      },
+      {
+        "line": 39,
+        "head": "11",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "ABILITYPOOL|Black Magician up to 6th level Black Magic|INT"
+          }
+        ]
+      },
+      {
+        "line": 40,
+        "head": "12",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "ABILITYPOOL|Black Magician up to 6th level Black Magic|INT"
+          }
+        ]
+      },
+      {
+        "line": 41,
+        "head": "13",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "ABILITYPOOL|Black Magician up to 7th level Black Magic|INT"
+          }
+        ]
+      },
+      {
+        "line": 42,
+        "head": "14",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "ABILITYPOOL|Black Magician up to 7th level Black Magic|INT"
+          }
+        ]
+      },
+      {
+        "line": 43,
+        "head": "15",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "ABILITYPOOL|Black Magician up to 8th level Black Magic|INT"
+          },
+          {
+            "key": "BONUS",
+            "value": "ABILITYPOOL|Black Magician Feat|1"
+          }
+        ]
+      },
+      {
+        "line": 44,
+        "head": "16",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "ABILITYPOOL|Black Magician up to 8th level Black Magic|INT"
+          }
+        ]
+      },
+      {
+        "line": 45,
+        "head": "17",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "ABILITYPOOL|Black Magician up to 9th level Black Magic|INT"
+          }
+        ]
+      },
+      {
+        "line": 46,
+        "head": "18",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "ABILITYPOOL|Black Magician up to 9th level Black Magic|INT"
+          }
+        ]
+      },
+      {
+        "line": 47,
+        "head": "19",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "ABILITYPOOL|Black Magician up to 9th level Black Magic|INT"
+          }
+        ]
+      },
+      {
+        "line": 48,
+        "head": "20",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "ABILITYPOOL|Black Magician up to 9th level Black Magic|INT"
+          },
+          {
+            "key": "BONUS",
+            "value": "ABILITYPOOL|Black Magician Feat|1"
+          }
+        ]
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "deadlands/pinnacle_entertainment/deadlands/deadlands_d20/deadlands_classes.lst",
+    "sha256": "b6af4995d08f11391b8e301594c003f3f2e2b258dcae9f784a7c5f020f12f80c",
+    "line": 20,
+    "record_key": "Black Magician"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

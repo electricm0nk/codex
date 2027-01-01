@@ -1,0 +1,30 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-16T00:51:06Z",
+  "data": {
+    "key": "Rat Stack",
+    "category": "Combat",
+    "name": "Rat Stack",
+    "description": "You coordinate efficiently in tight spaces. You can occupy the same square with up to two other creatures that also have this feat. If all participants also have the Tunnel Rat feat, up to four creatures can share the same space.",
+    "prerequisites": [
+      "PREABILITY:1,CATEGORY=Special Ability,Ratfolk ~ Swarming",
+      "PRETEXT:Dex 13, swarming racial trait.",
+      "PREVARGTEQ:PreStatScore_DEX,13"
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/blood_of_the_beast/botb_feats.lst",
+    "sha256": "75613a886d39499ffe50f160d344fc57598034187463bfbc070dfa34393a3023",
+    "line": 23,
+    "record_key": "Rat Stack"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

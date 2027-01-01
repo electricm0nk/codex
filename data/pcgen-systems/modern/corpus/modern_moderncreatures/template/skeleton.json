@@ -1,0 +1,76 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T18:02:32Z",
+  "data": {
+    "key": "Skeleton",
+    "name": "Skeleton",
+    "raw_tokens": [
+      {
+        "key": "TEMPLATE",
+        "value": "Undead"
+      },
+      {
+        "key": "TEMPLATE",
+        "value": "CHOOSE:Claw (Fine)|Claw (Diminutive)|Claw (Tiny)|Claw (Small)|Claw (Medium)|Claw (Large)|Claw (Huge)|Claw (Gargantuan)|Claw (Colossal)"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "msrdcreatures"
+      },
+      {
+        "key": "DEFINE",
+        "value": "SkeletonCR|0"
+      },
+      {
+        "key": "DEFINESTAT",
+        "value": "NONSTAT|INT"
+      },
+      {
+        "key": "DEFINESTAT",
+        "value": "NONSTAT|WIS"
+      },
+      {
+        "key": "DEFINESTAT",
+        "value": "LOCK|CHA|1"
+      },
+      {
+        "key": "BONUS",
+        "value": "COMBAT|AC|max(((SIZE-2)+(SIZE>=7)+((SIZE>8)*3))),0|TYPE=NaturalArmor.STACK"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|DEX|2"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|SkeletonCR|max(SIZE-4,0)+1+((max(SIZE-6,0)+1)*2)+max(SIZE-6,0)"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Immunity To Cold|Resistance To Ballistic Damage|Resistance To Piercing Damage|Resistance To Slashing Damage"
+      },
+      {
+        "key": "ABILITY",
+        "value": "FEAT|AUTOMATIC|Improved Initiative"
+      }
+    ],
+    "description": null
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "modern/wizards_of_the_coast/msrd/basics/modern_creatures/moderncreatures_templates.lst",
+    "sha256": "bcda9cc922e37526eed793eb1645a23631826324e96a0f3b1d075911df8c3ad8",
+    "line": 8,
+    "record_key": "Skeleton"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:simple_filename_kind_ingest"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

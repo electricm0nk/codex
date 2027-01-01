@@ -1,0 +1,80 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T06:47:31Z",
+  "data": {
+    "key": "Fighter Archetype ~ Corsair",
+    "name": "Corsair",
+    "class": "Fighter Archetype",
+    "description": "A corsair is a pirate who focuses on shipboard combat, relying on his strength of arms over his agility. He specializes in traditional pirate weapons, but often wears heavier armor than is normally seen on a ship. A corsair moves and fights easily in his armor, however, even in the water. Captains value corsairs because of the skill they exhibit in defending the ship and in boarding actions.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Fighter Archetype ~ Corsair"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Archetype"
+      },
+      {
+        "key": "TYPE",
+        "value": "Archetype.FighterArchetype.FighterArmorTraining_ALL.FighterBonusFeat2.FighterBonusFeat6"
+      },
+      {
+        "key": "PRECLASS",
+        "value": "1,Fighter=1"
+      },
+      {
+        "key": "PREMULT",
+        "value": "1,[PREABILITY:1,CATEGORY=Archetype,Fighter Archetype ~ Corsair],[!PREABILITY:1,CATEGORY=Archetype,TYPE.FighterArmorTraining_ALL.FighterBonusFeat2.FighterBonusFeat6]"
+      },
+      {
+        "key": "DESC",
+        "value": "A corsair is a pirate who focuses on shipboard combat, relying on his strength of arms over his agility. He specializes in traditional pirate weapons, but often wears heavier armor than is normally seen on a ship. A corsair moves and fights easily in his armor, however, even in the water. Captains value corsairs because of the skill they exhibit in defending the ship and in boarding actions."
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Fighter Corsair ~ Pirate Weapons|PRECLASS:1,Fighter=1"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Fighter Corsair ~ Deck Fighting|PRECLASS:1,Fighter=2"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Fighter Corsair ~ Armored Pirate|PRECLASS:1,Fighter=3"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Fighter Corsair ~ Improved Deck Fighting|PRECLASS:1,Fighter=6"
+      },
+      {
+        "key": "COST",
+        "value": "0"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.22"
+      },
+      {
+        "key": "ASPECT",
+        "value": "Archetype Base Class|Fighter"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/pirates_of_the_inner_sea/potis_abilities_class.lst",
+    "sha256": "61389deca0b6d4d87f65a4960ea9db573b7af9004e001b65ec909648a5e147a5",
+    "line": 38,
+    "record_key": "Fighter Archetype ~ Corsair"
+  },
+  "wiring_class": "computed",
+  "wiring_class_signals": [
+    "computed:pre_guard"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

@@ -1,0 +1,30 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-16T00:51:06Z",
+  "data": {
+    "key": "Sensory Control",
+    "category": "Meditation",
+    "name": "Sensory Control",
+    "description": "Meditation focuses your powers of observation. Benefit: For 24 hours after you meditate, you gain low-light vision and scent, as per the universal monster abilities. If you already have low-light vision, you gain the ability to see three times as far as a human in conditions of dim light for 24 hours. If you already have scent, the range at which you detect smells using scent doubles for 24 hours (60 feet normally, 30 feet upwind, and 120 feet downwind). [Special - NOT IMPLEMENTED] A monk with this feat can select Improved Blind-Fight as a bonus feat beginning at 6th level, and Greater Blind-Fight as a bonus feat beginning at 10th level. He doesn't need to meet the prerequisites of those feats.",
+    "prerequisites": [
+      "PREABILITY:2,CATEGORY=FEAT,Blind-Fight,Mindful Meditation",
+      "PRETEXT:Wis 15, Blind-Fight, Meditation Master.",
+      "PREVARGTEQ:PreStatScore_WIS,15"
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/blood_of_the_beast/support/botb_feats_fap.lst",
+    "sha256": "acf862fd348ce16d257c258b90076fb050f3809b49c1cdcb1f4d42af4b19b52a",
+    "line": 16,
+    "record_key": "Sensory Control"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

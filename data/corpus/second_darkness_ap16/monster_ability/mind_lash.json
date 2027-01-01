@@ -1,0 +1,37 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T03:04:54Z",
+  "data": {
+    "codex_generated_name": false,
+    "corpus_key": "Mind Lash",
+    "delivery": "Supernatural",
+    "description": "DC %1. Those struck by an irnakurse are overwhelmed with corrupted images of a ruined life and dark emotions.",
+    "description_variables": [
+      "MindLashDC"
+    ],
+    "facet": "SpecialAttack",
+    "key": "second_darkness_ap16:monster_ability:mind_lash",
+    "name": "Mind Lash",
+    "owners": [
+      "second_darkness_ap16:monster:irnakurse"
+    ],
+    "rename": null,
+    "source_page": "p.86",
+    "traits": []
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/adventure_path/second_darkness/ap16/ap16_abilities_race.lst",
+    "sha256": "cbedb465a8709cf79dc233dc1dbee40188caf316bdfa9052e4be350c06518497",
+    "line": 33,
+    "record_key": "Mind Lash"
+  },
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "wiring_class": "derived",
+  "wiring_class_signals": [
+    "derived:bonus"
+  ]
+}

@@ -1,0 +1,36 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "data": {
+    "key": "Lesser Planar Ally",
+    "name": "Lesser Planar Ally",
+    "description": null,
+    "mod_of": {
+      "kind": "spell",
+      "key": "Lesser Planar Ally",
+      "category": null
+    },
+    "raw_tokens": [
+      {
+        "key": "CLASSES",
+        "value": "Ehtzara=5"
+      },
+      {
+        "key": "DOMAINS",
+        "value": "Oath=4|Holy=6"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/paradigm_concepts/arcanis/codex_arcanis/codexarcanis_spells.lst",
+    "sha256": "c5ce6354bc6b1c4fc23bf0106828da32f17c566d4d93dd64e10e3fbf79e80564",
+    "line": 207,
+    "record_key": "Lesser Planar Ally.MOD"
+  },
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

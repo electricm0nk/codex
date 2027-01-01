@@ -1,0 +1,54 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-15T20:51:08Z",
+  "data": {
+    "key": "Speaker of the Palatine Eye ~ Corpse Speaker",
+    "name": "Corpse Speaker",
+    "class": "Bard",
+    "description": "A speaker of the Palatine Eye can make it appear as if a corpse is speaking, similar to ventriloquism. A creature must succeed at a Will saving throw (DC %1) to see through the ruse. A creature that fails the saving throw is convinced that the corpse is speaking of its own volition.|(10+(classlevel(\"Bard\")/2)+CHA) This replaces countersong.|!PREABILITY:1,CATEGORY=Archetype,Bard Archetype ~ Speaker of the Palatine Eye",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Speaker of the Palatine Eye ~ Corpse Speaker"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.8"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Bard Class Feature.SpecialQuality.Supernatural"
+      },
+      {
+        "key": "DESC",
+        "value": "A speaker of the Palatine Eye can make it appear as if a corpse is speaking, similar to ventriloquism. A creature must succeed at a Will saving throw (DC %1) to see through the ruse. A creature that fails the saving throw is convinced that the corpse is speaking of its own volition.|(10+(classlevel(\"Bard\")/2)+CHA)"
+      },
+      {
+        "key": "DESC",
+        "value": "This replaces countersong.|!PREABILITY:1,CATEGORY=Archetype,Bard Archetype ~ Speaker of the Palatine Eye"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/heroes_of_golarion/heog_abilities_class.lst",
+    "sha256": "dd1cf1089516e3f51a57c06da70954c3cf2a4c255ab95ce00245c90d81d0aeac",
+    "line": 26,
+    "record_key": "Speaker of the Palatine Eye ~ Corpse Speaker"
+  },
+  "wiring_class": "derived",
+  "wiring_class_signals": [
+    "derived:prose_expr",
+    "derived:prose_formula_segment",
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

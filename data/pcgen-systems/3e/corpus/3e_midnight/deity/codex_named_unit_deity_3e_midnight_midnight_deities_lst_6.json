@@ -1,0 +1,55 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:54:15Z",
+  "data": {
+    "key": "Codex-Named Unit (deity_3e_midnight_midnight_deities_lst_6)",
+    "name": "Codex-Named Unit (deity_3e_midnight_midnight_deities_lst_6)",
+    "raw_tokens": [
+      {
+        "key": "NAMEISPI",
+        "value": "YES"
+      },
+      {
+        "key": "DOMAINS",
+        "value": "Death,Destruction,Evil,Magic,War|PREALIGN:LE,NE,CE"
+      },
+      {
+        "key": "FACTSET",
+        "value": "Pantheon|MDNT|Eredane"
+      },
+      {
+        "key": "DEITYWEAP",
+        "value": "Longsword"
+      },
+      {
+        "key": "ALIGN",
+        "value": "NE"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.44"
+      }
+    ],
+    "description": null
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/fantasy_flight_games/midnight_campaign/campaign_setting/midnight_deities.lst",
+    "sha256": "e7f3851415c7e64a120158c615b78e8e7e94dd44cc1b5c72c0fc2fd4ec54c3b2",
+    "line": 6,
+    "record_key": "Codex-Named Unit (deity_3e_midnight_midnight_deities_lst_6)"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:simple_filename_kind_ingest"
+  ],
+  "license": "PI-REDACTED",
+  "pi_field": "name",
+  "pi_marker": "redacted",
+  "codex_generated_name": true,
+  "rename": {
+    "reason": "name_pi_blocked",
+    "coordinate": "3e_midnight:midnight_deities.lst:6"
+  }
+}

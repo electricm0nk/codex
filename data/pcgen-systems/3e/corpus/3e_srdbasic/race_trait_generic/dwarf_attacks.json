@@ -1,0 +1,54 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:57:12Z",
+  "data": {
+    "key": "Dwarf Attacks",
+    "name": "+1 racial bonus on attack rolls against orcs and goblinoids",
+    "description": "+%1 racial bonus on attack rolls against orcs and goblinoids",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Dwarf Attacks"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "RacialTraits.DwarfRacialTrait.DwarfRacialDefault.DwarfAttackBonus"
+      },
+      {
+        "key": "VISIBLE",
+        "value": "YES"
+      },
+      {
+        "key": "DEFINE",
+        "value": "DwarfRacialCombatBonus|0"
+      },
+      {
+        "key": "DESC",
+        "value": "+%1 racial bonus on attack rolls against orcs and goblinoids|DwarfRacialCombatBonus"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|DwarfRacialCombatBonus|1"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/wizards_of_the_coast/srd/basics/srd_abilities_racial.lst",
+    "sha256": "fa5fcdf1a0b86012798192eca7bdfef22f2218ae0ec97dadf792ba86ea840aa5",
+    "line": 151,
+    "record_key": "Dwarf Attacks"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

@@ -1,0 +1,32 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:23:07Z",
+  "data": {
+    "key": "Grass Cloaker",
+    "name": "Grass Cloaker",
+    "raw_tokens": [
+      {
+        "key": "TYPE",
+        "value": "Written.Spoken"
+      }
+    ],
+    "description": null
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/dragonwing_games/bastion_press/into_the_green/35e/intothegreen_35e_languages.lst",
+    "sha256": "36ba913457c7b746ee1a67be52ff9e4fdb3e4a530cdd7c7bbccc8e745167c0b4",
+    "line": 5,
+    "record_key": "Grass Cloaker"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:simple_filename_kind_ingest"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

@@ -1,0 +1,210 @@
+{
+  "campaign": "Mongoose - Collectors Series - Quintessential Fighter",
+  "files": {
+    "listed_but_absent": [],
+    "listed_from_other_books": [],
+    "not_enumerated": [
+      "quintfighter_abilitycategories.lst",
+      "quintfighterweapprofs.lst"
+    ],
+    "not_ingested": {
+      "3e/mongoose_publishing/collectors_series/quintessential_fighter/quintfighter_abilitycategories.lst": {
+        "rows": 2,
+        "tag": "ABILITYCATEGORY"
+      },
+      "3e/mongoose_publishing/collectors_series/quintessential_fighter/quintfighterweapprofs.lst": {
+        "rows": 34,
+        "tag": "WEAPONPROF"
+      }
+    },
+    "options_on_files_of_other_books": [],
+    "own": [
+      "3e/mongoose_publishing/collectors_series/quintessential_fighter/quintfighter_abilities_class.lst",
+      "3e/mongoose_publishing/collectors_series/quintessential_fighter/quintfighter_abilitycategories.lst",
+      "3e/mongoose_publishing/collectors_series/quintessential_fighter/quintfighterclasses.lst",
+      "3e/mongoose_publishing/collectors_series/quintessential_fighter/quintfighterequiparmorshields.lst",
+      "3e/mongoose_publishing/collectors_series/quintessential_fighter/quintfighterequipweapammo.lst",
+      "3e/mongoose_publishing/collectors_series/quintessential_fighter/quintfighterequipweapblackpowder.lst",
+      "3e/mongoose_publishing/collectors_series/quintessential_fighter/quintfighterequipweapranged.lst",
+      "3e/mongoose_publishing/collectors_series/quintessential_fighter/quintfighterequipweapmelee.lst",
+      "3e/mongoose_publishing/collectors_series/quintessential_fighter/quintfighterequip.lst",
+      "3e/mongoose_publishing/collectors_series/quintessential_fighter/quintfighterfeats.lst",
+      "3e/mongoose_publishing/collectors_series/quintessential_fighter/quintfighterskills.lst",
+      "3e/mongoose_publishing/collectors_series/quintessential_fighter/quintfighterweapprofs.lst"
+    ],
+    "read_as_windows_1252": []
+  },
+  "game_mode": "3e",
+  "generated_by": "scripts/book_lane.py",
+  "id": "3e_quintfighter",
+  "kinds": {
+    "class": {
+      "excluded": {},
+      "held": 10,
+      "pcgen": 10
+    },
+    "class_feature": {
+      "excluded": {},
+      "held": 44,
+      "pcgen": 44
+    },
+    "equipment": {
+      "excluded": {},
+      "held": 62,
+      "pcgen": 62
+    },
+    "feat": {
+      "excluded": {},
+      "held": 29,
+      "pcgen": 29
+    },
+    "skill": {
+      "excluded": {},
+      "held": 1,
+      "pcgen": 1
+    }
+  },
+  "license": {
+    "copyright_lines": 5,
+    "islicensed": null,
+    "isogl": true,
+    "license_lines": 0,
+    "license_lines_claiming_names": [],
+    "pi_names": 0,
+    "pi_review": "not needed",
+    "records_processed": 146,
+    "records_redacted": 0,
+    "third_party_copyright_lines": [
+      2,
+      3,
+      5
+    ]
+  },
+  "needs": [],
+  "oracle_sha": "7f818006e371188e5717fd18d74d18a420747fc6",
+  "pcgen_path": "3e/mongoose_publishing/collectors_series/quintessential_fighter/quintfighter.pcc",
+  "rows": {
+    "mod_rows_as_records": 0,
+    "mod_rows_merged": 0,
+    "mod_rows_not_merged": [],
+    "not_units": {
+      "class level or SUBCLASS line (in its class record: data.class_lines)": [
+        "quintfighterclasses.lst:100",
+        "quintfighterclasses.lst:101",
+        "quintfighterclasses.lst:110",
+        "quintfighterclasses.lst:111",
+        "quintfighterclasses.lst:112",
+        "quintfighterclasses.lst:114",
+        "quintfighterclasses.lst:115",
+        "quintfighterclasses.lst:116",
+        "quintfighterclasses.lst:117",
+        "quintfighterclasses.lst:118",
+        "quintfighterclasses.lst:127",
+        "quintfighterclasses.lst:128",
+        "quintfighterclasses.lst:129",
+        "quintfighterclasses.lst:131",
+        "quintfighterclasses.lst:132",
+        "quintfighterclasses.lst:133",
+        "quintfighterclasses.lst:134",
+        "quintfighterclasses.lst:135",
+        "quintfighterclasses.lst:14",
+        "quintfighterclasses.lst:144",
+        "quintfighterclasses.lst:146",
+        "quintfighterclasses.lst:147",
+        "quintfighterclasses.lst:148",
+        "quintfighterclasses.lst:149",
+        "quintfighterclasses.lst:15",
+        "quintfighterclasses.lst:150",
+        "quintfighterclasses.lst:159",
+        "quintfighterclasses.lst:16",
+        "quintfighterclasses.lst:161",
+        "quintfighterclasses.lst:162",
+        "quintfighterclasses.lst:163",
+        "quintfighterclasses.lst:164",
+        "quintfighterclasses.lst:165",
+        "quintfighterclasses.lst:18",
+        "quintfighterclasses.lst:19",
+        "quintfighterclasses.lst:20",
+        "quintfighterclasses.lst:21",
+        "quintfighterclasses.lst:22",
+        "quintfighterclasses.lst:30",
+        "quintfighterclasses.lst:31",
+        "quintfighterclasses.lst:32",
+        "quintfighterclasses.lst:33",
+        "quintfighterclasses.lst:34",
+        "quintfighterclasses.lst:43",
+        "quintfighterclasses.lst:44",
+        "quintfighterclasses.lst:45",
+        "quintfighterclasses.lst:47",
+        "quintfighterclasses.lst:48",
+        "quintfighterclasses.lst:49",
+        "quintfighterclasses.lst:50",
+        "quintfighterclasses.lst:51",
+        "quintfighterclasses.lst:60",
+        "quintfighterclasses.lst:61",
+        "quintfighterclasses.lst:62",
+        "quintfighterclasses.lst:64",
+        "quintfighterclasses.lst:65",
+        "quintfighterclasses.lst:66",
+        "quintfighterclasses.lst:67",
+        "quintfighterclasses.lst:68",
+        "quintfighterclasses.lst:77",
+        "quintfighterclasses.lst:78",
+        "quintfighterclasses.lst:79",
+        "quintfighterclasses.lst:81",
+        "quintfighterclasses.lst:82",
+        "quintfighterclasses.lst:83",
+        "quintfighterclasses.lst:84",
+        "quintfighterclasses.lst:85",
+        "quintfighterclasses.lst:94",
+        "quintfighterclasses.lst:95",
+        "quintfighterclasses.lst:97",
+        "quintfighterclasses.lst:98",
+        "quintfighterclasses.lst:99"
+      ],
+      "further CLASS: line of the class above (in its class record: data.class_lines)": [
+        "quintfighterclasses.lst:10",
+        "quintfighterclasses.lst:106",
+        "quintfighterclasses.lst:108",
+        "quintfighterclasses.lst:12",
+        "quintfighterclasses.lst:123",
+        "quintfighterclasses.lst:125",
+        "quintfighterclasses.lst:140",
+        "quintfighterclasses.lst:142",
+        "quintfighterclasses.lst:155",
+        "quintfighterclasses.lst:157",
+        "quintfighterclasses.lst:27",
+        "quintfighterclasses.lst:29",
+        "quintfighterclasses.lst:39",
+        "quintfighterclasses.lst:41",
+        "quintfighterclasses.lst:56",
+        "quintfighterclasses.lst:58",
+        "quintfighterclasses.lst:73",
+        "quintfighterclasses.lst:75",
+        "quintfighterclasses.lst:90",
+        "quintfighterclasses.lst:92"
+      ]
+    },
+    "pcc_rule_lines": [],
+    "source_rows": 238
+  },
+  "schema_version": 1,
+  "system": "3e",
+  "todo": [
+    {
+      "command": "grep -h '^COPYRIGHT:' \"$PCGEN_CORPUS_ROOT/3e/mongoose_publishing/collectors_series/quintessential_fighter/quintfighter.pcc\"",
+      "what": "third-party COPYRIGHT line(s) [2, 3, 5] (1-based, among the COPYRIGHT: lines): review the units they name before records ship",
+      "where": "3e/mongoose_publishing/collectors_series/quintessential_fighter/quintfighter.pcc"
+    },
+    {
+      "command": "grep -c -v -E '^(#|[[:space:]]*$|SOURCE[A-Z]*:)' \"$PCGEN_CORPUS_ROOT/3e/mongoose_publishing/collectors_series/quintessential_fighter/quintfighter_abilitycategories.lst\"",
+      "what": "2 row(s) of 1 ABILITYCATEGORY file(s) not ingested: no record shape for the kind (book.json files.not_ingested)",
+      "where": "3e/mongoose_publishing/collectors_series/quintessential_fighter/quintfighter_abilitycategories.lst"
+    },
+    {
+      "command": "grep -c -v -E '^(#|[[:space:]]*$|SOURCE[A-Z]*:)' \"$PCGEN_CORPUS_ROOT/3e/mongoose_publishing/collectors_series/quintessential_fighter/quintfighterweapprofs.lst\"",
+      "what": "34 row(s) of 1 WEAPONPROF file(s) not ingested: no record shape for the kind (book.json files.not_ingested)",
+      "where": "3e/mongoose_publishing/collectors_series/quintessential_fighter/quintfighterweapprofs.lst"
+    }
+  ]
+}

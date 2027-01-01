@@ -1,0 +1,56 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T18:02:17Z",
+  "data": {
+    "key": "Wild Talent (Far Hand)",
+    "name": "Wild Talent (Far Hand)",
+    "description": "You have a minor parahuman psionic power. Check with your GM to make sure she is using psionics before selecting this feat. This feat may be used even if psionics are not part of the campaign, in which case psionics are treated as spell-like abilities.",
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "FEAT"
+      },
+      {
+        "key": "TYPE",
+        "value": "General"
+      },
+      {
+        "key": "!PREABILITY",
+        "value": "1,CATEGORY=FEAT,Wild Talent (Burst),Wild Talent (Daze),Wild Talent (Detect Psionics),Wild Talent (Far Punch),Wild Talent (Finger of Fire),Wild Talent (Missive),Wild Talent (Verve)"
+      },
+      {
+        "key": "SERVESAS",
+        "value": "ABILITY=Feat|Wild Talent"
+      },
+      {
+        "key": "SPELLS",
+        "value": "Innate|TIMES=3|CASTERLEVEL=1|Far Hand,10+CON"
+      },
+      {
+        "key": "DESC",
+        "value": "You have a minor parahuman psionic power. Check with your GM to make sure she is using psionics before selecting this feat. This feat may be used even if psionics are not part of the campaign, in which case psionics are treated as spell-like abilities."
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "ArcanaOccupationsandFeats"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "modern/wizards_of_the_coast/msrd/arcana/psionics/arcanapsionics_feats.lst",
+    "sha256": "a37f10ab243790750e7ee7be2bbbe20cb936ba8d30c1d3407a698eef9e63fdd8",
+    "line": 18,
+    "record_key": "Wild Talent (Far Hand)"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

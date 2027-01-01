@@ -1,0 +1,156 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T18:02:03Z",
+  "data": {
+    "key": "Electromagnetic Pulse",
+    "name": "Electromagnetic Pulse",
+    "description": "Ruins or scrambles electronic circuitry in a 20-foot-radius burst.",
+    "raw_tokens": [
+      {
+        "key": "TYPE",
+        "value": "Arcane"
+      },
+      {
+        "key": "CLASSES",
+        "value": "Mage,Techno Mage=3"
+      },
+      {
+        "key": "SCHOOL",
+        "value": "Evocation"
+      },
+      {
+        "key": "DESCRIPTOR",
+        "value": "Electricity"
+      },
+      {
+        "key": "COMPS",
+        "value": "V, S"
+      },
+      {
+        "key": "CASTTIME",
+        "value": "Attack action"
+      },
+      {
+        "key": "RANGE",
+        "value": "Close"
+      },
+      {
+        "key": "TARGETAREA",
+        "value": "20 ft burst"
+      },
+      {
+        "key": "DURATION",
+        "value": "Instantaneous"
+      },
+      {
+        "key": "SAVEINFO",
+        "value": "Will negates (object)"
+      },
+      {
+        "key": "SPELLRES",
+        "value": "Yes (object)"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "ArcanaSpells"
+      }
+    ],
+    "mods": [
+      {
+        "path": "modern/wizards_of_the_coast/msrd/arcana/basics/arcanabasics_spells.lst",
+        "line": 94,
+        "raw_tokens": [
+          {
+            "key": "DESC",
+            "value": "Ruins or scrambles electronic circuitry in a 20-foot-radius burst.|!PRERULE:1,DisplayFullSpell"
+          }
+        ]
+      },
+      {
+        "path": "modern/wizards_of_the_coast/msrd/arcana/basics/arcanabasics_spells.lst",
+        "line": 156,
+        "raw_tokens": [
+          {
+            "key": "DESC",
+            "value": "When you cast electromagnetic pulse, you send a powerful burst of energy that ruins electronic circuitry within the spell's area. Any computer, telephone, television, or other device with a computer processor inside ceases to function immediately, and the contents of hard drives and other storage media are scrambled. The electromagnetic pulse affects only devices with extensive circuitry, not everything that uses electricity. Ordinarily the lights stay on, although their electronic switches might not function. Automobiles continue to run, although their engines will run more roughly without electronic guidance. Most cars manufactured after the 1980s won't start after an electromagnetic pulse because they have electronic ignition systems. Devices affected by an electromagnetic pulse can be fixed according to the following table.  You can jury-rig repairs more quickly and cheaply, but the repairs may not last. See the description of the Repair skill for details. Some military gear is immune to energy effects such as electromagnetic pulse thanks to a process called tempest hardening. Tempest hardening adds +1 to the purchase DC of an item and makes it Restricted (+2).|PRERULE:1,DisplayFullSpell"
+          }
+        ]
+      }
+    ],
+    "effective_tokens": [
+      {
+        "key": "TYPE",
+        "value": "Arcane"
+      },
+      {
+        "key": "CLASSES",
+        "value": "Mage,Techno Mage=3"
+      },
+      {
+        "key": "SCHOOL",
+        "value": "Evocation"
+      },
+      {
+        "key": "DESCRIPTOR",
+        "value": "Electricity"
+      },
+      {
+        "key": "COMPS",
+        "value": "V, S"
+      },
+      {
+        "key": "CASTTIME",
+        "value": "Attack action"
+      },
+      {
+        "key": "RANGE",
+        "value": "Close"
+      },
+      {
+        "key": "TARGETAREA",
+        "value": "20 ft burst"
+      },
+      {
+        "key": "DURATION",
+        "value": "Instantaneous"
+      },
+      {
+        "key": "SAVEINFO",
+        "value": "Will negates (object)"
+      },
+      {
+        "key": "SPELLRES",
+        "value": "Yes (object)"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "ArcanaSpells"
+      },
+      {
+        "key": "DESC",
+        "value": "Ruins or scrambles electronic circuitry in a 20-foot-radius burst.|!PRERULE:1,DisplayFullSpell"
+      },
+      {
+        "key": "DESC",
+        "value": "When you cast electromagnetic pulse, you send a powerful burst of energy that ruins electronic circuitry within the spell's area. Any computer, telephone, television, or other device with a computer processor inside ceases to function immediately, and the contents of hard drives and other storage media are scrambled. The electromagnetic pulse affects only devices with extensive circuitry, not everything that uses electricity. Ordinarily the lights stay on, although their electronic switches might not function. Automobiles continue to run, although their engines will run more roughly without electronic guidance. Most cars manufactured after the 1980s won't start after an electromagnetic pulse because they have electronic ignition systems. Devices affected by an electromagnetic pulse can be fixed according to the following table.  You can jury-rig repairs more quickly and cheaply, but the repairs may not last. See the description of the Repair skill for details. Some military gear is immune to energy effects such as electromagnetic pulse thanks to a process called tempest hardening. Tempest hardening adds +1 to the purchase DC of an item and makes it Restricted (+2).|PRERULE:1,DisplayFullSpell"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "modern/wizards_of_the_coast/msrd/arcana/basics/arcanabasics_spells.lst",
+    "sha256": "6da7840976d79a5d33ec3dc062ad67c46e55fa3861e685c59abe0f4cf5f22075",
+    "line": 17,
+    "record_key": "Electromagnetic Pulse"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

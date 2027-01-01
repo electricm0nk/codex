@@ -1,0 +1,60 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T18:13:41Z",
+  "data": {
+    "key": "Detect Magic",
+    "name": "Detect Magic",
+    "description": "You detect magical auras. The amount of information revealed depends on how long you study a particular area or subject:1st Round Presence or absence of magical auras. 2nd Round Number of different magical auras and the power of the most potent aura. 3rd Round The strength and location of each aura. If the items or creatures bearing the auras are in line of sight, you can make Spellcraft skill checks to determine the type of magic involved in each. (Make one check per aura; DC 15 + spell level, or 15 + half caster level for a non-spell effect.) Magical areas, multiple types of magic, or strong local magical emanations may distort or conceal weaker auras. Aura Strength An aura's power depends on a spell's functioning spell level or an item's caster level. If an aura falls into more than one category, detect magic indicates the stronger of the two. Lingering Aura A magical aura lingers after its original source dissipates (in the case of a spell) or is destroyed (in the case of a magic item). If detect magic is cast and directed at such a location, the spell indicates an aura strength of dim (even weaker than a faint aura). How long the aura lingers at this dim level depends on its original power:Outsiders and elementals are not magical in themselves, but if they are summoned, the conjuration spell registers. Each round, you can turn to detect magic in a new area. The spell can penetrate barriers, but one foot of stone, one inch of common metal, a thin sheet of lead, or three feet of wood or dirt blocks it.",
+    "raw_tokens": [
+      {
+        "key": "CLASSES",
+        "value": "Mana=0"
+      },
+      {
+        "key": "CASTTIME",
+        "value": "1 standard action"
+      },
+      {
+        "key": "RANGE",
+        "value": "60'"
+      },
+      {
+        "key": "TARGETAREA",
+        "value": "Area Around Caster"
+      },
+      {
+        "key": "DURATION",
+        "value": "Concentration, up to 1 minute per level (D)"
+      },
+      {
+        "key": "SAVEINFO",
+        "value": "None"
+      },
+      {
+        "key": "DESC",
+        "value": "You detect magical auras. The amount of information revealed depends on how long you study a particular area or subject:1st Round Presence or absence of magical auras. 2nd Round Number of different magical auras and the power of the most potent aura. 3rd Round The strength and location of each aura. If the items or creatures bearing the auras are in line of sight, you can make Spellcraft skill checks to determine the type of magic involved in each. (Make one check per aura; DC 15 + spell level, or 15 + half caster level for a non-spell effect.) Magical areas, multiple types of magic, or strong local magical emanations may distort or conceal weaker auras. Aura Strength An aura's power depends on a spell's functioning spell level or an item's caster level. If an aura falls into more than one category, detect magic indicates the stronger of the two. Lingering Aura A magical aura lingers after its original source dissipates (in the case of a spell) or is destroyed (in the case of a magic item). If detect magic is cast and directed at such a location, the spell indicates an aura strength of dim (even weaker than a faint aura). How long the aura lingers at this dim level depends on its original power:Outsiders and elementals are not magical in themselves, but if they are summoned, the conjuration spell registers. Each round, you can turn to detect magic in a new area. The spell can penetrate barriers, but one foot of stone, one inch of common metal, a thin sheet of lead, or three feet of wood or dirt blocks it."
+      },
+      {
+        "key": "FACT",
+        "value": "MANA|0"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "sagaborn_rpg/lone_wanderer_entertainment/campaign/srs_spells.lst",
+    "sha256": "930a4475adeca2e0da1245f1cb5f70b29a74ae6e76149e08134a73feff9f1a39",
+    "line": 40,
+    "record_key": "Detect Magic"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

@@ -1,0 +1,72 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:22:14Z",
+  "data": {
+    "key": "Thaumaturgy",
+    "name": "Thaumaturgy and Dweomer",
+    "description": "(6 CP). Thaumaturgy allows the control of primal forces and powers. Often possessed by Shamans and barbarian cultures, these allow for powerful effects bounded not by mathematical law or divine providence, but the limits of the user's own will. See Thaumaturgy and Dweomer, page 100.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Thaumaturgy"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "General.EclipseAbilityOutput.Abilities.Dweomer.Corruptable"
+      },
+      {
+        "key": "DESC",
+        "value": "(6 CP). Thaumaturgy allows the control of primal forces and powers. Often possessed by Shamans and barbarian cultures, these allow for powerful effects bounded not by mathematical law or divine providence, but the limits of the user's own will. See Thaumaturgy and Dweomer, page 100."
+      },
+      {
+        "key": "STACK",
+        "value": "YES"
+      },
+      {
+        "key": "MULT",
+        "value": "YES"
+      },
+      {
+        "key": "CHOOSE",
+        "value": "NOCHOICE"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Thaumaturgist Base"
+      },
+      {
+        "key": "BONUS",
+        "value": "ABILITYPOOL|Thaumaturgy and Dweowmer|1"
+      },
+      {
+        "key": "COST",
+        "value": "6"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.46"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/distant_horizons_games/eclipse_d20_classless/eclipse_abilities.lst",
+    "sha256": "21e88645f8d6f1ba5d17efb01ba03ddfb8704cd56abbc8052133373690a6652c",
+    "line": 814,
+    "record_key": "Thaumaturgy"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

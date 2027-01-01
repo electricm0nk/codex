@@ -1,0 +1,63 @@
+{
+  "codex_generated_name": false,
+  "completeness": "full",
+  "data": {
+    "category": "Equipmods",
+    "cost_gp": 500.0,
+    "description": "Treat as a martial weapon, rather than as a simple weapon.",
+    "key": "Special Quality ~ Versatile Design / Spears ~ Weapon / Simple",
+    "name": "Versatile Design (Spears)",
+    "raw_bonus_chains": [],
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Special Quality ~ Versatile Design / Spears ~ Weapon / Simple"
+      },
+      {
+        "key": "TYPE",
+        "value": "Weapon.Simple.Melee.Spear.Weapon Group Spears"
+      },
+      {
+        "key": "COST",
+        "value": "500"
+      },
+      {
+        "key": "VISIBLE",
+        "value": "QUALIFY"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.10"
+      },
+      {
+        "key": "PRETYPE",
+        "value": "3,Weapon,Melee,Simple"
+      },
+      {
+        "key": "!PRETYPE",
+        "value": "1,Spear,Weapon Group Spears"
+      },
+      {
+        "key": "SPROP",
+        "value": "Treat as a martial weapon, rather than as a simple weapon.|PREVAREQ:VersatileDesignDrawback,0"
+      }
+    ],
+    "weight_lbs": null
+  },
+  "ingested_at": "2026-12-11T22:10:55Z",
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "population": "in_scope",
+  "source": {
+    "kind": "lst_token",
+    "line": 113,
+    "path": "pathfinder/paizo/player_companion/adventurers_armory_2/aa2_equipmods.lst",
+    "record_key": "Special Quality ~ Versatile Design / Spears ~ Weapon / Simple",
+    "sha256": "994aac3d25e9c3cd0c0e351237f31a16226d25cd035fa734da4f77925d1a0f47"
+  },
+  "wiring_class": "computed",
+  "wiring_class_signals": [
+    "computed:pre_guard"
+  ]
+}

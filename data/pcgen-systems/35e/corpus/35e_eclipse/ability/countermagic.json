@@ -1,0 +1,52 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:22:14Z",
+  "data": {
+    "key": "Countermagic",
+    "name": "Countermagic",
+    "description": "With Countermagic you may - Counterspell with any spell of the same school of higher level than the target effect. - Use Dispel Magic and Greater Dispel Magic with a +5 bonus on the roll. - Use an unused empty spell slot of level 3+ like a normal Dispel Magic.",
+    "raw_tokens": [
+      {
+        "key": "SORTKEY",
+        "value": "Countermagic_1a"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "General.EclipseAbilityOutput.Abilities.Corruptable"
+      },
+      {
+        "key": "DESC",
+        "value": "With Countermagic you may - Counterspell with any spell of the same school of higher level than the target effect. - Use Dispel Magic and Greater Dispel Magic with a +5 bonus on the roll. - Use an unused empty spell slot of level 3+ like a normal Dispel Magic."
+      },
+      {
+        "key": "COST",
+        "value": "6"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.28"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/distant_horizons_games/eclipse_d20_classless/eclipse_abilities.lst",
+    "sha256": "21e88645f8d6f1ba5d17efb01ba03ddfb8704cd56abbc8052133373690a6652c",
+    "line": 180,
+    "record_key": "Countermagic"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

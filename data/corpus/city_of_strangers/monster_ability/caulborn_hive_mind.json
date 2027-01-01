@@ -1,0 +1,37 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T06:52:57Z",
+  "data": {
+    "codex_generated_name": false,
+    "corpus_key": "Caulborn ~ Hive Mind",
+    "delivery": "Extraordinary",
+    "description": "Caulborn possess a partial hive mind that allows them to share thoughts and feelings instantly and telepathically as if they were one organism. As long as they are within 300 feet of their hive's brain-sack, if one caulborn in a group is aware of a particular danger, they all are. If one caulborn in a group is not flat-footed, none of them are. No caulborn in a group is considered flanked unless they all are.",
+    "description_variables": [],
+    "facet": "SpecialQuality",
+    "key": "city_of_strangers:monster_ability:caulborn_hive_mind",
+    "name": "Hive Mind",
+    "owners": [
+      "city_of_strangers:monster:caulborn"
+    ],
+    "rename": null,
+    "source_page": "p.62",
+    "traits": [
+      "Caulborn Racial Trait"
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/campaign_setting/city_of_strangers/cos_abilities_race.lst",
+    "sha256": "49efa083524b5c1eb8c135acba6ff3f942963ea23bed0b4a0981d61b2efcd37d",
+    "line": 11,
+    "record_key": "Caulborn ~ Hive Mind"
+  },
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ]
+}

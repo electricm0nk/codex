@@ -1,0 +1,63 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T01:03:03Z",
+  "data": {
+    "key": "Codex-Named Unit (trait_pi_echoes_of_glory_teog_abilities_traits_lst_22)",
+    "name": "Codex-Named Unit (trait_pi_echoes_of_glory_teog_abilities_traits_lst_22)",
+    "description": "From an early age, you were trained by militaristic order of clerics. You are devoted both to the teachings of Iomadae and to spreading those teachings by force. Your divine spells gain a +1 trait bonus to melee weapon damage.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "[redacted PI]"
+      },
+      {
+        "key": "NAMEISPI",
+        "value": "YES"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Trait.ReligionTrait.SpecialQuality"
+      },
+      {
+        "key": "PREDEITY",
+        "value": "[redacted PI]"
+      },
+      {
+        "key": "PREMULT",
+        "value": "[redacted PI]"
+      },
+      {
+        "key": "DESC",
+        "value": "From an early age, you were trained by militaristic order of clerics. You are devoted both to the teachings of Iomadae and to spreading those teachings by force. Your divine spells gain a +1 trait bonus to melee weapon damage."
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.14"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/taldor_echoes_of_glory/teog_abilities_traits.lst",
+    "sha256": "d73f3d0ac5f6acff1b88db9235deb1515b65038f6e10d4d96a080ad80b889725",
+    "line": 22,
+    "record_key": "Codex-Named Unit (trait_pi_echoes_of_glory_teog_abilities_traits_lst_22)"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "PI-REDACTED",
+  "pi_field": "raw_tokens,name",
+  "pi_marker": "redacted",
+  "codex_generated_name": true,
+  "rename": {
+    "reason": "name_pi_blocked",
+    "coordinate": "taldor_echoes_of_glory:teog_abilities_traits.lst:22"
+  }
+}

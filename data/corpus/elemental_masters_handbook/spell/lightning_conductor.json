@@ -1,0 +1,27 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T02:23:27Z",
+  "data": {
+    "key": "Lightning Conductor",
+    "school": null,
+    "level": 2,
+    "description": "You become capable of absorbing electricity with your body."
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/elemental_masters_handbook/emh_spells.lst",
+    "sha256": "265a25313db09e734ceb9bff270c759bf02e2cae4c6dd9e042d3c436b7abdb0e",
+    "line": 9,
+    "record_key": "Lightning Conductor"
+  },
+  "wiring_class": "derived",
+  "wiring_class_signals": [
+    "ambiguous:prose_scaling_phrase",
+    "derived:prose_expr"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

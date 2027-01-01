@@ -1,0 +1,1 @@
+{"var":"v7d58f57aedd7b35a","label":"Arcanotoxin DC","declared_by":["black_markets:class_feature:eldritch_poisoner_arcanotoxin"],"contributions":[{"rule_id":"black_markets:class_feature:eldritch_poisoner_arcanotoxin","expr":{"Sum":[{"Const":10},{"Div":[{"Var":"v7b298b65a6bc1dfa"},{"Const":2}]},{"AbilityMod":"Int"}]},"when":"Always"}],"provenance":{}}

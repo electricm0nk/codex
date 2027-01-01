@@ -1,0 +1,52 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:30:33Z",
+  "data": {
+    "key": "Controlled Immolation",
+    "name": "Controlled Immolation",
+    "description": "[Not Implemented] If you catch on fire, the flames don't hurt you.",
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "FEAT"
+      },
+      {
+        "key": "TYPE",
+        "value": "Spelltouched"
+      },
+      {
+        "key": "PRETEXT",
+        "value": "Prerequisite: Exposure to fireball or delayed blast fireball spell."
+      },
+      {
+        "key": "DESC",
+        "value": "[Not Implemented] If you catch on fire, the flames don't hurt you."
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.92"
+      },
+      {
+        "key": "BENEFIT",
+        "value": "If you catch on fire (as described on page 303 of the Dungeon Master's Guide), you take no damage from the flames. A creature striking you with its body or a handheld weapon takes 1d6 points of fire damage. The fire persists on your body for 1d4 rounds. This feat doesn't protect you from other sources of fire dam age, whether magical or not, only from the effects of catching on fire. It also doesn't protect your equipment from the effects of fire."
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/wizards_of_the_coast/unearthed_arcana/ua_feats.lst",
+    "sha256": "a603b20ecd9b1ce419b2face7d8632614347c904d30818fefb2acb25cbc37aba",
+    "line": 25,
+    "record_key": "Controlled Immolation"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

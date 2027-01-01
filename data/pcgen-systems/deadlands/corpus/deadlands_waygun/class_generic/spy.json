@@ -1,0 +1,172 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:47:52Z",
+  "data": {
+    "key": "Spy",
+    "name": "Spy",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "HD",
+        "value": "6"
+      },
+      {
+        "key": "TYPE",
+        "value": "PC.Prestige"
+      },
+      {
+        "key": "MAXLEVEL",
+        "value": "10"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.22"
+      },
+      {
+        "key": "AUTO",
+        "value": "WEAPONPROF|TYPE=Simple|TYPE=Pistol|TYPE=Rifle|TYPE=Shotgun"
+      },
+      {
+        "key": "BONUS",
+        "value": "COMBAT|BASEAB|classlevel(\"APPLIEDAS=NONEPIC\")*3/4|TYPE=Base.REPLACE"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|BASE.Fortitude|max((classlevel(\"APPLIEDAS=NONEPIC\")-1)/2,0)"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|BASE.Reflex|classlevel(\"APPLIEDAS=NONEPIC\")/2+2"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|BASE.Will|classlevel(\"APPLIEDAS=NONEPIC\")/2+2"
+      },
+      {
+        "key": "FACT",
+        "value": "Abb|Spy"
+      }
+    ],
+    "class_lines": [
+      {
+        "line": 123,
+        "head": "CLASS:Spy",
+        "raw_tokens": [
+          {
+            "key": "PREALIGN",
+            "value": "LE,TN,NE,CE"
+          },
+          {
+            "key": "PRESKILL",
+            "value": "3,Gunplay=4,Ride=6,Wilderness Lore=4"
+          },
+          {
+            "key": "PRETOTALAB",
+            "value": "6"
+          }
+        ]
+      },
+      {
+        "line": 125,
+        "head": "CLASS:Spy",
+        "raw_tokens": [
+          {
+            "key": "STARTSKILLPTS",
+            "value": "6"
+          },
+          {
+            "key": "CSKILL",
+            "value": "Bluff|TYPE=Craft|Diplomacy|Decipher Script|Disable Device|Disguise|Escape Artist|Forgery|Gamblin'|Gather Information|Hide|Holdout|Innuendo|TYPE=Knowledge|Listen|Move Silently|Open Lock|Read Lips|Search|Sense Motive|Sleight o' Hand|TYPE=Language|Spot"
+          }
+        ]
+      },
+      {
+        "line": 126,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "SAB",
+            "value": "Informants (+%)|Informants"
+          },
+          {
+            "key": "SAB",
+            "value": "Cover Identity"
+          },
+          {
+            "key": "BONUS",
+            "value": "SKILL|Gather Information|Informants"
+          },
+          {
+            "key": "BONUS",
+            "value": "VAR|Informants|(CL+2)/3"
+          },
+          {
+            "key": "DEFINE",
+            "value": "Informants|0"
+          },
+          {
+            "key": "ABILITY",
+            "value": "FEAT|AUTOMATIC|Firearms Proficiency (Pistol)|Firearms Proficiency (Rifle)|Firearms Proficiency (Shotgun)|Simple Weapon Proficiency"
+          }
+        ]
+      },
+      {
+        "line": 127,
+        "head": "2",
+        "raw_tokens": [
+          {
+            "key": "SAB",
+            "value": "Detect Fist"
+          }
+        ]
+      },
+      {
+        "line": 128,
+        "head": "3",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "ABILITYPOOL|Skill Focus|1"
+          }
+        ]
+      },
+      {
+        "line": 129,
+        "head": "6",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "ABILITYPOOL|Skill Focus|1"
+          }
+        ]
+      },
+      {
+        "line": 130,
+        "head": "9",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "ABILITYPOOL|Skill Focus|1"
+          }
+        ]
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "deadlands/pinnacle_entertainment/deadlands/the_way_of_the_gun/waygunclasses.lst",
+    "sha256": "2394ac2a981301b8668ffb8dac7770ee739a22f39221028a02c03fc0832b34d2",
+    "line": 121,
+    "record_key": "Spy"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

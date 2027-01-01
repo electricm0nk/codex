@@ -1,0 +1,65 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T06:47:31Z",
+  "data": {
+    "key": "Tyranny Subdomain ~ Delayed Lash",
+    "name": "Delayed Lash",
+    "class": "Tyranny Subdomain",
+    "description": "At 8th level, as an immediate action upon successfully striking an opponent with a melee attack, you can choose to hold the damage (but not any other effects of the attack) for up to 24 hours. At any time during those 24 hours you can, as standard action, give instructions to the target as long as it can hear you. If the target refuses to carry them out, or tries to subvert them in any other way, it immediately takes damage equal to twice what you held in abeyance. This is a language-dependent effect.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Tyranny Subdomain ~ Delayed Lash"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "SpecialAttack.Supernatural.DomainPower"
+      },
+      {
+        "key": "DESC",
+        "value": "At 8th level, as an immediate action upon successfully striking an opponent with a melee attack, you can choose to hold the damage (but not any other effects of the attack) for up to 24 hours. At any time during those 24 hours you can, as standard action, give instructions to the target as long as it can hear you. If the target refuses to carry them out, or tries to subvert them in any other way, it immediately takes damage equal to twice what you held in abeyance. This is a language-dependent effect."
+      },
+      {
+        "key": "DESC",
+        "value": " You can use this ability once per day.|PREVARLT:DomainLVL,12"
+      },
+      {
+        "key": "DESC",
+        "value": " You can use this ability %1 times per day.|DomainLawLVL/4-1|PREVARGTEQ:DomainLawLVL,12"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.15"
+      },
+      {
+        "key": "ASPECT",
+        "value": "CheckCount|%1|DomainLawLVL/4-1"
+      },
+      {
+        "key": "ASPECT",
+        "value": "CheckType|Uses per day"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/blood_of_fiends/bof_abilities_class.lst",
+    "sha256": "94984de2f3c368542b812a91e69c55b738a1c41f7856dfebd02c8a95abd09c26",
+    "line": 17,
+    "record_key": "Tyranny Subdomain ~ Delayed Lash"
+  },
+  "wiring_class": "derived",
+  "wiring_class_signals": [
+    "derived:prose_formula_segment",
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

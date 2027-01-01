@@ -1,0 +1,27 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T02:23:27Z",
+  "data": {
+    "key": "Planetary Adaptation (Mass)",
+    "school": null,
+    "level": 6,
+    "description": "This spell functions as planetary adaptation, except as noted above."
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/people_of_the_stars/pots_spells.lst",
+    "sha256": "1d9bb73d07215db268bb1fa672c2d30095cbab4a8b213c13ea2570f89440275e",
+    "line": 9,
+    "record_key": "Planetary Adaptation (Mass)"
+  },
+  "wiring_class": "derived",
+  "wiring_class_signals": [
+    "derived:prose_expr",
+    "derived:range_keyword"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

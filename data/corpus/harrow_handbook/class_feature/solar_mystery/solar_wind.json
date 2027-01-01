@@ -1,0 +1,57 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T06:47:31Z",
+  "data": {
+    "key": "Solar Mystery ~ Solar Wind",
+    "name": "Solar Wind",
+    "class": "Oracle",
+    "description": "You can unleash a blast of searing wind at a single target within 30 feet as a ranged touch attack with no range increment. Your solar wind deals 1d6+%1 points of fire damage.|OracleLVL/2 You can also knock an opponent back, treating the blast as a bull rush combat maneuver with a CMB of %1.|OracleLVL+CHA|PRECLASS:1,Oracle=7 You can use this ability %1 times per day.|3+CHA",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Solar Mystery ~ Solar Wind"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "OracleClassFeatures.SpecialQuality.OracleRevelation.SolarRevelation.Supernatural.PerDayOracleRevelation.RevelationTargetOneOnly"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.27"
+      },
+      {
+        "key": "DESC",
+        "value": "You can unleash a blast of searing wind at a single target within 30 feet as a ranged touch attack with no range increment. Your solar wind deals 1d6+%1 points of fire damage.|OracleLVL/2"
+      },
+      {
+        "key": "DESC",
+        "value": "You can also knock an opponent back, treating the blast as a bull rush combat maneuver with a CMB of %1.|OracleLVL+CHA|PRECLASS:1,Oracle=7"
+      },
+      {
+        "key": "DESC",
+        "value": "You can use this ability %1 times per day.|3+CHA"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/harrow_handbook/hh_abilities_class.lst",
+    "sha256": "a61c68708612ffabed931e701f599ffbb3691976ff50eff45ebdb0e030fcd1e8",
+    "line": 135,
+    "record_key": "Solar Mystery ~ Solar Wind"
+  },
+  "wiring_class": "derived",
+  "wiring_class_signals": [
+    "derived:prose_formula_segment",
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

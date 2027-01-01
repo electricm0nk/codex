@@ -1,0 +1,28 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T03:04:07Z",
+  "data": {
+    "key": "Precocious Youth",
+    "category": "General",
+    "name": "Precocious Youth",
+    "description": "Even in youth, you seek to be more adult than your childish peers, a personal trait that will no doubt aid you in future years. You lose one of the penalties associated with the young age category, either -2 Constitution, -2 Strength, or -2 Wisdom. Upon reaching adulthood you may exchange this feat for Great Fortitude, Iron Will, or Lightning Reflexes. Special: You may take this feat up to three times. Each time you do, it affects a different penalty and must be exchanged for a different feat upon reaching adulthood.",
+    "prerequisites": [
+      "PRETEXT:Prerequisite: Young age category."
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/quests_and_campaigns/qac_feats.lst",
+    "sha256": "c8056a0d1424d297fc9c8d0732928498a165c569a3c47a1998fbcad6a2c76728",
+    "line": 29,
+    "record_key": "Precocious Youth"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

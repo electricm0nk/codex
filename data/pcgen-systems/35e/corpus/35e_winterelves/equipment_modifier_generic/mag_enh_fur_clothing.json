@@ -1,0 +1,64 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:28:06Z",
+  "data": {
+    "key": "MAG_ENH_FUR_CLOTHING",
+    "name": "Magic Enhanced Fur",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "MAG_ENH_FUR_CLOTHING"
+      },
+      {
+        "key": "TYPE",
+        "value": "BaseMaterial.MasterworkQuality"
+      },
+      {
+        "key": "COST",
+        "value": "9000"
+      },
+      {
+        "key": "VISIBLE",
+        "value": "QUALIFY"
+      },
+      {
+        "key": "ITYPE",
+        "value": "MagicalEnhancedFur.Masterwork"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.40"
+      },
+      {
+        "key": "PRETYPE",
+        "value": "1,Clothing"
+      },
+      {
+        "key": "BONUS",
+        "value": "SKILL|Hide|2|TYPE=EquipmentCircumstance"
+      },
+      {
+        "key": "SAB",
+        "value": "Cold Resistance 5"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/secular_games/lines_of_legend/winter_elves/winterelves_equipmods.lst",
+    "sha256": "c8751b9b57a1f90475708e9d939683bdbfc0af8629ceaf1646dc96b255b77a52",
+    "line": 6,
+    "record_key": "MAG_ENH_FUR_CLOTHING"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

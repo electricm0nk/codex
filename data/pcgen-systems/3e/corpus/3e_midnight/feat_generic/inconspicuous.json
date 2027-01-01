@@ -1,0 +1,48 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:54:15Z",
+  "data": {
+    "key": "Inconspicuous",
+    "name": "Inconspicuous",
+    "description": "You have an uncanny knack for avoiding contact with minions of the Shadow.",
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "FEAT"
+      },
+      {
+        "key": "TYPE",
+        "value": "General"
+      },
+      {
+        "key": "SAB",
+        "value": "+2 to Bluff, Diplomacy, Hide and Sense Motive check against members of the dark god's forces"
+      },
+      {
+        "key": "DESC",
+        "value": "You have an uncanny knack for avoiding contact with minions of the Shadow."
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.71"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/fantasy_flight_games/midnight_campaign/campaign_setting/midnight_feats.lst",
+    "sha256": "14348669a21c56194e03fb26c8872bf3f298ea8f32e106acb9ac35f3d18fdb25",
+    "line": 9,
+    "record_key": "Inconspicuous"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

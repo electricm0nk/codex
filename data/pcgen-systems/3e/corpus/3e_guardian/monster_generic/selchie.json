@@ -1,0 +1,132 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T20:30:52Z",
+  "data": {
+    "key": "Selchie",
+    "name": "Selchie",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "FAVCLASS",
+        "value": "Ranger"
+      },
+      {
+        "key": "SIZE",
+        "value": "M"
+      },
+      {
+        "key": "MOVE",
+        "value": "Walk,30,Seal(Land),10,Seal(Swim),60"
+      },
+      {
+        "key": "FACE",
+        "value": "5,5"
+      },
+      {
+        "key": "REACH",
+        "value": "5"
+      },
+      {
+        "key": "VISION",
+        "value": "Darkvision (60')"
+      },
+      {
+        "key": "LANGBONUS",
+        "value": "Aquan,Common,Elven"
+      },
+      {
+        "key": "BONUS",
+        "value": "SKILL|Swim|8|TYPE=Racial"
+      },
+      {
+        "key": "BONUS",
+        "value": "SKILLRANK|Hide,Spot|3"
+      },
+      {
+        "key": "BONUS",
+        "value": "SKILLRANK|Knowledge (Nature),Swim,Animal Empathy|5"
+      },
+      {
+        "key": "BONUS",
+        "value": "SKILLRANK|Sense Motive|9"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|DEX|6"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|CON|4"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|INT|4"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|WIS|4"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|CHA|2"
+      },
+      {
+        "key": "MONCSKILL",
+        "value": "Animal Empathy|Hide|Knowledge (Nature)|Listen|Sense Motive|Spot|Swim"
+      },
+      {
+        "key": "AUTO",
+        "value": "LANG|Selchie"
+      },
+      {
+        "key": "ABILITY",
+        "value": "FEAT|AUTOMATIC|Weapon Finesse (Bite)"
+      },
+      {
+        "key": "NATURALATTACKS",
+        "value": "Bite,Weapon.Natural.Melee.Bludgeoning.Piercing.Slashing,*1,1d6"
+      },
+      {
+        "key": "SAB",
+        "value": "Telepathy(Su)"
+      },
+      {
+        "key": "SAB",
+        "value": "Empathy(Ex)"
+      },
+      {
+        "key": "SAB",
+        "value": "Alternate Form - Seal (Su)"
+      },
+      {
+        "key": "MONSTERCLASS",
+        "value": "Shapechanger:2"
+      },
+      {
+        "key": "RACETYPE",
+        "value": "Shapechanger"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.74"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/auran_d20/dark_awakenings_guardian/guardianraces.lst",
+    "sha256": "df34f4eddae5f73f209d846f1508b9677f5d21e30051b89006e6bd6fe507f9b5",
+    "line": 6,
+    "record_key": "Selchie"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

@@ -1,0 +1,64 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:52:50Z",
+  "data": {
+    "key": "SF_SPELLWARE_7",
+    "name": "Spellware_7th_lev",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "SF_SPELLWARE_7"
+      },
+      {
+        "key": "TYPE",
+        "value": "Spells"
+      },
+      {
+        "key": "COST",
+        "value": "(1400*%CHOICE)"
+      },
+      {
+        "key": "VISIBLE",
+        "value": "QUALIFY"
+      },
+      {
+        "key": "ITYPE",
+        "value": "Spellbook"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.106"
+      },
+      {
+        "key": "PRETYPE",
+        "value": "1,Spells"
+      },
+      {
+        "key": "SPROP",
+        "value": "user gets 14*%Choice number of page in spellbook software"
+      },
+      {
+        "key": "CHOOSE",
+        "value": "NUMBER|MIN=1|MAX=99|TITLE=Number of Spells"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/fantasy_flight_games/dragonstar/starfarers_handbook/starfarershb_equipmods.lst",
+    "sha256": "c3abc6956a602370c947404abdef8b6e31c3f5e1ca333cc48174b8f0920346c5",
+    "line": 27,
+    "record_key": "SF_SPELLWARE_7"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

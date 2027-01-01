@@ -1,0 +1,56 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:53:09Z",
+  "data": {
+    "key": "Enhanced Dexterity V",
+    "name": "Enhanced Dexterity V",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "LegendaryEnhancedDEX.MaestroLAPL5"
+      },
+      {
+        "key": "VISIBLE",
+        "value": "NO"
+      },
+      {
+        "key": "!PREABILITY",
+        "value": "1,CATEGORY=FEAT,TYPE.LegendaryEnhancedDEX"
+      },
+      {
+        "key": "SAB",
+        "value": "Enhanced Dexterity"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|DEX|5|TYPE=Legendary"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.52"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/fantasy_flight_games/legends_and_lairs/path_of_magic/pathmagic_abilities_class.lst",
+    "sha256": "7ba047c3628967d1f1608b53898ac2e8dcc0c99e2e9f07ef22af0e9ffca8d203",
+    "line": 23,
+    "record_key": "Enhanced Dexterity V"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

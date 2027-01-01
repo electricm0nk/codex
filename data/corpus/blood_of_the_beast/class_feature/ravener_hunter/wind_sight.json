@@ -1,0 +1,64 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-16T00:51:41Z",
+  "data": {
+    "key": "Ravener Hunter ~ Wind Mystery ~ Wind Sight",
+    "name": "Wind Sight",
+    "class": "Inquisitor",
+    "description": "You ignore penalties on Perception checks based on wind and the first 100 feet of distance. As a standard action, you can see and hear into any area (as if using clairaudience and clairvoyance) within range as long as there is an unobstructed path for air to travel between you and the target area (this does not require line of effect, meaning the path can turn corners and go through spaces no smaller than 1 inch in diameter). You can use this ability %1 rounds per day, but these rounds do not need to be consecutive.|RavenerHunterWindSightDuration|PRECLASS:1,Inquisitor=7",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Ravener Hunter ~ Wind Mystery ~ Wind Sight"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Inquisitor Class Feature.RavenerHunterRevelation.RavenerHunterWindRevelation.SpecialQuality.Extraordinary.Sense"
+      },
+      {
+        "key": "DEFINE",
+        "value": "RavenerHunterWindSightDuration|0"
+      },
+      {
+        "key": "DESC",
+        "value": "You ignore penalties on Perception checks based on wind and the first 100 feet of distance."
+      },
+      {
+        "key": "DESC",
+        "value": " As a standard action, you can see and hear into any area (as if using clairaudience and clairvoyance) within range as long as there is an unobstructed path for air to travel between you and the target area (this does not require line of effect, meaning the path can turn corners and go through spaces no smaller than 1 inch in diameter). You can use this ability %1 rounds per day, but these rounds do not need to be consecutive.|RavenerHunterWindSightDuration|PRECLASS:1,Inquisitor=7"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|RavenerHunterWindSightDuration|InquisitorLVL"
+      },
+      {
+        "key": "TYPE",
+        "value": "PFSLegal"
+      },
+      {
+        "key": "PRETYPE",
+        "value": "1,PFSLegal"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/blood_of_the_beast/botb_abilities_class.lst",
+    "sha256": "d2d24209b4a19a9f3fa7171cd3f015de0fe07c16a9dfeb9ebfa9a54b44707cc6",
+    "line": 607,
+    "record_key": "Ravener Hunter ~ Wind Mystery ~ Wind Sight"
+  },
+  "wiring_class": "computed",
+  "wiring_class_signals": [
+    "computed:pre_guard"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

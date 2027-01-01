@@ -1,0 +1,68 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:30:32Z",
+  "data": {
+    "key": "Bonus Spell Points ~ Paladin 48",
+    "name": "Bonus Spell Points ~ Paladin 48",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "Internal"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|Spell_Points_Paladin_Bonus|5|TYPE=Bonus|PREVARGTEQ:PaladinSpellLVL,1"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|Spell_Points_Paladin_Bonus|20|TYPE=Bonus|PREVARGTEQ:PaladinSpellLVL,2"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|Spell_Points_Paladin_Bonus|45|TYPE=Bonus|PREVARGTEQ:PaladinSpellLVL,3"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|Spell_Points_Paladin_Bonus|73|TYPE=Bonus|PREVARGTEQ:PaladinSpellLVL,4"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|Spell_Points_Paladin_Bonus|109|TYPE=Bonus|PREVARGTEQ:PaladinSpellLVL,5"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|Spell_Points_Paladin_Bonus|153|TYPE=Bonus|PREVARGTEQ:PaladinSpellLVL,6"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|Spell_Points_Paladin_Bonus|205|TYPE=Bonus|PREVARGTEQ:PaladinSpellLVL,7"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|Spell_Points_Paladin_Bonus|250|TYPE=Bonus|PREVARGTEQ:PaladinSpellLVL,8"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|Spell_Points_Paladin_Bonus|301|TYPE=Bonus|PREVARGTEQ:PaladinSpellLVL,9"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/wizards_of_the_coast/unearthed_arcana/ua_abilities.lst",
+    "sha256": "1bc02a89fbfa8806d9bdd110914cd369f00521a34e8f40efb6a1f2305fdab340",
+    "line": 230,
+    "record_key": "Bonus Spell Points ~ Paladin 48"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

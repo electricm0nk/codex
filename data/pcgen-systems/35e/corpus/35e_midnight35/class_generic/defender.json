@@ -1,0 +1,328 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-26T22:38:44Z",
+  "data": {
+    "key": "Defender",
+    "name": "Defender",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "HD",
+        "value": "8"
+      },
+      {
+        "key": "TYPE",
+        "value": "PC.Base"
+      },
+      {
+        "key": "MAXLEVEL",
+        "value": "20"
+      },
+      {
+        "key": "BONUS",
+        "value": "COMBAT|BASEAB|classlevel(\"APPLIEDAS=NONEPIC\")|TYPE=Base.REPLACE"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|BASE.Fortitude,BASE.Will|classlevel(\"APPLIEDAS=NONEPIC\")/3"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|BASE.Reflex|classlevel(\"APPLIEDAS=NONEPIC\")/2+2"
+      },
+      {
+        "key": "BONUS",
+        "value": "SKILLPOOL|NUMBER|-3|PRERACE:1,Elf (Wood/Midnight)|PREPCLEVEL:MAX=1"
+      },
+      {
+        "key": "TEMPLATE",
+        "value": "Maximum Spell Level"
+      },
+      {
+        "key": "FACT",
+        "value": "SpellType|Arcane"
+      }
+    ],
+    "class_lines": [
+      {
+        "line": 89,
+        "head": "CLASS:Defender",
+        "raw_tokens": [
+          {
+            "key": "STARTSKILLPTS",
+            "value": "4"
+          },
+          {
+            "key": "CSKILL",
+            "value": "Balance|Bluff|Climb|TYPE=Craft|Escape Artist|Handle Animal|Hide|Jump|Knowledge (local)|Knowledge (Shadow)|Listen|Move Silently|TYPE=Profession|Ride|Sense Motive|Speak Language|Swim|Tumble"
+          }
+        ]
+      },
+      {
+        "line": 91,
+        "head": "CLASS:Defender",
+        "raw_tokens": [
+          {
+            "key": "SPELLSTAT",
+            "value": "OTHER"
+          },
+          {
+            "key": "BONUSSPELLSTAT",
+            "value": "NONE"
+          },
+          {
+            "key": "SPELLBOOK",
+            "value": "NO"
+          },
+          {
+            "key": "BONUS",
+            "value": "CASTERLEVEL|Defender|TL"
+          },
+          {
+            "key": "SPELLLIST",
+            "value": "1|Channeler"
+          }
+        ]
+      },
+      {
+        "line": 93,
+        "head": "1:REPEATLEVEL:1",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "SpellCast0,SpellCast1,SpellCast2,SpellCast3,SpellCast4,SpellCast5,SpellCast6,SpellCast7,SpellCast8,SpellCast9"
+          }
+        ]
+      },
+      {
+        "line": 95,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Defender ~ Weapon and Armor Proficiency"
+          },
+          {
+            "key": "ABILITY",
+            "value": "FEAT|AUTOMATIC|Improved Unarmed Strike"
+          }
+        ]
+      },
+      {
+        "line": 96,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "COMBAT|AC|(CL+1)/2|TYPE=Defender|PREVAREQ:COUNT[EQTYPE.ARMOR.EQUIPPED],0"
+          }
+        ]
+      },
+      {
+        "line": 97,
+        "head": "2",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "ABILITYPOOL|Defender Ability|1"
+          },
+          {
+            "key": "ABILITY",
+            "value": "FEAT|AUTOMATIC|Defender ~ Stunning Fist"
+          }
+        ]
+      },
+      {
+        "line": 98,
+        "head": "3",
+        "raw_tokens": [
+          {
+            "key": "ADD",
+            "value": "ABILITY|FEAT|NORMAL|Improved Grapple"
+          }
+        ]
+      },
+      {
+        "line": 99,
+        "head": "4",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Defender ~ Precise Strike"
+          }
+        ]
+      },
+      {
+        "line": 100,
+        "head": "5",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "ABILITYPOOL|Defender Ability|1"
+          }
+        ]
+      },
+      {
+        "line": 101,
+        "head": "6",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "ABILITYPOOL|Speed Or Resilience|1"
+          }
+        ]
+      },
+      {
+        "line": 102,
+        "head": "8",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "ABILITYPOOL|Defender Ability|1"
+          }
+        ]
+      },
+      {
+        "line": 103,
+        "head": "9",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "ABILITYPOOL|Speed Or Resilience|1"
+          }
+        ]
+      },
+      {
+        "line": 104,
+        "head": "11",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "ABILITYPOOL|Defender Ability|1"
+          }
+        ]
+      },
+      {
+        "line": 105,
+        "head": "12",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "ABILITYPOOL|Speed Or Resilience|1"
+          }
+        ]
+      },
+      {
+        "line": 106,
+        "head": "14",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "ABILITYPOOL|Defender Ability|1"
+          }
+        ]
+      },
+      {
+        "line": 107,
+        "head": "15",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "ABILITYPOOL|Speed Or Resilience|1"
+          }
+        ]
+      },
+      {
+        "line": 108,
+        "head": "17",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "ABILITYPOOL|Defender Ability|1"
+          }
+        ]
+      },
+      {
+        "line": 109,
+        "head": "18",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "ABILITYPOOL|Speed Or Resilience|1"
+          }
+        ]
+      },
+      {
+        "line": 110,
+        "head": "20",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "ABILITYPOOL|Defender Ability|1"
+          }
+        ]
+      },
+      {
+        "line": 112,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "UDAM",
+            "value": "1d1,1d2,1d3,1d4,1d6,1d8,2d6,3d6,4d6"
+          },
+          {
+            "key": "UMULT",
+            "value": "2"
+          }
+        ]
+      },
+      {
+        "line": 113,
+        "head": "6",
+        "raw_tokens": [
+          {
+            "key": "UDAM",
+            "value": "2d1,2d2,2d3,2d4,2d6,2d8,3d6,4d6,5d6"
+          }
+        ]
+      },
+      {
+        "line": 114,
+        "head": "12",
+        "raw_tokens": [
+          {
+            "key": "UDAM",
+            "value": "3d1,3d2,3d3,3d4,3d6,3d8,4d6,5d6,6d6"
+          }
+        ]
+      },
+      {
+        "line": 115,
+        "head": "18",
+        "raw_tokens": [
+          {
+            "key": "UDAM",
+            "value": "4d1,4d2,4d3,4d4,4d6,4d8,5d6,6d6,7d6"
+          }
+        ]
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/fantasy_flight_games/midnight_campaign/campaign_setting/midnight_classes.lst",
+    "sha256": "c0a7503fc0de64383f383704625ac45a179e85de8b8b7b37d8c2224e0364199c",
+    "line": 87,
+    "record_key": "Defender"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

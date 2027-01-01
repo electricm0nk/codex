@@ -1,0 +1,65 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-15T11:51:14Z",
+  "data": {
+    "key": "Shackles Corsair ~ Swagger",
+    "name": "Swagger",
+    "class": "Swashbuckler",
+    "description": "A Shackles corsair's confident swagger unnerves her foes and inspires her crew. She gains a +%1 bonus on Intimidate checks, and the DC of Intimidate checks made against her increases by %1. She and her allies gain a +%1 morale bonus on Profession (sailor) checks.|ShacklesCorsairSwaggerBonus A Shackles corsair's swagger gives her an additional benefit when she uses charmed life. If she succeeds at a saving throw against an opponent's attack or ability while using charmed life on that save, she can attempt an Intimidate check to demoralize that opponent without using an action.|PRECLASS:1,Swashbuckler=7",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Shackles Corsair ~ Swagger"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Swashbuckler Class Features.ShacklesCorsairClassFeatures.SpecialQuality.Extraordinary"
+      },
+      {
+        "key": "DEFINE",
+        "value": "ShacklesCorsairSwaggerBonus|0"
+      },
+      {
+        "key": "DESC",
+        "value": "A Shackles corsair's confident swagger unnerves her foes and inspires her crew. She gains a +%1 bonus on Intimidate checks, and the DC of Intimidate checks made against her increases by %1. She and her allies gain a +%1 morale bonus on Profession (sailor) checks.|ShacklesCorsairSwaggerBonus"
+      },
+      {
+        "key": "DESC",
+        "value": " A Shackles corsair's swagger gives her an additional benefit when she uses charmed life. If she succeeds at a saving throw against an opponent's attack or ability while using charmed life on that save, she can attempt an Intimidate check to demoralize that opponent without using an action.|PRECLASS:1,Swashbuckler=7"
+      },
+      {
+        "key": "BONUS",
+        "value": "SKILL|Intimidate,Profession (sailor)|ShacklesCorsairSwaggerBonus|TYPE=Morale"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|ShacklesCorsairSwaggerBonus|SwashbucklerLVL+1/4"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.23"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/advanced_class_origins/aco_abilities_class.lst",
+    "sha256": "774655ff930b470196459b838950bf0e7ec0a32ba615056e9608d2a13abd3f5a",
+    "line": 376,
+    "record_key": "Shackles Corsair ~ Swagger"
+  },
+  "wiring_class": "computed",
+  "wiring_class_signals": [
+    "computed:pre_guard",
+    "derived:bonus"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

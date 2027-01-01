@@ -1,0 +1,32 @@
+[
+  {
+    "key": "Arcane Healer ~ Channel Energy",
+    "class": "Bard",
+    "level": 2,
+    "level_explicit": true,
+    "gate": "preclass",
+    "granted_via_archetype": true,
+    "corpus_record_exists": true,
+    "source": {
+      "kind": "class_feature_grant",
+      "path": "pathfinder/paizo/player_companion/faiths_and_philosophies/fap_abilities_class.lst",
+      "sha256": "c494176bd6d8ea13f546d8c04167e27a7f63939d3a94cd899b379573961155ac",
+      "line": 11
+    }
+  },
+  {
+    "key": "Arcane Healer ~ Inspiring Healing",
+    "class": "Bard",
+    "level": 5,
+    "level_explicit": true,
+    "gate": "preclass",
+    "granted_via_archetype": true,
+    "corpus_record_exists": true,
+    "source": {
+      "kind": "class_feature_grant",
+      "path": "pathfinder/paizo/player_companion/faiths_and_philosophies/fap_abilities_class.lst",
+      "sha256": "c494176bd6d8ea13f546d8c04167e27a7f63939d3a94cd899b379573961155ac",
+      "line": 11
+    }
+  }
+]

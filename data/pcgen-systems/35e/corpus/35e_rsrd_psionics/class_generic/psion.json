@@ -1,0 +1,486 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:30:22Z",
+  "data": {
+    "key": "Psion",
+    "name": "Psion",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "HD",
+        "value": "4"
+      },
+      {
+        "key": "TYPE",
+        "value": "Base.Psionic.PC"
+      },
+      {
+        "key": "MAXLEVEL",
+        "value": "20"
+      },
+      {
+        "key": "ALLOWBASECLASS",
+        "value": "NO"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "PsionicClasses"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Internal|AUTOMATIC|Psion ~ Egoist|PRESUBCLASS:1,Egoist"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Internal|AUTOMATIC|Psion ~ Kineticist|PRESUBCLASS:1,Kineticist"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Internal|AUTOMATIC|Psion ~ Nomad|PRESUBCLASS:1,Nomad"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Internal|AUTOMATIC|Psion ~ Seer|PRESUBCLASS:1,Seer"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Internal|AUTOMATIC|Psion ~ Shaper|PRESUBCLASS:1,Shaper"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Internal|AUTOMATIC|Psion ~ Telepath|PRESUBCLASS:1,Telepath"
+      },
+      {
+        "key": "BONUS",
+        "value": "COMBAT|BASEAB|classlevel(\"APPLIEDAS=NONEPIC\")/2|TYPE=Base.REPLACE"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|BASE.Will|classlevel(\"APPLIEDAS=NONEPIC\")/2+2"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|BASE.Fortitude,BASE.Reflex|classlevel(\"APPLIEDAS=NONEPIC\")/3"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|PsiCrystalLVL|CL|PREABILITY:1,CATEGORY=FEAT,Psicrystal Affinity"
+      },
+      {
+        "key": "FACT",
+        "value": "ClassType|PC"
+      },
+      {
+        "key": "FACT",
+        "value": "SpellType|Psionic"
+      }
+    ],
+    "class_lines": [
+      {
+        "line": 20,
+        "head": "CLASS:Psion",
+        "raw_tokens": [
+          {
+            "key": "STARTSKILLPTS",
+            "value": "2"
+          }
+        ]
+      },
+      {
+        "line": 22,
+        "head": "CLASS:Psion",
+        "raw_tokens": [
+          {
+            "key": "SPELLSTAT",
+            "value": "INT"
+          },
+          {
+            "key": "MEMORIZE",
+            "value": "NO"
+          },
+          {
+            "key": "BONUS",
+            "value": "CASTERLEVEL|Psion|CL"
+          }
+        ]
+      },
+      {
+        "line": 24,
+        "head": "SUBCLASS:Egoist",
+        "raw_tokens": [
+          {
+            "key": "COST",
+            "value": "0"
+          },
+          {
+            "key": "PROHIBITCOST",
+            "value": "0"
+          },
+          {
+            "key": "SPELLLIST",
+            "value": "1|Psion"
+          },
+          {
+            "key": "CSKILL",
+            "value": "Concentration|TYPE=Craft|TYPE=Knowledge|TYPE=Profession|Psicraft|Autohypnosis|Balance|Heal"
+          }
+        ]
+      },
+      {
+        "line": 26,
+        "head": "SUBCLASS:Kineticist",
+        "raw_tokens": [
+          {
+            "key": "COST",
+            "value": "0"
+          },
+          {
+            "key": "PROHIBITCOST",
+            "value": "0"
+          },
+          {
+            "key": "SPELLLIST",
+            "value": "1|Psion"
+          },
+          {
+            "key": "CSKILL",
+            "value": "Concentration|TYPE=Craft|TYPE=Knowledge|TYPE=Profession|Psicraft|Autohypnosis|Disable Device|Intimidate"
+          }
+        ]
+      },
+      {
+        "line": 28,
+        "head": "SUBCLASS:Nomad",
+        "raw_tokens": [
+          {
+            "key": "COST",
+            "value": "0"
+          },
+          {
+            "key": "PROHIBITCOST",
+            "value": "0"
+          },
+          {
+            "key": "SPELLLIST",
+            "value": "1|Psion"
+          },
+          {
+            "key": "CSKILL",
+            "value": "Concentration|TYPE=Craft|TYPE=Knowledge|TYPE=Profession|Psicraft|Climb|Jump|Ride|Survival|Swim"
+          }
+        ]
+      },
+      {
+        "line": 30,
+        "head": "SUBCLASS:Seer",
+        "raw_tokens": [
+          {
+            "key": "COST",
+            "value": "0"
+          },
+          {
+            "key": "PROHIBITCOST",
+            "value": "0"
+          },
+          {
+            "key": "SPELLLIST",
+            "value": "1|Psion"
+          },
+          {
+            "key": "CSKILL",
+            "value": "Concentration|TYPE=Craft|TYPE=Knowledge|TYPE=Profession|Psicraft|Gather Information|Listen|Spot"
+          }
+        ]
+      },
+      {
+        "line": 32,
+        "head": "SUBCLASS:Shaper",
+        "raw_tokens": [
+          {
+            "key": "COST",
+            "value": "0"
+          },
+          {
+            "key": "PROHIBITCOST",
+            "value": "0"
+          },
+          {
+            "key": "SPELLLIST",
+            "value": "1|Psion"
+          },
+          {
+            "key": "CSKILL",
+            "value": "Concentration|TYPE=Craft|TYPE=Knowledge|TYPE=Profession|Psicraft|Bluff|Disguise|Use Psionic Device"
+          }
+        ]
+      },
+      {
+        "line": 34,
+        "head": "SUBCLASS:Telepath",
+        "raw_tokens": [
+          {
+            "key": "COST",
+            "value": "0"
+          },
+          {
+            "key": "PROHIBITCOST",
+            "value": "0"
+          },
+          {
+            "key": "SPELLLIST",
+            "value": "1|Psion"
+          },
+          {
+            "key": "CSKILL",
+            "value": "Concentration|TYPE=Craft|TYPE=Knowledge|TYPE=Profession|Psicraft|Bluff|Diplomacy|Gather Information|Sense Motive"
+          }
+        ]
+      },
+      {
+        "line": 37,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Psion ~ Weapon and Armor Proficiency"
+          }
+        ]
+      },
+      {
+        "line": 45,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "VAR|PsionML|CL"
+          },
+          {
+            "key": "TEMPLATE",
+            "value": "Psionic|Psion Caster Support"
+          }
+        ]
+      },
+      {
+        "line": 47,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "KNOWN",
+            "value": "0,3"
+          },
+          {
+            "key": "BONUS",
+            "value": "ABILITYPOOL|Psion Feat|(CL/5)+1"
+          }
+        ]
+      },
+      {
+        "line": 48,
+        "head": "2",
+        "raw_tokens": [
+          {
+            "key": "KNOWN",
+            "value": "0,5"
+          }
+        ]
+      },
+      {
+        "line": 49,
+        "head": "3",
+        "raw_tokens": [
+          {
+            "key": "KNOWN",
+            "value": "0,5,2"
+          }
+        ]
+      },
+      {
+        "line": 50,
+        "head": "4",
+        "raw_tokens": [
+          {
+            "key": "KNOWN",
+            "value": "0,5,4"
+          }
+        ]
+      },
+      {
+        "line": 51,
+        "head": "5",
+        "raw_tokens": [
+          {
+            "key": "KNOWN",
+            "value": "0,5,4,2"
+          }
+        ]
+      },
+      {
+        "line": 52,
+        "head": "6",
+        "raw_tokens": [
+          {
+            "key": "KNOWN",
+            "value": "0,5,4,4"
+          }
+        ]
+      },
+      {
+        "line": 53,
+        "head": "7",
+        "raw_tokens": [
+          {
+            "key": "KNOWN",
+            "value": "0,5,4,4,2"
+          }
+        ]
+      },
+      {
+        "line": 54,
+        "head": "8",
+        "raw_tokens": [
+          {
+            "key": "KNOWN",
+            "value": "0,5,4,4,4"
+          }
+        ]
+      },
+      {
+        "line": 55,
+        "head": "9",
+        "raw_tokens": [
+          {
+            "key": "KNOWN",
+            "value": "0,5,4,4,4,2"
+          }
+        ]
+      },
+      {
+        "line": 56,
+        "head": "10",
+        "raw_tokens": [
+          {
+            "key": "KNOWN",
+            "value": "0,5,4,4,4,4"
+          }
+        ]
+      },
+      {
+        "line": 57,
+        "head": "11",
+        "raw_tokens": [
+          {
+            "key": "KNOWN",
+            "value": "0,5,4,4,4,4,1"
+          }
+        ]
+      },
+      {
+        "line": 58,
+        "head": "12",
+        "raw_tokens": [
+          {
+            "key": "KNOWN",
+            "value": "0,5,4,4,4,4,3"
+          }
+        ]
+      },
+      {
+        "line": 59,
+        "head": "13",
+        "raw_tokens": [
+          {
+            "key": "KNOWN",
+            "value": "0,5,4,4,4,4,3,1"
+          }
+        ]
+      },
+      {
+        "line": 60,
+        "head": "14",
+        "raw_tokens": [
+          {
+            "key": "KNOWN",
+            "value": "0,5,4,4,4,4,3,3"
+          }
+        ]
+      },
+      {
+        "line": 61,
+        "head": "15",
+        "raw_tokens": [
+          {
+            "key": "KNOWN",
+            "value": "0,5,4,4,4,4,3,3,1"
+          }
+        ]
+      },
+      {
+        "line": 62,
+        "head": "16",
+        "raw_tokens": [
+          {
+            "key": "KNOWN",
+            "value": "0,5,4,4,4,4,3,3,3"
+          }
+        ]
+      },
+      {
+        "line": 63,
+        "head": "17",
+        "raw_tokens": [
+          {
+            "key": "KNOWN",
+            "value": "0,5,4,4,4,4,3,3,3,1"
+          }
+        ]
+      },
+      {
+        "line": 64,
+        "head": "18",
+        "raw_tokens": [
+          {
+            "key": "KNOWN",
+            "value": "0,5,4,4,4,4,3,3,3,3"
+          }
+        ]
+      },
+      {
+        "line": 65,
+        "head": "19",
+        "raw_tokens": [
+          {
+            "key": "KNOWN",
+            "value": "0,5,4,4,4,4,3,3,3,4"
+          }
+        ]
+      },
+      {
+        "line": 66,
+        "head": "20",
+        "raw_tokens": [
+          {
+            "key": "KNOWN",
+            "value": "0,5,4,4,4,4,3,3,3,6"
+          }
+        ]
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/wizards_of_the_coast/rsrd/psionics/rsrd_classes.lst",
+    "sha256": "7da6d09a20227d1d2e340e81b60351f41346d2b10a43e3ae03fccd2f8f1dd083",
+    "line": 18,
+    "record_key": "Psion"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

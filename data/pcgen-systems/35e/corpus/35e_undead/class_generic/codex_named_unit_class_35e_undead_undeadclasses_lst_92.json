@@ -1,0 +1,219 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-26T22:38:31Z",
+  "data": {
+    "key": "Codex-Named Unit (class_35e_undead_undeadclasses_lst_92)",
+    "name": "Codex-Named Unit (class_35e_undead_undeadclasses_lst_92)",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "NAMEISPI",
+        "value": "YES"
+      },
+      {
+        "key": "HD",
+        "value": "10"
+      },
+      {
+        "key": "TYPE",
+        "value": "PC.Prestige"
+      },
+      {
+        "key": "MAXLEVEL",
+        "value": "10"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.40-42"
+      },
+      {
+        "key": "BONUS",
+        "value": "COMBAT|BASEAB|classlevel(\"APPLIEDAS=NONEPIC\")|TYPE=Base.REPLACE"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|BASE.Fortitude,BASE.Will|classlevel(\"APPLIEDAS=NONEPIC\")/2+2"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|BASE.Reflex|classlevel(\"APPLIEDAS=NONEPIC\")/3"
+      }
+    ],
+    "class_lines": [
+      {
+        "line": 94,
+        "head": "CLASS:[redacted PI]",
+        "raw_tokens": [
+          {
+            "key": "PREABILITY",
+            "value": "1,CATEGORY=FEAT,Iron Will"
+          },
+          {
+            "key": "PREALIGN",
+            "value": "LG,LN,LE,NG,TN,NE,CG,CN,CE"
+          },
+          {
+            "key": "PRESKILL",
+            "value": "2,Heal=4,Knowledge (Arcana)=5"
+          }
+        ]
+      },
+      {
+        "line": 96,
+        "head": "CLASS:[redacted PI]",
+        "raw_tokens": [
+          {
+            "key": "STARTSKILLPTS",
+            "value": "4"
+          },
+          {
+            "key": "CSKILL",
+            "value": "Concentration|TYPE=Craft|Escape Artist|Gather Information|Heal|Knowledge (arcana)|Knowledge (religion)|Listen|TYPE=Profession|Search|Sense Motive|Spellcraft|Spot"
+          }
+        ]
+      },
+      {
+        "line": 97,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "FEAT|AUTOMATIC|Simple Weapon Proficiency"
+          }
+        ]
+      },
+      {
+        "line": 98,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "FEAT|AUTOMATIC|Armor Proficiency (Light)"
+          }
+        ]
+      },
+      {
+        "line": 100,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Cure Infection ~ [redacted PI]|Indominable Will ~ [redacted PI]"
+          }
+        ]
+      },
+      {
+        "line": 101,
+        "head": "2",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "VAR|StakeAttack|CL/2"
+          },
+          {
+            "key": "DEFINE",
+            "value": "StakeAttack|0"
+          },
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Stake Attack ~ [redacted PI]"
+          }
+        ]
+      },
+      {
+        "line": 102,
+        "head": "3",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Detect Undead ~ [redacted PI]"
+          }
+        ]
+      },
+      {
+        "line": 103,
+        "head": "4",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Undead Foe ~ [redacted PI]"
+          }
+        ]
+      },
+      {
+        "line": 104,
+        "head": "5",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Unpalatable Blood ~ [redacted PI]"
+          }
+        ]
+      },
+      {
+        "line": 105,
+        "head": "6",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Ranged Stake Attack ~ [redacted PI]"
+          }
+        ]
+      },
+      {
+        "line": 106,
+        "head": "7",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Repel Vampires ~ [redacted PI]|Undead Foe ~ [redacted PI]"
+          }
+        ]
+      },
+      {
+        "line": 107,
+        "head": "9",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "VAR|CompelSolidForm|CHA+10+CL"
+          },
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Compel Solid Form ~ [redacted PI]"
+          }
+        ]
+      },
+      {
+        "line": 108,
+        "head": "10",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Undead Foe ~ [redacted PI]"
+          }
+        ]
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/alderac_entertainment_group/undead/undeadclasses.lst",
+    "sha256": "6c9bb922461b6bb1f7a74527cee7c6f2ca98c6eb030bc0a86a2a46294f02c4c3",
+    "line": 92,
+    "record_key": "Codex-Named Unit (class_35e_undead_undeadclasses_lst_92)"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "PI-REDACTED",
+  "pi_field": "name,class_lines",
+  "pi_marker": "redacted",
+  "codex_generated_name": true,
+  "rename": {
+    "reason": "name_pi_blocked",
+    "coordinate": "35e_undead:undeadclasses.lst:92"
+  }
+}

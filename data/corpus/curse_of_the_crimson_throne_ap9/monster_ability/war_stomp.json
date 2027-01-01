@@ -1,0 +1,33 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T03:04:44Z",
+  "data": {
+    "codex_generated_name": false,
+    "corpus_key": "War Stomp",
+    "delivery": "Supernatural",
+    "description": null,
+    "description_variables": [],
+    "facet": "SpecialAttack",
+    "key": "curse_of_the_crimson_throne_ap9:monster_ability:war_stomp",
+    "name": "War Stomp",
+    "owners": [],
+    "rename": null,
+    "source_page": null,
+    "traits": []
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/adventure_path/curse_of_the_crimson_throne/ap9/ap9_abilities_race.lst",
+    "sha256": "53266119ce4e3de2e8d87e8e5d296fc68623e978731a7b1aaaa4427053bea773",
+    "line": 6,
+    "record_key": "War Stomp"
+  },
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ]
+}

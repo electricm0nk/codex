@@ -1,0 +1,64 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:25:30Z",
+  "data": {
+    "key": "Grant Fame +1",
+    "name": "Grant Fame +1",
+    "description": "This is how to gain fame - take this any time you have earned fame.",
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "FEAT"
+      },
+      {
+        "key": "TYPE",
+        "value": "Fame.General"
+      },
+      {
+        "key": "DESC",
+        "value": "This is how to gain fame - take this any time you have earned fame."
+      },
+      {
+        "key": "STACK",
+        "value": "YES"
+      },
+      {
+        "key": "MULT",
+        "value": "YES"
+      },
+      {
+        "key": "CHOOSE",
+        "value": "NOCHOICE"
+      },
+      {
+        "key": "TEMPLATE",
+        "value": "Gladiator"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|Fame|1"
+      },
+      {
+        "key": "COST",
+        "value": "0"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/mongoose_publishing/gladiator_sands_of_death/gladiatorfeats.lst",
+    "sha256": "afbcdb78897d92d4598268c7d969005c2582c96d783c08762d638846a7efacda",
+    "line": 21,
+    "record_key": "Grant Fame +1"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

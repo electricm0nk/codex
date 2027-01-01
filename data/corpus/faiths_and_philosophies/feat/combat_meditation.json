@@ -1,0 +1,35 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T03:04:07Z",
+  "data": {
+    "member_types": [
+      "Meditation"
+    ],
+    "key": "Combat Meditation",
+    "category": "Combat",
+    "name": "Combat Meditation",
+    "description": "Quick momentary meditation allows you to gain insight in combat. You can meditate as a full-round action. If you do, you gain all the benefits of your meditation feats, but they last for only rounds. Combat meditation allows you to expend the +1 insight bonus granted from the Meditation Master feat to instead roll twice when attempting an ability check, attack roll, saving throw, or skill check, taking the better of the two results. You must decide to use this ability before the initial roll is made. You may only use this alternate ability in place of bonuses granted by the Meditation Master feat. You can perform combat meditation times per day.",
+    "prerequisites": [
+      "PREABILITY:1,CATEGORY=FEAT,Meditation Master",
+      "PRELEVEL:MIN=5",
+      "PRESTAT:1,WIS=13",
+      "PRETEXT:Wis 13, Meditation Master, character level 5th."
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/faiths_and_philosophies/fap_feats.lst",
+    "sha256": "b961fea1c827f2c38ab1b1820b746b0d8f54d1676503e9d0f11e812c1fde1a4c",
+    "line": 17,
+    "record_key": "Combat Meditation"
+  },
+  "wiring_class": "derived",
+  "wiring_class_signals": [
+    "derived:prose_formula_segment",
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

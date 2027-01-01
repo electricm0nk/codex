@@ -3,7 +3,7 @@
 check_promotion_evidence.py
 ============================
 
-CI-side evidence validator for the SD-16 / codex-tranche-2.5 promotion
+CI-side evidence validator for the alpha -> beta -> stable promotion
 gates. Complements the local helpers in scripts/release/{_lib-gates.sh,
 promote-alpha-to-beta.sh, promote-beta-to-stable.sh} (owned by SD16-E6-F1).
 E5-F3a owns the **CI gate** that runs at PR-open time on PRs targeting
@@ -70,7 +70,7 @@ from pathlib import Path
 # ---------------------------------------------------------------------------
 
 # Tranche identifier (must appear in the manifest AND the PR body).
-TRANCHE_ID = "codex-tranche-2-5"
+TRANCHE_ID = "codex-promotion"
 
 # Required release-notes section headers (doctrine order; release-notes.md
 # doctrine forces them in this sequence).
@@ -962,7 +962,7 @@ def _t_manifest_missing_notes_path() -> None:
 
 def _t_pr_body_beta_keys_present() -> None:
     body = (
-        "tranche_id: codex-tranche-2-5\n"
+        "tranche_id: codex-promotion\n"
         "release_notes_path: notes/release-notes.md\n"
         "alpha_release_url: https://github.com/x/y/releases/tag/alpha%2F0.0.1\n"
         "verification_evidence: https://ci.example/runs/1\n"
@@ -976,7 +976,7 @@ def _t_pr_body_beta_keys_present() -> None:
 
 def _t_pr_body_beta_keys_missing_alpha_url() -> None:
     body = (
-        "tranche_id: codex-tranche-2-5\n"
+        "tranche_id: codex-promotion\n"
         "release_notes_path: notes/release-notes.md\n"
         # alpha_release_url intentionally missing.
         "verification_evidence: https://ci.example/runs/1\n"
@@ -989,7 +989,7 @@ def _t_pr_body_beta_keys_missing_alpha_url() -> None:
 
 def _t_pr_body_stable_keys_present() -> None:
     body = (
-        "tranche_id: codex-tranche-2-5\n"
+        "tranche_id: codex-promotion\n"
         "release_notes_path: notes/release-notes.md\n"
         "beta_release_url: https://github.com/x/y/releases/tag/beta%2F0.0.1\n"
         "provenance_url: https://github.com/x/y/releases/download/"
@@ -1111,7 +1111,7 @@ def _t_lane_evaluation_beta_ready_minimal() -> None:
         "release_notes_path": _EXAMPLE_NOTES_PATH,
     }
     body = (
-        "tranche_id: codex-tranche-2-5\n"
+        "tranche_id: codex-promotion\n"
         "release_notes_path: notes/release-notes.md\n"
         "alpha_release_url: https://github.com/x/y/releases/tag/"
         "alpha%2F0.0.1\n"
@@ -1154,7 +1154,7 @@ def _t_lane_evaluation_beta_blocked_when_shell_evidence_empty() -> None:
         "release_notes_path": _EXAMPLE_NOTES_PATH,
     }
     body = (
-        "tranche_id: codex-tranche-2-5\n"
+        "tranche_id: codex-promotion\n"
         "release_notes_path: notes/release-notes.md\n"
         "alpha_release_url: https://github.com/x/y/releases/tag/"
         "alpha%2F0.0.1\n"
@@ -1196,7 +1196,7 @@ def _t_lane_evaluation_stable_ready_minimal() -> None:
         "release_notes_path": _EXAMPLE_NOTES_PATH,
     }
     body = (
-        "tranche_id: codex-tranche-2-5\n"
+        "tranche_id: codex-promotion\n"
         "release_notes_path: notes/release-notes.md\n"
         "beta_release_url: https://github.com/x/y/releases/tag/"
         "beta%2F0.0.1\n"
@@ -1243,7 +1243,7 @@ def _t_lane_evaluation_stable_blocked_on_stable_blocker() -> None:
         "release_notes_path": _EXAMPLE_NOTES_PATH,
     }
     body = (
-        "tranche_id: codex-tranche-2-5\n"
+        "tranche_id: codex-promotion\n"
         "release_notes_path: notes/release-notes.md\n"
         "beta_release_url: https://github.com/x/y/releases/tag/beta%2F0.0.1\n"
         "provenance_url: https://github.com/x/y/releases/download/beta%2F0.0.1/"
@@ -1288,7 +1288,7 @@ def _t_merge_loader_problems_replaces_gate() -> None:
         "release_notes_path": _EXAMPLE_NOTES_PATH,
     }
     body_ok = (
-        "tranche_id: codex-tranche-2-5\n"
+        "tranche_id: codex-promotion\n"
         "release_notes_path: notes/release-notes.md\n"
         "alpha_release_url: https://github.com/x/y/releases/tag/"
         "alpha%2F0.0.1\n"

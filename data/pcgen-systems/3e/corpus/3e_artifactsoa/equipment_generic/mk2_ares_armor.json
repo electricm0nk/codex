@@ -1,0 +1,60 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:56:26Z",
+  "data": {
+    "key": "Mk2 Ares Armor",
+    "name": "Mk2 Ares Armor",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "PROFICIENCY",
+        "value": "ARMOR|Ares Armor"
+      },
+      {
+        "key": "TYPE",
+        "value": "Armor.Heavy.Suit.Standard.Powered.Metal"
+      },
+      {
+        "key": "COST",
+        "value": "73300"
+      },
+      {
+        "key": "WT",
+        "value": "0"
+      },
+      {
+        "key": "ACCHECK",
+        "value": "-6"
+      },
+      {
+        "key": "MAXDEX",
+        "value": "1"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.85,87"
+      },
+      {
+        "key": "BONUS",
+        "value": "COMBAT|AC|14|TYPE=Armor"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/rpg_objects/darwins_world/artifacts/artifactsoaequiparmorshields.lst",
+    "sha256": "e6d4b5179f269e39b04d227474d04371014df75d9c07f5b13d637bd66703e3b7",
+    "line": 19,
+    "record_key": "Mk2 Ares Armor"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

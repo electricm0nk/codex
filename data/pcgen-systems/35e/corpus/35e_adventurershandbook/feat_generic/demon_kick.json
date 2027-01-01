@@ -1,0 +1,68 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:40:57Z",
+  "data": {
+    "key": "Demon Kick",
+    "name": "Demon Kick",
+    "description": "You are able to put an unearthly power behind your kick.",
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "FEAT"
+      },
+      {
+        "key": "TYPE",
+        "value": "Epic.Supernatural"
+      },
+      {
+        "key": "PREABILITY",
+        "value": "4,CATEGORY=FEAT,Dragon Kick,Improved Unarmed Strike,Power Attack,Striking Kick"
+      },
+      {
+        "key": "PREPCLEVEL",
+        "value": "MIN=21"
+      },
+      {
+        "key": "PRESKILL",
+        "value": "2,Balance=15,Jump=15"
+      },
+      {
+        "key": "PRESTAT",
+        "value": "1,STR=23"
+      },
+      {
+        "key": "PRETEXT",
+        "value": "Ki Strike (adamantine)"
+      },
+      {
+        "key": "PRETOTALAB",
+        "value": "10"
+      },
+      {
+        "key": "DESC",
+        "value": "You are able to put an unearthly power behind your kick."
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.93"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/nitehawk_interactive/adventurers_handbook/ahb_feats.lst",
+    "sha256": "0471e107264a51dfd728a8e63ce060e5da689e728f7cf32a0fb33f6da495cf07",
+    "line": 63,
+    "record_key": "Demon Kick"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

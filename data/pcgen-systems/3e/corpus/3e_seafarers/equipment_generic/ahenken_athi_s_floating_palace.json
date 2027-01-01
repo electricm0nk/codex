@@ -1,0 +1,60 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:53:37Z",
+  "data": {
+    "key": "Ahenken-Athi's Floating Palace",
+    "name": "Ahenken-Athi's Floating Palace",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "TYPE",
+        "value": "Goods.Transportation.Ships.Container"
+      },
+      {
+        "key": "CONTAINS",
+        "value": "896003"
+      },
+      {
+        "key": "COST",
+        "value": "143726"
+      },
+      {
+        "key": "SIZE",
+        "value": "C"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.110"
+      },
+      {
+        "key": "SPROP",
+        "value": "Bull of the Sea"
+      },
+      {
+        "key": "SPROP",
+        "value": "Fire tested"
+      },
+      {
+        "key": "SPROP",
+        "value": "Transport x20"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/fantasy_flight_games/legends_and_lairs/seafarers_handbook/seafarers_equip_ships.lst",
+    "sha256": "9368766de86236c963b0151984b50f07b566b4cd96b9af7ae124e31a7944306d",
+    "line": 6,
+    "record_key": "Ahenken-Athi's Floating Palace"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

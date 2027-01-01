@@ -1,0 +1,56 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T18:02:03Z",
+  "data": {
+    "key": "Organisation ~ Member of the Swiss Juncture of Gnomes",
+    "name": "Member of the Swiss Juncture of Gnomes",
+    "description": "Access to a Swiss Juncture of Gnomes workshop",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Organisation ~ Member of the Swiss Juncture of Gnomes"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "SpecialQuality"
+      },
+      {
+        "key": "PRERACE",
+        "value": "1,Gnome"
+      },
+      {
+        "key": "SAB",
+        "value": "Member of the Swiss Juncture of Gnomes"
+      },
+      {
+        "key": "SAB",
+        "value": "Access to a Swiss Juncture of Gnomes workshop"
+      },
+      {
+        "key": "DESC",
+        "value": "Access to a Swiss Juncture of Gnomes workshop"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "modern/wizards_of_the_coast/msrd/arcana/basics/arcanabasics_abilities_class.lst",
+    "sha256": "bf90a117d3063f6bb8dda416fcf3f504096a42902a118eae0e4f3a97ebdbed0b",
+    "line": 176,
+    "record_key": "Organisation ~ Member of the Swiss Juncture of Gnomes"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

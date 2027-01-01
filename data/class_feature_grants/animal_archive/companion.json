@@ -1,0 +1,287 @@
+[
+  {
+    "key": "Bodyguard ~ Animal Feats",
+    "class": "Companion",
+    "level": 1,
+    "level_explicit": true,
+    "gate": "preclass",
+    "granted_via_archetype": true,
+    "corpus_record_exists": true,
+    "source": {
+      "kind": "class_feature_grant",
+      "path": "pathfinder/paizo/player_companion/animal_archive/anar_abilities_class.lst",
+      "sha256": "0a46be4412bb93d052e0806f42518228c81800b439f5ac5ae710ac8681438fb7",
+      "line": 114
+    }
+  },
+  {
+    "key": "Bodyguard ~ Greater Tenacity",
+    "class": "Companion",
+    "level": 1,
+    "level_explicit": true,
+    "gate": "preclass",
+    "granted_via_archetype": true,
+    "corpus_record_exists": true,
+    "source": {
+      "kind": "class_feature_grant",
+      "path": "pathfinder/paizo/player_companion/animal_archive/anar_abilities_class.lst",
+      "sha256": "0a46be4412bb93d052e0806f42518228c81800b439f5ac5ae710ac8681438fb7",
+      "line": 114
+    }
+  },
+  {
+    "key": "Bodyguard ~ Shared Vigilance",
+    "class": "Companion",
+    "level": 1,
+    "level_explicit": true,
+    "gate": "preclass",
+    "granted_via_archetype": true,
+    "corpus_record_exists": true,
+    "source": {
+      "kind": "class_feature_grant",
+      "path": "pathfinder/paizo/player_companion/animal_archive/anar_abilities_class.lst",
+      "sha256": "0a46be4412bb93d052e0806f42518228c81800b439f5ac5ae710ac8681438fb7",
+      "line": 114
+    }
+  },
+  {
+    "key": "Bodyguard ~ Tenacious Guardian",
+    "class": "Companion",
+    "level": 1,
+    "level_explicit": true,
+    "gate": "preclass",
+    "granted_via_archetype": true,
+    "corpus_record_exists": true,
+    "source": {
+      "kind": "class_feature_grant",
+      "path": "pathfinder/paizo/player_companion/animal_archive/anar_abilities_class.lst",
+      "sha256": "0a46be4412bb93d052e0806f42518228c81800b439f5ac5ae710ac8681438fb7",
+      "line": 114
+    }
+  },
+  {
+    "key": "Bodyguard ~ Uncanny Dodge",
+    "class": "Companion",
+    "level": 1,
+    "level_explicit": true,
+    "gate": "preclass",
+    "granted_via_archetype": true,
+    "corpus_record_exists": true,
+    "source": {
+      "kind": "class_feature_grant",
+      "path": "pathfinder/paizo/player_companion/animal_archive/anar_abilities_class.lst",
+      "sha256": "0a46be4412bb93d052e0806f42518228c81800b439f5ac5ae710ac8681438fb7",
+      "line": 114
+    }
+  },
+  {
+    "key": "Charger ~ Animal Feats",
+    "class": "Companion",
+    "level": 1,
+    "level_explicit": true,
+    "gate": "preclass",
+    "granted_via_archetype": true,
+    "corpus_record_exists": true,
+    "source": {
+      "kind": "class_feature_grant",
+      "path": "pathfinder/paizo/player_companion/animal_archive/anar_abilities_class.lst",
+      "sha256": "0a46be4412bb93d052e0806f42518228c81800b439f5ac5ae710ac8681438fb7",
+      "line": 115
+    }
+  },
+  {
+    "key": "Charger ~ Animal Skills",
+    "class": "Companion",
+    "level": 1,
+    "level_explicit": true,
+    "gate": "preclass",
+    "granted_via_archetype": true,
+    "corpus_record_exists": true,
+    "source": {
+      "kind": "class_feature_grant",
+      "path": "pathfinder/paizo/player_companion/animal_archive/anar_abilities_class.lst",
+      "sha256": "0a46be4412bb93d052e0806f42518228c81800b439f5ac5ae710ac8681438fb7",
+      "line": 115
+    }
+  },
+  {
+    "key": "Charger ~ Barding Training",
+    "class": "Companion",
+    "level": 1,
+    "level_explicit": true,
+    "gate": "preclass",
+    "granted_via_archetype": true,
+    "corpus_record_exists": true,
+    "source": {
+      "kind": "class_feature_grant",
+      "path": "pathfinder/paizo/player_companion/animal_archive/anar_abilities_class.lst",
+      "sha256": "0a46be4412bb93d052e0806f42518228c81800b439f5ac5ae710ac8681438fb7",
+      "line": 115
+    }
+  },
+  {
+    "key": "Charger ~ Barding Training (Heavy Load)",
+    "class": "Companion",
+    "level": 1,
+    "level_explicit": true,
+    "gate": "preclass",
+    "granted_via_archetype": false,
+    "corpus_record_exists": true,
+    "source": {
+      "kind": "class_feature_grant",
+      "path": "pathfinder/paizo/player_companion/animal_archive/anar_abilities_class.lst",
+      "sha256": "0a46be4412bb93d052e0806f42518228c81800b439f5ac5ae710ac8681438fb7",
+      "line": 132
+    }
+  },
+  {
+    "key": "Charger ~ Indefatigable",
+    "class": "Companion",
+    "level": 1,
+    "level_explicit": true,
+    "gate": "preclass",
+    "granted_via_archetype": true,
+    "corpus_record_exists": true,
+    "source": {
+      "kind": "class_feature_grant",
+      "path": "pathfinder/paizo/player_companion/animal_archive/anar_abilities_class.lst",
+      "sha256": "0a46be4412bb93d052e0806f42518228c81800b439f5ac5ae710ac8681438fb7",
+      "line": 115
+    }
+  },
+  {
+    "key": "Charger ~ Mounted Challenge",
+    "class": "Companion",
+    "level": 1,
+    "level_explicit": true,
+    "gate": "preclass",
+    "granted_via_archetype": true,
+    "corpus_record_exists": true,
+    "source": {
+      "kind": "class_feature_grant",
+      "path": "pathfinder/paizo/player_companion/animal_archive/anar_abilities_class.lst",
+      "sha256": "0a46be4412bb93d052e0806f42518228c81800b439f5ac5ae710ac8681438fb7",
+      "line": 115
+    }
+  },
+  {
+    "key": "Charger ~ Stalwart Steed",
+    "class": "Companion",
+    "level": 1,
+    "level_explicit": true,
+    "gate": "preclass",
+    "granted_via_archetype": true,
+    "corpus_record_exists": true,
+    "source": {
+      "kind": "class_feature_grant",
+      "path": "pathfinder/paizo/player_companion/animal_archive/anar_abilities_class.lst",
+      "sha256": "0a46be4412bb93d052e0806f42518228c81800b439f5ac5ae710ac8681438fb7",
+      "line": 115
+    }
+  },
+  {
+    "key": "Racer ~ Animal Feats",
+    "class": "Companion",
+    "level": 1,
+    "level_explicit": true,
+    "gate": "preclass",
+    "granted_via_archetype": true,
+    "corpus_record_exists": true,
+    "source": {
+      "kind": "class_feature_grant",
+      "path": "pathfinder/paizo/player_companion/animal_archive/anar_abilities_class.lst",
+      "sha256": "0a46be4412bb93d052e0806f42518228c81800b439f5ac5ae710ac8681438fb7",
+      "line": 116
+    }
+  },
+  {
+    "key": "Racer ~ Fast Movement",
+    "class": "Companion",
+    "level": 1,
+    "level_explicit": true,
+    "gate": "preclass",
+    "granted_via_archetype": true,
+    "corpus_record_exists": true,
+    "source": {
+      "kind": "class_feature_grant",
+      "path": "pathfinder/paizo/player_companion/animal_archive/anar_abilities_class.lst",
+      "sha256": "0a46be4412bb93d052e0806f42518228c81800b439f5ac5ae710ac8681438fb7",
+      "line": 116
+    }
+  },
+  {
+    "key": "Racer ~ Sprint",
+    "class": "Companion",
+    "level": 1,
+    "level_explicit": true,
+    "gate": "preclass",
+    "granted_via_archetype": true,
+    "corpus_record_exists": true,
+    "source": {
+      "kind": "class_feature_grant",
+      "path": "pathfinder/paizo/player_companion/animal_archive/anar_abilities_class.lst",
+      "sha256": "0a46be4412bb93d052e0806f42518228c81800b439f5ac5ae710ac8681438fb7",
+      "line": 116
+    }
+  },
+  {
+    "key": "Totem Guide ~ Beast Speech",
+    "class": "Companion",
+    "level": 1,
+    "level_explicit": true,
+    "gate": "preclass",
+    "granted_via_archetype": true,
+    "corpus_record_exists": true,
+    "source": {
+      "kind": "class_feature_grant",
+      "path": "pathfinder/paizo/player_companion/animal_archive/anar_abilities_class.lst",
+      "sha256": "0a46be4412bb93d052e0806f42518228c81800b439f5ac5ae710ac8681438fb7",
+      "line": 117
+    }
+  },
+  {
+    "key": "Totem Guide ~ Eldritch Claws",
+    "class": "Companion",
+    "level": 1,
+    "level_explicit": true,
+    "gate": "preclass",
+    "granted_via_archetype": true,
+    "corpus_record_exists": true,
+    "source": {
+      "kind": "class_feature_grant",
+      "path": "pathfinder/paizo/player_companion/animal_archive/anar_abilities_class.lst",
+      "sha256": "0a46be4412bb93d052e0806f42518228c81800b439f5ac5ae710ac8681438fb7",
+      "line": 117
+    }
+  },
+  {
+    "key": "Totem Guide ~ Ghost Guardian",
+    "class": "Companion",
+    "level": 1,
+    "level_explicit": true,
+    "gate": "preclass",
+    "granted_via_archetype": true,
+    "corpus_record_exists": true,
+    "source": {
+      "kind": "class_feature_grant",
+      "path": "pathfinder/paizo/player_companion/animal_archive/anar_abilities_class.lst",
+      "sha256": "0a46be4412bb93d052e0806f42518228c81800b439f5ac5ae710ac8681438fb7",
+      "line": 117
+    }
+  },
+  {
+    "key": "Totem Guide ~ Spiritual Guidance",
+    "class": "Companion",
+    "level": 1,
+    "level_explicit": true,
+    "gate": "preclass",
+    "granted_via_archetype": true,
+    "corpus_record_exists": true,
+    "source": {
+      "kind": "class_feature_grant",
+      "path": "pathfinder/paizo/player_companion/animal_archive/anar_abilities_class.lst",
+      "sha256": "0a46be4412bb93d052e0806f42518228c81800b439f5ac5ae710ac8681438fb7",
+      "line": 117
+    }
+  }
+]

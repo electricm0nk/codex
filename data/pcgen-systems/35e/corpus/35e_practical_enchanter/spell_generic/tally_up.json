@@ -1,0 +1,80 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:22:50Z",
+  "data": {
+    "key": "Tally Up",
+    "name": "Tally Up",
+    "description": "Tally Up simply provides an instant count of, measurement of, or weighing up of, items within it's area of effect - although it becomes increasingly unreliable as those items get smaller and more numrous. It does an excellent job on counting coins [\"14 Gold, 112 Silver, 67 Copper\"], books, and similar items, but asking it to count - say - grains of sand usually just results in \"lots\" - or the total mass or volume of the sand in question. Tally Up can also be used in conjunction with a quick glance at larger objects and groups - but, in that case, is only accurate to the first digit. A scout could glance at a horde of orcs, and announce that there were \"about 20,000\", but the actual number visible might be anything from 19,501 to 20,500 - and the spell cannot help him or her count any orcs that are not within line-of-sight at the moment. Similarly, a peak might be estimated as \"about 8000 feet\" or the mass of a pyramid at \"about six million tons\".",
+    "raw_tokens": [
+      {
+        "key": "CLASSES",
+        "value": "ALL=0"
+      },
+      {
+        "key": "SCHOOL",
+        "value": "Divination"
+      },
+      {
+        "key": "COMPS",
+        "value": "V, S"
+      },
+      {
+        "key": "CASTTIME",
+        "value": "One Standard Action"
+      },
+      {
+        "key": "RANGE",
+        "value": "Close"
+      },
+      {
+        "key": "TARGETAREA",
+        "value": "20' radius or special"
+      },
+      {
+        "key": "DURATION",
+        "value": "Instantaneous"
+      },
+      {
+        "key": "SAVEINFO",
+        "value": "Will Negates"
+      },
+      {
+        "key": "SPELLRES",
+        "value": "Yes (Harmless)"
+      },
+      {
+        "key": "PRETEMPLATE",
+        "value": "1,01 - Allow Hedge Magic Spells for non-feat users"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.132"
+      },
+      {
+        "key": "DESC",
+        "value": "Tally Up simply provides an instant count of, measurement of, or weighing up of, items within it's area of effect - although it becomes increasingly unreliable as those items get smaller and more numrous. It does an excellent job on counting coins [\"14 Gold, 112 Silver, 67 Copper\"], books, and similar items, but asking it to count - say - grains of sand usually just results in \"lots\" - or the total mass or volume of the sand in question."
+      },
+      {
+        "key": "DESC",
+        "value": "Tally Up can also be used in conjunction with a quick glance at larger objects and groups - but, in that case, is only accurate to the first digit. A scout could glance at a horde of orcs, and announce that there were \"about 20,000\", but the actual number visible might be anything from 19,501 to 20,500 - and the spell cannot help him or her count any orcs that are not within line-of-sight at the moment. Similarly, a peak might be estimated as \"about 8000 feet\" or the mass of a pyramid at \"about six million tons\"."
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/distant_horizons_games/the_practical_enchanter/practical_enchanter_spells.lst",
+    "sha256": "246d323484d4d225c6b33012838872f113a5f2c3df1cf0f4e942293d6bf84778",
+    "line": 624,
+    "record_key": "Tally Up"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

@@ -1,0 +1,48 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-15T10:06:43Z",
+  "data": {
+    "key": "Okayo Corsair ~ High Jump",
+    "name": "High Jump",
+    "class": "Swashbuckler",
+    "description": "So long as the Okayo corsair has at least 1 panache point, she adds her level as a bonus on Acrobatics checks to jump and always counts as having a running start. She can spend 1 panache point as a swift action to gain a +20 bonus on Acrobatics checks to jump for 1 round.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Okayo Corsair ~ High Jump"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "SwashbucklerClassFeatures.OkayoCorsairClassFeatures.SpecialQuality.Supernatural"
+      },
+      {
+        "key": "DESC",
+        "value": "So long as the Okayo corsair has at least 1 panache point, she adds her level as a bonus on Acrobatics checks to jump and always counts as having a running start. She can spend 1 panache point as a swift action to gain a +20 bonus on Acrobatics checks to jump for 1 round."
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.11"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/martial_arts_handbook/mah_abilities_class.lst",
+    "sha256": "e49667178a3dca3680cdb8e95392216fb7eecfe1311aca4a24cde568ed69f925",
+    "line": 103,
+    "record_key": "Okayo Corsair ~ High Jump"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

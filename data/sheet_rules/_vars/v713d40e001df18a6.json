@@ -1,0 +1,1 @@
+{"var":"v713d40e001df18a6","label":"Paladin Is Chosen One","declared_by":["familiar_folio:class_feature:chosen_one_divine_emissary"],"contributions":[{"rule_id":"familiar_folio:class_feature:chosen_one_divine_emissary","expr":{"Const":1},"when":"Always"}],"provenance":{}}
