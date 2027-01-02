@@ -40,6 +40,7 @@ One line per card turn: date and time (`date -u`), card id, status, commit SHA, 
 - 2027-01-02 08:13 UTC, E2.2, complete, b50309b62d4, `docs/stc/stc-52-pathfinder-fixes-and-system-parts/artifacts/epic_2/E2.2_cycle_receipt.md`
 - 2027-01-02 08:54 UTC, E2.4, complete, 73a3bcb9b7f, `docs/stc/stc-52-pathfinder-fixes-and-system-parts/artifacts/epic_2/E2.4_cycle_receipt.md`
 - 2027-01-02 08:59 UTC, E2.4, complete (receipt repaired: name guard), 52bf0eda2d4, `docs/stc/stc-52-pathfinder-fixes-and-system-parts/artifacts/epic_2/E2.4_cycle_receipt.md`
+- 2027-01-02 09:29 UTC, E3.1, partial, 34bb3763440, `docs/stc/stc-52-pathfinder-fixes-and-system-parts/artifacts/epic_3/E3.1_cycle_receipt.md`
 
 ## Checkpoints
 
@@ -193,4 +194,3 @@ date.
 
 - 2027-01-01, the operator: build the package, then start a workflow. The package build is this commit; the start is
   the lead's next step after the YouTrack cards are made.
-- 2027-01-02 09:29 UTC, E3.1, partial, 34bb3763440, `docs/stc/stc-52-pathfinder-fixes-and-system-parts/artifacts/epic_3/E3.1_cycle_receipt.md`
