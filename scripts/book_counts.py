@@ -43,13 +43,20 @@ DERIVE_CMD = {
     + " (new books add none) + " + GAP_CMD.format(kind="feat_gap_tables"),
     "sheet_rule_records": "python3 -c \"import json;print(json.load(open('docs/work-inventory.json'))['totals']['units'])\""
     " + python3 -c \"import json;print(len(json.load(open('docs/work-inventory.pathfinder-1e-added.json'))['units']))\""
-    " + the race_trait_generic records whose TYPE holds FavoredClassBonus (the command in sheet_rule_convert_gate.rs)",
+    " + the race_trait_generic records whose TYPE holds FavoredClassBonus (the command in sheet_rule_convert_gate.rs)"
+    " + CLASS_ABILITY_RECORDS",
     "equipment_gap_per_book": "python3 -c \"import json,glob,collections;print(sorted(collections.Counter(r['book'] for f in glob.glob('data/rules_tables/equipment_gap_tables/*.json') for r in json.load(open(f))['rows']).items()))\"",
 }
 
 # The hand-authored feat tables (`hand_authored_feat_tables`) are held books' own modules; a new book adds none (D-6:
 # it joins through the gap tables), so their pinned sum is read, not derived.
 HAND_FEAT_TOTAL = re.compile(r"let total: usize = books\.iter\(\)\.map\(\|book\| book\.entries\.len\(\)\)\.sum\(\);\s*assert_eq!\(\s*total,\s*(\d+),")
+
+
+# The `CATEGORY:Class` ability rows no unit holds (`load_population`'s `class_ability_records`): the Advanced Class
+# Guide's acg_abilities_globalvar.lst:5-14 less Bloodrager. They are in no committed table, so the number is read from
+# the PCGen file, not derived; sheet_rule_convert_gate.rs fails when a new book adds such a row.
+CLASS_ABILITY_RECORDS = 9
 
 
 @dataclass(frozen=True)
@@ -172,12 +179,13 @@ def favored_class_bonus_records(root: str) -> int:
 
 
 def sheet_rule_records(root: str) -> int:
-    """The converter's population: the held inventory's units + the added books' units + the favored class bonuses."""
+    """The converter's population: the held inventory's units + the added books' units + the favored class bonuses + the class
+    ability rows."""
     with open(os.path.join(root, INVENTORIES[0]), encoding="utf-8") as fh:
         held = json.load(fh)["totals"]["units"]
     with open(os.path.join(root, INVENTORIES[1]), encoding="utf-8") as fh:
         added = len(json.load(fh)["units"])
-    return held + added + favored_class_bonus_records(root)
+    return held + added + favored_class_bonus_records(root) + CLASS_ABILITY_RECORDS
 
 
 def derive(root: str) -> dict:
