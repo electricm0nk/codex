@@ -650,3 +650,23 @@ The +2 follows the book (question O-7, the lead's pick). Once it lands, the desk
 this host is red on one row until the operator allows that row in the samples' `parity/explained_desktop.tsv` in the
 outbox. No agent edits that file: it holds operator rulings. The row and the gate's command go in the E3.5 receipt
 and on CODEX-537 with the tag `needs-todd`.
+
+## D-44. The lead's grant to E3.1: two files, the evidence files, and the printing fix (lead, 2027-01-02 09:40 UTC)
+
+The E3.1 agent (attempt 2) asked for a grant. The lead grants all four points:
+
+1. `src/rules_core/feat_prereqs.rs`: the pinned count 771 -> 772 with its comment, plus one test. No card owns the
+   file (`grep -c feat_prereqs.rs docs/stc/stc-52-pathfinder-fixes-and-system-parts/artifacts/cycle_0/card-plan.json`
+   printed 0 before this grant).
+2. `src/rules_core/sheet_rule.rs`: `held_record_gate`, plus two tests (Lay of the Land, Believer's Boon). The file is
+   a serial file of E2.1 (Done) and E3.2. E3.2 waits for E3.1, so E3.1 has the turn now. It lands before E3.2 starts.
+3. The evidence files `artifacts/epic_3/E3.1-rules-core.patch` and `artifacts/epic_3/printing_mismatch_count.py` stay
+   in the package.
+4. CODEX-564 (a gate names an older printing of a feat; the Extra Stamina live test of this card cannot pass without
+   it): fix it, pick (a). It is on an intake item: the live test is a done-when line of E3.1 (CODEX-517). The limits:
+   - the fix stays in the converter files E3.1 owns (`prereq.rs`, `convert.rs`) and in `data/` written by the converter;
+   - the diff of `data/` changes only gates; `printing_mismatch_count.py` prints 0 feats after it, and the receipt
+     holds its output before and after;
+   - if the fix needs one more file, the agent does not touch it. Then CODEX-564 stays for STC-53, the Extra Stamina
+     live test is recorded as not met with that reason, and the card ends `partial`.
+   When the fix lands, the agent comments on CODEX-564 with the commit and sets it to `Done`.

@@ -169,7 +169,7 @@ that can meet there: E1.2 and E2.4, and E2.3 and E2.4 (`docs/architecture/deskto
 | `apps/desktop/src/characterHub/createLayout.test.ts` | E1.1, E1.2 | E1.1 -> E1.2 |
 | `crates/codex-ingest/src/pcgen_import/sheet_rule/convert.rs` | E2.1, E3.1, E3.2 | E2.1 -> E3.1 -> E3.2 (the converter lane) |
 | `data/sheet_rules/**` (a whole-tree write) | E2.1, E3.1, E3.2 | E2.1 -> E3.1 -> E3.2; the program writes it, never a hand |
-| `src/rules_core/sheet_rule.rs` | E2.1, E3.2 | E2.1 (one const) -> E3.2 (tests only) |
+| `src/rules_core/sheet_rule.rs` | E2.1, E3.1, E3.2 | E2.1 (one const) -> E3.1 (held_record_gate and two tests; lead's grant, decisions.md D-44) -> E3.2 (tests only) |
 | `apps/desktop/src/characterHub/spellDialogModel.test.ts` | E2.1, E2.2 | E2.1 (the new DTO field) -> E2.2 |
 | `apps/desktop/src/characterHub/spellsTabModel.test.ts` | E2.1, E2.3 | E2.1 (the new DTO field) -> E2.3 |
 | `apps/desktop/src-tauri/src/feat_catalog.rs` | E3.3, E3.4 | E3.3 -> E3.4 |
@@ -412,6 +412,8 @@ cause) or `blocked-escalated` (it needs a ruling of the operator). Needing more 
   - `tests/fixtures/desktop_wire/level-up-fighter6-wire.json`
   - `tests/fixtures/desktop_wire/class-roster-wire.json`
   - `tests/fixtures/class_census/**`
+  - `src/rules_core/feat_prereqs.rs` (one pinned count and one test; lead's grant, decisions.md D-44)
+  - `src/rules_core/sheet_rule.rs` (held_record_gate and two tests; lead's grant, decisions.md D-44)
 - **Tests:**
   - python3 scripts/affected_tests.py --base origin/tranche-52 (run what it prints through scripts/run_tests.sh; the output goes in the receipt)
   - cargo test -p codex-ingest --lib -- pcgen_import::sheet_rule::
