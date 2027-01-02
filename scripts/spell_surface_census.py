@@ -91,7 +91,7 @@ SURFACES = [
     ("the add window filters by domain", "add_window_create", DIALOG, "present", r"domainsFor\(quota\.classToken, byKey\.get\(listed\.key\)\)", "a Domain drop-down over the domains the offered records name", "-"),
     ("the add window filters by domain", "add_window_sheet", TAB_MODEL, "present", r"entry\.school, domainsFor\(", "a Domain drop-down over the domains the offered records name", "-"),
     ("the Spells tab has one section per spell level", "tab", TAB_MODEL, "present", r"bySpellLevel|spellLevelSections|sectionsByLevel", "one flat list in saved order", "E8.3"),
-    ("spells grouped by spell level", "print_spells", PRINT, "present", r"sort_by_key\(\|\(_, level, _\)\|", "spell names grouped by level per class", "-"),
+    ("spells grouped by spell level", "print_spells", PRINT, "present", r"spells\.sort_by_cached_key\(\|\(name, \(_, level, _\)\)\|", "spell names grouped by level per class", "-"),
     ("each spell shows its component codes", "tab", CATALOG_DTO, "present", r"\bcomponents\b", "the spell catalog row has no components field", "E8.3"),
     ("each spell shows its component codes", "print_spells", PRINT, "present", r"\"Components\"\)|components\(", "name, level and tags only", "E8.6"),
     ("each spell shows its component codes", "print_spellbook", PRINT, "present", r"\"Components\"", "the card's Components field, filled only from the converted rule's Components line", "-"),
