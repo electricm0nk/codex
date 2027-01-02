@@ -2079,15 +2079,17 @@ fn build_create_input(
     }
 
     let mut unclaimed_seeds = DISPLACEABLE_SEEDED_FEATS.to_vec();
-    // The Exotic Weapon Proficiency picks of this creation, which open Slashing Grace's estoc.
-    let exotic_picks: Vec<String> = request
+    // The targets this creation's picks name: two feats' lists read another feat's (Slashing Grace, Greater Spell Focus).
+    let picked_targets: Vec<feat_effects::ChosenFeatTargets> = request
         .selected_feats
         .iter()
-        .filter(|feat| codex::rules_core::feat_identity::same(&feat.feat_id, "Exotic Weapon Proficiency"))
-        .filter_map(|feat| feat.target.clone())
+        .filter_map(|feat| {
+            let contract = feat_effects::chooser_contract_for_feat(&feat.feat_id)?;
+            Some(feat_effects::ChosenFeatTargets { feat_id: feat.feat_id.clone(), target_kind: contract.target_kind, targets: feat.target.iter().cloned().collect() })
+        })
         .collect();
     for feat in &request.selected_feats {
-        if let Some(message) = crate::feat_catalog::weapon_target_refusal(&feat.feat_id, feat.target.as_deref(), &exotic_picks) {
+        if let Some(message) = crate::feat_catalog::feat_target_refusal(&feat.feat_id, feat.target.as_deref(), &picked_targets) {
             return Err(vec![create_diagnostic("create.feat_target", message)]);
         }
         let target_choice = crate::pf1_adapter::resolve_feat_target_choice(&feat.feat_id, feat.target.as_deref())
@@ -6180,8 +6182,8 @@ pub(crate) fn list_feats_for_character_at_root(
 /// * **The error names the reason.** A refusal a player cannot act on is
 ///   as bad as no refusal at all.
 ///
-/// A weapon feat with no weapon, or one off its own list, is refused before anything else
-/// (`feat_catalog::weapon_target_refusal`). A feat already held is refused next, since making room would not let it in. The feat budget
+/// A feat that asks for a weapon, skill, school or power, with none or with one off its own list, is refused
+/// before anything else (`feat_catalog::feat_target_refusal`). A feat already held is refused next, since making room would not let it in. The feat budget
 /// comes next: a character with no room is told about the room, whichever new feat it asked for.
 pub(crate) fn add_feat_selection_enforcing_prerequisites_at_root(
     root: &Path,
@@ -6191,8 +6193,8 @@ pub(crate) fn add_feat_selection_enforcing_prerequisites_at_root(
 ) -> Result<CreateCharacterResponse, String> {
     let (envelope, facts) = character_prereq_facts_at_root(root)?;
     let chosen = &envelope.character_input.chosen;
-    let exotic_picks = feat_effects::exotic_weapon_proficiency_targets(&chosen.selected_feats, &chosen.selected_choices);
-    if let Some(refusal) = crate::feat_catalog::weapon_target_refusal(feat_id, target, &exotic_picks) {
+    let held_targets = feat_effects::chosen_feat_targets(&chosen.selected_feats, &chosen.selected_choices);
+    if let Some(refusal) = crate::feat_catalog::feat_target_refusal(feat_id, target, &held_targets) {
         return Err(refusal);
     }
     let package = sheet_rule_package().as_ref().map_err(Clone::clone)?;

@@ -1,8 +1,10 @@
-import type { WeaponTargetDto } from '../boundary/listWeaponTargets';
+import { listSkillSpecialties } from '../boundary/listSkillSpecialties';
+import { listSpells } from '../boundary/listSpells';
+import { listWeaponTargetsForFeat, type WeaponTargetDto } from '../boundary/listWeaponTargets';
 import type { ChosenFeatTargetsDto } from '../boundary/loadSavedCharacterDetail';
 import type { SpellCatalogEntryDto } from '../boundary/loadSpellCatalog';
 import type { ItemPickerEntry } from './ItemPickerModal';
-import { SKILLS } from './skillsModel';
+import { SKILLS, SPECIALTY_FAMILIES } from './skillsModel';
 
 /**
  * The option lists offered for the "which target?" step of adding a chooser
@@ -10,7 +12,8 @@ import { SKILLS } from './skillsModel';
  *
  * Each list is the real set the engine can honour, not a convenient subset:
  * a target the player can pick but no producer reads would record a choice
- * that silently computes nothing.
+ * that silently computes nothing. The save checks the same lists
+ * (`feat_catalog::feat_target_refusal`, whose test holds both sides equal).
  */
 
 /**
@@ -41,33 +44,46 @@ function foldFeatId(featId: string): string {
   return featId.replace(/^feat:/, '').toLowerCase().replace(/[^a-z0-9]/g, '');
 }
 
+/** The targets the character's picks of one feat name, in either feat id shape. */
+function picksOf(chosen: readonly ChosenFeatTargetsDto[], foldedFeatId: string): string[] {
+  return chosen.filter((entry) => foldFeatId(entry.featId) === foldedFeatId).flatMap((entry) => entry.targets);
+}
+
 /** The weapons of the character's Exotic Weapon Proficiency picks, which a weapon feat's list reads. */
 export function exoticWeaponPicks(chosen: readonly ChosenFeatTargetsDto[]): string[] {
-  return chosen.filter((entry) => foldFeatId(entry.featId) === 'exoticweaponproficiency').flatMap((entry) => entry.targets);
+  return picksOf(chosen, 'exoticweaponproficiency');
 }
 
 /**
- * The chosen feats that name a weapon and have none yet (creation): the save refuses a weapon feat
- * with no weapon, so the form asks for each. `kindOf` is the engine's target kind for a feat id.
+ * The chosen feats that need a target and have none yet (creation): the save refuses such a feat,
+ * so the form asks for each. `kindOf` is the engine's target kind for a feat id.
  */
-export function missingWeaponTargets(
+export function missingFeatTargets(
   featIds: readonly string[],
   targets: Readonly<Record<string, string>>,
   kindOf: (featId: string) => string | null
 ): string[] {
-  return featIds.filter((featId) => kindOf(featId) === 'Weapon' && !targets[featId]);
+  return featIds.filter((featId) => kindOf(featId) !== null && !targets[featId]);
 }
 
-export function skillTargetOptions(): ItemPickerEntry[] {
-  return SKILLS.map((skill) => ({
-    key: skill.name,
-    name: skill.name,
-    detail: `Governed by ${skill.ability}`,
-  }));
+/**
+ * The skills a skill feat may name. Craft, Perform and Profession are one skill per specialty
+ * (`specialties`, from `listSkillSpecialties`), so the bare family is not offered. Master Craftsman
+ * takes a Craft or a Profession only.
+ */
+export function skillTargetOptions(featId: string, specialties: readonly string[]): ItemPickerEntry[] {
+  const abilityOf = new Map(SKILLS.map((skill) => [skill.name, skill.ability]));
+  const familyOf = (name: string) => name.split(' (')[0];
+  const names = [...SKILLS.map((skill) => skill.name).filter((name) => !SPECIALTY_FAMILIES.includes(name)), ...specialties].sort();
+  return names
+    .filter((name) => foldFeatId(featId) !== 'mastercraftsman' || ['Craft', 'Profession'].includes(familyOf(name)))
+    .map((name) => ({ key: name, name, detail: `Governed by ${abilityOf.get(name) ?? abilityOf.get(familyOf(name))}` }));
 }
 
-export function spellSchoolTargetOptions(): ItemPickerEntry[] {
-  return SPELL_SCHOOLS.map((school) => ({ key: school, name: school, detail: 'School of magic' }));
+/** The schools a school feat may name: Greater Spell Focus takes only those of the character's Spell Focus. */
+export function spellSchoolTargetOptions(featId: string, chosen: readonly ChosenFeatTargetsDto[]): ItemPickerEntry[] {
+  const schools = foldFeatId(featId) === 'greaterspellfocus' ? picksOf(chosen, 'spellfocus') : SPELL_SCHOOLS;
+  return schools.map((school) => ({ key: school, name: school, detail: 'School of magic' }));
 }
 
 /** The powers of the spell catalog (book `UP`), the targets of a feat that adds a power (Expanded Knowledge). */
@@ -78,20 +94,44 @@ export function powerTargetOptions(entries: SpellCatalogEntryDto[]): ItemPickerE
 }
 
 /**
+ * The targets one chooser feat may name, for a character whose chooser feats name `chosen`. The
+ * create form, the sheet and the level-up read this one list.
+ */
+export async function loadFeatTargetOptions(featId: string, targetKind: string, chosen: readonly ChosenFeatTargetsDto[]): Promise<ItemPickerEntry[]> {
+  switch (targetKind) {
+    case 'Weapon':
+      return weaponTargetOptions(await listWeaponTargetsForFeat(featId, exoticWeaponPicks(chosen)));
+    case 'Skill':
+      return skillTargetOptions(featId, await listSkillSpecialties());
+    case 'SpellSchool':
+      return spellSchoolTargetOptions(featId, chosen);
+    case 'Power':
+      return powerTargetOptions((await listSpells({ nameContains: null, school: null })).entries);
+    default:
+      return [];
+  }
+}
+
+/** What a target kind names, in a player's words. */
+export function featTargetNoun(targetKind: string | null): string {
+  switch (targetKind) {
+    case 'Weapon':
+      return 'weapon';
+    case 'Skill':
+      return 'skill';
+    case 'SpellSchool':
+      return 'school';
+    case 'Power':
+      return 'power';
+    default:
+      return 'target';
+  }
+}
+
+/**
  * A human-readable prompt naming both the feat and what it needs, so the
  * second picker step never reads as an unexplained second dialog.
  */
 export function featTargetPickerTitle(featName: string, targetKind: string): string {
-  switch (targetKind) {
-    case 'Weapon':
-      return `${featName} — choose a weapon`;
-    case 'Skill':
-      return `${featName} — choose a skill`;
-    case 'SpellSchool':
-      return `${featName} — choose a school`;
-    case 'Power':
-      return `${featName} — choose a power`;
-    default:
-      return `${featName} — choose a target`;
-  }
+  return `${featName} — choose a ${featTargetNoun(targetKind)}`;
 }

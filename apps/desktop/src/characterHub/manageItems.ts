@@ -124,7 +124,7 @@ export function characterTraitItems(options: CharacterTraitOptionDto[]): Transfe
 
 /**
  * Feats for the Manage dialog, with the draft character's verdicts. A feat that needs a target
- * (a weapon, skill or school) is listed but not selectable here: its target is chosen on the sheet.
+ * (a weapon, skill, school or power) is selectable: the create form asks for its target under Feats.
  * A key the catalog lists twice (PU re-lists Endurance) is offered once.
  */
 export function featItems(entries: FeatCatalogEntryDto[]): TransferItem[] {
@@ -147,19 +147,13 @@ export function featItems(entries: FeatCatalogEntryDto[]): TransferItem[] {
     if (verdict !== undefined && verdict.unverified.length > 0) {
       lines.push(`Could not be checked: ${verdict.unverified.join('; ')}.`);
     }
-    // A weapon feat's weapon is asked under Feats on the create form; other targets are chosen on the sheet.
-    const needsTarget = entry.chooserTargetKind !== null && entry.chooserTargetKind !== 'Weapon';
     const eligible = verdict === undefined || verdict.eligible;
     items.push({
       id: entry.key,
       label: `${entry.name} (${book})`,
       description: lines.join('\n\n'),
-      qualified: eligible && !needsTarget,
-      ...(needsTarget
-        ? { unqualifiedReason: `Choose this feat's ${entry.chooserTargetKind?.toLowerCase()} target on the sheet after creation.` }
-        : eligible
-          ? {}
-          : { unqualifiedReason: verdict?.unavailableReason ?? 'The character does not qualify.' }),
+      qualified: eligible,
+      ...(eligible ? {} : { unqualifiedReason: verdict?.unavailableReason ?? 'The character does not qualify.' }),
     });
   }
   return items;

@@ -134,16 +134,8 @@ import { OverrideTag, classLevelsAdmitted, flagsOf } from './OverrideTag';
 import { describeHeldEquipment } from '../boundary/describeHeldEquipment';
 import { listHeldEquipment, sellableCopies, type CopyKeyDto, type HeldEquipmentCopyDto, type PlacedEquipmentCopyDto } from '../boundary/listHeldEquipment';
 import { listMarket, type MarketCategory } from '../boundary/listMarket';
-import { listWeaponTargetsForFeat } from '../boundary/listWeaponTargets';
 import type { AdmittedRecordDto, ChosenFeatTargetsDto } from '../boundary/loadSavedCharacterDetail';
-import {
-  exoticWeaponPicks,
-  featTargetPickerTitle,
-  powerTargetOptions,
-  skillTargetOptions,
-  spellSchoolTargetOptions,
-  weaponTargetOptions,
-} from './featTargetOptions';
+import { featTargetPickerTitle, loadFeatTargetOptions } from './featTargetOptions';
 import {
   buildLevelEntries,
   buildNextEntries,
@@ -3105,7 +3097,7 @@ export function CharacterSheet(props: {
     if (!pending) {
       return;
     }
-    // A chooser feat names its target first (a weapon feat's save refuses it without one), and the
+    // A chooser feat names its target first (the save refuses it without one), and the
     // level-up waits for that pick, so a cancelled target step levels nothing.
     if (entry.chooserTargetKind) {
       setPendingFeatTarget({ featKey: entry.key, featName: entry.name, targetKind: entry.chooserTargetKind, levelUp: pending });
@@ -4194,23 +4186,10 @@ export function CharacterSheet(props: {
       listFeatsForCharacter(props.row.characterId, { nameContains: null, category: null }).then((response) =>
         mapFeatCatalogEntries(response.entries, customOverrides(custom).featsWithoutPrerequisites)
       ),
-    loadFeatTargets: () => {
-      const kind = pendingFeatTarget?.targetKind ?? null;
-      if (kind === 'Weapon' && pendingFeatTarget) {
-        // The feat's own list: Slashing Grace's reads the character's Exotic Weapon Proficiency picks.
-        return listWeaponTargetsForFeat(pendingFeatTarget.featKey, exoticWeaponPicks(props.detail?.chosenFeatTargets ?? [])).then(weaponTargetOptions);
-      }
-      if (kind === 'Skill') {
-        return Promise.resolve(skillTargetOptions());
-      }
-      if (kind === 'SpellSchool') {
-        return Promise.resolve(spellSchoolTargetOptions());
-      }
-      if (kind === 'Power') {
-        return listSpells({ nameContains: null, school: null }).then((response) => powerTargetOptions(response.entries));
-      }
-      return Promise.resolve([]);
-    },
+    loadFeatTargets: () =>
+      pendingFeatTarget
+        ? loadFeatTargetOptions(pendingFeatTarget.featKey, pendingFeatTarget.targetKind, props.detail?.chosenFeatTargets ?? [])
+        : Promise.resolve([]),
     onSelectSpell: handleAddSpell,
     onSelectFeat: pendingFeatLevelUp ? (entry) => void handleLevelUpFeatPick(entry) : handleAddFeat,
     onSelectFeatTarget: handleFeatTargetPicked,

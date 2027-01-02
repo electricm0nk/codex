@@ -1,4 +1,12 @@
-import { exoticWeaponPicks, featTargetPickerTitle, missingWeaponTargets, powerTargetOptions } from './featTargetOptions';
+import {
+  SPELL_SCHOOLS,
+  exoticWeaponPicks,
+  featTargetPickerTitle,
+  missingFeatTargets,
+  powerTargetOptions,
+  skillTargetOptions,
+  spellSchoolTargetOptions,
+} from './featTargetOptions';
 import type { SpellCatalogEntryDto } from '../boundary/loadSpellCatalog';
 import { assertEqual } from '../testSupport/asserts';
 
@@ -24,14 +32,31 @@ const picks = exoticWeaponPicks([
 ]);
 assertEqual(picks.join(','), 'Estoc,Katana', 'only the exotic picks, in either feat id shape');
 
-// Creation names a weapon feat's weapon from its list: the pick is missing until each one has a weapon.
+// Creation names each feat's target from its list: the pick is missing until each one has a target.
 assertEqual(
-  missingWeaponTargets(['Weapon Focus', 'Toughness', 'Exotic Weapon Proficiency'], { 'Exotic Weapon Proficiency': 'Estoc' }, (id) => (id === 'Toughness' ? null : 'Weapon')).join(','),
-  'Weapon Focus',
-  'a weapon feat with no weapon is missing its pick; a skill-free feat is not'
+  missingFeatTargets(
+    ['Weapon Focus', 'Toughness', 'Exotic Weapon Proficiency', 'Skill Focus', 'Spell Focus'],
+    { 'Exotic Weapon Proficiency': 'Estoc', 'Spell Focus': '' },
+    (id) => (id === 'Toughness' ? null : id === 'Skill Focus' ? 'Skill' : id === 'Spell Focus' ? 'SpellSchool' : 'Weapon')
+  ).join(','),
+  'Weapon Focus,Skill Focus,Spell Focus',
+  'a feat with no target is missing its pick, whatever it names; a feat that takes none is not'
 );
+
+// A skill feat names a real skill: a Craft, Perform or Profession specialty, never the bare family.
+const specialties = ['Craft (Alchemy)', 'Perform (Dance)', 'Profession (Sailor)'];
+const skills = skillTargetOptions('Skill Focus', specialties);
+assertEqual(skills.length, 35, 'the 32 plain skills and the 3 specialties');
+assertEqual(skills.some((o) => ['Craft', 'Perform', 'Profession'].includes(o.key)), false, 'no bare family');
+assertEqual(skills.find((o) => o.key === 'Perform (Dance)')?.detail, 'Governed by charisma', 'a specialty has its family\'s ability');
 assertEqual(
-  missingWeaponTargets(['Skill Focus'], {}, () => 'Skill').length,
-  0,
-  'a skill feat is not forced (the guard is for weapon feats only)'
+  skillTargetOptions('feat:master_craftsman', specialties).map((o) => o.key).join(','),
+  'Craft (Alchemy),Profession (Sailor)',
+  'Master Craftsman takes a Craft or a Profession'
 );
+
+// Greater Spell Focus takes only a school of the character's Spell Focus.
+const schoolPicks = [{ featId: 'feat:spell_focus', targetKind: 'SpellSchool', targets: ['Evocation'] }];
+assertEqual(spellSchoolTargetOptions('Spell Focus', schoolPicks).length, SPELL_SCHOOLS.length, 'Spell Focus takes every school');
+assertEqual(spellSchoolTargetOptions('Greater Spell Focus', schoolPicks).map((o) => o.key).join(','), 'Evocation', 'Greater Spell Focus takes the focused school');
+assertEqual(spellSchoolTargetOptions('Greater Spell Focus', []).length, 0, 'and none without one');
