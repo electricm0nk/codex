@@ -266,10 +266,16 @@ One row per problem: what the operator saw, where (screen, character, book), and
 | P3 | The Spells button, new druid | The list of spells to choose is empty | The druid's spells are listed and the player can choose | none yet |
 | P4 | The printed character sheet, spells part | Checkboxes for the spells per day of each level, not for each spell | Each known spell is listed with its own checkboxes, to fill in by pencil for the day (ruling 13) | none yet |
 | P5 | The Spells view of a character in the app | Not tested by the lead; for a druid the list at creation was empty (P3) | Every known spell is listed with its description (ruling 13) | none yet |
+| P6 | The import of a `.pcg` file; the druid sample | The file holds the nature bond "animal companion" and no companion. Codex added a wolf | No companion is added. The companion stays open, and the player can add one | CODEX-574 |
 
 Operator, 2027-01-01, on the alpha `alpha-v0.51.210-7a18d86b`, verbatim: *"I created a druid. 1. there are a ton of
 errors under the create character button about monster race withheld. We don't need to see that. 2. create character
 button should take you to the main character editor screen. 3. The spells button lists no spells to choose"*
+
+Operator, 2027-01-02, after the package run, verbatim: *"one more bug - a druid was imported without an animal
+comanion. Codex added a wolf instead of leaving it open to be added. This happened on the import of"* the druid
+sample. The lead's read, from a word search only: the app falls back to a fixed default species when none is
+selected (`pilot_compute::ground_selected_companion_or_default`). It is card CODEX-574 of STC-52 (package decision D-49).
 
 Not known at intake; the card that fixes each row finds it first by a repeat of the steps: the druid's race, level
 and books; where the button takes the player today (P2); which Spells button and which screen (P3). The file named
