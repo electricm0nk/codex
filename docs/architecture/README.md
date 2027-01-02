@@ -2,7 +2,7 @@
 
 > Scope: index and maintenance contract for the `docs/architecture/` living-documentation set,
 > plus reading paths into it by intent.
-> Last verified: **2026-12-09 against `tranche-46` (`0247d630ba`, STC-46 E7.3)**: `rule-packs.md` added to the index; `persistence.md`'s
+> Last verified: **2027-01-02 against `tranche-52` (STC-52)**: `parts.md` added to the index. Earlier: **2026-12-09 against `tranche-46` (`0247d630ba`, STC-46 E7.3)**: `rule-packs.md` added to the index; `persistence.md`'s
 > source dirs name `packs/character.rs`. Earlier: **2026-11-20 against `tranche-22` (`fc465cddd1`, SD-42 E5.3)**: `persistence.md`'s source dirs name `campaign_folder.rs` (`campaign_drive.rs` is gone). Earlier pass: **2026-11-07 against `tranche-19` (`e5c7415d7f`)**: `pcg-import.md` added to the index. Earlier pass: **2026-10-15 against `tranche-18` (`9d23977679`, SD-38 closure truth-up)**. Index rows for
 > `rules-engine.md`, `rules-data-tables.md`, `corpus-ingest.md` and `desktop-app.md` name the Starfinder 1e, Cyberpunk RED and
 > data-package paths (`src/rules_core/rules_catalog/`, `src/rules_core/cpr/`, `data/rules_tables/`, `data/starfinder-1e/`,
@@ -47,6 +47,7 @@ doc's coverage shifts.
 |---|---|---|
 | [overview.md](./overview.md) | What Codex is, the product doctrine, the four planes, the workspace/crate dependency graph, the end-to-end data-flow diagram, the directory map | `src/`, `crates/codex-ingest/`, `apps/desktop/`, `.github/workflows/` |
 | [getting-started.md](./getting-started.md) | Toolchain setup, build/run/test commands for every crate and the frontend, running the desktop app, `verify.sh`, a first-contribution walkthrough, the branch/PR model | (onboarding surface; no single source dir) |
+| [parts.md](./parts.md) | The page a fresh session starts from when several sessions work at one time: the parts (who may write which files) and the write-scope check | `scripts/owner-map.toml`, `scripts/owner_map.py` |
 | [glossary.md](./glossary.md) | Every project term (SD-nn, tranche, epic, STC package, corpus, wiring_class, crate wall, oracle, ui-smoke, ...) defined once | (reference surface; no single source dir) |
 | [conventions.md](./conventions.md) | Cross-cutting idiom catalog: fail-honest, store shape, DI seams, boundary rule, TDD | `src/`, `apps/desktop/src/` |
 | [status.md](./status.md) | What is real vs. stubbed/partial/deferred across the whole repo | `src/`, `apps/desktop/` |
