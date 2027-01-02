@@ -100,6 +100,7 @@ A card that a checkpoint moves under ruling 12 is added to that key by the lead,
 | A book filter for the long spell list | no setting exists today | `decisions.md` D-7 |
 | Weapon lists of four more weapon feats | one rule per feat | `decisions.md` D-18 |
 | The default gnome trait's +2 on one Craft or Profession | same shape as row 5.8; not probed | scout record `scout-tools-521-525-cold-178.md` |
+| CODEX-575: a gnome made in the app can name the Knowledge skill of Academician (the pick screen) | operator ruling of 2027-01-02, `decisions.md` D-50; the app saves racial trait keys only | E3.5 receipt, "Remainder" |
 | The wider gates, and gates that count one term twice | counted, not read | `decisions.md` D-15 |
 | The shell self-tests in the PR check (`git ls-files 'scripts/tests/test_*.sh'` lists them) | `decisions.md` D-25 | CODEX-178 |
 | Data of the parked systems in the pinned PCGen fetch | needed only when a cloud session works on a parked system | scout record `scout-owner-map-and-scope-check.md`, section 7 |

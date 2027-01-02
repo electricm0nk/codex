@@ -1799,6 +1799,11 @@
    "source": "scout tools section (f)"
   },
   {
+   "what": "CODEX-575: a gnome made in the app can name the Knowledge skill of Academician (the pick screen)",
+   "why": "operator ruling of 2027-01-02 (decisions.md D-50); the app saves racial trait keys only",
+   "source": "E3.5 receipt, Remainder"
+  },
+  {
    "what": "The 63 gates in 56 files whose count is at or below their item count, and gates that count one term twice",
    "why": "counted, not read; some may be too easy",
    "source": "scout 516-517, \"Does not cover\""
