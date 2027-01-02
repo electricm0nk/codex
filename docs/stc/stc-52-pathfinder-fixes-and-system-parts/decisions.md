@@ -722,3 +722,17 @@ The lead starts E7.1 and then E7.2 now. Reasons:
 
 What does not change: the pull request is not merged while a card is open. E3.5 and E6.5 each need the operator's
 answer first (`progress.md`, "Open blockers"). The pull request may be opened before the answers, so that its check runs.
+
+## D-48. Grants after the closure run: three architecture docs to E7.2; CODEX-554 gets its own agent (lead, 2027-01-02 16:35 UTC)
+
+1. E7.2 (CODEX-551) may edit `docs/architecture/release-pipeline.md`, `docs/architecture/README.md` and
+   `docs/architecture/testing.md`. Its done-when item 3 (the architecture docs agree with the code) needs them, and no
+   open card owns them. The exact edits are in `artifacts/epic_7/E7.2_cycle_receipt.md` and in the check's remainder
+   (the version stamp 0.52, the pointer example, the notes label sentence, the index row for `parts.md`, the
+   `script-tests` job and the Starfinder freshness step in the "PR check" bullet).
+2. CODEX-554 (found in E5.2): `python3 scripts/package_name_guard.py --baseline scripts/package_name_guard_baseline.json`
+   fails on `tranche-52` (string_or_data 0 -> 3, package_path_read 0 -> 2), so the package pull request cannot pass.
+   One agent fixes it. It may edit `scripts/owner-map.toml`, `scripts/tranche/validate-tranche-notes.py`,
+   `scripts/tranche/tests/test_validate_tranche_notes.py` and the tests of the owner map that read the changed lines.
+   The rule: remove the name, or say the same thing without a package name. The baseline file is not raised. If a hit
+   cannot be removed without losing what the file does, the agent stops and reports that hit; the lead decides.
