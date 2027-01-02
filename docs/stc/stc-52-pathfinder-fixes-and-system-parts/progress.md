@@ -46,6 +46,9 @@ One line per card turn: date and time (`date -u`), card id, status, commit SHA, 
 - 2027-01-02 11:11 UTC, E3.3, complete, 9a3373672fb, `docs/stc/stc-52-pathfinder-fixes-and-system-parts/artifacts/epic_3/E3.3_cycle_receipt.md`
 - 2027-01-02 11:39 UTC, E3.1 (attempt 2), complete, ae62d3464f3, `docs/stc/stc-52-pathfinder-fixes-and-system-parts/artifacts/epic_3/E3.1_cycle_receipt.md`
 - 2027-01-02 11:42 UTC, E3.4, complete, f937015dbe1, `docs/stc/stc-52-pathfinder-fixes-and-system-parts/artifacts/epic_3/E3.4_cycle_receipt.md`
+- 2027-01-02 12:12 UTC, E3.4 (attempt 2), complete, 1ff40562039, `docs/stc/stc-52-pathfinder-fixes-and-system-parts/artifacts/epic_3/E3.4_cycle_receipt.md`
+- 2027-01-02 12:18 UTC, E4.3, partial, 536fe071f51, `docs/stc/stc-52-pathfinder-fixes-and-system-parts/artifacts/epic_4/E4.3_cycle_receipt.md`
+- 2027-01-02 12:26 UTC, E4.3, partial (second pass; left: `scripts/book_counts.py` by E3.2, item 5 by E7.3), 21b38d247e7, `docs/stc/stc-52-pathfinder-fixes-and-system-parts/artifacts/epic_4/E4.3_cycle_receipt.md`
 
 ## Checkpoints
 
@@ -126,7 +129,7 @@ lead when the card is `Done` in YouTrack and its receipt says `complete`.
 Work found during the run (`workflow-instruction.md`, section 2.6). One line each: what, the card that found it, the
 command that shows it, and where it went (a found card under the Epic, or a card with the tag `STC-53-intake`).
 
-(empty)
+- `scripts/spell_surface_census.py` looks for the print's old sort, so its test is red; found by E4.3; `python3 -m unittest scripts/tests/test_spell_surface_census.py`; CODEX-567 under the Epic, owner E4.3.
 
 ## Status matrix
 

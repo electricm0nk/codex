@@ -664,7 +664,8 @@
      "owned_files": [
       ".github/workflows/pr-tests.yml",
       "scripts/tests/test_pr_tests_workflow.py",
-      "scripts/tests/test_*.py (each red test file found, by claim; never `scripts/tests/test_owner_map.py`, which is E5.1's and E5.2's)"
+      "scripts/tests/test_*.py (each red test file found, by claim; never `scripts/tests/test_owner_map.py`, which is E5.1's and E5.2's)",
+      "scripts/spell_surface_census.py (the found card CODEX-567: one search pattern)"
      ],
      "new_files": [],
      "done_when": [

@@ -33,6 +33,12 @@ SEARCH_DIRS = ("tests", "src", "apps", "scripts")
 # consistent with the standing convention" reason).
 _OLD_PATTERN = re.compile(r"\bnot[-_]ingested\b")
 
+# The book lane counts rows of a source file that truly became no record: book.json `files.not_ingested`.
+# In these files only the retired status value, `not-ingested`, is a hit.
+_STATUS_VALUE = re.compile(r"\bnot-ingested\b")
+_ROW_COUNT_FILES = {os.path.join("scripts", *p) for p in (
+    ("book_lane.py",), ("system_lane_status.py",), ("tests", "test_system_lane.py"))}
+
 # This file's own path, and this module's own docstring/pattern above,
 # necessarily mention the retired spelling -- excluded from the sweep it
 # performs, exactly the way a lint rule excludes its own source.
@@ -60,6 +66,10 @@ def _iter_scanned_files():
                 yield rel, full
 
 
+def _pattern(rel: str) -> re.Pattern:
+    return _STATUS_VALUE if rel in _ROW_COUNT_FILES else _OLD_PATTERN
+
+
 def sweep() -> dict:
     """Return {relative_path: [line_numbers]} for every live hit of the
     retired `not-ingested`/`not_ingested` spelling under tests/src/apps/scripts.
@@ -71,7 +81,8 @@ def sweep() -> dict:
                 lines = fh.readlines()
         except OSError:
             continue
-        matched = [i + 1 for i, line in enumerate(lines) if _OLD_PATTERN.search(line)]
+        pattern = _pattern(rel)
+        matched = [i + 1 for i, line in enumerate(lines) if pattern.search(line)]
         if matched:
             hits[rel] = matched
     return hits
@@ -85,6 +96,13 @@ class LegacyStatusStringSweepTest(unittest.TestCase):
             f"live `not-ingested`/`not_ingested` uses found (renamed to "
             f"`engine-does-not-hold` by AT-34-E1-005): {hits}",
         )
+
+    def test_the_row_count_key_is_allowed_only_in_the_book_lane_and_the_status_value_nowhere(self):
+        for rel in _ROW_COUNT_FILES:
+            self.assertTrue(os.path.isfile(os.path.join(REPO_ROOT, rel)), rel)
+            self.assertIsNone(_pattern(rel).search('files["not_ingested"]'), rel)
+            self.assertIsNotNone(_pattern(rel).search("'not-ingested'"), rel)
+        self.assertIsNotNone(_pattern("scripts/other.py").search("not_ingested"))
 
     def test_sweep_goes_red_on_a_planted_use_and_green_on_its_revert(self):
         """Prove-RED requirement: the sweep must fail for the intended

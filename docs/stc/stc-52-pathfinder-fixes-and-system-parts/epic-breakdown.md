@@ -582,6 +582,7 @@ cause) or `blocked-escalated` (it needs a ruling of the operator). Needing more 
   - `.github/workflows/pr-tests.yml`
   - `scripts/tests/test_pr_tests_workflow.py`
   - `scripts/tests/test_*.py` (each red test file found, by claim; never `scripts/tests/test_owner_map.py`, which is E5.1's and E5.2's)
+  - `scripts/spell_surface_census.py` (the found card CODEX-567: one search pattern)
 - **Tests:**
   - python3 scripts/affected_tests.py --base origin/tranche-52 (run what it prints through scripts/run_tests.sh; the output goes in the receipt)
   - python3 -m unittest scripts/tests/test_fast_linker.py scripts/tests/test_local_test_profile.py scripts/tests/test_pr_tests_workflow.py
