@@ -1,6 +1,6 @@
 """The PR check (.github/workflows/pr-tests.yml): root and desktop sweeps as two parallel jobs, a docs-only
-PR skips them, and one always-run job reports the result of the four jobs it checks (root, desktop,
-desktop-slow, pack-a).
+PR skips them, and one always-run job reports the result of the five jobs it checks (root, desktop,
+desktop-slow, script-tests, pack-a).
 
 Runs the shell the workflow ships (the `changes` step with a fake `gh`, the report step with the needs
 results in env), so the predicate and the verdict tested here are the ones CI runs.
@@ -19,6 +19,8 @@ REPORT_NAME = "Test (PR into develop)"
 PACK_A_WF = yaml.safe_load((REPO / ".github/workflows/pack-a-tests.yml").read_text())
 WORKFLOWS = sorted((REPO / ".github/workflows").glob("*.yml"))
 ROOT_SWEEP = "cargo test --locked --workspace --no-fail-fast"
+DESKTOP_SWEEP = "cargo test --locked --no-fail-fast"
+SCRIPT_TESTS = "python3 -m unittest scripts/tests/test_*.py"
 PACK_A_TEST = "packs::character::tests::pack_a_character_made_through_every_step_prints_only_engine_row_numbers"
 
 
@@ -91,7 +93,7 @@ class Shape(unittest.TestCase):
     def test_root_and_desktop_are_separate_jobs_that_wait_only_for_the_classifier(self):
         self.assertIn(ROOT_SWEEP, runs("root"))
         self.assertNotIn("cargo test --locked --workspace", runs("desktop"))
-        desk = [s for s in JOBS["desktop"]["steps"] if s.get("run", "").strip() == "cargo test --locked"]
+        desk = [s for s in JOBS["desktop"]["steps"] if s.get("run", "").strip() == DESKTOP_SWEEP]
         self.assertEqual([s.get("working-directory") for s in desk], ["apps/desktop/src-tauri"])
         for j in ("root", "desktop"):
             self.assertEqual(JOBS[j]["needs"], "changes")
@@ -116,7 +118,7 @@ class Shape(unittest.TestCase):
         job, desk = JOBS["desktop-slow"], JOBS["desktop"]
         self.assertEqual(job["env"], desk["env"])
         self.assertEqual(job["runs-on"], desk["runs-on"])
-        setup = desk["steps"][:[s.get("run", "").strip() for s in desk["steps"]].index("cargo test --locked")]
+        setup = desk["steps"][:[s.get("run", "").strip() for s in desk["steps"]].index(DESKTOP_SWEEP)]
         cache = next(s for s in job["steps"] if s.get("uses", "").startswith("Swatinem/rust-cache"))
         self.assertEqual(cache["with"].pop("save-if"), "${{ matrix.part == 1 }}")
         self.assertEqual(job["steps"][:len(setup)], setup)
@@ -126,6 +128,35 @@ class Shape(unittest.TestCase):
         stage = "bash scripts/verify.sh --local --only packs-full"
         self.assertIn(stage, cmds)
         self.assertGreater(cmds.index(stage), cmds.index(ROOT_SWEEP))
+
+    def test_root_job_checks_that_the_starfinder_rule_tree_is_fresh_after_its_sweep(self):
+        # --profile test: the profile the sweep built, so the step compiles as little as it can
+        check = "cargo run --locked --profile test -p codex-ingest --bin sheet_rule_convert -- --system starfinder-1e --check"
+        cmds = [s.get("run", "").strip() for s in JOBS["root"]["steps"]]
+        self.assertIn(check, cmds)
+        self.assertGreater(cmds.index(check), cmds.index(ROOT_SWEEP))
+
+    def test_script_tests_job_runs_every_script_test_and_the_import_parity_tests(self):
+        job = JOBS["script-tests"]
+        self.assertEqual(job["needs"], "changes")
+        self.assertEqual(job["if"], JOBS["root"]["if"])
+        self.assertNotIn("continue-on-error", job)
+        cmds = [s.get("run", "").strip() for s in job["steps"]]
+        parity = "python3 -m unittest discover -s scripts/oracle_harness/pcg_import_parity -p 'test_*.py'"
+        for cmd in (SCRIPT_TESTS, parity):
+            [s] = [s for s in job["steps"] if s.get("run", "").strip() == cmd]
+            self.assertNotIn("continue-on-error", s)
+        self.assertGreater(cmds.index(SCRIPT_TESTS), next(i for i, c in enumerate(cmds) if "fetch-pcgen-oracle.sh" in c))
+
+    def test_script_tests_job_has_the_full_history_the_oracle_and_pinned_packages(self):
+        # a test reads files of old commits with `git show`; without the oracle whole classes skip
+        steps = JOBS["script-tests"]["steps"]
+        checkout = next(s for s in steps if s.get("uses", "").startswith("actions/checkout"))
+        self.assertEqual(checkout["with"], {"fetch-depth": 0})
+        oracle = next(s for s in JOBS["root"]["steps"] if "fetch-pcgen-oracle.sh" in s.get("run", ""))
+        self.assertIn(oracle, steps)
+        for package in ("jsonschema", "pyyaml"):
+            self.assertRegex(runs("script-tests"), rf"pip install .*\b{package}==\d")
 
     def test_frontend_steps_stay_in_the_pr_check(self):
         self.assertIn("npm run typecheck", runs("desktop"))
@@ -144,7 +175,7 @@ class Shape(unittest.TestCase):
         r = JOBS["report"]
         self.assertEqual(r["name"], REPORT_NAME)
         self.assertEqual(r["if"], "always()")
-        self.assertEqual(sorted(r["needs"]), ["changes", "desktop", "desktop-slow", "pack-a", "root"])
+        self.assertEqual(sorted(r["needs"]), ["changes", "desktop", "desktop-slow", "pack-a", "root", "script-tests"])
         self.assertEqual([j for j in JOBS.values() if j.get("name") == REPORT_NAME], [r])
 
 
@@ -242,24 +273,30 @@ class WriteScope(unittest.TestCase):
 
 
 class Report(unittest.TestCase):
-    def test_code_pr_passes_only_when_root_desktop_desktop_slow_and_pack_a_all_pass(self):
+    def test_code_pr_passes_only_when_every_job_passes(self):
         ok = dict(changes="success", code="true", root="success", desktop="success", desktop_slow="success",
-                  pack_a="success")
+                  script_tests="success", pack_a="success")
         self.assertEqual(verdict(**ok), 0)
-        for job in ("root", "desktop", "desktop_slow", "pack_a"):
+        for job in ("root", "desktop", "desktop_slow", "script_tests", "pack_a"):
             for bad in ("failure", "cancelled", "skipped"):
                 self.assertNotEqual(verdict(**dict(ok, **{job: bad})), 0, (job, bad))
 
-    def test_docs_only_pr_passes_with_root_desktop_desktop_slow_and_pack_a_all_skipped(self):
-        self.assertEqual(verdict(changes="success", code="false", root="skipped", desktop="skipped",
-                                 desktop_slow="skipped", pack_a="skipped"), 0)
-        self.assertNotEqual(verdict(changes="success", code="false", root="skipped", desktop="skipped",
-                                    desktop_slow="success", pack_a="skipped"), 0)
+    def test_docs_only_pr_passes_with_every_job_skipped(self):
+        skipped = dict(changes="success", code="false", root="skipped", desktop="skipped", desktop_slow="skipped",
+                       script_tests="skipped", pack_a="skipped")
+        self.assertEqual(verdict(**skipped), 0)
+        for job in ("desktop_slow", "script_tests"):
+            self.assertNotEqual(verdict(**dict(skipped, **{job: "success"})), 0, job)
+
+    def test_the_report_reads_the_result_of_every_job_it_needs(self):
+        [s] = JOBS["report"]["steps"]
+        self.assertEqual({v for k, v in s["env"].items() if k != "CODE"},
+                         {"${{ needs.%s.result }}" % j for j in JOBS["report"]["needs"]})
 
     def test_a_failed_classifier_fails_the_check(self):
         for c in ("failure", "cancelled"):
             self.assertNotEqual(verdict(changes=c, code="", root="skipped", desktop="skipped", desktop_slow="skipped",
-                                        pack_a="skipped"), 0)
+                                        script_tests="skipped", pack_a="skipped"), 0)
 
 
 if __name__ == "__main__":
