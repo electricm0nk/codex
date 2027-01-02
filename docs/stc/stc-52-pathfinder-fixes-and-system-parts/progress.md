@@ -11,7 +11,8 @@ The live file of the run. **Card status lives in YouTrack** (`youtrack.md`); thi
 checkpoints and what the lead decided. Who writes what: a card agent appends one line to "Cycle log" at its merge,
 after a fetch (`workflow-instruction.md`, section 2.2, step 17). The lead writes every other section.
 
-The package was built on 2027-01-02 UTC. No card has been dispatched. The YouTrack cards are not made yet.
+The package was built on 2027-01-02 UTC. No card has been dispatched. The YouTrack cards were made on 2027-01-02 UTC: Epic CODEX-526,
+work cards CODEX-527 to CODEX-552 (`youtrack.md`, section 2). The board is not made yet (`youtrack.md`, section 9).
 
 ## Cycle log
 

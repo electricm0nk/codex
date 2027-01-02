@@ -13,6 +13,7 @@
    "cards": [
     {
      "id": "E1.1",
+     "youtrack": "CODEX-527",
      "title": "Race roster: a creature held back by rule is not a fault line (P1)",
      "epic": "E1",
      "serves": [
@@ -56,6 +57,7 @@
     },
     {
      "id": "E1.2",
+     "youtrack": "CODEX-528",
      "title": "Create Character opens the new character's sheet (P2, Pathfinder)",
      "epic": "E1",
      "serves": [
@@ -116,6 +118,7 @@
    "cards": [
     {
      "id": "E2.1",
+     "youtrack": "CODEX-529",
      "title": "The class record states \"knows its whole list\", and the app serves it",
      "epic": "E2",
      "serves": [
@@ -168,6 +171,7 @@
     },
     {
      "id": "E2.2",
+     "youtrack": "CODEX-530",
      "title": "Creation: a clear message for a caster that prepares from its whole list (P3)",
      "epic": "E2",
      "serves": [
@@ -214,6 +218,7 @@
     },
     {
      "id": "E2.3",
+     "youtrack": "CODEX-531",
      "title": "Spells tab: every known spell of a whole-list caster, with its description (P5)",
      "epic": "E2",
      "serves": [
@@ -268,6 +273,7 @@
     },
     {
      "id": "E2.4",
+     "youtrack": "CODEX-532",
      "title": "Print: each known spell on its own line with its boxes (P4)",
      "epic": "E2",
      "serves": [
@@ -321,6 +327,7 @@
    "cards": [
     {
      "id": "E3.1",
+     "youtrack": "CODEX-533",
      "title": "Converter: a count over fewer items than it asks for becomes a rule a player can meet, or a limit that works (CODEX-517)",
      "epic": "E3",
      "serves": [
@@ -368,6 +375,7 @@
     },
     {
      "id": "E3.2",
+     "youtrack": "CODEX-534",
      "title": "A sleuth's luck points print, and count in the combined pool (CODEX-516)",
      "epic": "E3",
      "serves": [
@@ -414,6 +422,7 @@
     },
     {
      "id": "E3.3",
+     "youtrack": "CODEX-535",
      "title": "Every chooser feat names a real target and can be taken at creation (intake row 5.10)",
      "epic": "E3",
      "serves": [
@@ -464,6 +473,7 @@
     },
     {
      "id": "E3.4",
+     "youtrack": "CODEX-536",
      "title": "A weapon feat that follows another feat lists the weapons that feat holds (intake row 5.10)",
      "epic": "E3",
      "serves": [
@@ -509,6 +519,7 @@
     },
     {
      "id": "E3.5",
+     "youtrack": "CODEX-537",
      "title": "A gnome's chosen Knowledge skill gets its +2, and the import reads the line (intake row 5.8)",
      "epic": "E3",
      "serves": [
@@ -557,6 +568,7 @@
    "cards": [
     {
      "id": "E4.1",
+     "youtrack": "CODEX-538",
      "title": "A launched app belongs to one agent, and the launch limit does not count the build (CODEX-521, cold build, CODEX-389)",
      "epic": "E4",
      "serves": [
@@ -600,6 +612,7 @@
     },
     {
      "id": "E4.2",
+     "youtrack": "CODEX-539",
      "title": "The ruled-rows tool and the ledgers agree, and a test keeps them so (CODEX-525)",
      "epic": "E4",
      "serves": [
@@ -636,6 +649,7 @@
     },
     {
      "id": "E4.3",
+     "youtrack": "CODEX-540",
      "title": "The PR check runs every Python script test, and the Starfinder tree's freshness (CODEX-178, intake rows 5.13 and 5.15)",
      "epic": "E4",
      "serves": [
@@ -686,6 +700,7 @@
    "cards": [
     {
      "id": "E5.1",
+     "youtrack": "CODEX-541",
      "title": "The owner map: every tracked file has a part",
      "epic": "E5",
      "serves": [
@@ -726,6 +741,7 @@
     },
     {
      "id": "E5.2",
+     "youtrack": "CODEX-542",
      "title": "The write-scope check stops a session that writes outside its part",
      "epic": "E5",
      "serves": [
@@ -771,6 +787,7 @@
     },
     {
      "id": "E5.3",
+     "youtrack": "CODEX-543",
      "title": "The split plan, and the parts page a fresh session starts from",
      "epic": "E5",
      "serves": [
@@ -810,6 +827,7 @@
     },
     {
      "id": "E5.4",
+     "youtrack": "CODEX-544",
      "title": "A fresh cloud session starts from the parts page and passes the scope check, once",
      "epic": "E5",
      "serves": [
@@ -853,6 +871,7 @@
    "cards": [
     {
      "id": "E6.1",
+     "youtrack": "CODEX-545",
      "title": "Count what the pack language cannot say, on three samples, in both directions",
      "epic": "E6",
      "serves": [
@@ -893,6 +912,7 @@
     },
     {
      "id": "E6.2",
+     "youtrack": "CODEX-546",
      "title": "The decision page for the one rule-data language",
      "epic": "E6",
      "serves": [
@@ -925,6 +945,7 @@
     },
     {
      "id": "E6.3",
+     "youtrack": "CODEX-547",
      "title": "One design for pack sameness levels 2 and 3 and the engine split",
      "epic": "E6",
      "serves": [
@@ -964,6 +985,7 @@
     },
     {
      "id": "E6.4",
+     "youtrack": "CODEX-548",
      "title": "The run record: a player part a program can read, checked in both gates (ruling 10)",
      "epic": "E6",
      "serves": [
@@ -1008,6 +1030,7 @@
     },
     {
      "id": "E6.5",
+     "youtrack": "CODEX-549",
      "title": "The template and skill changes, prepared as a diff for the operator",
      "epic": "E6",
      "serves": [
@@ -1050,6 +1073,7 @@
    "cards": [
     {
      "id": "E7.1",
+     "youtrack": "CODEX-550",
      "title": "Closure: screen-test rows for every changed screen, run once",
      "epic": "E7",
      "serves": [
@@ -1101,6 +1125,7 @@
     },
     {
      "id": "E7.2",
+     "youtrack": "CODEX-551",
      "title": "Closure: the docs, the release notes and the version say what the code now does",
      "epic": "E7",
      "serves": [
@@ -1155,6 +1180,7 @@
     },
     {
      "id": "E7.3",
+     "youtrack": "CODEX-552",
      "title": "Closure: board, branch sweep, pull request into develop, build watch",
      "epic": "E7",
      "serves": [

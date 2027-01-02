@@ -14,6 +14,39 @@ This page does not add, drop or re-scope a card. A change to the set goes into t
 against the repo; the same script with `breakdown-check` fails when sections 1 and 4 of this page differ from the
 JSON.
 
+## YouTrack cards
+
+Epic CODEX-526. Status lives only in YouTrack.
+
+| Card | YouTrack |
+|---|---|
+| E1.1 | CODEX-527 |
+| E1.2 | CODEX-528 |
+| E2.1 | CODEX-529 |
+| E2.2 | CODEX-530 |
+| E2.3 | CODEX-531 |
+| E2.4 | CODEX-532 |
+| E3.1 | CODEX-533 |
+| E3.2 | CODEX-534 |
+| E3.3 | CODEX-535 |
+| E3.4 | CODEX-536 |
+| E3.5 | CODEX-537 |
+| E4.1 | CODEX-538 |
+| E4.2 | CODEX-539 |
+| E4.3 | CODEX-540 |
+| E5.1 | CODEX-541 |
+| E5.2 | CODEX-542 |
+| E5.3 | CODEX-543 |
+| E5.4 | CODEX-544 |
+| E6.1 | CODEX-545 |
+| E6.2 | CODEX-546 |
+| E6.3 | CODEX-547 |
+| E6.4 | CODEX-548 |
+| E6.5 | CODEX-549 |
+| E7.1 | CODEX-550 |
+| E7.2 | CODEX-551 |
+| E7.3 | CODEX-552 |
+
 ## 1. Parallel and serial map
 
 A card starts when every card it waits for is `Done` and no card of its "Never at the same time as" line is `In Progress`. Tier is the

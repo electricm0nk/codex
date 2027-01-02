@@ -30,8 +30,8 @@ Start at `HANDOFF.md`.
 | Package | STC-52, `docs/stc/stc-52-pathfinder-fixes-and-system-parts/` |
 | Scope | `docs/stc/stc-52-intake.md`: rulings 1 to 13, problems P1 to P5, the items and the cards table |
 | Branch | `tranche-52`, cut from `origin/develop`; pushed (`git merge-base --is-ancestor origin/develop origin/tranche-52; echo $?` printed `0` on 2027-01-02) |
-| Epic / board | not made yet; the plan is `youtrack.md`. Board name `Codex STC-52`; an older board of that name exists (`youtrack.md`, section 5) |
-| Cards | 26 cards in 7 epics (`python3 -c "import json;d=json.load(open('docs/stc/stc-52-pathfinder-fixes-and-system-parts/artifacts/cycle_0/card-plan.json'));print(len(d['epics']), d['card_count']['all'])"` prints `7 26`); YouTrack ids to be filled by the cards step |
+| Epic / board | Epic CODEX-526; board not made yet (`youtrack.md`, section 9). Planned board name `Codex STC-52`; an older board of that name exists (`youtrack.md`, section 5) |
+| Cards | 26 cards in 7 epics (`python3 -c "import json;d=json.load(open('docs/stc/stc-52-pathfinder-fixes-and-system-parts/artifacts/cycle_0/card-plan.json'));print(len(d['epics']), d['card_count']['all'])"` prints `7 26`); YouTrack CODEX-527 to CODEX-552 |
 | By group | 6 for P1 to P5, 5 other fixes, 3 tools, 9 planning, 3 closure (`python3 -c "import json;print(json.load(open('docs/stc/stc-52-pathfinder-fixes-and-system-parts/artifacts/cycle_0/card-plan.json'))['card_count']['by_group'])"`) |
 | Intake cards served | CODEX-516, CODEX-517, CODEX-521, CODEX-525; also CODEX-178, CODEX-389, CODEX-436 (`youtrack.md`, section 3). CODEX-473 gets no card |
 | Questions for the operator | O-1 to O-15, each with a pick; none answered yet; a card works on the pick (`decisions.md`, "Open for the operator") |
@@ -40,7 +40,7 @@ Start at `HANDOFF.md`.
 | Version | `0.52.<build>` (`decisions.md` D-38); E7.2 moves the version surfaces. Newest builds at package build: stable `v0.51.212`, beta `v0.51.211`, alpha `v0.51.210` (`gh release list --limit 3`) |
 | Dispatch | `Workflow` runs from the lead session; at most 8 card agents, at most 3 cargo runs at one time (`workflow-instruction.md`, section 2.1) |
 | Graph refresh at closure | no, by default; the operator may change it (`decisions.md` D-37) |
-| Status | built 2027-01-02 UTC; no card made in YouTrack; no card started |
+| Status | built 2027-01-02 UTC; cards made in YouTrack 2027-01-02, no board yet; no card started |
 
 ## 2. Files
 
