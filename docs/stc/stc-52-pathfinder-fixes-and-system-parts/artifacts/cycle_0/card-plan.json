@@ -340,7 +340,9 @@
       "data/starfinder-1e/sheet_rules/** (written by the converter only)",
       "tests/fixtures/desktop_wire/level-up-fighter6-wire.json",
       "tests/fixtures/desktop_wire/class-roster-wire.json",
-      "tests/fixtures/class_census/**"
+      "tests/fixtures/class_census/**",
+      "src/rules_core/feat_prereqs.rs (one pinned count and one test; lead's grant, decisions.md D-44)",
+      "src/rules_core/sheet_rule.rs (held_record_gate and two tests; lead's grant, decisions.md D-44)"
      ],
      "new_files": [],
      "done_when": [
@@ -1310,9 +1312,10 @@
    "file": "src/rules_core/sheet_rule.rs",
    "cards": [
     "E2.1",
+    "E3.1",
     "E3.2"
    ],
-   "order": "E2.1 (one const) -> E3.2 (tests only)"
+   "order": "E2.1 (one const) -> E3.1 (held_record_gate and two tests; lead's grant, decisions.md D-44) -> E3.2 (tests only)"
   },
   {
    "file": "apps/desktop/src/characterHub/spellDialogModel.test.ts",
