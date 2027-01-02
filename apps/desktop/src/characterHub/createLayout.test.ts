@@ -3,6 +3,7 @@ import { renderToStaticMarkup } from 'react-dom/server';
 import { assert, assertEqual } from '../testSupport/asserts';
 import type { ClassOption, RaceOption } from './characterHubModel';
 import { CreateCharacterFields } from './CreateCharacterForm';
+import { loadRaceRosterSurface, type RaceCreationRosterResponse } from './raceRoster';
 import { CREATE_COLUMNS, CREATE_COLUMN_STYLES, CREATE_LAYOUT, boxesInColumn } from './sheetLayout';
 
 // Brief 2 L3: the Create screen is laid out from CREATE_LAYOUT to match the sheet: the level-add
@@ -28,15 +29,19 @@ const FIGHTER: ClassOption = {
   hitDie: 10,
 };
 
-const html = renderToStaticMarkup(
-  createElement(CreateCharacterFields, {
-    races: [HUMAN],
-    rosterDiagnostics: [],
-    classOptions: [FIGHTER],
-    classRosterNotice: null,
-    onCreated: () => {},
-  }),
-);
+function createScreen(rosterDiagnostics: string[]): string {
+  return renderToStaticMarkup(
+    createElement(CreateCharacterFields, {
+      races: [HUMAN],
+      rosterDiagnostics,
+      classOptions: [FIGHTER],
+      classRosterNotice: null,
+      onCreated: () => {},
+    }),
+  );
+}
+
+const html = createScreen([]);
 
 function verifiesTheCreateColumnsAreRegisteredLeftToRight() {
   assertEqual(CREATE_COLUMNS[0], 'left', 'the levels column is far-left');
@@ -101,9 +106,33 @@ function verifiesTheTwoByTwoBlockRendersUnderTheName() {
   assert(html.includes('Normal'), 'no conditions reads Normal');
 }
 
+async function verifiesOnlyARealFaultIsReportedAsARaceNotOffered() {
+  const globals = globalThis as Record<string, unknown>;
+  const windowBefore = globals.window;
+  const served = async (response: RaceCreationRosterResponse): Promise<string> => {
+    globals.window = { __TAURI_INTERNALS__: { invoke: async () => response } };
+    try {
+      return createScreen((await loadRaceRosterSurface()).diagnostics);
+    } finally {
+      globals.window = windowBefore;
+    }
+  };
+  const withheld = ['Ghost: declares no readable base land speed'];
+
+  const healthy = await served({ races: [], withheld, diagnostics: [] });
+  assert(!healthy.includes('Races not offered'), 'no fault: the block is not drawn');
+  assert(!healthy.includes('Ghost'), 'a creature held back by rule is not on the screen');
+
+  const faulty = await served({ races: [], withheld, diagnostics: ['elf.json: unreadable'] });
+  assert(faulty.includes('Races not offered:'), 'a real fault draws the block');
+  assert(faulty.includes('<li>elf.json: unreadable</li>'), 'the fault line is shown as served');
+  assert(!faulty.includes('Ghost'), 'a creature held back by rule is not listed beside a fault');
+}
+
 verifiesTheCreateColumnsAreRegisteredLeftToRight();
 verifiesTheTwoByTwoBlockRendersUnderTheName();
 verifiesTheLevelsPanelRendersFarLeft();
 verifiesSkillsSitsUnderAbilitiesInTheSameColumn();
 verifiesSkillsListsKnownSkillsAndKeepsManage();
+await verifiesOnlyARealFaultIsReportedAsARaceNotOffered();
 console.log('createLayout.test.ts: all assertions passed');
