@@ -55,6 +55,7 @@ One line per card turn: date and time (`date -u`), card id, status, commit SHA, 
 - 2027-01-02 16:05 UTC, E7.2, partial (left: the version, two files the card does not own), 3f10bdad826, `docs/stc/stc-52-pathfinder-fixes-and-system-parts/artifacts/epic_7/E7.2_cycle_receipt.md`
 - 2027-01-02 16:16 UTC, E7.2, complete, 38d7e565177, `docs/stc/stc-52-pathfinder-fixes-and-system-parts/artifacts/epic_7/E7.2_cycle_receipt.md`
 - 2027-01-02 16:24 UTC, E7.2 (attempt 3), partial (left: release-pipeline.md, needs the lead's grant), 3507fb8cf6f, `docs/stc/stc-52-pathfinder-fixes-and-system-parts/artifacts/epic_7/E7.2_cycle_receipt.md`
+- 2027-01-02 16:34 UTC, E7.2 (attempt 4), complete, 8cbcd12892f, `docs/stc/stc-52-pathfinder-fixes-and-system-parts/artifacts/epic_7/E7.2_cycle_receipt.md`
 
 ## Checkpoints
 
@@ -123,12 +124,12 @@ lead when the card is `Done` in YouTrack and its receipt says `complete`.
 **E7: Closure** (closure)
 
 - [x] **E7.1** Closure: screen-test rows for every changed screen, run once
-- [ ] **E7.2** Closure: the docs, the release notes and the version say what the code now does
+- [x] **E7.2** Closure: the docs, the release notes and the version say what the code now does
 - [ ] **E7.3** Closure: board, branch sweep, pull request into develop, build watch
 
 ## DONE
 
-21 cards, `Done` in YouTrack with a `complete` receipt (the boxes ticked above): E1.1, E1.2, E2.1, E2.2, E2.3, E2.4, E3.1, E3.2, E3.3, E3.4, E4.1, E4.2, E5.1, E5.2, E5.3, E5.4, E6.1, E6.2, E6.3, E6.4, E7.1.
+22 cards, `Done` in YouTrack with a `complete` receipt (the boxes ticked above): E1.1, E1.2, E2.1, E2.2, E2.3, E2.4, E3.1, E3.2, E3.3, E3.4, E4.1, E4.2, E5.1, E5.2, E5.3, E5.4, E6.1, E6.2, E6.3, E6.4, E7.1, E7.2.
 
 ## Discovered
 
@@ -168,7 +169,7 @@ line of the card's receipt. The group column is the one of `card-plan.json`: `fi
 | E6.4 | planning | sonnet | none | Done | complete |
 | E6.5 | planning | sonnet | E6.4, E5.2 | Open | blocked-escalated |
 | E7.1 | closure | opus | E1.1, E1.2, E2.2, E2.3, E2.4, E3.1, E3.2, E3.3, E3.4, E3.5, E4.1 | Done | complete |
-| E7.2 | closure | sonnet | E4.2, E4.3, E5.1, E5.2, E5.3, E5.4, E6.1, E6.2, E6.3, E6.4, E6.5, E7.1 | In Progress | partial |
+| E7.2 | closure | sonnet | E4.2, E4.3, E5.1, E5.2, E5.3, E5.4, E6.1, E6.2, E6.3, E6.4, E6.5, E7.1 | Done | complete |
 | E7.3 | closure | sonnet | E7.2 | Open | none yet |
 
 ## Open blockers
