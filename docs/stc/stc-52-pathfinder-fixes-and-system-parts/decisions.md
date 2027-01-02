@@ -705,3 +705,20 @@ a file E3.2 owns and holds now. The diff is in `artifacts/epic_4/E4.3_cycle_rece
 - If it is still red, E4.3 applies the diff on the new state, runs the test again, and lands it.
 - If the E4.3 agent has ended before E3.2 lands, the lead dispatches this step after the run, before the package
   pull request opens.
+
+## D-47. After the run: E7.1 and E7.2 start while E3.5 and E6.5 wait for the operator (lead, 2027-01-02 13:50 UTC)
+
+The run `wf_6b70a0d4-5ca` ended with 20 of 25 cards done (its result: `state`). Open: E3.5 (partial), E4.3 (partial
+by plan: its item 5 is proven on the package pull request), E6.5 (blocked on question O-13), E7.1 and E7.2 (not
+started, because they wait for E3.5 and E6.5). No card moved at a checkpoint.
+
+The lead starts E7.1 and then E7.2 now. Reasons:
+
+- E3.5 has no agent work left before the operator's answer. Its landed code (the +2 for an imported gnome) changes no
+  screen flow. If the operator picks (b), the pick screen is new work, and E7.1's own rule makes the rows of that
+  screen run again. If the operator picks (c), the revert changes no screen row.
+- E6.5 writes only outside the repo. The docs and the release notes of E7.2 say of it: prepared, waits for the operator.
+- The end of the package is early Sunday 2027-01-03. The pull request check takes about 3 hours.
+
+What does not change: the pull request is not merged while a card is open. E3.5 and E6.5 each need the operator's
+answer first (`progress.md`, "Open blockers"). The pull request may be opened before the answers, so that its check runs.

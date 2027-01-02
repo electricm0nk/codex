@@ -172,7 +172,16 @@ line of the card's receipt. The group column is the one of `card-plan.json`: `fi
 A card listed here is not dispatched, and the cards that depend on it wait (`workflow-instruction.md`, sections 2.5
 and 9). An entry names what blocks, what was tried and the ruling needed. It is a request, not a way to close.
 
-(empty)
+- **E3.5 (CODEX-537), partial.** Blocks: three ruled rows in the operator's list
+  (`$HOME/workspace/outbox/codex/samples/parity/explained_desktop.tsv`), and where the pick screen is built. Tried: the
+  +2 is landed for an imported gnome and is read on the sheet and the print; the gate names the three rows; no agent
+  edits that file (decisions.md D-43). Needed: (a) allow the three rows and move the pick screen to STC-53 (the pick),
+  (b) allow the rows and build the pick screen in STC-52, or (c) take the +2 and the trait's import out again. The rows
+  are in `artifacts/epic_3/E3.5_cycle_receipt.md`. Tag `needs-todd` is on the card.
+- **E6.5 (CODEX-549), blocked-escalated.** Blocks: a write outside the repo. Tried: the diff is prepared in
+  `artifacts/epic_6/skills.diff`. Needed (question O-13): may the lead apply it to the three skill files under
+  `~/.claude/skills`? (a) yes, exactly the prepared diff, (b) yes, after the operator has read it (the pick), (c) no,
+  the rules stay only in this repo. Tag `needs-todd` is on the card.
 
 ## Questions with a pick
 
