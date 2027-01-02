@@ -16,6 +16,28 @@ STC-51 fixes what the operator found in UI testing: 16 intake items
 let in. The plan holds 63 cards (`python3 -c "import json;print(json.load(open('docs/stc/stc-51-ui-testing-fixes/artifacts/cycle_0/card-plan.json'))['card_count']['all'])"`); the state of each is in `progress.md`, "Status matrix". The screen-test
 set ran once on the final code: `artifacts/E8/screen-test-run.md`.
 
+## What changed for a player
+
+```json player-changes
+[
+  {"system": "rule-packs", "since": "0.51.209", "text": "A character of a rule pack is now in the same Load list as every other character, with a preview, Load, Delete, Clone, Export and Import."},
+  {"system": "rule-packs", "since": "0.51.209", "text": "A rule pack's own printed form can now show dots, boxes or crosses that the app draws on the page."},
+  {"system": "pathfinder-1e", "since": "0.51.209", "text": "Import from PCGen is closer to the source: item bonuses are not counted twice, and templates, traits, awards, charged items and weights land where they belong."},
+  {"system": "pathfinder-1e", "since": "0.51.209", "text": "The attack lines show every attack of a full attack, and each range band with its distance and its number."},
+  {"system": "pathfinder-1e", "since": "0.51.209", "text": "Exotic weapons, weapon feats, two-handed grips and attacks with a weapon and a shield follow the rules more closely."},
+  {"system": "pathfinder-1e", "since": "0.51.209", "text": "Skill bonuses of one type no longer stack by mistake, and the Skills panel shows every rank its total counts."},
+  {"system": "pathfinder-1e", "since": "0.51.209", "text": "Every class of the Advanced Class Guide gives its class-skill bonus, also to a multiclass character."},
+  {"system": "starfinder-1e", "since": "0.51.209", "text": "An award of a skill rank on a skill you choose now counts as a rank."},
+  {"system": "pathfinder-1e", "since": "0.51.209", "text": "Languages are in one field that wraps, in the Skills panel and in the Biography tab. The printed sheet lists them in the Bio section."},
+  {"system": "pathfinder-1e", "since": "0.51.209", "text": "The printed sheet gives the rules text of every feat, full attacks with range bands, and your weapons: the unarmed attack and those in hand on page 1, the others you wear or carry in a pack on page 2."},
+  {"system": "pathfinder-1e", "since": "0.51.209", "text": "Books are named by their titles, not by codes, in the equipment, spell, feat and intelligent item lists and in the spell picker."},
+  {"system": "pathfinder-1e", "since": "0.51.209", "text": "A character with both grit and panache shows one combined pool, on the screen and on the print."},
+  {"system": "pathfinder-1e", "since": "0.51.209", "text": "The create form lets you pick a weapon feat, and asks for its weapon there."},
+  {"system": "pathfinder-1e", "since": "0.51.209", "text": "Changing tabs on a loaded character is much faster. Right after a character opens, the first click on a tab can wait some seconds."},
+  {"system": "pathfinder-1e", "since": "0.51.209", "text": "The Gear tab opens much faster. A character from an older build opens more slowly once, while its loose gear is moved into place."}
+]
+```
+
 ## User-Visible Changes
 
 - **One Load list.** A saved rule-pack character is a row in the same list as every other character: one sort order,
