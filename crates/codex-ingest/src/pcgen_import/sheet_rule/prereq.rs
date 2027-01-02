@@ -1504,15 +1504,18 @@ mod converted_count_gate_tests {
         }
     }
 
-    /// The same limit, read the way the add path reads it: from the character's feat list.
+    /// The same limit, read the way the add path reads it: from the character's feat list, which holds the newer printing
+    /// of Combat Stamina than the one the gate names.
     #[test]
-    fn the_feat_picker_names_the_extra_stamina_limit_at_the_fourth_pick_only() {
-        let limited = |copies: usize| {
+    fn the_feat_picker_offers_extra_stamina_three_times_and_refuses_the_fourth() {
+        let refused = |copies: usize| {
             let mut feats = vec!["Combat Stamina"];
             feats.extend(std::iter::repeat_n("Extra Stamina", copies));
-            refusal("Extra Stamina", &facts("fighter", 10, &feats)).is_some_and(|why| why.contains("held below 3"))
+            refusal("Extra Stamina", &facts("fighter", 10, &feats))
         };
-        assert_eq!([0, 1, 2, 3].map(limited), [false, false, false, true]);
+        assert_eq!([0, 1, 2].map(refused), [None, None, None]);
+        assert!(refused(3).is_some_and(|why| why.contains("held below 3")), "{:?}", refused(3));
+        assert!(refusal("Extra Stamina", &facts("fighter", 10, &[])).is_some_and(|why| why.contains("Combat Stamina")));
     }
 
     /// Each Terrain Mastery after the one that picked a terrain raises that terrain's bonus by 2

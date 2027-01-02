@@ -4845,6 +4845,40 @@ mod evaluate_tests {
         assert_eq!(gates(2), (true, false), "two copies: the choices stay, a third pick is refused");
     }
 
+    /// A feat gate is met by any printing of the same feat, and a mythic feat that shares the plain feat's slug is another feat.
+    #[test]
+    fn a_feat_gate_is_met_by_another_printing_and_not_by_the_mythic_feat() {
+        let met = |gate: &str, held: &str| {
+            let seed = HeldSeed { rule_ids: vec![held.into()], ..Default::default() };
+            let facts = CharacterFacts::default();
+            let gate = Applies::Holds { what: Holdable::Rule(gate.into()), count: 1 };
+            evaluate_applies(&gate, &held_set(package(), &seed, &facts), package(), &facts, EvalContext::default()).includes()
+        };
+        assert!(met("pathfinder_unchained:feat:combat_stamina", "blood_of_the_beast:feat:combat_stamina"));
+        assert!(met("blood_of_the_beast:feat:combat_stamina", "pathfinder_unchained:feat:combat_stamina"));
+        assert!(!met("core_rulebook:feat:mobility", "mythic_adventures:feat:mobility"));
+        assert!(!met("core_rulebook:feat:mobility", "core_rulebook:feat:dodge"));
+    }
+
+    /// The label decides, in a book of any kind: one slug under two labels is two feats.
+    #[test]
+    fn a_feat_of_the_same_slug_and_another_label_does_not_meet_the_gate() {
+        let mut package = SheetRulePackage::new();
+        for (book, label) in [("first", "Steady Hand"), ("second", "Steady Hand"), ("third", "Steady Hand (Bow)")] {
+            let mut rule = rule_with_value(SheetValue::Text);
+            (rule.id, rule.label) = (format!("{book}:feat:steady_hand"), label.into());
+            package.insert_rule(rule);
+        }
+        package.finish();
+        let met_by = |book: &str| {
+            let seed = HeldSeed { rule_ids: vec![format!("{book}:feat:steady_hand")], ..Default::default() };
+            let facts = CharacterFacts::default();
+            let gate = Applies::Holds { what: Holdable::Rule("first:feat:steady_hand".into()), count: 1 };
+            evaluate_applies(&gate, &held_set(&package, &seed, &facts), &package, &facts, EvalContext::default()).includes()
+        };
+        assert_eq!(["first", "second", "third"].map(met_by), [true, true, false]);
+    }
+
     /// A repeatable record (PCGen `MULT:YES`) held three times folds its variable contribution three times and
     /// counts three times toward a gate that counts held records; a record that is not repeatable, seeded twice,
     /// counts once. PCGen applies a held ability's every `BONUS` once per association
