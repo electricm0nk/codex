@@ -1394,28 +1394,55 @@ pub fn list_weapon_targets() -> Vec<WeaponTargetDto> {
     build_weapon_target_list()
 }
 
-/// The weapons one weapon chooser feat may name, for a character whose Exotic Weapon Proficiency
-/// picks are `exotic_picks`. `None` for a feat that takes no weapon.
+/// The targets `held` records for one feat, in either feat id shape.
+fn picks_of(held: &[feat_effects::ChosenFeatTargets], feat_key: &str) -> Vec<String> {
+    held.iter().filter(|entry| codex::rules_core::feat_identity::same(&entry.feat_id, feat_key)).flat_map(|entry| entry.targets.clone()).collect()
+}
+
+/// The feat whose weapons a weapon feat takes: its prerequisite is that feat "with the selected weapon".
+fn followed_weapon_feat(feat_key: &str) -> Option<&'static str> {
+    match feat_key {
+        "Weapon Specialization" | "Greater Weapon Focus" => Some("Weapon Focus"),
+        "Greater Weapon Specialization" => Some("Weapon Specialization"),
+        _ => None,
+    }
+}
+
+/// The weapons one weapon chooser feat may name, for a character whose chooser feats name `held`.
+/// `None` for a feat that takes no weapon.
 ///
 /// - Exotic Weapon Proficiency: the exotic weapons of the loaded books ([`exotic_weapon_targets`]).
 /// - Weapon Focus: the core weapon table and those exotic weapons (it is Slashing Grace's prerequisite).
 /// - Slashing Grace: the core weapon table, and the estoc for a character with Exotic Weapon
 ///   Proficiency (Estoc). That is a Codex rule (the operator's): the book's feat takes a slashing
 ///   weapon, and the estoc is a piercing one that the exotic pick makes one-handed.
+/// - Weapon Specialization and Greater Weapon Focus: the weapons of the character's Weapon Focus;
+///   Greater Weapon Specialization: those of Weapon Specialization ([`followed_weapon_feat`]). A pick
+///   on no list (an imported `Ray`) stays: the character holds it.
 /// - Every other weapon feat: the core weapon table, as before.
-pub fn weapon_targets_for_feat(feat_id: &str, exotic_picks: &[String]) -> Option<Vec<WeaponTargetDto>> {
+pub fn weapon_targets_for_feat(feat_id: &str, held: &[feat_effects::ChosenFeatTargets]) -> Option<Vec<WeaponTargetDto>> {
     use codex::rules_core::feat_effects::{chooser_contract_for_feat, ChooserTargetKind};
     let contract = chooser_contract_for_feat(feat_id)?;
     if contract.target_kind != ChooserTargetKind::Weapon {
         return None;
     }
     let exotic = exotic_weapon_targets();
-    let mut list = match contract.feat_key {
-        "Exotic Weapon Proficiency" => return Some(exotic.to_vec()),
-        "Weapon Focus" => [build_weapon_target_list(), exotic.to_vec()].concat(),
-        "Slashing Grace" => {
+    let mut list = match (followed_weapon_feat(contract.feat_key), contract.feat_key) {
+        (Some(followed), _) => {
+            let known = [build_weapon_target_list(), exotic.to_vec()].concat();
+            picks_of(held, followed)
+                .into_iter()
+                .map(|pick| {
+                    let entry = known.iter().find(|target| target.key.eq_ignore_ascii_case(pick.trim())).cloned();
+                    entry.unwrap_or_else(|| WeaponTargetDto { key: pick, detail: format!("named by {followed}") })
+                })
+                .collect()
+        }
+        (None, "Exotic Weapon Proficiency") => return Some(exotic.to_vec()),
+        (None, "Weapon Focus") => [build_weapon_target_list(), exotic.to_vec()].concat(),
+        (None, "Slashing Grace") => {
             let mut list = build_weapon_target_list();
-            if exotic_picks.iter().any(|pick| pick.trim().eq_ignore_ascii_case(ESTOC)) {
+            if picks_of(held, "Exotic Weapon Proficiency").iter().any(|pick| pick.trim().eq_ignore_ascii_case(ESTOC)) {
                 list.extend(exotic.iter().filter(|target| target.key == ESTOC).cloned());
             }
             list
@@ -1450,21 +1477,19 @@ fn skill_target_names(feat_key: &str) -> Vec<String> {
 
 /// Why the save refuses this feat pick, or `None` when it may be saved: a feat that asks for a weapon,
 /// a skill, a school or a power needs one, and one on its own list. `held` are the targets of the
-/// character's chooser feats, which two lists read: Slashing Grace's the Exotic Weapon Proficiency
-/// picks, Greater Spell Focus's the schools of Spell Focus. A feat that takes no target is never refused here.
+/// character's chooser feats, which some lists read: Slashing Grace's the Exotic Weapon Proficiency
+/// picks, Greater Spell Focus's the schools of Spell Focus, and [`followed_weapon_feat`]'s. A feat that takes no target is never refused here.
 pub fn feat_target_refusal(feat_id: &str, target: Option<&str>, held: &[feat_effects::ChosenFeatTargets]) -> Option<String> {
     use feat_effects::ChooserTargetKind;
     let contract = feat_effects::chooser_contract_for_feat(feat_id)?;
-    let picks_of = |feat_key: &str| -> Vec<String> {
-        held.iter().filter(|entry| codex::rules_core::feat_identity::same(&entry.feat_id, feat_key)).flat_map(|entry| entry.targets.clone()).collect()
-    };
+    let followed_noun = followed_weapon_feat(contract.feat_key).map(|followed| format!("a weapon of the character's {followed}"));
     let (noun, list): (&str, Vec<String>) = match contract.target_kind {
         ChooserTargetKind::Weapon => (
-            "a weapon",
-            weapon_targets_for_feat(feat_id, &picks_of("Exotic Weapon Proficiency"))?.into_iter().map(|entry| entry.key).collect(),
+            followed_noun.as_deref().unwrap_or("a weapon"),
+            weapon_targets_for_feat(feat_id, held)?.into_iter().map(|entry| entry.key).collect(),
         ),
         ChooserTargetKind::Skill => ("a skill", skill_target_names(contract.feat_key)),
-        ChooserTargetKind::SpellSchool if contract.feat_key == "Greater Spell Focus" => ("a school of the character's Spell Focus", picks_of("Spell Focus")),
+        ChooserTargetKind::SpellSchool if contract.feat_key == "Greater Spell Focus" => ("a school of the character's Spell Focus", picks_of(held, "Spell Focus")),
         ChooserTargetKind::SpellSchool => ("a school", SPELL_SCHOOLS.map(str::to_owned).to_vec()),
         ChooserTargetKind::Power => ("a power", crate::spell_catalog::power_entries().iter().map(|entry| entry.key.clone()).collect()),
     };
@@ -1511,16 +1536,23 @@ fn exotic_weapon_detail(key: &str) -> String {
 #[serde(rename_all = "camelCase")]
 pub struct ListWeaponTargetsForFeatRequest {
     pub feat_id: String,
-    /// The character's Exotic Weapon Proficiency picks (on the sheet, or chosen so far at creation).
-    #[serde(default)]
-    pub exotic_picks: Vec<String>,
+    /// The targets of the character's chooser feats (on the sheet, or chosen so far at creation).
+    pub chosen: Vec<crate::character_hub::ChosenFeatTargetsDto>,
 }
 
 /// The weapon list of one weapon chooser feat; an error for a feat that takes no weapon. Async: the
 /// first call reads the type tags and the weapon records, off the main thread.
 #[tauri::command(async)]
 pub fn list_weapon_targets_for_feat(request: ListWeaponTargetsForFeatRequest) -> Result<Vec<WeaponTargetDto>, String> {
-    weapon_targets_for_feat(&request.feat_id, &request.exotic_picks).ok_or_else(|| format!("{} takes no weapon", request.feat_id))
+    let held: Vec<feat_effects::ChosenFeatTargets> = request
+        .chosen
+        .into_iter()
+        .filter_map(|entry| {
+            let target_kind = feat_effects::chooser_contract_for_feat(&entry.feat_id)?.target_kind;
+            Some(feat_effects::ChosenFeatTargets { feat_id: entry.feat_id, target_kind, targets: entry.targets })
+        })
+        .collect();
+    weapon_targets_for_feat(&request.feat_id, &held).ok_or_else(|| format!("{} takes no weapon", request.feat_id))
 }
 
 #[cfg(test)]
@@ -1528,8 +1560,12 @@ mod weapon_target_tests {
     use super::*;
 
     fn keys(feat: &str, exotic_picks: &[&str]) -> Vec<String> {
-        let picks: Vec<String> = exotic_picks.iter().map(|pick| (*pick).to_owned()).collect();
-        weapon_targets_for_feat(feat, &picks).expect("a weapon chooser feat").into_iter().map(|target| target.key).collect()
+        let held = [feat_effects::ChosenFeatTargets {
+            feat_id: "Exotic Weapon Proficiency".to_owned(),
+            target_kind: feat_effects::ChooserTargetKind::Weapon,
+            targets: exotic_picks.iter().map(|pick| (*pick).to_owned()).collect(),
+        }];
+        weapon_targets_for_feat(feat, &held).expect("a weapon chooser feat").into_iter().map(|target| target.key).collect()
     }
 
     /// Exotic Weapon Proficiency picks from the exotic weapons of the loaded books: the estoc (Melee

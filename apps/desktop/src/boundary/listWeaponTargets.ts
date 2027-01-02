@@ -1,4 +1,5 @@
 import { invoke } from '@tauri-apps/api/core';
+import type { ChosenFeatTargetsDto } from './loadSavedCharacterDetail';
 import { formatError, hasTauriRuntime } from './runtime';
 
 /**
@@ -31,17 +32,18 @@ export async function listWeaponTargets(): Promise<WeaponTargetDto[]> {
 
 /**
  * The weapons one weapon feat may name (Exotic Weapon Proficiency: the exotic weapons of the
- * loaded books; Slashing Grace: the estoc only beside Exotic Weapon Proficiency (Estoc)).
- * `exoticPicks` are the character's Exotic Weapon Proficiency weapons, on the sheet or chosen so
- * far at creation. The save checks the same list.
+ * loaded books; Slashing Grace: the estoc only beside Exotic Weapon Proficiency (Estoc); Weapon
+ * Specialization: the weapons of the character's Weapon Focus). `chosen` are the targets of the
+ * character's chooser feats, on the sheet or chosen so far at creation; the backend reads those of
+ * the feat this one follows. The save checks the same list.
  */
-export async function listWeaponTargetsForFeat(featId: string, exoticPicks: readonly string[]): Promise<WeaponTargetDto[]> {
+export async function listWeaponTargetsForFeat(featId: string, chosen: readonly ChosenFeatTargetsDto[]): Promise<WeaponTargetDto[]> {
   if (!hasTauriRuntime()) {
     throw new Error('Tauri runtime not available for listing weapon targets');
   }
 
   try {
-    return await invoke<WeaponTargetDto[]>('list_weapon_targets_for_feat', { request: { featId, exoticPicks } });
+    return await invoke<WeaponTargetDto[]>('list_weapon_targets_for_feat', { request: { featId, chosen } });
   } catch (cause: unknown) {
     throw new Error(`Failed to list weapon targets: ${formatError(cause)}`);
   }

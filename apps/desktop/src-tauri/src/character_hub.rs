@@ -2079,17 +2079,15 @@ fn build_create_input(
     }
 
     let mut unclaimed_seeds = DISPLACEABLE_SEEDED_FEATS.to_vec();
-    // The targets this creation's picks name: two feats' lists read another feat's (Slashing Grace, Greater Spell Focus).
-    let picked_targets: Vec<feat_effects::ChosenFeatTargets> = request
-        .selected_feats
-        .iter()
-        .filter_map(|feat| {
-            let contract = feat_effects::chooser_contract_for_feat(&feat.feat_id)?;
-            Some(feat_effects::ChosenFeatTargets { feat_id: feat.feat_id.clone(), target_kind: contract.target_kind, targets: feat.target.iter().cloned().collect() })
-        })
-        .collect();
+    // The targets the seeded feats and this creation's picks name: a feat's list may read another feat's
+    // (Weapon Specialization reads Weapon Focus).
+    let mut held_targets = feat_effects::chosen_feat_targets(&character_input.chosen.selected_feats, &character_input.chosen.selected_choices);
+    held_targets.extend(request.selected_feats.iter().filter_map(|feat| {
+        let contract = feat_effects::chooser_contract_for_feat(&feat.feat_id)?;
+        Some(feat_effects::ChosenFeatTargets { feat_id: feat.feat_id.clone(), target_kind: contract.target_kind, targets: feat.target.iter().cloned().collect() })
+    }));
     for feat in &request.selected_feats {
-        if let Some(message) = crate::feat_catalog::feat_target_refusal(&feat.feat_id, feat.target.as_deref(), &picked_targets) {
+        if let Some(message) = crate::feat_catalog::feat_target_refusal(&feat.feat_id, feat.target.as_deref(), &held_targets) {
             return Err(vec![create_diagnostic("create.feat_target", message)]);
         }
         let target_choice = crate::pf1_adapter::resolve_feat_target_choice(&feat.feat_id, feat.target.as_deref())

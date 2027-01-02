@@ -49,10 +49,13 @@ function picksOf(chosen: readonly ChosenFeatTargetsDto[], foldedFeatId: string):
   return chosen.filter((entry) => foldFeatId(entry.featId) === foldedFeatId).flatMap((entry) => entry.targets);
 }
 
-/** The weapons of the character's Exotic Weapon Proficiency picks, which a weapon feat's list reads. */
-export function exoticWeaponPicks(chosen: readonly ChosenFeatTargetsDto[]): string[] {
-  return picksOf(chosen, 'exoticweaponproficiency');
-}
+/**
+ * The chooser feat every new character holds and the create form does not show (the backend seeds it, and
+ * a Rust test holds this equal to the seed): the form sends it beside the player's picks.
+ */
+export const CREATION_HELD_FEATS: readonly ChosenFeatTargetsDto[] = [
+  { featId: 'feat:weapon_focus', targetKind: 'Weapon', targets: ['longsword'] },
+];
 
 /**
  * The chosen feats that need a target and have none yet (creation): the save refuses such a feat,
@@ -100,7 +103,7 @@ export function powerTargetOptions(entries: SpellCatalogEntryDto[]): ItemPickerE
 export async function loadFeatTargetOptions(featId: string, targetKind: string, chosen: readonly ChosenFeatTargetsDto[]): Promise<ItemPickerEntry[]> {
   switch (targetKind) {
     case 'Weapon':
-      return weaponTargetOptions(await listWeaponTargetsForFeat(featId, exoticWeaponPicks(chosen)));
+      return weaponTargetOptions(await listWeaponTargetsForFeat(featId, chosen));
     case 'Skill':
       return skillTargetOptions(featId, await listSkillSpecialties());
     case 'SpellSchool':

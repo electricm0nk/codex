@@ -53,7 +53,7 @@ import { classFactsQueries } from './classFactsModel';
 import { listClassFacts } from '../boundary/listClassFacts';
 import { listFeatsForDraft, type FeatCatalogEntryDto } from '../boundary/listFeats';
 import { featItems } from './manageItems';
-import { featTargetNoun, loadFeatTargetOptions, missingFeatTargets } from './featTargetOptions';
+import { CREATION_HELD_FEATS, featTargetNoun, loadFeatTargetOptions, missingFeatTargets } from './featTargetOptions';
 import type { ItemPickerEntry } from './ItemPickerModal';
 import { CreationEquipmentDialog, type CreationEquipmentItem } from './CreationEquipmentDialog';
 import { DEFAULT_PRICE_MODE, type PriceMode } from './priceMode';
@@ -520,7 +520,7 @@ export function CreateCharacterFields(props: {
   useEffect(() => {
     let cancelled = false;
     for (const { featId, targetKind } of chooserFeats) {
-      loadFeatTargetOptions(featId, targetKind, chooserFeats)
+      loadFeatTargetOptions(featId, targetKind, [...CREATION_HELD_FEATS, ...chooserFeats])
         .then((list) => {
           if (cancelled) return;
           setFeatTargetLists((prev) => ({ ...prev, [featId]: list }));
