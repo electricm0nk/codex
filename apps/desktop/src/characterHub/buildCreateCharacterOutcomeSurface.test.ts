@@ -1,5 +1,9 @@
 import type { CreateCharacterOutcome } from '../boundary/loadCreateCharacter';
-import { buildCreateCharacterOutcomeSurface } from './buildCreateCharacterOutcomeSurface';
+import {
+  buildCreateCharacterOutcomeSurface,
+  type BlockedOutcomeSurface,
+  type CreateCharacterOutcomeContext,
+} from './buildCreateCharacterOutcomeSurface';
 import { makeCharacterSummary } from '../testSupport/makeCharacterSummary';
 import { assert, assertEqual } from '../testSupport/asserts';
 
@@ -24,37 +28,14 @@ const WIZARD_DWARF_CONTEXT = {
 };
 const ROGUE_CONTEXT = { raceId: 'race:human', classId: 'class:rogue', classLabel: 'Rogue', supportLevel: 'none' as const };
 
-// A class with no published starting wealth is saved with 0 gp; the result says so instead of
-// leaving the player to wonder where the money went.
-function verifiesSavedOutcomeStatesWhyAClassHasNoStartingGold() {
-  const saved = (startingWealthNote?: string | null) =>
-    ({
-      kind: 'Saved',
-      summary: makeCharacterSummary({ displayLabel: 'Bob' }),
-      snapshot: {
-        baseAttackBonus: 0,
-        baselineMeleeAttackBonus: 0,
-        baselineArmorClass: 10,
-        totalSaves: { fortitude: 0, reflex: 0, will: 0 },
-      },
-      corpusDerived: {},
-      startingWealthNote,
-    }) as unknown as CreateCharacterOutcome;
-  const note = 'The Commoner is an NPC class with no published starting wealth: this character starts with 0 gp.';
-  assert(
-    buildCreateCharacterOutcomeSurface(saved(note), FIGHTER_CONTEXT).detail.includes(note),
-    'the saved result carries the starting-wealth note'
-  );
-  assertEqual(
-    buildCreateCharacterOutcomeSurface(saved(null), FIGHTER_CONTEXT).detail,
-    'Your character was computed and saved.',
-    'no note means the detail is unchanged'
-  );
+function blockedSurface(outcome: CreateCharacterOutcome, context: CreateCharacterOutcomeContext): BlockedOutcomeSurface {
+  const surface = buildCreateCharacterOutcomeSurface(outcome, context);
+  if (surface.kind !== 'blocked') throw new Error(`expected a blocked surface, got ${surface.kind}`);
+  return surface;
 }
 
 async function main() {
   verifiesSavedOutcome();
-  verifiesSavedOutcomeStatesWhyAClassHasNoStartingGold();
   verifiesBlockedOutcomeGroupsNamedDiagnostics();
   verifiesBlockedOutcomeForUnsupportedClassShowsHonestSentence();
   verifiesBlockedOutcomeForWrongRaceOnGenuinelyPartialClassShowsHumanOnlySentence();
@@ -104,17 +85,11 @@ function verifiesSavedOutcome() {
     FIGHTER_CONTEXT
   );
 
-  assertEqual(surface.kind, 'saved', 'kind');
-  assert(surface.headline.includes('Aldric'), 'headline should name the character');
-  assertEqual(surface.diagnosticGroups.length, 0, 'saved outcome should carry no diagnostic groups');
-  assertEqual(surface.rawDiagnostics.length, 0, 'saved outcome should carry no raw diagnostics');
-  assert(surface.highlights.length > 0, 'saved outcome should carry highlights');
-  const ac = surface.highlights.find((h) => h.label === 'Armor Class');
-  assert(ac !== undefined && ac.value === '17', 'armor class highlight should be present and correct');
+  assertEqual(JSON.stringify(surface), '{"kind":"saved"}', 'a saved outcome carries no text: the sheet opens');
 }
 
 function verifiesBlockedOutcomeGroupsNamedDiagnostics() {
-  const surface = buildCreateCharacterOutcomeSurface(
+  const surface = blockedSurface(
     {
       kind: 'Blocked',
       diagnostics: [
@@ -127,7 +102,6 @@ function verifiesBlockedOutcomeGroupsNamedDiagnostics() {
   );
 
   assertEqual(surface.kind, 'blocked', 'kind');
-  assertEqual(surface.highlights.length, 0, 'blocked outcome should carry no highlights');
   assertEqual(surface.rawDiagnostics.length, 3, 'rawDiagnostics should carry every diagnostic verbatim, unfiltered');
   assertEqual(surface.diagnosticGroups.length, 2, 'named diagnostics should be grouped by class_feature/class_spell prefix');
 
@@ -152,7 +126,7 @@ function verifiesBlockedOutcomeGroupsNamedDiagnostics() {
 }
 
 function verifiesBlockedOutcomeForUnsupportedClassShowsHonestSentence() {
-  const surface = buildCreateCharacterOutcomeSurface(
+  const surface = blockedSurface(
     {
       kind: 'Blocked',
       diagnostics: [
@@ -178,7 +152,7 @@ function verifiesBlockedOutcomeForUnsupportedClassShowsHonestSentence() {
 }
 
 function verifiesBlockedOutcomeForWrongRaceOnGenuinelyPartialClassShowsHumanOnlySentence() {
-  const surface = buildCreateCharacterOutcomeSurface(
+  const surface = blockedSurface(
     {
       kind: 'Blocked',
       diagnostics: [
@@ -206,7 +180,7 @@ function verifiesBlockedOutcomeForWrongRaceOnGenuinelyPartialClassShowsHumanOnly
  * build, unlike the genuinely `partial-human-only` case above.
  */
 function verifiesBlockedOutcomeForWrongRaceOnHumanDiagnosticsOnlyClassNeverImpliesHumanWorks() {
-  const surface = buildCreateCharacterOutcomeSurface(
+  const surface = blockedSurface(
     {
       kind: 'Blocked',
       diagnostics: [
@@ -226,7 +200,7 @@ function verifiesBlockedOutcomeForWrongRaceOnHumanDiagnosticsOnlyClassNeverImpli
 }
 
 function verifiesClaimBlockingFilterExcludesNonBlockingDiagnostics() {
-  const surface = buildCreateCharacterOutcomeSurface(
+  const surface = blockedSurface(
     {
       kind: 'Blocked',
       diagnostics: [

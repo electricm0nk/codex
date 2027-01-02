@@ -51,6 +51,7 @@ const CLASS_SPELL_LEVELS: ClassSpellLevelsDto[] = [
     known: true,
     spellcasting: 'listIngested',
     spellType: 'Arcane',
+    knowsWholeList: false,
     entries: [
       { key: 'Magic Missile', level: 1 },
       { key: 'Tsunami', level: 9 },
@@ -63,10 +64,11 @@ const CLASS_SPELL_LEVELS: ClassSpellLevelsDto[] = [
     known: true,
     spellcasting: 'listIngested',
     spellType: 'Arcane',
+    knowsWholeList: true,
     entries: [{ key: 'Cure Light Wounds', level: 1 }],
   },
   // A real class the engine has ingested no spell list for.
-  { classId: 'class:magus', known: false, entries: [], spellcasting: 'casterListNotIngested', spellType: 'Arcane' },
+  { classId: 'class:magus', known: false, entries: [], spellcasting: 'casterListNotIngested', spellType: 'Arcane', knowsWholeList: false },
 ];
 
 async function main() {

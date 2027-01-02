@@ -53,6 +53,8 @@ export interface ClassSpellLevelsDto {
   spellcasting: 'listIngested' | 'casterListNotIngested' | 'nonCaster' | 'classNotInCorpus';
   /** The record's own `FACT:SpellType` value verbatim (`Arcane` / `Divine` / `Psychic` …), or `null`. */
   spellType: string | null;
+  /** The class prepares from its whole class list: it knows every spell on it and picks none. */
+  knowsWholeList: boolean;
 }
 
 export interface ClassSpellLevelsResponse {
