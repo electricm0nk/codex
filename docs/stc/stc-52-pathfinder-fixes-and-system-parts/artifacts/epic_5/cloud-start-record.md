@@ -281,7 +281,42 @@ exit 0
 Sat Jan  2 06:52:28 UTC 2027
 ```
 
-The output of the last push is added in the commit after it.
+The second push, with the code. The part's check had last run on the same code (06:59:32 to 07:01:09 UTC), only docs and the event file came after it, so it did not run again (`AGENTS.md` rule 10).
+
+```text
+$ git fetch origin
+Sat Jan  2 07:02:46 UTC 2027
+exit 0
+Sat Jan  2 07:02:47 UTC 2027
+```
+
+```text
+$ python3 scripts/owner_map.py check --part pf1e-print --base origin/tranche-52 --package docs/stc/stc-52-pathfinder-fixes-and-system-parts
+Sat Jan  2 07:02:47 UTC 2027
+ok: 3 changed files inside pf1e-print
+exit 0
+Sat Jan  2 07:02:47 UTC 2027
+```
+
+```text
+$ bash -c git diff -U0 origin/tranche-52... | python3 scripts/name_term_guard.py --scan-stdin
+Sat Jan  2 07:02:47 UTC 2027
+name-terms: stdin 385 lines, 0 hits
+exit 0
+Sat Jan  2 07:02:47 UTC 2027
+```
+
+```text
+$ git push origin stc52/cloud-start-print
+Sat Jan  2 07:02:47 UTC 2027
+To https://github.com/electricm0nk/codex
+   829dccbe2e..130f29c743  stc52/cloud-start-print -> stc52/cloud-start-print
+exit 0
+Sat Jan  2 07:02:49 UTC 2027
+```
+
+A third push adds only this section. Its own output cannot be in the file it pushes.
+
 ## Shared changes asked for
 
 1. **`tools`: `docs/testing/test-inventory.tsv` and its page.** Why: `math.rs` had no test, so its first `#[test]` makes it a new unit of the inventory. What waits: `python3 scripts/test_inventory.py check`, which every pull request runs; a pull request with this branch is red without the row. Tried on a copy outside the repo, with the script's own `check()`: `ok: 1467 units = 1467 inventory rows`. The second hunk is what `test_inventory.py render` writes.
