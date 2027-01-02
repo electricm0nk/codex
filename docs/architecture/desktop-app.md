@@ -80,7 +80,7 @@ stateDiagram-v2
     landing --> corpusIngestDiagnostic: Corpus diagnostic
     landing --> dm_toolkit: DM Toolkit
     landing --> campaign_list: Campaign Manager (gated)
-    create --> sheet: create_character succeeds
+    create --> sheet: create_character saves and load_saved_character opens (Pathfinder 1e)
     create --> landing: Back
     load --> sheet: character selected
     load --> landing: Back
@@ -212,6 +212,7 @@ Grouped by the Rust file that defines each command:
 
 ```mermaid
 sequenceDiagram
+    participant Page as CharacterHubPage.tsx
     participant UI as CreateCharacterForm.tsx
     participant Compose as composeCreateCharacterRequest.ts
     participant Runtime as characterHubRuntime.ts
@@ -239,8 +240,21 @@ sequenceDiagram
     Boundary-->>Runtime: CreateCharacterOutcome
     Runtime->>Runtime: buildCreateCharacterOutcomeSurface(outcome)
     Runtime-->>UI: CreateCharacterOutcomeSurface
+    alt blocked
+        Note over UI: the form stays open and shows the reasons
+    else saved
+        UI->>UI: updateCharacterBio, then saveCharacterCustom (a failure becomes a warning)
+        UI->>Page: onCreated({ characterId, warning, formIsOpen })
+        Page->>Page: loadSavedCharacterDetail (load_saved_character), then afterCreate
+        alt opened
+            Note over Page: mode 'sheet', with the warning in the sheet's alert
+        else not opened
+            Page-->>UI: message: saved, open it from Load Character
+            Note over UI: Create stays disabled for this draft
+        end
+    end
 ```
-*Every hop through the surface/runtime/boundary/command/engine chain for the app's central write path.*
+*Every hop through the surface/runtime/boundary/command/engine chain for the app's central write path, and where the player lands.*
 
 `compose_character_input` starts every new character with an empty `chosen.spells_selected` and no
 equipment/feats beyond a fixed starting loadout; real spells/equipment/feats are added afterward
@@ -434,11 +448,15 @@ The printed sheet has three layers (`apps/desktop/src-tauri/src/print/`); the pr
 - **STC-45 print content.** Each weapon's line prints, under it, its full attack (`combat.weapon_iterative_attack.*`),
   its range bands (`combat.weapon_range_band.*`) and a firearm's misfire and capacity, each in the engine's words
   (`print_pf_blocks.rs` `attack_lines`; the Weapons tab shows the same). The Spells block prints, per class and spell level,
-  the spells per day with that many tick boxes, the number known beside the count held for a caster who knows spells,
-  each spell's component codes, a psionic class's power points with one box per point, and "Spells from items" (each
-  item spell's rule with one box per daily use); it prints the rule and tracks no use. A repeatable pick held more than
-  once prints once with its count (`x2`); each pooled Abilities sub-tab's pick count prints on the math sheet only
-  (`pick_counts`), with the note of any Custom tab grant that raised it. The free-text boxes (Biography, Notes, the
+  a heading with the save DC, the spells per day and the number known, then each known spell on its own line: a tick
+  box per spell per day of that level (one at level 0, none at a level with no slot), its name and its component
+  codes. A caster who prepares from the whole class list (`class_spell_levels.rs` `knows_whole_list`) gets a line for
+  every spell of the list at its castable levels (never put in `spells_selected`); a held spell off that list has no
+  box. A caster who knows spells also has the heading's own boxes, one per slot, and the number held of the number
+  known. The block prints too a psionic class's power points with one box per point, and "Spells from items" (each
+  item spell's rule with one box per daily use); it prints the rule and tracks no use. A repeatable pick held more
+  than once prints once with its count (`x2`); each pooled Abilities sub-tab's pick count prints on the math sheet
+  only (`pick_counts`), with the note of any Custom tab grant that raised it. The free-text boxes (Biography, Notes, the
   Custom record description, the GM's rest text) print their Markdown through `print/blocks/markdown.rs`: headings,
   paragraphs and list items with bold, italic and link spans, each printed as text, never as Typst markup.
 
@@ -667,6 +685,13 @@ catalog browsers of the selected system: the seven Pathfinder browsers, the six 
 (§"Starfinder 1e surface"), or the Cyberpunk RED catalog groups (§"Cyberpunk RED surface").
 
 **Create** (`CreateCharacterForm.tsx`) drives the DI chain in the sequence diagram above.
+A saved Pathfinder character opens on its sheet: the form saves the bio, then the Custom data, then
+`CharacterHubPage.tsx` makes one `load_saved_character` call and goes to mode `sheet`; Close on that sheet
+goes to the Load list. `afterCreate` (`hubNavigation.ts`) decides where the player lands: the sheet; the form with a
+message when the saved character could not be opened (Create then stays disabled, so the draft is not saved
+twice); no jump when the player has left the form. A bio or Custom save that failed shows in the sheet's
+alert (`openingWarning` of `CharacterSheet.tsx`). A refused create stays on the form with its reasons. The create forms of the two
+other built-in systems do not open the sheet: they show their own result.
 The class picker reads the engine's class roster: `list_class_creation_roster`
 (`apps/desktop/src-tauri/src/character_hub.rs`) serves `class_census::class_creation_roster()`, and
 `classRoster.ts` / `classCatalog.ts` install it. The roster offers **59** classes — every

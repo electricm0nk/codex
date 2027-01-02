@@ -1,4 +1,4 @@
-import { useEffect, useState, type CSSProperties, type FormEvent, type ReactNode } from 'react';
+import { useEffect, useRef, useState, type CSSProperties, type FormEvent, type ReactNode } from 'react';
 import { buildCreationRacialTraitsPreview, racialTraitsCountLabel } from './creationRacialTraitsPreview';
 import { composeCreationBio } from './creationBio';
 import { buildClassPreview } from './classPreviewModel';
@@ -69,6 +69,7 @@ import {
   creationSpellDialog,
   keepOfferedSpells,
   spellClassTokens,
+  spellDialogNotice,
   spellOptionsKey,
   spellPicksLeft,
   spellQuotaOverruns,
@@ -102,7 +103,8 @@ import type {
   RaceSelectionResponse,
 } from '../boundary/loadAlternateRacialTraits';
 import { loadCharacterTraits, type CharacterTraitOptionDto } from '../boundary/loadCharacterTraits';
-import type { CreateCharacterOutcomeSurface } from './buildCreateCharacterOutcomeSurface';
+import type { BlockedOutcomeSurface } from './buildCreateCharacterOutcomeSurface';
+import type { CreatedCharacter } from './hubNavigation';
 import type { CreateCharacterRequest } from '../boundary/loadCreateCharacter';
 import {
   ABILITY_SCORE_METHOD_OPTIONS,
@@ -247,6 +249,9 @@ function rollWeight(body: BodyProfile | null): number | null {
 /** What a read-only physical field shows when this repo has no profile behind it. */
 const NO_BODY_PROFILE = 'No height/weight profile';
 
+/** Opens the saved character; gives back the message to show here if its sheet could not open. */
+type OnCreated = (created: CreatedCharacter) => Promise<string | null>;
+
 /**
  * Loads the corpus-derived race roster, then renders the real form.
  *
@@ -261,7 +266,7 @@ const NO_BODY_PROFILE = 'No height/weight profile';
  * backend (`loadCreateCharacter` throws without it), so a preview roster
  * would be a picker whose every choice fails at submit.
  */
-export function CreateCharacterForm(props: { onCreated: () => void }) {
+export function CreateCharacterForm(props: { onCreated: OnCreated }) {
   const [roster, setRoster] = useState<RaceRosterSurface | null>(null);
   const [rosterError, setRosterError] = useState<string | null>(null);
   // SD-36 F4c: the class picker is the engine's served roster (`list_class_creation_roster`).
@@ -331,7 +336,7 @@ export function CreateCharacterFields(props: {
   classOptions: readonly ClassOption[];
   /** `class roster unavailable: <diagnostic>` when the fallback is in use; printed, never hidden. */
   classRosterNotice: string | null;
-  onCreated: () => void;
+  onCreated: OnCreated;
 }) {
   const races = props.races;
   const classOptions = props.classOptions;
@@ -357,9 +362,17 @@ export function CreateCharacterFields(props: {
   const [heightInches, setHeightInches] = useState(() => rollHeight(races[0].body?.male ?? null));
   const [weightLb, setWeightLb] = useState(() => rollWeight(races[0].body?.male ?? null));
   const [submitting, setSubmitting] = useState(false);
-  const [outcome, setOutcome] = useState<CreateCharacterOutcomeSurface | null>(null);
+  const [outcome, setOutcome] = useState<BlockedOutcomeSurface | null>(null);
   const [error, setError] = useState<string | null>(null);
-  const [bioSaveWarning, setBioSaveWarning] = useState<string | null>(null);
+  // Set when this draft was saved and its sheet did not open. Create stays disabled: a second save would be a copy.
+  const [savedNotOpened, setSavedNotOpened] = useState<string | null>(null);
+  const formIsOpen = useRef(true);
+  useEffect(() => {
+    formIsOpen.current = true;
+    return () => {
+      formIsOpen.current = false;
+    };
+  }, []);
   const [classCatalog, setClassCatalog] = useState<ClassCatalogEntryDto[] | null>(null);
   const [classCatalogError, setClassCatalogError] = useState<string | null>(null);
   // SD-27: ARG's alternate racial traits, taken at creation. The menu is the
@@ -567,13 +580,11 @@ export function CreateCharacterFields(props: {
     };
   }, [primaryClassId]);
 
-  // Spell quotas follow the draft (each class's level count, Intelligence/Wisdom/Charisma, race). Reload
-  // whenever the inputs change while the dialog is open, and drop picks that are no longer offered.
+  // Spell quotas follow the draft (each class's level count, Intelligence/Wisdom/Charisma, race). Load them
+  // as soon as a class is chosen: the Spells box says what the class does before the dialog is opened.
+  // Reload whenever the inputs change, and drop picks that are no longer offered.
   const spellKey = spellOptionsKey(heldClasses, raceId, ABILITY_KEYS.map((key) => calculatedScore(key)), selectedAlternateTraitKeys);
   useEffect(() => {
-    if (!spellDialogOpen && selectedSpellIds.length === 0) {
-      return undefined;
-    }
     const draft = buildRequest(true);
     if (draft === null) {
       setSpellDialog(null);
@@ -583,12 +594,12 @@ export function CreateCharacterFields(props: {
     setSpellDialogError(null);
     (async () => {
       const options = await loadDraftSpellOptions(draft);
-      const tokens = spellClassTokens(options.perDay, options.known);
+      const heldClassIds = heldClasses.map((held) => held.classId);
       const [levels, catalog] = await Promise.all([
-        tokens.length === 0 ? Promise.resolve({ classes: [] }) : loadClassSpellLevels(tokens),
+        loadClassSpellLevels(spellClassTokens(options.perDay, options.known, heldClassIds)),
         listSpells({ nameContains: null, school: null }),
       ]);
-      return creationSpellDialog({ perDay: options.perDay, known: options.known, classLevels: levels.classes, catalog: catalog.entries, innate: options.innate });
+      return creationSpellDialog({ heldClassIds, perDay: options.perDay, known: options.known, classLevels: levels.classes, catalog: catalog.entries, innate: options.innate });
     })()
       .then((dialog) => {
         if (cancelled) return;
@@ -966,15 +977,15 @@ export function CreateCharacterFields(props: {
     }
     setSubmitting(true);
     setError(null);
-    setBioSaveWarning(null);
     try {
       const request = buildRequest();
       if (request === null) {
         return;
       }
       const result = await createCharacterRuntime(request);
-      setOutcome(result);
+      setOutcome(result.kind === 'blocked' ? result : null);
       if (result.kind === 'saved') {
+        const warnings: string[] = [];
         // v0.8 F-1: the bio sidecar is a separate command from
         // `create_character`; persist the nine fields the form collected
         // now that the character exists. A failure here is reported but is
@@ -985,7 +996,7 @@ export function CreateCharacterFields(props: {
             composeCreationBio({ playerName, alignment, deity, sex, age, eyes, hair, heightInches, weightLb }),
           );
         } catch (cause: unknown) {
-          setBioSaveWarning(
+          warnings.push(
             `Character saved, but its bio fields were not: ${cause instanceof Error ? cause.message : String(cause)}. Edit them on the sheet.`,
           );
         }
@@ -993,11 +1004,19 @@ export function CreateCharacterFields(props: {
           try {
             await saveCharacterCustom(request.characterId, custom, new Date().toISOString());
           } catch (cause: unknown) {
-            const text = `Character saved, but its Custom data was not: ${cause instanceof Error ? cause.message : String(cause)}. Open Custom from the sheet's menu to add it again.`;
-            setBioSaveWarning((previous) => (previous ? `${previous} ${text}` : text));
+            warnings.push(
+              `Character saved, but its Custom data was not: ${cause instanceof Error ? cause.message : String(cause)}. Open Custom from the sheet's menu to add it again.`,
+            );
           }
         }
-        props.onCreated();
+        const notOpened = await props.onCreated({
+          characterId: request.characterId,
+          warning: warnings.join(' ') || null,
+          formIsOpen: () => formIsOpen.current,
+        });
+        if (notOpened !== null) {
+          setSavedNotOpened([notOpened, ...warnings].join(' '));
+        }
       }
     } catch (cause: unknown) {
       setError(cause instanceof Error ? cause.message : 'Unknown character creation failure');
@@ -1416,12 +1435,7 @@ export function CreateCharacterFields(props: {
                   ? `Spells could not be loaded for this character: ${spellDialogError}`
                   : spellDialog === null
                     ? 'Working out how many spells of each level this character may pick…'
-                    : [
-                        Object.keys(spellDialog.groupLimits).length === 0
-                          ? 'This character knows no spells it picks at this level, so there is nothing to pick. Innate abilities are listed below.'
-                          : 'Quotas are the spells this character knows at each level (a wizard: its spellbook). Picks are added as known spells.',
-                        ...spellDialog.readOnly.map((caster) => caster.text),
-                      ].join(' ')
+                    : spellDialogNotice(spellDialog)
               }
               items={spellDialog?.items ?? []}
               selected={selectedSpellIds}
@@ -1789,14 +1803,15 @@ export function CreateCharacterFields(props: {
 
       <button
         type="submit"
-        disabled={submitting || levels.length === 0}
+        disabled={submitting || savedNotOpened !== null || levels.length === 0}
         style={{
           backgroundColor: 'var(--color-accent)',
           border: 'none',
           borderRadius: 8,
           color: 'var(--color-on-accent)',
-          cursor: submitting ? 'default' : 'pointer',
+          cursor: submitting || savedNotOpened !== null ? 'default' : 'pointer',
           marginTop: '1.5rem',
+          opacity: savedNotOpened !== null ? 0.5 : 1,
           padding: '0.6rem 1.25rem',
         }}
       >
@@ -1804,7 +1819,7 @@ export function CreateCharacterFields(props: {
       </button>
 
       {error ? <p style={{ color: 'var(--color-error)', marginTop: '0.75rem' }}>{error}</p> : null}
-      {bioSaveWarning ? <p style={{ color: 'var(--color-warn)', marginTop: '0.75rem' }}>{bioSaveWarning}</p> : null}
+      {savedNotOpened ? <p role="alert" style={{ color: 'var(--color-warn)', marginTop: '0.75rem' }}>{savedNotOpened}</p> : null}
 
       {/* A race the backend could not read completely is withheld from the
           picker rather than offered with a guessed size or speed. Naming it
@@ -1826,53 +1841,35 @@ export function CreateCharacterFields(props: {
         <div style={{ borderTop: '1px solid var(--color-border)', marginTop: '1.25rem', paddingTop: '1rem' }}>
           <h3 style={{ margin: '0 0 0.35rem' }}>{outcome.headline}</h3>
           <p style={{ color: 'var(--color-text-secondary)', margin: '0 0 0.75rem' }}>{outcome.detail}</p>
-          {outcome.kind === 'saved' ? (
-            <div style={{ display: 'grid', gap: '0.5rem', gridTemplateColumns: 'repeat(auto-fit, minmax(140px, 1fr))' }}>
-              {outcome.highlights.map((highlight) => (
-                <div
-                  key={highlight.label}
-                  style={{ backgroundColor: 'var(--color-surface)', border: '1px solid var(--color-border)', borderRadius: 8, padding: '0.5rem 0.75rem' }}
-                >
-                  <p style={{ color: 'var(--color-text-muted)', fontSize: '0.7rem', margin: 0, textTransform: 'uppercase' }}>
-                    {highlight.label}
-                  </p>
-                  <p style={{ color: 'var(--color-text)', fontSize: '1rem', fontWeight: 700, margin: '0.2rem 0 0' }}>
-                    {highlight.value}
-                  </p>
-                </div>
-              ))}
-            </div>
-          ) : (
-            <div>
-              {outcome.diagnosticGroups.map((group) => (
-                <div key={group.label} style={{ marginBottom: '0.75rem' }}>
-                  <p style={{ color: 'var(--color-warn)', fontSize: '0.8rem', fontWeight: 600, margin: '0 0 0.35rem' }}>
-                    {group.label}
-                  </p>
-                  <ul style={{ color: 'var(--color-warn)', margin: 0, paddingLeft: '1.1rem' }}>
-                    {group.messages.map((message) => (
-                      <li key={message} style={{ marginBottom: '0.4rem' }}>
-                        {message}
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-              ))}
-              <details style={{ marginTop: '0.5rem' }}>
-                <summary style={{ color: 'var(--color-text-muted)', cursor: 'pointer', fontSize: '0.8rem' }}>
-                  Technical diagnostic details
-                </summary>
-                <ul style={{ color: 'var(--color-text-muted)', fontSize: '0.75rem', margin: '0.5rem 0 0', paddingLeft: '1.1rem' }}>
-                  {outcome.rawDiagnostics.map((diagnostic) => (
-                    <li key={diagnostic.id} style={{ marginBottom: '0.3rem' }}>
-                      <code>{diagnostic.id}</code> ({diagnostic.claimBlocking ? 'blocking' : 'non-blocking'}):{' '}
-                      {diagnostic.message}
+          <div>
+            {outcome.diagnosticGroups.map((group) => (
+              <div key={group.label} style={{ marginBottom: '0.75rem' }}>
+                <p style={{ color: 'var(--color-warn)', fontSize: '0.8rem', fontWeight: 600, margin: '0 0 0.35rem' }}>
+                  {group.label}
+                </p>
+                <ul style={{ color: 'var(--color-warn)', margin: 0, paddingLeft: '1.1rem' }}>
+                  {group.messages.map((message) => (
+                    <li key={message} style={{ marginBottom: '0.4rem' }}>
+                      {message}
                     </li>
                   ))}
                 </ul>
-              </details>
-            </div>
-          )}
+              </div>
+            ))}
+            <details style={{ marginTop: '0.5rem' }}>
+              <summary style={{ color: 'var(--color-text-muted)', cursor: 'pointer', fontSize: '0.8rem' }}>
+                Technical diagnostic details
+              </summary>
+              <ul style={{ color: 'var(--color-text-muted)', fontSize: '0.75rem', margin: '0.5rem 0 0', paddingLeft: '1.1rem' }}>
+                {outcome.rawDiagnostics.map((diagnostic) => (
+                  <li key={diagnostic.id} style={{ marginBottom: '0.3rem' }}>
+                    <code>{diagnostic.id}</code> ({diagnostic.claimBlocking ? 'blocking' : 'non-blocking'}):{' '}
+                    {diagnostic.message}
+                  </li>
+                ))}
+              </ul>
+            </details>
+          </div>
         </div>
       ) : null}
     </form>

@@ -36,7 +36,7 @@ function createScreen(rosterDiagnostics: string[]): string {
       rosterDiagnostics,
       classOptions: [FIGHTER],
       classRosterNotice: null,
-      onCreated: () => {},
+      onCreated: async () => null,
     }),
   );
 }
