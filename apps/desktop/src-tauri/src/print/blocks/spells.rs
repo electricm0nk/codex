@@ -61,8 +61,8 @@ fn spell_level(class: &str, spell: &str) -> (Option<u8>, bool) {
 }
 
 /// The name a spell prints: its key, else, for a key that is an internal stand-in, the name its
-/// converted rule states. A record whose book text states no name prints as its school and book
-/// (`Unnamed conjuration spell (Inner Sea Intrigue)`), never as the stand-in.
+/// converted rule states. A record whose name is withheld (product identity) prints as its school
+/// and book (`Unnamed conjuration spell (Inner Sea Intrigue)`), never as the stand-in.
 fn printed_name(spell: &str) -> String {
     let Some(source) = spell.strip_prefix(NAME_PREFIX) else { return spell.to_owned() };
     let source = source.trim_start_matches(" (spell_");
