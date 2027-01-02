@@ -27,9 +27,13 @@
 #      display on their command line (`pkill -f` matches any command line,
 #      including the caller's own shell — this reaped a live test shell);
 #   3. the failure path must emit diagnostics BEFORE cleanup runs.
+# and two more that came later:
+#   4. a launched app belongs to one agent: the display is claimed at launch and
+#      recorded, never derived from the agent's name;
+#   5. the launch limit does not count the time a build runs.
 #
-# Runs against throwaway decoy processes and a scratch Xvfb. No build, no
-# checkout mutation, seconds to run.
+# Runs against throwaway decoy processes and, from case 9, real launches of a
+# stand-in `npx` on a real Xvfb. No build, no checkout mutation, about a minute.
 
 set -uo pipefail
 
@@ -45,9 +49,14 @@ passed=0
 failed=0
 TMPDIR_TEST="$(mktemp -d)"
 DECOY_PIDS=()
+LAUNCH_AGENTS=()
 
 cleanup() {
     local p
+    for p in "${LAUNCH_AGENTS[@]:-}"; do
+        [[ -n "$p" ]] && { RUN_DESKTOP_AGENT="$p" "$DRIVER" stop >/dev/null 2>&1; rm -rf "/tmp/run-desktop-driver-$p".*; }
+    done
+    rm -f "/tmp/run-desktop-driver-${AGENT_ID:-none-set}.state"
     for p in "${DECOY_PIDS[@]:-}"; do
         [[ -n "$p" ]] && kill -9 "$p" 2>/dev/null
     done
@@ -81,12 +90,12 @@ fi
 DECOY_BIN="$TMPDIR_TEST/codex-desktop"
 cp /bin/sleep "$DECOY_BIN"
 
-start_decoy_app() { # $1 = DISPLAY value to give it
+start_decoy_app() { # $1 = DISPLAY value to give it; $2 = agent name (default: ours)
     # stdout/stderr must be redirected: this function is called inside a
     # command substitution, which blocks until every descendant holding the
     # captured stdout closes it — a backgrounded decoy that inherits it hangs
     # the caller for the decoy's full lifetime.
-    DISPLAY="$1" "$DECOY_BIN" 300 >/dev/null 2>&1 &
+    DISPLAY="$1" RUN_DESKTOP_AGENT="${2:-$AGENT_ID}" "$DECOY_BIN" 300 >/dev/null 2>&1 &
     local pid=$!
     DECOY_PIDS+=("$pid")
     # Wait for /proc/<pid>/environ to be readable before asserting on it.
@@ -101,24 +110,25 @@ start_decoy_app() { # $1 = DISPLAY value to give it
 AGENT_ID="drivertest-$$"
 export RUN_DESKTOP_AGENT="$AGENT_ID"
 
+STATE_FILE="/tmp/run-desktop-driver-$AGENT_ID.state"
+
 # ---------------------------------------------------------------------------
-# Case 0: the driver exposes its derived display number.
-# Everything below needs to ask the driver which display it owns rather than
-# re-deriving the hash itself — a test that duplicates the formula would keep
-# passing if the formula changed underneath it.
+# Case 0: an agent that launched nothing has no display and no app, even while
+# another agent's app runs; an agent with a state file has the display it names.
 # ---------------------------------------------------------------------------
-DISPLAY_NUM="$("$DRIVER" _display_num 2>/dev/null)"
-if [[ "$DISPLAY_NUM" =~ ^[0-9]+$ ]]; then
-    ok "driver reports its own display number (_display_num -> :$DISPLAY_NUM)"
+DISPLAY_NUM=4242 # no X server needed: only process environments are compared
+sibling_pid="$(start_decoy_app ":$DISPLAY_NUM" "$AGENT_ID-sibling")"
+none="$("$DRIVER" _display_num 2>&1)$("$DRIVER" _app_pid 2>&1)"
+echo "DISPLAY_NUM=$DISPLAY_NUM" > "$STATE_FILE"
+recorded="$("$DRIVER" _display_num 2>/dev/null)"
+if [[ -z "$none" && "$recorded" == "$DISPLAY_NUM" ]]; then
+    ok "no state file: no display and no app; with one: the display it records"
 else
-    nope "driver reports its own display number" \
-         "_display_num printed '${DISPLAY_NUM}', expected an integer"
-    printf '\npassed: %d  failed: %d\n' "$passed" "$failed"
-    exit 1
+    nope "no state file: no display and no app; with one: the display it records" \
+         "without a state file the driver printed '$none'; with one naming :$DISPLAY_NUM it printed '$recorded'"
 fi
 
 OTHER_NUM=$(( DISPLAY_NUM + 1 ))
-
 # ---------------------------------------------------------------------------
 # Case 1: readiness detection ignores an app process on a DIFFERENT display.
 # This is the documented "known gap" that made a sibling agent's running app
@@ -137,6 +147,18 @@ else
 fi
 kill -9 "$foreign_pid" 2>/dev/null
 wait "$foreign_pid" 2>/dev/null
+
+# ---------------------------------------------------------------------------
+# Case 1b: a display number is used again, so a state file left by a crash can
+# name the display of another agent's app. That app is still not ours.
+# ---------------------------------------------------------------------------
+found="$("$DRIVER" _app_pid 2>/dev/null)"
+if [[ "$found" != *"$sibling_pid"* ]]; then
+    ok "another agent's app on the display of our old state file is not ours"
+else
+    nope "another agent's app on the display of our old state file is not ours" \
+         "_app_pid returned '$found', which includes the other agent's pid $sibling_pid"
+fi
 
 # ---------------------------------------------------------------------------
 # Case 2: readiness DOES detect an app process on our own display.
@@ -173,6 +195,8 @@ bash -c "exec -a 'Xvfb :$DISPLAY_NUM bystander-not-an-x-server' sleep 300" >/dev
 bystander_pid=$!
 DECOY_PIDS+=("$bystander_pid")
 sleep 0.5
+# The state file names the sibling's pid as well: pids are used again too.
+printf 'XVFB_PID=%s\nTAURI_PID=%s\nDISPLAY_NUM=%s\n' "$sibling_pid" "$sibling_pid" "$DISPLAY_NUM" > "$STATE_FILE"
 
 "$DRIVER" stop >/dev/null 2>&1
 
@@ -182,7 +206,13 @@ else
     nope "stop leaves an unrelated process that merely names our display alive" \
          "pid $bystander_pid was killed by 'driver.sh stop'; its command line only mentioned 'Xvfb :$DISPLAY_NUM '"
 fi
-kill -9 "$bystander_pid" 2>/dev/null
+if is_alive "$sibling_pid"; then
+    ok "stop leaves another agent's process alive when an old state file names its pid and display"
+else
+    nope "stop leaves another agent's process alive when an old state file names its pid and display" \
+         "pid $sibling_pid carries another agent's name and was killed"
+fi
+kill -9 "$sibling_pid" "$bystander_pid" 2>/dev/null
 wait "$bystander_pid" 2>/dev/null
 
 # ---------------------------------------------------------------------------
@@ -216,19 +246,16 @@ else
 fi
 
 # ---------------------------------------------------------------------------
-# Case 6: the readiness budget covers a COLD BUILD, not just a warm start.
-# `launch` runs `npx tauri dev`, which compiles the crate before the binary
-# exists at all. Observed on this box: a launch died at 346s with the log
-# showing `Building 495/496: codex-desktop(bin)` — the app was 1 crate unit
-# from starting. Any sibling commit that touches a dependency forces that
-# rebuild, so the budget has to cover a full link, not an incremental one.
+# Case 6: the default limits. The launch limit covers the start of the app; the
+# build has its own, because a cold build ran past 900s on a loaded box.
 # ---------------------------------------------------------------------------
 launch_budget="$("$DRIVER" _launch_timeout 2>/dev/null)"
-if [[ "$launch_budget" =~ ^[0-9]+$ ]] && (( launch_budget >= 600 )); then
-    ok "readiness budget covers a cold build (is ${launch_budget}s)"
+build_budget="$(env -u RUN_DESKTOP_BUILD_TIMEOUT "$DRIVER" _build_timeout 2>/dev/null)"
+if [[ "$launch_budget" =~ ^[0-9]+$ && "$build_budget" =~ ^[0-9]+$ ]] && (( launch_budget >= 600 && build_budget >= 3600 )); then
+    ok "launch limit is at least 600s (is ${launch_budget}s), build limit at least 3600s (is ${build_budget}s)"
 else
-    nope "readiness budget covers a cold build" \
-         "_launch_timeout printed '${launch_budget}'; a real launch was still at 'Building 495/496' when a 300s budget expired"
+    nope "launch limit is at least 600s, build limit at least 3600s" \
+         "_launch_timeout printed '${launch_budget}', _build_timeout printed '${build_budget}'"
 fi
 
 # ---------------------------------------------------------------------------
@@ -262,6 +289,107 @@ if (( rc == 3 )) && [[ "$safe" == "$TMPDIR_TEST/run/data" ]]; then
 else
     nope "a data root onto the real one is refused; a safe override is honoured" \
          "refusal exit was $rc (want 3); safe override gave XDG_DATA_HOME='$safe'"
+fi
+
+# ---------------------------------------------------------------------------
+# Cases 9 to 12: real launches of a stand-in. A script named `npx` first on PATH
+# replaces `npx tauri dev`: it writes its display and port down, runs a process
+# named `cargo` for $STANDIN_BUILD_SECS, then starts an app stand-in with the
+# real binary's name and a window titled Codex (or none, $STANDIN_NO_APP).
+# ---------------------------------------------------------------------------
+missing=""
+for tool in Xvfb xdotool xmessage lsof; do
+    command -v "$tool" >/dev/null || missing+=" $tool"
+done
+if [[ -n "$missing" ]]; then
+    printf 'SKIPPED: the launch cases need%s, not on this host\n' "$missing"
+else
+    mkdir -p "$TMPDIR_TEST/bin" "$TMPDIR_TEST/standin" "$TMPDIR_TEST/app"
+    echo '{}' > "$TMPDIR_TEST/app/package.json"
+    cp /bin/sleep "$TMPDIR_TEST/standin/cargo"
+    ln -s "$(command -v xmessage)" "$TMPDIR_TEST/standin/codex-desktop"
+    cat > "$TMPDIR_TEST/bin/npx" <<EOF
+#!/bin/bash
+echo "\$DISPLAY \$CODEX_DEV_PORT" > "$TMPDIR_TEST/\$RUN_DESKTOP_AGENT.where"
+[ "\${STANDIN_BUILD_SECS:-0}" = 0 ] || "$TMPDIR_TEST/standin/cargo" "\$STANDIN_BUILD_SECS"
+[ -z "\${STANDIN_NO_APP:-}" ] || { sleep 300; exit; }
+"$TMPDIR_TEST/standin/codex-desktop" -title Codex stand-in
+EOF
+    chmod +x "$TMPDIR_TEST/bin/npx"
+
+    launch_standin() { # $1 = agent; further VAR=value words go to its environment
+        local agent="$1"; shift
+        LAUNCH_AGENTS+=("$agent")
+        launch_out="$(env PATH="$TMPDIR_TEST/bin:$PATH" RUN_DESKTOP_AGENT="$agent" \
+            RUN_DESKTOP_DATA_ROOT="$TMPDIR_TEST/data-$agent" RUN_DESKTOP_WINDOW_TIMEOUT=40 "$@" \
+            timeout 120 "$DRIVER" launch "$TMPDIR_TEST/app" 2>&1)"
+        launch_status=$?
+    }
+    app_of() { RUN_DESKTOP_AGENT="$1" "$DRIVER" _app_pid 2>/dev/null | tr '\n' ' '; }
+    xserver_of() { sed -n 's/^XVFB_PID=//p' "/tmp/run-desktop-driver-$1.state" 2>/dev/null; }
+
+    # Case 9: two names that one slot of a 30-slot name hash would share (the
+    # display was once derived that way) get two displays and two ports, and
+    # the second agent's launch and stop leave the first one's app and X server.
+    slot() { echo $(( $(cksum <<<"$1" | cut -d' ' -f1) % 30 )); }
+    first="$AGENT_ID-first"
+    n=0
+    while second="$AGENT_ID-second$n"; [[ "$(slot "$second")" != "$(slot "$first")" ]]; do n=$((n + 1)); done
+
+    launch_standin "$first"; first_status=$launch_status
+    first_app="$(app_of "$first")"; first_x="$(xserver_of "$first")"
+    launch_standin "$second"; second_status=$launch_status
+    read -r first_display first_port < "$TMPDIR_TEST/$first.where"
+    read -r second_display second_port < "$TMPDIR_TEST/$second.where"
+    if (( first_status == 0 && second_status == 0 )) \
+        && [[ "$first_display" != "$second_display" && "$first_port" != "$second_port" ]] \
+        && [[ "$first_port" == $(( 14200 + ${first_display#:} )) && "$second_port" == $(( 14200 + ${second_display#:} )) ]]; then
+        ok "two names on one hash slot get two displays and two ports ($first_display/$first_port, $second_display/$second_port)"
+    else
+        nope "two names on one hash slot get two displays and two ports" \
+             "launch exits $first_status and $second_status; $first_display/$first_port and $second_display/$second_port; ${launch_out:0:400}"
+    fi
+    if [[ -n "$first_app" && -n "$first_x" ]] && is_alive "${first_app%% *}" && is_alive "$first_x"; then
+        ok "the second agent's launch leaves the first agent's app and X server alive"
+    else
+        nope "the second agent's launch leaves the first agent's app and X server alive" \
+             "first app '$first_app', first X server '$first_x': at least one is gone"
+    fi
+    second_app="$(app_of "$second")"; second_x="$(xserver_of "$second")"
+    RUN_DESKTOP_AGENT="$second" "$DRIVER" stop >/dev/null 2>&1
+    if [[ -n "$first_app" && -n "$second_app" ]] && is_alive "${first_app%% *}" && is_alive "$first_x" \
+        && ! is_alive "${second_app%% *}" && ! is_alive "$second_x"; then
+        ok "the second agent's stop ends its own app and X server and leaves the first agent's alive"
+    else
+        nope "the second agent's stop ends its own app and X server and leaves the first agent's alive" \
+             "first app '$first_app' X '$first_x' (want alive), second app '$second_app' X '$second_x' (want gone)"
+    fi
+    RUN_DESKTOP_AGENT="$first" "$DRIVER" stop >/dev/null 2>&1
+
+    # Case 10: a build longer than the launch limit does not use it up.
+    launch_standin "$AGENT_ID-build" RUN_DESKTOP_LAUNCH_TIMEOUT=3 STANDIN_BUILD_SECS=8
+    if (( launch_status == 0 )) && [[ "$launch_out" == *"Ready."* ]]; then
+        ok "a build of 8s under a launch limit of 3s ends with Ready."
+    else
+        nope "a build of 8s under a launch limit of 3s ends with Ready." "exit $launch_status: ${launch_out:0:600}"
+    fi
+    RUN_DESKTOP_AGENT="$AGENT_ID-build" "$DRIVER" stop >/dev/null 2>&1
+
+    # Case 11: a build that ends and starts no app still fails on the launch limit.
+    launch_standin "$AGENT_ID-noapp" RUN_DESKTOP_LAUNCH_TIMEOUT=3 STANDIN_BUILD_SECS=2 STANDIN_NO_APP=1
+    if (( launch_status == 1 )) && [[ "$launch_out" == *"Timed out after 3s waiting for the app process to start"* ]]; then
+        ok "a build that ends with no app fails with the timeout text"
+    else
+        nope "a build that ends with no app fails with the timeout text" "exit $launch_status: ${launch_out:0:600}"
+    fi
+
+    # Case 12: a build that never ends is stopped by the build limit, and says so.
+    launch_standin "$AGENT_ID-hung" RUN_DESKTOP_BUILD_TIMEOUT=3 STANDIN_BUILD_SECS=60
+    if (( launch_status == 1 )) && [[ "$launch_out" == *"The build ran longer than 3s"* ]]; then
+        ok "a build over the build limit fails and names the build"
+    else
+        nope "a build over the build limit fails and names the build" "exit $launch_status: ${launch_out:0:600}"
+    fi
 fi
 
 printf '\npassed: %d  failed: %d\n' "$passed" "$failed"
