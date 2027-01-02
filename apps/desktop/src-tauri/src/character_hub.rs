@@ -2079,15 +2079,17 @@ fn build_create_input(
     }
 
     let mut unclaimed_seeds = DISPLACEABLE_SEEDED_FEATS.to_vec();
-    // The Exotic Weapon Proficiency picks of this creation, which open Slashing Grace's estoc.
-    let exotic_picks: Vec<String> = request
+    // The targets this creation's picks name: two feats' lists read another feat's (Slashing Grace, Greater Spell Focus).
+    let picked_targets: Vec<feat_effects::ChosenFeatTargets> = request
         .selected_feats
         .iter()
-        .filter(|feat| codex::rules_core::feat_identity::same(&feat.feat_id, "Exotic Weapon Proficiency"))
-        .filter_map(|feat| feat.target.clone())
+        .filter_map(|feat| {
+            let contract = feat_effects::chooser_contract_for_feat(&feat.feat_id)?;
+            Some(feat_effects::ChosenFeatTargets { feat_id: feat.feat_id.clone(), target_kind: contract.target_kind, targets: feat.target.iter().cloned().collect() })
+        })
         .collect();
     for feat in &request.selected_feats {
-        if let Some(message) = crate::feat_catalog::weapon_target_refusal(&feat.feat_id, feat.target.as_deref(), &exotic_picks) {
+        if let Some(message) = crate::feat_catalog::feat_target_refusal(&feat.feat_id, feat.target.as_deref(), &picked_targets) {
             return Err(vec![create_diagnostic("create.feat_target", message)]);
         }
         let target_choice = crate::pf1_adapter::resolve_feat_target_choice(&feat.feat_id, feat.target.as_deref())
@@ -6180,8 +6182,8 @@ pub(crate) fn list_feats_for_character_at_root(
 /// * **The error names the reason.** A refusal a player cannot act on is
 ///   as bad as no refusal at all.
 ///
-/// A weapon feat with no weapon, or one off its own list, is refused before anything else
-/// (`feat_catalog::weapon_target_refusal`). A feat already held is refused next, since making room would not let it in. The feat budget
+/// A feat that asks for a weapon, skill, school or power, with none or with one off its own list, is refused
+/// before anything else (`feat_catalog::feat_target_refusal`). A feat already held is refused next, since making room would not let it in. The feat budget
 /// comes next: a character with no room is told about the room, whichever new feat it asked for.
 pub(crate) fn add_feat_selection_enforcing_prerequisites_at_root(
     root: &Path,
@@ -6191,8 +6193,8 @@ pub(crate) fn add_feat_selection_enforcing_prerequisites_at_root(
 ) -> Result<CreateCharacterResponse, String> {
     let (envelope, facts) = character_prereq_facts_at_root(root)?;
     let chosen = &envelope.character_input.chosen;
-    let exotic_picks = feat_effects::exotic_weapon_proficiency_targets(&chosen.selected_feats, &chosen.selected_choices);
-    if let Some(refusal) = crate::feat_catalog::weapon_target_refusal(feat_id, target, &exotic_picks) {
+    let held_targets = feat_effects::chosen_feat_targets(&chosen.selected_feats, &chosen.selected_choices);
+    if let Some(refusal) = crate::feat_catalog::feat_target_refusal(feat_id, target, &held_targets) {
         return Err(refusal);
     }
     let package = sheet_rule_package().as_ref().map_err(Clone::clone)?;
@@ -19222,12 +19224,60 @@ mod tests {
         std::fs::remove_dir_all(&root).ok();
     }
 
-    /// The guard is for the weapon feats only: a skill feat with no target saves as before.
+    /// The chooser feats that name no weapon, each with no target and with one off its own list, and
+    /// the word the refusal uses. Greater Spell Focus takes only a school Spell Focus names.
+    const REFUSED_SKILL_SCHOOL_AND_POWER_PICKS: [(&str, Option<&str>, &str); 12] = [
+        ("Skill Focus", None, "a skill"),
+        ("Skill Focus", Some(" "), "a skill"),
+        ("Skill Focus", Some("Juggling"), "a skill"),
+        ("Skill Focus", Some("Craft"), "a skill"),
+        ("Master Craftsman", None, "a skill"),
+        ("Master Craftsman", Some("Perception"), "a skill"),
+        ("Spell Focus", None, "a school"),
+        ("Spell Focus", Some("Universal"), "a school"),
+        ("Greater Spell Focus", None, "a school"),
+        ("Greater Spell Focus", Some("Evocation"), "a school"),
+        ("Expanded Knowledge", None, "a power"),
+        ("Expanded Knowledge", Some("Magic Missile"), "a power"),
+    ];
+
+    /// The sheet and the level-up (both send the same add) refuse a skill, school or power feat with
+    /// no target or with one off its list, and write nothing; a target on the list saves.
     #[test]
-    fn a_skill_chooser_feat_with_no_target_still_saves() {
+    fn a_skill_chooser_feat_with_no_target_is_refused() {
         let root = tempdir("skill-chooser-no-target");
         SavedCharacterStore::save(&level_up_test_envelope("race:human", 5), &root).expect("save");
-        duplicate_allowed(&root, "Skill Focus", None);
+        let refused = |feat: &str, target: Option<&str>, word: &str| {
+            let before = SavedCharacterStore::load(&root).unwrap().character_input.chosen;
+            let error = add_feat_guarded(&root, feat, target).expect_err(&format!("{feat} {target:?} is refused"));
+            assert!(error.contains(word) && error.contains("from its list"), "{feat} {target:?}: {error}");
+            let after = SavedCharacterStore::load(&root).unwrap().character_input.chosen;
+            assert_eq!((after.selected_feats, after.selected_choices), (before.selected_feats, before.selected_choices), "a refused add writes nothing");
+        };
+        for (feat, target, word) in REFUSED_SKILL_SCHOOL_AND_POWER_PICKS {
+            refused(feat, target, word);
+        }
+        duplicate_allowed(&root, "Skill Focus", Some("Craft (Alchemy)"));
+        duplicate_allowed(&root, "Spell Focus", Some("Evocation"));
+        refused("Greater Spell Focus", Some("Necromancy"), "a school");
+        std::fs::remove_dir_all(&root).ok();
+    }
+
+    /// Creation refuses the same picks, and saves a skill feat with its skill.
+    #[test]
+    fn a_skill_chooser_feat_with_no_target_is_refused_at_creation() {
+        let root = tempdir("create-skill-chooser-no-target");
+        for (feat, target, word) in REFUSED_SKILL_SCHOOL_AND_POWER_PICKS {
+            let response = create_character_at_root(&root, &create_picks(&[(feat, target)]), "test-version".to_owned()).expect("create");
+            let CreateCharacterResponse::Blocked { diagnostics } = response else { panic!("{feat} {target:?} must be refused") };
+            assert!(diagnostics.iter().any(|d| d.id == "create.feat_target" && d.message.contains(word) && d.message.contains("from its list")), "{feat} {target:?}: {diagnostics:?}");
+            assert!(SavedCharacterStore::load(&root).is_err(), "nothing saved");
+        }
+        let response = create_character_at_root(&root, &create_picks(&[("Skill Focus", Some("Perception"))]), "test-version".to_owned()).expect("create");
+        assert!(matches!(response, CreateCharacterResponse::Saved { .. }), "{response:?}");
+        let loaded = load_saved_character_at_root(&root).expect("load");
+        let held = loaded.chosen_feat_targets.iter().find(|entry| entry.feat_id == "Skill Focus").expect("held with its skill");
+        assert_eq!(held.targets, vec!["Perception".to_owned()]);
         std::fs::remove_dir_all(&root).ok();
     }
 
@@ -19347,16 +19397,22 @@ mod tests {
         std::fs::remove_dir_all(&root).ok();
     }
 
-    /// A chooser feat with no target named: one such copy is a state the sheet shows, a second is the
-    /// same id with the same (absent) target.
+    /// A save written before the guard holds a skill feat with no skill: it loads, saves other changes
+    /// and takes the feat again with a skill. A new copy with no skill is refused.
     #[test]
-    fn feat_duplicate_an_untargeted_chooser_feat_is_refused_only_against_an_untargeted_copy() {
+    fn feat_duplicate_a_save_holding_an_untargeted_chooser_feat_still_loads_and_saves() {
         let root = tempdir("feat-duplicate-untargeted");
-        SavedCharacterStore::save(&level_up_test_envelope("race:human", 5), &root).expect("save");
+        let mut envelope = level_up_test_envelope("race:human", 5);
+        envelope.character_input.chosen.selected_feats.push("Skill Focus".to_owned());
+        SavedCharacterStore::save(&envelope, &root).expect("save");
 
+        let loaded = load_saved_character_at_root(&root).expect("it loads");
+        assert!(loaded.chosen_feat_targets.iter().any(|entry| entry.feat_id == "Skill Focus" && entry.targets.is_empty()), "{:?}", loaded.chosen_feat_targets);
+        duplicate_allowed(&root, "Toughness", None);
+        let error = add_feat_guarded(&root, "Skill Focus", None).expect_err("a new copy needs its skill");
+        assert!(error.contains("needs a skill"), "{error}");
         duplicate_allowed(&root, "Skill Focus", Some("Perception"));
-        duplicate_allowed(&root, "Skill Focus", None);
-        duplicate_refused(&root, "Skill Focus", None);
+        assert_eq!(codex::rules_core::feat_identity::count(&saved_feats(&root), "Skill Focus"), 2, "the old copy stays");
         std::fs::remove_dir_all(&root).ok();
     }
 

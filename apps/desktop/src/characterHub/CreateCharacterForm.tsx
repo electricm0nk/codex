@@ -53,8 +53,8 @@ import { classFactsQueries } from './classFactsModel';
 import { listClassFacts } from '../boundary/listClassFacts';
 import { listFeatsForDraft, type FeatCatalogEntryDto } from '../boundary/listFeats';
 import { featItems } from './manageItems';
-import { listWeaponTargetsForFeat, type WeaponTargetDto } from '../boundary/listWeaponTargets';
-import { missingWeaponTargets } from './featTargetOptions';
+import { featTargetNoun, loadFeatTargetOptions, missingFeatTargets } from './featTargetOptions';
+import type { ItemPickerEntry } from './ItemPickerModal';
 import { CreationEquipmentDialog, type CreationEquipmentItem } from './CreationEquipmentDialog';
 import { DEFAULT_PRICE_MODE, type PriceMode } from './priceMode';
 import { equipmentBudget } from './creationEquipmentModel';
@@ -413,10 +413,10 @@ export function CreateCharacterFields(props: {
   const [featDialogOpen, setFeatDialogOpen] = useState(false);
   const [draftFeats, setDraftFeats] = useState<FeatCatalogEntryDto[] | null>(null);
   const [draftFeatsError, setDraftFeatsError] = useState<string | null>(null);
-  // The weapon each chosen weapon feat names (Weapon Focus, Exotic Weapon Proficiency, ...), and each
-  // feat's own list: the save refuses a weapon feat with no weapon, so the form asks for one.
+  // The target each chosen feat names (Weapon Focus's weapon, Skill Focus's skill, ...), and each
+  // feat's own list: the save refuses such a feat with no target, so the form asks for one.
   const [featTargets, setFeatTargets] = useState<Record<string, string>>({});
-  const [weaponLists, setWeaponLists] = useState<Record<string, WeaponTargetDto[] | string>>({});
+  const [featTargetLists, setFeatTargetLists] = useState<Record<string, ItemPickerEntry[] | string>>({});
   // Spells: quotas per spell level and the race's innate spells come from the backend for this draft.
   const [selectedSpellIds, setSelectedSpellIds] = useState<string[]>([]);
   const [spellsSnapshot, setSpellsSnapshot] = useState<string[]>([]);
@@ -512,28 +512,30 @@ export function CreateCharacterFields(props: {
 
   // While the feats dialog is open, ask the backend which feats this draft character qualifies for.
   const featTargetKind = (featId: string) => draftFeats?.find((entry) => entry.key === featId)?.chooserTargetKind ?? null;
-  const weaponFeats = selectedFeats.filter((featId) => featTargetKind(featId) === 'Weapon');
-  const exoticPicks = weaponFeats.filter((featId) => featId === 'Exotic Weapon Proficiency').flatMap((featId) => (featTargets[featId] ? [featTargets[featId]] : []));
-  const weaponListsKey = JSON.stringify([weaponFeats, exoticPicks]);
+  const chooserFeats = selectedFeats.flatMap((featId) => {
+    const targetKind = featTargetKind(featId);
+    return targetKind === null ? [] : [{ featId, targetKind, targets: featTargets[featId] ? [featTargets[featId]] : [] }];
+  });
+  const chooserFeatsKey = JSON.stringify(chooserFeats);
   useEffect(() => {
     let cancelled = false;
-    for (const featId of weaponFeats) {
-      listWeaponTargetsForFeat(featId, exoticPicks)
+    for (const { featId, targetKind } of chooserFeats) {
+      loadFeatTargetOptions(featId, targetKind, chooserFeats)
         .then((list) => {
           if (cancelled) return;
-          setWeaponLists((prev) => ({ ...prev, [featId]: list }));
-          // A weapon the list no longer holds (Slashing Grace's estoc once the exotic pick changes) is no pick.
+          setFeatTargetLists((prev) => ({ ...prev, [featId]: list }));
+          // A target the list no longer holds (Slashing Grace's estoc once the exotic pick changes) is no pick.
           setFeatTargets((prev) => (prev[featId] && !list.some((entry) => entry.key === prev[featId]) ? { ...prev, [featId]: '' } : prev));
         })
         .catch((cause: unknown) => {
-          if (!cancelled) setWeaponLists((prev) => ({ ...prev, [featId]: cause instanceof Error ? cause.message : String(cause) }));
+          if (!cancelled) setFeatTargetLists((prev) => ({ ...prev, [featId]: cause instanceof Error ? cause.message : String(cause) }));
         });
     }
     return () => {
       cancelled = true;
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [weaponListsKey]);
+  }, [chooserFeatsKey]);
 
   const draftFeatsKey = JSON.stringify([heldClassKey, levels.map((entry) => entry.classId), raceId, selectedFeats, selectedAlternateTraitKeys, selectedTraits]);
   useEffect(() => {
@@ -926,8 +928,8 @@ export function CreateCharacterFields(props: {
         selectedTraits,
         traitSkillChoices: resolvedTraitSkillChoices,
         selectedFeats: selectedFeats
-          .filter((featId) => !forPreview || featTargetKind(featId) !== 'Weapon' || Boolean(featTargets[featId]))
-          .map((featId) => ({ featId, target: featTargetKind(featId) === 'Weapon' ? featTargets[featId] || null : null })),
+          .filter((featId) => !forPreview || featTargetKind(featId) === null || Boolean(featTargets[featId]))
+          .map((featId) => ({ featId, target: featTargetKind(featId) === null ? null : featTargets[featId] || null })),
         selectedSpells: spellSelectionsFromIds(selectedSpellIds),
         selectedEquipment: chosenEquipment.map((item) => ({ itemId: item.itemId })),
         priceMode,
@@ -966,9 +968,9 @@ export function CreateCharacterFields(props: {
       setError(`Equipment costs more than the starting money (${equipmentSpend.text}) Open Manage on Equipment and remove something.`);
       return;
     }
-    const unpicked = missingWeaponTargets(selectedFeats, featTargets, featTargetKind);
+    const unpicked = missingFeatTargets(selectedFeats, featTargets, featTargetKind);
     if (unpicked.length > 0) {
-      setError(`Choose a weapon for ${unpicked.join(', ')} under Feats before creating.`);
+      setError(`Choose ${unpicked.map((featId) => `a ${featTargetNoun(featTargetKind(featId))} for ${featId}`).join(', ')} under Feats before creating.`);
       return;
     }
     if (feats !== null && selectedFeats.length > feats) {
@@ -1351,31 +1353,32 @@ export function CreateCharacterFields(props: {
                 setFeatDialogOpen(true);
               }}
             >
-              {weaponFeats.map((featId) => {
-                const list = weaponLists[featId];
+              {chooserFeats.map(({ featId, targetKind }) => {
+                const list = featTargetLists[featId];
+                const noun = featTargetNoun(targetKind);
                 const name = draftFeats?.find((entry) => entry.key === featId)?.name ?? featId;
                 if (typeof list === 'string') {
                   return (
                     <p key={featId} role="alert" style={{ color: 'var(--color-danger, #c0392b)', fontSize: '0.78rem', margin: '0.35rem 0 0' }}>
-                      {name}: the weapon list could not be read: {list}
+                      {name}: the {noun} list could not be read: {list}
                     </p>
                   );
                 }
                 return (
                   <select
                     key={featId}
-                    aria-label={`${name} weapon`}
+                    aria-label={`${name} ${noun}`}
                     required
                     value={featTargets[featId] ?? ''}
                     onChange={(event) => setFeatTargets((prev) => ({ ...prev, [featId]: event.target.value }))}
                     style={{ display: 'block', fontSize: '0.78rem', marginTop: '0.35rem' }}
                   >
                     <option value="" disabled>
-                      {list === undefined ? `${name}: loading its weapons…` : `${name}: choose a weapon`}
+                      {list === undefined ? `${name}: loading its list…` : list.length === 0 ? `${name}: no ${noun} to choose yet` : `${name}: choose a ${noun}`}
                     </option>
-                    {(list ?? []).map((weapon) => (
-                      <option key={weapon.key} value={weapon.key}>
-                        {name}: {weapon.key} ({weapon.detail})
+                    {(list ?? []).map((entry) => (
+                      <option key={entry.key} value={entry.key}>
+                        {name}: {entry.name} ({entry.detail})
                       </option>
                     ))}
                   </select>
@@ -1390,7 +1393,7 @@ export function CreateCharacterFields(props: {
                   ? `Feats could not be checked for this character: ${draftFeatsError}`
                   : draftFeats === null
                     ? 'Checking which feats this character qualifies for…'
-                    : 'One feat at every odd level, plus a human\'s bonus feat. Class bonus feats (a Fighter\'s, say) are chosen on the sheet, as are the targets of feats that name a skill or school. A feat that names a weapon asks for its weapon under Feats.'
+                    : 'One feat at every odd level, plus a human\'s bonus feat. Class bonus feats (a Fighter\'s, say) are chosen on the sheet. A feat that names a weapon, a skill, a school or a power asks for it under Feats.'
               }
               items={featItems(draftFeats ?? [])}
               selected={selectedFeats}

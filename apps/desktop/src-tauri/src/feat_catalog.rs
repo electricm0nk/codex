@@ -1430,15 +1430,48 @@ pub fn weapon_targets_for_feat(feat_id: &str, exotic_picks: &[String]) -> Option
 /// The estoc's catalog key, the one weapon Slashing Grace takes past its list (see above).
 const ESTOC: &str = "Estoc";
 
-/// Why the save refuses this weapon feat pick, or `None` when it may be saved: a weapon feat needs
-/// a weapon, and one on its own list ([`weapon_targets_for_feat`]). A feat that takes no weapon is
-/// never refused here (skill and school feats are not checked).
-pub fn weapon_target_refusal(feat_id: &str, target: Option<&str>, exotic_picks: &[String]) -> Option<String> {
-    let list = weapon_targets_for_feat(feat_id, exotic_picks)?;
+/// The schools Spell Focus takes (`featTargetOptions.ts` offers the same). Universal is not one.
+const SPELL_SCHOOLS: [&str; 8] =
+    ["Abjuration", "Conjuration", "Divination", "Enchantment", "Evocation", "Illusion", "Necromancy", "Transmutation"];
+
+/// The skills a skill feat may name: the Core Rulebook's own (the records tagged `Base`), where Craft,
+/// Perform and Profession are one skill per specialty (`Craft (Alchemy)`). Ranks sit on a specialty,
+/// so the bare `Craft` would name nothing. Master Craftsman takes a Craft or a Profession only.
+fn skill_target_names(feat_key: &str) -> Vec<String> {
+    let Some(package) = codex::rules_core::converted_prose::package() else { return Vec::new() };
+    package
+        .rules_of_kind("skill")
+        .filter(|rule| !rule.id.contains('#') && rule.tags.iter().any(|tag| tag == "Base"))
+        .filter_map(|rule| rule.id.strip_prefix("core_rulebook:skill:"))
+        .filter_map(|slug| codex::rules_core::level_up_option_filter::skill_label(package, slug))
+        .filter(|name| feat_key != "Master Craftsman" || name.starts_with("Craft (") || name.starts_with("Profession ("))
+        .collect()
+}
+
+/// Why the save refuses this feat pick, or `None` when it may be saved: a feat that asks for a weapon,
+/// a skill, a school or a power needs one, and one on its own list. `held` are the targets of the
+/// character's chooser feats, which two lists read: Slashing Grace's the Exotic Weapon Proficiency
+/// picks, Greater Spell Focus's the schools of Spell Focus. A feat that takes no target is never refused here.
+pub fn feat_target_refusal(feat_id: &str, target: Option<&str>, held: &[feat_effects::ChosenFeatTargets]) -> Option<String> {
+    use feat_effects::ChooserTargetKind;
+    let contract = feat_effects::chooser_contract_for_feat(feat_id)?;
+    let picks_of = |feat_key: &str| -> Vec<String> {
+        held.iter().filter(|entry| codex::rules_core::feat_identity::same(&entry.feat_id, feat_key)).flat_map(|entry| entry.targets.clone()).collect()
+    };
+    let (noun, list): (&str, Vec<String>) = match contract.target_kind {
+        ChooserTargetKind::Weapon => (
+            "a weapon",
+            weapon_targets_for_feat(feat_id, &picks_of("Exotic Weapon Proficiency"))?.into_iter().map(|entry| entry.key).collect(),
+        ),
+        ChooserTargetKind::Skill => ("a skill", skill_target_names(contract.feat_key)),
+        ChooserTargetKind::SpellSchool if contract.feat_key == "Greater Spell Focus" => ("a school of the character's Spell Focus", picks_of("Spell Focus")),
+        ChooserTargetKind::SpellSchool => ("a school", SPELL_SCHOOLS.map(str::to_owned).to_vec()),
+        ChooserTargetKind::Power => ("a power", crate::spell_catalog::power_entries().iter().map(|entry| entry.key.clone()).collect()),
+    };
     match target.map(str::trim).filter(|target| !target.is_empty()) {
-        None => Some(format!("{feat_id} needs a weapon: choose one from its list")),
-        Some(target) if list.iter().any(|entry| entry.key.eq_ignore_ascii_case(target)) => None,
-        Some(target) => Some(format!("'{target}' is not a weapon {feat_id} can take: choose one from its list")),
+        None => Some(format!("{feat_id} needs {noun}: choose one from its list")),
+        Some(target) if list.iter().any(|entry| entry.eq_ignore_ascii_case(target)) => None,
+        Some(target) => Some(format!("'{target}' is not {noun} {feat_id} can take: choose one from its list")),
     }
 }
 
@@ -1528,6 +1561,54 @@ mod weapon_target_tests {
         assert!(with_pick.iter().any(|key| key == "Longsword"), "the core list stays");
         assert!(keys("Weapon Focus", &[]).iter().any(|key| key == "Estoc"));
         assert!(weapon_targets_for_feat("Skill Focus", &[]).is_none(), "a skill feat takes no weapon");
+    }
+
+    /// The forms keep their own skill and school lists (`featTargetOptions.ts`, `skillsModel.ts`, and the
+    /// specialties `listSkillSpecialties.ts` reads): each holds exactly what the save takes.
+    #[test]
+    fn the_skill_and_school_lists_are_the_ones_the_forms_offer() {
+        let quoted = |source: &str, from: &str, to: &str| -> Vec<String> {
+            let block = source.split(from).nth(1).and_then(|rest| rest.split(to).next()).unwrap_or_else(|| panic!("{from} is gone"));
+            block.split('\'').skip(1).step_by(2).map(str::to_owned).collect()
+        };
+        let schools = quoted(include_str!("../../src/characterHub/featTargetOptions.ts"), "export const SPELL_SCHOOLS: readonly string[] = [", "];");
+        assert_eq!(schools, SPELL_SCHOOLS);
+
+        let skills = quoted(include_str!("../../src/characterHub/skillsModel.ts"), "export const SKILLS: ReadonlyArray<{ name: string; ability: keyof AbilityScoresDto }> = [", "];");
+        let family = |name: &str| ["Craft", "Perform", "Profession"].into_iter().find(|family| name == *family || name.starts_with(&format!("{family} (")));
+        let mut offered: Vec<String> = skills.into_iter().step_by(2).filter(|name| family(name).is_none()).collect();
+        assert_eq!(offered.len(), 32, "the sheet's 35 rows less the three families: {offered:?}");
+        offered.extend(
+            crate::reference_library_catalog::load_reference_library_entries_prod("core_rulebook", "skill")
+                .expect("the skill records")
+                .into_iter()
+                .map(|entry| entry.name)
+                .filter(|name| family(name).is_some() && !name.ends_with("(Untrained)")),
+        );
+        offered.sort();
+        let mut taken = skill_target_names("Skill Focus");
+        taken.sort();
+        assert_eq!(taken, offered);
+        let crafted: Vec<String> = offered.into_iter().filter(|name| matches!(family(name), Some("Craft" | "Profession"))).collect();
+        let mut taken = skill_target_names("Master Craftsman");
+        taken.sort();
+        assert_eq!(taken, crafted);
+    }
+
+    /// Greater Spell Focus takes a school Spell Focus names, and a power feat a power; the id shape and
+    /// the letter case do not matter, and a feat that takes no target is not refused.
+    #[test]
+    fn a_target_on_the_feats_own_list_is_taken() {
+        let held = [feat_effects::ChosenFeatTargets {
+            feat_id: "feat:spell_focus".to_owned(),
+            target_kind: feat_effects::ChooserTargetKind::SpellSchool,
+            targets: vec!["Evocation".to_owned()],
+        }];
+        assert_eq!(feat_target_refusal("Greater Spell Focus", Some("evocation"), &held), None);
+        assert!(feat_target_refusal("feat:greater_spell_focus", Some("Necromancy"), &held).is_some());
+        assert_eq!(feat_target_refusal("Expanded Knowledge", Some("Adapt Body"), &[]), None);
+        assert_eq!(feat_target_refusal("feat:skill_focus", Some("Perform (Dance)"), &[]), None);
+        assert_eq!(feat_target_refusal("Toughness", None, &[]), None);
     }
 
     #[test]
