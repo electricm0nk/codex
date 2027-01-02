@@ -64,8 +64,13 @@ export interface RaceCreationChassisDto {
 export interface RaceCreationRosterResponse {
   races: RaceCreationChassisDto[];
   /**
+   * Every monster-table creature not offered, as `<key>: <reason>`. Held back
+   * by rule, not a fault, so no screen shows it.
+   */
+  withheld: string[];
+  /**
    * Corpus files the backend could not read, plus one entry naming each race
-   * it had to withhold and the field it was missing. Empty in a healthy
+   * of the race corpus it had to withhold and the field it was missing. Empty in a healthy
    * checkout. Surfaced rather than swallowed so a shrunken roster reports why
    * it shrank instead of silently offering less than it claims to.
    */

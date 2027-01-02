@@ -2,9 +2,10 @@
 
     python3 -m unittest -v scripts/tests/test_owner_map.py
 
-The rules run on a small git repo in a temp dir, with one fault planted per case; the last class reads the real repo.
+The rules run on a small git repo in a temp dir, with one fault or foreign change planted per case; the last class
+reads the real repo.
 """
-import io, subprocess, sys, tempfile, unittest
+import io, os, subprocess, sys, tempfile, unittest
 from contextlib import redirect_stderr, redirect_stdout
 from pathlib import Path
 
@@ -34,7 +35,7 @@ FILES = ["Cargo.toml", "README.md", "data/one/a.json", "data/two/deep/b.json", "
          "src/sp_x.rs", "src/word/c.rs"]
 
 
-class Planted(unittest.TestCase):
+class TempRepo(unittest.TestCase):
     def setUp(self):
         tmp = tempfile.TemporaryDirectory()
         self.addCleanup(tmp.cleanup)
@@ -49,12 +50,22 @@ class Planted(unittest.TestCase):
         (self.repo / "scripts/owner-map.toml").write_text(text)
         subprocess.run(["git", "add", "--", *files], cwd=self.repo, check=True)
 
-    def run_cli(self, *argv, broad=("Cargo.toml",)):
-        out = io.StringIO()
-        with redirect_stdout(out), redirect_stderr(out):
-            code = om.main(argv, repo=self.repo, broad=broad)
+    def run_cli(self, *argv, broad=("Cargo.toml",), **env):
+        """Runs with only `env` of the variables the tool reads."""
+        out, before = io.StringIO(), dict(os.environ)
+        for k in ("RETRO_ACTOR", "PR_BODY"):
+            os.environ.pop(k, None)
+        os.environ.update(env)
+        try:
+            with redirect_stdout(out), redirect_stderr(out):
+                code = om.main(argv, repo=self.repo, broad=broad)
+        finally:
+            os.environ.clear()
+            os.environ.update(before)
         return code, out.getvalue()
 
+
+class Planted(TempRepo):
     def test_validate_passes_on_a_tree_where_every_file_has_a_part(self):
         code, out = self.run_cli("validate")
         self.assertEqual(code, 0, out)
@@ -119,6 +130,126 @@ class Planted(unittest.TestCase):
         code, out = self.run_cli("catch-all")
         self.assertEqual(code, 0)
         self.assertEqual(out.splitlines(), ["engine\tsrc/a/b.rs\tcatch-all src/**", "engine\tsrc/lib.rs\tcatch-all src/**"])
+
+
+class WriteScope(TempRepo):
+    """`check`: what a session changed since the base, held against the parts it names."""
+    EVENTS = "docs/retro/events/"
+    PACKAGES = "docs/stc"
+    MINE = PACKAGES + "/stc-mine"
+
+    def setUp(self):
+        super().setUp()
+        self.tree([self.EVENTS + "other.jsonl", "scripts/owner-map.toml"], MAP)
+        self.commit()
+        self.git("branch", "base")
+
+    def git(self, *args):
+        subprocess.run(["git", "-c", "user.name=t", "-c", "user.email=t@example.com", *args], cwd=self.repo,
+                       check=True, capture_output=True)
+
+    def commit(self):
+        self.git("commit", "-qm", "x")
+
+    def write(self, *files, text="changed"):
+        for f in files:
+            (self.repo / f).parent.mkdir(parents=True, exist_ok=True)
+            (self.repo / f).write_text(text)
+
+    def check(self, *parts, base="base", more=(), **env):
+        return self.run_cli("check", *(a for p in parts for a in ("--part", p)), "--base", base, *more, **env)
+
+    def pr(self, body):
+        return self.run_cli("check", "--pr-body", "--base", "base", PR_BODY=body)
+
+    def test_a_committed_an_uncommitted_and_an_untracked_foreign_file_are_each_named_with_their_owner(self):
+        self.write("src/sp_x.rs", "src/lib.rs")
+        self.git("commit", "-qam", "x")
+        self.write("README.md", "data/one/new.json")
+        code, out = self.check("space")
+        self.assertEqual(code, 1, out)
+        self.assertEqual(out.splitlines(), ["README.md belongs to shell, outside space",
+                                            "data/one/new.json belongs to book:one, outside space",
+                                            "src/lib.rs belongs to engine, outside space"])
+
+    def test_the_same_changes_inside_the_parts_pass(self):
+        self.write("src/sp_x.rs", "src/lib.rs")
+        self.git("commit", "-qam", "x")
+        self.write("README.md", "data/one/new.json")
+        for parts in (("space", "engine", "shell", "book:one"), ("space,engine, shell", "book:one")):
+            self.assertEqual(self.check(*parts), (0, "ok: 4 changed files inside " + ", ".join(
+                ["space", "engine", "shell", "book:one"]) + "\n"))
+
+    def test_a_rename_out_of_a_foreign_part_fails(self):
+        self.git("mv", "data/one/a.json", "src/sp_a.rs")
+        self.commit()
+        self.assertEqual(self.check("space"), (1, "data/one/a.json belongs to book:one, outside space\n"))
+
+    def test_a_new_file_no_rule_places_is_outside_every_part(self):
+        self.write("new_folder/x.rs")
+        self.assertEqual(self.check("space"), (1, "new_folder/x.rs belongs to NO RULE, outside space\n"))
+
+    def test_the_sessions_own_package_folder_passes_and_another_does_not(self):
+        self.write(*(f"{self.PACKAGES}/{f}/a.md" for f in ("stc-mine", "stc-other", "stc-mine-too")))
+        for folder in (self.MINE, self.MINE + "/"):
+            code, out = self.check("space", more=("--package", folder))
+            self.assertEqual(code, 1)
+            self.assertEqual([l.split()[0] for l in out.splitlines()],
+                             [f"{self.PACKAGES}/{f}/a.md" for f in ("stc-mine-too", "stc-other")])
+        for bad in (self.PACKAGES, self.PACKAGES + "/", "docs", "src", self.MINE + "/../stc-other", self.PACKAGES + "/.."):
+            self.assertEqual(self.check("space", more=("--package", bad))[0], 2, bad)
+
+    def test_the_sessions_own_event_file_passes_and_another_actors_does_not(self):
+        self.write(self.EVENTS + "mine.jsonl")
+        self.assertEqual(self.check("space")[0], 0, "a file the session started")
+        self.write(self.EVENTS + "other.jsonl", self.EVENTS + "deep/x.jsonl", self.EVENTS + "x.py")
+        code, out = self.check("space")
+        self.assertEqual((code, [l.split()[0] for l in out.splitlines()]),
+                         (1, [self.EVENTS + f for f in ("deep/x.jsonl", "other.jsonl", "x.py")]))
+        self.assertNotIn("other.jsonl", self.check("space", RETRO_ACTOR="Other")[1], "the file this actor already had")
+
+    def test_a_session_cannot_widen_its_part_in_its_own_map(self):
+        self.write("src/lib.rs")
+        self.write("scripts/owner-map.toml", text=MAP.replace('"src/sp_*.rs"', '"src/**", "scripts/**"'))
+        code, out = self.check("space")
+        self.assertEqual(code, 1)
+        self.assertIn("src/lib.rs belongs to engine", out)
+        self.assertIn("scripts/owner-map.toml belongs to NO RULE", out)
+
+    def test_a_base_with_no_map_reads_the_tree_and_says_so(self):
+        self.git("rm", "-q", "--cached", "scripts/owner-map.toml")
+        self.commit()
+        self.git("branch", "old")
+        self.write("src/sp_x.rs", "scripts/owner-map.toml", text=MAP.replace("src/sp_", "scripts/owner-map.toml\", \"src/sp_"))
+        code, out = self.check("space", base="old")
+        self.assertEqual(code, 0, out)
+        self.assertIn("old has no scripts/owner-map.toml; the map is read from the working tree", out)
+
+    def test_bad_input_is_exit_2(self):
+        for parts, base in ((("spcae",), "base"), (("space", "book"), "base"), (("",), "base"), (("space",), "nowhere")):
+            code, out = self.check(*parts, base=base)
+            self.assertEqual(code, 2, (parts, base))
+            self.assertTrue(out.strip(), (parts, base))
+        self.assertIn("book:{book}", self.check("spcae")[1], "the message lists the parts")
+
+    def test_the_pull_request_body_names_the_parts_and_the_package(self):
+        self.write("src/sp_x.rs", self.MINE + "/a.md")
+        self.assertEqual(self.pr(f"Text.\r\n\r\nWrite-scope: space {self.MINE}\r\nMore.\r\n")[0], 0)
+        self.assertEqual(self.pr(f"Write-scope: shell, space, {self.MINE}/")[0], 0)
+        self.assertEqual(self.pr("Write-scope: space")[0], 1, "the package is not named")
+        self.assertEqual(self.pr(f"Write-scope: shell {self.MINE}")[0], 1)
+
+    def test_a_pull_request_body_without_one_usable_line_fails_and_says_what_to_add(self):
+        for body in ("", "Text only.", "The Write-scope: space line is missing", "Write-scope:", "Write-scope: lead",
+                     "Write-scope: <parts>", "Write-scope: space\nWrite-scope: lead two lines", "Write-scope:\nspace",
+                     "Write-scope: " + self.MINE, "Write-scope: leader of all"):
+            code, out = self.pr(body)
+            self.assertEqual(code, 2, body)
+            self.assertIn("Write-scope: lead <reason>", out, body)
+
+    def test_a_lead_pull_request_with_a_reason_passes_with_foreign_files(self):
+        self.write("src/lib.rs", "new_folder/x.rs")
+        self.assertEqual(self.pr("Write-scope: lead joins the book branches")[0], 0)
 
 
 class Globs(unittest.TestCase):

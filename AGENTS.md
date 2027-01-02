@@ -288,6 +288,12 @@ largest incident class of that tranche — 10 of 34 — and nothing caught any o
   must change for this to reach a user? Command registration, DTO producers, second call sites.
 - **Carry every environment rule, or none.** A guard that exists but is not named in the dispatch is a
   guard that does not exist.
+- **Name the session's part, and run the write-scope check before the first commit and before each push:**
+  `python3 scripts/owner_map.py check --part <part>[,<part>] --base <base branch> [--package docs/stc/<folder>]`.
+  `place <file>` prints a file's part; the map is `scripts/owner-map.toml`, read from the base. Exit 1 names each
+  file outside the part and its owner: stop and report it. A pull request into `develop` needs one line in its body,
+  `Write-scope: <part> [<part>...] [docs/stc/<folder>]`, or `Write-scope: lead <reason>` for a join or a package pull
+  request; without it the PR check fails. After an edit of the body, re-run the failed jobs.
 - **Partition on observed concurrency, not on a stated premise.** Verify with `git status` and
   `git worktree list` before ruling that a tree has one writer.
 - **Challenge the category, not just the count.** When a correction makes a number more precise without
