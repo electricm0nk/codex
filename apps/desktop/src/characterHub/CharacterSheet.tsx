@@ -3054,7 +3054,8 @@ export function CharacterSheet(props: {
       const refresh = toCharacterMutationRefresh(
         outcome,
         props.detail?.selectedFeats ?? [],
-        props.detail?.spellsSelected ?? []
+        props.detail?.spellsSelected ?? [],
+        props.detail?.chosenFeatTargets ?? []
       );
       if (refresh.kind === 'blocked') {
         setMutationError(refresh.message);
@@ -3104,14 +3105,15 @@ export function CharacterSheet(props: {
       setItemPickerOpen('featTarget');
       return;
     }
-    void completeLevelUpFeatPick(pending, entry.key, null);
+    void completeLevelUpFeatPick(pending, entry.key, null, null);
   }
 
   /** The level-up, then its feat (with the target a chooser feat named). */
   async function completeLevelUpFeatPick(
     pending: { classId: string; newClassLevel: number; hitPointEntry?: number },
     featId: string,
-    target: string | null
+    target: string | null,
+    targetKind: string | null
   ) {
     setMutationError(null);
     try {
@@ -3127,7 +3129,8 @@ export function CharacterSheet(props: {
       const refresh = toCharacterMutationRefresh(
         outcome,
         props.detail?.selectedFeats ?? [],
-        props.detail?.spellsSelected ?? []
+        props.detail?.spellsSelected ?? [],
+        props.detail?.chosenFeatTargets ?? []
       );
       if (refresh.kind === 'blocked') {
         setMutationError(refresh.message);
@@ -3144,7 +3147,8 @@ export function CharacterSheet(props: {
       const featRefresh = toCharacterMutationRefresh(
         featOutcome,
         [...(props.detail?.selectedFeats ?? []), featId],
-        refresh.detail.spellsSelected
+        refresh.detail.spellsSelected,
+        mergeChosenFeatTarget(refresh.detail.chosenFeatTargets, featId, target, targetKind)
       );
       if (featRefresh.kind === 'blocked') {
         setMutationError(`Leveled up, but the picked feat could not be added: ${featRefresh.message}`);
@@ -3341,10 +3345,12 @@ export function CharacterSheet(props: {
             { spellId: entry.key, sourceClassId: primaryClassId, acquisitionMode: 'Prepared' },
           ]
         : [{ spellId: entry.key, sourceClassId: primaryClassId, acquisitionMode: 'Known' }];
-      const refresh = toCharacterMutationRefresh(outcome, props.detail?.selectedFeats ?? [], [
-        ...existingSpells,
-        ...newSpells,
-      ]);
+      const refresh = toCharacterMutationRefresh(
+        outcome,
+        props.detail?.selectedFeats ?? [],
+        [...existingSpells, ...newSpells],
+        props.detail?.chosenFeatTargets ?? []
+      );
       if (refresh.kind === 'blocked') {
         setMutationError(refresh.message);
         return;
@@ -3386,7 +3392,7 @@ export function CharacterSheet(props: {
     }
     setPendingFeatTarget(null);
     if (pending.levelUp) {
-      void completeLevelUpFeatPick(pending.levelUp, pending.featKey, entry.key);
+      void completeLevelUpFeatPick(pending.levelUp, pending.featKey, entry.key, pending.targetKind);
       return;
     }
     void commitFeatSelection(pending.featKey, entry.key, pending.targetKind);
@@ -3998,7 +4004,8 @@ export function CharacterSheet(props: {
       const refresh = toCharacterMutationRefresh(
         outcome,
         props.detail?.selectedFeats ?? [],
-        props.detail?.spellsSelected ?? []
+        props.detail?.spellsSelected ?? [],
+        props.detail?.chosenFeatTargets ?? []
       );
       if (refresh.kind === 'blocked') {
         setMutationError(refresh.message);
