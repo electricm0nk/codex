@@ -33,7 +33,10 @@ use codex::rules_core::character_input::{
 };
 use codex::rules_core::feat_effects::chooser_contract_for_feat;
 use codex::rules_core::feat_identity;
-use codex::rules_core::pilot_compute::{build_pilot_headless_receipt, compute_pilot_base_chassis, creature_ability_adjustments};
+use codex::rules_core::pilot_compute::{
+    RACE_ALTERNATE_TRAIT_CHOICE_ID, build_pilot_headless_receipt, compute_pilot_base_chassis, creature_ability_adjustments,
+    race_alternate_trait_selection_id,
+};
 use codex::rules_core::rules_catalog::class_spell_levels::class_spell_list_entries;
 use codex::rules_core::pilot_compute_corpus::{compute_combat_baseline_from_corpus, compute_selected_skill_modifiers_from_corpus};
 use codex::rules_core::pilot_compute::sf_abilities::{self, SfAbilityBuild};
@@ -71,7 +74,7 @@ pub const MAPPING: &[(&str, KeyRule)] = &[
     ("CLASS", KeyRule::Field("classLevels")),
     ("RACE", KeyRule::Field("raceId")),
     ("STAT", KeyRule::Field("abilityScores, plus the race's adjustments")),
-    ("ABILITY", KeyRule::Field("CATEGORY:FEAT to selectedFeats + a target choice; a Favored Class Bonus taken as hit points or skill ranks to custom.grants and skillAllocations; a trait (`Trait ~ <name>`) to selectedTraits + its APPLIEDTO skill pick; Favored Class to the favored-class choice; Region of Origin to the biography's Region line; a GM Awards line to the Misc sub-tab's gm_awards pick once per APPLIEDTO entry (Add Language: to bio.languages, and a gm_awards pick only for a language the LANGUAGE line lacks); a `~ None` line (nothing chosen) or a CATEGORY:Internal line to nothing; other categories to a custom feat")),
+    ("ABILITY", KeyRule::Field("CATEGORY:FEAT to selectedFeats + a target choice; a Favored Class Bonus taken as hit points or skill ranks to custom.grants and skillAllocations; a trait (`Trait ~ <name>`) to selectedTraits + its APPLIEDTO skill pick; Favored Class to the favored-class choice; a gnome's Gnome Knowledge Selection to the Academician racial trait + its APPLIEDTO skill pick; Region of Origin to the biography's Region line; a GM Awards line to the Misc sub-tab's gm_awards pick once per APPLIEDTO entry (Add Language: to bio.languages, and a gm_awards pick only for a language the LANGUAGE line lacks); a `~ None` line (nothing chosen) or a CATEGORY:Internal line to nothing; other categories to a custom feat")),
     ("FEAT", KeyRule::Field("selectedFeats + a target choice (the older form of ABILITY)")),
     ("SKILL", KeyRule::Field("skillAllocations, ranks summed over CLASSBOUGHT")),
     ("SPELLNAME", KeyRule::Field("spellsSelected")),
@@ -264,6 +267,9 @@ pub fn convert(text: &str, source_file: &str, catalog: &Catalog) -> Result<Impor
     let catalog = catalog.for_game_mode(&game_mode)?;
     let mut importer = Importer::new(source_file, catalog);
     importer.read_equipment_sets(&lines);
+    importer.gnome_explorer = lines
+        .iter()
+        .any(|line| line.key() == "ABILITY" && matches!(line.get("KEY"), Some("Gnome ~ Explorer" | "Gnome Racial Subtype ~ Traveler Gnome")));
     for line in &lines {
         importer.read(line);
     }
@@ -545,6 +551,8 @@ struct Importer<'a> {
     traits: Vec<String>,
     /// The `Region of Origin` line's region: the biography's Region line when no `REGION` line names one.
     region_of_origin: Option<String>,
+    /// The file names the gnome's Explorer trait, the other one with a chosen Knowledge skill.
+    gnome_explorer: bool,
     /// Pathfinder `CATEGORY:Special Ability` lines kept as custom feats until
     /// [`Self::take_the_pool_picks`] finds the class feature pick each is: its key, its report line
     /// its custom feat's index and its `APPLIEDTO` entries.
@@ -596,6 +604,7 @@ impl<'a> Importer<'a> {
             unchained: Vec::new(),
             traits: Vec::new(),
             region_of_origin: None,
+            gnome_explorer: false,
             pool_lines: Vec::new(),
             selections: Vec::new(),
             defaults: Vec::new(),
@@ -1318,6 +1327,9 @@ impl<'a> Importer<'a> {
             self.mapped(line, "bio.biography Region line");
             return;
         }
+        if name == "Gnome Knowledge Selection" && self.read_gnome_knowledge(line) {
+            return;
+        }
         // D-39: a trait line is a selected trait when the engine holds the trait; else a custom feat.
         // The current data keys a trait `Trait ~ <name>`, older saves `<name> ~ Trait`.
         let is_trait = line.tags.iter().any(|tag| tag.key == "TYPE" && tag.value.split('.').next() == Some("Trait"));
@@ -1344,6 +1356,27 @@ impl<'a> Importer<'a> {
         if category == "Special Ability" && self.catalog.starfinder_package().is_none() && self.custom.feats.len() > feat {
             self.pool_lines.push((name, report_line, feat, applied_to(line)));
         }
+    }
+
+    /// `ABILITY:Gnome Racial Knowledge|…|KEY:Gnome Knowledge Selection|APPLIEDTO:Knowledge (Engineering)`: the
+    /// Academician racial trait with that skill as its pick. Two gnome traits ask for a Knowledge skill, and
+    /// the line names neither: a file that names the other (Explorer) is not read as Academician. False then,
+    /// and for another race or another skill: the line stays a custom feat.
+    fn read_gnome_knowledge(&mut self, line: &Line) -> bool {
+        if self.gnome_explorer || self.catalog.race(&self.race_name).is_none_or(|race| race.id != "race:gnome") {
+            return false;
+        }
+        let Some(skill) = applied_to(line).first().and_then(|skill| self.catalog.skill_id(skill)).filter(|skill| skill.starts_with("skill:knowledge_")) else {
+            return false;
+        };
+        let Some(pick) = offered_skill_pick("race_trait", "gnome_academician", skill) else { return false };
+        self.mapped(line, &format!("selectedChoices {RACE_ALTERNATE_TRAIT_CHOICE_ID} Gnome ~ Academician, {} {}", pick.choice_set_id, pick.selection_id));
+        self.choices.push(ChoiceWire {
+            choice_set_id: RACE_ALTERNATE_TRAIT_CHOICE_ID.to_owned(),
+            selection_id: race_alternate_trait_selection_id("Gnome ~ Academician"),
+        });
+        self.choices.push(pick);
+        true
     }
 
     /// `ABILITY:GM Awards|…|KEY:+1 CON Score Bonus|APPLIEDTO:,`: the Misc sub-tab's `gm_awards` pick, once per time
@@ -2653,8 +2686,14 @@ fn trait_skill_pick(trait_id: &str, skill: String) -> Option<ChoiceWire> {
     if let Some(options) = table.or(family) {
         return options.iter().any(|option| *option == skill).then(|| ChoiceWire { choice_set_id: t::trait_skill_choice_id(trait_id), selection_id: skill });
     }
+    offered_skill_pick("trait", trait_id.rsplit(':').next()?, skill)
+}
+
+/// The pick of `skill` under the skill offer of the converted record `kind`/`slug`. `None` when the
+/// record offers no such skill.
+fn offered_skill_pick(kind: &str, slug: &str, skill: String) -> Option<ChoiceWire> {
     let package = codex::rules_core::sheet_rule_package::package().as_ref().ok()?;
-    let rule = package.find("trait", trait_id.rsplit(':').next()?)?;
+    let rule = package.find(kind, slug)?;
     let Choice { id, from: OptionSet::Skills(listed), .. } = package.rule(rule)?.offers.as_ref()? else { return None };
     let bare = skill.strip_prefix("skill:").unwrap_or(&skill);
     (listed.is_empty() || listed.iter().any(|named| named == "all" || named == bare)).then(|| ChoiceWire { choice_set_id: id.clone(), selection_id: skill.clone() })
