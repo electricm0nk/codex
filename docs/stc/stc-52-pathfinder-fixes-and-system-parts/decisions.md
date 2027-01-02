@@ -736,3 +736,31 @@ answer first (`progress.md`, "Open blockers"). The pull request may be opened be
    `scripts/tranche/tests/test_validate_tranche_notes.py` and the tests of the owner map that read the changed lines.
    The rule: remove the name, or say the same thing without a package name. The baseline file is not raised. If a hit
    cannot be removed without losing what the file does, the agent stops and reports that hit; the lead decides.
+
+## D-49. P6: an imported druid with no companion gets no wolf (CODEX-574; lead, 2027-01-02 16:55 UTC)
+
+The operator reported one more problem after the run (intake row P6): the import of the druid sample added a wolf.
+The file holds the nature bond "animal companion" and no companion record. It is a first-goal item from the
+operator's own test, so it is STC-52 work (ruling 11). It has no row in `card-plan.json`: this entry is its brief.
+
+- **Objective.** A character whose class gives a companion, and who has chosen none, has no companion. The app does
+  not invent a species. The sheet and the print show one line that says the companion is not chosen, and the player
+  can add one with the picker the app already has.
+- **Scope.** The import is the must. A character made in the app goes the same way if it is the same code path; the
+  agent says in the receipt which paths changed. A class whose default was a fixed species (the wolf, the horse of
+  the mounted classes) is in scope for the same rule; each pinned test that moves is named with its old and new
+  meaning. If the mounted classes need a ruling the operator has not given, they stay as they are and the agent
+  reports it.
+- **Files.** The agent finds them first and lists them in the receipt before it writes. Expected, by a word search
+  only: `src/rules_core/pilot_compute/companion.rs`, `apps/desktop/src-tauri/src/pf1_adapter.rs`,
+  `apps/desktop/src-tauri/src/character_hub.rs`, `apps/desktop/src-tauri/src/companion_catalog.rs`, the print block
+  of the companion, the import map under `crates/codex-ingest/src/pcg_import/`. No other agent changes code now.
+- **Done when.** (1) A test, red first, imports the druid sample's shape (nature bond, no companion) and finds no
+  companion stat block and no species. (2) The sheet and the print show the open line and no wolf; evidence as
+  section 6 of `workflow-instruction.md` says. (3) A companion the player selects still shows as before. (4) A file
+  that does name a companion still imports it, or the receipt says that the import never read one, with its command.
+  (5) CODEX-571 (a debug build aborts on a companion of level 0): the agent says if it has the same cause; it fixes it
+  only if the fix is in the files it already changes. (6) The screen-test rows that show a druid's companion run again
+  and are green; one new row covers the open line.
+- **Print.** A paper sheet may carry an empty line to fill in by pencil. The agent takes the smallest form that the
+  existing print block allows, and shows it in the receipt.
