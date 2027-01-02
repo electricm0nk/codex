@@ -1815,8 +1815,9 @@ export function CreateCharacterFields(props: {
           border: 'none',
           borderRadius: 8,
           color: 'var(--color-on-accent)',
-          cursor: submitting ? 'default' : 'pointer',
+          cursor: submitting || savedNotOpened !== null ? 'default' : 'pointer',
           marginTop: '1.5rem',
+          opacity: savedNotOpened !== null ? 0.5 : 1,
           padding: '0.6rem 1.25rem',
         }}
       >
