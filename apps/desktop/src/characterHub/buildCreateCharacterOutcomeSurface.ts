@@ -27,18 +27,16 @@ export interface DiagnosticGroup {
   messages: string[];
 }
 
-export interface CreateCharacterOutcomeSurface {
-  kind: 'saved' | 'blocked';
+export interface BlockedOutcomeSurface {
+  kind: 'blocked';
   headline: string;
   detail: string;
-  highlights: Array<{ label: string; value: string }>;
   diagnosticGroups: DiagnosticGroup[];
   rawDiagnostics: DiagnosticDto[];
 }
 
-function formatSigned(value: number): string {
-  return value >= 0 ? `+${value}` : String(value);
-}
+/** A saved character needs no text here: its sheet opens. */
+export type CreateCharacterOutcomeSurface = { kind: 'saved' } | BlockedOutcomeSurface;
 
 function groupLabelForDiagnosticId(id: string): string {
   if (id.startsWith('class_feature.')) return 'Class features not yet computed';
@@ -80,7 +78,7 @@ function honestGenericOnlySentence(context: CreateCharacterOutcomeContext): stri
 }
 
 /**
- * Maps a raw `Saved` / `Blocked` outcome to friendly copy. On `Blocked`, the
+ * Maps a raw `Blocked` outcome to friendly copy (`Saved` carries none). On `Blocked`, the
  * real diagnostics are surfaced verbatim (in `rawDiagnostics`) and, for the
  * headline narrative, grouped into `diagnosticGroups` — transparency, not a
  * generic "something went wrong," consistent with the engine's own
@@ -98,24 +96,7 @@ export function buildCreateCharacterOutcomeSurface(
   context: CreateCharacterOutcomeContext
 ): CreateCharacterOutcomeSurface {
   if (outcome.kind === 'Saved') {
-    const { snapshot } = outcome;
-    return {
-      kind: 'saved',
-      headline: `${outcome.summary.displayLabel} is ready`,
-      detail: outcome.startingWealthNote
-        ? `Your character was computed and saved. ${outcome.startingWealthNote}`
-        : 'Your character was computed and saved.',
-      highlights: [
-        { label: 'Armor Class', value: String(snapshot.baselineArmorClass) },
-        { label: 'Melee Attack Bonus', value: formatSigned(snapshot.baselineMeleeAttackBonus) },
-        { label: 'Base Attack Bonus', value: formatSigned(snapshot.baseAttackBonus) },
-        { label: 'Fortitude Save', value: formatSigned(snapshot.totalSaves.fortitude) },
-        { label: 'Reflex Save', value: formatSigned(snapshot.totalSaves.reflex) },
-        { label: 'Will Save', value: formatSigned(snapshot.totalSaves.will) },
-      ],
-      diagnosticGroups: [],
-      rawDiagnostics: [],
-    };
+    return { kind: 'saved' };
   }
 
   const rawDiagnostics = outcome.diagnostics;
@@ -131,7 +112,6 @@ export function buildCreateCharacterOutcomeSurface(
     kind: 'blocked',
     headline: "This build isn't ready yet",
     detail: 'The character engine could not fully compute this combination. Here is exactly what is still missing:',
-    highlights: [],
     diagnosticGroups,
     rawDiagnostics,
   };

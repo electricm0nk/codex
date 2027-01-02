@@ -2638,6 +2638,8 @@ export function CharacterSheet(props: {
   onCloned: () => void;
   /** SD-41 E3.5: an "Open <name>" banner under Skills opens that campaign's sheet; the argument is the campaign folder. */
   onOpenCampaign: (campaignDir: string) => void;
+  /** Shown in the sheet's alert when it opens: what was not saved with a new character. */
+  openingWarning?: string;
 }) {
   // SD-36 F4c: class labels, hit dice and skill ranks read the engine's served class roster;
   // re-render when it (or the announced fallback) is installed.
@@ -2691,7 +2693,7 @@ export function CharacterSheet(props: {
   // Covers every saved-character mutation this sheet can trigger (level-up,
   // add-equipment, add-spell) — one error slot, not three near-duplicates,
   // since only one mutation can be in flight from this sheet at a time.
-  const [mutationError, setMutationError] = useState<string | null>(null);
+  const [mutationError, setMutationError] = useState<string | null>(props.openingWarning ?? null);
   // Which way the open spell picker puts a spell into a spellbook; `null` for a class with no book.
   const [spellWayIn, setSpellWayIn] = useState<SpellWayInDto | null>(null);
   const [itemPickerOpen, setItemPickerOpen] = useState<

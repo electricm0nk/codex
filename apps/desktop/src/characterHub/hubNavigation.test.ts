@@ -2,7 +2,7 @@ import { assertEqual } from '../testSupport/asserts';
 import { readFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { loadCancelTarget } from './hubNavigation';
+import { afterCreate, loadCancelTarget } from './hubNavigation';
 
 const rows = [{ characterId: 'a' }, { characterId: 'b' }];
 
@@ -29,3 +29,30 @@ assertEqual(
   true,
   'opening a character from the Load list clears the entered-from-sheet mark',
 );
+
+// After a create: saved and opened = the sheet, holding what was read.
+const detail = { id: 'new' };
+const opened = afterCreate(true, { detail });
+assertEqual(opened.to, 'sheet', 'saved and opened: the sheet');
+assertEqual(opened.to === 'sheet' && opened.detail === detail, true, 'the sheet gets the detail that was read');
+// saved and not opened = the form, with a message that says both things and where the character is.
+const notOpened = afterCreate(true, { error: 'disk read failed' });
+assertEqual(
+  notOpened.to === 'form' ? notOpened.message : notOpened.to,
+  'The character is saved, but it could not be opened. Open it from Load Character. Reason: disk read failed',
+  'saved and not opened: the form says so',
+);
+// the player left the form while the save ran = no jump, opened or not.
+assertEqual(afterCreate(false, { detail }).to, 'nowhere', 'the player left the form: no jump to the sheet');
+assertEqual(afterCreate(false, { error: 'disk read failed' }).to, 'nowhere', 'the player left the form: no message either');
+
+// The wiring around it (no DOM here, so read as text). The Pathfinder form opens the sheet; Close goes to the Load list.
+assertEqual(page.includes('<CreateCharacterForm onCreated={openCreated} />'), true, 'the Pathfinder form opens the new character');
+const openCreated = page.slice(page.indexOf('async function openCreated'), page.indexOf("if (mode === 'landing')"));
+assertEqual(openCreated.split('loadSavedCharacterDetail(').length - 1, 1, 'one load of the new character');
+assertEqual(/setLoadFromSheet\(false\);[^}]*setSheet\([^;]*;\s*setSheetReturnMode\('load'\);\s*setMode\('sheet'\)/.test(openCreated), true, 'Close on the sheet goes to the Load list');
+// The form saves the bio, then Custom, then opens; a saved draft keeps Create disabled.
+const form = readFileSync(join(dirname(fileURLToPath(import.meta.url)), 'CreateCharacterForm.tsx'), 'utf8');
+const order = ['await createCharacterRuntime(', 'await updateCharacterBio(', 'await saveCharacterCustom(', 'await props.onCreated('].map((call) => form.indexOf(call));
+assertEqual(order.every((at, i) => at > (i === 0 ? 0 : order[i - 1])), true, 'create, bio, Custom, open: in that order');
+assertEqual(form.includes('disabled={submitting || savedNotOpened !== null || levels.length === 0}'), true, 'a saved draft cannot be created again');
