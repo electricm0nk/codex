@@ -276,6 +276,20 @@ and books; where the button takes the player today (P2); which Spells button and
 in P1 is where the lead's search found the word "withheld" in the form
 (`grep -rli withheld apps/desktop/src/characterHub`); the lead did not open the app.
 
+### A druid sample from the operator (2027-01-01)
+
+The operator put a new PCGen character file in the outbox for tests of druids: *"You can use this for testing
+druids."* It is in `$HOME/workspace/outbox/codex/samples/`, the newest `.pcg` file there
+(`ls -t "$HOME"/workspace/outbox/codex/samples/*.pcg | head -1`). The name of the character stays out of this repo,
+as in the STC-51 intake.
+
+Read from the file by the lead (`grep -a -E '^(CLASS:|RACE:|ALIGN|CAMPAIGN:)' <file>`): druid, class level 11; race
+undine; alignment CN; one book set plus a campaign of the operator's own. The file holds 3 `SPELLNAME:` lines
+(`grep -a -c '^SPELLNAME:' <file>`). The folder holds no PCGen export (`.txt`) for this character, so there is no
+PCGen sheet to compare with yet. The lead did not import the file into the app.
+
+Use: the cards for P3, P4 and P5 take this character as their test case (import, the Spells view, the print).
+
 ### P3, the lead's read (2027-01-01, asked by the operator)
 
 Operator, 2027-01-01: he suspects the druid problem is the same for every caster of that kind, and asked for a read
