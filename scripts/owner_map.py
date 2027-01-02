@@ -35,9 +35,10 @@ REPO = Path(__file__).resolve().parents[1]
 MAP_FILE = "scripts/owner-map.toml"
 NO_RULE = "NO RULE"
 EVENT_FILE = re.compile(r"docs/retro/events/([^/]+)\.jsonl")
-PACKAGE = re.compile(r"docs/stc/stc-\d[^/]*")
-SCOPE_HELP = """Put exactly one such line in the pull request body, then re-run the failed job:
-  Write-scope: <part> [<part>...] [docs/stc/<your package folder>]
+PACKAGES = "docs/stc"
+PACKAGE = re.compile(PACKAGES + "/stc-[^/]+")
+SCOPE_HELP = f"""Put exactly one such line in the pull request body, then re-run the failed job:
+  Write-scope: <part> [<part>...] [{PACKAGES}/<your package folder>]
   Write-scope: lead <reason>      (only a join or a package pull request)
 `python3 scripts/owner_map.py place <file>` prints the part of a file."""
 WILDCARD = {"**/": "(?:.*/)?", "**": ".*", "*": "[^/]*", "?": "[^/]"}
@@ -139,7 +140,7 @@ def outside(repo, base, parts, package):
             raise ValueError(f"no part {p!r}; the parts are: {', '.join(names)}")
     package = package and package.removesuffix("/")
     if package and not PACKAGE.fullmatch(package):
-        raise ValueError(f"{package!r} is not a package folder (docs/stc/stc-<number>-<name>)")
+        raise ValueError(f"{package!r} is not a package folder ({PACKAGES}/stc-<number>-<name>)")
     actor = os.environ.get("RETRO_ACTOR")
     own_event = actor and slugify(actor)
     foreign = []

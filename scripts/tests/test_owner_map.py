@@ -2,12 +2,12 @@
 
     python3 -m unittest -v scripts/tests/test_owner_map.py
 
-The rules run on a small git repo in a temp dir, with one fault or foreign change planted per case; the last class reads the real repo.
+The rules run on a small git repo in a temp dir, with one fault or foreign change planted per case; the last class
+reads the real repo.
 """
 import io, os, subprocess, sys, tempfile, unittest
 from contextlib import redirect_stderr, redirect_stdout
 from pathlib import Path
-from unittest import mock
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 import owner_map as om  # noqa: E402
@@ -50,10 +50,18 @@ class TempRepo(unittest.TestCase):
         (self.repo / "scripts/owner-map.toml").write_text(text)
         subprocess.run(["git", "add", "--", *files], cwd=self.repo, check=True)
 
-    def run_cli(self, *argv, broad=("Cargo.toml",)):
-        out = io.StringIO()
-        with redirect_stdout(out), redirect_stderr(out):
-            code = om.main(argv, repo=self.repo, broad=broad)
+    def run_cli(self, *argv, broad=("Cargo.toml",), **env):
+        """Runs with only `env` of the variables the tool reads."""
+        out, before = io.StringIO(), dict(os.environ)
+        for k in ("RETRO_ACTOR", "PR_BODY"):
+            os.environ.pop(k, None)
+        os.environ.update(env)
+        try:
+            with redirect_stdout(out), redirect_stderr(out):
+                code = om.main(argv, repo=self.repo, broad=broad)
+        finally:
+            os.environ.clear()
+            os.environ.update(before)
         return code, out.getvalue()
 
 
@@ -127,13 +135,11 @@ class Planted(TempRepo):
 class WriteScope(TempRepo):
     """`check`: what a session changed since the base, held against the parts it names."""
     EVENTS = "docs/retro/events/"
+    PACKAGES = "docs/stc"
+    MINE = PACKAGES + "/stc-mine"
 
     def setUp(self):
         super().setUp()
-        env = {k: v for k, v in os.environ.items() if k not in ("RETRO_ACTOR", "PR_BODY")}
-        patcher = mock.patch.dict(os.environ, env, clear=True)
-        patcher.start()
-        self.addCleanup(patcher.stop)
         self.tree([self.EVENTS + "other.jsonl", "scripts/owner-map.toml"], MAP)
         self.commit()
         self.git("branch", "base")
@@ -150,12 +156,11 @@ class WriteScope(TempRepo):
             (self.repo / f).parent.mkdir(parents=True, exist_ok=True)
             (self.repo / f).write_text(text)
 
-    def check(self, *parts, base="base", more=()):
-        return self.run_cli("check", *(a for p in parts for a in ("--part", p)), "--base", base, *more)
+    def check(self, *parts, base="base", more=(), **env):
+        return self.run_cli("check", *(a for p in parts for a in ("--part", p)), "--base", base, *more, **env)
 
     def pr(self, body):
-        with mock.patch.dict(os.environ, PR_BODY=body):
-            return self.run_cli("check", "--pr-body", "--base", "base")
+        return self.run_cli("check", "--pr-body", "--base", "base", PR_BODY=body)
 
     def test_a_committed_an_uncommitted_and_an_untracked_foreign_file_are_each_named_with_their_owner(self):
         self.write("src/sp_x.rs", "src/lib.rs")
@@ -185,13 +190,13 @@ class WriteScope(TempRepo):
         self.assertEqual(self.check("space"), (1, "new_folder/x.rs belongs to NO RULE, outside space\n"))
 
     def test_the_sessions_own_package_folder_passes_and_another_does_not(self):
-        self.write("docs/stc/stc-07-mine/a.md", "docs/stc/stc-08-other/a.md", "docs/stc/stc-07-mine-too/a.md")
-        for folder in ("docs/stc/stc-07-mine", "docs/stc/stc-07-mine/"):
+        self.write(*(f"{self.PACKAGES}/{f}/a.md" for f in ("stc-mine", "stc-other", "stc-mine-too")))
+        for folder in (self.MINE, self.MINE + "/"):
             code, out = self.check("space", more=("--package", folder))
             self.assertEqual(code, 1)
             self.assertEqual([l.split()[0] for l in out.splitlines()],
-                             ["docs/stc/stc-07-mine-too/a.md", "docs/stc/stc-08-other/a.md"])
-        for bad in ("docs/stc", "docs/stc/", "docs", "src", "docs/stc/stc-07-mine/../stc-08-other", "docs/stc/.."):
+                             [f"{self.PACKAGES}/{f}/a.md" for f in ("stc-mine-too", "stc-other")])
+        for bad in (self.PACKAGES, self.PACKAGES + "/", "docs", "src", self.MINE + "/../stc-other", self.PACKAGES + "/.."):
             self.assertEqual(self.check("space", more=("--package", bad))[0], 2, bad)
 
     def test_the_sessions_own_event_file_passes_and_another_actors_does_not(self):
@@ -201,8 +206,7 @@ class WriteScope(TempRepo):
         code, out = self.check("space")
         self.assertEqual((code, [l.split()[0] for l in out.splitlines()]),
                          (1, [self.EVENTS + f for f in ("deep/x.jsonl", "other.jsonl", "x.py")]))
-        with mock.patch.dict(os.environ, RETRO_ACTOR="Other"):
-            self.assertNotIn("other.jsonl", self.check("space")[1], "the file this actor already had at the base")
+        self.assertNotIn("other.jsonl", self.check("space", RETRO_ACTOR="Other")[1], "the file this actor already had")
 
     def test_a_session_cannot_widen_its_part_in_its_own_map(self):
         self.write("src/lib.rs")
@@ -229,16 +233,16 @@ class WriteScope(TempRepo):
         self.assertIn("book:{book}", self.check("spcae")[1], "the message lists the parts")
 
     def test_the_pull_request_body_names_the_parts_and_the_package(self):
-        self.write("src/sp_x.rs", "docs/stc/stc-07-mine/a.md")
-        self.assertEqual(self.pr("Text.\r\n\r\nWrite-scope: space docs/stc/stc-07-mine\r\nMore.\r\n")[0], 0)
-        self.assertEqual(self.pr("Write-scope: shell, space, docs/stc/stc-07-mine/")[0], 0)
+        self.write("src/sp_x.rs", self.MINE + "/a.md")
+        self.assertEqual(self.pr(f"Text.\r\n\r\nWrite-scope: space {self.MINE}\r\nMore.\r\n")[0], 0)
+        self.assertEqual(self.pr(f"Write-scope: shell, space, {self.MINE}/")[0], 0)
         self.assertEqual(self.pr("Write-scope: space")[0], 1, "the package is not named")
-        self.assertEqual(self.pr("Write-scope: shell docs/stc/stc-07-mine")[0], 1)
+        self.assertEqual(self.pr(f"Write-scope: shell {self.MINE}")[0], 1)
 
     def test_a_pull_request_body_without_one_usable_line_fails_and_says_what_to_add(self):
         for body in ("", "Text only.", "The Write-scope: space line is missing", "Write-scope:", "Write-scope: lead",
                      "Write-scope: <parts>", "Write-scope: space\nWrite-scope: lead two lines", "Write-scope:\nspace",
-                     "Write-scope: docs/stc/stc-07-mine", "Write-scope: leader of all"):
+                     "Write-scope: " + self.MINE, "Write-scope: leader of all"):
             code, out = self.pr(body)
             self.assertEqual(code, 2, body)
             self.assertIn("Write-scope: lead <reason>", out, body)
