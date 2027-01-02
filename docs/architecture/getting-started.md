@@ -173,13 +173,18 @@ so no shell needs to stay attached between calls.
 
 ```bash
 export RUN_DESKTOP_AGENT=<your-unique-id>   # REQUIRED if any other agent might also drive the app —
-                                             # omitting it makes you 'default', and two 'default' agents
-                                             # collide (same DISPLAY, same state file, same logs)
+                                             # omitting it makes you 'default', and two agents with one
+                                             # name collide (same state file, same logs)
 ./.claude/skills/run-desktop/driver.sh launch
 ./.claude/skills/run-desktop/driver.sh screenshot /tmp/01-hub.png
 ./.claude/skills/run-desktop/driver.sh click 1103 137
 ./.claude/skills/run-desktop/driver.sh stop
 ```
+
+`launch` claims a free X display and records it in the agent's state file, so agents with different names
+can run side by side. A cold build needs no timeout variable: the launch limit
+(`RUN_DESKTOP_LAUNCH_TIMEOUT`, default 900 s) does not count the time the build runs, and the build has its
+own limit (`RUN_DESKTOP_BUILD_TIMEOUT`, default 3600 s).
 
 **Do not run the desktop app (human or headless path) concurrently with `scripts/verify.sh`** — both
 build against Cargo caches that are not safe to share under concurrent writers on this box.

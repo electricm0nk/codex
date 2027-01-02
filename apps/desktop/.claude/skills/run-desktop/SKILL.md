@@ -51,11 +51,11 @@ npm run tauri:check # cargo check --manifest-path src-tauri/Cargo.toml
 ./.claude/skills/run-desktop/driver.sh launch
 ```
 
-Starts Xvfb on `:99`, runs `npx tauri dev`, waits for the binary process
-to exist and for a window titled "Codex" to appear, then
-writes `/tmp/run-desktop-driver.state`. Every subsequent subcommand is a
-short, independent invocation that reads that state file — there is no
-persistent driver process to keep a shell attached to.
+Starts Xvfb on a free display, runs `npx tauri dev`, waits for the binary
+process to exist and for a window titled "Codex" to appear, and records the
+display and the pids in `/tmp/run-desktop-driver-<agent>.state`. Every
+subsequent subcommand is a short, independent invocation that reads that state
+file — there is no persistent driver process to keep a shell attached to.
 
 ```bash
 ./.claude/skills/run-desktop/driver.sh screenshot /tmp/shot.png   # PNG of the window, exactly its content
@@ -81,7 +81,7 @@ persistent driver process to keep a shell attached to.
 | `geometry` | Prints window position + size. |
 | `logs [n]` | Tails the `npx tauri dev` output log. |
 | `diagnose` | App-process liveness on our display, the full window inventory with each `WM_NAME`, and the launch-log tail. Every `launch` failure path prints this automatically, **before** cleanup runs. |
-| `stop` | Kills the app binary, Vite, and Xvfb by pattern match; removes the state file. Safe to call even if nothing is running. |
+| `stop` | Kills the app, Vite and Xvfb that this agent's state file names; removes the state file. Safe to call even if nothing is running. |
 
 Example end-to-end sequence (create a character, confirm it computed):
 
@@ -138,8 +138,8 @@ ui-smoke litter written through the real `app_data_dir`).
 **Every dispatched desktop agent must export `RUN_DESKTOP_AGENT` to a value
 unique to itself before invoking `driver.sh`.** If you omit it, you are
 `default` — and so is anyone else who omits it. Two agents sharing `default`
-collide: same `DISPLAY`, same state file, same logs, and one agent's
-`launch`/`stop` can kill the other's running app. This is not hypothetical —
+collide: same state file, same logs, and one agent's `launch`/`stop` kills
+the other's running app. This is not hypothetical —
 it collided twice in tranche/7, on a mechanism that had already existed for a
 week (`docs/retro/tranche-7-retrospective.md` §4.1, §6.3).
 
@@ -149,32 +149,25 @@ summary, before relying on it):**
 - `AGENT_ID="${RUN_DESKTOP_AGENT:-default}"` — the whole isolation scheme
   keys off this one variable, and its default is the literal string
   `default`.
-- `DISPLAY_NUM` is derived deterministically from `AGENT_ID`: `default`→`:99`,
-  `frontend`→`:96`, `backend`→`:97`, `qa`→`:98`; any other `AGENT_ID` hashes
-  via `cksum` into `:60`–`:89`, so two arbitrary distinct names land on
-  different X displays with overwhelming probability but no absolute
-  guarantee (a hash collision between two unrelated agent names is possible,
-  though not observed in this program).
+- **The display is claimed at launch, not derived from the name.**
+  `Xvfb -displayfd` takes a free display and the driver writes its number to
+  the agent's state file. Two different names never share one. An agent with no
+  state file has no display and no app: `_display_num` and `_app_pid` print
+  nothing, whatever other agents run.
+- **The dev port follows the display:** `14200 + DISPLAY_NUM`; `default` keeps
+  1420.
 - State, launch log, Xvfb log, and the default isolated app-data root are
   all namespaced by `AGENT_ID`: `/tmp/run-desktop-driver-${AGENT_ID}.state`,
   `.tauri-dev.log`, `.xvfb.log`, `.appdata/`.
-- The `stop`/cleanup kill loop (`kill_our_codex_processes`) only kills a
-  `target/debug/codex` process whose own `/proc/<pid>/environ` has
-  `DISPLAY=:$DISPLAY_NUM` matching *this* agent's display — so a correctly
-  distinct `RUN_DESKTOP_AGENT` genuinely prevents one agent's `stop` from
-  reaping another's app.
-- **Closed 2026-08-11** (was: "known gap, still live"). The *readiness* poll
-  inside `cmd_launch` used to use an unfiltered `pgrep -f "target/debug/codex"`,
-  so a sibling agent's already-running app satisfied it before your own binary
-  had started — and the window search then burned its whole budget on an empty
-  display. Readiness now goes through `our_app_pids()`, which filters every
-  candidate by its own `DISPLAY` environ exactly as the kill loop does, and
-  matches on the executable's name rather than a path (a dispatched agent with
-  its own `CARGO_TARGET_DIR` builds the binary outside `target/debug/`, where
-  the old pattern matched nothing at all). Covered by
-  `scripts/tests/test_run_desktop_driver.sh` cases 1-2 and by the
-  `driver-selftest` stage of `scripts/verify.sh`. See
-  `docs/stc/stc-29-corpus-wide-catch-up-lanes/decisions.md` Decision 43.
+- `launch` puts `RUN_DESKTOP_AGENT` in the environment of everything it starts.
+  Readiness, `_app_pid` and `stop` accept a process only when its own
+  `/proc/<pid>/environ` carries this agent's name (and, for the app, this
+  display). So an old state file whose pid or display number is in use again by
+  another agent does no harm.
+- Covered by `scripts/tests/test_run_desktop_driver.sh` (cases 0 to 3 and 9) and
+  the `driver-selftest` stage of `scripts/verify.sh`.
+- Not covered: two agents with the SAME name. And an X server whose state file
+  was deleted by hand stays until someone kills it.
 
 **Practical rule:** pick a short, stable, role-named value —
 `RUN_DESKTOP_AGENT=frontend`, `RUN_DESKTOP_AGENT=qa`, or the dispatched
@@ -314,10 +307,16 @@ and spent their budgets on a nonexistent app bug (Decision 43).
   error and not a cause of anything. It appears on every successful launch on a
   headless box: there is no GPU under Xvfb, so WebKitGTK falls back to software
   rendering and carries on. Ignore it.
-- **`Timed out waiting for the app process to start`**: the binary never
-  started. The `diagnose` log tail names the real reason. Two common ones:
+- **`Timed out after Ns waiting for the app process to start`**: the build is
+  over and the binary never started. The limit is `RUN_DESKTOP_LAUNCH_TIMEOUT`
+  (default 900 s), and time in which `cargo` or `rustc` runs below this launch
+  does not count, so a cold build needs no larger value. The
+  `diagnose` log tail names the real reason. Two common ones:
   a build error (look for `error[`), or the `beforeDevCommand` (vite) dying —
   `Killed` there means the OOM killer, see the memory note below.
+- **`The build ran longer than Ns`**: the build has its own limit,
+  `RUN_DESKTOP_BUILD_TIMEOUT` (default 3600 s). Raise it only if the log tail
+  shows the build still moving. A wait for another cargo's lock counts as build.
 - **`App process exited before a window ... appeared`**: the binary really did
   die. Look for `panicked at` in the log tail. `Failed to initialize gtk
   backend!` means the process had no usable `DISPLAY` — check that Xvfb for
