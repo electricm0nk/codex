@@ -22,7 +22,7 @@ screen-test rows for the changed screens ran on the built app: `artifacts/epic_7
   {"system": "pathfinder-1e", "since": "0.52", "text": "The new-character form no longer shows a list of creatures held back by rule as \"Races not offered\"."},
   {"system": "pathfinder-1e", "since": "0.52", "text": "Create Character now opens the new character's sheet."},
   {"system": "pathfinder-1e", "since": "0.52", "text": "When you pick a class that prepares from its whole class list, such as a druid or a cleric, the new-character form says so instead of asking you to choose spells."},
-  {"system": "pathfinder-1e", "since": "0.52", "text": "The Spells tab of such a class lists every spell it can cast, with its description, in one folding section per spell level."},
+  {"system": "pathfinder-1e", "since": "0.52", "text": "The Spells tab of such a class lists every spell it can cast, in one folding section per spell level, with each spell's description, or a line that says the app has none."},
   {"system": "pathfinder-1e", "since": "0.52", "text": "The printed sheet puts each spell on its own line with its tick boxes; a class that prepares from its whole list gets every spell it can cast."},
   {"system": "pathfinder-1e", "since": "0.52", "text": "Some feats and class features that no character could meet can now be met, and some limits that never applied now do: Extra Stamina can be taken at most three times."},
   {"system": "pathfinder-1e", "since": "0.52", "text": "A sleuth's luck points now show on the sheet and the print, and count in the combined pool with grit and panache."},
@@ -96,7 +96,9 @@ Three cards are open:
 Found and not fixed here, each with its command on its card:
 
 - A feat that adds spells to a class list (the druid sample has one) is not applied.
-- Four druid spells have no readable name or no text in the spell list (CODEX-562).
+- Four druid spells have no readable name in the spell list, and 12 druid spells of levels 0 to 6 have no description
+  in the app (for two of them, Ice Spears and Planar Inquiry, a second book holds a text). CODEX-562;
+  `artifacts/epic_2/E2.3_cycle_receipt.md`.
 - A debug build aborts when a Human druid's first level is added at creation; by reading, a release build is not
   affected (CODEX-571).
 - After a level-up, a feat, a spell add or a skill save the sheet forgets traits and alternate racial traits until the
