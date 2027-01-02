@@ -292,7 +292,7 @@
       "noHeadingMarkers": true,
       "forbid": ["H2", "Races not offered"],
       "selectsNonEmpty": ["character-race", "Class to add"],
-      "notes": "This is the item-8-class check that historically catches the race-select-empty defect (see the harness spec's own precedent): the race select must carry more than zero <option>s, not merely render. The form lists no withheld races ('Races not offered'). Brief 1 F1: the operator saw a stray 'H2' before the title; `headingExact` requires a heading reading exactly 'Create a character' and `forbid: H2` fails on any 'H2' text. Neither sees CSS ::before content (innerText/textContent exclude it), which is where the Ayu Mirage community theme's `h2:before { content: \"H2 \" }` put it; `noHeadingMarkers` reads the computed ::before content (uiProbe headingMarkers) and the theme bridge stylesheet now switches the markers off. The class select now lives in the Levels panel (LevelsPanel.tsx) with aria-label 'Class to add', and the probe names a select by its aria-label before its id, so the row requires 'Class to add' (id character-class) non-empty. settleMs 300000: the first Create visit loads the class roster from the whole corpus (the dev build reads data/corpus since CODEX-122); in the full run on test-02 the form still read 'Loading classes from the rules engine…' after the default 12 s budget, and on test-01 the row was green once it waited 240 s."
+      "notes": "This is the item-8-class check that historically catches the race-select-empty defect (see the harness spec's own precedent): the race select must carry more than zero <option>s, not merely render. The form lists no withheld races ('Races not offered'). Brief 1 F1: the operator saw a stray 'H2' before the title; `headingExact` requires a heading reading exactly 'Create a character' and `forbid: H2` fails on any 'H2' text. Neither sees CSS ::before content (innerText/textContent exclude it), which is where the Ayu Mirage community theme's `h2:before { content: \"H2 \" }` put it; `noHeadingMarkers` reads the computed ::before content (uiProbe headingMarkers) and the theme bridge stylesheet now switches the markers off. The class select now lives in the Levels panel (LevelsPanel.tsx) with aria-label 'Class to add', and the probe names a select by its aria-label before its id, so the row requires 'Class to add' (id character-class) non-empty. settleMs 300000: the first Create visit loads the class roster from the whole corpus (the dev build reads data/corpus); in the full run on test-02 the form still read 'Loading classes from the rules engine…' after the default 12 s budget, and on test-01 the row was green once it waited 240 s."
     },
     {
       "id": "create-character-race-picker-monster-group",
@@ -6352,14 +6352,15 @@
         {"op": "click", "target": "Add level"},
         {"op": "click", "target": "Create character"},
         {"op": "click", "target": "Weapons"},
-        {"op": "click", "target": "Spells"}
+        {"op": "click", "target": "Spells"},
+        {"op": "wait", "ms": 15000}
       ],
       "settleMs": 120000,
       "marker": "Druid level 1",
       "expect": ["Level 0", "Create Water", "Druid level 0", "Level 1", "Entangle", "Components:"],
       "forbid": ["Codex-Named", "Add Spell", "No spells selected yet.", "Druid level 2"],
       "allowGlobalForbid": ["failure"],
-      "notes": "An Elf Druid 1 (Wisdom 12) picked no spell: the Spells tab lists the druid's whole class list at the levels it can cast, each spell under its level heading with its description, and offers no Add Spell. allowGlobalForbid 'failure': spell texts use the word. The race is Elf, not Human: a debug build aborts when a Human druid's first level is added (the gains-per-level line asks for a level 0 companion, a debug assertion in pilot_compute/companion.rs; a release build has no such check)."
+      "notes": "An Elf Druid 1 (Wisdom 12) picked no spell: the Spells tab lists the druid's whole class list at the levels it can cast, each spell under its level heading with its description, and offers no Add Spell. The 15 s wait lets the webview paint the list: without it the text was there and the screenshot still showed the empty headings. allowGlobalForbid 'failure': spell texts use the word. The race is Elf, not Human: a debug build aborts when a Human druid's first level is added (the gains-per-level line asks for a level 0 companion, a debug assertion in pilot_compute/companion.rs; a release build has no such check)."
     },
     {
       "id": "create-skill-feat-with-its-skill-creates",
