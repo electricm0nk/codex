@@ -35,9 +35,9 @@ REPO_ROOT = Path(__file__).resolve().parents[3]
 VALIDATOR = REPO_ROOT / "scripts" / "tranche" / "validate-tranche-notes.py"
 
 
-def _run_validator(*args: str, cwd: Path) -> subprocess.CompletedProcess:
+def _run_validator(*args: str, cwd: Path, validator: Path = VALIDATOR) -> subprocess.CompletedProcess:
     return subprocess.run(
-        [sys.executable, str(VALIDATOR), *args],
+        [sys.executable, str(validator), *args],
         cwd=cwd,
         capture_output=True,
         text=True,
@@ -62,7 +62,17 @@ def _write_release_notes(path: Path, body: str) -> None:
 
 def _valid_notes_body() -> str:
     sections = "\n\n".join(f"## {name}\n\n- _placeholder line._" for name in REQUIRED_SECTIONS)
-    return sections + "\n"
+    return f"---\nbundle_id: STC-7\n---\n\n{sections}\n".replace(
+        "## User-Visible Changes", _player_part([_change()]) + "\n## User-Visible Changes"
+    )
+
+
+def _change(**over) -> dict:
+    return {"system": "pathfinder-1e", "since": "0.7", "text": "Every feat prints its rules text."} | over
+
+
+def _player_part(changes) -> str:
+    return f"## What changed for a player\n\n```json player-changes\n{json.dumps(changes)}\n```\n"
 
 
 def _valid_manifest_yaml(tranche_id: str = "2.5") -> str:
@@ -305,6 +315,95 @@ class ManifestValidationTest(unittest.TestCase):
                 any("order" in e.lower() for e in report["errors"]),
                 f"expected order error, got: {report['errors']}",
             )
+
+
+class PlayerPart(unittest.TestCase):
+    """The program-readable player part: one block, three keys, player words, a build of this package."""
+
+    def _report(self, body: str, game_system_rs: str | None = "") -> dict:
+        """Check `body`. `game_system_rs` replaces the repo's system file: None = no such file."""
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            notes = root / "release-notes.md"
+            _write_release_notes(notes, body)
+            validator = VALIDATOR
+            if game_system_rs != "":
+                _Workspace(root)
+                validator = root / "scripts" / "tranche" / VALIDATOR.name
+                if game_system_rs is not None:
+                    _write_release_notes(root / "src" / "rules_core" / "game_system.rs", game_system_rs)
+            result = _run_validator("--release-notes-path", str(notes), cwd=root, validator=validator)
+            report = json.loads(result.stdout.strip().splitlines()[-1])
+            self.assertEqual(result.returncode == 0, report["status"] == "ok")
+            return report
+
+    def _with(self, part: str, **kw) -> dict:
+        return self._report(_valid_notes_body().replace(_player_part([_change()]), part), **kw)
+
+    def assertRefused(self, report: dict, reason: str) -> None:
+        self.assertEqual(report["status"], "error")
+        self.assertIn(reason, " ".join(report["errors"]))
+
+    def test_good_parts_pass_and_are_counted(self) -> None:
+        for changes in (
+            [],
+            [_change()],
+            [_change(since="0.7.209"), _change(system="starfinder-1e")],
+            [_change(system="all"), _change(system="rule-packs"), _change(text="x" * 300)],
+        ):
+            report = self._with(_player_part(changes))
+            self.assertEqual((report["status"], report["player_changes"]), ("ok", len(changes)), report)
+
+    def test_a_missing_doubled_or_misplaced_part_fails(self) -> None:
+        good = _player_part([_change()])
+        block = good.split("\n\n", 1)[1]
+        for part in ("", good + good, good + block, "## What changed for a player\n\nSee above.\n"):
+            self.assertRefused(self._with(part), "one '## What changed for a player' section")
+        self.assertRefused(self._report(self._without_part() + "\n" + good), "between")
+
+    def _without_part(self) -> str:
+        return _valid_notes_body().replace(_player_part([_change()]), "")
+
+    def test_an_unreadable_block_fails(self) -> None:
+        good = _player_part([_change()])
+        self.assertRefused(self._with(good.replace("}]", "},]")), "not JSON")
+        self.assertRefused(self._with(_player_part({"changes": []})), "JSON list")
+
+    def test_a_bad_entry_fails(self) -> None:
+        for bad, reason in (
+            ({"system": "pathfinder"}, "system must be"),
+            ({"system": ["all"]}, "system must be"),
+            ({"since": "0.6"}, "since must be"),
+            ({"since": "next"}, "since must be"),
+            ({"since": 0.7}, "since must be"),
+            ({"text": ""}, "text must hold"),
+            ({"text": "x" * 301}, "text must hold"),
+            ({"text": 7}, "text must hold"),
+            ({"text": f"Fixed CODEX-{7}."}, "player words"),
+            ({"text": "As D-34 says."}, "player words"),
+            ({"text": "Card E12.3 landed."}, "player words"),
+            ({"text": "See docs/packs/README.md."}, "player words"),
+            ({"text": "The `marks` list."}, "player words"),
+            ({"text": "two\nlines"}, "player words"),
+            ({"kind": "fix"}, "exactly the keys"),
+        ):
+            with self.subTest(bad):
+                self.assertRefused(self._with(_player_part([_change(**bad)])), reason)
+        self.assertRefused(self._with(_player_part(["text"])), "exactly the keys")
+
+    def test_the_notes_need_a_package_number(self) -> None:
+        self.assertRefused(self._report(_valid_notes_body().replace("bundle_id: STC-7", "")), "bundle_id")
+
+    def test_system_ids_come_from_the_system_file(self) -> None:
+        source = (
+            "    pub const fn id(self) -> &'static str {\n        match self {\n"
+            '            GameSystem::New => "new-system",\n        }\n    }\n'
+        )
+        part = _player_part([_change(system="new-system")])
+        self.assertEqual(self._with(part, game_system_rs=source)["status"], "ok")
+        self.assertRefused(self._with(_player_part([_change()]), game_system_rs=source), "system must be")
+        for broken in (None, "// no ids\n", source.replace('"new-system"', "NEW_ID")):
+            self.assertRefused(self._with(part, game_system_rs=broken), "game_system.rs")
 
 
 if __name__ == "__main__":

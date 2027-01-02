@@ -206,6 +206,23 @@ REQUIRED_NOTES_SECTIONS = [
 
 The same seven headers (as literal `## `-prefixed strings, order-checked) are independently re-declared in `scripts/release/check_promotion_evidence.py`'s `REQUIRED_NOTE_SECTIONS` and `scripts/release/_lib-gates.sh`'s `REQUIRED_NOTE_SECTIONS` bash array — three separate lists kept in sync by convention, not shared import (the Python promotion-gate checker is deliberately stdlib-only).
 
+### The player part
+
+The notes of `docs/stc/current-release.json` also hold one section `## What changed for a player`, between "Summary" and "User-Visible Changes", with one fenced block a program can read:
+
+````markdown
+```json player-changes
+[
+  {"system": "pathfinder-1e", "since": "0.51.209", "text": "Every feat prints its rules text."}
+]
+```
+````
+
+- Exactly three keys per object. `system`: an id of a built-in system, `rule-packs` or `all`. `since`: `0.<package number>` (the first build of that line) or `0.<package number>.<build>`; the package number is the one in the notes' `bundle_id`. `text`: one line in player words, 300 characters at most, with no card, package or decision id, no repo path and no code mark.
+- `[]` means that nothing changed for a player. A missing section, a second block or a block in another section fails.
+- `scripts/tranche/validate-tranche-notes.py` checks it, so the pull request check (`check-release-manifest.yml`) and the build (`publish-tester-release.yml`) both refuse notes without it. It is not in the three lists above. The checker reads the system ids from `GameSystem::id` in `src/rules_core/game_system.rs` at run time; if it cannot read every id it fails.
+- To lift the block out: `awk '/^```json player-changes$/{f=1;next} /^```$/{f=0} f' <release-notes.md>`.
+
 ## The release-line and promotion ids
 
 Both ids are named by function. Installed apps are on 0.45 or newer, whose schemas accept any `tranche_id` string, so no old id is kept for them.
@@ -229,8 +246,8 @@ Bundle targets, per `tauri.conf.json`: `deb`, `appimage` (Linux), `msi`, `nsis` 
 | `scripts/release/write_release_manifest.py` | Builds and writes a schema-conformant `update-manifest.json`, computing AppImage/deb/MSI/DMG sha256+size from disk (schema 1.2.0 with a `linux_deb` block when a `.deb` is staged; 1.3.0 with a `windows_nsis` block when the NSIS installer is staged). | `publish-tester-release.yml` (linux publish job and `finalize`). |
 | `scripts/release/test-promotion-gates.test.sh` | Bash self-test for `promote-alpha-to-beta.sh` / `promote-beta-to-stable.sh` against a stubbed `gh`. | Run manually; not wired into any workflow. |
 | `scripts/release/__tests__/test-write-release-manifest.test.sh` | Bash self-test for `write_release_manifest.py` / `validate_manifest.py` round-trip, including a malformed-sha256 negative case. | Run manually. |
-| `scripts/tranche/validate-tranche-notes.py` | Validates a tranche manifest YAML + its bound release-notes.md (required sections, order, non-empty). | `publish-tester-release.yml`'s `Resolve and validate tranche release notes` step. |
-| `scripts/tranche/tests/test_validate_tranche_notes.py` | `unittest`-based test suite for `validate-tranche-notes.py`. | Run manually. |
+| `scripts/tranche/validate-tranche-notes.py` | Validates a tranche manifest YAML + its bound release-notes.md (required sections, order, non-empty, and the player part). | `publish-tester-release.yml`'s `Resolve and validate tranche release notes` step; `check-release-manifest.yml`. |
+| `scripts/tranche/tests/test_validate_tranche_notes.py` | `unittest`-based test suite for `validate-tranche-notes.py`. | `release-tooling-tests.yml`. |
 | `tools/ci/branch-promotion-guard.sh` | Defines `verify_promotion_source()`; sourceable for tests or directly runnable as the Action step body. | `allow-only-develop-into-test.yml`, `allow-only-test-into-main.yml`; unit-tested by `tools/ci/test_branch_promotion_guard.sh`. |
 | `tools/ci/test_branch_promotion_guard.sh` | Unit tests for `verify_promotion_source()` — moved here from the `sd16-e5-f1` test directory by SD-36 Epic C2. | Run manually; the same function it tests is exercised live by the `allow-only-*` workflows. |
 | `tools/release/check_release_manifest.py` | Validates release-manifest.json files against the legacy `tools/release/release-manifest.schema.json` shape plus tranche_id/release_notes_path coherence against the working tree. | `check-release-manifest.yml`, `full-test-lane.yml`. |
@@ -262,7 +279,7 @@ All Python validators that call `jsonschema.validate`/`Draft202012Validator` nee
 | `check-release-manifest.yml` | `pull_request` → `develop`, `test`, `main` (path-filtered) | `contents: read`, `pull-requests: read` | none declared |
 | `full-test-lane.yml` | `workflow_dispatch` | `contents: read`, `pull-requests: read` | `full-test-lane-${{ github.ref }}`, `cancel-in-progress: true` |
 | `linux-build-check.yml` | `workflow_dispatch`, and `pull_request` / `push` path-filtered to the two Linux build workflows and `tools/release/check_glibc_floor.py` | `contents: read` | none declared |
-| `release-tooling-tests.yml` | `pull_request` and `push` to `develop` (path-filtered: `tools/release/**`, `scripts/release/**`, `schemas/update/**`, `docs/stc/current-release.json`, the publish workflow) | `contents: read` | none declared |
+| `release-tooling-tests.yml` | `pull_request` and `push` to `develop` (path-filtered: `tools/release/**`, `scripts/release/**`, `scripts/tranche/**`, `src/rules_core/game_system.rs`, `schemas/update/**`, `docs/stc/current-release.json`, the publish workflow) | `contents: read` | none declared |
 
 `publish-tester-release.yml` remains the only workflow that runs on every commit to `develop`/`main` with no `concurrency:` block — two pushes to `develop` in quick succession can run two full `finalize` jobs concurrently, each pushing to the shared `update-index` branch (mitigated only by each push being a fast-forward-or-fail `git push origin HEAD:update-index`, not by the workflow itself serializing runs). `full-test-lane.yml` is the only workflow with an explicit `concurrency:` group.
 

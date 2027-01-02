@@ -10,6 +10,10 @@ Doctrine (programs/codex/requirements/SD-16-feedback-loop-and-self-update-harden
     titles, branch names, or file paths.
   - The referenced release-notes.md must contain every required H2 section,
     in canonical order, with no empty section.
+  - The notes hold one "What changed for a player" section, after "Summary" and
+    before "User-Visible Changes", with one fenced block ```json player-changes:
+    a JSON list, one object per change, with exactly the keys system, since and
+    text. An empty list says: nothing changed for a player.
   - The validator refuses to invent, fall back to defaults, or coerce partial
     inputs into success. It exits non-zero on any failure and always prints a
     final single-line JSON report on stdout.
@@ -37,6 +41,23 @@ REQUIRED_SECTIONS: List[str] = [
     "Known Issues",
     "Update Eligibility",
 ]
+
+PLAYER_SECTION = "What changed for a player"
+PLAYER_BLOCK_RE = re.compile(r"^```json player-changes\n(.*?)^```$", re.M | re.S)
+# The built-in system ids are read from here, so a new system needs no change in this file.
+GAME_SYSTEM_RS = Path(__file__).resolve().parents[2] / "src" / "rules_core" / "game_system.rs"
+SYSTEM_ID_FN_RE = re.compile(r"fn id\(self\) -> &'static str \{\n(.*?)^    \}$", re.M | re.S)
+# Two values that name no one built-in system.
+OTHER_PLAYER_SYSTEMS = ["rule-packs", "all"]
+# A build that exists (0.51.209), or the line (0.51) = the first build of that line.
+SINCE_RE = re.compile(r"0\.([0-9]+)(?:\.[0-9]+)?")
+BUNDLE_RE = re.compile(r"^bundle_id: *STC-0*([0-9]+) *$", re.M)
+# Not player words: a code mark, a second line, a card, package or decision id, a repo path.
+NOT_PLAYER_WORDS_RE = re.compile(
+    r"[`\r\n]|\b(?:CODEX|STC|SD|D)-[0-9]|\bE[0-9]+\.[0-9]"
+    r"|\b(?:docs|src|apps|scripts|crates|data|tools|schemas|tests)/"
+)
+MAX_PLAYER_TEXT = 300
 
 VALID_CHANNELS = ("alpha", "beta", "stable")
 VALID_SCHEMA_VERSION = "v1"
@@ -167,6 +188,64 @@ def _validate_release_notes(text: str, errors: List[str]) -> List[str]:
     return [s for s in REQUIRED_SECTIONS if s in found_headings]
 
 
+def _player_systems(errors: List[str]) -> List[str]:
+    """The values `system` may hold. A system file that cannot be read is an error, never a fallback."""
+    try:
+        source = GAME_SYSTEM_RS.read_text(encoding="utf-8")
+    except OSError as exc:
+        errors.append(f"the built-in system ids cannot be read from game_system.rs: {exc}")
+        return []
+    body = SYSTEM_ID_FN_RE.search(source)
+    ids = re.findall(r'=> "([^"]+)"', body[1]) if body else []
+    if not ids or len(ids) != body[1].count("=>"):
+        errors.append("game_system.rs: the id of every built-in system could not be read from `fn id`")
+        return []
+    return ids + OTHER_PLAYER_SYSTEMS
+
+
+def _validate_player_changes(text: str, errors: List[str]) -> Optional[int]:
+    """Check the player part. Returns its number of changes, or None when it cannot be read."""
+    sections = _parse_sections(text)
+    bodies = ["\n".join(body) + "\n" for name, body in sections if name == PLAYER_SECTION]
+    blocks = PLAYER_BLOCK_RE.findall(text)
+    if len(bodies) != 1 or len(blocks) != 1 or not PLAYER_BLOCK_RE.search(bodies[0]):
+        errors.append(
+            f"the notes need one '## {PLAYER_SECTION}' section with one ```json player-changes block"
+        )
+        return None
+    order = [name for name, _ in sections if name in ("Summary", PLAYER_SECTION, "User-Visible Changes")]
+    if order.index(PLAYER_SECTION) != 1:
+        errors.append(f"'## {PLAYER_SECTION}' belongs between 'Summary' and 'User-Visible Changes'")
+    try:
+        changes = json.loads(blocks[0])
+    except ValueError as exc:
+        errors.append(f"player-changes is not JSON: {exc}")
+        return None
+    if not isinstance(changes, list):
+        errors.append("player-changes must be a JSON list (empty: nothing changed for a player)")
+        return None
+    bundle = BUNDLE_RE.search(text)
+    if not bundle:
+        errors.append("the notes need a 'bundle_id: STC-<n>' line; each 'since' is checked against it")
+    systems = _player_systems(errors)
+    for n, change in enumerate(changes, 1):
+        where = f"player-changes entry {n}"
+        if not isinstance(change, dict) or set(change) != {"system", "since", "text"}:
+            errors.append(f"{where}: needs exactly the keys system, since and text")
+            continue
+        if systems and change["system"] not in systems:
+            errors.append(f"{where}: system must be one of {', '.join(systems)}")
+        since = SINCE_RE.fullmatch(change["since"]) if isinstance(change["since"], str) else None
+        if not since or (bundle and since[1] != bundle[1]):
+            errors.append(f"{where}: since must be 0.<package number> or 0.<package number>.<build>")
+        words = change["text"]
+        if not isinstance(words, str) or not words.strip() or len(words) > MAX_PLAYER_TEXT:
+            errors.append(f"{where}: text must hold 1 to {MAX_PLAYER_TEXT} characters")
+        elif NOT_PLAYER_WORDS_RE.search(words):
+            errors.append(f"{where}: text must be one line in player words: no id, path or code mark")
+    return len(changes)
+
+
 # ---------------------------------------------------------------------------
 # Report emission
 # ---------------------------------------------------------------------------
@@ -190,6 +269,7 @@ def _validate(manifest_arg: Optional[str], notes_arg: Optional[str]) -> int:
         "release_notes_path": None,
         "spec_domain": None,
         "required_sections_found": [],
+        "player_changes": None,
     }
 
     if not manifest_arg and not notes_arg:
@@ -300,6 +380,7 @@ def _validate(manifest_arg: Optional[str], notes_arg: Optional[str]) -> int:
             else:
                 found = _validate_release_notes(text, errors)
                 report["required_sections_found"] = found
+                report["player_changes"] = _validate_player_changes(text, errors)
 
     if errors:
         for e in errors:
