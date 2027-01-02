@@ -2535,10 +2535,22 @@ impl<'a> Evaluator<'a> {
         })
     }
 
+    /// Whether another book's printing of the feat `id` is held: a gate names one printing and the character holds the one
+    /// [`SheetRulePackage::find`] gives. A mythic feat shares the slug but not the label: it is another feat.
+    fn holds_another_printing(&self, id: &str) -> bool {
+        let (_, kind, feat) = split_rule_id(id);
+        kind == "feat"
+            && self.package.rule(id).is_some_and(|named| {
+                let same_feat = |p: &&RuleId| self.package.rule(p).is_some_and(|r| r.label == named.label);
+                self.package.find_all(kind, feat).iter().filter(same_feat).any(|p| self.held.holds(p))
+            })
+    }
+
     fn holds(&self, what: &Holdable, count: u8) -> bool {
         let count = i64::from(count.max(1));
         match what {
-            Holdable::Rule(id) | Holdable::Template(id) | Holdable::Spell(id) => self.held.holds(id),
+            Holdable::Rule(id) => self.held.holds(id) || self.holds_another_printing(id),
+            Holdable::Template(id) | Holdable::Spell(id) => self.held.holds(id),
             Holdable::RuleTag { pool, tag } => self.held_count(pool, &HeldFilter::Tag(tag.clone())) >= count,
             Holdable::MissingRule { .. } => false,
             Holdable::Offered => self.candidate_held,
@@ -3772,7 +3784,8 @@ pub fn pool_line_gate(package: &SheetRulePackage, held: &HeldSet, facts: &Charac
 }
 
 /// A held record's own `applies` read as the gate of its own line: without the record's own
-/// once-only prerequisite (`!PREABILITY:1,<itself>`, converted as "does not hold itself"). PCGen
+/// once-only prerequisite (`!PREABILITY:1,<itself>`, converted as "does not hold itself") or limit on its
+/// copies (`!PREABILITY:4,<itself>`, converted as "holds fewer than 4 of itself"). PCGen
 /// checks that prerequisite when the record is taken; a held record never meets it again, so
 /// read as a line gate it closes the line for every character who holds the record (Ultimate
 /// Intrigue's Environment Weapon: no terrain pick).
@@ -3780,6 +3793,7 @@ pub fn held_record_gate(rule: &SheetRule) -> Applies {
     let base = rule.id.split('#').next().unwrap_or(&rule.id);
     let itself = |a: &Applies| {
         matches!(a, Applies::Not(inner) if matches!(&**inner, Applies::Holds { what: Holdable::Rule(id), .. } if id == base))
+            || matches!(a, Applies::Compare { lhs: Expr::HeldCount { filter: HeldFilter::Rule(id), .. }, op: Cmp::Lt, .. } if id == base)
     };
     match &rule.applies {
         a if itself(a) => Applies::Always,
@@ -4811,6 +4825,70 @@ mod evaluate_tests {
         assert_eq!([points(&alone, COMBINED), points(&alone, PANACHE)], [None, Some(vec![SheetLineValue::Resolved(4)])]);
         let low_wisdom = lines_with_wisdom(&[("swashbuckler", 10), ("gunslinger", 1)], 10);
         assert_eq!(points(&low_wisdom, COMBINED), Some(vec![SheetLineValue::Resolved(4 + 1)]), "Wisdom modifier 0: the grit limit's minimum of 1");
+    }
+
+    /// Lay of the Land may be taken four times (`acg_feats.lst:109`), each time for a terrain. The limit stops a fifth
+    /// pick; it does not close the terrain choices of the four copies held.
+    #[test]
+    fn four_copies_of_lay_of_the_land_keep_their_terrain_choices() {
+        let id = "advanced_class_guide:feat:lay_of_the_land";
+        let rule = package().rule(id).expect(id);
+        let seed = HeldSeed { rule_ids: vec![id.into(); 4], classes: vec![("hunter".into(), 8)], ..Default::default() };
+        let facts = CharacterFacts { level: 8, class_levels: vec![("hunter".into(), 8)], ..Default::default() };
+        let held = held_set(package(), &seed, &facts);
+        assert_eq!(held.copies(id), 4);
+        assert!(pool_line_gate(package(), &held, &facts, rule, EvalContext::default()).includes(), "the four terrain choices stay");
+        assert!(!evaluate_applies(&rule.applies, &held, package(), &facts, EvalContext::default()).includes(), "a fifth pick is refused");
+    }
+
+    /// Believer's Boon may be taken twice, each time for a domain: the limit refuses a third pick and keeps the two choices.
+    #[test]
+    fn two_copies_of_believers_boon_keep_their_domain_choices() {
+        let id = "advanced_class_guide:feat:believer_s_boon";
+        let rule = package().rule(id).expect(id);
+        let gates = |copies: usize| {
+            let seed = HeldSeed { rule_ids: vec![id.into(); copies], ..Default::default() };
+            let facts = CharacterFacts { level: 5, ability_scores: [10, 10, 10, 10, 13, 10], ..Default::default() };
+            let held = held_set(package(), &seed, &facts);
+            let line = pool_line_gate(package(), &held, &facts, rule, EvalContext::default()).includes();
+            (line, evaluate_applies(&rule.applies, &held, package(), &facts, EvalContext::default()).includes())
+        };
+        assert_eq!(gates(1), (true, true), "one copy: its choice is open, and so is a second pick");
+        assert_eq!(gates(2), (true, false), "two copies: the choices stay, a third pick is refused");
+    }
+
+    /// A feat gate is met by any printing of the same feat, and a mythic feat that shares the plain feat's slug is another feat.
+    #[test]
+    fn a_feat_gate_is_met_by_another_printing_and_not_by_the_mythic_feat() {
+        let met = |gate: &str, held: &str| {
+            let seed = HeldSeed { rule_ids: vec![held.into()], ..Default::default() };
+            let facts = CharacterFacts::default();
+            let gate = Applies::Holds { what: Holdable::Rule(gate.into()), count: 1 };
+            evaluate_applies(&gate, &held_set(package(), &seed, &facts), package(), &facts, EvalContext::default()).includes()
+        };
+        assert!(met("pathfinder_unchained:feat:combat_stamina", "blood_of_the_beast:feat:combat_stamina"));
+        assert!(met("blood_of_the_beast:feat:combat_stamina", "pathfinder_unchained:feat:combat_stamina"));
+        assert!(!met("core_rulebook:feat:mobility", "mythic_adventures:feat:mobility"));
+        assert!(!met("core_rulebook:feat:mobility", "core_rulebook:feat:dodge"));
+    }
+
+    /// The label decides, in a book of any kind: one slug under two labels is two feats.
+    #[test]
+    fn a_feat_of_the_same_slug_and_another_label_does_not_meet_the_gate() {
+        let mut package = SheetRulePackage::new();
+        for (book, label) in [("first", "Steady Hand"), ("second", "Steady Hand"), ("third", "Steady Hand (Bow)")] {
+            let mut rule = rule_with_value(SheetValue::Text);
+            (rule.id, rule.label) = (format!("{book}:feat:steady_hand"), label.into());
+            package.insert_rule(rule);
+        }
+        package.finish();
+        let met_by = |book: &str| {
+            let seed = HeldSeed { rule_ids: vec![format!("{book}:feat:steady_hand")], ..Default::default() };
+            let facts = CharacterFacts::default();
+            let gate = Applies::Holds { what: Holdable::Rule("first:feat:steady_hand".into()), count: 1 };
+            evaluate_applies(&gate, &held_set(&package, &seed, &facts), &package, &facts, EvalContext::default()).includes()
+        };
+        assert_eq!(["first", "second", "third"].map(met_by), [true, true, false]);
     }
 
     /// A repeatable record (PCGen `MULT:YES`) held three times folds its variable contribution three times and
