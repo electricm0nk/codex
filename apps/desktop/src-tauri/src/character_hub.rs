@@ -10172,9 +10172,12 @@ pub struct RaceCreationRosterResponse {
     /// Every race with a complete creation chassis, ordered CRB first then
     /// Bestiary 1, alphabetically within each book.
     pub races: Vec<RaceCreationChassisDto>,
+    /// Every creature of the monster tables not offered, as `<key>: <reason>`. They are held
+    /// back by rule (a ghost has no land speed), not as a gap, so no screen reports them.
+    pub withheld: Vec<String>,
     /// Corpus files that could not be read, plus one entry naming each race
-    /// that had to be withheld and the field it was missing. Empty in a
-    /// healthy checkout. A race is **dropped rather than defaulted**: an
+    /// of the race corpus that had to be withheld and the field it was missing.
+    /// Empty in a healthy checkout. A race is **dropped rather than defaulted**: an
     /// offered race with a guessed size would compute a wrong carrying
     /// capacity and say nothing about it.
     pub diagnostics: Vec<String>,
@@ -10206,20 +10209,17 @@ fn race_creation_chassis(
     })
 }
 
-/// The words that open each roster diagnostic naming a monster race that is not offered.
-pub const MONSTER_RACE_WITHHELD: &str = "monster race withheld from character creation —";
-
 /// The monster races the roster offers after the races, in one generic pass over the
 /// package's monster tables (never one entry per creature by hand). A key the race corpus holds is
 /// a race (races win a shared key); a key two books state is offered once, from the printing the
 /// engine reads ([`codex::rules_core::race_resolver::monster_race_row`]). Each creature is offered
 /// only when everything the engine reads for it agrees: its size resolves in the size seam, and
 /// its converted record states its racial hit dice and the chassis gate accepts them. Every other
-/// creature is withheld and named.
+/// creature is named in `withheld`, as `<key>: <reason>`.
 fn monster_race_roster(
     race_keys: &BTreeSet<String>,
     races: &mut Vec<RaceCreationChassisDto>,
-    diagnostics: &mut Vec<String>,
+    withheld: &mut Vec<String>,
 ) {
     use codex::rules_core::pilot_compute::class_chassis_sheet_rules::{racial_class_level, racial_hit_dice};
     use codex::rules_core::race_resolver::{monster_race_resolved, monster_race_rows, MonsterRaceRow};
@@ -10246,14 +10246,14 @@ fn monster_race_roster(
     for key in order {
         let chosen = chosen_rows[&key];
         let race_id = format!("race:{key}");
-        let withhold = |reason: &str| format!("{MONSTER_RACE_WITHHELD} {}: {reason}", chosen.monster.key);
+        let withhold = |reason: &str| format!("{}: {reason}", chosen.monster.key);
         let resolved = monster_race_resolved(chosen);
         if racial_hit_dice(&race_id).is_none() {
-            diagnostics.push(withhold("its converted record states no racial hit dice"));
+            withheld.push(withhold("its converted record states no racial hit dice"));
             continue;
         }
         if racial_class_level(&race_id).is_none() {
-            diagnostics.push(withhold("its racial hit dice name no Monster-tagged class with a chassis row at that count"));
+            withheld.push(withhold("its racial hit dice name no Monster-tagged class with a chassis row at that count"));
             continue;
         }
         let record_id = format!("{}:monster:{}", chosen.data_book, codex::rules_core::sheet_rule::slug(chosen.monster.key));
@@ -10269,7 +10269,7 @@ fn monster_race_roster(
                 floating_bonus_points: chassis.floating_bonus_points,
                 monster: true,
             }),
-            Err(reason) => diagnostics.push(format!("{MONSTER_RACE_WITHHELD} {reason}")),
+            Err(reason) => withheld.push(reason),
         }
     }
 }
@@ -10277,12 +10277,13 @@ fn monster_race_roster(
 /// Builds the full creation roster from the real on-disk race corpus.
 ///
 /// A race whose chassis cannot be read completely is **withheld and named in
-/// `diagnostics`**, so one gap costs that race and not the other 17.
+/// `diagnostics`**, so one gap costs that race and not the other 17. A monster-table creature
+/// that is held back by rule is named in `withheld` instead.
 pub fn build_race_creation_roster() -> RaceCreationRosterResponse {
     let corpus = match crate::race_catalog::race_corpus() {
         Ok(corpus) => corpus,
         Err(message) => {
-            return RaceCreationRosterResponse { races: Vec::new(), diagnostics: vec![message.clone()] }
+            return RaceCreationRosterResponse { races: Vec::new(), withheld: Vec::new(), diagnostics: vec![message.clone()] }
         }
     };
 
@@ -10313,9 +10314,10 @@ pub fn build_race_creation_roster() -> RaceCreationRosterResponse {
 
     // Then the monster races, in table order.
     let race_keys: BTreeSet<String> = corpus.race_keys().iter().map(|key| key.to_lowercase()).collect();
-    monster_race_roster(&race_keys, &mut races, &mut diagnostics);
+    let mut withheld: Vec<String> = Vec::new();
+    monster_race_roster(&race_keys, &mut races, &mut withheld);
 
-    RaceCreationRosterResponse { races, diagnostics }
+    RaceCreationRosterResponse { races, withheld, diagnostics }
 }
 
 /// Serves the corpus-derived race roster the creation form builds its race
@@ -10790,12 +10792,11 @@ mod tests {
     #[test]
     fn creation_roster_offers_every_ingested_race_not_just_the_core_seven() {
         let roster = build_race_creation_roster();
-        // The monster races after them are their own population, withheld by name.
-        let race_diagnostics: Vec<&String> =
-            roster.diagnostics.iter().filter(|line| !line.starts_with(MONSTER_RACE_WITHHELD)).collect();
+        // A creature held back by rule is in `withheld`, never here: this list is for faults.
         assert!(
-            race_diagnostics.is_empty(),
-            "a healthy checkout serves every race with no diagnostics: {race_diagnostics:?}"
+            roster.diagnostics.is_empty(),
+            "a healthy checkout serves every race with no diagnostics: {:?}",
+            roster.diagnostics
         );
 
         let ids: Vec<&str> = roster.races.iter().filter(|race| !race.monster).map(|race| race.race_id.as_str()).collect();
@@ -13766,10 +13767,10 @@ mod tests {
         let roster = build_race_creation_roster();
         let monsters: Vec<&RaceCreationChassisDto> = roster.races.iter().filter(|race| race.monster).collect();
         let mut withheld: BTreeMap<&str, usize> = BTreeMap::new();
-        for line in roster.diagnostics.iter().filter(|line| line.starts_with(MONSTER_RACE_WITHHELD)) {
+        for line in &roster.withheld {
             *withheld.entry(line.rsplit(": ").next().unwrap_or(line)).or_default() += 1;
         }
-        println!("monster races offered: {}; withheld by reason: {withheld:?}", monsters.len());
+        println!("monster races offered: {}; withheld: {}, by reason: {withheld:?}", monsters.len(), roster.withheld.len());
         assert!(monsters.len() > 1000, "the monster roster is the generic pass, not a hand list: {}", monsters.len());
         let mut disagreements = Vec::new();
         for race in &monsters {
@@ -13803,21 +13804,24 @@ mod tests {
     }
 
     /// No monster-table creature is dropped without a reason: each key is offered (as a race or a
-    /// monster race) or named in a diagnostic line. The Couatl, which the engine creates
+    /// monster race) or named in `withheld`, never both, and `withheld` names nothing else. The Couatl, which the engine creates
     /// (`a_monster_race_holds_its_racial_hit_dice_as_class_levels`), is offered.
     #[test]
     fn every_monster_table_creature_is_offered_or_withheld_by_name() {
         let roster = build_race_creation_roster();
         let offered: BTreeSet<&str> = roster.races.iter().map(|race| race.race_id.as_str()).collect();
-        let mut dropped = BTreeSet::new();
-        for row in codex::rules_core::race_resolver::monster_race_rows() {
-            let key = row.monster.key;
-            let named = roster.diagnostics.iter().any(|line| line.contains(&format!("{key}:")));
-            if !offered.contains(format!("race:{}", key.to_lowercase()).as_str()) && !named {
-                dropped.insert(key);
-            }
-        }
-        assert!(dropped.is_empty(), "{} creatures dropped with no reason: {dropped:?}", dropped.len());
+        let not_offered: BTreeSet<String> = codex::rules_core::race_resolver::monster_race_rows()
+            .map(|row| row.monster.key.to_lowercase())
+            .filter(|key| !offered.contains(format!("race:{key}").as_str()))
+            .collect();
+        let withheld: BTreeSet<String> = roster
+            .withheld
+            .iter()
+            .map(|line| line.rsplit_once(": ").expect("`<key>: <reason>`").0.to_lowercase())
+            .collect();
+        assert!(!not_offered.is_empty(), "the monster tables hold creatures no player can pick");
+        assert_eq!(withheld, not_offered, "`withheld` names exactly the creatures that are not offered");
+        assert_eq!(withheld.len(), roster.withheld.len(), "each creature is named once");
         assert!(offered.contains("race:couatl"), "the Couatl is offered");
     }
 
