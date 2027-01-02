@@ -2389,9 +2389,15 @@ fn convert_token(ctx: &mut RecordCtx, acc: &mut Acc, out: &mut Converted, key: &
                 acc.grants.push(Effect::FactDeclare { name: SPELL_STAT_FACT.to_string(), value: format!("{ab:?}") });
             }
         }
-        // A class's named known spells (`KNOWNSPELLS:Detect Psionics`); `LEVEL=n` (the whole list)
-        // stays metadata. Lowered at assembly, where the class's spell table is read.
+        // A class's named known spells (`KNOWNSPELLS:Detect Psionics`), lowered at assembly, where
+        // the class's spell table is read. `LEVEL=n` of 1 or more is a class that knows its whole
+        // list, declared as a fact; `LEVEL=0` alone is every cantrip only, and stays metadata.
         "KNOWNSPELLS" if ctx.record.kind == "class" => {
+            let whole = v.split('|').any(|n| n.trim().strip_prefix("LEVEL=").and_then(|l| l.parse::<u8>().ok()).is_some_and(|l| l >= 1));
+            let fact = Effect::FactDeclare { name: KNOWS_WHOLE_LIST_FACT.to_string(), value: "true".into() };
+            if whole && !acc.grants.contains(&fact) {
+                acc.grants.push(fact);
+            }
             for name in v.split('|').map(str::trim).filter(|n| !n.is_empty() && !n.contains('=')) {
                 acc.known_spells.push(name.to_string());
             }
@@ -4750,7 +4756,7 @@ mod token_lowering_tests {
     /// its `SPELLLIST` classes, read from the spell's `CLASSES`), from the class level its spell
     /// level is first cast at. It adds 0 to the count: the class's `KNOWN:` table already counts it
     /// (the Hunter's is the Bard's plus one at every spell level from 1st). `KNOWNSPELLS:LEVEL=n`
-    /// (the whole list) stays metadata.
+    /// (the whole list) adds no line; it is a fact (the test below).
     #[test]
     fn a_class_that_knows_named_spells_holds_each_without_adding_to_its_count() {
         let mut sna1 = of_kind(record("book:spell:sna1", "Summon Nature's Ally I", "", ""), "spell");
@@ -4779,6 +4785,24 @@ mod token_lowering_tests {
         );
         let whole = convert(&empty_tree(), &index, "book:class:hunter", vec![row(&[("CLASS", "Hunter"), ("KNOWNSPELLS", "LEVEL=0|LEVEL=1")], ClosureRowKind::Base, None)]);
         assert!(!whole.rules.iter().any(|r| r.id.contains("#known_spell_")), "a whole-list KNOWNSPELLS adds no line");
+    }
+
+    /// `KNOWNSPELLS:LEVEL=n` with any spell level of 1 or more (the Cleric, `cr_classes.lst:59`; the
+    /// Paladin, whose list starts at 1, `:170`) declares once that the class knows its whole list.
+    /// `LEVEL=0` alone (the Magus and the Witch: every cantrip) and named spells do not.
+    #[test]
+    fn a_class_whose_known_spells_are_whole_spell_levels_knows_its_whole_list() {
+        let index = index_of(vec![of_kind(record("book:class:cleric", "Cleric", "", ""), "class")]);
+        let facts = |known: &[&str]| {
+            let rows = known.iter().map(|v| row(&[("CLASS", "Cleric"), ("KNOWNSPELLS", v)], ClosureRowKind::Base, None)).collect();
+            let c = convert(&empty_tree(), &index, "book:class:cleric", rows);
+            c.rules.iter().flat_map(|r| &r.grants).filter(|e| **e == Effect::FactDeclare { name: KNOWS_WHOLE_LIST_FACT.into(), value: "true".into() }).count()
+        };
+        assert_eq!(facts(&["LEVEL=0|LEVEL=1|LEVEL=2"]), 1);
+        assert_eq!(facts(&["LEVEL=1|LEVEL=2|LEVEL=3|LEVEL=4"]), 1);
+        assert_eq!(facts(&["LEVEL=0|LEVEL=1", "LEVEL=2"]), 1, "a later row does not declare it twice");
+        assert_eq!(facts(&["LEVEL=0"]), 0, "every cantrip is not the whole list");
+        assert_eq!(facts(&["Summon Nature's Ally I"]), 0, "a named spell is not the whole list");
     }
 
     /// A special ability's own line carries its name (`Skilled`, `Rage`), as PCGen lists it; each

@@ -26,7 +26,7 @@ const spell = (key: string, over: Partial<SpellCatalogEntryDto> = {}): SpellCata
   ({ key, book: 'Crb', school: 'Evocation', level: 1, description: `${key} text.`, ...over }) as SpellCatalogEntryDto;
 
 const classLevels = (classId: string, levels: Record<string, number>): ClassSpellLevelsDto =>
-  ({ classId, known: true, spellcasting: 'listIngested', spellType: 'Arcane', entries: Object.entries(levels).map(([key, level]) => ({ key, level })) });
+  ({ classId, known: true, spellcasting: 'listIngested', spellType: 'Arcane', knowsWholeList: classId === 'class:cleric', entries: Object.entries(levels).map(([key, level]) => ({ key, level })) });
 
 const catalog = [spell('Light'), spell('Daze'), spell('Magic Missile'), spell('Sleep'), spell('Invisibility'), spell('Fireball'), spell('Dancing Lights'), spell('Bless')];
 const arcane = { Light: 0, Daze: 0, 'Magic Missile': 1, Sleep: 1, Invisibility: 2, Fireball: 3 };

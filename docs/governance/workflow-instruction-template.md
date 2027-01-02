@@ -198,6 +198,8 @@ Fill in one row per epic, only after completing §4's path verification. A `para
 |---|---|---|---|---|
 | `<N>` | `<x.1-x.n>` | yes/no | `<verified real paths>` | `<prior epic, or none>` |
 
+Name the part of each parallel row (`python3 scripts/owner_map.py place <file>...` prints it). Two parallel rows never share a part, and a file of a shared part has one owner. The pull request into `develop` carries one body line, `Write-scope: <parts>` or, for the bundle's own, `Write-scope: lead <reason>`; the PR check fails without it.
+
 When `parallel: yes`, every parallel agent that mutates files must get `isolation: 'worktree'` — agents are mutating a shared checkout and will otherwise step on each other's working-directory state even on disjoint files. This is load-bearing, not advisory: any `parallel()`/`Promise.all` call with more than one agent that will `Edit`/`Write`/commit inside the SAME shared (non-worktree) checkout must either (a) pass `isolation: 'worktree'` to each, or (b) be re-scoped to run those agents serially instead. A shared-checkout parallel dispatch is only safe when every agent in it is genuinely read-only.
 
 ## 4. File-touch verification (required before §3 is filled in)
@@ -252,7 +254,10 @@ On non-fast-forward rejection, repeat up to 5 times. If it still fails after 5 a
 3. Implement the criterion TDD-style: RED → confirm it fails for the intended reason → GREEN → run the relevant test suite.
 4. Re-run the dual-audit gate on the final diff; both must show `OK_*`. A single-token violation is self-healable inline; re-audit and continue.
 5. Write the cycle receipt to `artifacts/<epic>/<cycle-id>_cycle_receipt.md` (schema in §7).
-6. Commit, then push via §5's retry protocol.
+6. Run the write-scope check, before the first commit and again before each push:
+   `python3 scripts/owner_map.py check --part <part>[,<part>] --base origin/<branch> --package docs/stc/<folder>`. Exit 1
+   names each file outside the cycle's part and its owner: take it out, or report it; do not widen the part. Then
+   commit, then push via §5's retry protocol.
 7. Update the shared progress doc in place via §5's protocol.
 8. Mint the kanban card as a done-receipt, from inside this dispatched agent (per §2.2's corollary; per the bundle's assignee/daemon-hazard doctrine if one applies). `--board` is a global flag that must precede the subcommand: `hermes kanban --board <slug> create <title> ...`, then `hermes kanban --board <slug> complete <id>`. **Note (added 2026-08-15, drift D11, same retirement as §1 above):** post-2026-08-01, "mint the kanban card" means editing the card's row in the bundle's local `kanban.md` (`Status` → `COMPLETE`) and appending the receipt to `progress.md` — there is no live Hermes board to mint a card on.
 9. Report: criterion, files touched, commit SHA(s), dual-audit results, RED→GREEN evidence, receipt path, kanban card ID, discoveries, next-cycle plan.

@@ -7,7 +7,7 @@ results in env), so the predicate and the verdict tested here are the ones CI ru
 
     python3 -m unittest -v scripts/tests/test_pr_tests_workflow.py
 """
-import os, subprocess, tempfile, unittest
+import os, shutil, subprocess, tempfile, unittest
 from pathlib import Path
 
 import yaml
@@ -44,6 +44,42 @@ def classify(files, count=None):
         subprocess.run(["bash", "-eo", "pipefail", "-c", step("changes", "classify")["run"]], env=env, check=True,
                        capture_output=True)
         return dict(l.split("=", 1) for l in out.read_text().split())
+
+
+def write_scope(body, fail=False):
+    """(exit code, output, gh's arguments) of the write-scope step for a PR with this body. It runs on a repo whose
+    HEAD is a merge commit, as the checkout of a pull request is, and whose PR changes one Starfinder data file."""
+    with tempfile.TemporaryDirectory() as d:
+        repo, gh, args = Path(d, "repo"), Path(d, "gh"), Path(d, "args")
+        gh.write_text(f'#!/bin/sh\necho "$@" > {args}\n' + ("exit 1\n" if fail else f"cat {d}/body\n"))
+        gh.chmod(0o755)
+        Path(d, "body").write_text(body)
+        (repo / "scripts").mkdir(parents=True)
+        for f in [*(REPO / "scripts").glob("*.py"), REPO / "scripts/owner-map.toml"]:
+            shutil.copy(f, repo / "scripts")
+
+        def git(*a):
+            subprocess.run(["git", "-c", "user.name=t", "-c", "user.email=t@example.com", *a], cwd=repo, check=True,
+                           capture_output=True)
+        git("init", "-q", "-b", "develop")
+        git("add", "scripts")
+        git("commit", "-qm", "base")
+        git("checkout", "-qb", "pr")
+        (repo / "data/starfinder-1e").mkdir(parents=True)
+        (repo / "data/starfinder-1e/x.json").write_text("{}")
+        git("add", "data")
+        git("commit", "-qm", "change")
+        git("checkout", "-q", "develop")
+        git("commit", "-q", "--allow-empty", "-m", "develop moves on")
+        git("merge", "-q", "--no-ff", "-m", "merge", "pr")
+        # depth 2, as the step's checkout has it
+        git("clone", "-q", "--depth", "2", repo.as_uri(), str(Path(d, "shallow")))
+        env = dict(os.environ, PATH=f"{d}:{os.environ['PATH']}", GITHUB_REPOSITORY="o/r", PR="7", GH_TOKEN="x",
+                   PYTHONDONTWRITEBYTECODE="1")
+        env.pop("PR_BODY", None)
+        done = subprocess.run(["bash", "-eo", "pipefail", "-c", step("changes", "write-scope")["run"]], env=env,
+                              cwd=Path(d, "shallow"), capture_output=True, text=True)
+        return done.returncode, done.stdout + done.stderr, args.read_text()
 
 
 def verdict(**results):
@@ -166,6 +202,43 @@ class Classify(unittest.TestCase):
 
     def test_the_api_file_cap_runs_the_sweep(self):
         self.assertEqual(classify([f"docs/{i}.md" for i in range(3000)])["code"], "true")
+
+
+class WriteScope(unittest.TestCase):
+    def test_a_body_with_no_line_fails_and_says_what_to_add(self):
+        code, out, _ = write_scope("Just text.")
+        self.assertNotEqual(code, 0)
+        self.assertIn("Write-scope: lead <reason>", out)
+
+    def test_the_right_part_passes_and_a_wrong_part_names_the_file_and_its_owner(self):
+        code, out, _ = write_scope("Text.\n\nWrite-scope: starfinder-1e\n")
+        self.assertEqual(code, 0, out)
+        code, out, _ = write_scope("Write-scope: rule-packs")
+        self.assertEqual(code, 1)
+        self.assertIn("data/starfinder-1e/x.json belongs to starfinder-1e, outside rule-packs", out)
+
+    def test_lead_with_a_reason_passes(self):
+        self.assertEqual(write_scope("Write-scope: lead the package pull request")[0], 0)
+
+    def test_the_body_is_read_from_the_api_at_run_time_and_a_failed_read_fails_the_step(self):
+        self.assertEqual(write_scope("Write-scope: starfinder-1e")[2].split(), ["api", "repos/o/r/pulls/7", "--jq", ".body"])
+        self.assertNotEqual(write_scope("Write-scope: lead x", fail=True)[0], 0)
+
+    def test_the_body_reaches_the_script_as_data_only(self):
+        code, out, _ = write_scope("$(echo pwned >&2)`echo pwned >&2`\"; echo pwned; \"\nWrite-scope: starfinder-1e")
+        self.assertEqual(code, 0, out)
+        self.assertNotIn("pwned", out)
+        self.assertNotIn("pull_request.body", (REPO / ".github/workflows/pr-tests.yml").read_text())
+        self.assertNotIn("${{", step("changes", "write-scope")["run"])
+
+    def test_the_checkout_holds_the_base_commit_and_the_step_always_runs(self):
+        steps = JOBS["changes"]["steps"]
+        checkout = next(s for s in steps if s.get("uses", "").startswith("actions/checkout"))
+        self.assertEqual(checkout["with"], {"fetch-depth": 2})
+        scope = step("changes", "write-scope")
+        self.assertGreater(steps.index(scope), steps.index(checkout))
+        self.assertNotIn("if", scope)
+        self.assertNotIn("continue-on-error", scope)
 
 
 class Report(unittest.TestCase):
