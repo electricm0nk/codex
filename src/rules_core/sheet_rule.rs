@@ -2535,10 +2535,22 @@ impl<'a> Evaluator<'a> {
         })
     }
 
+    /// Whether another book's printing of the feat `id` is held: a gate names one printing and the character holds the one
+    /// [`SheetRulePackage::find`] gives. A mythic feat shares the slug but not the label: it is another feat.
+    fn holds_another_printing(&self, id: &str) -> bool {
+        let (_, kind, feat) = split_rule_id(id);
+        kind == "feat"
+            && self.package.rule(id).is_some_and(|named| {
+                let same_feat = |p: &&RuleId| self.package.rule(p).is_some_and(|r| r.label == named.label);
+                self.package.find_all(kind, feat).iter().filter(same_feat).any(|p| self.held.holds(p))
+            })
+    }
+
     fn holds(&self, what: &Holdable, count: u8) -> bool {
         let count = i64::from(count.max(1));
         match what {
-            Holdable::Rule(id) | Holdable::Template(id) | Holdable::Spell(id) => self.held.holds(id),
+            Holdable::Rule(id) => self.held.holds(id) || self.holds_another_printing(id),
+            Holdable::Template(id) | Holdable::Spell(id) => self.held.holds(id),
             Holdable::RuleTag { pool, tag } => self.held_count(pool, &HeldFilter::Tag(tag.clone())) >= count,
             Holdable::MissingRule { .. } => false,
             Holdable::Offered => self.candidate_held,
