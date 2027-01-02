@@ -102,6 +102,11 @@ fn pretext(ctx: &mut RecordCtx, body: &str) -> Applies {
     Applies::all(terms)
 }
 
+/// How many copies of the record being converted the character holds.
+fn copies_held(ctx: &RecordCtx) -> Expr {
+    Expr::HeldCount { pool: String::new(), filter: HeldFilter::Rule(ctx.record.id.clone()) }
+}
+
 fn holds(what: Holdable) -> Applies {
     Applies::Holds { what, count: 1 }
 }
@@ -240,10 +245,8 @@ pub fn convert_pre_token(ctx: &mut RecordCtx, token: &str) -> Result<Applies, St
             Applies::Always => Applies::Never,
             Applies::Never => Applies::Always,
             Applies::Situational { .. } => inner,
-            // A limit on copies reads "held below 3", not "not ... held at least 3".
-            Applies::Compare { lhs: lhs @ Expr::HeldCount { filter: HeldFilter::Rule(_), .. }, op: Cmp::Gte, rhs } => {
-                Applies::Compare { lhs, op: Cmp::Lt, rhs }
-            }
+            // A limit on the record's own copies reads "held below 3", not "not ... held at least 3".
+            Applies::Compare { lhs, op: Cmp::Gte, rhs } if lhs == copies_held(ctx) => Applies::Compare { lhs, op: Cmp::Lt, rhs },
             other => Applies::Not(Box::new(other)),
         });
     }
@@ -384,7 +387,7 @@ fn convert_pre(ctx: &mut RecordCtx, kind: &str, body: &str) -> Result<Applies, S
                 [Applies::Holds { what: what @ Holdable::RuleTag { .. }, count: 1 }] if n > 1 => Applies::Holds { what: what.clone(), count: n },
                 // The record's own key with a count (`!PREABILITY:3,CATEGORY=FEAT,Extra Stamina`): how often it is taken.
                 [_] if above && names_itself => Applies::Compare {
-                    lhs: Expr::HeldCount { pool: String::new(), filter: HeldFilter::Rule(ctx.record.id.clone()) },
+                    lhs: copies_held(ctx),
                     op: Cmp::Gte,
                     rhs: Expr::Const(i32::from(n)),
                 },
@@ -1391,7 +1394,7 @@ mod tests {
 mod converted_count_gate_tests {
     use codex::rules_core::character_input::{AbilityScores, CharacterClassLevel, CharacterInput, ChosenCharacterState};
     use codex::rules_core::corpus_loader::live_sheet_rules;
-    use codex::rules_core::feat_prereqs::converted_gate::{verdicts, TermVerdict};
+    use codex::rules_core::feat_prereqs::converted_gate::{describe, verdicts, TermVerdict};
     use codex::rules_core::feat_prereqs::{character_prereq_facts, evaluate_feat_key_prerequisites, PrereqFacts};
     use codex::rules_core::sheet_rule::{
         evaluate_expr, held_set, render_sheet, var_id, CharacterFacts, EvalContext, Expr, HeldSeed, Rat, SheetRulePackage,
@@ -1442,6 +1445,14 @@ mod converted_count_gate_tests {
         assert!(small(&[]).is_some_and(|why| why.contains("Combat Expertise")));
     }
 
+    /// The sheet does not count skills by type, so the count is a sentence and refuses nobody.
+    #[test]
+    fn dilettante_prints_its_five_knowledge_skills_and_refuses_nobody() {
+        assert_eq!(refusal("Dilettante", &facts("fighter", 1, &[])), None);
+        let gate = &package().rule("seekers_of_secrets:feat:dilettante").expect("dilettante").applies;
+        assert_eq!(describe(package(), gate), "requires 2 ranks in each of 5 knowledge skills");
+    }
+
     #[test]
     fn protectors_strike_is_open_to_a_plain_paladin() {
         assert_eq!(refusal("Protector's Strike", &facts("paladin", 5, &[])), None);
@@ -1461,7 +1472,6 @@ mod converted_count_gate_tests {
             found.remove(0)
         };
         let three = feat_part(&["Empower Spell", "Extend Spell", "Silent Spell"]);
-        println!("{three:?}");
         assert!(matches!(three, TermVerdict::Met(_)), "three metamagic feats: {three:?}");
         let mixed = feat_part(&["Empower Spell", "Brew Potion", "Craft Wand"]);
         assert!(matches!(mixed, TermVerdict::Met(_)), "one metamagic and two item creation feats: {mixed:?}");
