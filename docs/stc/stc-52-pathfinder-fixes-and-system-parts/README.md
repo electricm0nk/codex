@@ -40,7 +40,7 @@ Start at `HANDOFF.md`.
 | Version | `0.52.<build>` (`decisions.md` D-38); E7.2 moves the version surfaces. Newest builds at package build: stable `v0.51.212`, beta `v0.51.211`, alpha `v0.51.210` (`gh release list --limit 3`) |
 | Dispatch | `Workflow` runs from the lead session; at most 8 card agents, at most 3 cargo runs at one time (`workflow-instruction.md`, section 2.1) |
 | Graph refresh at closure | no, by default; the operator may change it (`decisions.md` D-37) |
-| Status | closure, 2027-01-02 UTC: E1, E2, E5 and E7.1 done; E3.5 and E4.3 partial, E6.5 blocked on O-13; E7.2 partial (the version change is held); E7.3 open. Per card: `progress.md`, "Status matrix" |
+| Status | closure, 2027-01-02 UTC: E1, E2, E5, E7.1 and E7.2 done; E3.5 and E4.3 partial, E6.5 blocked on O-13; E7.3 open. Per card: `progress.md`, "Status matrix" |
 
 ## 2. Files
 
