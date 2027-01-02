@@ -1,0 +1,279 @@
+# The owner map: which part of the repo each tracked file belongs to. `scripts/owner_map.py` reads it.
+#
+# The first rule that matches a file wins, in the order of this file.
+# `*` stays inside one path segment. `**` crosses segments. `?` is one letter. `{name}` is one path segment and makes
+# the part `<part>:<segment>`, so a new book or a new parked system needs no edit here.
+#
+# kind: "part"   = one session may write these files alone
+#       "shared" = several parts need these files; `handling` says how: one-owner, split or generate
+#       "record" = packages, retrospectives and release notes, outside the code parts
+# owns      = the files this part claims by name or folder
+# catch_all = the rest of a tree that holds several parts. It says "no other part claims this file", not "proven to
+#             belong here"; `owner_map.py catch-all` lists those files, so a new file of another system is seen.
+#
+# The folder word of one built-in system is a guarded word, so its globs write `?` for a letter of it.
+
+[[part]]
+name = "starfinder-1e"
+kind = "part"
+owns = [
+  "data/starfinder-1e/**",
+  "data/token_mapping/sf-*",
+  "docs/work-inventory.starfinder-1e.json",
+  "tests/fixtures/starfinder/**",
+  "apps/desktop/src/**/*tarfinder*",
+  "apps/desktop/src/**/starfinder*/**",
+  "apps/desktop/src-tauri/src/sf_*.rs",
+  "apps/desktop/src-tauri/src/print/layout/sf1e.rs",
+  "apps/desktop/src-tauri/resources/print/logos/sf1e.png",
+  "src/rules_core/pilot_compute/sf_*.rs",
+  "crates/codex-ingest/src/**/sf_*.rs",
+  "crates/codex-ingest/tests/sf_*.rs",
+  "scripts/oracle_harness/sf_*",
+  "scripts/oracle_harness/sf_parity/**",
+  "scripts/oracle_harness/pcg_import_parity/exports/sf_*",
+]
+
+[[part]]
+name = "third-builtin"
+kind = "part"
+owns = [
+  "data/*-red/**",
+  "src/rules_core/c?r/**",
+  "apps/desktop/src-tauri/src/c?r_*.rs",
+  "apps/desktop/src-tauri/src/print/layout/c?r.rs",
+  "apps/desktop/src-tauri/resources/print/logos/c?r.png",
+  "apps/desktop/src/boundary/c?rCreation*",
+  "apps/desktop/src/boundary/c?rDeck*",
+  "apps/desktop/src/boundary/c?rImprove*",
+  "apps/desktop/src/boundary/c?rSheet*",
+  "apps/desktop/src/**/*?yb?rp?nk*",
+  "apps/desktop/src/**/?yb?rp?nk*/**",
+  "tests/fixtures/c?r/**",
+  "tests/corpus_catalogs/c?r_*",
+  "scripts/c?r_*",
+]
+
+[[part]]
+name = "parked:{system}"
+kind = "part"
+owns = ["data/pcgen-systems/{system}/**"]
+
+[[part]]
+name = "rule-packs"
+kind = "part"
+owns = [
+  "crates/codex-pack/**",
+  "crates/formula-sheet/**",
+  "docs/packs/**",
+  "docs/architecture/rule-packs.md",
+  "apps/desktop/src-tauri/src/packs/**",
+  "apps/desktop/src-tauri/src/print/layout/pack.rs",
+  "apps/desktop/src/packs/**",
+  "apps/desktop/src/characterHub/landingScreenPacks*",
+  "scripts/build_example_form.py",
+  "scripts/pack_shape_census.py",
+  "scripts/tests/test_pack_*.py",
+  ".github/workflows/pack-*",
+]
+
+[[part]]
+name = "pf1e-book:{book}"
+kind = "part"
+owns = ["data/corpus/{book}/**"]
+
+# Above pf1e-join: src/rules_core/rules_catalog/mod.rs is the loader every table reader goes through, not join output.
+[[part]]
+name = "app-shell"
+kind = "shared"
+handling = "one-owner"
+owns = [
+  "src/lib.rs",
+  "src/support/**",
+  "src/saved_character/**",
+  "src/homebrew_authoring/**",
+  "src/rules_core/mod.rs",
+  "src/rules_core/contract.rs",
+  "src/rules_core/corpus_loader.rs",
+  "src/rules_core/game_system.rs",
+  "src/rules_core/rules_data_package.rs",
+  "src/rules_core/sheet_rule*.rs",
+  "src/rules_core/pilot_compute/mod.rs",
+  "src/rules_core/rules_catalog/mod.rs",
+  "tests/common/**",
+  "tests/support/**",
+  "tests/fixtures/authoring_workbench/**",
+  "tests/fixtures/update/**",
+  "apps/desktop/*",
+  "apps/desktop/.claude/**",
+  "apps/desktop/scripts/**",
+  "apps/desktop/src/*",
+  "apps/desktop/src/editor/**",
+  "apps/desktop/src/feedback/**",
+  "apps/desktop/src/layout/**",
+  "apps/desktop/src/operatorTriage/**",
+  "apps/desktop/src/release/**",
+  "apps/desktop/src/releaseChecks/**",
+  "apps/desktop/src/settings/**",
+  "apps/desktop/src/testSupport/**",
+  "apps/desktop/src/testerWorkbench/**",
+  "apps/desktop/src/update/**",
+  "apps/desktop/src/boundary/loadReleaseTruth*",
+  "apps/desktop/src/boundary/loadUpdateAction*",
+  "apps/desktop/src/boundary/openExternal*",
+  "apps/desktop/src/boundary/sendReport*",
+  "apps/desktop/src/boundary/systemMarket*",
+  "apps/desktop/src/characterHub/CharacterHubPage.tsx",
+  "apps/desktop/src/characterHub/LandingScreen.tsx",
+  "apps/desktop/src/characterHub/LoadCharacterScreen*",
+  "apps/desktop/src/characterHub/PrintDialog*",
+  "apps/desktop/src/characterHub/SheetFrame*",
+  "apps/desktop/src/characterHub/SystemMarket*",
+  "apps/desktop/src/characterHub/hubNavigation*",
+  "apps/desktop/src-tauri/*",
+  "apps/desktop/src-tauri/capabilities/**",
+  "apps/desktop/src-tauri/gen/**",
+  "apps/desktop/src-tauri/icons/**",
+  "apps/desktop/src-tauri/src/*_handoff.rs",
+  "apps/desktop/src-tauri/src/main.rs",
+  "apps/desktop/src-tauri/src/report_api.rs",
+  "apps/desktop/src-tauri/src/rule_system_adapter.rs",
+  "apps/desktop/src-tauri/src/stub_adapter.rs",
+  "apps/desktop/src-tauri/src/ui_probe.rs",
+  "apps/desktop/src-tauri/src/update/**",
+  "apps/desktop/src-tauri/src/print/*.rs",
+  "apps/desktop/src-tauri/src/print/golden/**",
+  "apps/desktop/src-tauri/tests/**",
+]
+catch_all = ["apps/desktop/src-tauri/resources/**"]
+
+# One owner. The trees the whole-tree generators write after the books come together.
+[[part]]
+name = "pf1e-join"
+kind = "part"
+owns = [
+  "data/sheet_rules/**",
+  "data/rules_tables/**",
+  "data/class_feature_grants/**",
+  "data/class_saves/**",
+  "data/converted/**",
+  "data/stubs/**",
+  "data/ledgers/**",
+  "data/armor_check_overrides/**",
+  "data/capacity_overrides/**",
+  "data/price_overrides/**",
+  "data/*.json",
+  "docs/governance/license-matrix.md",
+  "schemas/rules/rules_tables.schema.json",
+  "scripts/oracle_harness/var_names.json",
+]
+catch_all = ["docs/work-inventory*", "src/rules_core/rules_catalog/**", "tests/corpus_catalogs/**"]
+
+[[part]]
+name = "pf1e-import"
+kind = "part"
+owns = [
+  "crates/codex-ingest/src/pcg_import/**",
+  "crates/codex-ingest/src/bin/pcg_import*",
+  "crates/codex-ingest/tests/pcg_*",
+  "crates/codex-ingest/tests/fixtures/pcg_*",
+  "crates/codex-ingest/tests/equipment_sets_pcg_population.rs",
+  "tests/fixtures/pcg_characters/**",
+  "scripts/pcg_line_census.py",
+  "scripts/tests/test_pcg_line_census.py",
+  "apps/desktop/src/boundary/importPcg*",
+  "apps/desktop/src/boundary/loadImportCharacter*",
+  "apps/desktop/src-tauri/src/pcg_*.rs",
+  "apps/desktop/src-tauri/src/import_*.rs",
+  "apps/desktop/src-tauri/src/mirror_two_master.rs",
+  "apps/desktop/src-tauri/src/added_book_*.rs",
+  "docs/architecture/pcg-import.md",
+]
+catch_all = ["scripts/oracle_harness/pcg_import_parity/**"]
+
+[[part]]
+name = "converter"
+kind = "shared"
+handling = "one-owner"
+owns = [
+  "src/bin/**",
+  "docs/architecture/corpus-ingest.md",
+  "scripts/book_*.py",
+  "scripts/census_*.py",
+  "scripts/classify_*.py",
+  "scripts/derive_*.py",
+  "scripts/ingest_*.py",
+  "scripts/pi_*.py",
+  "scripts/system_*.py",
+  "scripts/t2b_*.py",
+  "scripts/transcribe_*.py",
+  "scripts/tests/test_book_*.py",
+  "scripts/tests/test_census_*.py",
+  "scripts/tests/test_classify_*.py",
+  "scripts/tests/test_derive_*.py",
+  "scripts/tests/test_ingest_*.py",
+  "scripts/tests/test_pi_*.py",
+  "scripts/tests/test_system_*.py",
+  "scripts/tests/test_transcribe*.py",
+]
+catch_all = ["crates/codex-ingest/**", "data/token_mapping/**", "schemas/rules/**"]
+
+[[part]]
+name = "campaigns"
+kind = "part"
+owns = [
+  "src/campaign/**",
+  "apps/desktop/src/campaign/**",
+  "apps/desktop/src/dmToolkit/**",
+  "apps/desktop/src/boundary/campaignFolder/**",
+  "apps/desktop/src/boundary/exportDmConsole*",
+  "apps/desktop/src/boundary/setCharacterCampaigns*",
+  "apps/desktop/src/characterHub/CampaignMembershipDialog*",
+  "apps/desktop/src/characterHub/campaignMembershipModel*",
+  "apps/desktop/src-tauri/src/campaign_folder.rs",
+  "apps/desktop/src-tauri/src/dm_console_export.rs",
+]
+
+[[part]]
+name = "pf1e-print"
+kind = "part"
+catch_all = ["apps/desktop/src-tauri/src/print/**"]
+
+[[part]]
+name = "pf1e-screens"
+kind = "part"
+owns = ["apps/desktop/src-tauri/fixtures_src/**"]
+catch_all = ["apps/desktop/src/**", "apps/desktop/src-tauri/src/**"]
+
+[[part]]
+name = "pf1e-engine"
+kind = "part"
+owns = ["docs/architecture/rules-engine.md"]
+catch_all = ["src/rules_core/**", "tests/**", "scripts/oracle_harness/**"]
+
+[[part]]
+name = "tools"
+kind = "shared"
+handling = "one-owner"
+owns = [
+  ".cargo/**",
+  ".claude/**",
+  "docs/doctrine-external/**",
+  "docs/retro-skill/**",
+  "docs/testing/**",
+  "test-image/**",
+  "tools/**",
+]
+catch_all = ["*", ".github/**", "docs/*", "docs/architecture/**", "docs/governance/**", "schemas/**", "scripts/**"]
+
+[[part]]
+name = "records"
+kind = "record"
+owns = ["docs/stc/**", "docs/retro/**", "docs/release/**", "archived-tests/**", "artifacts/**"]
+
+# A file most tests read (the table BROAD of scripts/affected_tests.py) is shared code. One that sits in a part needs
+# its reason here; `owner_map.py validate` fails without it, and on a line here that is no longer needed.
+[broad_exceptions]
+"crates/codex-pack/Cargo.toml" = "the crate belongs to rule-packs as a whole; its manifest changes with its code"
+"crates/codex-pack/build.rs" = "the crate belongs to rule-packs as a whole; its build script changes with its code"
+"crates/formula-sheet/Cargo.toml" = "the crate belongs to rule-packs as a whole; its manifest changes with its code"
