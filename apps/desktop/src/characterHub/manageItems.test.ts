@@ -63,7 +63,7 @@ function verifiesFeatItemsCarryTheDraftsVerdicts() {
     feat({ key: 'feat:weapon_focus', name: 'Weapon Focus', chooserTargetKind: 'Weapon' }),
     feat({ key: 'feat:exotic_weapon_proficiency', name: 'Exotic Weapon Proficiency', chooserTargetKind: 'Weapon', eligibility: { eligible: false, unavailableReason: 'BAB +1 required', met: [], unmet: ['BAB +1'], unverified: [], prerequisiteCount: 1 } }),
   ]);
-  // The create form asks a weapon feat's weapon under Feats, so a qualified weapon feat can be selected here.
+  // The create form asks each feat's target under Feats, so a qualified chooser feat can be selected here.
   assertEqual(weapon.qualified, true, 'a weapon feat the character qualifies for is selectable');
   assertEqual(weaponUnmet.qualified, false, 'a weapon feat the character does not qualify for is not');
   assertEqual(weaponUnmet.unqualifiedReason, 'BAB +1 required', 'with the engine\'s reason');
@@ -73,8 +73,8 @@ function verifiesFeatItemsCarryTheDraftsVerdicts() {
   assert((ok.description ?? '').includes('Str 13'), 'with the prerequisites it meets');
   assertEqual(no.qualified, false, 'an ineligible feat is not qualified');
   assertEqual(no.unqualifiedReason, 'BAB +8 required', 'with the engine\'s reason');
-  assertEqual(chooser.qualified, false, 'a feat that needs a target is not selectable here');
-  assert((chooser.unqualifiedReason ?? '').includes('target'), 'and says its target is chosen on the sheet');
+  assertEqual(chooser.qualified, true, 'a skill feat is selectable: the create form asks its skill under Feats');
+  assertEqual(chooser.unqualifiedReason, undefined, 'and is not sent to the sheet for its target');
   assertEqual(plain.qualified, true, 'no verdict means no restriction');
   assertEqual(featItems([feat(), feat()]).length, 1, 'a key listed twice is offered once');
 }
