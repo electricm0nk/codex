@@ -37,6 +37,7 @@ One line per card turn: date and time (`date -u`), card id, status, commit SHA, 
 - 2027-01-02 07:26 UTC, E3.5, partial, 15b2324b209, `docs/stc/stc-52-pathfinder-fixes-and-system-parts/artifacts/epic_3/E3.5_cycle_receipt.md`
 - 2027-01-02 07:41 UTC, E6.3, complete, a2e24a6569a, `docs/stc/stc-52-pathfinder-fixes-and-system-parts/artifacts/epic_6/E6.3_cycle_receipt.md`
 - 2027-01-02 07:52 UTC, E6.3 (attempt 2), complete, 1fd4ea25b26, `docs/stc/stc-52-pathfinder-fixes-and-system-parts/artifacts/epic_6/E6.3_cycle_receipt.md`
+- 2027-01-02 08:13 UTC, E2.2, complete, b50309b62d4, `docs/stc/stc-52-pathfinder-fixes-and-system-parts/artifacts/epic_2/E2.2_cycle_receipt.md`
 
 ## Checkpoints
 

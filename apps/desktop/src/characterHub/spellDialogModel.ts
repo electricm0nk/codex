@@ -20,6 +20,8 @@ import type { SharedLimit, TransferItem } from './transferListModel';
  */
 
 export interface SpellDialogInput {
+  /** The draft's classes (`class:<token>`): a whole-list class has no engine row before it casts. */
+  heldClassIds: readonly string[];
   perDay: readonly ExplanationDto[];
   /** `draft_spell_options`' `known` rows. */
   known: readonly ExplanationDto[];
@@ -31,6 +33,7 @@ export interface SpellDialogInput {
 /** A caster with no picker on the Create screen, and the sentence that says why and what it casts. */
 export interface ReadOnlyCaster {
   classToken: string;
+  knowsWholeList: boolean;
   text: string;
 }
 
@@ -44,9 +47,6 @@ export interface SpellDialog {
 }
 
 const ID_SEPARATOR = '|';
-
-/** Prepared casters whose spells known are their whole class list (PF1 CRB, APG, ACG). */
-const WHOLE_LIST_CASTERS = new Set(['cleric', 'druid', 'paladin', 'ranger', 'warpriest', 'shaman', 'antipaladin']);
 
 /** `class_chassis.sorcerer.spontaneous.spells_known.spell_level_1`, `class_spell.acg.bloodrager.spells_known.spell_level_2`. */
 const KNOWN_ID = /^class_(?:spell|chassis)\.(?:.+\.)?(?!spontaneous\.)([a-z_]+)\.(?:spontaneous\.)?spells_known\.spell_level_(\d+)$/;
@@ -112,12 +112,25 @@ function bookBounds(known: readonly ExplanationDto[]): Map<string, BookBounds> {
   return books;
 }
 
-/** The `class:<token>` ids the dialog needs spell lists for: every class with a per-day or known row. */
-export function spellClassTokens(perDay: readonly ExplanationDto[], known: readonly ExplanationDto[]): string[] {
-  const tokens = new Set(buildSpellsPerDaySurface(perDay).rows.map((row) => row.classToken));
+/** The `class:<token>` ids the dialog needs class facts for: every held class and every class with a per-day or known row. */
+export function spellClassTokens(perDay: readonly ExplanationDto[], known: readonly ExplanationDto[], heldClassIds: readonly string[] = []): string[] {
+  const tokens = new Set(heldClassIds.map(classTokenOf));
+  for (const row of buildSpellsPerDaySurface(perDay).rows) tokens.add(row.classToken);
   for (const quota of knownQuotas(known)) tokens.add(quota.classToken);
   for (const token of bookBounds(known).keys()) tokens.add(token);
   return [...tokens].sort().map((token) => `class:${token}`);
+}
+
+function classTokenOf(classId: string): string {
+  return classId.replace(/^class:/, '');
+}
+
+function wholeListText(name: string, rows: SpellsPerDayRow[]): string {
+  const a = /^[aeiou]/.test(name) ? 'An' : 'A';
+  return rows.length === 0
+    ? `${a} ${name} casts no spells at this level yet. Once it does, it can prepare any spell on the ${name} list, so there is nothing to choose now.`
+    : `${a} ${name} can prepare any spell on the ${name} list. There is nothing to choose now. ` +
+        `Every one it can cast is listed on the character's Spells tab and on the printed sheet. ${perDayText(rows)}`;
 }
 
 function perDayText(rows: SpellsPerDayRow[]): string {
@@ -180,14 +193,23 @@ export function creationSpellDialog(input: SpellDialogInput): SpellDialog {
   }
 
   const pickers = new Set(quotas.map((quota) => quota.classToken));
-  const perDayTokens = [...new Set(perDayRows.map((row) => row.classToken))].filter((token) => !pickers.has(token));
-  for (const classToken of perDayTokens) {
+  const wholeList = new Set(input.classLevels.filter((entry) => entry.knowsWholeList).map((entry) => classTokenOf(entry.classId)));
+  const readOnlyTokens = new Set([
+    ...perDayRows.map((row) => row.classToken),
+    ...input.heldClassIds.map(classTokenOf).filter((token) => wholeList.has(token)),
+  ]);
+  for (const classToken of readOnlyTokens) {
+    if (pickers.has(classToken)) continue;
     const name = titleCase(classToken);
     const rows = perDayRows.filter((row) => row.classToken === classToken);
-    const why = WHOLE_LIST_CASTERS.has(classToken)
-      ? `${name} knows every spell on its list.`
-      : `${name}: the engine does not state how many spells a ${name.toLowerCase()} knows yet, so its spells are chosen on the sheet.`;
-    readOnly.push({ classToken, text: `${why} ${perDayText(rows)}` });
+    const knowsWholeList = wholeList.has(classToken);
+    readOnly.push({
+      classToken,
+      knowsWholeList,
+      text: knowsWholeList
+        ? wholeListText(name.toLowerCase(), rows)
+        : `${name}: the engine does not state how many spells a ${name.toLowerCase()} knows yet, so its spells are chosen on the sheet. ${perDayText(rows)}`,
+    });
   }
 
   for (const name of input.innate) {
@@ -202,6 +224,19 @@ export function creationSpellDialog(input: SpellDialogInput): SpellDialog {
   }
 
   return { items, groupLimits, groupLabels, sharedLimits, readOnly };
+}
+
+/** The sentences above the dialog's lists: the quotas or why there are none, each class with no picker, and the innate spells. */
+export function spellDialogNotice(dialog: SpellDialog): string {
+  const sentences = dialog.readOnly.map((caster) => caster.text);
+  if (Object.keys(dialog.groupLimits).length > 0) {
+    return ['Quotas are the spells this character knows at each level (a wizard: its spellbook). Picks are added as known spells.', ...sentences].join(' ');
+  }
+  if (!dialog.readOnly.some((caster) => caster.knowsWholeList)) {
+    sentences.unshift('This character knows no spells it picks at this level, so there is nothing to pick.');
+  }
+  if (dialog.items.some((item) => item.innate === true)) sentences.push('Innate abilities are listed below.');
+  return sentences.join(' ');
 }
 
 /**
