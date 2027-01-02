@@ -1000,7 +1000,9 @@ mod prerequisite_tests {
         // **593 -> 621** with the batch 4 feat gap rows (J4, this test's failing-run count).
         // **770 -> 771** when the index kept Torch Bearer (inner_sea_gods, no `PRE`) apart from Torchbearer
         // (dungeoneers_handbook, `PRELEVEL:MIN=5`): both had read the second one's gate.
-        assert_eq!(eligible, 771, "a starting Fighter's real eligible-feat count");
+        // **771 -> 772** when Dilettante's count over a skill type (`PRESKILL:5,TYPE.Knowledge=2`) became a sentence:
+        // the gate asked for 5 of one listed item, which no character meets.
+        assert_eq!(eligible, 772, "a starting Fighter's real eligible-feat count");
         // A catalog record `data/sheet_rules/` carries no converted rule for is a number to
         // report, never an exemption: it is still offered, with one "not verified" note.
         // **21 -> 12 with SD-35 operator ruling B18** (`decisions.md §21`): the nine

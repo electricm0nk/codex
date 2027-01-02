@@ -3772,7 +3772,8 @@ pub fn pool_line_gate(package: &SheetRulePackage, held: &HeldSet, facts: &Charac
 }
 
 /// A held record's own `applies` read as the gate of its own line: without the record's own
-/// once-only prerequisite (`!PREABILITY:1,<itself>`, converted as "does not hold itself"). PCGen
+/// once-only prerequisite (`!PREABILITY:1,<itself>`, converted as "does not hold itself") or limit on its
+/// copies (`!PREABILITY:4,<itself>`, converted as "holds fewer than 4 of itself"). PCGen
 /// checks that prerequisite when the record is taken; a held record never meets it again, so
 /// read as a line gate it closes the line for every character who holds the record (Ultimate
 /// Intrigue's Environment Weapon: no terrain pick).
@@ -3780,6 +3781,7 @@ pub fn held_record_gate(rule: &SheetRule) -> Applies {
     let base = rule.id.split('#').next().unwrap_or(&rule.id);
     let itself = |a: &Applies| {
         matches!(a, Applies::Not(inner) if matches!(&**inner, Applies::Holds { what: Holdable::Rule(id), .. } if id == base))
+            || matches!(a, Applies::Compare { lhs: Expr::HeldCount { filter: HeldFilter::Rule(id), .. }, op: Cmp::Lt, .. } if id == base)
     };
     match &rule.applies {
         a if itself(a) => Applies::Always,
@@ -4811,6 +4813,36 @@ mod evaluate_tests {
         assert_eq!([points(&alone, COMBINED), points(&alone, PANACHE)], [None, Some(vec![SheetLineValue::Resolved(4)])]);
         let low_wisdom = lines_with_wisdom(&[("swashbuckler", 10), ("gunslinger", 1)], 10);
         assert_eq!(points(&low_wisdom, COMBINED), Some(vec![SheetLineValue::Resolved(4 + 1)]), "Wisdom modifier 0: the grit limit's minimum of 1");
+    }
+
+    /// Lay of the Land may be taken four times (`acg_feats.lst:109`), each time for a terrain. The limit stops a fifth
+    /// pick; it does not close the terrain choices of the four copies held.
+    #[test]
+    fn four_copies_of_lay_of_the_land_keep_their_terrain_choices() {
+        let id = "advanced_class_guide:feat:lay_of_the_land";
+        let rule = package().rule(id).expect(id);
+        let seed = HeldSeed { rule_ids: vec![id.into(); 4], classes: vec![("hunter".into(), 8)], ..Default::default() };
+        let facts = CharacterFacts { level: 8, class_levels: vec![("hunter".into(), 8)], ..Default::default() };
+        let held = held_set(package(), &seed, &facts);
+        assert_eq!(held.copies(id), 4);
+        assert!(pool_line_gate(package(), &held, &facts, rule, EvalContext::default()).includes(), "the four terrain choices stay");
+        assert!(!evaluate_applies(&rule.applies, &held, package(), &facts, EvalContext::default()).includes(), "a fifth pick is refused");
+    }
+
+    /// Believer's Boon may be taken twice, each time for a domain: the limit refuses a third pick and keeps the two choices.
+    #[test]
+    fn two_copies_of_believers_boon_keep_their_domain_choices() {
+        let id = "advanced_class_guide:feat:believer_s_boon";
+        let rule = package().rule(id).expect(id);
+        let gates = |copies: usize| {
+            let seed = HeldSeed { rule_ids: vec![id.into(); copies], ..Default::default() };
+            let facts = CharacterFacts { level: 5, ability_scores: [10, 10, 10, 10, 13, 10], ..Default::default() };
+            let held = held_set(package(), &seed, &facts);
+            let line = pool_line_gate(package(), &held, &facts, rule, EvalContext::default()).includes();
+            (line, evaluate_applies(&rule.applies, &held, package(), &facts, EvalContext::default()).includes())
+        };
+        assert_eq!(gates(1), (true, true), "one copy: its choice is open, and so is a second pick");
+        assert_eq!(gates(2), (true, false), "two copies: the choices stay, a third pick is refused");
     }
 
     /// A repeatable record (PCGen `MULT:YES`) held three times folds its variable contribution three times and
