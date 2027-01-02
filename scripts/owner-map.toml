@@ -269,7 +269,9 @@ catch_all = ["*", ".github/**", "docs/*", "docs/architecture/**", "docs/governan
 [[part]]
 name = "records"
 kind = "record"
-owns = ["docs/stc/**", "docs/retro/**", "docs/release/**", "archived-tests/**", "artifacts/**"]
+# This part is last, so `docs/**` is what the parts above leave: packages, retrospectives and release notes. A new folder
+# under docs/ lands here with no fault from `validate`; give it a rule above if it is not a record.
+owns = ["docs/**", "archived-tests/**", "artifacts/**"]
 
 # A file most tests read (the table BROAD of scripts/affected_tests.py) is shared code. One that sits in a part needs
 # its reason here; `owner_map.py validate` fails without it, and on a line here that is no longer needed.

@@ -51,7 +51,7 @@ SYSTEM_ID_FN_RE = re.compile(r"fn id\(self\) -> &'static str \{\n(.*?)^    \}$",
 OTHER_PLAYER_SYSTEMS = ["rule-packs", "all"]
 # A build that exists (0.51.209), or the line (0.51) = the first build of that line.
 SINCE_RE = re.compile(r"0\.([0-9]+)(?:\.[0-9]+)?")
-BUNDLE_RE = re.compile(r"^bundle_id: *STC-0*([0-9]+) *$", re.M)
+BUNDLE_RE = re.compile(r"^bundle_id: *STC-(?:0*)([0-9]+) *$", re.M)
 # Not player words: a code mark, a second line, a card, package or decision id, a repo path.
 NOT_PLAYER_WORDS_RE = re.compile(
     r"[`\r\n]|\b(?:CODEX|STC|SD|D)-[0-9]|\bE[0-9]+\.[0-9]"

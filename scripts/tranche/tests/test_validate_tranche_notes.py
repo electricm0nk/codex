@@ -53,6 +53,8 @@ REQUIRED_SECTIONS = [
     "Known Issues",
     "Update Eligibility",
 ]
+# The package number the `since` values of these tests are checked against.
+BUNDLE_LINE = f"bundle_id: STC-{7}"
 
 
 def _write_release_notes(path: Path, body: str) -> None:
@@ -62,7 +64,7 @@ def _write_release_notes(path: Path, body: str) -> None:
 
 def _valid_notes_body() -> str:
     sections = "\n\n".join(f"## {name}\n\n- _placeholder line._" for name in REQUIRED_SECTIONS)
-    return f"---\nbundle_id: STC-7\n---\n\n{sections}\n".replace(
+    return f"---\n{BUNDLE_LINE}\n---\n\n{sections}\n".replace(
         "## User-Visible Changes", _player_part([_change()]) + "\n## User-Visible Changes"
     )
 
@@ -392,7 +394,7 @@ class PlayerPart(unittest.TestCase):
         self.assertRefused(self._with(_player_part(["text"])), "exactly the keys")
 
     def test_the_notes_need_a_package_number(self) -> None:
-        self.assertRefused(self._report(_valid_notes_body().replace("bundle_id: STC-7", "")), "bundle_id")
+        self.assertRefused(self._report(_valid_notes_body().replace(BUNDLE_LINE, "")), "bundle_id")
 
     def test_system_ids_come_from_the_system_file(self) -> None:
         source = (
