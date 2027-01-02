@@ -103,6 +103,7 @@ const CLASS_LEVELS: ClassSpellLevelsDto[] = [
     known: true,
     spellcasting: 'listIngested',
     spellType: 'Arcane',
+    knowsWholeList: false,
     entries: [
       { key: 'Hideous Laughter', level: 2 },
       { key: 'Magic Missile', level: 1 },
@@ -115,12 +116,13 @@ const CLASS_LEVELS: ClassSpellLevelsDto[] = [
     known: true,
     spellcasting: 'listIngested',
     spellType: 'Arcane',
+    knowsWholeList: false,
     entries: [{ key: 'Hideous Laughter', level: 1 }],
   },
   // A real class the engine has ingested no spell list for. It names
   // itself in genuine corpus `CLASSES:` tags, so its levels are knowable —
   // they just are not known here, and must not be guessed.
-  { classId: 'class:magus', known: false, entries: [], spellcasting: 'casterListNotIngested', spellType: 'Arcane' },
+  { classId: 'class:magus', known: false, entries: [], spellcasting: 'casterListNotIngested', spellType: 'Arcane', knowsWholeList: false },
 ];
 
 function selection(
@@ -427,7 +429,7 @@ function verifiesTheTabHasOneSectionPerSpellLevelInLevelOrder() {
 
 function verifiesACasterWhoKnowsSpellsReadsKnownNOfMPerLevel() {
   const levels: ClassSpellLevelsDto[] = [
-    { classId: 'class:sorcerer', known: true, spellcasting: 'listIngested', spellType: 'Arcane', entries: [{ key: 'Shield', level: 1 }, { key: 'Magic Missile', level: 1 }] },
+    { classId: 'class:sorcerer', known: true, spellcasting: 'listIngested', spellType: 'Arcane', knowsWholeList: false, entries: [{ key: 'Shield', level: 1 }, { key: 'Magic Missile', level: 1 }] },
   ];
   const rows = resolveSelectedSpellEntries(
     [selection('Shield', 'Known', 'class:sorcerer'), selection('Magic Missile', 'Known', 'class:sorcerer')],
@@ -503,6 +505,7 @@ function verifiesAWizardTabHoldsPerDayNumbersBookRoomAndMarksACopiedSpellItCanno
       known: true,
       spellcasting: 'listIngested',
       spellType: 'Arcane',
+      knowsWholeList: false,
       entries: [{ key: 'Shield', level: 1 }, { key: 'Magic Missile', level: 1 }, { key: 'Fireball', level: 3 }, { key: 'Cone of Cold', level: 5 }],
     },
   ];
@@ -554,7 +557,7 @@ function verifiesAMagusTabHoldsPerDayNumbersAndMarksACopiedSpellItCannotCastYet(
     engineRow('class_spell.um.magus.spellbook_size.spell_level_1_and_higher', 8),
   ];
   const levels: ClassSpellLevelsDto[] = [
-    { classId: 'class:magus', known: true, spellcasting: 'listIngested', spellType: 'Arcane', entries: [{ key: 'Shield', level: 1 }, { key: 'Fireball', level: 3 }] },
+    { classId: 'class:magus', known: true, spellcasting: 'listIngested', spellType: 'Arcane', knowsWholeList: false, entries: [{ key: 'Shield', level: 1 }, { key: 'Fireball', level: 3 }] },
   ];
   const rows = resolveSelectedSpellEntries([selection('Shield', 'Known', 'class:magus'), selection('Fireball', 'Known', 'class:magus')], BOOK_CATALOG, levels);
   const sections = spellLevelSections(rows, explanations, copiedSpellKeys(ledgerCopying('class:magus', 'Fireball')));
@@ -571,7 +574,7 @@ function verifiesAMagusTabHoldsPerDayNumbersAndMarksACopiedSpellItCannotCastYet(
 /** A caster with no spellbook shows no way in and no mark: knowing a spell is not copying one. */
 function verifiesACasterWithoutASpellbookShowsNoWayInOrMark() {
   const levels: ClassSpellLevelsDto[] = [
-    { classId: 'class:sorcerer', known: true, spellcasting: 'listIngested', spellType: 'Arcane', entries: [{ key: 'Shield', level: 1 }] },
+    { classId: 'class:sorcerer', known: true, spellcasting: 'listIngested', spellType: 'Arcane', knowsWholeList: false, entries: [{ key: 'Shield', level: 1 }] },
   ];
   const rows = resolveSelectedSpellEntries([selection('Shield', 'Known', 'class:sorcerer')], CATALOG, levels);
   const sections = spellLevelSections(rows, [engineRow('class_chassis.sorcerer.spontaneous.total_spells_per_day.spell_level_1', 3)], copiedSpellKeys(ledgerCopying('class:sorcerer', 'Shield')));
@@ -584,7 +587,7 @@ function verifiesACasterWithoutASpellbookShowsNoWayInOrMark() {
 /** "Add to spellbook" offers only the levels the class casts now; "Copy from a spellbook" any level on its list. */
 function verifiesTheAddWayOffersOnlyCastableLevelsAndTheCopyWayEveryLevel() {
   const levels: ClassSpellLevelsDto[] = [
-    { classId: 'class:wizard', known: true, spellcasting: 'listIngested', spellType: 'Arcane', entries: [{ key: 'Shield', level: 1 }, { key: 'Cone of Cold', level: 5 }] },
+    { classId: 'class:wizard', known: true, spellcasting: 'listIngested', spellType: 'Arcane', knowsWholeList: false, entries: [{ key: 'Shield', level: 1 }, { key: 'Cone of Cold', level: 5 }] },
   ];
   const added = buildSpellPickerOffering(BOOK_CATALOG, levels, 'class:wizard', [0, 1, 2]);
   assertEqual(added.map((entry) => entry.key).join('|'), 'Shield', 'the add way leaves out a level the wizard cannot cast yet');
@@ -615,7 +618,7 @@ function verifiesTheItemsSectionReadsEachItemSpellEngineRowVerbatim(): void {
  */
 function verifiesAPsionReadsItsPowerPointsKnownNOfMAndPowerLevelSections() {
   const levels: ClassSpellLevelsDto[] = [
-    { classId: 'class:psion', known: true, spellcasting: 'listIngested', spellType: 'Psionic', entries: [{ key: 'Control Sound', level: 2 }, { key: 'Astral Traveler', level: 1 }] },
+    { classId: 'class:psion', known: true, spellcasting: 'listIngested', spellType: 'Psionic', knowsWholeList: false, entries: [{ key: 'Control Sound', level: 2 }, { key: 'Astral Traveler', level: 1 }] },
   ];
   const catalog: SpellCatalogEntryDto[] = [
     { key: 'Astral Traveler', book: 'UP', school: 'Psychoportation', level: 1, description: 'Travel the Astral Plane.', duration: null, range: null },
@@ -643,7 +646,7 @@ function verifiesAPsionReadsItsPowerPointsKnownNOfMAndPowerLevelSections() {
  */
 function verifiesAManifesterIgnoresTheClassRecordsPerLevelKnownTable() {
   const levels: ClassSpellLevelsDto[] = [
-    { classId: 'class:psion', known: true, spellcasting: 'listIngested', spellType: 'Psionic', entries: [{ key: 'Astral Traveler', level: 1 }] },
+    { classId: 'class:psion', known: true, spellcasting: 'listIngested', spellType: 'Psionic', knowsWholeList: false, entries: [{ key: 'Astral Traveler', level: 1 }] },
   ];
   const catalog: SpellCatalogEntryDto[] = [
     { key: 'Astral Traveler', book: 'UP', school: 'Psychoportation', level: 1, description: 'Travel the Astral Plane.', duration: null, range: null },
@@ -670,7 +673,7 @@ function verifiesAManifesterIgnoresTheClassRecordsPerLevelKnownTable() {
  */
 function verifiesAnArchetypesGrantedCastingClassReadsItsPerDayAndKnownRows() {
   const levels: ClassSpellLevelsDto[] = [
-    { classId: 'class:psychic_detective', known: true, spellcasting: 'listIngested', spellType: 'Psychic', entries: [{ key: 'Shield', level: 1 }] },
+    { classId: 'class:psychic_detective', known: true, spellcasting: 'listIngested', spellType: 'Psychic', knowsWholeList: false, entries: [{ key: 'Shield', level: 1 }] },
   ];
   const rows = resolveSelectedSpellEntries([selection('Shield', 'Known', 'class:psychic_detective')], CATALOG, levels);
   const explanations = [

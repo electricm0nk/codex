@@ -33,7 +33,7 @@ use std::collections::BTreeMap;
 use std::sync::OnceLock;
 
 use codex::rules_core::rules_catalog::class_spell_levels;
-use codex::rules_core::sheet_rule::{self, Effect, SheetRule};
+use codex::rules_core::sheet_rule::{self, Effect, SheetRule, KNOWS_WHOLE_LIST_FACT};
 
 use crate::authoring_workbench::codex_repo_root;
 
@@ -70,6 +70,9 @@ pub struct ClassSpellLevelsDto {
     /// `Psychic`, ...) verbatim, or `None` when the record declares no such
     /// fact (a non-caster) or no record was found.
     pub spell_type: Option<String>,
+    /// The class prepares from its whole class list, so it knows every
+    /// spell on it and picks none. See [`knows_whole_list`].
+    pub knows_whole_list: bool,
 }
 
 /// v0.8 B-9 (audit item 45 / F-10): `known: false` alone conflated "a
@@ -114,6 +117,7 @@ pub enum SpellcastingStatus {
 #[derive(Debug, Clone)]
 struct CorpusClassFacts {
     spell_type: Option<String>,
+    knows_whole_list: bool,
     /// For a `"<Base> Class Selection..."` shell, the base class's
     /// normalized id; `None` for a real base class record.
     base_selection_of: Option<String>,
@@ -177,12 +181,16 @@ fn corpus_class_facts() -> &'static BTreeMap<String, CorpusClassFacts> {
                         _ => None,
                     })
                 });
+                let knows_whole_list = rules
+                    .iter()
+                    .flat_map(|rule| &rule.grants)
+                    .any(|effect| matches!(effect, Effect::FactDeclare { name, .. } if name == KNOWS_WHOLE_LIST_FACT));
                 let base_selection_of = rules.iter().find_map(|rule| {
                     rule.tags.iter().find_map(|tag| {
                         tag.split_once(" Class Selection").map(|(base, _)| normalize_class_id(base))
                     })
                 });
-                let facts = CorpusClassFacts { spell_type, base_selection_of };
+                let facts = CorpusClassFacts { spell_type, knows_whole_list, base_selection_of };
                 // The engine names a class by its record id (`bestiary:class:couatl_outsider` ->
                 // `class:couatl_outsider`), which a label ("Outsider") does not always give.
                 if let Some(stem) = rules.first().and_then(|rule| rule.id.rsplit(':').next()) {
@@ -210,6 +218,18 @@ fn corpus_spell_type(class_id: &str) -> Result<Option<String>, ()> {
         }
     }
     Ok(None)
+}
+
+/// Whether `class_id` (`class:druid`) knows its whole class list: the class
+/// record's converted `KnowsWholeList` fact, with the same one hop for an
+/// Unchained shell as [`corpus_spell_type`]. `false` for an unknown class.
+/// The one reader of this fact: the DTO and every other caller ask here.
+pub(crate) fn knows_whole_list(class_id: &str) -> bool {
+    let index = corpus_class_facts();
+    index.get(class_id).is_some_and(|facts| {
+        facts.knows_whole_list
+            || facts.base_selection_of.as_ref().and_then(|base| index.get(base)).is_some_and(|base| base.knows_whole_list)
+    })
 }
 
 fn spellcasting_for(class_id: &str, list_known: bool) -> (SpellcastingStatus, Option<String>) {
@@ -252,6 +272,7 @@ pub fn build_class_spell_levels(class_ids: &[String]) -> ClassSpellLevelsRespons
                         .collect(),
                     spellcasting,
                     spell_type,
+                    knows_whole_list: knows_whole_list(class_id),
                 }
             }
             None => {
@@ -262,6 +283,7 @@ pub fn build_class_spell_levels(class_ids: &[String]) -> ClassSpellLevelsRespons
                     entries: Vec::new(),
                     spellcasting,
                     spell_type,
+                    knows_whole_list: knows_whole_list(class_id),
                 }
             }
         })
@@ -381,6 +403,24 @@ mod tests {
             status_of("class:cleric"),
             (SpellcastingStatus::ListIngested, Some("Divine".to_owned()))
         );
+    }
+
+    /// A caster that prepares from its whole class list says so; one that
+    /// learns spells, keeps a book, or casts nothing does not. The adept is
+    /// here because no hand-written list of these classes named it, the
+    /// magus and the witch because they know every cantrip and nothing more.
+    #[test]
+    fn only_a_class_that_prepares_from_its_whole_list_says_so() {
+        let answers = |ids: &[&str]| -> Vec<(String, bool)> {
+            let ids: Vec<String> = ids.iter().map(|id| format!("class:{id}")).collect();
+            build_class_spell_levels(&ids).classes.into_iter().map(|c| (c.class_id, c.knows_whole_list)).collect()
+        };
+        let wrong = |ids: &[&str], want: bool| -> Vec<String> {
+            answers(ids).into_iter().filter(|(_, got)| *got != want).map(|(id, _)| id).collect()
+        };
+        let none: Vec<String> = Vec::new();
+        assert_eq!(wrong(&["wizard", "sorcerer", "magus", "witch", "hunter", "fighter", "rogue", "no_such_class"], false), none);
+        assert_eq!(wrong(&["cleric", "druid", "paladin", "ranger", "warpriest", "shaman", "antipaladin", "adept"], true), none);
     }
 
     /// An id no corpus class record answers to is neither caster nor
@@ -587,6 +627,7 @@ mod tests {
         let entry = &json["classes"][0];
         assert_eq!(entry["classId"], "class:unchained_summoner");
         assert_eq!(entry["known"], false);
+        assert_eq!(entry["knowsWholeList"], false);
         assert!(entry["entries"].as_array().expect("array").is_empty());
 
         let wizard = serde_json::to_value(build_class_spell_levels(&["class:wizard".to_owned()]))

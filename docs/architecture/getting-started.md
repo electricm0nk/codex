@@ -19,15 +19,20 @@ the commands below assume.
 Grounded for Ubuntu 24.04-style Linux (the verified desktop path — see
 [desktop-app.md](./desktop-app.md) if you're onboarding elsewhere and need to re-prove parity).
 
+**The short way, on Ubuntu 24.04:** `bash scripts/cloud_setup.sh` does steps 1 to 3 below for a build and for the
+tests, except the five tools of a headless screen run. `bash scripts/cloud_setup.sh --check` installs nothing and names
+what is missing. A cloud session starts with it: see [parts.md](./parts.md), "Start".
+
 ### 1. System packages (needed for the Tauri/GTK build)
 
 ```bash
 sudo apt update
 sudo apt install -y libwebkit2gtk-4.1-dev build-essential curl wget file \
-  libxdo-dev libssl-dev libayatana-appindicator3-dev librsvg2-dev pkg-config \
+  libxdo-dev libssl-dev libayatana-appindicator3-dev librsvg2-dev pkg-config mold \
   xvfb xdotool imagemagick x11-utils lsof
 ```
 
+`mold` is the linker that `.cargo/config.toml` names for Linux: without it every cargo build fails at the link step.
 The last five (`xvfb`, `xdotool`, `imagemagick`, `x11-utils`, `lsof`) are only needed if you'll
 drive the desktop app headlessly (§"Running the desktop app" below); skip them if you'll only ever
 run `npx tauri dev` from a real graphical session.
@@ -66,12 +71,14 @@ node --version   # verified with v22.x
 npm --version    # verified with 10.9.x
 ```
 
-### 4. The PCGen oracle checkout (optional — only for corpus-gated tests and ingest work)
+### 4. The PCGen oracle checkout (for the root tests, corpus-gated tests and ingest work)
 
-A plain `cargo test --locked` at the repo root and in `apps/desktop/src-tauri` **does not need
-this** — corpus-gated tests self-skip gracefully or hard-`#[ignore]` when it is absent (see
-[testing.md](./testing.md) §"Corpus-gated tests"). You need it only to run `crates/codex-ingest`'s
-generators/tests against real corpus bytes, or to re-run the oracle-parity harness.
+The root tests **need this**: without it `cargo test --locked -p codex --lib` fails two tests of
+`rules_core::body_slots` (`repeatable_equals_the_pinned_mult_yes_on_feats` and
+`slot_of_table_matches_the_pinned_source_list`). Other corpus-gated tests skip themselves or are `#[ignore]`d when it
+is absent (see [testing.md](./testing.md) §"Corpus-gated tests"). You also need it to run `crates/codex-ingest`'s
+generators and tests against real corpus bytes, or to re-run the oracle-parity harness. In a shell:
+`eval "$(bash scripts/fetch-pcgen-oracle.sh --quiet)"` fetches it and sets the two paths.
 
 ```bash
 scripts/fetch-pcgen-oracle.sh --check   # verify-only, no network — what verify.sh's preflight-oracle stage runs

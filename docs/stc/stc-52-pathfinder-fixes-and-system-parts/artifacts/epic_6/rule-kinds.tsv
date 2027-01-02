@@ -1,0 +1,292 @@
+enum	kind	uses_all_pathfinder	uses_small_book	parked_token_types	third_sample	verdict	how	prints
+Ability	Str	4104	13	BONUS:STAT=12557	-	yes	kinds/ability#"abbreviation"; an ability record of this name; the engine keeps its value as the pack names it	-
+Ability	Dex	3348	13	BONUS:STAT=12557	-	yes	kinds/ability#"abbreviation"; an ability record of this name; the engine keeps its value as the pack names it	-
+Ability	Con	2398	0	BONUS:STAT=12557	-	yes	kinds/ability#"abbreviation"; an ability record of this name; the engine keeps its value as the pack names it	-
+Ability	Int	3011	15	BONUS:STAT=12557	-	yes	kinds/ability#"abbreviation"; an ability record of this name; the engine keeps its value as the pack names it	-
+Ability	Wis	2507	15	BONUS:STAT=12557	-	yes	kinds/ability#"abbreviation"; an ability record of this name; the engine keeps its value as the pack names it	-
+Ability	Cha	5439	9	BONUS:STAT=12557	-	yes	kinds/ability#"abbreviation"; an ability record of this name; the engine keeps its value as the pack names it	-
+Applies	Always	333985	206	-	-	yes	record#"effects"; an effect with no `when` always counts while its record is picked	-
+Applies	Never	3204	0	-	-	yes	engine#pub fn parse_condition; `when: "0 == 1"` never holds	-
+Applies	All	18845	35	PREMULT=1716	-	change	G1: `when` holds one comparison. Coded today for numbers only: `min(A - 3, B - 2) >= 0`	coded
+Applies	AtLeast	23274	67	PREMULT=1716	-	change	G1: at least N of a list. Coded today with one helper value per part that counts 0 or 1, added up	coded
+Applies	Not	11860	36	!PRE*=3513	-	change	G1: not. Coded today by the opposite comparison	coded
+Applies	Compare	56475	91	MAXLEVEL=1206 PRECHECKBASE=14 PRECLASS=2662 PRELEVEL=433 PREPCLEVEL=399 PRESIZEEQ=167 PRESIZEGTEQ=10 PRESIZELT=2 PRESIZELTEQ=5 PRESKILL=1099 PRESPELLTYPE=91 PRESTAT=2221 PRETOTALAB=714 PREVAREQ=465 PREVARGT=59 PREVARGTEQ=2257 PREVARLT=141 PREVARLTEQ=319 PREVARNEQ=19	-	yes	record#"when"; one comparison of two sums on an effect. Not on the record itself: see G8	-
+Applies	Holds	133046	161	PREABILITY=5120 PREAGESET=2 PREALIGN=386 PRECSKILL=63 PREDEITY=52 PREDOMAIN=60 PREGENDER=13 PRELANG=82 PREMOVE=99 PREPROFWITHARMOR=12 PRERACE=544 PRESPELL=23 PRESPELLBOOK=6 PRESPELLCAST=13 PRESUBCLASS=64 PRETEMPLATE=1451 PREVISION=15 PREWEAPONPROF=153	-	change	G1: "holds record X". Coded today: X sets a helper value to 1 and `when` reads it; only when X was picked at a build step	coded
+Applies	Chosen	1165	8	-	-	change	G5: a condition on what the player picked at this record. A derived value can pick its formula by a build step (`by_choice`); an effect cannot	coded
+Applies	ItemHas	2991	1	PRETYPE=1725	A-1	change	G6: a condition on the tags of one item; `tags` is accepted and no engine part reads it	prints
+Applies	Situational	4020	21	PREDR=3 PREEQUIP=10 PREHANDSGTEQ=10 PRELEGSGTEQ=27 PRESPELLSCHOOL=12 PRESPELLSCHOOLSUB=2 PRETEXT=808 TEMPBONUS=1161	A-5	change	G1: a condition in words that prints beside the number. Today only the whole rule as `text`	prints
+BonusTarget	Ac	3195	10	BONUS:COMBAT=4864	-	yes	record#"target"; an effect adds to the armor class	-
+BonusTarget	Attack	163	0	BONUS:COMBAT=4864	-	yes	record#"target"; an effect adds to the attack bonus	-
+BonusTarget	Hp	118	0	BONUS:HP=194	-	yes	record#"target"; an effect adds to the hit points	-
+BonusTarget	Initiative	117	1	BONUS:COMBAT=4864	-	yes	record#"target"; an effect adds to initiative	-
+BonusTarget	Cmb	0	0	-	-	yes	record#"target"; an effect adds to the combat maneuver bonus	-
+BonusTarget	Cmd	0	0	-	-	yes	record#"target"; an effect adds to the combat maneuver defense	-
+BonusTarget	Dr	70	0	BONUS:DR=53 DR=812	-	yes	record#"target"; an effect adds to one damage reduction value, `stacking: highest`	-
+BonusTarget	Ability	12456	45	BONUS:STAT=12557	-	yes	rows#fn ability; an effect adds to an ability by its name or its short form	-
+BonusTarget	Skill	4509	23	BONUS:SKILL=3955	-	yes	record#"target"; an effect adds to the skill, one derived value per skill	-
+BonusTarget	SkillSituation	1105	1	BONUS:SITUATION=98	A-5	change	G1: a bonus that counts in one situation, with the situation printed	prints
+BonusTarget	Save	757	0	BONUS:SAVE=3089	-	yes	record#"target"; an effect adds to the save	-
+BonusTarget	BaseSave	684	6	BONUS:SAVE=3089	-	yes	record#"target"; an effect adds to the base save, a derived value of its own	-
+BonusTarget	BaseAttack	235	2	BONUS:COMBAT=4864	-	yes	record#"target"; an effect adds to the base attack, a derived value of its own	-
+BonusTarget	Damage	812	1	BONUS:COMBAT=4864 BONUS:WEAPON=873 BONUS:WEAPONPROF=1414	-	yes	record#"target"; an effect adds to the damage bonus; which weapon is the kind WeaponRef	-
+BonusTarget	Eac	0	0	-	-	yes	record#"target"; an effect adds to the energy armor class	-
+BonusTarget	Kac	0	0	-	-	yes	record#"target"; an effect adds to the kinetic armor class	-
+BonusTarget	Stamina	0	0	-	-	yes	record#"target"; an effect adds to the stamina points	-
+BonusTarget	Resolve	0	0	-	-	yes	record#"target"; an effect adds to the resolve points	-
+BonusTarget	Speed	240	1	BONUS:MOVEADD=470 BONUS:MOVEMULT=10 BONUS:POSTMOVEADD=16 MOVE=2855 MOVECLONE=25	-	yes	record#"target"; an effect adds to a speed, one derived value per way to move	-
+BonusTarget	Vision	72	0	BONUS:VISION=50 VISION=1539	-	yes	record#"target"; an effect adds to a sense, one derived value per sense	-
+BonusTarget	SpellDc	150	14	BONUS:DC=144	-	yes	record#"target"; an effect adds to the spell DC; which spells it covers is the kind Scope	-
+BonusTarget	CasterLevel	318	0	BONUS:CASTERLEVEL=224	-	yes	record#"target"; an effect adds to the caster level; which spells it covers is the kind Scope	-
+BonusTarget	SpellcastingLevels	256	0	BONUS:PCLEVEL=51	-	change	G3: levels of casting in a class	coded
+BonusTarget	SpellCell	979	0	BONUS:SPELLCAST=395 BONUS:SPELLCASTMULT=13	-	yes	record#"target"; an effect adds to the spells per day of one class and level, one derived value each	-
+BonusTarget	SpellsKnown	845	0	BONUS:SPELLKNOWN=120	-	yes	record#"target"; an effect adds to the spells known of one class and level, one derived value each	-
+BonusTarget	Pool	3408	4	BONUS:ABILITYPOOL=1845 BONUS:DOMAIN=21 BONUS:FEAT=38 BONUS:LANGUAGES=3	-	change	G8: the number of picks. An effect can change a value named for the pool, but a pick list reads `count`, a fixed whole number	prints
+BonusTarget	DamageSize	624	0	BONUS:UDAM=1 BONUS:WEAPONPROF=1414	A-1	change	G10: steps of die size on a weapon	prints
+BonusTarget	WeaponAttack	275	1	BONUS:WEAPON=873 BONUS:WEAPONPROF=1414	-	yes	record#"target"; an effect adds to the weapon attack bonus; which weapon is the kind WeaponRef	-
+BonusTarget	SkillGroup	148	0	BONUS:SKILL=3955	-	change	G5: every skill of a group. Coded today by one effect per skill	coded
+BonusTarget	Chosen	165	0	BONUS:SKILL=3955	A-4	change	G5: the thing picked on this record. Coded today by one record per possible pick	coded
+BonusTarget	ChosenSkillRanks	23	0	BONUS:SKILLRANK=236	A-4	change	G5: ranks in the skill picked on this record	coded
+BonusTarget	Other	1884	1	BONUS:EQMARMOR=163 BONUS:MISC=129 BONUS:RANGEADD=2 BONUS:SIZEMOD=28 BONUS:SKILLPOINTS=21 BONUS:SKILLPOOL=205	-	yes	record#"target"; an effect adds to any derived value the pack names	-
+ClassRef	Holder	4950	0	RANGE=9260	-	change	G3: the class through which the character holds the rule	prints
+ClassRef	Class	226	0	-	-	change	G3: a named class, for its caster level	prints
+Cmp	Eq	10945	16	PRESIZEEQ=167 PREVAREQ=465	-	yes	engine#const COMPARE; one of the six comparison signs	-
+Cmp	Ne	26	0	PREVARNEQ=19	-	yes	engine#const COMPARE; one of the six comparison signs	-
+Cmp	Lt	2076	0	PRESIZELT=2 PREVARLT=141	-	yes	engine#const COMPARE; one of the six comparison signs	-
+Cmp	Lte	1852	8	MAXLEVEL=1206 PRELEVEL=433 PREPCLEVEL=399 PRESIZELTEQ=5 PREVARLTEQ=319	-	yes	engine#const COMPARE; one of the six comparison signs	-
+Cmp	Gt	407	0	PREVARGT=59	-	yes	engine#const COMPARE; one of the six comparison signs	-
+Cmp	Gte	41169	67	PRECHECKBASE=14 PRECLASS=2662 PRELEVEL=433 PREPCLEVEL=399 PRESIZEGTEQ=10 PRESKILL=1099 PRESTAT=2221 PRETOTALAB=714 PREVARGTEQ=2257	-	yes	engine#const COMPARE; one of the six comparison signs	-
+CountsAs	Rule	391	0	SERVESAS=58	-	change	G2: a record that stands in for another one where a rule asks for it	prints
+CountsAs	Class	4	0	SERVESAS=58	-	change	G2: a record that stands in for another one where a rule asks for it	prints
+CountsAs	Race	5	0	SERVESAS=58	-	change	G2: a record that stands in for another one where a rule asks for it	prints
+DeityRef	Any	75	0	PREDEITY=52	-	change	G1: a condition on the picked deity. Coded today by a number field on each deity record (`Deity.code == 3`)	coded
+DeityRef	Named	1487	0	PREDEITY=52	-	change	G1: a condition on the picked deity. Coded today by a number field on each deity record (`Deity.code == 3`)	coded
+Effect	FactGrant	12864	116	AUTO=2553 CCSKILL=13 CSKILL=862 FOLLOWERS=112 MONCSKILL=1567	-	change	G2: a record gives a fact. Coded today for a yes-or-no fact: an effect sets a helper value to 1	coded
+Effect	FactRevoke	0	0	-	-	change	G2: a record takes a fact away	coded
+Effect	CountsAs	400	0	SERVESAS=58	-	change	G2: holding this record counts as holding another	coded
+Effect	Waives	29	0	QUALIFY=1	-	change	G2: another record's requirement does not count for this character	prints
+Effect	Revokes	15	0	-	-	change	G2: a record takes another record away	prints
+Effect	FactDeclare	19891	34	-	-	change	G2: a named fact with a value. Coded today for a number: a field of the picked record, read as `<pick list>.<field>`	coded
+Effect	GatedFactGrant	83	0	AUTO=2553	-	change	G2: a fact given under a condition; the condition itself is G1	coded
+Effect	TakenOnClass	4	0	-	-	change	G3: a class whose levels are levels of another class	prints
+Expr	SpellLevel	0	0	-	-	change	G9: the level of the spell the line is about: a formula cannot read a field of its own record	prints
+Expr	BaseAttack	1302	1	PRETOTALAB=714	-	yes	kinds/derived_value#"formula"; a derived value read by its name; its growth by level is G3	-
+Expr	ChallengeRating	54	0	-	-	yes	rows#`<pick list>.<field>`; a number field of the picked creature	-
+Expr	Const	142258	290	ACCHECK=485 HITDIE=79 MAXDEX=420 REACH=2731 REACHMULT=46 SPELLFAILURE=366 SR=395	-	yes	engine#Num(Num); a number in a formula	-
+Expr	Level	2724	11	PRELEVEL=433 PREPCLEVEL=399	-	change	G3: total level; the player's number grows after creation, and a build step runs only at creation (build-steps.md)	coded
+Expr	ClassLevel	18768	26	MAXLEVEL=1206 PRECLASS=2662	-	change	G3: level in one class; the player's number grows after creation, and a build step runs only at creation (build-steps.md)	coded
+Expr	CasterLevel	5176	0	RANGE=9260	-	change	G3: class level plus bonuses, for the class that holds the rule	coded
+Expr	AbilityMod	6483	6	-	-	yes	engine#Func::Floor; `floor((Strength - 10) / 2)`, written by the pack	-
+Expr	AbilityScore	1868	14	PRESTAT=2221	-	yes	engine#Value(String); the ability by its name	-
+Expr	Size	1339	0	PRESIZEEQ=167 PRESIZEGTEQ=10 PRESIZELT=2 PRESIZELTEQ=5	-	yes	kinds/derived_value#"formula"; the size as a number, changed by effects and read by its name	-
+Expr	BaseSize	154	0	-	-	yes	rows#`<pick list>.<field>`; a number field of the picked race	-
+Expr	SizeMod	1	0	-	-	yes	engine#Func::Max; the table as one formula of min, max and steps of size; no table can be read	-
+Expr	HitDice	783	0	HD=1301 MONSTERCLASS=2247	-	yes	rows#`<pick list>.<field>`; a number field of the picked race	-
+Expr	BaseSave	26	0	PRECHECKBASE=14	-	yes	kinds/derived_value#"formula"; a derived value read by its name; its growth by level is G3	-
+Expr	SkillRanks	3709	27	PRESKILL=1099	-	change	G3: ranks are points spent at each level; the player's number grows after creation, and a build step runs only at creation (build-steps.md)	coded
+Expr	SkillTotal	0	0	-	-	yes	kinds/derived_value#"formula"; a derived value read by its name	-
+Expr	HeldCount	99	0	-	-	change	G8: how many records of a kind the character holds. Coded today: each record adds 1 to a helper value	coded
+Expr	Speed	47	0	MOVECLONE=25	-	yes	kinds/derived_value#"formula"; a derived value read by its name	-
+Expr	HighestSpellLevel	497	8	PRESPELLTYPE=91	-	change	G3: read from a class table by class level	coded
+Expr	MasterLevel	905	0	-	A-2	no	P-creature: the engine computes one character. The second creature that reads this number has no sheet and no link to it	coded
+Expr	MasterVar	2871	0	-	A-2	no	P-creature: the engine computes one character. The second creature that reads this number has no sheet and no link to it	coded
+Expr	Var	46580	23	BONUS:VAR=16171 PREVAREQ=465 PREVARGT=59 PREVARGTEQ=2257 PREVARLT=141 PREVARLTEQ=319 PREVARNEQ=19	-	yes	engine#pub fn apply_effects; a derived value that effects of picked records add to, read by its name	-
+Expr	Sum	16494	7	-	-	yes	engine#Op::Add; `+` and `-`	-
+Expr	Mul	6618	2	-	-	yes	engine#Op::Mul; `*`	-
+Expr	Div	7675	8	-	-	yes	engine#Op::Div; `/`, exact	-
+Expr	Min	4832	0	-	-	yes	engine#Func::Min; `min`	-
+Expr	Max	6691	4	-	-	yes	engine#Func::Max; `max`	-
+Expr	Floor	2129	0	-	-	yes	engine#Func::Floor; `floor`	-
+Expr	Ceil	65	0	-	-	yes	engine#Func::Ceil; `ceil`	-
+Expr	Choice	235	0	CHOOSE=3228	-	change	G5: a number the player sets or picks at this record	prints
+Expr	KeyAbilityMod	0	0	-	-	yes	rows#by_choice; `by_choice` gives one formula per picked class	-
+Fact	ClassSkill	7781	71	CSKILL=862 MONCSKILL=1567	A-15	change	G2: a yes-or-no fact. Coded today by a helper value of 0 or 1 per skill	coded
+Fact	ClassSkillGroup	775	2	CSKILL=862 MONCSKILL=1567	-	change	G5: a fact on every skill of a group	coded
+Fact	ClassSkillChosen	147	2	CSKILL=862	-	change	G5: a fact on the skill picked on this record	prints
+Fact	CrossClassSkill	19	0	CCSKILL=13	A-15	change	G2: a yes-or-no fact	coded
+Fact	Language	2215	41	AUTO=2553	A-15	change	G2: a record gives a language; today it stands in the text only	prints
+Fact	Proficiency	908	0	AUTO=2553	A-15	change	G2: a record gives a proficiency; today it stands in the text only	prints
+Fact	Equipment	48	0	AUTO=2553	A-15	change	G2: a record gives an item; an item got this way adds no effect	prints
+Fact	CompanionSlots	190	0	FOLLOWERS=112	A-15	change	G2: a count per role. Coded today by an effect on a value named for the role; the creature itself is P-creature	coded
+Fact	Chosen	28	0	-	-	change	G5: the fact picked on this record	prints
+Fact	NaturalAttack	836	0	NATURALATTACKS=2506	A-15	change	G2: a record gives an attack line	prints
+Granter	Rule	250629	22	ABILITY=8169 TEMPLATE=2069	A-15	change	G2: a held record gives this one. The engine reads only what was picked at a build step	prints
+Granter	Class	1487	5	-	A-15	change	G3: a class gives it at a level	prints
+Granter	ClassSpellList	17018	0	CLASSES=8876	-	change	G8: on the list of a class at a spell level: a pick list takes a whole kind or a fixed list of names	prints
+Granter	Race	0	0	MONSTERCLASS=2247	A-15	change	G2: the picked race or deity gives it	prints
+Granter	Deity	9473	0	DOMAINS=1494	A-15	change	G2: the picked race or deity gives it	prints
+Granter	Choice	15068	40	ADD=272	A-15	change	G2: got through a pick on another record. `choices` is accepted on a record, and no engine part reads it	prints
+HeldFilter	Any	0	0	-	-	change	G8: which held records to count	coded
+HeldFilter	Tag	19	0	-	-	change	G8: which held records to count	coded
+HeldFilter	Rule	80	0	-	-	change	G8: which held records to count	coded
+Holdable	AlignmentMatchesDeity	20	0	-	-	change	G1: two picks agree	coded
+Holdable	Rule	107879	71	PREABILITY=5120 PREDOMAIN=60 PRESUBCLASS=64	-	change	G1: the character holds this record	coded
+Holdable	RuleTag	7034	27	PREABILITY=5120	-	change	G1: the character holds a record with this tag	coded
+Holdable	MissingRule	1237	2	-	-	change	G1: asks for a record the book does not hold; the pointer can say `unresolved`, a condition cannot	prints
+Holdable	Template	302	0	PRETEMPLATE=1451	-	change	G1: the character holds this template	coded
+Holdable	Spell	335	0	PRESPELL=23	-	change	G1: the character knows this spell	coded
+Holdable	Race	1631	0	PRERACE=544	-	change	G1: the character is of this race	coded
+Holdable	RaceType	852	5	PRERACE=544	-	change	G1: the character is of this creature type	coded
+Holdable	RaceSubtype	368	0	PRERACE=544	-	change	G1: the character is of this creature subtype	coded
+Holdable	Alignment	9969	8	PREALIGN=386	-	change	G1: the character has one of these alignments	coded
+Holdable	Deity	1562	0	PREDEITY=52	-	change	G1: the character follows this deity	coded
+Holdable	DeityInPantheon	41	0	-	-	change	G1: the deity is of this group	coded
+Holdable	DeityGrantsDomain	209	0	-	-	change	G1: the deity gives this domain	coded
+Holdable	DeityAlignment	75	0	-	-	change	G1: the deity has one of these alignments	coded
+Holdable	ClassSkill	137	0	PRECSKILL=63	-	change	G1: the character has this class skill	coded
+Holdable	Proficiency	261	2	PREPROFWITHARMOR=12 PREWEAPONPROF=153	-	change	G1: the character has this proficiency	coded
+Holdable	Language	130	32	PRELANG=82	-	change	G1: the character speaks this language	coded
+Holdable	Movement	36	0	PREMOVE=99	-	change	G1: the character has this speed; the number itself can stand in a `when` today	coded
+Holdable	Vision	42	0	PREVISION=15	-	change	G1: the character has this sense; the number itself can stand in a `when` today	coded
+Holdable	ClassTag	93	0	PRESPELLBOOK=6 PRESPELLCAST=13	-	change	G1: the character has a class of this sort	coded
+Holdable	Gender	16	0	PREGENDER=13	-	change	G1: the character is of this gender	coded
+Holdable	AgeCategory	73	0	PREAGESET=2	-	change	G1: the character is of this age	coded
+Holdable	Fact	687	14	-	-	change	G1: the character has this named fact	coded
+Holdable	Offered	57	0	-	-	change	G8: a filter on the options of a pick: one the character has already	prints
+OptionSet	Schools	14	0	-	-	yes	kinds/creation_step#"source"; a pick list of every record of a kind, at a build step	-
+OptionSet	Deities	2	0	-	-	yes	kinds/creation_step#"source"; a pick list of every record of a kind, at a build step	-
+OptionSet	Domains	51	0	-	-	yes	kinds/creation_step#"source"; a pick list of every record of a kind, at a build step	-
+OptionSet	Equipment	96	0	-	-	yes	kinds/creation_step#"source"; a pick list of every record of a kind, at a build step	-
+OptionSet	FreeText	187	2	CHOOSE=3228	A-11	change	G11: a write-in on this record. A `text_box` stands on a build step only	coded
+OptionSet	Rules	2587	1	ADD=272 CHOOSE=3228 SELECT=203	A-9	change	G8: records of a pool with some tags whose requirement holds. The pack states the limit in words (`where`)	prints
+OptionSet	Skills	321	2	CHOOSE=3228	-	yes	kinds/creation_step#"source"; a pick list of every record of a kind, at a build step	-
+OptionSet	Weapons	190	0	CHOOSE=3228	-	yes	kinds/creation_step#"source"; a pick list of every record of a kind, at a build step	-
+OptionSet	Spells	112	1	-	-	yes	kinds/creation_step#"source"; a pick list of named records: the spells of one class and level, written out	-
+OptionSet	Languages	344	0	LANGBONUS=557	-	yes	kinds/creation_step#"source"; a pick list of every record of a kind, at a build step	-
+OptionSet	Templates	149	0	-	-	yes	kinds/creation_step#"source"; a pick list of every record of a kind, at a build step	-
+OptionSet	Classes	68	0	-	-	yes	kinds/creation_step#"source"; a pick list of every record of a kind, at a build step	-
+OptionSet	Races	221	1	COMPANIONLIST=229	-	yes	kinds/creation_step#"source"; a pick list of every record of a kind, at a build step	-
+OptionSet	Number	195	0	CHOOSE=3228 TEMPVALUE=169	-	change	G8: a number between two formulas; a build step has `range` with two fixed numbers and only for abilities	prints
+ProfRef	DeityFavoredWeapon	18	0	-	-	change	G5: a thing that hangs on another pick	prints
+ProfRef	Weapon	734	2	AUTO=2553 PREWEAPONPROF=153	-	change	G2: names the weapon of a proficiency	prints
+ProfRef	WeaponGroup	74	0	AUTO=2553	-	change	G5: a proficiency with a group	prints
+ProfRef	WeaponTag	62	0	PREWEAPONPROF=153	-	change	G5: a proficiency with a group	prints
+ProfRef	ArmorGroup	59	0	AUTO=2553 PREPROFWITHARMOR=12	-	change	G5: a proficiency with a group	prints
+ProfRef	ShieldGroup	97	0	AUTO=2553	-	change	G5: a proficiency with a group	prints
+ProfRef	Chosen	48	0	-	-	change	G5: the weapon picked on this record	prints
+ProfRef	WeaponAllOf	2	0	-	-	change	G5: a proficiency with a group	prints
+ProfRef	WeaponSet	75	0	-	-	change	G2: a proficiency with a written-out list of weapons	prints
+ProseFamily	Desc	48198	62	DESC=20808	-	yes	record#"text"; words, which are the whole rule here; a heading is part of the words	-
+ProseFamily	Benefit	3622	0	BENEFIT=497	-	yes	record#"text"; words, which are the whole rule here; a heading is part of the words	-
+ProseFamily	Special	7957	28	SAB=5508 SPROP=8600	-	yes	record#"text"; words, which are the whole rule here; a heading is part of the words	-
+ProseFamily	WhenActive	198	0	TEMPBONUS=1161 TEMPDESC=549	-	yes	record#"text"; words, which are the whole rule here; a heading is part of the words	-
+ProseFamily	Aspect	3766	1	ASPECT=1088	-	yes	record#"text"; words, which are the whole rule here; a heading is part of the words	-
+ProseFamily	StatBlock	53357	38	ALTCRITMULT=115 ALTCRITRANGE=114 BONUS:RANGEMULT=24 BONUS:WIELDCATEGORY=4 CASTTIME=6404 COMPS=6179 CR=2362 CRITMULT=3849 CRITRANGE=4074 DESCRIPTOR=1666 DURATION=6416 PROHIBITSPELL=25 QUALITY=111 SAVEINFO=5864 SCHOOL=6748 SPELLRES=5597 SUBSCHOOL=1681 TARGETAREA=5877 UMULT=63 UNENCUMBEREDMOVE=6	-	yes	record#"text"; words, which are the whole rule here; a heading is part of the words	-
+ProsePiece	Text	144411	209	ASPECT=1088 BENEFIT=497 DESC=20808 SAB=5508 SPROP=8600	-	yes	record#"text"; words	-
+ProsePiece	Slot	17866	3	ASPECT=1088 BENEFIT=497 DESC=20808 SAB=5508	-	change	G9: a computed number inside the words. Today the words say how to work it out	prints
+ProsePiece	ChoiceName	262	1	CHOOSE=3228	A-13	change	G9: the name of a pick inside the words or on a sheet field	prints
+ProsePiece	Dice	46	0	-	-	change	G9: dice with a computed modifier inside the words; as a line of its own it is a derived value	prints
+ProsePiece	DiceCount	80	0	-	-	change	G10: the number of dice is a formula	prints
+Save	Fortitude	487	2	BONUS:SAVE=3089	-	yes	kinds/derived_value#"formula"; a derived value of this name	-
+Save	Reflex	465	2	BONUS:SAVE=3089	-	yes	kinds/derived_value#"formula"; a derived value of this name	-
+Save	Will	515	2	BONUS:SAVE=3089	-	yes	kinds/derived_value#"formula"; a derived value of this name	-
+Scope	All	7	0	-	-	yes	kinds/derived_value#"formula"; one value for every spell	-
+Scope	Class	176	0	BONUS:CASTERLEVEL=224	-	yes	kinds/derived_value#"formula"; one value per class	-
+Scope	School	79	0	BONUS:CASTERLEVEL=224 BONUS:DC=144	-	change	G5: the spells of a group	prints
+Scope	Subschool	35	0	-	-	change	G5: the spells of a group	prints
+Scope	Descriptor	94	14	BONUS:CASTERLEVEL=224 BONUS:DC=144	-	change	G5: the spells of a group	prints
+Scope	Spell	53	0	BONUS:DC=144	-	change	G6: one spell the character has	prints
+Scope	Chosen	24	0	-	-	change	G5: the spells picked on this record	prints
+SheetValue	Number	51573	193	ACCHECK=485 DR=812 HITDIE=79 MAXDEX=420 RANGE=9260 REACH=2731 REACHMULT=46 SPELLFAILURE=366 SR=395	-	yes	kinds/derived_value#"formula"; a derived value; the cut toward zero is written out. As a line that shows only while a record is held: G9	-
+SheetValue	Dice	3737	8	ALTDAMAGE=139 DAMAGE=4157 NATURALATTACKS=2506 UDAM=71	-	yes	engine#Die(String); `1d8 + Grit`, in a derived value. A record with die-size steps would be G10; the data holds none	-
+SheetValue	DiceBySize	5	0	UDAM=71	-	change	G10: nine dice, one per size	coded
+SheetValue	Text	59741	69	ALTCRITMULT=115 ALTCRITRANGE=114 ASPECT=1088 BENEFIT=497 BONUS:RANGEMULT=24 BONUS:WIELDCATEGORY=4 CASTTIME=6404 COMPS=6179 CR=2362 CRITMULT=3849 CRITRANGE=4074 DESC=20808 DESCRIPTOR=1666 DURATION=6416 OUTPUTNAME=7707 PROHIBITSPELL=25 QUALITY=111 SAB=5508 SAVEINFO=5864 SCHOOL=6748 SITUATION=49 SPELLRES=5597 SPROP=8600 SUBSCHOOL=1681 TARGETAREA=5877 TEMPDESC=549 UMULT=63 UNENCUMBEREDMOVE=6	-	yes	record#"text_only"; a text-only record	-
+SpellKind	Any	222	8	-	-	yes	kinds/derived_value#"formula"; a value named for this sort of magic; reading it from a class table is the kind HighestSpellLevel	-
+SpellKind	Arcane	162	0	PRESPELLTYPE=91	-	yes	kinds/derived_value#"formula"; a value named for this sort of magic; reading it from a class table is the kind HighestSpellLevel	-
+SpellKind	Divine	102	0	PRESPELLTYPE=91	-	yes	kinds/derived_value#"formula"; a value named for this sort of magic; reading it from a class table is the kind HighestSpellLevel	-
+SpellKind	Psychic	11	0	PRESPELLTYPE=91	-	yes	kinds/derived_value#"formula"; a value named for this sort of magic; reading it from a class table is the kind HighestSpellLevel	-
+SpellKind	Starfinder	0	0	-	-	yes	kinds/derived_value#"formula"; a value named for this sort of magic; reading it from a class table is the kind HighestSpellLevel	-
+StackMode	Plain	9281	49	BONUS:COMBAT=4864 BONUS:SAVE=3089 BONUS:SKILL=3955 BONUS:STAT=12557 BONUS:VAR=16171	-	change	G4: of two bonuses of one type the larger counts. Coded today by one helper value per type with `stacking: highest`	coded
+StackMode	Stack	175	1	BONUS:COMBAT=4864 BONUS:VAR=16171	-	yes	engine#Every add counts; `stacking: sum`, the default	-
+StackMode	Replace	268	2	BONUS:VAR=16171	-	change	G4: a bonus that replaces the others of its type	coded
+Subject	Character	99896	208	-	-	yes	record#"effects"; the effects of a record are on the character	-
+Subject	Item	1572	1	-	A-1	change	G6: a rule on one item, not on the character	prints
+ValueRole	CasterLevel	5989	38	SPELLS=2139	-	change	G9: a second number on the record's own line. Coded today by a derived value that every character's sheet shows	coded
+ValueRole	SaveDc	2486	0	SPELLS=2139	-	change	G9: a second number on the record's own line. Coded today by a derived value that every character's sheet shows	coded
+ValueRole	Uses	5113	23	SPELLS=2139	-	change	G9: uses per day on the record's own line. Coded today by a track that every character's sheet shows	coded
+WeaponRef	Any	58	0	-	-	yes	kinds/derived_value#"formula"; one damage and one attack value for these weapons; not the line of each weapon	-
+WeaponRef	Melee	46	0	-	-	yes	kinds/derived_value#"formula"; one damage and one attack value for these weapons; not the line of each weapon	-
+WeaponRef	Ranged	40	0	-	-	yes	kinds/derived_value#"formula"; one damage and one attack value for these weapons; not the line of each weapon	-
+WeaponRef	Named	1467	2	BONUS:WEAPON=873 BONUS:WEAPONPROF=1414	A-1	change	G6: one weapon	prints
+WeaponRef	Group	78	0	BONUS:WEAPONPROF=1414	-	change	G5: the weapons of a group	prints
+WeaponRef	Chosen	22	0	BONUS:WEAPONPROF=1414	A-4	change	G5: the weapon picked on this record	prints
+pack:formula	number	-	-	-	316	yes	sheet_rule#Const(i32); a fraction is a `Div`	-
+pack:formula	ability by name	-	-	-	42	change	S1: the six abilities are a fixed list	-
+pack:formula	derived value by name	-	-	-	18	yes	sheet_rule#Var(VarId); the variable that held rules add to	-
+pack:formula	track side	-	-	-	0	change	S2: no current side	-
+pack:formula	field of worn gear	-	-	-	3	change	S4: no read of a field of a worn item	-
+pack:formula	field of a pick	-	-	-	0	change	S4: no read of a number field of a picked record	-
+pack:formula	die	-	-	-	0	yes	sheet_rule#Dice { dice: String, modifier; the same	-
+pack:formula	unary minus	-	-	-	14	yes	sheet_rule#Mul(Box<Expr>, Box<Expr>); times -1	-
+pack:formula	+	-	-	-	12	yes	sheet_rule#Sum(Vec<Expr>); the same	-
+pack:formula	-	-	-	-	1	yes	sheet_rule#Sum(Vec<Expr>); with a `Mul` by -1	-
+pack:formula	*	-	-	-	0	yes	sheet_rule#Mul(Box<Expr>, Box<Expr>); the same	-
+pack:formula	/	-	-	-	2	yes	sheet_rule#Div(Box<Expr>, Box<Expr>); the same	-
+pack:formula	comparison	-	-	-	0	yes	sheet_rule#Compare { lhs: Expr, op: Cmp, rhs: Expr }; the same	-
+pack:formula	ceil	-	-	-	2	yes	sheet_rule#Ceil(Box<Expr>); the same	-
+pack:formula	floor	-	-	-	0	yes	sheet_rule#Floor(Box<Expr>); the same	-
+pack:formula	round	-	-	-	0	yes	sheet_rule#Floor(Box<Expr>); `Floor` of the sum with one half	-
+pack:formula	min	-	-	-	0	yes	sheet_rule#Min(Box<Expr>, Box<Expr>); the same	-
+pack:formula	max	-	-	-	0	yes	sheet_rule#Max(Box<Expr>, Box<Expr>); the same	-
+pack:effect	op add	-	-	-	288	yes	sheet_rule#pub target: Option<BonusTarget>; the value adds to the target	-
+pack:effect	op set	-	-	-	3	change	S3: a bonus can replace those of its type, not the base of a total	-
+pack:effect	target	-	-	-	291	yes	sheet_rule#Other(String); a target by a free name	-
+pack:effect	value	-	-	-	291	yes	sheet_rule#Number(Expr); any expression	-
+pack:effect	when	-	-	-	0	yes	sheet_rule#pub applies: Applies; more than one comparison too	-
+pack:effect	cap	-	-	-	0	change	S3: a cap on the whole total	-
+pack:effect	minimum	-	-	-	0	change	S3: a minimum on the whole total	-
+pack:stacking	sum	-	-	-	58	yes	sheet_rule#Stack,; every bonus counts	-
+pack:stacking	highest	-	-	-	0	yes	sheet_rule#Plain,; the larger of one type counts	-
+pack:kind	ability	-	-	-	6	change	S1: the six abilities are a fixed list	-
+pack:kind	creation_step	-	-	-	7	no	P-steps: creation is written by hand in the app	-
+pack:kind	derived_value	-	-	-	62	yes	sheet_rule#pub struct VarTable; a variable with a rule every character holds	-
+pack:kind	item	-	-	-	75	change	S4: price and number fields of an item	-
+pack:kind	rules_table	-	-	-	32	change	S5: a printed table	-
+pack:kind	sheet_field	-	-	-	119	no	P-layout: a place on a printed page	-
+pack:kind	slot_container	-	-	-	1	no	P-slots: no container	-
+pack:kind	track	-	-	-	11	change	S2: a maximum is there (`Uses`), a current side is not	-
+pack:kind	any other kind	-	-	-	1830	yes	sheet_rule#pub pool: PoolId; a rule of a free pool with its words	-
+pack:field	text_only	-	-	-	1077	yes	sheet_rule#Text,; the words are the value	-
+pack:field	choices	-	-	-	57	yes	sheet_rule#pub offers: Option<Choice>; one per rule, more through helper rules	-
+pack:field	pointer	-	-	-	2076	yes	sheet_rule#MissingRule { pool: PoolId, name: String }; a rule id, or a named missing rule	-
+pack:field	by_choice	-	-	-	1	yes	sheet_rule#Chosen { choice: ChoiceId, option: Option<OptionId> }; one gated rule per option	-
+pack:field	item values	-	-	-	31	change	S4: number fields of an item	-
+pack:field	item slot	-	-	-	31	no	P-slots: which container and how many slots	-
+pack:piece	pick_list	-	-	-	7	yes	sheet_rule#pub enum OptionSet; the pick itself; the screen it stands on is P-steps	-
+pack:piece	point_buy	-	-	-	0	no	P-steps: a way to set values at creation	-
+pack:piece	array_assignment	-	-	-	1	no	P-steps: a way to set values at creation	-
+pack:piece	rolled_value	-	-	-	1	no	P-steps: a way to set values at creation	-
+pack:piece	kit_or_money	-	-	-	1	no	P-steps: a way to set values at creation	-
+pack:piece	text_box	-	-	-	4	yes	sheet_rule#FreeText,; the write-in itself; the screen it stands on is P-steps	-
+pack:layout	text	-	-	-	3	no	P-layout: the sheet is laid out by hand in the app	-
+pack:layout	number	-	-	-	50	no	P-layout: the sheet is laid out by hand in the app	-
+pack:layout	box_group	-	-	-	51	no	P-layout: the sheet is laid out by hand in the app	-
+pack:layout	track	-	-	-	11	no	P-layout: the sheet is laid out by hand in the app	-
+pack:layout	list	-	-	-	12	no	P-layout: the sheet is laid out by hand in the app	-
+pack:layout	image	-	-	-	0	no	P-layout: the sheet is laid out by hand in the app	-
+pack:layout	rule_text	-	-	-	13	no	P-layout: the sheet is laid out by hand in the app	-
+pack:layout	place	-	-	-	140	no	P-layout: the sheet is laid out by hand in the app	-
+pack:form	fields	-	-	-	52	no	P-form: no form is filled from rule data	-
+pack:form	widgets	-	-	-	1	no	P-form: no form is filled from rule data	-
+pack:form	groups	-	-	-	10	no	P-form: no form is filled from rule data	-
+pack:form	marks	-	-	-	0	no	P-form: no form is filled from rule data	-
+pack:manifest	a game named by its data	-	-	-	1	change	S1: the game systems and their stacking types are a fixed list in Rust	-
+gap:pack	A-3 a number that exists only during play	-	-	-	A-3	change	G12: a number the player sets on the sheet during play; only a track has one today	prints
+gap:pack	A-6 an effect of one state of a record	-	-	-	A-6	change	G12: a switch that says which state is on	prints
+gap:pack	A-7 a cap that holds unless a condition	-	-	-	A-7	change	G1: `cap` has no condition of its own	coded
+gap:pack	A-8 a note on a number for play	-	-	-	A-8	change	G13: a note beside the number	prints
+gap:pack	A-10 a pick made again in play	-	-	-	A-10	change	G3: picks are made once, at creation	prints
+gap:pack	A-14 a name with a hyphen or a bracket in a formula	-	-	-	A-14	change	G14: the grammar takes letters, digits and `_`	coded
+gap:sheet	A-1 an effect on a field of one carried record	-	-	-	A-1	change	S4: attack, damage and die size of a named weapon are there (`WeaponRef`); cost, slots and free fields are not	prints
+gap:sheet	A-2 the values of a second creature	-	-	-	A-2	yes	sheet_rule#MasterVar(VarId); the creature is a character of its own and reads its master's numbers	-
+gap:sheet	A-3 a number that exists only during play	-	-	-	A-3	change	S2: no value is set during play	prints
+gap:sheet	A-4 a pick that adds to the thing picked	-	-	-	A-4	yes	sheet_rule#Chosen(ChoiceId); the target is the thing picked	-
+gap:sheet	A-5 a condition in words	-	-	-	A-5	yes	sheet_rule#Situational { text: String }; the number counts and the words print	-
+gap:sheet	A-6 an effect of one state of a record	-	-	-	A-6	change	S2: a switch that says which state is on	prints
+gap:sheet	A-7 a cap that holds unless a condition	-	-	-	A-7	change	S3: a cap on the whole total	coded
+gap:sheet	A-8 a note on a number for play	-	-	-	A-8	yes	sheet_rule#pub prose: Vec<ProseSegment>; words on the same line	-
+gap:sheet	A-9 one of two pick sets	-	-	-	A-9	change	S6: a record offers one set	coded
+gap:sheet	A-10 a pick made again in play	-	-	-	A-10	change	S6: a pick has no time	prints
+gap:sheet	A-11 a write-in of one record	-	-	-	A-11	yes	sheet_rule#FreeText; the record offers a write-in	-
+gap:sheet	A-13 the name of a picked record on the sheet	-	-	-	A-13	yes	sheet_rule#ChoiceName(ChoiceId); inside words; a field of a sheet laid out by data is P-layout	-
+gap:sheet	A-14 a name with a hyphen or a bracket in a formula	-	-	-	A-14	yes	sheet_rule#pub type VarId; a value is read by its id, its label is free	-
+gap:sheet	A-15 a record got without picking it	-	-	-	A-15	yes	sheet_rule#pub granted_by: Vec<Grant>; any held record, class, race, deity or pick gives it	-

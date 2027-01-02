@@ -654,6 +654,10 @@ pub const GRANTED_RULE_OPTION_FACT: &str = "GrantedRuleOption";
 /// the `Ability` name).
 pub const SPELL_STAT_FACT: &str = "SpellStat";
 
+/// `Effect::FactDeclare` name on a class that knows every spell of its class list (a cleric, a
+/// druid: `KNOWNSPELLS:LEVEL=1|...`). Always `"true"`; a class without the fact does not.
+pub const KNOWS_WHOLE_LIST_FACT: &str = "KnowsWholeList";
+
 /// `Effect::FactDeclare` name on a rule: a weapon that is Martial for whoever holds the rule.
 pub const WEAPON_TREATED_AS_MARTIAL_FACT: &str = "WeaponTreatedAsMartial";
 

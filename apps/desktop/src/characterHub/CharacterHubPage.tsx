@@ -6,7 +6,7 @@ import {
   type CharacterHubListSurface,
   type CharacterHubListRowSurface,
 } from './buildCharacterHubListSurface';
-import type { LoadSavedCharacterResponse } from '../boundary/loadSavedCharacterDetail';
+import { loadSavedCharacterDetail, type LoadSavedCharacterResponse } from '../boundary/loadSavedCharacterDetail';
 import { CreateCharacterForm } from './CreateCharacterForm';
 import { StarfinderCreateForm } from './StarfinderCreateForm';
 import { CyberpunkCreateForm } from './CyberpunkCreateForm';
@@ -31,7 +31,7 @@ import { StarfinderCatalogScreen } from '../starfinderCatalog/StarfinderCatalogS
 import type { StarfinderCatalogKind } from '../boundary/loadStarfinderCatalog';
 import { CyberpunkCatalogScreen } from '../cyberpunkCatalog/CyberpunkCatalogScreen';
 import { DmToolkitScreen } from '../dmToolkit/DmToolkitScreen';
-import { loadCancelTarget } from './hubNavigation';
+import { afterCreate, loadCancelTarget, type CreatedCharacter } from './hubNavigation';
 import { CampaignManagerScreen } from '../campaign/CampaignManagerScreen';
 import { CreateCampaignScreen } from '../campaign/CreateCampaignScreen';
 import { EditCampaignScreen } from '../campaign/EditCampaignScreen';
@@ -107,7 +107,7 @@ function CharacterHubScreens({
   }, [mode, settingsOpen]);
   const [starfinderCatalogKind, setStarfinderCatalogKind] = useState<StarfinderCatalogKind>('race');
   const [cyberpunkCatalogKind, setCyberpunkCatalogKind] = useState<string>('role');
-  const [sheet, setSheet] = useState<{ row: CharacterHubListRowSurface; detail: LoadSavedCharacterResponse | null } | null>(null);
+  const [sheet, setSheet] = useState<{ row: CharacterHubListRowSurface; detail: LoadSavedCharacterResponse | null; openingWarning?: string } | null>(null);
   // Where the ✕ on the character sheet should return to — Load Character
   // normally, but the campaign screen when opened from a party member there.
   const [sheetReturnMode, setSheetReturnMode] = useState<Mode>('load');
@@ -130,6 +130,23 @@ function CharacterHubScreens({
   useEffect(() => {
     reload();
   }, [ruleSet]);
+
+  /** After a create: open the new character's sheet. Gives back the message the form shows if it could not. */
+  async function openCreated({ characterId, warning, formIsOpen }: CreatedCharacter): Promise<string | null> {
+    reload();
+    const opened = await loadSavedCharacterDetail({ characterId }).then(
+      (detail) => ({ detail }),
+      (cause: unknown) => ({ error: cause instanceof Error ? cause.message : String(cause) }),
+    );
+    const next = afterCreate(formIsOpen(), opened);
+    if (next.to === 'sheet') {
+      setLoadFromSheet(false);
+      setSheet({ row: toRowSurface(next.detail.summary), detail: next.detail, openingWarning: warning ?? undefined });
+      setSheetReturnMode('load');
+      setMode('sheet');
+    }
+    return next.to === 'form' ? next.message : null;
+  }
 
   if (mode === 'landing') {
     return (
@@ -335,11 +352,13 @@ function CharacterHubScreens({
           setSurface((current) => (current ? replaceRowInSurface(current, updatedRow) : current));
         }}
         ruleSet={ruleSet}
+        openingWarning={sheet.openingWarning}
         onOpen={() => {
           // "Open" always returns to the Load Character screen so the
           // operator can pick a different saved character, regardless of
           // whether this sheet was opened from Load Character or from a
-          // campaign party member's sheet.
+          // campaign party member's sheet. The opening warning was read: it does not come back with Cancel.
+          setSheet({ row: sheet.row, detail: sheet.detail });
           setLoadFromSheet(true);
           setMode('load');
         }}
@@ -395,15 +414,14 @@ function CharacterHubScreens({
           Back
         </button>
       </div>
-      {/* Refresh the list data in the background so it's current whenever the
-          user chooses to go back — but stay on the form so they can see the
-          computed character sheet (or blocked diagnostics) the submit produced. */}
+      {/* A saved Pathfinder character opens on its sheet; a refused create stays on the form with its
+          reasons. The two other forms show their own result and only refresh the Load list. */}
       {characterCreationGate(ruleSet).form === 'starfinder' ? (
         <StarfinderCreateForm onCreated={reload} />
       ) : characterCreationGate(ruleSet).form === 'cyberpunk' ? (
         <CyberpunkCreateForm onCreated={reload} />
       ) : (
-        <CreateCharacterForm onCreated={reload} />
+        <CreateCharacterForm onCreated={openCreated} />
       )}
     </section>
   );
