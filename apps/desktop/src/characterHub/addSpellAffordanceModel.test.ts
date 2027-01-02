@@ -14,7 +14,7 @@ import { assertEqual } from '../testSupport/asserts';
  * affordance.
  */
 function entry(classId: string, spellcasting: ClassSpellLevelsDto['spellcasting'], known: boolean): ClassSpellLevelsDto {
-  return { classId, known, entries: known ? [{ key: 'Magic Missile', level: 1 }] : [], spellcasting, spellType: null };
+  return { classId, known, entries: known ? [{ key: 'Magic Missile', level: 1 }] : [], spellcasting, spellType: null, knowsWholeList: false };
 }
 const levels: ClassSpellLevelsDto[] = [
   entry('class:wizard', 'listIngested', true),
