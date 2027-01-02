@@ -1809,7 +1809,8 @@ export function CreateCharacterFields(props: {
       {/* A race the backend could not read completely is withheld from the
           picker rather than offered with a guessed size or speed. Naming it
           here is the difference between a roster that is short and a roster
-          that is short and says nothing. */}
+          that is short and says nothing. These lines are faults only: a
+          creature held back by rule is in the response's `withheld`. */}
       {props.rosterDiagnostics.length > 0 ? (
         <div style={{ color: 'var(--color-text-muted)', fontSize: '0.8rem', marginTop: '0.75rem' }}>
           <p style={{ margin: '0 0 0.25rem' }}>Races not offered:</p>

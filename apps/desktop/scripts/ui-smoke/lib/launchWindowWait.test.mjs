@@ -23,8 +23,8 @@
 //
 // Needs Xvfb, xdotool and xmessage; a host without them skips loudly.
 import assert from 'node:assert/strict';
-import { spawnSync } from 'node:child_process';
-import { chmodSync, existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, symlinkSync, writeFileSync } from 'node:fs';
+import { spawn, spawnSync } from 'node:child_process';
+import { chmodSync, copyFileSync, existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, symlinkSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 
@@ -54,15 +54,17 @@ function alive(pid) {
   }
 }
 
-// An agent id whose display is free: the driver kills the Xvfb on its own display.
-function freeAgent() {
-  for (let n = 0; n < 50; n += 1) {
-    const agent = `launch-wait-test-${process.pid}-${n}`;
-    const display = driver(['_display_num'], { ...process.env, RUN_DESKTOP_AGENT: agent }).out.trim();
-    const xvfb = spawnSync('pgrep', ['-a', '-x', 'Xvfb'], { encoding: 'utf8' }).stdout;
-    if (!xvfb.split('\n').some((line) => line.split(' ')[2] === `:${display}`)) return agent;
-  }
-  throw new Error('no free display for the test agent');
+// A codex process of somebody else, like a cargo test binary of this repo: its name and command line
+// match the driver's search, and its environment cannot be read. An executable without read permission
+// gives the last part every time; a cargo test that ends between two reads gives it now and then.
+// The driver once printed the shell's own error for it, which this test read as an app process.
+function startUnreadableCodexProcess() {
+  const dir = join(scratch, 'target', 'debug');
+  mkdirSync(dir, { recursive: true });
+  const bin = join(dir, 'codex-other');
+  copyFileSync(spawnSync('sh', ['-c', 'command -v sleep'], { encoding: 'utf8' }).stdout.trim(), bin);
+  chmodSync(bin, 0o111);
+  return spawn(bin, ['600'], { stdio: 'ignore' });
 }
 
 // `#!/bin/bash`, not `#!/usr/bin/env bash`: env execs bash and the process name becomes `bash`.
@@ -105,7 +107,8 @@ function pidsOf(dir) {
     .map((name) => Number(readFileSync(join(dir, name), 'utf8').trim()));
 }
 
-const agent = freeAgent();
+const agent = `launch-wait-test-${process.pid}`;
+const otherCodex = startUnreadableCodexProcess();
 const startedPids = [];
 try {
   // --- a live app whose window takes its title late is waited for, not declared dead ---
@@ -124,6 +127,8 @@ try {
     assert.doesNotMatch(launched.out, /App process exited before a window titled/, `launch declared a live app dead:\n${launched.out}`);
     assert.equal(launched.status, 0, `launch failed:\n${launched.out}`);
     assert.match(launched.out, /Ready\. DISPLAY=/, 'launch reports the window');
+    assert.doesNotMatch(launched.out, /\/proc\//, `launch printed a read error of another process:\n${launched.out}`);
+    assert.match(driver(['_app_pid'], env).out, /^(\d+\n)+$/, '_app_pid prints pids only, beside an unreadable codex process');
     driver(['stop'], env);
     const left = pidsOf(dir).filter(alive);
     assert.deepEqual(left, [], `stop left launch processes alive: ${left.join(' ')}`);
@@ -151,6 +156,7 @@ try {
 
   console.log('launchWindowWait.test.mjs: all assertions passed');
 } finally {
+  otherCodex.kill('SIGKILL');
   driver(['stop'], { ...process.env, RUN_DESKTOP_AGENT: agent });
   for (const pid of startedPids) {
     try {
