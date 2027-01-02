@@ -19301,6 +19301,51 @@ mod tests {
         std::fs::remove_dir_all(&root).ok();
     }
 
+    /// On the sheet, at level-up (the same add) and at creation, Weapon Specialization takes a weapon the
+    /// character has Weapon Focus in, the one creation seeds among them, and no other.
+    #[test]
+    fn a_weapon_feat_that_follows_another_is_refused_off_that_feats_weapons() {
+        let root = tempdir("following-weapon-feat-sheet");
+        SavedCharacterStore::save(&level_up_test_envelope("race:human", 5), &root).expect("save");
+        for feat in ["Weapon Specialization", "Greater Weapon Focus", "Greater Weapon Specialization"] {
+            let before = SavedCharacterStore::load(&root).unwrap().character_input.chosen;
+            let error = add_feat_guarded(&root, feat, Some("Dagger")).expect_err(&format!("{feat} (Dagger) is refused"));
+            assert!(error.contains("from its list"), "{feat}: {error}");
+            let after = SavedCharacterStore::load(&root).unwrap().character_input.chosen;
+            assert_eq!((after.selected_feats, after.selected_choices), (before.selected_feats, before.selected_choices), "a refused add writes nothing");
+        }
+        duplicate_allowed(&root, "Weapon Focus", Some("Estoc"));
+        duplicate_allowed(&root, "Weapon Specialization", Some("Estoc"));
+        std::fs::remove_dir_all(&root).ok();
+
+        let root = tempdir("following-weapon-feat-create");
+        let create = |picks: &[(&str, Option<&str>)]| create_character_at_root(&root, &create_picks(picks), "test-version".to_owned()).expect("create");
+        let CreateCharacterResponse::Blocked { diagnostics } = create(&[("Weapon Specialization", Some("Estoc"))]) else { panic!("no Weapon Focus (Estoc)") };
+        assert_eq!(diagnostics[0].id, "create.feat_target", "{diagnostics:?}");
+        assert!(SavedCharacterStore::load(&root).is_err(), "nothing saved");
+        for picks in [vec![("Weapon Specialization", Some("Longsword"))], vec![("Weapon Focus", Some("Estoc")), ("Weapon Specialization", Some("Estoc"))]] {
+            let response = create(&picks);
+            assert!(matches!(response, CreateCharacterResponse::Saved { .. }), "{picks:?}: {response:?}");
+        }
+        std::fs::remove_dir_all(&root).ok();
+    }
+
+    /// Creation gives every character a Weapon Focus its screen does not show. The create form adds it to
+    /// the picks it sends for a feat's list (`CREATION_HELD_FEATS`), so its list is the one the save checks.
+    #[test]
+    fn the_create_form_sends_the_feat_targets_creation_seeds() {
+        let form = include_str!("../../src/characterHub/featTargetOptions.ts");
+        for class in codex::rules_core::class_census::census().keys() {
+            let held = map_chosen_feat_targets_dto(&compose_character_input(&request_for_class("race:human", class, 1)));
+            let rows: Vec<String> = held
+                .iter()
+                .map(|entry| format!("  {{ featId: '{}', targetKind: '{}', targets: ['{}'] }},\n", entry.feat_id, entry.target_kind, entry.targets.join("', '")))
+                .collect();
+            let wanted = format!("export const CREATION_HELD_FEATS: readonly ChosenFeatTargetsDto[] = [\n{}];", rows.concat());
+            assert!(form.contains(&wanted), "{class}: {wanted}");
+        }
+    }
+
     /// With Exotic Weapon Proficiency (Estoc) and Slashing Grace (Estoc), an estoc held in one hand
     /// reads Dexterity in place of Strength on its damage, the row the Weapons tab prints.
     #[test]

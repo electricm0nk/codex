@@ -1563,6 +1563,44 @@ mod weapon_target_tests {
         assert!(weapon_targets_for_feat("Skill Focus", &[]).is_none(), "a skill feat takes no weapon");
     }
 
+    /// Weapon Specialization and Greater Weapon Focus list the weapons the character has Weapon Focus in,
+    /// Greater Weapon Specialization those of Weapon Specialization, and no other. The save takes the same.
+    #[test]
+    fn a_weapon_feat_that_follows_another_lists_the_weapons_that_feat_holds() {
+        let chosen = serde_json::json!([
+            { "featId": "feat:weapon_focus", "targetKind": "Weapon", "targets": ["longsword", "Estoc", "Ray"] },
+            { "featId": "Weapon Specialization", "targetKind": "Weapon", "targets": ["Estoc"] },
+            { "featId": "Exotic Weapon Proficiency", "targetKind": "Weapon", "targets": ["Katana"] },
+        ]);
+        let listed = |feat: &str, chosen: &serde_json::Value| -> Vec<String> {
+            let request = serde_json::from_value(serde_json::json!({ "featId": feat, "chosen": chosen })).expect("the request the forms send");
+            list_weapon_targets_for_feat(request).expect("a weapon feat").into_iter().map(|target| target.key).collect()
+        };
+        let held: Vec<feat_effects::ChosenFeatTargets> = [("feat:weapon_focus", vec!["longsword", "Estoc", "Ray"]), ("Weapon Specialization", vec!["Estoc"])]
+            .into_iter()
+            .map(|(feat_id, targets)| feat_effects::ChosenFeatTargets {
+                feat_id: feat_id.to_owned(),
+                target_kind: feat_effects::ChooserTargetKind::Weapon,
+                targets: targets.into_iter().map(str::to_owned).collect(),
+            })
+            .collect();
+        for (feat, weapons) in [
+            ("Weapon Specialization", vec!["Longsword", "Estoc", "Ray"]),
+            ("feat:greater_weapon_focus", vec!["Longsword", "Estoc", "Ray"]),
+            ("Greater Weapon Specialization", vec!["Estoc"]),
+        ] {
+            assert_eq!(listed(feat, &chosen), weapons, "{feat}");
+            assert!(listed(feat, &serde_json::json!([])).is_empty(), "{feat} with no pick to follow");
+            for weapon in weapons {
+                assert_eq!(feat_target_refusal(feat, Some(weapon), &held), None, "{feat} {weapon}");
+            }
+            for weapon in ["Katana", "Dagger"] {
+                let refusal = feat_target_refusal(feat, Some(weapon), &held).unwrap_or_else(|| panic!("{feat} {weapon} is refused"));
+                assert!(refusal.contains("the character's Weapon"), "the refusal names the feat it follows: {refusal}");
+            }
+        }
+    }
+
     /// The forms keep their own skill and school lists (`featTargetOptions.ts`, `skillsModel.ts`, and the
     /// specialties `listSkillSpecialties.ts` reads): each holds exactly what the save takes.
     #[test]

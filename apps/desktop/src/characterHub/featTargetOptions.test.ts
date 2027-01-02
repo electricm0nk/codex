@@ -1,7 +1,8 @@
 import {
+  CREATION_HELD_FEATS,
   SPELL_SCHOOLS,
-  exoticWeaponPicks,
   featTargetPickerTitle,
+  loadFeatTargetOptions,
   missingFeatTargets,
   powerTargetOptions,
   skillTargetOptions,
@@ -23,14 +24,6 @@ assertEqual(options.map((o) => o.key).join(','), 'Adapt Body,Astral Traveler', '
 assertEqual(options[0].detail, 'Psychometabolism', 'a power shows its discipline');
 assertEqual(options[1].detail, 'Power', 'a power with no discipline line says it is a power');
 assertEqual(featTargetPickerTitle('Expanded Knowledge', 'Power'), 'Expanded Knowledge — choose a power', 'the picker names what it asks for');
-
-// The Exotic Weapon Proficiency picks a weapon list reads (Slashing Grace takes the estoc only beside one).
-const picks = exoticWeaponPicks([
-  { featId: 'Exotic Weapon Proficiency', targetKind: 'Weapon', targets: ['Estoc'] },
-  { featId: 'feat:exotic_weapon_proficiency', targetKind: 'Weapon', targets: ['Katana'] },
-  { featId: 'Weapon Focus', targetKind: 'Weapon', targets: ['Longsword'] },
-]);
-assertEqual(picks.join(','), 'Estoc,Katana', 'only the exotic picks, in either feat id shape');
 
 // Creation names each feat's target from its list: the pick is missing until each one has a target.
 assertEqual(
@@ -60,3 +53,36 @@ const schoolPicks = [{ featId: 'feat:spell_focus', targetKind: 'SpellSchool', ta
 assertEqual(spellSchoolTargetOptions('Spell Focus', schoolPicks).length, SPELL_SCHOOLS.length, 'Spell Focus takes every school');
 assertEqual(spellSchoolTargetOptions('Greater Spell Focus', schoolPicks).map((o) => o.key).join(','), 'Evocation', 'Greater Spell Focus takes the focused school');
 assertEqual(spellSchoolTargetOptions('Greater Spell Focus', []).length, 0, 'and none without one');
+
+// A weapon list is asked for with every pick the character's chooser feats name, each under its feat:
+// the backend reads the one the feat follows (Weapon Specialization: Weapon Focus).
+async function verifiesAWeaponListIsAskedForWithTheCharactersPicks() {
+  const globals = globalThis as Record<string, unknown>;
+  const windowBefore = globals.window;
+  const calls: string[] = [];
+  globals.window = {
+    __TAURI_INTERNALS__: {
+      invoke: async (command: string, args: unknown) => {
+        calls.push(JSON.stringify([command, args]));
+        return [{ key: 'Estoc', detail: '2d4' }];
+      },
+    },
+  };
+  try {
+    const chosen = [...CREATION_HELD_FEATS, { featId: 'Weapon Focus', targetKind: 'Weapon', targets: ['Estoc'] }];
+    const list = await loadFeatTargetOptions('Weapon Specialization', 'Weapon', chosen);
+    assertEqual(list.map((o) => o.key).join(','), 'Estoc', 'the backend\'s list is what is offered');
+    assertEqual(
+      calls.join('\n'),
+      JSON.stringify(['list_weapon_targets_for_feat', { request: { featId: 'Weapon Specialization', chosen } }]),
+      'the request carries the picks of the followed feat, the one creation seeds among them'
+    );
+  } finally {
+    globals.window = windowBefore;
+  }
+}
+
+verifiesAWeaponListIsAskedForWithTheCharactersPicks().catch((cause: unknown) => {
+  console.error(cause);
+  process.exitCode = 1;
+});
