@@ -139,7 +139,7 @@ async function targetsPublishedBy(handler: string, args: unknown[], held: Chosen
     pendingFeatTarget: null,
     ...state,
   };
-  const source = [handler, 'completeLevelUpFeatPick'].map((name) => handlers.get(name)).join('\n');
+  const source = [...new Set([handler, 'completeLevelUpFeatPick'])].map((name) => handlers.get(name)).join('\n');
   const { outputText } = ts.transpileModule(source, { compilerOptions: { target: ts.ScriptTarget.ES2022 } });
   await new Function('scope', 'args', `with (scope) { ${outputText}\nreturn ${handler}(...args); }`)(scope, args);
   await new Promise((resolve) => setTimeout(resolve, 0)); // the level-up's feat pick is started, not awaited
