@@ -1,0 +1,1 @@
+{"var":"vb6d5e2763d774c99","label":"Luck Points","declared_by":["advanced_class_guide:class_feature:sleuth_sleuth_s_luck"],"contributions":[{"rule_id":"advanced_class_guide:class_feature:sleuth_sleuth_s_luck","expr":{"Max":[{"Const":1},{"AbilityMod":"Cha"}]},"when":"Always"}],"provenance":{"outside_corpus_rows":["codex_corrections/acg_abilities_class.lst:1"]}}

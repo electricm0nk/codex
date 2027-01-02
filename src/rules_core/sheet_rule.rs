@@ -4801,18 +4801,24 @@ mod evaluate_tests {
     /// separate grit or panache points line. A Swashbuckler 10 alone prints no combined line and its
     /// panache points line reads 4. With Wisdom 10 (modifier 0) the grit limit takes its minimum of 1:
     /// the line reads 4 + 1.
+    ///
+    /// A sleuth (an investigator archetype) has luck points equal to the Charisma modifier, at least 1. An
+    /// Investigator 1 alone prints them as one luck points line; with Gunslinger 1 they join the grit in the
+    /// combined line, and neither prints its own points line.
     #[test]
     fn the_live_combined_pool_line_sums_the_panache_cap_and_the_grit_limit() {
-        use crate::rules_core::character_input::CharacterClassLevel;
-        let lines_with_wisdom = |classes: &[(&str, u8)], wisdom: i16| {
+        use crate::rules_core::character_input::{CharacterClassLevel, SelectedChoice};
+        let lines_with = |classes: &[(&str, u8)], charisma: i16, wisdom: i16, archetype: Option<&str>| {
             let (mut input, _) = fighter();
+            input.chosen.selected_choices.extend(archetype.map(|key| SelectedChoice { choice_set_id: "choice:archetype".into(), selection_id: format!("archetype:{key}") }));
             input.chosen.class_levels = classes.iter().map(|(c, l)| CharacterClassLevel { class_id: format!("class:{c}"), level: *l }).collect();
-            (input.chosen.ability_scores.charisma, input.chosen.ability_scores.wisdom) = (18, wisdom);
+            (input.chosen.ability_scores.charisma, input.chosen.ability_scores.wisdom) = (charisma, wisdom);
             let computation = compute_pilot_base_chassis(&input);
             let seed = HeldSeed::from_character(&input, &computation);
             let facts = CharacterFacts::from_character(&input, &computation).with_linked_picks(package(), &seed);
             render_sheet(package(), &seed, &facts)
         };
+        let lines_with_wisdom = |classes: &[(&str, u8)], wisdom: i16| lines_with(classes, 18, wisdom, None);
         let lines_for = |classes: &[(&str, u8)]| lines_with_wisdom(classes, 14);
         let points = |lines: &[SheetLine], id: &str| lines.iter().find(|l| l.id == id).map(|l| l.also.iter().map(|(_, v)| v.clone()).collect::<Vec<_>>());
         const COMBINED: &str = "advanced_class_guide:class_feature:display_combined_grit_panache_luck";
@@ -4825,6 +4831,18 @@ mod evaluate_tests {
         assert_eq!([points(&alone, COMBINED), points(&alone, PANACHE)], [None, Some(vec![SheetLineValue::Resolved(4)])]);
         let low_wisdom = lines_with_wisdom(&[("swashbuckler", 10), ("gunslinger", 1)], 10);
         assert_eq!(points(&low_wisdom, COMBINED), Some(vec![SheetLineValue::Resolved(4 + 1)]), "Wisdom modifier 0: the grit limit's minimum of 1");
+
+        // Every "N points" figure of these three pools, with its line's label (Inspiration counts points too).
+        let all_points = |lines: &[SheetLine]| -> Vec<String> {
+            let shared = lines.iter().filter(|l| ["Grit", "Panache", "Luck"].iter().any(|pool| l.label.contains(pool)));
+            shared.flat_map(|l| l.also.iter().filter(|(printed, _)| printed.ends_with(" points")).map(|(printed, _)| format!("{}: {printed}", l.label))).collect()
+        };
+        let sleuth = |classes: &[(&str, u8)], charisma: i16| lines_with(classes, charisma, 14, Some("Investigator Archetype ~ Sleuth"));
+        assert_eq!(all_points(&sleuth(&[("investigator", 1)], 16)), ["Luck: 3 points"], "Charisma 16");
+        assert_eq!(all_points(&sleuth(&[("investigator", 1)], 8)), ["Luck: 1 points"], "Charisma 8: the minimum of 1");
+        assert_eq!(all_points(&sleuth(&[("investigator", 1), ("gunslinger", 1)], 16)), ["Grit, Panache & Luck: 5 points"], "luck 3 + grit 2");
+        assert_eq!(all_points(&sleuth(&[("investigator", 1), ("swashbuckler", 1)], 16)), ["Grit, Panache & Luck: 6 points"], "luck 3 + panache 3");
+        assert_eq!(all_points(&lines_with(&[("investigator", 1)], 16, 14, None)), [] as [&str; 0], "an investigator who is no sleuth has no luck");
     }
 
     /// Lay of the Land may be taken four times (`acg_feats.lst:109`), each time for a terrain. The limit stops a fifth

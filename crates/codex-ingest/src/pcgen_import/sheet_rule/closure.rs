@@ -41,6 +41,35 @@ pub fn corpus_root() -> PathBuf {
     }
 }
 
+/// Where [`CORRECTION_ROWS`] sit in the tree. No file of the PCGen checkout has this name, so a
+/// converted record that cites it says that the row is Codex's own.
+pub const CORRECTIONS_FILE: &str = "codex_corrections/acg_abilities_class.lst";
+const CORRECTIONS_BOOK: &str = "advanced_class_guide";
+
+/// Rows a book's rule states and the PCGen data does not. They are read as one more file of the
+/// book, before the indexes are built, so a variable, a tag or a `.MOD` they state is found as any
+/// other row's is. A plain row here is no inventory unit: it converts with the record whose
+/// `ABILITY:` token names it (`convert::correction_rules`).
+///
+/// The sleuth's luck (`acg_abilities_class.lst:3329`, words only): luck points equal the Charisma
+/// modifier, at least 1. They print as grit and panache do: a line of their own, or a share of the
+/// combined line (`:4131`) when two or more of the three pools are held.
+const CORRECTION_ROWS: &[&str] = &[
+    "CATEGORY=Special Ability|Sleuth ~ Sleuth's Luck.MOD\tTYPE:GritShared\tDEFINE:LuckPoints|0\tBONUS:VAR|LuckPoints|max(1,CHA)\tABILITY:Special Ability|AUTOMATIC|Display Luck Points|!PREABILITY:2,CATEGORY=Special Ability,TYPE.GritShared",
+    "CATEGORY=Special Ability|Display Combined Grit Panache Luck.MOD\tBONUS:VAR|GritPanacheLuckPoints|LuckPoints",
+    "Luck\tKEY:Display Luck Points\tCATEGORY:Special Ability\tASPECT:CheckType|Points\tASPECT:CheckCount|%1|LuckPoints",
+];
+
+pub(super) fn correction_file() -> LstFile {
+    LstFile {
+        rel_path: CORRECTIONS_FILE.to_string(),
+        book: CORRECTIONS_BOOK.to_string(),
+        family: file_family(CORRECTIONS_FILE),
+        is_pfs: false,
+        lines: CORRECTION_ROWS.iter().map(|row| row.to_string()).collect(),
+    }
+}
+
 /// One `.lst` file, held as lines.
 pub struct LstFile {
     /// Path relative to the corpus root, forward slashes (`pathfinder/paizo/.../cr_feats.lst`).
@@ -561,6 +590,7 @@ impl PinnedTree {
                 files.push(LstFile::read(root, &p, book, &text));
             }
         }
+        files.push(correction_file());
         // A campaign name is looked up among the system's own books (`pathfinder/`) only.
         let system_dir = root.join(books_relative.split('/').next().unwrap_or_default());
         let foreign = foreign_rows(root, &system_dir, &book_paths);
@@ -922,6 +952,12 @@ impl PinnedTree {
 
     pub fn file_index(&self, rel_path: &str) -> Option<usize> {
         self.files.iter().position(|f| f.rel_path == rel_path)
+    }
+
+    /// The plain [`CORRECTION_ROWS`] row `(category, key)` names.
+    pub fn correction_row(&self, category: &str, key: &str) -> Option<RowRef> {
+        let row = *self.keyed_index.get(&(FileFamily::Ability, category.to_ascii_uppercase(), key.to_ascii_uppercase()))?;
+        (self.files[row.file].rel_path == CORRECTIONS_FILE).then_some(row)
     }
 
     /// The plain row the `.MOD` row of `key` at `rel_path:line` modifies (same family, the category
@@ -1370,6 +1406,21 @@ pub(crate) mod tests {
         };
         tree.build_indexes();
         tree
+    }
+
+    /// The correction rows, read before the indexes are built: the variable is declared, each `.MOD`
+    /// row reaches its record, and only a plain correction row is a [`PinnedTree::correction_row`].
+    #[test]
+    fn the_correction_rows_are_in_the_indexes() {
+        let mut tree = tree_from_lines(vec![("book/abilities.lst", vec!["Sleuth's Luck\tKEY:Sleuth ~ Sleuth's Luck\tCATEGORY:Special Ability"])]);
+        tree.files.push(correction_file());
+        tree.build_indexes();
+        assert!(tree.is_declared("LuckPoints"));
+        let luck = tree.closure("book/abilities.lst", 1, None, "Special Ability", "Sleuth ~ Sleuth's Luck", None);
+        assert!(luck.rows.iter().any(|r| r.cite == format!("{CORRECTIONS_FILE}:1") && r.tokens.contains(&("TYPE".into(), "GritShared".into()))));
+        assert_eq!(tree.mods_for(FileFamily::Ability, "Special Ability", "Display Combined Grit Panache Luck").len(), 1);
+        assert_eq!(tree.correction_row("Special Ability", "Display Luck Points"), Some(RowRef { file: 1, line: 3 }));
+        assert_eq!(tree.correction_row("Special Ability", "Sleuth ~ Sleuth's Luck"), None);
     }
 
     #[test]

@@ -8,7 +8,7 @@
 
 use std::collections::{BTreeMap, BTreeSet};
 
-use super::closure::{Closure, ClosureRowKind, PinnedTree};
+use super::closure::{Closure, ClosureRowKind, PinnedTree, RowRef};
 use super::ctx::{parse_bonus_type, slug, split_gates, split_top_level, CorpusIndex, RecordCtx, RecordRef, RuleLookup};
 use super::formula::{convert_formula, integer_literal};
 use super::prereq::{convert_pre_token, resolve_holdable_rule, resolve_holdable_rule_with_option};
@@ -113,6 +113,8 @@ struct Acc {
     select_count: Option<Expr>,
     grants: Vec<Effect>,
     granted_by: Vec<Grant>,
+    /// The correction rows this record grants ([`correction_rules`]).
+    correction_grants: Vec<(RowRef, Grant)>,
     subject: Subject,
     desc_redacted: bool,
     tempdesc_seen: bool,
@@ -1585,6 +1587,7 @@ pub fn convert_record(tree: &PinnedTree, index: &CorpusIndex, record: &RecordRef
         select_count: None,
         grants: Vec::new(),
         granted_by: Vec::new(),
+        correction_grants: Vec::new(),
         subject: Subject::Character,
         desc_redacted: pi_desc,
         tempdesc_seen: false,
@@ -2001,7 +2004,53 @@ pub fn convert_record(tree: &PinnedTree, index: &CorpusIndex, record: &RecordRef
     out.defects = ctx.defects;
     out.var_names = ctx.var_names;
     out.var_labels = ctx.var_labels;
+    for (row, grant) in std::mem::take(&mut acc.correction_grants) {
+        correction_rules(tree, index, record, row, grant, &mut out);
+    }
     out
+}
+
+/// A correction row (`closure::CORRECTION_ROWS`) a record grants. No inventory unit stands for it,
+/// so its rule is written beside its granter's, under an id of its own, held by that grant.
+fn correction_rules(tree: &PinnedTree, index: &CorpusIndex, granter: &RecordRef, row: RowRef, grant: Grant, out: &mut Converted) {
+    let text = tree.row_text(row);
+    let (name, _) = super::closure::tokenize_row(text);
+    let key = text.split('\t').find_map(|t| t.strip_prefix("KEY:")).unwrap_or(&name).trim().to_string();
+    let record = RecordRef {
+        id: format!("{}:{}:{}", granter.book, granter.kind, slug(&key)),
+        book: granter.book.clone(),
+        kind: granter.kind.clone(),
+        name,
+        key,
+        category: granter.category.clone(),
+        type_facet: String::new(),
+        rel_path: tree.files[row.file].rel_path.clone(),
+        line: row.line,
+        shipped_tokens: None,
+        prerequisites: Vec::new(),
+        copy_base_key: None,
+        license_pi: false,
+        pi_fields: Vec::new(),
+        description: None,
+        class_name: None,
+        class_selection_of: None,
+        joined: true,
+    };
+    let closure = tree.closure(&record.rel_path, record.line, None, &record.category, &record.key, None);
+    let mut converted = convert_record(tree, index, &record, &closure);
+    if let Some(principal) = converted.rules.first_mut() {
+        principal.granted_by.push(grant);
+    }
+    out.rules.append(&mut converted.rules);
+    out.grants_out.append(&mut converted.grants_out);
+    out.var_contribs.append(&mut converted.var_contribs);
+    out.var_declares.append(&mut converted.var_declares);
+    out.var_names.append(&mut converted.var_names);
+    out.var_labels.append(&mut converted.var_labels);
+    out.refusals.append(&mut converted.refusals);
+    for (kind, mut lines) in converted.defects {
+        out.defects.entry(kind).or_default().append(&mut lines);
+    }
 }
 
 /// SD-36 Epic F1c-2: whether the record's principal rule carries anything beyond its first line
@@ -3267,6 +3316,10 @@ fn convert_token(ctx: &mut RecordCtx, acc: &mut Acc, out: &mut Converted, key: &
                     for id in ability_type_selector_targets(ctx, &category, t) {
                         out.grants_out.push((id, Grant { by: by.clone(), when: when.clone() }));
                     }
+                    continue;
+                }
+                if let Some(row) = ctx.tree.correction_row(&category, t) {
+                    acc.correction_grants.push((row, Grant { by, when: when.clone() }));
                     continue;
                 }
                 // One object filed as several `.MOD`-row records (`CorpusIndex::mod_fragments`):
@@ -5112,5 +5165,30 @@ mod grit_limit_minimum_tests {
         assert_eq!(limit(0), Some(SheetLineValue::Resolved(1 + 2)), "a Wisdom modifier of 0: the minimum 1, then the flat +2");
         assert_eq!(limit(-1), Some(SheetLineValue::Resolved(1 + 2)), "a Wisdom modifier of -1");
         assert_eq!(limit(3), Some(SheetLineValue::Resolved(3 + 2)), "a Wisdom modifier of 3");
+    }
+
+    /// The sleuth's luck, with the correction rows read into the tree: the luck record takes the
+    /// shared-pool tag, and its points print on a display rule it grants while fewer than two of
+    /// the shared pools are held.
+    #[test]
+    fn the_luck_record_grants_its_points_line_with_a_minimum_of_one() {
+        let mut luck = record("book:class_feature:luck", "Sleuth ~ Sleuth's Luck", "Special Ability", "");
+        luck.line = 1;
+        let mut tree = super::super::closure::tests::tree_from_lines(vec![("book/abilities.lst", vec!["Sleuth's Luck\tKEY:Sleuth ~ Sleuth's Luck\tCATEGORY:Special Ability\tTYPE:SpecialQuality"])]);
+        tree.files.push(super::super::closure::correction_file());
+        tree.build_indexes();
+        let closure = tree.closure(&luck.rel_path, 1, None, &luck.category, &luck.key, None);
+        let converted = convert_record(&tree, &index_of(vec![luck.clone()]), &luck, &closure);
+        assert!(converted.defects.is_empty(), "{:?}", converted.defects);
+        let [principal, points] = converted.rules.as_slice() else { panic!("the record and its points line: {:?}", converted.rules) };
+        assert_eq!(principal.tags, ["SpecialQuality", "GritShared"]);
+        assert!(principal.also.is_empty(), "the record's own line prints no points");
+        assert_eq!((points.id.as_str(), points.label.as_str(), points.tags.len()), ("book:class_feature:display_luck_points", "Luck", 0));
+        let shared = Applies::Holds { what: Holdable::RuleTag { pool: "special_ability".into(), tag: "GritShared".into() }, count: 2 };
+        assert_eq!(points.granted_by, [Grant { by: Granter::Rule(luck.id.clone()), when: Applies::Not(Box::new(shared)) }]);
+        let var = codex::rules_core::sheet_rule::var_id("LuckPoints");
+        assert_eq!(points.also, [(ValueRole::Uses { period: "points".into() }, SheetValue::Number(Expr::Var(var.clone())))]);
+        let [(id, _, contribution)] = converted.var_contribs.as_slice() else { panic!("one contribution: {:?}", converted.var_contribs) };
+        assert_eq!((id, &contribution.expr), (&var, &Expr::max(Expr::Const(1), Expr::AbilityMod(codex::rules_core::sheet_rule::Ability::Cha))));
     }
 }
