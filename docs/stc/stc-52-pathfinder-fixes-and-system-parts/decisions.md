@@ -592,6 +592,22 @@ the build. The operator gates `test` and `main`. The repo settings on GitHub (O-
   as it is. D-30 gives the command that puts the word back in a copy outside the repo; its replay was run that way at
   this review. The draft's other figures are marked "the scout's".
 
+## D-42. The language the rule picks: the pack language, grown (E6.2; the pick is the operator's, O-11)
+
+The rule of D-32 was applied to the finished count. Over the three samples the pack language has 1 `no` row and the
+sheet-rule language 17 (`python3 docs/stc/stc-52-pathfinder-fixes-and-system-parts/artifacts/epic_6/rule_kind_count.py --tables`, T1).
+**The rule picks the pack language, grown.** This is a recommendation, not the pick. The page is
+`artifacts/epic_6/one-language.md`; the question is on CODEX-546 with the tag `needs-todd`.
+
+- **What can turn it.** 15 of the 17 rows are creation screens, printed sheet and PDF form. If the operator says that those
+  are no job of a rule language, the result is narrow (1 against 2), and without item slots it turns (1 against 0).
+- **The 5 % line.** No `no` row reaches it. Both `no` kinds together cover 3.2 % of the Pathfinder rules (the same command,
+  T3). They are companion rules that read their master's numbers, and for Pathfinder those print as words today as well.
+- **What the rule does not weigh.** 74.0 % of the Pathfinder rules wait for a change of the pack language (100 less the
+  26.0 % of T3), and rules hand-written in Rust are in no count.
+- **Until the operator picks:** E6.3 is written for the pack language and marks what changes with the other pick (D-33).
+  No rule is moved in STC-52.
+
 ## Open for the operator
 
 Each question has at most 3 options and the lead's pick. The cards named work on the pick until the answer comes.
