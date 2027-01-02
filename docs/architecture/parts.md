@@ -62,11 +62,13 @@ Do these steps in order. They need GitHub and nothing of the operator's machine.
 1. **Read** `AGENTS.md`, this page, then the task you were given. Then only what your part's row below names.
 2. **Know your part.** Your task names it. `python3 scripts/owner_map.py place <file>...` prints the owner of any file,
    also of one you have not made yet.
-3. **Branch** from `origin/develop`, in a tree of your own. `git status --porcelain` must print nothing before your
+3. **Branch** from `origin/develop`, or from the branch your task names (then that branch is the `--base` of every
+   check below), in a tree of your own. `git status --porcelain` must print nothing before your
    first write.
-4. **Tools.** Python 3.11 or newer runs every script check. Rust and Node: [getting-started.md](./getting-started.md),
-   "Prerequisites". On top of that list, a cargo build needs the `mold` linker:
-   `sudo apt-get install -y mold`. Where it cannot be installed, install `lld` and
+4. **Tools.** On a fresh box run `bash scripts/cloud_setup.sh`. It installs the compiler, the `mold` linker, the
+   desktop libraries, and Rust and Node when they are missing or too old; then it checks each one. Exit 0: you can
+   build. `bash scripts/cloud_setup.sh --check` installs nothing and names what is missing. It needs Ubuntu 24.04 and
+   root, or `sudo` without a password. Where `mold` cannot be installed, install `lld` and
    `export RUSTFLAGS="-C link-arg=-fuse-ld=lld"`.
 5. **PCGen data**, only for a check marked "PCGen" below:
    `eval "$(bash scripts/fetch-pcgen-oracle.sh --quiet)"`. It fetches the pinned commit and sets the two paths.
