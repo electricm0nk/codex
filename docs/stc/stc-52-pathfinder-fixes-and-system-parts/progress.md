@@ -78,54 +78,54 @@ lead when the card is `Done` in YouTrack and its receipt says `complete`.
 
 **E1: The new-character form: no withheld lines, and Create opens the sheet** (first goal)
 
-- [ ] **E1.1** Race roster: a creature held back by rule is not a fault line (P1)
-- [ ] **E1.2** Create Character opens the new character's sheet (P2, Pathfinder)
+- [x] **E1.1** Race roster: a creature held back by rule is not a fault line (P1)
+- [x] **E1.2** Create Character opens the new character's sheet (P2, Pathfinder)
 
 **E2: A caster that prepares from its whole class list: the fact, the message, the Spells tab, the print** (first goal)
 
-- [ ] **E2.1** The class record states "knows its whole list", and the app serves it
-- [ ] **E2.2** Creation: a clear message for a caster that prepares from its whole list (P3)
-- [ ] **E2.3** Spells tab: every known spell of a whole-list caster, with its description (P5)
-- [ ] **E2.4** Print: each known spell on its own line with its boxes (P4)
+- [x] **E2.1** The class record states "knows its whole list", and the app serves it
+- [x] **E2.2** Creation: a clear message for a caster that prepares from its whole list (P3)
+- [x] **E2.3** Spells tab: every known spell of a whole-list caster, with its description (P5)
+- [x] **E2.4** Print: each known spell on its own line with its boxes (P4)
 
 **E3: Pathfinder cards that waited: gates, the luck pool, chooser feats, the gnome's skill** (first goal)
 
-- [ ] **E3.1** Converter: a count over fewer items than it asks for becomes a rule a player can meet, or a limit that works (CODEX-517)
-- [ ] **E3.2** A sleuth's luck points print, and count in the combined pool (CODEX-516)
-- [ ] **E3.3** Every chooser feat names a real target and can be taken at creation (intake row 5.10)
-- [ ] **E3.4** A weapon feat that follows another feat lists the weapons that feat holds (intake row 5.10)
+- [x] **E3.1** Converter: a count over fewer items than it asks for becomes a rule a player can meet, or a limit that works (CODEX-517)
+- [x] **E3.2** A sleuth's luck points print, and count in the combined pool (CODEX-516)
+- [x] **E3.3** Every chooser feat names a real target and can be taken at creation (intake row 5.10)
+- [x] **E3.4** A weapon feat that follows another feat lists the weapons that feat holds (intake row 5.10)
 - [ ] **E3.5** A gnome's chosen Knowledge skill gets its +2, and the import reads the line (intake row 5.8)
 
 **E4: Tools a session needs to run alone** (second goal, tools)
 
-- [ ] **E4.1** A launched app belongs to one agent, and the launch limit does not count the build (CODEX-521, cold build, CODEX-389)
-- [ ] **E4.2** The ruled-rows tool and the ledgers agree, and a test keeps them so (CODEX-525)
+- [x] **E4.1** A launched app belongs to one agent, and the launch limit does not count the build (CODEX-521, cold build, CODEX-389)
+- [x] **E4.2** The ruled-rows tool and the ledgers agree, and a test keeps them so (CODEX-525)
 - [ ] **E4.3** The PR check runs every Python script test, and the Starfinder tree's freshness (CODEX-178, intake rows 5.13 and 5.15)
 
 **E5: The owner map, the write-scope check and the split plan** (second goal, planning)
 
-- [ ] **E5.1** The owner map: every tracked file has a part
-- [ ] **E5.2** The write-scope check stops a session that writes outside its part
-- [ ] **E5.3** The split plan, and the parts page a fresh session starts from
-- [ ] **E5.4** A fresh cloud session starts from the parts page and passes the scope check, once
+- [x] **E5.1** The owner map: every tracked file has a part
+- [x] **E5.2** The write-scope check stops a session that writes outside its part
+- [x] **E5.3** The split plan, and the parts page a fresh session starts from
+- [x] **E5.4** A fresh cloud session starts from the parts page and passes the scope check, once
 
 **E6: The one rule-data language, the pack design and the run record** (second goal, planning)
 
-- [ ] **E6.1** Count what the pack language cannot say, on three samples, in both directions
-- [ ] **E6.2** The decision page for the one rule-data language
-- [ ] **E6.3** One design for pack sameness levels 2 and 3 and the engine split
-- [ ] **E6.4** The run record: a player part a program can read, checked in both gates (ruling 10)
+- [x] **E6.1** Count what the pack language cannot say, on three samples, in both directions
+- [x] **E6.2** The decision page for the one rule-data language
+- [x] **E6.3** One design for pack sameness levels 2 and 3 and the engine split
+- [x] **E6.4** The run record: a player part a program can read, checked in both gates (ruling 10)
 - [ ] **E6.5** The template and skill changes, prepared as a diff for the operator
 
 **E7: Closure** (closure)
 
-- [ ] **E7.1** Closure: screen-test rows for every changed screen, run once
+- [x] **E7.1** Closure: screen-test rows for every changed screen, run once
 - [ ] **E7.2** Closure: the docs, the release notes and the version say what the code now does
 - [ ] **E7.3** Closure: board, branch sweep, pull request into develop, build watch
 
 ## DONE
 
-(empty)
+21 cards, `Done` in YouTrack with a `complete` receipt (the boxes ticked above): E1.1, E1.2, E2.1, E2.2, E2.3, E2.4, E3.1, E3.2, E3.3, E3.4, E4.1, E4.2, E5.1, E5.2, E5.3, E5.4, E6.1, E6.2, E6.3, E6.4, E7.1.
 
 ## Discovered
 
@@ -141,31 +141,31 @@ line of the card's receipt. The group column is the one of `card-plan.json`: `fi
 
 | Card | Group | Tier | Waits for | State | Receipt |
 |---|---|---|---|---|---|
-| E1.1 | fix-P | opus | none | Open | none yet |
-| E1.2 | fix-P | opus | E1.1 | Open | none yet |
-| E2.1 | fix-P | opus | none | Open | none yet |
-| E2.2 | fix-P | opus | E1.2, E2.1 | Open | none yet |
-| E2.3 | fix-P | opus | E1.2, E2.1 | Open | none yet |
-| E2.4 | fix-P | opus | E2.1 | Open | none yet |
-| E3.1 | fix-other | opus | E2.1 | Open | none yet |
-| E3.2 | fix-other | opus | E3.1 | Open | none yet |
-| E3.3 | fix-other | opus | E1.2 | Open | none yet |
-| E3.4 | fix-other | opus | E3.3 | Open | none yet |
-| E3.5 | fix-other | opus | none | Open | none yet |
-| E4.1 | tools | opus | none | Open | none yet |
-| E4.2 | tools | sonnet | none | Open | none yet |
-| E4.3 | tools | opus | E4.2, E3.1 | Open | none yet |
-| E5.1 | planning | opus | none | Open | none yet |
-| E5.2 | planning | opus | E5.1 | Open | none yet |
-| E5.3 | planning | opus | E5.1 | Open | none yet |
-| E5.4 | planning | opus | E4.1, E5.2, E5.3 | Open | none yet |
-| E6.1 | planning | opus | none | Open | none yet |
-| E6.2 | planning | opus | E6.1 | Open | none yet |
-| E6.3 | planning | opus | E6.2, E5.3 | Open | none yet |
-| E6.4 | planning | sonnet | none | Open | none yet |
-| E6.5 | planning | sonnet | E6.4, E5.2 | Open | none yet |
-| E7.1 | closure | opus | E1.1, E1.2, E2.2, E2.3, E2.4, E3.1, E3.2, E3.3, E3.4, E3.5, E4.1 | Open | none yet |
-| E7.2 | closure | sonnet | E4.2, E4.3, E5.1, E5.2, E5.3, E5.4, E6.1, E6.2, E6.3, E6.4, E6.5, E7.1 | Open | none yet |
+| E1.1 | fix-P | opus | none | Done | complete |
+| E1.2 | fix-P | opus | E1.1 | Done | complete |
+| E2.1 | fix-P | opus | none | Done | complete |
+| E2.2 | fix-P | opus | E1.2, E2.1 | Done | complete |
+| E2.3 | fix-P | opus | E1.2, E2.1 | Done | complete |
+| E2.4 | fix-P | opus | E2.1 | Done | complete |
+| E3.1 | fix-other | opus | E2.1 | Done | complete |
+| E3.2 | fix-other | opus | E3.1 | Done | complete |
+| E3.3 | fix-other | opus | E1.2 | Done | complete |
+| E3.4 | fix-other | opus | E3.3 | Done | complete |
+| E3.5 | fix-other | opus | none | In Progress | partial |
+| E4.1 | tools | opus | none | Done | complete |
+| E4.2 | tools | sonnet | none | Done | complete |
+| E4.3 | tools | opus | E4.2, E3.1 | In Progress | partial |
+| E5.1 | planning | opus | none | Done | complete |
+| E5.2 | planning | opus | E5.1 | Done | complete |
+| E5.3 | planning | opus | E5.1 | Done | complete |
+| E5.4 | planning | opus | E4.1, E5.2, E5.3 | Done | complete |
+| E6.1 | planning | opus | none | Done | complete |
+| E6.2 | planning | opus | E6.1 | Done | complete |
+| E6.3 | planning | opus | E6.2, E5.3 | Done | complete |
+| E6.4 | planning | sonnet | none | Done | complete |
+| E6.5 | planning | sonnet | E6.4, E5.2 | Open | blocked-escalated |
+| E7.1 | closure | opus | E1.1, E1.2, E2.2, E2.3, E2.4, E3.1, E3.2, E3.3, E3.4, E3.5, E4.1 | Done | complete |
+| E7.2 | closure | sonnet | E4.2, E4.3, E5.1, E5.2, E5.3, E5.4, E6.1, E6.2, E6.3, E6.4, E6.5, E7.1 | In Progress | partial |
 | E7.3 | closure | sonnet | E7.2 | Open | none yet |
 
 ## Open blockers

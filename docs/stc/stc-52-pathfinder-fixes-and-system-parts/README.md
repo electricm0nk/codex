@@ -6,7 +6,7 @@ slug: stc-52-pathfinder-fixes-and-system-parts
 canonical_branch: tranche-52
 board: Codex STC-52
 target_version: 0.52.<build>
-status: planning
+status: closure
 date: 2027-01-02
 ---
 
@@ -40,7 +40,7 @@ Start at `HANDOFF.md`.
 | Version | `0.52.<build>` (`decisions.md` D-38); E7.2 moves the version surfaces. Newest builds at package build: stable `v0.51.212`, beta `v0.51.211`, alpha `v0.51.210` (`gh release list --limit 3`) |
 | Dispatch | `Workflow` runs from the lead session; at most 8 card agents, at most 3 cargo runs at one time (`workflow-instruction.md`, section 2.1) |
 | Graph refresh at closure | no, by default; the operator may change it (`decisions.md` D-37) |
-| Status | built 2027-01-02 UTC; cards made in YouTrack 2027-01-02, no board yet; no card started |
+| Status | closure, 2027-01-02 UTC: E1, E2, E5 and E7.1 done; E3.5 and E4.3 partial, E6.5 blocked on O-13; E7.2 partial (the version change is held); E7.3 open. Per card: `progress.md`, "Status matrix" |
 
 ## 2. Files
 
@@ -48,7 +48,7 @@ Start at `HANDOFF.md`.
 |---|---|
 | `HANDOFF.md` | start here |
 | `scope-draft.md` | intent, epics, Definition of Done, non-goals, time |
-| `decisions.md` | D-1 to D-41 and "Open for the operator", O-1 to O-15 |
+| `decisions.md` | D-1 to D-47 and "Open for the operator", O-1 to O-15 |
 | `forward-scope-register.md` | committed, implied, candidates for STC-53, excluded |
 | `technical-design.md` | the create form, the whole-list fact, the Spells view, the print, the converter lane, the tools, the owner map, the language count, the run record |
 | `technical-requirements.md` | prerequisites with their check commands, test lanes, R-1 to R-28, out of scope |
@@ -61,7 +61,7 @@ Start at `HANDOFF.md`.
 | `progress.md` | the live log, the checkpoints, the status matrix, open blockers, operator replies |
 | `artifacts/README.md` | where receipts and the plan files live |
 | `references/README.md` | doctrine, skills, sibling packages, architecture pages |
-| `release-notes.md` | **not written yet.** E7.2 writes it at closure |
+| `release-notes.md` | the notes of the package, written by E7.2, with the player part |
 
 ## 3. Closure obligation
 
