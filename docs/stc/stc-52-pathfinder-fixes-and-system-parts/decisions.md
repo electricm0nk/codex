@@ -670,3 +670,25 @@ The E3.1 agent (attempt 2) asked for a grant. The lead grants all four points:
    - if the fix needs one more file, the agent does not touch it. Then CODEX-564 stays for STC-53, the Extra Stamina
      live test is recorded as not met with that reason, and the card ends `partial`.
    When the fix lands, the agent comments on CODEX-564 with the commit and sets it to `Done`.
+
+## D-45. E3.1 and CODEX-564: the reader accepts another printing of the same feat (lead, 2027-01-02 UTC)
+
+The E3.1 agent showed that point 4 of D-44 would cause a regression: class features grant the older printing by id,
+so a gate moved to the newer printing refuses characters who pass today. The lead takes the agent's option (a) and
+replaces the limits of D-44 point 4 with these:
+
+- One more change in `src/rules_core/sheet_rule.rs`: `Evaluator::holds` also accepts another printing of the same
+  feat. "Same" means the category is feat, the slug is equal and the label is equal. A helper of about 10 lines.
+- No data change for CODEX-564. The `AtLeast` reader is not touched. `printing_mismatch_count.py` keeps its figure,
+  because the gates keep their ids; the receipt says so.
+- Tests, red first: the live test of the card (Extra Stamina picks 1 to 3 pass, pick 4 is refused); a character who
+  holds one printing meets a gate that names the other; a mythic feat and a feat with the same slug and another label
+  do not count.
+- The agent runs `cargo test -p codex --lib -- rules_core::sheet_rule::` and the tests the picker prints. Each pinned
+  count that moves is in the receipt with its old value, its new value and its reason. If a count moves and the agent
+  cannot explain it by this change, it takes the change out, CODEX-564 stays for STC-53 and the card ends `partial`.
+- On success the agent comments on CODEX-564 with the commit and sets it to `Done`. Other record kinds were not
+  counted; that stays a line in the forward-scope register for STC-53.
+
+Why this is in the package: the app already reads two printings as one object (`SheetRulePackage::find` holds the
+newest). The reader of a gate did not. The Extra Stamina live test is a done-when line of E3.1.
