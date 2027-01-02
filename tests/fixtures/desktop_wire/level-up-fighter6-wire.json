@@ -2678,7 +2678,7 @@
         {
           "condition": null,
           "status": "unmet",
-          "text": "at least 3 of: requires 1 Metamagic from feat, requires 1 ItemCreation from feat"
+          "text": "Metamagic feat held plus ItemCreation feat held at least 3"
         },
         {
           "condition": "requires 7 ranks in a knowledge skill; requires 7 ranks in a knowledge skill",
@@ -3825,9 +3825,9 @@
           "text": "requires Knowledge chosen for Skill Focus"
         },
         {
-          "condition": null,
-          "status": "unmet",
-          "text": "at least 2 of: requires 4 ranks in a knowledge skill"
+          "condition": "requires 4 ranks in each of 2 knowledge skills",
+          "status": "situational",
+          "text": "requires 4 ranks in each of 2 knowledge skills"
         },
         {
           "condition": null,

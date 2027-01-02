@@ -62,9 +62,11 @@ Do these steps in order. They need GitHub and nothing of the operator's machine.
 1. **Read** `AGENTS.md`, this page, then the task you were given. Then only what your part's row below names.
 2. **Know your part.** Your task names it. `python3 scripts/owner_map.py place <file>...` prints the owner of any file,
    also of one you have not made yet.
-3. **Branch** from `origin/develop`, or from the branch your task names (then that branch is the `--base` of every
-   check below), in a tree of your own. `git status --porcelain` must print nothing before your
-   first write.
+3. **Branch** from the base: `origin/develop`, or the branch your task names. Then that branch stands for
+   `origin/develop` in every command on this page. Use a tree of your own, and
+   `git fetch origin && git checkout --no-track -b <your branch> <base>`, so that your branch never pushes to the base.
+   Read `AGENTS.md` again after the checkout: the copy your session loaded at its start is the one of the default
+   branch. `git status --porcelain` must print nothing before your first write.
 4. **Tools.** On a fresh box run `bash scripts/cloud_setup.sh`. It installs the compiler, the `mold` linker, the
    desktop libraries, and Rust and Node when they are missing or too old; then it checks each one. Exit 0: you can
    build. `bash scripts/cloud_setup.sh --check` installs nothing and names what is missing. It needs Ubuntu 24.04 and
@@ -105,6 +107,12 @@ python3 scripts/affected_tests.py --base origin/develop
   so a change of the map in your own branch does not widen your part.
 - The last one prints the tests that read your change. Run them through the door: `scripts/run_tests.sh -- <command>`.
   Exit 75 means no free slot, run it again. Exit 77 means the run is too wide: take a narrower one.
+- **Time.** The first build is cold. On a cloud box with 4 cores the desktop crate took about 10 minutes, and one
+  changed line then about 1 minute (one run of the `pf1e-print` check, 2027-01-02). Start it in the background with a
+  log file, and read on while it runs.
+- The picker can print the guarded short word of the third built-in system inside a test filter. Before you paste its
+  output into a receipt, write `<guarded word>` in its place, or the name guard stops the push.
+- If the base moves while you work, merge it into your branch before your last checks, never a rebase.
 - Do not run the slow tier, the full set or a release check. The pull request check runs them (`AGENTS.md` rule 10).
 
 Then the check of your part, in the next section. It is a first, narrow check that shows that your tree builds and
@@ -189,7 +197,8 @@ DESK="cargo test --locked --manifest-path apps/desktop/src-tauri/Cargo.toml -p c
 ### `pf1e-print`
 
 - **Read:** [desktop-app.md](./desktop-app.md), "Print: blocks, looks, layouts".
-- **Check:** `scripts/run_tests.sh -- $DESK print::`
+- **Check:** `scripts/run_tests.sh -- $DESK print::`. The filter also runs the print tests of other systems, and it
+  leaves out the slow tests (`ignored` in the result line), which the pull request check runs.
 - **Start:** The frame (`apps/desktop/src-tauri/src/print/*.rs`) and the golden files are `app-shell`. You own the
   blocks and the Pathfinder layout. A print criterion needs the printed page, not only the test.
 
@@ -279,8 +288,9 @@ A file that two open requests touch is changed once, by the owner, for both.
 Some lists are written by nearly every session: the test inventory (`docs/testing/test-inventory.tsv` and its page),
 the slow-test list (`scripts/slow-tier.tsv`) and the screen-test list (`apps/desktop/scripts/ui-smoke/spec.json`).
 They are in `tools`, so the scope check calls them foreign. A new test file needs its inventory row in the same
-commit. So put a new test into a test file that exists already, where you can. Where you cannot, ask the lead before
-you write it. `python3 scripts/owner_map.py place docs/testing/test-inventory.tsv` shows if this still holds.
+commit, and so does a Rust source file that gets its first `#[test]`. So put a new test into a file that has tests
+already, where you can. Where you cannot, ask the lead before you write it. `python3 scripts/test_inventory.py check`
+shows a missing row; the four checks do not. `python3 scripts/owner_map.py place docs/testing/test-inventory.tsv` shows if this still holds.
 
 ## How work comes together
 
@@ -301,8 +311,10 @@ you write it. `python3 scripts/owner_map.py place docs/testing/test-inventory.ts
 
 ## What this page does not cover
 
-- That each part builds alone in the cloud is not proven by this page. The commands above name no file of the
-  operator's machine; a run on a real cloud box is a proof of its own.
+- One part was built, checked and pushed by a fresh cloud session that started from this page: `pf1e-print`, on
+  2027-01-02. The other parts were not tried there. Their commands name no file of the operator's machine.
+- That cloud box had Rust and Node already. The steps of `scripts/cloud_setup.sh` that install them ran in an empty
+  Ubuntu 24.04 container only.
 - The map says who may write a file. It does not find a broken caller in another part.
 - How many cloud sessions and pull request checks can run at the same time is not known.
 

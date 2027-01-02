@@ -8,6 +8,7 @@ import {
   keepOfferedSpells,
   spellFilterColumns,
   spellClassTokens,
+  spellDialogNotice,
   spellOptionsKey,
   spellPicksLeft,
   spellQuotaOverruns,
@@ -26,7 +27,7 @@ const spell = (key: string, over: Partial<SpellCatalogEntryDto> = {}): SpellCata
   ({ key, book: 'Crb', school: 'Evocation', level: 1, description: `${key} text.`, ...over }) as SpellCatalogEntryDto;
 
 const classLevels = (classId: string, levels: Record<string, number>): ClassSpellLevelsDto =>
-  ({ classId, known: true, spellcasting: 'listIngested', spellType: 'Arcane', knowsWholeList: classId === 'class:cleric', entries: Object.entries(levels).map(([key, level]) => ({ key, level })) });
+  ({ classId, known: true, spellcasting: 'listIngested', spellType: 'Arcane', knowsWholeList: ['class:adept', 'class:cleric', 'class:druid', 'class:ranger'].includes(classId), entries: Object.entries(levels).map(([key, level]) => ({ key, level })) });
 
 const catalog = [spell('Light'), spell('Daze'), spell('Magic Missile'), spell('Sleep'), spell('Invisibility'), spell('Fireball'), spell('Dancing Lights'), spell('Bless')];
 const arcane = { Light: 0, Daze: 0, 'Magic Missile': 1, Sleep: 1, Invisibility: 2, Fireball: 3 };
@@ -36,12 +37,16 @@ const cleric = classLevels('class:cleric', { Light: 0, Bless: 1 });
 const extracts = { 'Cure Light Wounds': 1, Shield: 1, 'Cat\'s Grace': 2 };
 
 const input = (over: Partial<SpellDialogInput>): SpellDialogInput => ({
+  heldClassIds: [],
   perDay: [],
   known: [],
   classLevels: [
     sorcerer,
     wizard,
     cleric,
+    classLevels('class:druid', { Light: 0, Bless: 1 }),
+    classLevels('class:adept', { Light: 0, Bless: 1 }),
+    classLevels('class:ranger', { Bless: 1 }),
     classLevels('class:hunter', { Light: 0, Bless: 1 }),
     classLevels('class:skald', arcane),
     classLevels('class:alchemist', extracts),
@@ -101,7 +106,49 @@ function verifiesAClericGetsReadOnlySpellsPerDayAndNoPicker() {
   assertEqual(dialog.items.length, 0, 'nothing to pick');
   assertEqual(Object.keys(dialog.groupLimits).length, 0, 'and no quota');
   assertEqual(dialog.readOnly.length, 1, 'one read-only caster');
-  assertEqual(dialog.readOnly[0]!.text, 'Cleric knows every spell on its list. Spells per day: level 0: 3, level 1: 2.', 'its per-day counts as text');
+  assertEqual(
+    dialog.readOnly[0]!.text,
+    "A cleric can prepare any spell on the cleric list. There is nothing to choose now. Every one it can cast is listed on the character's Spells tab and on the printed sheet. Spells per day: level 0: 3, level 1: 2.",
+    'the message, then its per-day counts as text'
+  );
+}
+
+function verifiesEveryWholeListCasterGetsTheMessageAndANoticeWithNoFalseWords() {
+  for (const [token, article] of [['druid', 'A'], ['cleric', 'A'], ['adept', 'An'], ['ranger', 'A']] as const) {
+    const dialog = creationSpellDialog(input({ heldClassIds: [`class:${token}`], perDay: [perDay(token, 1, 1)] }));
+    assertEqual(dialog.readOnly.length, 1, `${token}: one message, not one per source`);
+    assert(dialog.readOnly[0]!.text.startsWith(`${article} ${token} can prepare any spell on the ${token} list.`), `${token}: says what it can prepare`);
+    assert(dialog.readOnly[0]!.text.endsWith('Spells per day: level 1: 1.'), `${token}: then its spells per day`);
+    assertEqual(spellDialogNotice(dialog), dialog.readOnly[0]!.text, `${token}: the dialog says the same and nothing else`);
+  }
+}
+
+// A 1st-level ranger has no per-day row at all: the class fact alone must give the sentence.
+function verifiesAWholeListClassThatCastsNothingYetSaysSo() {
+  assertEqual(spellClassTokens([], [], ['class:ranger']).join(','), 'class:ranger', 'a held class is asked about with no engine row');
+  const dialog = creationSpellDialog(input({ heldClassIds: ['class:ranger'] }));
+  assertEqual(
+    spellDialogNotice(dialog),
+    'A ranger casts no spells at this level yet. Once it does, it can prepare any spell on the ranger list, so there is nothing to choose now.',
+    'the class message, with no "knows no spells" and no innate abilities'
+  );
+  assertEqual(creationSpellDialog(input({ heldClassIds: ['class:sorcerer'] })).readOnly.length, 0, 'a held class that picks its spells gets no such message');
+}
+
+function verifiesTheNoticeNamesInnateAbilitiesOnlyWhenThereAreSome() {
+  const nothing = spellDialogNotice(creationSpellDialog(input({})));
+  assertEqual(nothing, 'This character knows no spells it picks at this level, so there is nothing to pick.', 'a fighter with no innate spell');
+  const druid = creationSpellDialog(input({ heldClassIds: ['class:druid'], perDay: [perDay('druid', 1, 1)], innate: ['Dancing Lights'] }));
+  assertEqual(spellDialogNotice(druid), `${druid.readOnly[0]!.text} Innate abilities are listed below.`, 'a druid with one');
+}
+
+function verifiesAPickerKeepsItsNoticeBesideAWholeListClass() {
+  const dialog = creationSpellDialog(input({ heldClassIds: ['class:sorcerer', 'class:druid'], known: [sorcererKnown(0, 4)], perDay: [perDay('druid', 1, 1)] }));
+  assertEqual(
+    spellDialogNotice(dialog),
+    `Quotas are the spells this character knows at each level (a wizard: its spellbook). Picks are added as known spells. ${dialog.readOnly[0]!.text}`,
+    'the quota sentence, then the druid message'
+  );
 }
 
 function verifiesACasterWithNoKnownCountIsReadOnlyAndSaysWhy() {
@@ -273,6 +320,10 @@ verifiesASorcererPicksItsSpellsKnownPerLevel();
 verifiesTheClassTokensComeFromChassisAndKnownRows();
 verifiesAWizardPicksItsSpellbookWithSharedPools();
 verifiesAClericGetsReadOnlySpellsPerDayAndNoPicker();
+  verifiesEveryWholeListCasterGetsTheMessageAndANoticeWithNoFalseWords();
+  verifiesAWholeListClassThatCastsNothingYetSaysSo();
+  verifiesTheNoticeNamesInnateAbilitiesOnlyWhenThereAreSome();
+  verifiesAPickerKeepsItsNoticeBesideAWholeListClass();
 verifiesACasterWithNoKnownCountIsReadOnlyAndSaysWhy();
 verifiesALevelWithNoKnownSpellsIsNotOffered();
 verifiesInnateSpellsAreListedButNeverSelectable();
