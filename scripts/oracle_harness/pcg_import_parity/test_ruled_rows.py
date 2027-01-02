@@ -1,8 +1,10 @@
 """ruled_rows.py: only mechanisms marked ruled get ledger rows, each in the list it was measured in."""
 import pathlib
+import sys
 import tempfile
 import unittest
 
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))  # also runs from the repo root
 import ruled_rows
 
 TABLE = (
@@ -139,6 +141,9 @@ class RuledRows(unittest.TestCase):
         with contextlib.redirect_stdout(out):
             ruled_rows.main(args + ["--check"])
         self.assertIn("explained_desktop.tsv: 1 ruled rows", out.getvalue())
+
+    def test_the_committed_rulings_and_ledgers_agree(self):
+        self.assertEqual(ruled_rows.main(["--check"]), 0)
 
 
 if __name__ == "__main__":
