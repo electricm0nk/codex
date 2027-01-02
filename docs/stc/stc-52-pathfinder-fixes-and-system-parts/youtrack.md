@@ -193,7 +193,9 @@ dispatched for it in between. At closure the board shows only `Done` and `Verifi
 Cards made during the run (`workflow-instruction.md`, section 2.6). One row each: the id, what, the card that found
 it, under the Epic or tagged `STC-53-intake`.
 
-(empty)
+| Card | What | Found by | Where |
+|---|---|---|---|
+| CODEX-567 | the spell surface census looks for the print's old sort, so its test is red | E4.3 | under the Epic; owner E4.3 |
 
 ## 8. Does not cover
 

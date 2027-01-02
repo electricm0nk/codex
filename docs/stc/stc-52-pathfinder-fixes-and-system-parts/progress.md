@@ -128,7 +128,7 @@ lead when the card is `Done` in YouTrack and its receipt says `complete`.
 Work found during the run (`workflow-instruction.md`, section 2.6). One line each: what, the card that found it, the
 command that shows it, and where it went (a found card under the Epic, or a card with the tag `STC-53-intake`).
 
-(empty)
+- `scripts/spell_surface_census.py` looks for the print's old sort, so its test is red; found by E4.3; `python3 -m unittest scripts/tests/test_spell_surface_census.py`; CODEX-567 under the Epic, owner E4.3.
 
 ## Status matrix
 
