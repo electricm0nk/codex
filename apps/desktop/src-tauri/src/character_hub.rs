@@ -932,14 +932,14 @@ pub(crate) fn sheet_lines_for(
     codex::rules_core::pilot_compute::conditional_notes::ConditionalNotes,
 ) {
     use codex::rules_core::pilot_compute::conditional_notes::{conditional_notes, ConditionalNotes};
-    use codex::rules_core::pilot_compute::feat_skill_bonus_sheet_rules::{feat_skill_bonuses, FeatSkillBonuses};
+    use codex::rules_core::pilot_compute::feat_skill_bonus_sheet_rules::{feat_skill_bonuses_with_picks, FeatSkillBonuses};
     match sheet_rule_package() {
         Ok(package) => {
             let race_traits: Vec<String> =
                 resolve_racial_traits_for_character(input).applied_traits.iter().map(|t| t.key.clone()).collect();
             let computed = base.clone().with_sheet_rules(input, package, &race_traits);
             let unprinted = computed.held_unprinted_lines(input, package, &race_traits);
-            let bonuses = feat_skill_bonuses(package, &computed.sheet_lines, &unprinted);
+            let bonuses = feat_skill_bonuses_with_picks(package, &computed.sheet_lines, &unprinted, &input.chosen.selected_choices);
             let notes = conditional_notes(package, &computed.sheet_lines, &unprinted);
             (map_sheet_lines_dto(&computed.sheet_lines), None, bonuses, notes)
         }

@@ -27,9 +27,12 @@
 //! Racial traits, class features and the abilities a worn item grants (the bracers' Aspect of the
 //! Falcon) fold the same way, apart ([`FeatSkillBonuses::racial_and_class`]). A stowed item's
 //! granted lines carry no number (`with_sheet_rules`), so they add nothing.
+//! A racial trait whose target is its own pick (the gnome's Academician) folds into the skill the
+//! saved choice names ([`feat_skill_bonuses_with_picks`]).
 
-use std::collections::BTreeMap;
+use std::collections::{BTreeMap, BTreeSet};
 
+use crate::rules_core::character_input::SelectedChoice;
 use crate::rules_core::sheet_rule::{split_rule_id, BonusTarget, Granter, SheetLine, SheetLineValue, SheetRulePackage, WeaponRef, STACKING_TYPES};
 
 /// One feat line's contribution to a skill (or a skill family).
@@ -174,11 +177,31 @@ impl FeatSkillBonuses {
 /// (`PilotBaseChassisComputation::held_unprinted_lines`), such as a flier's Maneuverability (Clumsy),
 /// whose -8 on Fly counts all the same.
 pub fn feat_skill_bonuses(package: &SheetRulePackage, lines: &[SheetLine], unprinted: &[SheetLine]) -> FeatSkillBonuses {
-    let mut out = skill_bonuses_of(package, lines.iter(), |line| line.kind == "feat");
-    out.racial_and_class = Some(Box::new(skill_bonuses_of(package, lines.iter().chain(unprinted), |line| {
+    feat_skill_bonuses_with_picks(package, lines, unprinted, &[])
+}
+
+/// [`feat_skill_bonuses`], with the character's saved `choices`: a racial trait whose target is the skill
+/// its own pick names (the gnome's Academician, +2 on one Knowledge skill) adds to that skill.
+pub fn feat_skill_bonuses_with_picks(package: &SheetRulePackage, lines: &[SheetLine], unprinted: &[SheetLine], choices: &[SelectedChoice]) -> FeatSkillBonuses {
+    let mut out = skill_bonuses_of(package, lines.iter(), &[], |line| line.kind == "feat");
+    out.racial_and_class = Some(Box::new(skill_bonuses_of(package, lines.iter().chain(unprinted), choices, |line| {
         matches!(line.kind.as_str(), "race_trait" | "class_feature") || is_item_granted_ability(package, line)
     })));
     out
+}
+
+/// The skills a line's bonus goes to: the rule's fixed skill or family, or for a racial trait whose
+/// target is its own choice, each skill the saved picks name (`skill:knowledge_engineering`).
+fn line_skills(package: &SheetRulePackage, line: &SheetLine, choices: &[SelectedChoice]) -> BTreeSet<(String, bool)> {
+    let target = package.rule(&line.id).and_then(|rule| rule.target.as_ref());
+    match target {
+        Some(BonusTarget::Chosen(choice)) if line.kind == "race_trait" => choices
+            .iter()
+            .filter(|pick| pick.choice_set_id == *choice)
+            .filter_map(|pick| Some((pick.selection_id.strip_prefix("skill:")?.to_owned(), false)))
+            .collect(),
+        _ => skill_target(target).into_iter().collect(),
+    }
 }
 
 /// An `ability` line an equipment record grants (`ABILITY:...|AUTOMATIC|...` on the item).
@@ -314,11 +337,11 @@ pub fn worn_item_attack_terms(input: &crate::rules_core::character_input::Charac
 }
 
 /// The skill-bonus fold over the `lines` the filter keeps.
-fn skill_bonuses_of<'a>(package: &SheetRulePackage, lines: impl Iterator<Item = &'a SheetLine>, keep: impl Fn(&SheetLine) -> bool) -> FeatSkillBonuses {
+fn skill_bonuses_of<'a>(package: &SheetRulePackage, lines: impl Iterator<Item = &'a SheetLine>, choices: &[SelectedChoice], keep: impl Fn(&SheetLine) -> bool) -> FeatSkillBonuses {
     let mut out = FeatSkillBonuses::default();
-    for line in lines.filter(|l| keep(l)) {
+    let targeted = lines.filter(|l| keep(l)).flat_map(|line| line_skills(package, line, choices).into_iter().map(move |target| (line, target)));
+    for (line, (skill, group)) in targeted {
         let Some(rule) = package.rule(&line.id) else { continue };
-        let Some((skill, group)) = skill_target(rule.target.as_ref()) else { continue };
         if let Some(condition) = &line.condition {
             out.situational.push(FeatSkillNotFolded {
                 skill,
@@ -364,7 +387,7 @@ fn skill_bonuses_of<'a>(package: &SheetRulePackage, lines: impl Iterator<Item = 
 #[cfg(test)]
 mod tests {
     use super::*;
-    use crate::rules_core::character_input::{CharacterInput, SelectedChoice};
+    use crate::rules_core::character_input::CharacterInput;
     use crate::rules_core::class_census::load_sweep_fixture;
     use crate::rules_core::sheet_rule_package;
 

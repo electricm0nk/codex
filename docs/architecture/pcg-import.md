@@ -136,8 +136,8 @@ past the first. The file's `MONEY` stays the credits remaining (`market.credits_
 - An alternate racial trait is a custom feat, with one exception: a gnome's `Gnome Knowledge Selection`
   line is the Academician racial trait (+2 on one Knowledge skill, Advanced Race Guide p.32), with its
   `APPLIEDTO` skill as the trait's pick, unless the file names the Explorer trait or the Traveler Gnome
-  subtype (Explorer asks for a Knowledge skill too). The trait and its pick are saved, but the +2 is not in
-  the skill total: the engine's skill fold does not read a racial trait's chosen skill.
+  subtype (Explorer asks for a Knowledge skill too). The +2 is in that skill's total, on the sheet and
+  on the print, with the trait named (`feat_skill_bonuses_with_picks`). PCGen prints no +2 here.
 - A character trait is a selected trait when the engine
   holds it (`Trait ~ <name>`, or the older `<name> ~ Trait`), with its `APPLIEDTO` skill as the trait's
   pick; one the engine does not hold is a custom feat. A trait the engine holds only as a converted record

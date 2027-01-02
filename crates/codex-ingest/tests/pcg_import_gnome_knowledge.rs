@@ -1,13 +1,14 @@
 //! The gnome's knowledge choice (`Gnome Knowledge Selection`) is the Academician racial trait with the
 //! skill the player chose, not a custom feat. Inline `.pcg` text: no committed character holds the line.
 //!
-//! **Does not cover:** the +2 on the sheet's skill total; the trait's own line (`Gnome ~ Academician`), which
+//! **Does not cover:** the skill total itself (the desktop's `a_racial_traits_chosen_skill_gets_its_bonus`); the trait's own line (`Gnome ~ Academician`), which
 //! stays a custom feat as every alternate racial trait line does; a file whose `RACE` line comes after it.
 
 use std::path::{Path, PathBuf};
 use std::sync::OnceLock;
 
 use codex::rules_core::pilot_compute::compute_pilot_base_chassis;
+use codex::rules_core::pilot_compute::feat_skill_bonus_sheet_rules::feat_skill_bonuses_with_picks;
 use codex::rules_core::sheet_rule_package;
 use codex_ingest::pcg_import::catalog::Catalog;
 use codex_ingest::pcg_import::map::{blocking_reasons, character_input_of, convert};
@@ -61,6 +62,13 @@ fn a_gnomes_knowledge_choice_is_the_academician_trait_with_its_skill() {
     let input = character_input_of(&file);
     let computed = compute_pilot_base_chassis(&input).with_sheet_rules(&input, package, &["Gnome ~ Academician".to_owned()]);
     assert!(computed.sheet_lines.iter().any(|line| line.id == rule.id), "the sheet has the trait's line");
+    // The trait's +2 goes to the skill the import saved, and to no other.
+    let bonuses = feat_skill_bonuses_with_picks(package, &computed.sheet_lines, &[], &input.chosen.selected_choices);
+    let racial = bonuses.racial_and_class.expect("the racial fold");
+    let academician: Vec<_> = racial.contributions.iter().filter(|line| line.label == "Academician").map(|line| (line.skill.as_str(), line.value)).collect();
+    assert_eq!(academician, [("knowledge_engineering", 2)]);
+    assert_eq!(racial.skills.get("knowledge_engineering"), Some(&2));
+    assert_eq!(racial.skills.get("knowledge_history"), None);
     assert_eq!(blocking_reasons(&input), blocking_reasons(&character_input_of(&import("Gnome", ""))));
 }
 
