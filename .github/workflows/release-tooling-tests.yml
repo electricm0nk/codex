@@ -8,6 +8,8 @@ on:
     paths:
       - 'tools/release/**'
       - 'scripts/release/**'
+      - 'scripts/tranche/**'
+      - 'src/rules_core/game_system.rs'
       - 'schemas/update/**'
       - 'docs/stc/current-release.json'
       - '.github/workflows/publish-tester-release.yml'
@@ -17,6 +19,8 @@ on:
     paths:
       - 'tools/release/**'
       - 'scripts/release/**'
+      - 'scripts/tranche/**'
+      - 'src/rules_core/game_system.rs'
       - 'schemas/update/**'
       - 'docs/stc/current-release.json'
       - '.github/workflows/publish-tester-release.yml'
@@ -42,8 +46,8 @@ jobs:
       - name: Install test dependencies
         run: python3 -m pip install --quiet --no-cache-dir jsonschema==4.21.1 pytest
 
-      - name: Python tooling tests (tools/release)
-        run: python3 -m pytest tools/release -q
+      - name: Python tooling tests (tools/release, scripts/tranche)
+        run: python3 -m pytest tools/release scripts/tranche/tests -q
 
       - name: Shell self-tests (scripts/release)
         run: |
