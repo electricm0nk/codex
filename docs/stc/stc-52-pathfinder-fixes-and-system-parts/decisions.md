@@ -692,3 +692,16 @@ replaces the limits of D-44 point 4 with these:
 
 Why this is in the package: the app already reads two printings as one object (`SheetRulePackage::find` holds the
 newest). The reader of a gate did not. The Extra Stamina live test is a done-when line of E3.1.
+
+## D-46. `scripts/book_counts.py` is E4.3's after E3.2 lands (lead, 2027-01-02 12:35 UTC)
+
+E4.3 found two red tests in `scripts/tests/test_book_counts.py`. The fix is a change in `scripts/book_counts.py`,
+a file E3.2 owns and holds now. The diff is in `artifacts/epic_4/E4.3_cycle_receipt.md`.
+
+- The lead cannot send a message to the E3.2 agent in the running workflow. So E3.2 does not take the diff.
+- When E3.2 has landed on `origin/tranche-52`, the file is E4.3's, for that diff only. E4.3 first merges
+  `origin/tranche-52`, then runs `python3 -m unittest scripts/tests/test_book_counts.py`.
+- If it prints `OK` without the diff (E3.2 moved the same count), E4.3 applies nothing and says so in the receipt.
+- If it is still red, E4.3 applies the diff on the new state, runs the test again, and lands it.
+- If the E4.3 agent has ended before E3.2 lands, the lead dispatches this step after the run, before the package
+  pull request opens.
