@@ -1,0 +1,171 @@
+---
+title: STC-52 — progress
+artifact_type: progress
+bundle_id: STC-52
+date: 2027-01-02
+---
+
+# STC-52 — progress
+
+The live file of the run. **Card status lives in YouTrack** (`youtrack.md`); this file holds the log, the
+checkpoints and what the lead decided. Who writes what: a card agent appends one line to "Cycle log" at its merge,
+after a fetch (`workflow-instruction.md`, section 2.2, step 17). The lead writes every other section.
+
+The package was built on 2027-01-02 UTC. No card has been dispatched. The YouTrack cards are not made yet.
+
+## Cycle log
+
+One line per card turn: date and time (`date -u`), card id, status, commit SHA, receipt path. Newest last.
+
+(empty: no card has run)
+
+## Checkpoints
+
+The rule is `workflow-instruction.md`, section 10. The lead fills a row when the checkpoint runs. All times UTC.
+
+| Checkpoint | Due | Ran at (`date -u`) | Printed | Pass or fail | What the lead did |
+|---|---|---|---|---|---|
+| C0 | Saturday 2027-01-02 11:00 | | | | |
+| C1 | Saturday 2027-01-02 17:00 | | | | |
+| C2 | Saturday 2027-01-02 23:00 | | | | |
+| C3 | Sunday 2027-01-03 04:00 | | | | |
+
+## Preflight
+
+The lead pastes the output of `workflow-instruction.md`, section 1, here at go and at each resume.
+
+(empty)
+
+## TODO
+
+Every card of `epic-breakdown.md`, section 4: 26 cards in 7 epics (`python3 -c "import json;d=json.load(open('docs/stc/stc-52-pathfinder-fixes-and-system-parts/artifacts/cycle_0/card-plan.json'));print(len(d['epics']), d['card_count']['all'])"` prints `7 26`). A box is ticked by the
+lead when the card is `Done` in YouTrack and its receipt says `complete`.
+
+**E1: The new-character form: no withheld lines, and Create opens the sheet** (first goal)
+
+- [ ] **E1.1** Race roster: a creature held back by rule is not a fault line (P1)
+- [ ] **E1.2** Create Character opens the new character's sheet (P2, Pathfinder)
+
+**E2: A caster that prepares from its whole class list: the fact, the message, the Spells tab, the print** (first goal)
+
+- [ ] **E2.1** The class record states "knows its whole list", and the app serves it
+- [ ] **E2.2** Creation: a clear message for a caster that prepares from its whole list (P3)
+- [ ] **E2.3** Spells tab: every known spell of a whole-list caster, with its description (P5)
+- [ ] **E2.4** Print: each known spell on its own line with its boxes (P4)
+
+**E3: Pathfinder cards that waited: gates, the luck pool, chooser feats, the gnome's skill** (first goal)
+
+- [ ] **E3.1** Converter: a count over fewer items than it asks for becomes a rule a player can meet, or a limit that works (CODEX-517)
+- [ ] **E3.2** A sleuth's luck points print, and count in the combined pool (CODEX-516)
+- [ ] **E3.3** Every chooser feat names a real target and can be taken at creation (intake row 5.10)
+- [ ] **E3.4** A weapon feat that follows another feat lists the weapons that feat holds (intake row 5.10)
+- [ ] **E3.5** A gnome's chosen Knowledge skill gets its +2, and the import reads the line (intake row 5.8)
+
+**E4: Tools a session needs to run alone** (second goal, tools)
+
+- [ ] **E4.1** A launched app belongs to one agent, and the launch limit does not count the build (CODEX-521, cold build, CODEX-389)
+- [ ] **E4.2** The ruled-rows tool and the ledgers agree, and a test keeps them so (CODEX-525)
+- [ ] **E4.3** The PR check runs every Python script test, and the Starfinder tree's freshness (CODEX-178, intake rows 5.13 and 5.15)
+
+**E5: The owner map, the write-scope check and the split plan** (second goal, planning)
+
+- [ ] **E5.1** The owner map: every tracked file has a part
+- [ ] **E5.2** The write-scope check stops a session that writes outside its part
+- [ ] **E5.3** The split plan, and the parts page a fresh session starts from
+- [ ] **E5.4** A fresh cloud session starts from the parts page and passes the scope check, once
+
+**E6: The one rule-data language, the pack design and the run record** (second goal, planning)
+
+- [ ] **E6.1** Count what the pack language cannot say, on three samples, in both directions
+- [ ] **E6.2** The decision page for the one rule-data language
+- [ ] **E6.3** One design for pack sameness levels 2 and 3 and the engine split
+- [ ] **E6.4** The run record: a player part a program can read, checked in both gates (ruling 10)
+- [ ] **E6.5** The template and skill changes, prepared as a diff for the operator
+
+**E7: Closure** (closure)
+
+- [ ] **E7.1** Closure: screen-test rows for every changed screen, run once
+- [ ] **E7.2** Closure: the docs, the release notes and the version say what the code now does
+- [ ] **E7.3** Closure: board, branch sweep, pull request into develop, build watch
+
+## DONE
+
+(empty)
+
+## Discovered
+
+Work found during the run (`workflow-instruction.md`, section 2.6). One line each: what, the card that found it, the
+command that shows it, and where it went (a found card under the Epic, or a card with the tag `STC-53-intake`).
+
+(empty)
+
+## Status matrix
+
+The lead keeps this in step with YouTrack at every reconcile. "State" is the YouTrack state; "Receipt" is the status
+line of the card's receipt. The group column is the one of `card-plan.json`: `fix-P` are the six P cards.
+
+| Card | Group | Tier | Waits for | State | Receipt |
+|---|---|---|---|---|---|
+| E1.1 | fix-P | opus | none | Open | none yet |
+| E1.2 | fix-P | opus | E1.1 | Open | none yet |
+| E2.1 | fix-P | opus | none | Open | none yet |
+| E2.2 | fix-P | opus | E1.2, E2.1 | Open | none yet |
+| E2.3 | fix-P | opus | E1.2, E2.1 | Open | none yet |
+| E2.4 | fix-P | opus | E2.1 | Open | none yet |
+| E3.1 | fix-other | opus | E2.1 | Open | none yet |
+| E3.2 | fix-other | opus | E3.1 | Open | none yet |
+| E3.3 | fix-other | opus | E1.2 | Open | none yet |
+| E3.4 | fix-other | opus | E3.3 | Open | none yet |
+| E3.5 | fix-other | opus | none | Open | none yet |
+| E4.1 | tools | opus | none | Open | none yet |
+| E4.2 | tools | sonnet | none | Open | none yet |
+| E4.3 | tools | opus | E4.2, E3.1 | Open | none yet |
+| E5.1 | planning | opus | none | Open | none yet |
+| E5.2 | planning | opus | E5.1 | Open | none yet |
+| E5.3 | planning | opus | E5.1 | Open | none yet |
+| E5.4 | planning | opus | E5.2, E5.3 | Open | none yet |
+| E6.1 | planning | opus | none | Open | none yet |
+| E6.2 | planning | opus | E6.1 | Open | none yet |
+| E6.3 | planning | opus | E6.2, E5.3 | Open | none yet |
+| E6.4 | planning | sonnet | none | Open | none yet |
+| E6.5 | planning | sonnet | E6.4, E5.2 | Open | none yet |
+| E7.1 | closure | opus | E1.1, E1.2, E2.2, E2.3, E2.4, E3.3, E3.4, E3.5 | Open | none yet |
+| E7.2 | closure | sonnet | E7.1 | Open | none yet |
+| E7.3 | closure | sonnet | E7.2 | Open | none yet |
+
+## Open blockers
+
+A card listed here is not dispatched, and the cards that depend on it wait (`workflow-instruction.md`, sections 2.5
+and 9). An entry names what blocks, what was tried and the ruling needed. It is a request, not a way to close.
+
+(empty)
+
+## Questions with a pick
+
+The questions O-1 to O-14 of `decisions.md`, "Open for the operator". A card works on the pick; none of these stops
+a card. The lead writes the operator's answer and its date in the last column.
+
+| Question | Cards | Pick | The operator's answer |
+|---|---|---|---|
+| O-1 | E2.3 | All text open, in folding sections per level | |
+| O-2 | E2.4 | Every spell, in the default section | |
+| O-3 | E2.4 | The spells per day of that level; one for level 0 | |
+| O-4 | E2.4 | It goes for casters who prepare, stays for casters with spells known | |
+| O-5 | E2.3, E2.4 | Next package | |
+| O-6 | E3.1, E3.2 | Extra Stamina follows the text; the sleuth feats stay as PCGen has them | |
+| O-7 | E3.5 | Follow the book | |
+| O-8 | E5.3 | Code parts by their own pull request, data parts through the join | |
+| O-9 | E5.3 | Yes | |
+| O-10 | E5.3 | Yes, one owner line | |
+| O-11 | E6.2, E6.3 | The operator, from the decision page | |
+| O-12 | E6.4 | STC-51 only | |
+| O-13 | E6.5 | Yes, after the operator has read it | |
+| O-14 | E7.3 | No, by default; the operator may change it | |
+
+## Operator replies
+
+The operator's channel for the go and for answers. The lead copies a YouTrack comment of the operator here with its
+date.
+
+- 2027-01-01, the operator: build the package, then start a workflow. The package build is this commit; the start is
+  the lead's next step after the YouTrack cards are made.

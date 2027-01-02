@@ -29,11 +29,15 @@ command was run on `tranche-52` at `88bceb19d6d` (`git rev-parse --short HEAD`) 
 
 ### Test lanes
 
-- **Fast lanes, tried first:** the test guests `test-01` and `test-02`. The door takes the first free guest by
-  itself. A run never waits for a guest: when both are held or do not answer, the same command runs on the host at
-  once. The guests are listed in the door's config file outside the repo
-  (`grep -c '^RUN_TESTS_GUESTS' ~/.config/codex/test-guests.env` prints 1). Their state was not checked at package
-  build.
+- **Fast lanes, tried first:** the test guests `test-01` and `test-02`. Since 2026-12-20 the test broker owns both,
+  and the door's own guest list is empty on this host
+  (`awk -F= '/^RUN_TESTS_GUESTS/{print ($2=="\"\"")?"empty":"set"}' ~/.config/codex/test-guests.env` prints `empty`;
+  checked 2027-01-02). So the door runs on the host, and a guest is reached only through the broker's wrapper:
+  `LEASE_WAIT=60 ~/.local/bin/stc50-lease <the cargo command>` (`LEASE_TARGET=desktop` for the desktop crate). Only a
+  cargo run that reads no operator sample goes there: a leased machine gets the HEAD commit only and holds no
+  samples. A run never waits for a guest: exit 75 (no machine, nothing ran) or exit 255 (the connection dropped,
+  CODEX-473) means the same command runs at once through the door on the host. The 60 seconds are the lead's pick
+  (the wrapper's own default is 600). The state of the guests was not checked at package build.
 - **The host is always a valid lane**, under the limit of 3 cargo runs at one time
   (`grep -n 'MAX_CARGO=' scripts/run_tests.sh`). The door counts every cargo start.
 - **The door.** Every test run goes through `scripts/run_tests.sh -- <command>`. It refuses a wide run (the slow
@@ -43,15 +47,15 @@ command was run on `tranche-52` at `88bceb19d6d` (`git rev-parse --short HEAD`) 
   It prints the tests for the changed files and runs nothing. It searches by name and can miss a test; the card adds
   the tests it knows read its change. Exit 3 names a file that most tests read: the PR check is that full run, and
   the receipt names the file.
-- **A run that reads the druid sample runs on the host:** a guest has no samples. Set `RUN_TESTS_GUESTS=` (empty)
-  in front of the door for that run.
+- **A run that reads the druid sample runs on the host,** through the door: a leased machine has no samples, and
+  such a test would pass there as skipped. So does every screen run and every run that is not cargo.
 - **Screen runs are host runs.** No workflow runs the screen tests
   (`grep -n -E 'ui-smoke' .github/workflows/*.yml` prints nothing). Each agent sets its own `RUN_DESKTOP_AGENT`
   name. Until E4.1 is Done, two screen runs never run at one time on this host, and a cold run sets
   `RUN_DESKTOP_LAUNCH_TIMEOUT=3600`.
 - **The wide check** is GitHub's: `.github/workflows/pr-tests.yml`, on the pull request into `develop`.
-- **A guest is disposable.** Nothing is kept there. No lab credential goes on a guest. A reset is by webhook only,
-  through the door's `--clean`. No token, URL or task object is printed.
+- **A guest is disposable.** Nothing is kept there. No lab credential goes on a guest. A card never resets a
+  guest; the broker owns them. No token, URL or task object is printed.
 
 ## Normative requirements
 
