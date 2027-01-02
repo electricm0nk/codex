@@ -194,7 +194,7 @@ that can meet there: E1.2 and E2.4, and E2.3 and E2.4 (`docs/architecture/deskto
 | Card | Owns in `character_hub.rs` |
 |---|---|
 | E1.1 | `RaceCreationRosterResponse`, `monster_race_roster`, `build_race_creation_roster`, the three roster tests |
-| E3.5 | `resolve_alternate_trait_choices` |
+| E3.5 | `resolve_alternate_trait_choices`, `sheet_lines_for` and one test (lead's grant, `decisions.md` D-43) |
 | E3.3 | the two call sites of `weapon_target_refusal`, the tests that pin the chooser guard |
 | E3.4 | the same two call sites |
 
@@ -509,6 +509,8 @@ cause) or `blocked-escalated` (it needs a ruling of the operator). Needing more 
   - `crates/codex-ingest/src/pcg_import/map.rs`
   - `apps/desktop/src-tauri/src/race_trait_picker.rs`
   - `docs/architecture/pcg-import.md`
+  - `src/rules_core/pilot_compute/feat_skill_bonus_sheet_rules.rs`
+  - `apps/desktop/src-tauri/src/character_hub.rs`
   - `crates/codex-ingest/tests/pcg_import_gnome_knowledge.rs` (new)
 - **Tests:**
   - python3 scripts/affected_tests.py --base origin/tranche-52 (run what it prints through scripts/run_tests.sh; the output goes in the receipt)

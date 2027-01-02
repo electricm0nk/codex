@@ -133,7 +133,12 @@ past the first. The file's `MONEY` stays the credits remaining (`market.credits_
 - A companion file (a `MASTER` line, such as a mechanic's drone) read without its master's file beside it
   is refused by name, unless the SF engine computes it alone; with the master's file there, it imports onto
   the master (§"A companion file").
-- An alternate racial trait is a custom feat. A character trait is a selected trait when the engine
+- An alternate racial trait is a custom feat, with one exception: a gnome's `Gnome Knowledge Selection`
+  line is the Academician racial trait (+2 on one Knowledge skill, Advanced Race Guide p.32), with its
+  `APPLIEDTO` skill as the trait's pick, unless the file names the Explorer trait or the Traveler Gnome
+  subtype (Explorer asks for a Knowledge skill too). The trait and its pick are saved, but the +2 is not in
+  the skill total: the engine's skill fold does not read a racial trait's chosen skill.
+- A character trait is a selected trait when the engine
   holds it (`Trait ~ <name>`, or the older `<name> ~ Trait`), with its `APPLIEDTO` skill as the trait's
   pick; one the engine does not hold is a custom feat. A trait the engine holds only as a converted record
   (no row of `trait_effects`' tables) is held and its pick saved, but its skill bonus is not in the skill
@@ -154,7 +159,7 @@ catalog: `Starfinder` reads Starfinder records (`Catalog::for_game_mode`).
 | `CLASS` | mapped | classLevels |
 | `RACE` | mapped | raceId |
 | `STAT` | mapped | abilityScores, plus the race's adjustments |
-| `ABILITY` | mapped | CATEGORY:FEAT to selectedFeats + a target choice; a Favored Class Bonus taken as hit points or skill ranks to custom.grants and skillAllocations; a trait (`Trait ~ <name>`) to selectedTraits + its APPLIEDTO skill pick; Favored Class to the favored-class choice; Region of Origin to the biography's Region line; a GM Awards line to the Misc sub-tab's gm_awards pick once per APPLIEDTO entry (Add Language: to bio.languages, and a gm_awards pick only for a language the LANGUAGE line lacks); a `~ None` line (nothing chosen) or a CATEGORY:Internal line to nothing; other categories to a custom feat |
+| `ABILITY` | mapped | CATEGORY:FEAT to selectedFeats + a target choice; a Favored Class Bonus taken as hit points or skill ranks to custom.grants and skillAllocations; a trait (`Trait ~ <name>`) to selectedTraits + its APPLIEDTO skill pick; Favored Class to the favored-class choice; a gnome's Gnome Knowledge Selection to the Academician racial trait + its APPLIEDTO skill pick; Region of Origin to the biography's Region line; a GM Awards line to the Misc sub-tab's gm_awards pick once per APPLIEDTO entry (Add Language: to bio.languages, and a gm_awards pick only for a language the LANGUAGE line lacks); a `~ None` line (nothing chosen) or a CATEGORY:Internal line to nothing; other categories to a custom feat |
 | `FEAT` | mapped | selectedFeats + a target choice (the older form of ABILITY) |
 | `SKILL` | mapped | skillAllocations, ranks summed over CLASSBOUGHT |
 | `SPELLNAME` | mapped | spellsSelected |
