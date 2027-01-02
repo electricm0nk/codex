@@ -28126,6 +28126,29 @@ mod starter_seed_tests {
         assert_eq!(movement_speed_racial_bonus(&held, "climb"), 8, "a +2 racial line and the speed's +8 racial both count");
     }
 
+    /// The gnome's Academician +2 on the Knowledge skill its pick names.
+    #[test]
+    fn a_racial_traits_chosen_skill_gets_its_bonus() {
+        let load = |label: &str, picks: &[(&str, &str)]| {
+            let mut input = compose_character_input(&super::tests::request_for_class("race:gnome", "class:wizard", 1));
+            input.chosen.skill_allocations = ["skill:knowledge_engineering", "skill:knowledge_history"]
+                .iter()
+                .map(|skill| codex::rules_core::character_input::SkillAllocation { skill_id: (*skill).to_owned(), ranks: 1 })
+                .collect();
+            input.chosen.selected_choices.extend(picks.iter().map(|(set, pick)| SelectedChoice { choice_set_id: (*set).to_owned(), selection_id: (*pick).to_owned() }));
+            load_saved_character_at_root(&super::tests::saved_root_for(label, input)).expect("load")
+        };
+        let trait_pick = ("choice:race_alternate_trait", "race_trait:Gnome ~ Academician");
+        let skill_pick = ("advanced_players_guide:race_trait:gnome_academician", "skill:knowledge_engineering");
+        let total = |sheet: &LoadSavedCharacterResponse, skill: &str| sheet.explanations.iter().find(|row| row.id == format!("skill.total.{skill}")).cloned().expect("a total");
+        let (plain, held, picked) = (load("racial-pick-none", &[]), load("racial-pick-trait", &[trait_pick]), load("racial-pick-skill", &[trait_pick, skill_pick]));
+        assert_eq!(total(&picked, "knowledge_history").value, total(&plain, "knowledge_history").value, "another Knowledge skill does not move");
+        assert_eq!(total(&held, "knowledge_engineering").value, total(&plain, "knowledge_engineering").value, "no skill named, no bonus");
+        let engineering = total(&picked, "knowledge_engineering");
+        assert_eq!(engineering.value, total(&plain, "knowledge_engineering").value + 2, "{}", engineering.detail);
+        assert!(picked.explanations.iter().any(|row| row.id.ends_with(".knowledge_engineering") && row.detail.contains("Academician +2")), "the source is named");
+    }
+
     /// SD-40 E2.21: the load response carries `resistances` (energy, damage reduction, spell
     /// resistance, immunities) from what the character holds. Bestiary 2: an Ifrit has fire
     /// resistance 5, an Undine cold resistance 5; an Ifrit who takes ARG's Wildfire Heart gives
