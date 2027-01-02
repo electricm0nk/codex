@@ -87,6 +87,7 @@
 | You changed... | Run this |
 |---|---|
 | anything, per batch (AGENTS.md rule 10) | `python3 scripts/affected_tests.py`: prints the commands for the tests that name the changed files (a search by name: a test that reaches the file only through another module is not picked; the PR check is the gate), the slow tests it leaves to the PR check and the rule per file; exit 3 = FULL (a file most tests read: run the full set once); a file under "no rule" is widened, and the printed widened command is enough |
+| anything, before the first commit and before each push of a session that has a part | `python3 scripts/owner_map.py check --part <part>[,<part>] --base <ref> [--package docs/stc/<folder>]`: one line per changed file outside the parts, with its owner (exit 1); exit 2 = an unknown part or a bad base; `owner_map.py place <file>` prints a file's part. See "PR check" under [The slow tier](#the-slow-tier-the-test-inventory-and-archived-tests) |
 | a brief, dispatch prompt or package doc, before dispatch | `python3 scripts/brief_check.py <file.md>` (or `-` for stdin): lists each repo path that does not exist and each count with no command in its paragraph; exit 1 = findings; it cannot see a stale command, a wrong meaning, or a figure in a paragraph that holds any backticked command |
 | merging a pull request | `scripts/merge_pr.sh <n>`: refuses unless the PR is open, mergeable and every check passed; deletes the worktree and branches only after the state reads MERGED, only when they point at the PR's head commit (the remote with a lease), never for a fork's PR; tests in `scripts/tests/test_merge_pr.py` |
 | `src/**/*.rs` (rules-core) | `cargo test --locked` from repo root |
@@ -372,6 +373,14 @@ the script.
   `scripts/package_name_guard.py --baseline scripts/package_name_guard_baseline.json` run on every PR, docs-only
   included (in the classify job). The `Test (PR into develop)` report job passes when `root`, `desktop`,
   `desktop-slow` and `pack-a` all passed (code PR) or were all skipped (docs-only PR).
+- **Write scope.** The classify job also runs `scripts/owner_map.py check --pr-body --base HEAD^1` on every PR: each
+  changed file must lie inside the parts that one line of the PR body names, `Write-scope: <part> [<part>...]
+  [docs/stc/<package folder>]`. `Write-scope: lead <reason>` passes unchecked, for a join or a package pull request.
+  No line fails and prints what to add. The job reads the body when it runs, so after an edit of the body re-run the
+  failed jobs; the edit alone starts no run. A failed check skips the test jobs. The parts are in
+  `scripts/owner-map.toml`, read from the base commit, so a PR cannot widen its own part. Always allowed: the named
+  package folder, and a retro event file that is new since the base (locally also the one of `$RETRO_ACTOR`). The
+  check reads names: it does not see that a change inside one part breaks another.
 - **Slow tier.** A test that takes too long for the default run is marked `#[ignore = "slow"]` and listed in
   `scripts/slow-tier.tsv` (workspace, suite, test, measured seconds). A plain `cargo test` skips it; `verify.sh`
   stage `slow` and the PR check run it; `python3 scripts/slow_tier.py run` runs it alone. 99 root and 277 desktop

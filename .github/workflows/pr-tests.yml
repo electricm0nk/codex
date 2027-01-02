@@ -14,7 +14,7 @@ name: PR tests (develop)
 # change one, change the other — that is the whole point of this file
 # existing separately from relying on the post-merge lane alone.
 #
-# Shape: `changes` lists the PR's files; `root` and `desktop` run the two
+# Shape: `changes` lists the PR's files and checks its write scope; `root` and `desktop` run the two
 # cargo workspaces as parallel jobs (wall time is the longer job, not the
 # sum), `desktop-slow` runs the desktop slow tier as two more parallel jobs,
 # and all are skipped when every changed file is under docs/ or ends
@@ -60,13 +60,31 @@ jobs:
           echo "code=$code" >> "$GITHUB_OUTPUT"
       # Every test file is a row of docs/testing/test-inventory.tsv. Here, not in
       # a sweep job, so a docs-only PR that edits the inventory is checked too.
+      # Depth 2: HEAD is the merge commit of the PR, HEAD^1 its base, which the
+      # write-scope step compares with.
       - uses: actions/checkout@v7
+        with:
+          fetch-depth: 2
       - name: Check the test inventory
         run: python3 scripts/test_inventory.py check
       # The package-name ratchet: fails when any class of package names in code
       # rises above the committed baseline (scripts/verify.sh stage package-name-guard).
       - name: Check package names in code do not rise
         run: python3 scripts/package_name_guard.py --baseline scripts/package_name_guard_baseline.json
+      # The PR's files lie inside the parts its body names (scripts/owner_map.py),
+      # on a line `Write-scope: <parts>` or `Write-scope: lead <reason>`. The body
+      # is read here, not from the event: an edit starts no run, and a re-run of
+      # this job must see the new line. It is untrusted text: only an environment
+      # variable carries it.
+      - id: write-scope
+        name: Check the write scope
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PR: ${{ github.event.pull_request.number }}
+        run: |
+          PR_BODY=$(gh api "repos/$GITHUB_REPOSITORY/pulls/$PR" --jq .body)
+          export PR_BODY
+          python3 scripts/owner_map.py check --pr-body --base HEAD^1
 
   root:
     name: Test root workspace
