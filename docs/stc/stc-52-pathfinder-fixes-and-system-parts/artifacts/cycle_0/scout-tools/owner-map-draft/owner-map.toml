@@ -1,0 +1,79 @@
+# Draft. One rule list; the FIRST match wins. `{x}` is one path segment and becomes part `name:x`.
+# `*` stays inside a segment, `**` crosses segments. kind: part | shared | record
+[[part]]
+name = "starfinder-1e"
+kind = "part"
+owns = ["data/starfinder-1e/**", "data/token_mapping/sf-*", "docs/work-inventory.starfinder-1e.json", "tests/fixtures/starfinder/**",
+  "**/starfinderCatalog/**", "**/starfinderSheetFixtures/**", "apps/desktop/src/**/*tarfinder*",
+  "apps/desktop/src-tauri/src/sf_*.rs", "apps/desktop/src-tauri/src/print/layout/sf1e.rs", "apps/desktop/src-tauri/resources/print/logos/sf1e.png",
+  "src/rules_core/pilot_compute/sf_*.rs", "crates/codex-ingest/src/**/sf_*.rs", "crates/codex-ingest/tests/sf_*.rs", "scripts/oracle_harness/sf_*", "scripts/oracle_harness/sf_parity/**",
+  "scripts/oracle_harness/pcg_import_parity/exports/sf_*"]
+[[part]]
+name = "third-builtin"
+kind = "part"
+owns = ["data/*-red/**", "src/rules_core/<t3>/**", "apps/desktop/src-tauri/src/<t3>_*.rs", "apps/desktop/src/**/*<third system word>*", "apps/desktop/src/*<third system word>*/**", "apps/desktop/src/**/*<third system word>*/**",
+  "tests/fixtures/<t3>/**", "tests/**/<t3>_*", "scripts/<t3>_*", "scripts/tests/test_<t3>_*", "apps/desktop/src-tauri/**/<t3>*", "crates/codex-ingest/**/<t3>*"]
+[[part]]
+name = "parked:{system}"
+kind = "part"
+owns = ["data/pcgen-systems/{system}/**"]
+[[part]]
+name = "rule-packs"
+kind = "part"
+owns = ["crates/codex-pack/**", "crates/formula-sheet/**", "docs/packs/**", "apps/desktop/src-tauri/src/packs/**", "apps/desktop/src-tauri/src/print/layout/pack.rs", "apps/desktop/src/packs/**",
+  "scripts/build_example_form.py", "scripts/pack_shape_census.py", "docs/architecture/rule-packs.md", ".github/workflows/pack-*"]
+[[part]]
+name = "pf1e-book:{book}"
+kind = "part"
+owns = ["data/corpus/{book}/**"]
+[[part]]
+name = "pf1e-join"
+kind = "part"
+owns = ["data/sheet_rules/**", "data/rules_tables/**", "data/class_feature_grants/**", "data/stubs/**", "data/converted/**", "data/class_saves/**", "data/capacity_overrides/**", "data/armor_check_overrides/**",
+  "data/price_overrides/**", "data/ledgers/**", "data/*.json", "src/rules_core/rules_catalog/**", "docs/work-inventory*", "scripts/oracle_harness/var_names.json", "tests/corpus_catalogs/**", "docs/governance/license-matrix.md", "schemas/rules/rules_tables.schema.json"]
+[[part]]
+name = "pf1e-import"
+kind = "part"
+owns = ["crates/codex-ingest/src/pcg_import/**", "crates/codex-ingest/src/bin/pcg_import*", "crates/codex-ingest/tests/pcg_*", "crates/codex-ingest/tests/common/operator_samples.rs", "tests/fixtures/pcg_characters/**",
+  "scripts/oracle_harness/pcg_import_parity/**", "apps/desktop/src-tauri/src/pcg_*.rs", "apps/desktop/src-tauri/src/import_*.rs", "apps/desktop/src-tauri/src/mirror_two_master.rs", "apps/desktop/src-tauri/src/added_book_*.rs", "docs/architecture/pcg-import.md"]
+[[part]]
+name = "converter"
+kind = "shared"
+owns = ["crates/codex-ingest/**", "data/token_mapping/**", "schemas/rules/**", "docs/architecture/corpus-ingest.md", "scripts/book_*.py", "scripts/system_*.py", "scripts/ingest_*.py", "scripts/derive_*.py", "scripts/census_*.py", "scripts/classify_*.py", "scripts/pi_*.py", "scripts/transcribe_*.py", "scripts/t2b_*.py",
+  "src/bin/**"]
+[[part]]
+name = "app-shell"
+kind = "shared"
+owns = ["apps/desktop/src-tauri/src/main.rs", "apps/desktop/src-tauri/src/rule_system_adapter.rs", "apps/desktop/src-tauri/src/stub_adapter.rs", "apps/desktop/src-tauri/src/print/*.rs", "apps/desktop/src-tauri/src/print/golden/**",
+  "apps/desktop/src-tauri/src/update/**", "apps/desktop/src-tauri/src/*_handoff.rs", "apps/desktop/src-tauri/src/report_api.rs", "apps/desktop/src-tauri/src/ui_probe.rs",
+  "src/rules_core/mod.rs", "src/rules_core/game_system.rs", "src/rules_core/sheet_rule.rs", "src/rules_core/sheet_rule_package.rs", "src/rules_core/sheet_rule_catalog.rs", "src/rules_core/contract.rs", "src/rules_core/corpus_loader.rs",
+  "src/rules_core/pilot_compute/mod.rs", "src/rules_core/rules_data_package.rs",
+  "src/lib.rs", "src/support/**", "src/saved_character/**", "src/homebrew_authoring/**", "tests/common/**", "tests/support/**",
+  "apps/desktop/*", "apps/desktop/src/*", "apps/desktop/src/layout/**", "apps/desktop/src/settings/**", "apps/desktop/src/update/**", "apps/desktop/src/feedback/**", "apps/desktop/src/testerWorkbench/**", "apps/desktop/src/testSupport/**",
+  "apps/desktop/src/release/**", "apps/desktop/src/releaseChecks/**", "apps/desktop/src/operatorTriage/**", "apps/desktop/src/editor/**",
+  "apps/desktop/src/characterHub/CharacterHubPage.tsx", "apps/desktop/src/characterHub/LandingScreen.tsx", "apps/desktop/src/characterHub/LoadCharacterScreen*", "apps/desktop/src/characterHub/SheetFrame*", "apps/desktop/src/characterHub/SystemMarket*", "apps/desktop/src/characterHub/hubNavigation*", "apps/desktop/src/characterHub/PrintDialog*",
+  "apps/desktop/scripts/**", "apps/desktop/.claude/**", "apps/desktop/src-tauri/*", "apps/desktop/src-tauri/capabilities/**", "apps/desktop/src-tauri/gen/**", "apps/desktop/src-tauri/icons/**", "apps/desktop/src-tauri/resources/**", "apps/desktop/src-tauri/tests/**"]
+[[part]]
+name = "campaigns"
+kind = "part"
+owns = ["src/campaign/**", "apps/desktop/src/campaign/**", "apps/desktop/src/dmToolkit/**", "apps/desktop/src/boundary/campaignFolder/**", "apps/desktop/src-tauri/src/campaign_folder.rs", "apps/desktop/src-tauri/src/dm_console_export.rs"]
+[[part]]
+name = "pf1e-print"
+kind = "part"
+owns = ["apps/desktop/src-tauri/src/print/**"]
+[[part]]
+name = "pf1e-screens"
+kind = "part"
+owns = ["apps/desktop/src/**", "apps/desktop/src-tauri/src/**", "apps/desktop/src-tauri/fixtures_src/**"]
+[[part]]
+name = "pf1e-engine"
+kind = "part"
+owns = ["src/rules_core/**", "tests/**", "docs/architecture/rules-engine.md", "scripts/oracle_harness/**"]
+[[part]]
+name = "tools"
+kind = "shared"
+owns = ["scripts/**", "tools/**", ".github/**", ".claude/**", ".cargo/**", "test-image/**", "docs/testing/**", "docs/architecture/**", "docs/governance/**", "schemas/**", "docs/*", "docs/doctrine-external/**", "docs/retro-skill/**", "*"]
+[[part]]
+name = "records"
+kind = "record"
+owns = ["docs/stc/**", "docs/retro/**", "docs/release/**", "archived-tests/**", "artifacts/**"]

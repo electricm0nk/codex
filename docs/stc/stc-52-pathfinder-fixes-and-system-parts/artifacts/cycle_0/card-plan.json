@@ -1,0 +1,1772 @@
+{
+ "package": "stc-52-pathfinder-fixes-and-system-parts",
+ "branch": "tranche-52",
+ "intake": "docs/stc/stc-52-intake.md",
+ "built": "2027-01-01",
+ "end": "early Sunday 2027-01-03 (operator); STC-53 starts after it",
+ "run_rules": "workflow-instruction.md and technical-requirements.md; one card = one agent, its own worktree and build folder",
+ "epics": [
+  {
+   "id": "E1",
+   "title": "The new-character form: no withheld lines, and Create opens the sheet",
+   "goal": "first goal",
+   "cards": [
+    {
+     "id": "E1.1",
+     "title": "Race roster: a creature held back by rule is not a fault line (P1)",
+     "epic": "E1",
+     "serves": [
+      "P1"
+     ],
+     "owned_files": [
+      "apps/desktop/src-tauri/src/character_hub.rs",
+      "apps/desktop/src/characterHub/raceRoster.ts",
+      "apps/desktop/src/characterHub/createLayout.test.ts",
+      "apps/desktop/src/characterHub/CreateCharacterForm.tsx"
+     ],
+     "new_files": [],
+     "done_when": [
+      "Rust, red first: in a healthy checkout `build_race_creation_roster().diagnostics` is empty and a new field `withheld` names every monster-table creature that is not offered. The three tests that read the old mixed list hold the new split: `grep -n -E 'fn (creation_roster_offers_every_ingested_race|every_offered_monster_race_agrees|every_monster_table_creature_is_offered_or_withheld_by_name)' apps/desktop/src-tauri/src/character_hub.rs` lists them.",
+      "Frontend, red first: `createLayout.test.ts` proves that an empty `rosterDiagnostics` draws no \"Races not offered\" block and that one real fault line still draws it.",
+      "The red box \"No race could be read\" and the fault lines of the race corpus still show. The form does not filter by text.",
+      "The receipt holds the real number of withheld creatures, printed by the test `every_offered_monster_race_agrees_with_its_converted_record` with `--nocapture`, with its command."
+     ],
+     "tests": [
+      "python3 scripts/affected_tests.py --base origin/tranche-52 (run what it prints through scripts/run_tests.sh; the output goes in the receipt)",
+      "(cd apps/desktop && npm test -- src/characterHub/createLayout.test.ts src/characterHub/raceCreationCoverage.test.ts src/characterHub/raceRoster.test.ts src/characterHub/rosterErrorMessage.test.ts)",
+      "cargo test --manifest-path apps/desktop/src-tauri/Cargo.toml -p codex-desktop --bin codex-desktop -- character_hub::tests::creation_roster character_hub::tests::every_offered_monster character_hub::tests::every_monster_table (through scripts/run_tests.sh)",
+      "(cd apps/desktop && npm run typecheck)"
+     ],
+     "size": "small",
+     "tier": "opus",
+     "depends_on": [],
+     "collides_with": [
+      "E3.3",
+      "E3.4",
+      "E3.5"
+     ],
+     "must_not_touch": [
+      "which races are offered",
+      "src/rules_core/race_creation.rs",
+      "src/rules_core/race_resolver.rs",
+      "the class roster",
+      "apps/desktop/scripts/ui-smoke/spec.json (the screen row is E7.1's)"
+     ],
+     "notes": "First holder of character_hub.rs and of the form. In character_hub.rs it owns: `RaceCreationRosterResponse`, `monster_race_roster`, `build_race_creation_roster` and the three tests named above. In the form it owns only the comment above the \"Races not offered\" block. Scout record: docs/stc/stc-52-pathfinder-fixes-and-system-parts/artifacts/cycle_0/scout-p1-p2-create-form.md. The withheld count of about 91 is the scout's estimate from data files (`python3 docs/stc/stc-52-pathfinder-fixes-and-system-parts/artifacts/cycle_0/scout-tools/count_withheld.py .`); the card replaces it by the test's figure.",
+     "group": "fix-P"
+    },
+    {
+     "id": "E1.2",
+     "title": "Create Character opens the new character's sheet (P2, Pathfinder)",
+     "epic": "E1",
+     "serves": [
+      "P2"
+     ],
+     "owned_files": [
+      "apps/desktop/src/characterHub/CreateCharacterForm.tsx",
+      "apps/desktop/src/characterHub/CharacterHubPage.tsx",
+      "apps/desktop/src/characterHub/hubNavigation.ts",
+      "apps/desktop/src/characterHub/hubNavigation.test.ts",
+      "apps/desktop/src/characterHub/buildCreateCharacterOutcomeSurface.ts",
+      "apps/desktop/src/characterHub/buildCreateCharacterOutcomeSurface.test.ts",
+      "apps/desktop/src/characterHub/CharacterSheet.tsx",
+      "apps/desktop/src/characterHub/createLayout.test.ts",
+      "docs/architecture/desktop-app.md"
+     ],
+     "new_files": [],
+     "done_when": [
+      "Test first: the choice \"what happens after a create\" is one pure function in `hubNavigation.ts`, tested in `hubNavigation.test.ts`: saved and opened gives the sheet; saved and not opened gives the form with a message; the player already left the form gives no jump.",
+      "After a Pathfinder create the hub is in mode `sheet` for the new character: the bio save and the Custom save run first, then one `load_saved_character` call, then the switch. Close on the sheet goes to the Load list, which holds the character once.",
+      "A refused create stays on the form with its reasons, as today.",
+      "A failed bio or Custom save shows its warning on the sheet (one new optional prop of `CharacterSheet`).",
+      "A failed open says that the character is saved and names Load Character. Create is not enabled again for the same draft, so a second click cannot save a copy.",
+      "The \"is ready\" panel and the code that only feeds it are removed with their test cases. `docs/architecture/desktop-app.md` (section \"Character flow\" and its diagram) says what happens now."
+     ],
+     "tests": [
+      "python3 scripts/affected_tests.py --base origin/tranche-52 (run what it prints through scripts/run_tests.sh; the output goes in the receipt)",
+      "(cd apps/desktop && npm test) (the picker has no rule for CharacterHubPage.tsx and widens to the whole frontend set)",
+      "(cd apps/desktop && npm run typecheck)"
+     ],
+     "size": "medium",
+     "tier": "opus",
+     "depends_on": [
+      "E1.1"
+     ],
+     "collides_with": [
+      "E2.2",
+      "E2.3",
+      "E3.3"
+     ],
+     "must_not_touch": [
+      "Rust code",
+      "the create request",
+      "the order bio, Custom, open",
+      "the Load screen",
+      "the two other systems' create forms (decisions.md D-6)",
+      "apps/desktop/scripts/ui-smoke/spec.json"
+     ],
+     "notes": "Second holder of the form. In CharacterSheet.tsx it owns one optional prop and the first value of the sheet's alert; the Spells tab is E2.3's. The screen rows that click Create break until E7.1 changes them (46 of 326 rows click Create: command in epic-breakdown.md section 2); no workflow runs those rows.",
+     "group": "fix-P"
+    }
+   ]
+  },
+  {
+   "id": "E2",
+   "title": "A caster that prepares from its whole class list: the fact, the message, the Spells tab, the print",
+   "goal": "first goal",
+   "cards": [
+    {
+     "id": "E2.1",
+     "title": "The class record states \"knows its whole list\", and the app serves it",
+     "epic": "E2",
+     "serves": [
+      "P3",
+      "P4",
+      "P5",
+      "ruling 13"
+     ],
+     "owned_files": [
+      "crates/codex-ingest/src/pcgen_import/sheet_rule/convert.rs",
+      "src/rules_core/sheet_rule.rs",
+      "data/sheet_rules/*/class/*.json (written by the converter only)",
+      "data/sheet_rules/_tokens.json and the generated stamps (written by the converter only)",
+      "apps/desktop/src-tauri/src/class_spell_levels.rs",
+      "apps/desktop/src/boundary/loadClassSpellLevels.ts",
+      "apps/desktop/src/characterHub/spellDialogModel.test.ts",
+      "apps/desktop/src/characterHub/spellsTabModel.test.ts",
+      "apps/desktop/src/characterHub/spellPickerOffering.test.ts",
+      "apps/desktop/src/characterHub/addSpellAffordanceModel.test.ts"
+     ],
+     "new_files": [],
+     "done_when": [
+      "Converter, red first: a PCGen class line with `KNOWNSPELLS` and any `LEVEL=n`, n of 1 or more, gives the class record the fact `KnowsWholeList`. `LEVEL=0` alone does not. The existing assert that no `#known_spell_` line is added still holds.",
+      "The data is written by the program: `cargo run --locked -p codex-ingest --bin sheet_rule_convert -- --write`, then `-- --check` exits 0. The receipt lists every changed file of `git diff --stat origin/tranche-52 -- data/`; a file that is not a class record or a stamp is named with its reason.",
+      "Desktop, red first: `list_class_spell_levels` answers `knowsWholeList: true` for cleric, druid, paladin, ranger, warpriest, shaman, antipaladin and adept, and false for wizard, sorcerer, magus, witch, hunter, fighter and rogue (unit test in `class_spell_levels.rs`).",
+      "One reader for all callers: `pub(crate) fn knows_whole_list(class_id)` in `class_spell_levels.rs`. The print (E2.4) and the DTO use it. The TypeScript twin holds the field; the four hand-built DTO tests compile."
+     ],
+     "tests": [
+      "python3 scripts/affected_tests.py --base origin/tranche-52 (run what it prints through scripts/run_tests.sh; the output goes in the receipt)",
+      "cargo test -p codex-ingest --lib -- pcgen_import::sheet_rule::convert::",
+      "cargo test --manifest-path apps/desktop/src-tauri/Cargo.toml -p codex-desktop --bin codex-desktop -- class_spell_levels::",
+      "(cd apps/desktop && npm test -- src/characterHub/addSpellAffordanceModel.test.ts src/characterHub/spellDialogModel.test.ts src/characterHub/spellPickerOffering.test.ts src/characterHub/spellsTabModel.test.ts)"
+     ],
+     "size": "medium",
+     "tier": "opus",
+     "depends_on": [],
+     "collides_with": [
+      "E3.1",
+      "E3.2"
+     ],
+     "must_not_touch": [
+      "the converter version, unless a gate demands it",
+      "any record kind but class",
+      "`known_spell_lines`",
+      "apps/desktop/src-tauri/src/character_hub.rs",
+      "a data file by hand"
+     ],
+     "notes": "First card of the converter lane (E2.1, E3.1, E3.2: one at a time, each writes the whole tree). Needs the pinned PCGen data: `$PCGEN_CORPUS_ROOT` (scripts/pcgen-oracle-pin.env). The fallback and its limit are in decisions.md D-8: the derived rule, only if the written diff reaches past class records and stamps, or at checkpoint 0. The rogue is in the false list because of CODEX-385 (a plain Rogue reads as a caster). Scout record: docs/stc/stc-52-pathfinder-fixes-and-system-parts/artifacts/cycle_0/scout-p3-p5-spells-app.md section 2.",
+     "group": "fix-P"
+    },
+    {
+     "id": "E2.2",
+     "title": "Creation: a clear message for a caster that prepares from its whole list (P3)",
+     "epic": "E2",
+     "serves": [
+      "P3",
+      "ruling 13"
+     ],
+     "owned_files": [
+      "apps/desktop/src/characterHub/spellDialogModel.ts",
+      "apps/desktop/src/characterHub/spellDialogModel.test.ts",
+      "apps/desktop/src/characterHub/CreateCharacterForm.tsx"
+     ],
+     "new_files": [],
+     "done_when": [
+      "The Spells box of the form shows the message as soon as the class is chosen, with no need to open the dialog. Draft text: \"A druid can prepare any spell on the druid list. There is nothing to choose now. All of them are listed on the character's Spells tab and on the printed sheet.\" Then the spells per day.",
+      "For such a class the dialog's notice does not hold \"knows no spells\" and does not name innate abilities when there are none.",
+      "The same holds for cleric, adept, ranger at class level 4, and ranger at class level 1 (where the text says that the class casts no spells at this level yet).",
+      "A wizard and a sorcerer get the same picker as before (their existing model tests stay green, unchanged).",
+      "The hand-written set is gone: `grep -rn WHOLE_LIST_CASTERS apps/desktop/src` prints nothing. The model takes the answer from `knowsWholeList`."
+     ],
+     "tests": [
+      "python3 scripts/affected_tests.py --base origin/tranche-52 (run what it prints through scripts/run_tests.sh; the output goes in the receipt)",
+      "(cd apps/desktop && npm test -- src/characterHub/createLayout.test.ts src/characterHub/spellDialogModel.test.ts src/characterHub/spellPickerOffering.test.ts)",
+      "(cd apps/desktop && npm run typecheck)"
+     ],
+     "size": "small",
+     "tier": "opus",
+     "depends_on": [
+      "E1.2",
+      "E2.1"
+     ],
+     "collides_with": [
+      "E3.3"
+     ],
+     "must_not_touch": [
+      "the quotas",
+      "`draft_spell_options`",
+      "the transfer dialog for feats and gear",
+      "apps/desktop/src-tauri/src/character_hub.rs"
+     ],
+     "notes": "Third holder of the form; it owns the Spells part only. E3.3 also waits for the form: the lead gives the form to E2.2 first when both are ready.",
+     "group": "fix-P"
+    },
+    {
+     "id": "E2.3",
+     "title": "Spells tab: every known spell of a whole-list caster, with its description (P5)",
+     "epic": "E2",
+     "serves": [
+      "P5",
+      "ruling 13"
+     ],
+     "owned_files": [
+      "apps/desktop/src/characterHub/spellsTabModel.ts",
+      "apps/desktop/src/characterHub/spellsTabModel.test.ts",
+      "apps/desktop/src/characterHub/CharacterSheet.tsx",
+      "docs/architecture/desktop-app.md"
+     ],
+     "new_files": [],
+     "done_when": [
+      "Model, red first, on a small hand list: for a class with `knowsWholeList` the tab lists every spell of the class list at each spell level whose per-day row is above 0, each with school, level, components and description.",
+      "A listed spell carries no \"Prepared\" or \"Known\" word and no \"Forget\" button. Nothing is marked for the day in the app.",
+      "A held pick that is on the list shows once. A held pick that is off the list stays visible with \"Forget\".",
+      "The tab asks the class list of every class that has a per-day row: a Fighter 1 / Druid 1 shows the druid list.",
+      "Rust test on `build_class_spell_levels`: the number of `class:druid` entries at levels 0 to 6 equals the count the engine function gives; the test reads the count, it does not hold a number.",
+      "No name on the tab starts with `Codex-Named Unit`.",
+      "The list opens as decisions.md O-1 says (the pick: all text open, one folding section per spell level, the Level and School filters on top).",
+      "A wizard's and a sorcerer's tab are unchanged. The derived list is never written into the saved character.",
+      "The druid sample is imported once by hand and the tab is read: the count per level goes in the receipt with its command."
+     ],
+     "tests": [
+      "python3 scripts/affected_tests.py --base origin/tranche-52 (run what it prints through scripts/run_tests.sh; the output goes in the receipt)",
+      "(cd apps/desktop && npm test -- src/characterHub/spellsTabModel.test.ts src/characterHub/spellPickerOffering.test.ts src/characterHub/sheetTabs.test.ts src/characterHub/sheetLayout.test.ts)",
+      "cargo test --manifest-path apps/desktop/src-tauri/Cargo.toml -p codex-desktop --bin codex-desktop -- class_spell_levels::",
+      "(cd apps/desktop && npm run typecheck)"
+     ],
+     "size": "medium",
+     "tier": "opus",
+     "depends_on": [
+      "E1.2",
+      "E2.1"
+     ],
+     "collides_with": [
+      "E3.3"
+     ],
+     "must_not_touch": [
+      "the saved character",
+      "`addSpellSelection`",
+      "the print",
+      "apps/desktop/src/characterHub/spellRoutingModel.ts",
+      "apps/desktop/scripts/ui-smoke/spec.json (the druid row is E7.1's)"
+     ],
+     "notes": "In CharacterSheet.tsx it owns `SpellsTab` only. Expected for a class level 11 druid: 474 spells at levels 0 to 6 (`python3 docs/stc/stc-52-pathfinder-fixes-and-system-parts/artifacts/cycle_0/scout-tools/count_class_list.py druid 6`, run at package build). Not measured: how fast the tab is with that many rows; the card measures it and writes the time in the receipt. \"Add Spell\" on such a caster shows only when the override is on.",
+     "group": "fix-P"
+    },
+    {
+     "id": "E2.4",
+     "title": "Print: each known spell on its own line with its boxes (P4)",
+     "epic": "E2",
+     "serves": [
+      "P4",
+      "ruling 13"
+     ],
+     "owned_files": [
+      "apps/desktop/src-tauri/src/print/blocks/spells.rs",
+      "apps/desktop/src-tauri/resources/print/looks/spells.typ",
+      "apps/desktop/src-tauri/src/print/blocks/print_pf_blocks.rs",
+      "apps/desktop/src-tauri/src/print/golden/print_golden.json",
+      "docs/architecture/desktop-app.md"
+     ],
+     "new_files": [],
+     "done_when": [
+      "Tests in `print_pf_blocks.rs`, red first. Druid, class level 11: one `spell` row for each entry of `class_spell_list_entries(\"class:druid\")` at levels 0 to 6 (the test reads the count). Each row of spell level 1 or more has the number of boxes that decisions.md O-3 says (the pick: the per-day count of that level); a level 0 row has 1.",
+      "Wizard: boxes on each book spell of a castable level, none above it. Sorcerer: boxes on each known spell.",
+      "The row of boxes per spell level follows decisions.md O-4 (the pick: gone for a caster that prepares, kept for a caster with spells known).",
+      "A held spell that is not on the class list prints without the false note \"no spell list for this class\" when the class has a list.",
+      "No printed name starts with `Codex-Named Unit`. The PDF has no Typst warning on A4 and on US Letter.",
+      "The whole list is never put into `spells_selected`. The Spellbook section stays as it is.",
+      "The druid sample's sheet is rendered once by hand and looked at. Its page count goes in the receipt, in place of the scout's estimate of 4 to 6 pages."
+     ],
+     "tests": [
+      "python3 scripts/affected_tests.py --base origin/tranche-52 (run what it prints through scripts/run_tests.sh; the output goes in the receipt)",
+      "cargo test --manifest-path apps/desktop/src-tauri/Cargo.toml -p codex-desktop --bin codex-desktop -- print::blocks::print_pf_blocks:: print::blocks::spells:: (the card's own tests by name; the other slow print tests stay with the PR check)",
+      "cargo test --manifest-path apps/desktop/src-tauri/Cargo.toml -p codex-desktop --bin codex-desktop -- print::print_golden:: (only if a heading or a page count moves)"
+     ],
+     "size": "medium",
+     "tier": "opus",
+     "depends_on": [
+      "E2.1"
+     ],
+     "collides_with": [],
+     "must_not_touch": [
+      "apps/desktop/src-tauri/resources/print/frame.typ",
+      "the Spellbook look",
+      "the Starfinder layout and the third built-in system's layout",
+      "apps/desktop/src/characterHub/CharacterSheet.tsx",
+      "the save format"
+     ],
+     "notes": "It replaces STC-45 D-19 (boxes per level) by ruling 13 (decisions.md D-11). Layout: boxes, then name and component codes, 9 pt, two columns, under a small heading per spell level that repeats after a page break; built as a Typst table. It runs beside E2.2 and E2.3. Scout record: docs/stc/stc-52-pathfinder-fixes-and-system-parts/artifacts/cycle_0/scout-p4-spells-print.md.",
+     "group": "fix-P"
+    }
+   ]
+  },
+  {
+   "id": "E3",
+   "title": "Pathfinder cards that waited: gates, the luck pool, chooser feats, the gnome's skill",
+   "goal": "first goal",
+   "cards": [
+    {
+     "id": "E3.1",
+     "title": "Converter: a count over fewer items than it asks for becomes a rule a player can meet, or a limit that works (CODEX-517)",
+     "epic": "E3",
+     "serves": [
+      "CODEX-517"
+     ],
+     "owned_files": [
+      "crates/codex-ingest/src/pcgen_import/sheet_rule/prereq.rs",
+      "crates/codex-ingest/src/pcgen_import/sheet_rule/convert.rs",
+      "data/sheet_rules/** (written by the converter only)",
+      "data/starfinder-1e/sheet_rules/** (written by the converter only)",
+      "tests/fixtures/desktop_wire/level-up-fighter6-wire.json",
+      "tests/fixtures/desktop_wire/class-roster-wire.json",
+      "tests/fixtures/class_census/**"
+     ],
+     "new_files": [],
+     "done_when": [
+      "The walk prints `0 gates` on both trees: `python3 docs/stc/stc-52-pathfinder-fixes-and-system-parts/artifacts/cycle_0/scout-tools/walk.py data/sheet_rules | head -1` and the same with `data/starfinder-1e`. At package build it printed 51 gates in 23 files, and 1 gate in 1 file.",
+      "`cargo run --locked --release -p codex-ingest --bin sheet_rule_convert -- --check` exits 0, and so does the same with `--system starfinder-1e`.",
+      "The diff of `data/` changes only gates, in the 23 files and the 1 Starfinder file. Every other changed file is named in the receipt with its reason.",
+      "The change is in the converter and only where the count is above the number of items. The five readings of decisions.md D-15 each have a unit test in `prereq.rs`, red first.",
+      "Live tests: Kobold Style is open to a character with Combat Expertise; Loremaster's feat part is met by 3 metamagic feats and not by 2; Protector's Strike is open to a plain paladin; a fourth Extra Stamina is refused, the third is not, and the third still prints; Favored Terrain (Cold) moves at mastery 5.",
+      "The text a player reads for a count over a type is checked by eye and quoted in the receipt."
+     ],
+     "tests": [
+      "python3 scripts/affected_tests.py --base origin/tranche-52 (run what it prints through scripts/run_tests.sh; the output goes in the receipt)",
+      "cargo test -p codex-ingest --lib -- pcgen_import::sheet_rule::",
+      "cargo test -p codex-ingest --test sheet_rule_convert_gate (slow: by name only if the picker leaves it to the PR check)"
+     ],
+     "size": "medium",
+     "tier": "opus",
+     "depends_on": [
+      "E2.1"
+     ],
+     "collides_with": [
+      "E3.2"
+     ],
+     "must_not_touch": [
+      "the `AtLeast` reader in src/rules_core/sheet_rule.rs",
+      "a gate whose count is at or below its item count (63 gates in 56 files: `python3 docs/stc/stc-52-pathfinder-fixes-and-system-parts/artifacts/cycle_0/scout-tools/walk_wider.py data/sheet_rules | head -1`)",
+      "the PCGen checkout",
+      "a data file by hand"
+     ],
+     "notes": "Second card of the converter lane. The repeat limit uses `HeldCount`, because `Holds{Rule,count}` ignores its count. Extra Stamina follows decisions.md O-6 (the pick: the text, up to three times). The Starfinder tree is stale today by the scout's reading; this card writes it fresh. Scout record: docs/stc/stc-52-pathfinder-fixes-and-system-parts/artifacts/cycle_0/scout-codex-516-517.md.",
+     "group": "fix-other"
+    },
+    {
+     "id": "E3.2",
+     "title": "A sleuth's luck points print, and count in the combined pool (CODEX-516)",
+     "epic": "E3",
+     "serves": [
+      "CODEX-516"
+     ],
+     "owned_files": [
+      "crates/codex-ingest/src/pcgen_import/sheet_rule/convert.rs",
+      "crates/codex-ingest/src/pcgen_import/sheet_rule/closure.rs",
+      "src/rules_core/sheet_rule.rs",
+      "data/sheet_rules/** (written by the converter only)",
+      "scripts/oracle_harness/var_names.json",
+      "scripts/book_counts.py",
+      "crates/codex-ingest/tests/sheet_rule_convert_gate.rs",
+      "docs/work-inventory.json"
+     ],
+     "new_files": [],
+     "done_when": [
+      "Live-package test, red first: Investigator 1 with the Sleuth archetype, Charisma 16, shows one luck figure of 3; with Charisma 8 it shows 1.",
+      "The same character with Gunslinger 1 and Wisdom 14 shows one \"Grit, Panache & Luck\" line of 3 + 2 and no separate grit or luck figure.",
+      "The existing swashbuckler and gunslinger readings do not change (the test `the_live_combined_pool_line_sums_...` in `src/rules_core/sheet_rule.rs` stays green, extended).",
+      "The correction is a table in the converter, applied when the source file is loaded, so the define index and the tag index see it. `sheet_rule_convert -- --check` exits 0 after the write.",
+      "Every pinned count that moves is named in the receipt with its old and new value and its command."
+     ],
+     "tests": [
+      "python3 scripts/affected_tests.py --base origin/tranche-52 (run what it prints through scripts/run_tests.sh; the output goes in the receipt)",
+      "cargo test -p codex --lib -- rules_core::sheet_rule::",
+      "cargo test -p codex-ingest --lib -- pcgen_import::sheet_rule::"
+     ],
+     "size": "medium",
+     "tier": "opus",
+     "depends_on": [
+      "E3.1"
+     ],
+     "collides_with": [],
+     "must_not_touch": [
+      "the grit and panache figures",
+      "src/rules_core/pilot_compute/",
+      "the gates of E3.1",
+      "data/corpus",
+      "a data file by hand"
+     ],
+     "notes": "Third card of the converter lane. The way is decisions.md D-17: a separate display record for the luck points, as grit and panache have. PCGen prints no luck number, so a later imported sleuth needs a ruled row. Screen and print need no code by the scout's reading; the card reads the line on both and says so.",
+     "group": "fix-other"
+    },
+    {
+     "id": "E3.3",
+     "title": "Every chooser feat names a real target and can be taken at creation (intake row 5.10)",
+     "epic": "E3",
+     "serves": [
+      "intake row 5.10"
+     ],
+     "owned_files": [
+      "apps/desktop/src-tauri/src/feat_catalog.rs",
+      "apps/desktop/src-tauri/src/character_hub.rs",
+      "apps/desktop/src/characterHub/manageItems.ts",
+      "apps/desktop/src/characterHub/manageItems.test.ts",
+      "apps/desktop/src/characterHub/featTargetOptions.ts",
+      "apps/desktop/src/characterHub/featTargetOptions.test.ts",
+      "apps/desktop/src/characterHub/CreateCharacterForm.tsx",
+      "apps/desktop/src/characterHub/CharacterSheet.tsx"
+     ],
+     "new_files": [],
+     "done_when": [
+      "Red first: Skill Focus, Spell Focus, Greater Spell Focus, Master Craftsman and Expanded Knowledge with no target, or with a target that is not on their list, are refused at creation, on the sheet and at level-up.",
+      "The create form asks for the skill or the school under Feats, as it does for a weapon. Such a feat is no longer marked \"choose on the sheet after creation\".",
+      "A saved character that already holds Skill Focus with no target still loads and saves other changes. The import still writes its picks past the guard.",
+      "The two tests that hold the old rule are changed, not deleted: `grep -n 'a_skill_chooser_feat_with_no_target_still_saves' apps/desktop/src-tauri/src/character_hub.rs`."
+     ],
+     "tests": [
+      "python3 scripts/affected_tests.py --base origin/tranche-52 (run what it prints through scripts/run_tests.sh; the output goes in the receipt)",
+      "cargo test --manifest-path apps/desktop/src-tauri/Cargo.toml -p codex-desktop --bin codex-desktop -- feat_catalog:: character_hub::tests::a_skill_chooser",
+      "(cd apps/desktop && npm test -- src/characterHub/featTargetOptions.test.ts src/characterHub/manageItems.test.ts src/characterHub/createLayout.test.ts)",
+      "(cd apps/desktop && npm run typecheck)"
+     ],
+     "size": "medium",
+     "tier": "opus",
+     "depends_on": [
+      "E1.2"
+     ],
+     "collides_with": [
+      "E1.1",
+      "E2.2",
+      "E2.3",
+      "E3.4",
+      "E3.5"
+     ],
+     "must_not_touch": [
+      "the feat numbers in src/rules_core/feat_effects.rs",
+      "the Spells part of the form",
+      "`SpellsTab`"
+     ],
+     "notes": "In character_hub.rs it owns the two call sites of `weapon_target_refusal` and the tests that pin the guard. In the form it owns the Feats part; in CharacterSheet.tsx the feat target step. It takes the form after E2.2 when both are ready, and CharacterSheet.tsx after E2.3 when both are ready. The engine knows 15 chooser feats: `awk '/pub const CHOOSER_FEAT_CONTRACTS/,/^];/' src/rules_core/feat_effects.rs | grep -c 'feat_key:'`.",
+     "group": "fix-other"
+    },
+    {
+     "id": "E3.4",
+     "title": "A weapon feat that follows another feat lists the weapons that feat holds (intake row 5.10)",
+     "epic": "E3",
+     "serves": [
+      "intake row 5.10"
+     ],
+     "owned_files": [
+      "apps/desktop/src-tauri/src/feat_catalog.rs",
+      "apps/desktop/src-tauri/src/character_hub.rs"
+     ],
+     "new_files": [],
+     "done_when": [
+      "Red first: with Weapon Focus (Estoc) held, Weapon Specialization and Greater Weapon Focus list Estoc, and list no weapon the character has no Weapon Focus in.",
+      "Greater Weapon Specialization lists the weapons of the character's Weapon Specialization picks.",
+      "Creation, the sheet and level-up use the same list. A pick outside the list is refused on save."
+     ],
+     "tests": [
+      "python3 scripts/affected_tests.py --base origin/tranche-52 (run what it prints through scripts/run_tests.sh; the output goes in the receipt)",
+      "cargo test --manifest-path apps/desktop/src-tauri/Cargo.toml -p codex-desktop --bin codex-desktop -- feat_catalog::"
+     ],
+     "size": "small",
+     "tier": "opus",
+     "depends_on": [
+      "E3.3"
+     ],
+     "collides_with": [
+      "E1.1",
+      "E3.5"
+     ],
+     "must_not_touch": [
+      "Improved Critical, Martial Weapon Proficiency, Rapid Reload and Improved Natural Attack (later_package)"
+     ],
+     "notes": "Same agent as E3.3 if it is free. The list now needs the character's picks, so the call sites in character_hub.rs change again.",
+     "group": "fix-other"
+    },
+    {
+     "id": "E3.5",
+     "title": "A gnome's chosen Knowledge skill gets its +2, and the import reads the line (intake row 5.8)",
+     "epic": "E3",
+     "serves": [
+      "intake row 5.8"
+     ],
+     "owned_files": [
+      "crates/codex-ingest/src/pcg_import/map.rs",
+      "apps/desktop/src-tauri/src/race_trait_picker.rs",
+      "docs/architecture/pcg-import.md"
+     ],
+     "new_files": [
+      "crates/codex-ingest/tests/pcg_import_gnome_knowledge.rs"
+     ],
+     "done_when": [
+      "Step 1, a probe, written in the receipt: on a saved gnome with the Academician trait, which parts does Knowledge (engineering) show? Is there a place to name the skill?",
+      "Red first, on a made fixture (not an operator sample): importing a gnome file with the line `Gnome Knowledge Selection`, applied to Knowledge (Engineering), leaves no \"kept as custom feat\" line for it.",
+      "Knowledge (engineering) shows +2 with its source named, on the sheet and on the print. Another Knowledge skill does not move.",
+      "The difference to PCGen, which prints no +2 here, is one ruled row (decisions.md O-7; the pick: follow the book).",
+      "If the probe finds that a new pick screen must be built, the card ends `partial`: the import half is done and the rest is named by cause in the receipt."
+     ],
+     "tests": [
+      "python3 scripts/affected_tests.py --base origin/tranche-52 (run what it prints through scripts/run_tests.sh; the output goes in the receipt)",
+      "cargo test -p codex-ingest --lib -- pcg_import::map:: pcg_import::fixtures_tests::",
+      "cargo test --manifest-path apps/desktop/src-tauri/Cargo.toml -p codex-desktop --bin codex-desktop -- race_trait_picker::"
+     ],
+     "size": "medium",
+     "tier": "opus",
+     "depends_on": [],
+     "collides_with": [
+      "E1.1",
+      "E3.3",
+      "E3.4"
+     ],
+     "must_not_touch": [
+      "converted data by hand",
+      "the operator samples"
+     ],
+     "notes": "It waits for nothing and starts with map.rs. If the probe shows that it must change `resolve_alternate_trait_choices` in character_hub.rs, it takes that file in the gap after E1.1 and before E3.3; the lead gives the turn. The name of the new test file is by role, with no package or card id in it. The same shape may exist for the default gnome trait (a +2 on one Craft or Profession); that is in later_package.",
+     "group": "fix-other"
+    }
+   ]
+  },
+  {
+   "id": "E4",
+   "title": "Tools a session needs to run alone",
+   "goal": "second goal, tools",
+   "cards": [
+    {
+     "id": "E4.1",
+     "title": "A launched app belongs to one agent, and the launch limit does not count the build (CODEX-521, cold build, CODEX-389)",
+     "epic": "E4",
+     "serves": [
+      "CODEX-521",
+      "cold-build launch limit",
+      "CODEX-389"
+     ],
+     "owned_files": [
+      "apps/desktop/.claude/skills/run-desktop/driver.sh",
+      "apps/desktop/.claude/skills/run-desktop/SKILL.md",
+      "scripts/tests/test_run_desktop_driver.sh",
+      "apps/desktop/scripts/ui-smoke/lib/launchWindowWait.test.mjs",
+      "docs/architecture/getting-started.md"
+     ],
+     "new_files": [],
+     "done_when": [
+      "Red first against today's file (`RUN_DESKTOP_DRIVER=<old copy>`): two agent names that hash to one display today get two displays and two ports. The pair: `for a in stc51-e8-1f stc51-e8-1p; do echo $a $(( 60 + $(cksum <<<\"$a\" | cut -d' ' -f1) % 30 )); done` prints 88 twice.",
+      "A launch or a stop of the second agent leaves the first agent's app and X server alive.",
+      "`_app_pid` for an agent with no state file prints nothing while another agent's app runs. `launchWindowWait.test.mjs` passes while a cargo test runs on the host (CODEX-389).",
+      "The display is claimed at launch (`Xvfb -displayfd`) and written to the agent's state file; the dev port follows it.",
+      "A stand-in build that runs longer than `RUN_DESKTOP_LAUNCH_TIMEOUT` and then starts the app ends with `Ready.`; a build that ends with no app still fails with the timeout text; a build longer than the outer limit fails and says \"build\".",
+      "One real screen run of one row in a fresh build folder, with no timeout variable set: the row is not `not-run`."
+     ],
+     "tests": [
+      "python3 scripts/affected_tests.py --base origin/tranche-52 (run what it prints through scripts/run_tests.sh; the output goes in the receipt)",
+      "bash scripts/tests/test_run_desktop_driver.sh",
+      "(cd apps/desktop && npm test -- scripts/ui-smoke/lib/appDataIsolation.test.mjs scripts/ui-smoke/lib/launchWindowWait.test.mjs) (the picker does not name the second file: run it by hand)",
+      "bash scripts/verify.sh --local --only driver-selftest"
+     ],
+     "size": "medium",
+     "tier": "opus",
+     "depends_on": [],
+     "collides_with": [],
+     "must_not_touch": [
+      "the isolated data root rules (`resolve_data_env`)",
+      "apps/desktop/scripts/ui-smoke/run.mjs",
+      "apps/desktop/scripts/ui-smoke/spec.json"
+     ],
+     "notes": "One card for both, because launch, stop and the tests are one function in one file. Land it before two cards run screen rows at one time. 9 logged firings of the launch limit: `cat docs/retro/events/*.jsonl | grep -cE '\"recurrence_key\": \"(ui-smoke-cold-build-launch-timeout|cold-build-launch-timeout|screen-test-launch-timeout)\"'`. Does not cover: two agents with the same name.",
+     "group": "tools"
+    },
+    {
+     "id": "E4.2",
+     "title": "The ruled-rows tool and the ledgers agree, and a test keeps them so (CODEX-525)",
+     "epic": "E4",
+     "serves": [
+      "CODEX-525"
+     ],
+     "owned_files": [
+      "scripts/oracle_harness/pcg_import_parity/ruled_rows.tsv",
+      "scripts/oracle_harness/pcg_import_parity/test_ruled_rows.py"
+     ],
+     "new_files": [],
+     "done_when": [
+      "`python3 scripts/oracle_harness/pcg_import_parity/ruled_rows.py --check` exits 0. At package build it exits 1 with `stale: explained_desktop.tsv`.",
+      "`git diff --stat` shows no change in `explained.tsv` or `explained_desktop.tsv`.",
+      "A new test in `test_ruled_rows.py` runs `main([\"--check\"])` on the committed files: red before, green after.",
+      "`python3 -m unittest scripts/oracle_harness/pcg_import_parity/test_ruled_rows.py` works from the repo root.",
+      "The two rows move from `ruled` to `fix` with a decision text that says why: both bonuses are competence bonuses and do not stack."
+     ],
+     "tests": [
+      "python3 scripts/affected_tests.py --base origin/tranche-52 (run what it prints through scripts/run_tests.sh; the output goes in the receipt)",
+      "python3 -m unittest scripts/oracle_harness/pcg_import_parity/test_ruled_rows.py",
+      "python3 scripts/oracle_harness/pcg_import_parity/ruled_rows.py --check (the Rust gates read the ledgers, which stay byte-equal: they are left to the PR check, and the receipt says so)"
+     ],
+     "size": "small",
+     "tier": "sonnet",
+     "depends_on": [],
+     "collides_with": [],
+     "must_not_touch": [
+      "any other rulings row",
+      "the two ledgers",
+      "docs/stc/stc-47-pcgen-import/"
+     ],
+     "notes": "No operator ruling is overturned: the ruling covers 2 other rows, which stay (decisions.md D-24).",
+     "group": "tools"
+    },
+    {
+     "id": "E4.3",
+     "title": "The PR check runs every Python script test, and the Starfinder tree's freshness (CODEX-178, intake rows 5.13 and 5.15)",
+     "epic": "E4",
+     "serves": [
+      "CODEX-178",
+      "intake row 5.13",
+      "intake row 5.15"
+     ],
+     "owned_files": [
+      ".github/workflows/pr-tests.yml",
+      "scripts/tests/test_pr_tests_workflow.py",
+      "scripts/tests/test_*.py (each red test file found, by claim)"
+     ],
+     "new_files": [],
+     "done_when": [
+      "First step: the set runs once through the door and each failure is listed with its cause. Each is fixed, or the test is deleted with its inventory row when its subject is gone. A red test in a file another card owns is filed, not fixed here.",
+      "A new job `script-tests` in `pr-tests.yml` runs `python3 -m unittest scripts/tests/test_*.py` and the tests of `scripts/oracle_harness/pcg_import_parity`; `report` needs it. `test_pr_tests_workflow.py` asserts the job, its command and the report rule.",
+      "The desktop test step has `--no-fail-fast`.",
+      "A step runs `sheet_rule_convert -- --system starfinder-1e --check` in a job that already builds the workspace.",
+      "Proof on the package's pull request: the job shows `Ran N tests ... OK` with N printed. One scratch commit with a failing script test turns the check red, and is then reverted."
+     ],
+     "tests": [
+      "python3 scripts/affected_tests.py --base origin/tranche-52 (run what it prints through scripts/run_tests.sh; the output goes in the receipt)",
+      "python3 -m unittest scripts/tests/test_fast_linker.py scripts/tests/test_local_test_profile.py scripts/tests/test_pr_tests_workflow.py",
+      "RUN_TESTS_WIDE_REASON='E4.3 lists the red script tests once' scripts/run_tests.sh -- python3 -m unittest scripts/tests/test_*.py"
+     ],
+     "size": "medium",
+     "tier": "opus",
+     "depends_on": [
+      "E4.2",
+      "E3.1"
+     ],
+     "collides_with": [
+      "E5.2"
+     ],
+     "must_not_touch": [
+      "scripts/verify.sh",
+      "the 6 shell self-tests (decisions.md D-25)"
+     ],
+     "notes": "Last holder of pr-tests.yml: it lands after E5.2, or alone if E5.2 is dropped at a checkpoint. 113 script test files, 93 of them in no verify.sh stage (commands in epic-breakdown.md section 2). How many are red today is not known. The red-on-a-scratch-commit proof needs the package pull request, so it is done with E7.3; until then the card is `partial` with that one item named.",
+     "group": "tools"
+    }
+   ]
+  },
+  {
+   "id": "E5",
+   "title": "The owner map, the write-scope check and the split plan",
+   "goal": "second goal, planning",
+   "cards": [
+    {
+     "id": "E5.1",
+     "title": "The owner map: every tracked file has a part",
+     "epic": "E5",
+     "serves": [
+      "ruling 1",
+      "ruling 4"
+     ],
+     "owned_files": [
+      "docs/testing/test-inventory.tsv",
+      "docs/testing/test-inventory.md"
+     ],
+     "new_files": [
+      "scripts/owner_map.py",
+      "scripts/owner-map.toml",
+      "scripts/tests/test_owner_map.py"
+     ],
+     "done_when": [
+      "`python3 scripts/owner_map.py validate` exits 0 on the tree, and exits 1 on a tracked file with no rule, on a glob that matches no file, and on a file of the picker's `BROAD` table that sits in a part with no written exception. The unit test plants one case of each, red first.",
+      "`count` prints files per part and a total equal to `git ls-files | wc -l`. `place <file>...` prints the owner of each file.",
+      "A listing names the files placed only by a catch-all rule, so a new file of another system is seen.",
+      "The map holds the parts of decisions.md D-27. A `{name}` in a glob is one path segment, so a new book needs no edit.",
+      "The map does not spell the folder word of the third built-in system (decisions.md D-27); the name guard passes on the diff."
+     ],
+     "tests": [
+      "python3 scripts/affected_tests.py --base origin/tranche-52 (run what it prints through scripts/run_tests.sh; the output goes in the receipt)",
+      "python3 -m unittest scripts/tests/test_owner_map.py",
+      "python3 scripts/test_inventory.py render && python3 scripts/test_inventory.py check"
+     ],
+     "size": "medium",
+     "tier": "opus",
+     "depends_on": [],
+     "collides_with": [],
+     "must_not_touch": [
+      "any shipping code",
+      "scripts/affected_tests.py (import `changed_files` and `BROAD`, do not copy them)"
+     ],
+     "notes": "Start from the draft in docs/stc/stc-52-pathfinder-fixes-and-system-parts/artifacts/cycle_0/scout-tools/owner-map-draft/. The draft placed all 254,923 tracked files (`git ls-files | wc -l`, run at package build) with 0 files left over; the card proves it again with its own `count`.",
+     "group": "planning"
+    },
+    {
+     "id": "E5.2",
+     "title": "The write-scope check stops a session that writes outside its part",
+     "epic": "E5",
+     "serves": [
+      "ruling 1",
+      "ruling 4"
+     ],
+     "owned_files": [
+      "scripts/owner_map.py",
+      "scripts/tests/test_owner_map.py",
+      ".github/workflows/pr-tests.yml",
+      "scripts/tests/test_pr_tests_workflow.py",
+      "AGENTS.md",
+      "docs/architecture/testing.md",
+      "docs/governance/workflow-instruction-template.md"
+     ],
+     "new_files": [],
+     "done_when": [
+      "`python3 scripts/owner_map.py check --part <part> --base <ref>` reads commits, uncommitted and untracked files. Exit 0 inside the part; exit 1 with one line per foreign file and its owner; exit 2 on bad input or an unknown part.",
+      "Red first: a planted diff with one foreign file exits 1 and names it; a rename out of a foreign part exits 1; the same diff inside the part exits 0.",
+      "Always allowed: the session's own package folder (`--package`) and its own retro event file. Not all of `docs/stc/`.",
+      "The map is read from the base commit, so a session cannot widen its own part. If the base has no map, the check reads the tree and says so.",
+      "The `changes` job of `pr-tests.yml` runs the check from a line `Write-scope: <parts>` in the pull request body; `Write-scope: lead <reason>` passes for a join or a package pull request; no line fails and says what to add. The body reaches the script by an environment variable only. `test_pr_tests_workflow.py` covers no line, a wrong part, and `lead`.",
+      "AGENTS.md (the dispatch section), `docs/architecture/testing.md` and the in-repo workflow template name the check."
+     ],
+     "tests": [
+      "python3 scripts/affected_tests.py --base origin/tranche-52 (run what it prints through scripts/run_tests.sh; the output goes in the receipt)",
+      "python3 -m unittest scripts/tests/test_owner_map.py scripts/tests/test_pr_tests_workflow.py scripts/tests/test_affected_tests.py"
+     ],
+     "size": "small",
+     "tier": "opus",
+     "depends_on": [
+      "E5.1"
+     ],
+     "collides_with": [
+      "E4.3"
+     ],
+     "must_not_touch": [
+      "a git hook (decisions.md D-28)",
+      "the other jobs of pr-tests.yml"
+     ],
+     "notes": "First holder of pr-tests.yml; E4.3 follows. From its merge on, every pull request into develop needs the line, this package's own included.",
+     "group": "planning"
+    },
+    {
+     "id": "E5.3",
+     "title": "The split plan, and the parts page a fresh session starts from",
+     "epic": "E5",
+     "serves": [
+      "ruling 1",
+      "ruling 4",
+      "intake row 5.15",
+      "intake row 5.9"
+     ],
+     "owned_files": [],
+     "new_files": [
+      "docs/architecture/parts.md",
+      "docs/stc/stc-52-pathfinder-fixes-and-system-parts/artifacts/epic_5/split-plan.md"
+     ],
+     "done_when": [
+      "`docs/architecture/parts.md` says, for a fresh session: what a part is, the table of parts from the map, how to start, which checks to run, who owns shared files, and how work comes together.",
+      "Every part has an owner rule, a check command that runs without the host, and a start text.",
+      "`docs/stc/stc-52-pathfinder-fixes-and-system-parts/artifacts/epic_5/split-plan.md` decides the points of decisions.md D-30: the lines of the first day of STC-53; engine and screens as one line or two; how a part asks for a shared change; the order of the folder move against the map. Each point that waits for the operator (O-8, O-9, O-10) is written for the pick and marked.",
+      "The plan lists the opening cards of STC-53 from `later_package`: the lists every session edits, the test module of character_hub.rs, the join script.",
+      "`python3 scripts/check_doc_links.py` passes."
+     ],
+     "tests": [
+      "python3 scripts/affected_tests.py --base origin/tranche-52 (run what it prints through scripts/run_tests.sh; the output goes in the receipt)",
+      "python3 scripts/check_doc_links.py"
+     ],
+     "size": "medium",
+     "tier": "opus",
+     "depends_on": [
+      "E5.1"
+     ],
+     "collides_with": [],
+     "must_not_touch": [
+      "any code",
+      "a folder move"
+     ],
+     "notes": "Docs only. Facts to start from: docs/stc/stc-52-pathfinder-fixes-and-system-parts/artifacts/cycle_0/scout-owner-map-and-scope-check.md sections 1, 2 and 7.",
+     "group": "planning"
+    },
+    {
+     "id": "E5.4",
+     "title": "A fresh cloud session starts from the parts page and passes the scope check, once",
+     "epic": "E5",
+     "serves": [
+      "ruling 4"
+     ],
+     "owned_files": [
+      "docs/architecture/getting-started.md",
+      "docs/architecture/parts.md"
+     ],
+     "new_files": [
+      "scripts/cloud_setup.sh"
+     ],
+     "done_when": [
+      "One fresh cloud session, started from `docs/architecture/parts.md` alone, builds its part, runs its part's checks, pushes a branch and passes `owner_map.py check`. The receipt holds the session's own output lines and its times.",
+      "The setup the session needed is a script in the repo (the linker, the desktop libraries), not a step told by hand.",
+      "Each gap the run met is listed by cause: fixed here, or named for STC-53."
+     ],
+     "tests": [
+      "python3 scripts/affected_tests.py --base origin/tranche-52 (run what it prints through scripts/run_tests.sh; the output goes in the receipt)"
+     ],
+     "size": "medium",
+     "tier": "opus",
+     "depends_on": [
+      "E5.2",
+      "E5.3"
+     ],
+     "collides_with": [],
+     "must_not_touch": [
+      ".cargo/config.toml (the picker widens to the whole set for it)"
+     ],
+     "notes": "The lead starts the cloud session; the card's agent prepares and reads. Known gaps before the run: the pinned PCGen fetch holds no data of the parked systems; no Vault, no YouTrack, no operator samples and no global skills in the cloud. Last card of E5 and the first to fall at a checkpoint.",
+     "group": "planning"
+    }
+   ]
+  },
+  {
+   "id": "E6",
+   "title": "The one rule-data language, the pack design and the run record",
+   "goal": "second goal, planning",
+   "cards": [
+    {
+     "id": "E6.1",
+     "title": "Count what the pack language cannot say, on three samples, in both directions",
+     "epic": "E6",
+     "serves": [
+      "ruling 7"
+     ],
+     "owned_files": [],
+     "new_files": [
+      "docs/stc/stc-52-pathfinder-fixes-and-system-parts/artifacts/epic_6/rule-kinds.tsv",
+      "docs/stc/stc-52-pathfinder-fixes-and-system-parts/artifacts/epic_6/language-count.md",
+      "docs/stc/stc-52-pathfinder-fixes-and-system-parts/artifacts/epic_6/rule_kind_count.py"
+     ],
+     "done_when": [
+      "`rule-kinds.tsv` has one row per kind of the sheet-rule language (210 kinds in 25 enums: `python3 docs/stc/stc-52-pathfinder-fixes-and-system-parts/artifacts/cycle_0/scout-tools/kinds.py schema | tail -1`), plus one row per gap class of the third sample that no kind covers. Each row has exactly one verdict: `yes`, `change` or `no`.",
+      "The other direction is counted too: one row per shape of the pack language, with \"can the sheet-rule language say it\".",
+      "`python3 docs/stc/stc-52-pathfinder-fixes-and-system-parts/artifacts/epic_6/rule_kind_count.py --check` exits 0: every kind has one verdict row, every `yes` names a place in the pack schema or engine, every `change` names a change of the list, and the use counts equal a fresh walk. `--selftest` shows that it fails when one row is deleted.",
+      "10 `yes` rows picked at random with a fixed seed each have a small example that `codex-pack-check` accepts.",
+      "The three samples: the small Pathfinder book `qadira_gateway_to_the_east`; all ten parked systems by script, and `gaslight` by hand (30 records, fixed seed); the existing pack repo's own gap list.",
+      "`language-count.md` holds the summary tables and a \"Does not cover\" part. No record name of the third sample is in either file: counts and function words only."
+     ],
+     "tests": [
+      "python3 scripts/affected_tests.py --base origin/tranche-52 (run what it prints through scripts/run_tests.sh; the output goes in the receipt)",
+      "python3 docs/stc/stc-52-pathfinder-fixes-and-system-parts/artifacts/epic_6/rule_kind_count.py --check",
+      "python3 docs/stc/stc-52-pathfinder-fixes-and-system-parts/artifacts/epic_6/rule_kind_count.py --selftest"
+     ],
+     "size": "medium",
+     "tier": "opus",
+     "depends_on": [],
+     "collides_with": [],
+     "must_not_touch": [
+      "src/rules_core/sheet_rule.rs",
+      "docs/packs/",
+      "crates/",
+      "any data folder",
+      "the other repo"
+     ],
+     "notes": "New files only, so it runs beside every card. It needs the host: the third sample is private and on this host. Start from kinds.py, heads.py and cover.py in docs/stc/stc-52-pathfinder-fixes-and-system-parts/artifacts/cycle_0/scout-tools/. The scout's draft verdicts cover 108 of the 210 kinds and are not proven (`python3 docs/stc/stc-52-pathfinder-fixes-and-system-parts/artifacts/cycle_0/scout-tools/cover.py data/sheet_rules/qadira_gateway_to_the_east | head -1` prints the draft: 63 yes of 108 judged).",
+     "group": "planning"
+    },
+    {
+     "id": "E6.2",
+     "title": "The decision page for the one rule-data language",
+     "epic": "E6",
+     "serves": [
+      "ruling 7"
+     ],
+     "owned_files": [
+      "docs/stc/stc-52-pathfinder-fixes-and-system-parts/decisions.md"
+     ],
+     "new_files": [
+      "docs/stc/stc-52-pathfinder-fixes-and-system-parts/artifacts/epic_6/one-language.md"
+     ],
+     "done_when": [
+      "`one-language.md` shows the two ways side by side: the pack language plus its changes, and the sheet-rule language plus its changes.",
+      "It applies the rule fixed in decisions.md D-32 before the count ran, and names the language the rule picks.",
+      "It says what happens to the Pathfinder rules under each `no` row that covers more than 5 % of the rules.",
+      "The pick is the operator's (decisions.md O-11): the card comments the page and the question on its YouTrack card with the tag `needs-todd`, and adds one entry to `decisions.md`."
+     ],
+     "tests": [
+      "python3 scripts/affected_tests.py --base origin/tranche-52 (run what it prints through scripts/run_tests.sh; the output goes in the receipt)"
+     ],
+     "size": "small",
+     "tier": "opus",
+     "depends_on": [
+      "E6.1"
+     ],
+     "collides_with": [],
+     "must_not_touch": [],
+     "notes": "decisions.md has one writer at a time: the lead gives the turn.",
+     "group": "planning"
+    },
+    {
+     "id": "E6.3",
+     "title": "One design for pack sameness levels 2 and 3 and the engine split",
+     "epic": "E6",
+     "serves": [
+      "ruling 6",
+      "intake rows 5.1 to 5.4",
+      "intake row 5.9"
+     ],
+     "owned_files": [],
+     "new_files": [
+      "docs/stc/stc-52-pathfinder-fixes-and-system-parts/artifacts/epic_6/pack-design.md"
+     ],
+     "done_when": [
+      "`pack-design.md` gives each of the 13 rows of `docs/stc/stc-51-ui-testing-fixes/pack-differences.md` a target state, an order and an owner part (`grep -c '^| [0-9]' docs/stc/stc-51-ui-testing-fixes/pack-differences.md` prints 13).",
+      "It decides: the neutral sheet result behind the adapter; one save store or one list over two stores, with the migration; which pack commands become the core commands; campaigns; one build screen, sheet view and print path; the build order and which line owns each card.",
+      "It answers intake row 5.9: do the two other built-in systems count as packs.",
+      "It is written for the language that E6.2's rule picks, and marks each part that changes if the operator picks the other.",
+      "It lists its facts with commands: a field table of the two save formats, and the adapter methods against what each system does today."
+     ],
+     "tests": [
+      "python3 scripts/affected_tests.py --base origin/tranche-52 (run what it prints through scripts/run_tests.sh; the output goes in the receipt)",
+      "python3 scripts/check_doc_links.py"
+     ],
+     "size": "medium",
+     "tier": "opus",
+     "depends_on": [
+      "E6.2",
+      "E5.3"
+     ],
+     "collides_with": [],
+     "must_not_touch": [
+      "any code (ruling 6: built in STC-53)"
+     ],
+     "notes": "Docs only. A pack never holds a program (the lead's rule in the intake).",
+     "group": "planning"
+    },
+    {
+     "id": "E6.4",
+     "title": "The run record: a player part a program can read, checked in both gates (ruling 10)",
+     "epic": "E6",
+     "serves": [
+      "ruling 10"
+     ],
+     "owned_files": [
+      "scripts/tranche/validate-tranche-notes.py",
+      "scripts/tranche/tests/test_validate_tranche_notes.py",
+      ".github/workflows/release-tooling-tests.yml",
+      "docs/stc/stc-51-ui-testing-fixes/release-notes.md",
+      "docs/architecture/release-pipeline.md",
+      "docs/architecture/testing.md",
+      "docs/testing/test-inventory.tsv",
+      "docs/testing/test-inventory.md"
+     ],
+     "new_files": [],
+     "done_when": [
+      "Red first: the validator's suite holds new cases for the player part and they fail before the change.",
+      "The validator wants one section `## What changed for a player` with one fenced block `json player-changes`: a list of objects with exactly the keys `system`, `since` and `text` (decisions.md D-34). An empty list passes; a missing section fails.",
+      "The ids of the built-in systems are read from `src/rules_core/game_system.rs` at run time; the checker spells none of them. The name guard passes on the diff.",
+      "The validator exits 0 on the STC-51 notes with the block, and not 0 on the same file with the block removed. Each player line of the block is checked against its source line in that file.",
+      "`release-tooling-tests.yml` runs `scripts/tranche/tests`.",
+      "The test's inventory row says what it now checks; `test_inventory.py check` passes."
+     ],
+     "tests": [
+      "python3 scripts/affected_tests.py --base origin/tranche-52 (run what it prints through scripts/run_tests.sh; the output goes in the receipt)",
+      "python3 -m unittest scripts/tranche/tests/test_validate_tranche_notes.py scripts/tests/test_test_inventory.py",
+      "python3 scripts/tranche/validate-tranche-notes.py --release-notes-path docs/stc/stc-51-ui-testing-fixes/release-notes.md",
+      "python3 scripts/test_inventory.py render && python3 scripts/test_inventory.py check"
+     ],
+     "size": "small",
+     "tier": "sonnet",
+     "depends_on": [],
+     "collides_with": [],
+     "must_not_touch": [
+      "the three other lists of the seven headings",
+      "the STC-51 package beyond its release notes",
+      "docs/stc/current-release.json"
+     ],
+     "notes": "The tried diff is docs/stc/stc-52-pathfinder-fixes-and-system-parts/artifacts/cycle_0/scout-tools/run-record.diff; in it the third id is a stand-in, which the card replaces by the read from game_system.rs. The checker and the STC-51 block land in one commit, or the release-notes check is red. Adding a block to the notes of a closed package is the one change to it (decisions.md D-34, O-12).",
+     "group": "planning"
+    },
+    {
+     "id": "E6.5",
+     "title": "The template and skill changes, prepared as a diff for the operator",
+     "epic": "E6",
+     "serves": [
+      "ruling 10",
+      "intake row 5.15",
+      "intake item 8"
+     ],
+     "owned_files": [],
+     "new_files": [
+      "docs/stc/stc-52-pathfinder-fixes-and-system-parts/artifacts/epic_6/skills.diff"
+     ],
+     "done_when": [
+      "`skills.diff` holds the exact change to the three files outside the repo: the player part of the release notes, the order \"release notes before the merge request\", the rule \"a card is Open when made and Done at merge\", and the write-scope check in the dispatch prefix.",
+      "The card comments the diff's path and the question on its YouTrack card with the tag `needs-todd` (decisions.md O-13). Applying the diff is a planned step that waits for the operator's yes; the card does not write outside the repo.",
+      "After a yes, the lead saves the three old files, applies the diff, and the greps of the scout record print 1 or more."
+     ],
+     "tests": [
+      "python3 scripts/affected_tests.py --base origin/tranche-52 (run what it prints through scripts/run_tests.sh; the output goes in the receipt)"
+     ],
+     "size": "small",
+     "tier": "sonnet",
+     "depends_on": [
+      "E6.4",
+      "E5.2"
+     ],
+     "collides_with": [],
+     "must_not_touch": [
+      "~/.claude/skills (until the operator says yes)",
+      "the homelab copy of the skills"
+     ],
+     "notes": "Start from the three skill hunks of docs/stc/stc-52-pathfinder-fixes-and-system-parts/artifacts/cycle_0/scout-tools/run-record.diff.",
+     "group": "planning"
+    }
+   ]
+  },
+  {
+   "id": "E7",
+   "title": "Closure",
+   "goal": "closure",
+   "cards": [
+    {
+     "id": "E7.1",
+     "title": "Closure: screen-test rows for every changed screen, run once",
+     "epic": "E7",
+     "serves": [
+      "P1",
+      "P2",
+      "P3",
+      "P5",
+      "intake row 5.10"
+     ],
+     "owned_files": [
+      "apps/desktop/scripts/ui-smoke/spec.json",
+      "docs/testing/ui-smoke-inventory.md"
+     ],
+     "new_files": [],
+     "done_when": [
+      "Every row that clicks \"Create character\" in a Pathfinder flow, and every row that stands on one, is changed for the sheet that now opens. The rows of the two other systems stay as they are.",
+      "Row `create-character-render` forbids \"Races not offered\".",
+      "One new row: a druid's Spells tab lists spells under its level headings.",
+      "One ui-smoke run on the final code: every changed or new row is green. The run's result file is in the receipt. The inventory is rendered again.",
+      "If E3.3 is Done: one row takes a skill feat at creation."
+     ],
+     "tests": [
+      "python3 scripts/affected_tests.py --base origin/tranche-52 (run what it prints through scripts/run_tests.sh; the output goes in the receipt)",
+      "(cd apps/desktop && npm test -- scripts/ui-smoke/lib/resultsSkeleton.test.mjs src/testSupport/uiSmokeProbe.test.ts src/testSupport/uiSmokeSpecSchema.test.ts)",
+      "the ui-smoke run of the changed rows (apps/desktop/scripts/ui-smoke; in the background, with `RUN_DESKTOP_LAUNCH_TIMEOUT=3600` if E4.1 is not Done)"
+     ],
+     "size": "medium",
+     "tier": "opus",
+     "depends_on": [
+      "E1.1",
+      "E1.2",
+      "E2.2",
+      "E2.3",
+      "E2.4",
+      "E3.3",
+      "E3.4",
+      "E3.5"
+     ],
+     "collides_with": [],
+     "must_not_touch": [
+      "shipping code: a row that shows a defect is filed as a found card"
+     ],
+     "notes": "The only card that writes spec.json. This is the one long local run of the package: no workflow runs the screen tests (AGENTS.md rule 10). At checkpoint 2 the lead takes out of its waits every card that is not Done and is not a P card.",
+     "group": "closure"
+    },
+    {
+     "id": "E7.2",
+     "title": "Closure: the docs, the release notes and the version say what the code now does",
+     "epic": "E7",
+     "serves": [
+      "ruling 10",
+      "intake item 8"
+     ],
+     "owned_files": [
+      "docs/stc/current-release.json",
+      "apps/desktop/src-tauri/tauri.conf.json",
+      "apps/desktop/package.json",
+      "apps/desktop/package-lock.json",
+      "apps/desktop/src-tauri/Cargo.toml",
+      "apps/desktop/src-tauri/Cargo.lock",
+      "apps/desktop/src/**/*.ts (only the test files that pin the version)",
+      "docs/stc/stc-52-pathfinder-fixes-and-system-parts/README.md",
+      "docs/stc/stc-52-pathfinder-fixes-and-system-parts/progress.md"
+     ],
+     "new_files": [
+      "docs/stc/stc-52-pathfinder-fixes-and-system-parts/release-notes.md"
+     ],
+     "done_when": [
+      "`release-notes.md` of this package holds the seven sections; if E6.4 is Done it also holds `## What changed for a player`, and the validator's last line is in the receipt.",
+      "The version surfaces read `0.52.0` (decisions.md D-38): `git grep -l '0\\.51\\.0' -- . ':!docs'` prints nothing. `docs/stc/current-release.json` names this package.",
+      "The architecture docs agree with the code for every card that is Done; each card's own docs lines are checked, not written again.",
+      "`later_package` of the card plan is complete: every card that moved at a checkpoint is in it."
+     ],
+     "tests": [
+      "python3 scripts/affected_tests.py --base origin/tranche-52 (run what it prints through scripts/run_tests.sh; the output goes in the receipt)",
+      "python3 scripts/tranche/validate-tranche-notes.py --release-notes-path docs/stc/stc-52-pathfinder-fixes-and-system-parts/release-notes.md",
+      "python3 scripts/check_doc_links.py"
+     ],
+     "size": "small",
+     "tier": "sonnet",
+     "depends_on": [
+      "E7.1"
+     ],
+     "collides_with": [],
+     "must_not_touch": [],
+     "notes": "The lock file of the desktop crate is a file most tests read, so the picker answers FULL for it. The PR check is that full run; the card runs the tests that pin the version and says so in the receipt.",
+     "group": "closure"
+    },
+    {
+     "id": "E7.3",
+     "title": "Closure: board, branch sweep, pull request into develop, build watch",
+     "epic": "E7",
+     "serves": [
+      "CODEX-516",
+      "CODEX-517",
+      "CODEX-521",
+      "CODEX-525",
+      "CODEX-178",
+      "CODEX-436"
+     ],
+     "owned_files": [
+      "docs/stc/stc-52-pathfinder-fixes-and-system-parts/progress.md",
+      "docs/stc/stc-52-pathfinder-fixes-and-system-parts/HANDOFF.md"
+     ],
+     "new_files": [
+      "docs/retro/stc-52-pathfinder-fixes-and-system-parts-retrospective.md"
+     ],
+     "done_when": [
+      "The board shows only `Done` and `Verified`, or a card that moved carries the tag `STC-53-intake` and is off the Epic and the board.",
+      "Local and remote `stc52/*` branches and their worktrees are gone, each checked by content before it is deleted. Each card's `CARGO_TARGET_DIR` is deleted.",
+      "The pull request `tranche-52 -> develop` has the line `Write-scope: lead <reason>` if E5.2 is Done, its check is green, and it is merged with `scripts/merge_pr.sh`.",
+      "The build after the merge (`publish-tester-release.yml`) is green. Each intake card's comment names the alpha that holds its fix (`gh release list --limit 1`).",
+      "CODEX-436 gets a comment with the measured time of the root job and its command (decisions.md D-26).",
+      "The retrospective `docs/retro/stc-52-pathfinder-fixes-and-system-parts-retrospective.md` exists and is cited from `references/README.md`."
+     ],
+     "tests": [
+      "python3 scripts/affected_tests.py --base origin/tranche-52 (run what it prints through scripts/run_tests.sh; the output goes in the receipt)"
+     ],
+     "size": "small",
+     "tier": "sonnet",
+     "depends_on": [
+      "E7.2"
+     ],
+     "collides_with": [],
+     "must_not_touch": [
+      "a release check before the pull request",
+      "a local run of what the PR check runs",
+      "a graph refresh (decisions.md D-37)"
+     ],
+     "notes": "The lead merges; the operator gates `test` and `main`. E4.3's proof on the pull request is done here.",
+     "group": "closure"
+    }
+   ]
+  }
+ ],
+ "serial_files": [
+  {
+   "file": "apps/desktop/src-tauri/src/character_hub.rs",
+   "cards": [
+    "E1.1",
+    "E3.5",
+    "E3.3",
+    "E3.4"
+   ],
+   "order": "E1.1 -> E3.5 (only if its probe needs the file) -> E3.3 -> E3.4",
+   "functions": {
+    "E1.1": "`RaceCreationRosterResponse`, `monster_race_roster`, `build_race_creation_roster`, the three roster tests",
+    "E3.5": "`resolve_alternate_trait_choices`",
+    "E3.3": "the two call sites of `weapon_target_refusal`, the tests that pin the chooser guard",
+    "E3.4": "the same two call sites"
+   }
+  },
+  {
+   "file": "apps/desktop/src/characterHub/CreateCharacterForm.tsx",
+   "cards": [
+    "E1.1",
+    "E1.2",
+    "E2.2",
+    "E3.3"
+   ],
+   "order": "E1.1 -> E1.2 -> E2.2 -> E3.3 (E3.3 may go before E2.2 only while E2.1 is not Done)",
+   "functions": {
+    "E1.1": "the comment above the \"Races not offered\" block",
+    "E1.2": "`handleSubmit`, the `onCreated` prop types, the saved panel",
+    "E2.2": "the Spells box and the Spells dialog notice",
+    "E3.3": "the Feats part"
+   }
+  },
+  {
+   "file": "apps/desktop/src/characterHub/CharacterSheet.tsx",
+   "cards": [
+    "E1.2",
+    "E2.3",
+    "E3.3"
+   ],
+   "order": "E1.2 -> E2.3 -> E3.3",
+   "functions": {
+    "E1.2": "one optional prop and the first value of the alert",
+    "E2.3": "`SpellsTab`",
+    "E3.3": "the feat target step"
+   }
+  },
+  {
+   "file": "apps/desktop/src/characterHub/createLayout.test.ts",
+   "cards": [
+    "E1.1",
+    "E1.2"
+   ],
+   "order": "E1.1 -> E1.2"
+  },
+  {
+   "file": "crates/codex-ingest/src/pcgen_import/sheet_rule/convert.rs",
+   "cards": [
+    "E2.1",
+    "E3.1",
+    "E3.2"
+   ],
+   "order": "E2.1 -> E3.1 -> E3.2 (the converter lane)"
+  },
+  {
+   "file": "data/sheet_rules/** (a whole-tree write)",
+   "cards": [
+    "E2.1",
+    "E3.1",
+    "E3.2"
+   ],
+   "order": "E2.1 -> E3.1 -> E3.2; the program writes it, never a hand"
+  },
+  {
+   "file": "src/rules_core/sheet_rule.rs",
+   "cards": [
+    "E2.1",
+    "E3.2"
+   ],
+   "order": "E2.1 (one const) -> E3.2 (tests only)"
+  },
+  {
+   "file": "apps/desktop/src/characterHub/spellDialogModel.test.ts",
+   "cards": [
+    "E2.1",
+    "E2.2"
+   ],
+   "order": "E2.1 (the new DTO field) -> E2.2"
+  },
+  {
+   "file": "apps/desktop/src/characterHub/spellsTabModel.test.ts",
+   "cards": [
+    "E2.1",
+    "E2.3"
+   ],
+   "order": "E2.1 (the new DTO field) -> E2.3"
+  },
+  {
+   "file": "apps/desktop/src-tauri/src/feat_catalog.rs",
+   "cards": [
+    "E3.3",
+    "E3.4"
+   ],
+   "order": "E3.3 -> E3.4"
+  },
+  {
+   "file": ".github/workflows/pr-tests.yml",
+   "cards": [
+    "E5.2",
+    "E4.3"
+   ],
+   "order": "E5.2 -> E4.3 (E4.3 alone if E5.2 is dropped)"
+  },
+  {
+   "file": "scripts/tests/test_pr_tests_workflow.py",
+   "cards": [
+    "E5.2",
+    "E4.3"
+   ],
+   "order": "E5.2 -> E4.3"
+  },
+  {
+   "file": "scripts/owner_map.py",
+   "cards": [
+    "E5.1",
+    "E5.2"
+   ],
+   "order": "E5.1 -> E5.2"
+  },
+  {
+   "file": "docs/architecture/desktop-app.md",
+   "cards": [
+    "E1.2",
+    "E2.3",
+    "E2.4"
+   ],
+   "order": "each owns its own lines (Character flow; the Spells tab line; the print's spells lines); a conflict is solved at the merge by the later card"
+  },
+  {
+   "file": "docs/architecture/testing.md",
+   "cards": [
+    "E5.2",
+    "E6.4"
+   ],
+   "order": "each owns its own lines; a conflict is solved at the merge by the later card"
+  },
+  {
+   "file": "docs/architecture/getting-started.md",
+   "cards": [
+    "E4.1",
+    "E5.4"
+   ],
+   "order": "E4.1 (the display lines) -> E5.4 (the cloud start)"
+  },
+  {
+   "file": "docs/architecture/parts.md",
+   "cards": [
+    "E5.3",
+    "E5.4"
+   ],
+   "order": "E5.3 makes it -> E5.4"
+  },
+  {
+   "file": "docs/testing/test-inventory.md",
+   "cards": [
+    "every card that adds, moves or deletes a test file"
+   ],
+   "order": "rendered from the .tsv by the same card in the same step; never edited by hand"
+  },
+  {
+   "file": "docs/testing/test-inventory.tsv",
+   "cards": [
+    "every card that adds, moves or deletes a test file"
+   ],
+   "order": "the card itself, at its merge, after a fetch: it adds its row, runs `python3 scripts/test_inventory.py render` and `check`, and on a conflict takes the branch's file, adds its row again and renders again"
+  },
+  {
+   "file": "apps/desktop/scripts/ui-smoke/spec.json",
+   "cards": [
+    "E7.1"
+   ],
+   "order": "E7.1 only"
+  },
+  {
+   "file": "docs/stc/stc-52-pathfinder-fixes-and-system-parts/decisions.md",
+   "cards": [
+    "the lead",
+    "E6.2"
+   ],
+   "order": "one writer at a time; the lead gives the turn"
+  },
+  {
+   "file": "docs/stc/stc-52-pathfinder-fixes-and-system-parts/progress.md",
+   "cards": [
+    "every card"
+   ],
+   "order": "each card appends its own lines at its merge, after a fetch"
+  }
+ ],
+ "checkpoints": [
+  {
+   "id": "C0",
+   "at": "Saturday 2027-01-02 11:00 UTC",
+   "test": "Is E2.1 `complete`?",
+   "if_not": "The lead switches E2.1 to the derived rule (decisions.md D-8) so that E2.2, E2.3 and E2.4 can start."
+  },
+  {
+   "id": "C1",
+   "at": "Saturday 2027-01-02 17:00 UTC",
+   "test": "How many of the 6 P cards (E1.1, E1.2, E2.1, E2.2, E2.3, E2.4) have a receipt with status `complete`?",
+   "if_not": "Fewer than 4: the lead drops the planning. Every card of E5 and E6 that is not Done moves to STC-53 as one block, with every E4 card that is not yet In Progress."
+  },
+  {
+   "id": "C2",
+   "at": "Saturday 2027-01-02 23:00 UTC",
+   "test": "Is every card of E1, E2 and E3 `complete`?",
+   "if_not": "No new card starts. The planning is dropped as at C1 if it still runs. A P card that is open keeps every free agent. For each open card of E3 the lead asks the operator (tag `needs-todd`): hold the close, or move the card. E7.1 starts on what is merged."
+  },
+  {
+   "id": "C3",
+   "at": "Sunday 2027-01-03 04:00 UTC",
+   "test": "Is the pull request `tranche-52 -> develop` open?",
+   "if_not": "The lead tells the operator the new time and what is open."
+  }
+ ],
+ "open_for_operator": [
+  {
+   "id": "O-1",
+   "question": "A druid of class level 11 knows 474 spells. How does that list open on the Spells tab?",
+   "options": [
+    "All text open, one folding section per spell level, the Level and School filters on top",
+    "Names only; a click opens the text",
+    "All text open, no folding"
+   ],
+   "pick": "All text open, in folding sections per level",
+   "cards": [
+    "E2.3"
+   ]
+  },
+  {
+   "id": "O-2",
+   "question": "What prints for a caster that prepares from its whole list? The list is about 4 to 6 pages for a druid of class level 11 (an estimate; no PDF was made).",
+   "options": [
+    "Every spell of the class list at castable levels, in the default section",
+    "The same list, in the optional Spellbook section",
+    "Only the spells of books the player ticks (needs a new setting)"
+   ],
+   "pick": "Every spell, in the default section",
+   "cards": [
+    "E2.4"
+   ]
+  },
+  {
+   "id": "O-3",
+   "question": "How many boxes beside each printed spell?",
+   "options": [
+    "As many as the spells per day of that level; one box for level 0",
+    "One box per spell",
+    "A fixed number, for example 3"
+   ],
+   "pick": "The spells per day of that level; one for level 0",
+   "cards": [
+    "E2.4"
+   ]
+  },
+  {
+   "id": "O-4",
+   "question": "Does the row of boxes per spell level stay on the print?",
+   "options": [
+    "It goes for casters who prepare and stays for casters with spells known",
+    "It stays for everyone",
+    "It goes for everyone"
+   ],
+   "pick": "It goes for casters who prepare, stays for casters with spells known",
+   "cards": [
+    "E2.4"
+   ]
+  },
+  {
+   "id": "O-5",
+   "question": "The druid sample has a feat that adds 10 spells to the druid list (one per spell level). Codex does not apply it, so 7 castable spells are missing from the sample's list.",
+   "options": [
+    "Build it in STC-52",
+    "Next package; the sample's 3 held spells stay visible as picks",
+    "Never; the player adds them by hand with the override"
+   ],
+   "pick": "Next package",
+   "cards": [
+    "E2.3",
+    "E2.4"
+   ]
+  },
+  {
+   "id": "O-6",
+   "question": "Two rules questions of CODEX-516 and CODEX-517 where PCGen and the book's text differ. Extra Stamina: the text says \"up to three times\", PCGen sets no limit. A sleuth and the feats that give grit or panache points: PCGen does not let a pure sleuth take them.",
+   "options": [
+    "Extra Stamina follows the text; the sleuth feats stay as PCGen has them",
+    "Both follow PCGen",
+    "Both follow the text (a sleuth may take Extra Grit and Extra Panache for luck)"
+   ],
+   "pick": "Extra Stamina follows the text; the sleuth feats stay as PCGen has them",
+   "cards": [
+    "E3.1",
+    "E3.2"
+   ]
+  },
+  {
+   "id": "O-7",
+   "question": "The gnome's +2 on one Knowledge skill: the book grants it, PCGen prints no +2.",
+   "options": [
+    "Follow the book; one ruled difference to PCGen",
+    "Only make the import line readable, no number",
+    "Leave it"
+   ],
+   "pick": "Follow the book",
+   "cards": [
+    "E3.5"
+   ]
+  },
+  {
+   "id": "O-8",
+   "question": "How do the sessions of STC-53 deliver their work?",
+   "options": [
+    "Each session opens its own pull request into develop",
+    "Each session pushes a branch; one join session makes one pull request a day",
+    "Code parts by their own pull request, data parts through the join"
+   ],
+   "pick": "Code parts by their own pull request, data parts through the join",
+   "cards": [
+    "E5.3"
+   ]
+  },
+  {
+   "id": "O-9",
+   "question": "Should GitHub itself refuse a merge into develop when the check is red? Today no rule does; only scripts/merge_pr.sh reads the result. The setting is in the repo settings, which only the operator changes.",
+   "options": [
+    "Yes: the operator adds the check as required",
+    "No: leave it to merge_pr.sh"
+   ],
+   "pick": "Yes",
+   "cards": [
+    "E5.3"
+   ]
+  },
+  {
+   "id": "O-10",
+   "question": "Does one session own all shared code (the app shell, the tools; the converter with the Pathfinder data line)?",
+   "options": [
+    "Yes, one owner line",
+    "No: each part may change shared code in a small separate pull request"
+   ],
+   "pick": "Yes, one owner line",
+   "cards": [
+    "E5.3"
+   ]
+  },
+  {
+   "id": "O-11",
+   "question": "Who makes the pick of the one rule-data language when the count is in?",
+   "options": [
+    "The operator, from the decision page",
+    "The lead, by the fixed rule; the operator can overturn it"
+   ],
+   "pick": "The operator, from the decision page",
+   "cards": [
+    "E6.2",
+    "E6.3"
+   ]
+  },
+  {
+   "id": "O-12",
+   "question": "Which old release notes get the new player part?",
+   "options": [
+    "STC-51 only",
+    "STC-51 and STC-50",
+    "None: the rule holds from STC-52 on"
+   ],
+   "pick": "STC-51 only",
+   "cards": [
+    "E6.4"
+   ]
+  },
+  {
+   "id": "O-13",
+   "question": "May the package change the three skill and template files outside the repo?",
+   "options": [
+    "Yes, exactly the prepared diff",
+    "Yes, after the operator has read it",
+    "No: the rule stays only in this repo"
+   ],
+   "pick": "Yes, after the operator has read it",
+   "cards": [
+    "E6.5"
+   ]
+  },
+  {
+   "id": "O-14",
+   "question": "Refresh the graph at the end of this package?",
+   "options": [
+    "No",
+    "Yes, as the last card after the merge"
+   ],
+   "pick": "No, by default; the operator may change it",
+   "cards": [
+    "E7.3"
+   ]
+  }
+ ],
+ "later_package": [
+  {
+   "what": "Pack sameness level 2: one save store and one set of commands for core and rule-pack characters",
+   "why": "ruling 6: built in STC-53",
+   "source": "intake row 5.1; designed by E6.3"
+  },
+  {
+   "what": "Pack sameness level 3: one build screen, one sheet view, one print path",
+   "why": "ruling 6",
+   "source": "intake row 5.2; designed by E6.3"
+  },
+  {
+   "what": "The engine split: rule-pack characters are computed by another engine",
+   "why": "ruling 6",
+   "source": "intake row 5.3; designed by E6.3"
+  },
+  {
+   "what": "Campaigns hold only core characters",
+   "why": "ruling 6",
+   "source": "intake row 5.4; designed by E6.3"
+  },
+  {
+   "what": "A portrait for a rule-pack character",
+   "why": "intake sort: pack screen work",
+   "source": "intake row 5.5"
+  },
+  {
+   "what": "The rest of the sync commands off the main thread",
+   "why": "intake sort: joins only if the operator's test shows a slow action; it did not",
+   "source": "intake row 5.6"
+  },
+  {
+   "what": "Re-export of the committed characters with the new export keys",
+   "why": "a long run, no player sees it",
+   "source": "intake row 5.7"
+  },
+  {
+   "what": "CODEX-193: frozen-book class features that are .MOD rescues",
+   "why": "converter work",
+   "source": "intake row 5.11"
+  },
+  {
+   "what": "CODEX-101: monster, kit and racial-hit-dice classes past the first three",
+   "why": "new content",
+   "source": "intake row 5.12"
+  },
+  {
+   "what": "The other open STC-50 todo cards, less CODEX-389 and CODEX-436",
+   "why": "sorted at package build (decisions.md D-4): none is one of the operator's problems; the join and converter cards go with the split plan",
+   "source": "intake row 5.14"
+  },
+  {
+   "what": "The lists every session edits: test inventory, slow-tier list, the screen-test spec as split or generated files",
+   "why": "it collides with every card that adds a test; the first card of STC-53, before the sessions start",
+   "source": "scout owner-map card 3; decisions.md D-29"
+  },
+  {
+   "what": "The test module of character_hub.rs moves to its own file (a move only)",
+   "why": "it collides with every card of E1 and E3 on that file; first hour of STC-53",
+   "source": "scout owner-map card 4; decisions.md D-29"
+  },
+  {
+   "what": "character_hub.rs: the commands split by topic",
+   "why": "after the test module moved",
+   "source": "scout owner-map section 2"
+  },
+  {
+   "what": "One script that runs the join order of a book batch",
+   "why": "needed only when new books join, and the split plan may change the order",
+   "source": "intake row 5.15; scout tools T5"
+  },
+  {
+   "what": "The root slow tier as two jobs",
+   "why": "the reason is mostly gone: the root job took 47 min on pull request 471 (one sample)",
+   "source": "intake row 5.15; CODEX-436; decisions.md D-26"
+  },
+  {
+   "what": "Create opens the sheet for the two other built-in systems",
+   "why": "the first goal is Pathfinder",
+   "source": "decisions.md D-6"
+  },
+  {
+   "what": "A feat that adds spells to a class list (the druid sample's feat)",
+   "why": "no such mechanism exists; O-5",
+   "source": "scout p3-p5 card S4"
+  },
+  {
+   "what": "\"Add Spell\" on the sheet goes to the first held class, so a Fighter / Sorcerer cannot add sorcerer spells",
+   "why": "found by reading, not by the operator's test (ruling 11)",
+   "source": "scout p3-p5 section 2"
+  },
+  {
+   "what": "The create command adds selected spells with no count check; a seeded Light can be added twice",
+   "why": "found by reading (ruling 11)",
+   "source": "scout p3-p5 section 2"
+  },
+  {
+   "what": "Domain spells, spirit magic and archetype changes of a class list in the whole-list view and print",
+   "why": "not checked by any scout",
+   "source": "scout p3-p5 and p4, \"Does not cover\""
+  },
+  {
+   "what": "A book filter for the long spell list, on the tab and the print",
+   "why": "no setting exists today; cheap later",
+   "source": "scout p3-p5 Q3; scout p4 Q1"
+  },
+  {
+   "what": "Weapon lists for Improved Critical, Martial Weapon Proficiency, Rapid Reload and Improved Natural Attack",
+   "why": "E3.4 takes the feats that follow a held pick; the rest needs one rule per feat",
+   "source": "intake row 5.10; scout tools T9"
+  },
+  {
+   "what": "The default gnome trait's +2 on one Craft or Profession, if it has the same gap",
+   "why": "same shape as row 5.8; not probed",
+   "source": "scout tools section (f)"
+  },
+  {
+   "what": "The 63 gates in 56 files whose count is at or below their item count, and gates that count one term twice",
+   "why": "counted, not read; some may be too easy",
+   "source": "scout 516-517, \"Does not cover\""
+  },
+  {
+   "what": "The shell self-tests in the PR check",
+   "why": "CODEX-178 is about the Python tests; one of the six needs a display",
+   "source": "decisions.md D-25"
+  },
+  {
+   "what": "The pinned PCGen fetch holds no data of the parked systems",
+   "why": "needed only when a cloud session works on a parked system",
+   "source": "scout owner-map section 7"
+  },
+  {
+   "what": "A tool that builds one change list from all release notes",
+   "why": "ruling 10: it can follow later with no loss",
+   "source": "intake ruling 10"
+  },
+  {
+   "what": "The build cards of the pack language changes",
+   "why": "after the operator's pick (O-11)",
+   "source": "E6.1, E6.2"
+  },
+  {
+   "what": "The private repo and the private-deal books; the three books with a permission sentence",
+   "why": "rulings 2 and 3: no date",
+   "source": "intake items 2 and 3"
+  }
+ ],
+ "items_without_card": [
+  {
+   "item": "CODEX-473",
+   "why": "a retrospective item, not a package item (the operator's brief for the intake). It gets no card; it is named in the retrospective."
+  },
+  {
+   "item": "CODEX-368",
+   "why": "Done before the intake (intake item 7)."
+  },
+  {
+   "item": "rulings 2, 3, 5",
+   "why": "they order no work: the held books stay out, no private repo, the installer stays unsigned."
+  },
+  {
+   "item": "ruling 9",
+   "why": "done at intake."
+  },
+  {
+   "item": "ruling 11",
+   "why": "a rule for where problems come from; P1 to P5 are its rows."
+  },
+  {
+   "item": "ruling 12",
+   "why": "carried by the checkpoints of epic-breakdown.md and decisions.md D-3."
+  },
+  {
+   "item": "ruling 8",
+   "why": "a sorting rule; its result is decisions.md D-4 and forward-scope-register.md."
+  },
+  {
+   "item": "intake row 5.9",
+   "why": "a question the plan answers: E6.3."
+  }
+ ],
+ "card_count": {
+  "all": 26,
+  "by_group": {
+   "fix-P": 6,
+   "fix-other": 5,
+   "tools": 3,
+   "planning": 9,
+   "closure": 3
+  }
+ }
+}

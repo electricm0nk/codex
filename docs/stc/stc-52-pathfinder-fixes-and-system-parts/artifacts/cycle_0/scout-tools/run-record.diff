@@ -1,0 +1,318 @@
+diff -ru a/.github/workflows/release-tooling-tests.yml b/.github/workflows/release-tooling-tests.yml
+--- a/.github/workflows/release-tooling-tests.yml	2027-01-01 22:39:50.749359776 -0500
++++ b/.github/workflows/release-tooling-tests.yml	2027-01-01 22:40:30.196742387 -0500
+@@ -8,6 +8,7 @@
+     paths:
+       - 'tools/release/**'
+       - 'scripts/release/**'
++      - 'scripts/tranche/**'
+       - 'schemas/update/**'
+       - 'docs/stc/current-release.json'
+       - '.github/workflows/publish-tester-release.yml'
+@@ -17,6 +18,7 @@
+     paths:
+       - 'tools/release/**'
+       - 'scripts/release/**'
++      - 'scripts/tranche/**'
+       - 'schemas/update/**'
+       - 'docs/stc/current-release.json'
+       - '.github/workflows/publish-tester-release.yml'
+@@ -43,7 +45,7 @@
+         run: python3 -m pip install --quiet --no-cache-dir jsonschema==4.21.1 pytest
+ 
+       - name: Python tooling tests (tools/release)
+-        run: python3 -m pytest tools/release -q
++        run: python3 -m pytest tools/release scripts/tranche/tests -q
+ 
+       - name: Shell self-tests (scripts/release)
+         run: |
+diff -ru a/docs/stc/stc-51-ui-testing-fixes/release-notes.md b/docs/stc/stc-51-ui-testing-fixes/release-notes.md
+--- a/docs/stc/stc-51-ui-testing-fixes/release-notes.md	2027-01-01 22:39:50.754359951 -0500
++++ b/docs/stc/stc-51-ui-testing-fixes/release-notes.md	2027-01-01 22:40:30.212742948 -0500
+@@ -16,6 +16,26 @@
+ let in. The plan holds 63 cards (`python3 -c "import json;print(json.load(open('docs/stc/stc-51-ui-testing-fixes/artifacts/cycle_0/card-plan.json'))['card_count']['all'])"`); the state of each is in `progress.md`, "Status matrix". The screen-test
+ set ran once on the final code: `artifacts/E8/screen-test-run.md`.
+ 
++## What changed for a player
++
++```json player-changes
++[
++  {"system": "rule-packs", "since": "0.51.209", "text": "A character of a rule pack is now in the same Load list as every other character, with a preview, Load, Delete, Clone, Export and Import."},
++  {"system": "rule-packs", "since": "0.51.209", "text": "A rule pack's own printed form can now show dots, boxes or crosses that the app fills in."},
++  {"system": "pathfinder-1e", "since": "0.51.209", "text": "Import from PCGen is closer to the source: item bonuses are not counted twice, and templates, traits, awards, charged items and weights land where they belong."},
++  {"system": "pathfinder-1e", "since": "0.51.209", "text": "The attack lines show every attack of a full attack, and each range band with its distance and its number."},
++  {"system": "pathfinder-1e", "since": "0.51.209", "text": "Exotic weapons, weapon feats, two-handed grips and attacks with a weapon and a shield follow the rules more closely."},
++  {"system": "pathfinder-1e", "since": "0.51.209", "text": "Skill bonuses of one type no longer stack by mistake, and the Skills panel shows every rank its total counts."},
++  {"system": "pathfinder-1e", "since": "0.51.209", "text": "Every class of the Advanced Class Guide gives its class-skill bonus, also to a multiclass character."},
++  {"system": "starfinder-1e", "since": "0.51.209", "text": "An award of a skill rank on a skill you choose now counts as a rank."},
++  {"system": "pathfinder-1e", "since": "0.51.209", "text": "Languages are in one field that wraps, on the screen, in the Biography tab and on the printed sheet."},
++  {"system": "pathfinder-1e", "since": "0.51.209", "text": "The printed sheet gives the rules text of every feat, full attacks with range bands, and all weapons you carry: those in hand on page 1, the others on page 2."},
++  {"system": "pathfinder-1e", "since": "0.51.209", "text": "Books are named by their titles, not by codes, in the equipment, spell, feat and intelligent item lists."},
++  {"system": "pathfinder-1e", "since": "0.51.209", "text": "A character with both grit and panache shows one combined pool, on the screen and on the print."},
++  {"system": "all", "since": "0.51.209", "text": "Changing tabs on a loaded character is much faster. Right after a character opens, the first tab click can wait some seconds."}
++]
++```
++
+ ## User-Visible Changes
+ 
+ - **One Load list.** A saved rule-pack character is a row in the same list as every other character: one sort order,
+diff -ru a/scripts/tranche/tests/test_validate_tranche_notes.py b/scripts/tranche/tests/test_validate_tranche_notes.py
+--- a/scripts/tranche/tests/test_validate_tranche_notes.py	2027-01-01 22:39:50.745359636 -0500
++++ b/scripts/tranche/tests/test_validate_tranche_notes.py	2027-01-01 22:40:30.196742387 -0500
+@@ -62,7 +62,15 @@
+ 
+ def _valid_notes_body() -> str:
+     sections = "\n\n".join(f"## {name}\n\n- _placeholder line._" for name in REQUIRED_SECTIONS)
+-    return sections + "\n"
++    return f"---\nbundle_id: STC-51\n---\n\n{sections}\n\n{_player_part([_change()])}"
++
++
++def _change(**over) -> dict:
++    return {"system": "pathfinder-1e", "since": "0.51", "text": "Every feat prints its rules text."} | over
++
++
++def _player_part(changes) -> str:
++    return f"## What changed for a player\n\n```json player-changes\n{json.dumps(changes)}\n```\n"
+ 
+ 
+ def _valid_manifest_yaml(tranche_id: str = "2.5") -> str:
+@@ -307,5 +315,41 @@
+             )
+ 
+ 
++class PlayerPart(unittest.TestCase):
++    """The program-readable player part: one block, three keys, player words, a build of this package."""
++
++    def _report(self, body: str) -> dict:
++        with tempfile.TemporaryDirectory() as tmp:
++            notes = Path(tmp) / "release-notes.md"
++            _write_release_notes(notes, body)
++            result = _run_validator("--release-notes-path", str(notes), cwd=Path(tmp))
++            report = json.loads(result.stdout.strip().splitlines()[-1])
++            self.assertEqual(result.returncode == 0, report["status"] == "ok")
++            return report
++
++    def _with(self, part: str) -> dict:
++        return self._report(_valid_notes_body().replace(_player_part([_change()]), part))
++
++    def test_good_parts_pass_and_are_counted(self) -> None:
++        for changes in ([], [_change()], [_change(since="0.51.209"), _change(system="all")]):
++            report = self._with(_player_part(changes))
++            self.assertEqual((report["status"], report["player_changes"]), ("ok", len(changes)), report)
++
++    def test_a_missing_doubled_or_unreadable_part_fails(self) -> None:
++        good = _player_part([_change()])
++        for part in ("", good + good, "## What changed for a player\n\nSee above.\n",
++                     good.replace("}]", "},]"), _player_part({"changes": []})):
++            self.assertEqual(self._with(part)["status"], "error", part)
++
++    def test_a_bad_entry_fails(self) -> None:
++        for bad in ({"system": "pathfinder"}, {"since": "0.50"}, {"since": "next"}, {"text": ""},
++                    {"text": "x" * 301}, {"text": "Fixed CODEX-520."}, {"text": "See docs/packs/README.md."},
++                    {"text": "two\nlines"}, {"kind": "fix"}):
++            self.assertEqual(self._with(_player_part([_change(**bad)]))["status"], "error", bad)
++
++    def test_the_notes_need_a_package_number(self) -> None:
++        self.assertEqual(self._report(_valid_notes_body().replace("bundle_id: STC-51", ""))["status"], "error")
++
++
+ if __name__ == "__main__":
+     unittest.main()
+\ No newline at end of file
+diff -ru a/scripts/tranche/validate-tranche-notes.py b/scripts/tranche/validate-tranche-notes.py
+--- a/scripts/tranche/validate-tranche-notes.py	2027-01-01 22:39:50.739359426 -0500
++++ b/scripts/tranche/validate-tranche-notes.py	2027-01-01 22:40:30.195742352 -0500
+@@ -10,6 +10,9 @@
+     titles, branch names, or file paths.
+   - The referenced release-notes.md must contain every required H2 section,
+     in canonical order, with no empty section.
++  - The notes hold one "What changed for a player" section with one fenced block
++    ```json player-changes: a JSON list, one object per change, with exactly the
++    keys system, since and text. An empty list says: nothing changed for a player.
+   - The validator refuses to invent, fall back to defaults, or coerce partial
+     inputs into success. It exits non-zero on any failure and always prints a
+     final single-line JSON report on stdout.
+@@ -38,6 +41,17 @@
+     "Update Eligibility",
+ ]
+ 
++PLAYER_SECTION = "What changed for a player"
++PLAYER_BLOCK_RE = re.compile(r"^```json player-changes\n(.*?)^```$", re.M | re.S)
++# The ids of src/rules_core/game_system.rs, and two that name no one built-in system.
++PLAYER_SYSTEMS = ("pathfinder-1e", "starfinder-1e", "<third-system-id>", "rule-packs", "all")
++# A build that exists (0.51.209), or the line (0.51) = the first build of that line.
++SINCE_RE = re.compile(r"^0\.([0-9]+)(?:\.[0-9]+)?$")
++BUNDLE_RE = re.compile(r"^bundle_id: *STC-0*([0-9]+) *$", re.M)
++# Player words only: no card, package or decision id, no path, no code mark.
++NOT_PLAYER_WORDS_RE = re.compile(r"`|\n|\b(?:CODEX|STC|SD|D|T)-[0-9]|\bE[0-9]+\.[0-9]|\b(?:docs|src|apps|scripts)/")
++MAX_PLAYER_TEXT = 300
++
+ VALID_CHANNELS = ("alpha", "beta", "stable")
+ VALID_SCHEMA_VERSION = "v1"
+ TRANCHE_PREFIX = "tranche-"
+@@ -167,6 +181,44 @@
+     return [s for s in REQUIRED_SECTIONS if s in found_headings]
+ 
+ 
++def _validate_player_changes(text: str, errors: List[str]) -> Optional[int]:
++    """Check the player part. Returns its number of changes, or None when it cannot be read."""
++    bodies = ["\n".join(body) for name, body in _parse_sections(text) if name == PLAYER_SECTION]
++    blocks = PLAYER_BLOCK_RE.findall("\n".join(bodies) + "\n")
++    if len(bodies) != 1 or len(blocks) != 1 or len(PLAYER_BLOCK_RE.findall(text + "\n")) != 1:
++        errors.append(
++            f"the notes need one '## {PLAYER_SECTION}' section with one ```json player-changes block"
++        )
++        return None
++    try:
++        changes = json.loads(blocks[0])
++    except ValueError as exc:
++        errors.append(f"player-changes is not JSON: {exc}")
++        return None
++    if not isinstance(changes, list):
++        errors.append("player-changes must be a JSON list (empty: nothing changed for a player)")
++        return None
++    bundle = BUNDLE_RE.search(text)
++    if not bundle:
++        errors.append("the notes need a 'bundle_id: STC-<n>' line; each 'since' is checked against it")
++    for n, change in enumerate(changes, 1):
++        where = f"player-changes entry {n}"
++        if not isinstance(change, dict) or set(change) != {"system", "since", "text"}:
++            errors.append(f"{where}: needs exactly the keys system, since and text")
++            continue
++        if change["system"] not in PLAYER_SYSTEMS:
++            errors.append(f"{where}: system must be one of {', '.join(PLAYER_SYSTEMS)}")
++        since = SINCE_RE.match(str(change["since"]))
++        if not since or (bundle and since[1] != bundle[1]):
++            errors.append(f"{where}: since must be 0.<package number> or 0.<package number>.<build>")
++        words = change["text"]
++        if not isinstance(words, str) or not words.strip() or len(words) > MAX_PLAYER_TEXT:
++            errors.append(f"{where}: text must hold 1 to {MAX_PLAYER_TEXT} characters")
++        elif NOT_PLAYER_WORDS_RE.search(words):
++            errors.append(f"{where}: text must be one line in player words: no id, path or code mark")
++    return len(changes)
++
++
+ # ---------------------------------------------------------------------------
+ # Report emission
+ # ---------------------------------------------------------------------------
+@@ -190,6 +242,7 @@
+         "release_notes_path": None,
+         "spec_domain": None,
+         "required_sections_found": [],
++        "player_changes": None,
+     }
+ 
+     if not manifest_arg and not notes_arg:
+@@ -300,6 +353,7 @@
+             else:
+                 found = _validate_release_notes(text, errors)
+                 report["required_sections_found"] = found
++                report["player_changes"] = _validate_player_changes(text, errors)
+ 
+     if errors:
+         for e in errors:
+diff -ru a/skills/chassis/SKILL.md b/skills/chassis/SKILL.md
+--- a/skills/chassis/SKILL.md	2027-01-01 22:39:50.762360232 -0500
++++ b/skills/chassis/SKILL.md	2027-01-01 22:40:30.215743053 -0500
+@@ -1,7 +1,7 @@
+ ---
+ name: stc-bundle-authoring
+ description: Author or audit an STC bundle at the chassis level — every project's STC process must conform to this skill's chassis ceremony (the 14-file canonical set, ordering rule, canonical directory naming `stc-<##>-<description>`, forward-scope extraction as planning entry point, per-cycle receipt shape, the orchestrator/executor boundary, the three-status vocabulary, the blocker-vs-deferral doctrine, retrospective event logging via the co-located `retro.py` tool). Project-specific machinery (branches, dispatcher, license handling, workflow input shape, build/test commands) lives in a separate overlay skill (e.g., stc-codex-overlay, stc-vacations-overlay). Always load this skill first, then exactly one overlay. Use when authoring a new STC bundle, auditing one in progress, naming a successor bundle number, checking a workflow-instruction.md dispatch cycle for protocol violations, or asking what a prior bundle pushed forward.
+-version: 1.7.2
++version: 1.8.0
+ author: god-emporer
+ license: MIT
+ platforms: [linux, macos]
+@@ -15,6 +15,10 @@
+       - stc-lifecycle-routing
+       - workflow-instruction-doctrine
+     version_history:
++      - version: 1.8.0
++        date: 2027-01-01
++        note: |
++          + `release-notes.md` must hold the section "What changed for a player" in the overlay's program-readable form, checked before the merge request opens (Codex STC-52 intake ruling 10: the agent of a public site works from it). The workflow template's closure step 5 says so.
+       - version: 1.7.2
+         date: 2026-12-16
+         note: |
+@@ -191,7 +195,7 @@
+ | `content-unit-inventory.md` | Per-unit N-tuple describing whatever the bundle counts (records, endpoints, screens, content units) and its measured baseline. | operator |
+ | `workflow-instruction.md` | Per-cycle dispatch procedure — orchestration mode, dual-audit gate, receipt schema, epic wrap-up, closure epilogue. Authored from `templates/workflow-instruction-template.md`. | operator |
+ | `progress.md` | Live: cycle log + TODO + DONE + DISCOVERED + Status matrix + Open blockers. | dispatch tool (created on first cycle) |
+-| `release-notes.md` | Generated at closure epic. | dispatch tool |
++| `release-notes.md` | Written in the closure epic, before the merge request opens. Holds one section "What changed for a player" in a form a program can read: what changed, which product line, since which build. The overlay gives the exact form and its checker. A package with no change for a player says so in that form; it never leaves the section out. | dispatch tool |
+ | `artifacts/README.md` | Cycle-artifacts index (per-epic subdirectories + closure-readiness report). | operator-authored at package-construction time |
+ | `artifacts/epic_<n>/<cycle-id>_cycle_receipt.md` | Per-cycle durable execution receipt (schema below). | dispatch tool (populated per cycle) |
+ | `references/README.md` | Doctrine / skill / sibling-bundle reference index. | operator |
+diff -ru a/skills/chassis/templates/workflow-instruction-template.md b/skills/chassis/templates/workflow-instruction-template.md
+--- a/skills/chassis/templates/workflow-instruction-template.md	2027-01-01 22:39:50.768360442 -0500
++++ b/skills/chassis/templates/workflow-instruction-template.md	2027-01-01 22:40:30.216743088 -0500
+@@ -497,7 +497,11 @@
+ 4. **Architecture-docs refresh, merge request, merge-conflict resolution** — the pipeline in
+    `release-package-template.md §6`, unchanged by this section; that template covers the
+    chassis-level closure steps, this file covers the per-cycle procedure they run inside.
+-5. **Release notes and version bump**, per this bundle's own versioning convention.
++5. **Release notes and version bump**, per this bundle's own versioning convention. Both are in the
++   merge request of step 4, so write them before it opens. The notes hold the section "What changed
++   for a player" in the overlay's program-readable form (what changed, which product line, since which
++   build), and the overlay's checker passes on them. This is a gate, not a style rule: a reader outside
++   this repo works from that section alone.
+ 
+ ## 12. Standing lessons (carried from prior bundles' retrospectives)
+ 
+diff -ru a/skills/overlay/SKILL.md b/skills/overlay/SKILL.md
+--- a/skills/overlay/SKILL.md	2027-01-01 22:39:50.772360582 -0500
++++ b/skills/overlay/SKILL.md	2027-01-01 22:40:30.217743123 -0500
+@@ -1,7 +1,7 @@
+ ---
+ name: stc-codex-overlay
+ description: Codex project overlay for the STC chassis (load after `stc-bundle-authoring`). Defines the Codex binding: bundle directory follows the chassis canonical pattern `stc-<##>-<description>` under `docs/stc/`, `tranche-N` branch + `codex-tranche-N` per-bundle board model, `Workflow`-orchestrator dispatch shape, reach-gate doctrine, OGL/PI license-stripping, class-grant overlap, recently-published precedence, cross-bundle reference audit, Honcho duracon rule for operator-pinned durable directives, <a third-party publisher> tier license gate, PCGen oracle pinning. Use when authoring or auditing any Codex STC bundle, or when the operator names a successor bundle number on the Codex project.
+-version: 1.4.2
++version: 1.5.0
+ author: god-emporer
+ license: MIT
+ platforms: [linux, macos]
+@@ -15,6 +15,10 @@
+       - architecture-truth-up
+       - workflow-instruction-doctrine
+     version_history:
++      - version: 1.5.0
++        date: 2027-01-01
++        note: |
++          + §17, the run record: the form of "What changed for a player" in `release-notes.md` and its checker (STC-52 intake ruling 10).
+       - version: 1.4.2
+         date: 2026-12-13
+         note: |
+@@ -274,6 +278,33 @@
+ 
+ Cost, for the question: the STC-49 refresh needed 12 agents and about 1.2 million tokens for 249 uncached documents.
+ 
++## 17. The run record: "What changed for a player" (operator-pinned 2026-12-29)
++
++Every package's `release-notes.md` has the section `## What changed for a player`, between `## Summary` and
++`## User-Visible Changes`. It holds one fenced block that a program reads (the agent of the public site does):
++
++    ```json player-changes
++    [
++      {"system": "pathfinder-1e", "since": "0.51.209", "text": "Every feat prints its rules text."}
++    ]
++    ```
++
++- One object per change a player can notice, most important first. Exactly three keys.
++- `system`: `pathfinder-1e`, `starfinder-1e`, `<third-system-id>` (the ids of `src/rules_core/game_system.rs`),
++  `rule-packs` or `all`. A new game system adds its id to the checker.
++- `since`: the first build that holds the change. The build number of the closing merge is not known before the merge;
++  write `0.<package number>` then, which means "the first build of that line". Write `0.<package number>.<build>` for a
++  change that an earlier merge of the package already shipped.
++- `text`: one line in player words, 300 characters at most. No card, decision or file name.
++- Nothing changed for a player: the block holds `[]`.
++- "User-Visible Changes" stays: it is the long form with the evidence.
++
++Checker: `python3 scripts/tranche/validate-tranche-notes.py --release-notes-path <file>`. The pull request check
++(`check-release-manifest.yml`) and the build (`publish-tester-release.yml`) run it on the notes that
++`docs/stc/current-release.json` names. The closure card runs it first and puts its last line in the receipt.
++
++Read it: `awk '/^```json player-changes$/{f=1;next} /^```$/{f=0} f' docs/stc/<package>/release-notes.md`
++
+ ## Cross-references
+ 
+ - `stc-bundle-authoring` — chassis (always load first).
