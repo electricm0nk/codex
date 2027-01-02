@@ -57,6 +57,7 @@ One line per card turn: date and time (`date -u`), card id, status, commit SHA, 
 - 2027-01-02 16:24 UTC, E7.2 (attempt 3), partial (left: release-pipeline.md, needs the lead's grant), 3507fb8cf6f, `docs/stc/stc-52-pathfinder-fixes-and-system-parts/artifacts/epic_7/E7.2_cycle_receipt.md`
 - 2027-01-02 16:34 UTC, E7.2 (attempt 4), complete, 8cbcd12892f, `docs/stc/stc-52-pathfinder-fixes-and-system-parts/artifacts/epic_7/E7.2_cycle_receipt.md`
 - 2027-01-02 16:38 UTC, CODEX-554, complete, ecd2b059d4f, `docs/stc/stc-52-pathfinder-fixes-and-system-parts/artifacts/epic_5/CODEX-554_cycle_receipt.md`
+- 2027-01-02 17:08 UTC, E3.5 (close, D-50), complete, 2cc973eeda3, `docs/stc/stc-52-pathfinder-fixes-and-system-parts/artifacts/epic_3/E3.5_cycle_receipt.md`
 
 ## Checkpoints
 
@@ -99,7 +100,7 @@ lead when the card is `Done` in YouTrack and its receipt says `complete`.
 - [x] **E3.2** A sleuth's luck points print, and count in the combined pool (CODEX-516)
 - [x] **E3.3** Every chooser feat names a real target and can be taken at creation (intake row 5.10)
 - [x] **E3.4** A weapon feat that follows another feat lists the weapons that feat holds (intake row 5.10)
-- [ ] **E3.5** A gnome's chosen Knowledge skill gets its +2, and the import reads the line (intake row 5.8)
+- [x] **E3.5** A gnome's chosen Knowledge skill gets its +2, and the import reads the line (intake row 5.8)
 
 **E4: Tools a session needs to run alone** (second goal, tools)
 
@@ -130,7 +131,7 @@ lead when the card is `Done` in YouTrack and its receipt says `complete`.
 
 ## DONE
 
-22 cards, `Done` in YouTrack with a `complete` receipt (the boxes ticked above): E1.1, E1.2, E2.1, E2.2, E2.3, E2.4, E3.1, E3.2, E3.3, E3.4, E4.1, E4.2, E5.1, E5.2, E5.3, E5.4, E6.1, E6.2, E6.3, E6.4, E7.1, E7.2.
+23 cards, `Done` in YouTrack with a `complete` receipt (the boxes ticked above): E1.1, E1.2, E2.1, E2.2, E2.3, E2.4, E3.1, E3.2, E3.3, E3.4, E3.5, E4.1, E4.2, E5.1, E5.2, E5.3, E5.4, E6.1, E6.2, E6.3, E6.4, E7.1, E7.2.
 
 ## Discovered
 
@@ -156,7 +157,7 @@ line of the card's receipt. The group column is the one of `card-plan.json`: `fi
 | E3.2 | fix-other | opus | E3.1 | Done | complete |
 | E3.3 | fix-other | opus | E1.2 | Done | complete |
 | E3.4 | fix-other | opus | E3.3 | Done | complete |
-| E3.5 | fix-other | opus | none | In Progress | partial |
+| E3.5 | fix-other | opus | none | Done | complete |
 | E4.1 | tools | opus | none | Done | complete |
 | E4.2 | tools | sonnet | none | Done | complete |
 | E4.3 | tools | opus | E4.2, E3.1 | In Progress | partial |
@@ -178,12 +179,6 @@ line of the card's receipt. The group column is the one of `card-plan.json`: `fi
 A card listed here is not dispatched, and the cards that depend on it wait (`workflow-instruction.md`, sections 2.5
 and 9). An entry names what blocks, what was tried and the ruling needed. It is a request, not a way to close.
 
-- **E3.5 (CODEX-537), partial.** Blocks: three ruled rows in the operator's list
-  (`$HOME/workspace/outbox/codex/samples/parity/explained_desktop.tsv`), and where the pick screen is built. Tried: the
-  +2 is landed for an imported gnome and is read on the sheet and the print; the gate names the three rows; no agent
-  edits that file (decisions.md D-43). Needed: (a) allow the three rows and move the pick screen to STC-53 (the pick),
-  (b) allow the rows and build the pick screen in STC-52, or (c) take the +2 and the trait's import out again. The rows
-  are in `artifacts/epic_3/E3.5_cycle_receipt.md`. Tag `needs-todd` is on the card.
 - **E6.5 (CODEX-549), blocked-escalated.** Blocks: a write outside the repo. Tried: the diff is prepared in
   `artifacts/epic_6/skills.diff`. Needed (question O-13): may the lead apply it to the three skill files under
   `~/.claude/skills`? (a) yes, exactly the prepared diff, (b) yes, after the operator has read it (the pick), (c) no,
