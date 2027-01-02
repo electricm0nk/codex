@@ -20,6 +20,8 @@ One line per card turn: date and time (`date -u`), card id, status, commit SHA, 
 
 (empty: no card has run)
 
+- 2027-01-02 04:59 UTC, E4.2, complete, fe88833e80d, `docs/stc/stc-52-pathfinder-fixes-and-system-parts/artifacts/epic_4/E4.2_cycle_receipt.md`
+
 ## Checkpoints
 
 The rule is `workflow-instruction.md`, section 10. The lead fills a row when the checkpoint runs. All times UTC.
