@@ -8,9 +8,12 @@ use std::collections::BTreeMap;
 use super::{derivation, words_of, SheetSources};
 use crate::character_hub::{AcquisitionModeDto, ExplanationDto};
 use crate::character_ledger::AdmittedKind;
+use crate::class_spell_levels::knows_whole_list;
 use crate::print::layout::NO_VALUE;
 use crate::print::model::{Look, SheetBlock, SheetRow};
+use codex::rules_core::codex_neutral_name::NAME_PREFIX;
 use codex::rules_core::rules_catalog::class_spell_levels;
+use codex::rules_core::{converted_prose, sheet_rule};
 
 /// The source class id a spell takes when an override let it in (E6.1).
 const OVERRIDE_SOURCE: &str = "override:spells_outside_class_list";
@@ -44,16 +47,37 @@ fn held_spells(sources: &SheetSources) -> Vec<(String, Vec<&'static str>, Vec<St
 }
 
 /// A spell's level for the class that holds it: that class's own spell list (as the Spells tab
-/// reads it, `list_class_spell_levels`), else the record's lowest level across classes (`true`: the
-/// class has no spell list ingested, or an override let the spell in).
+/// reads it, `list_class_spell_levels`), else the record's lowest level across classes. `true`: the
+/// class has no spell list ingested, or an override let the spell in.
 fn spell_level(class: &str, spell: &str) -> (Option<u8>, bool) {
-    if let Some(entries) = class_spell_levels::class_spell_list_entries(class) {
+    let list = class_spell_levels::class_spell_list_entries(class);
+    if let Some(entries) = &list {
         if let Some((_, level)) = entries.iter().find(|(key, _)| key.eq_ignore_ascii_case(spell)) {
             return (Some(*level), false);
         }
     }
     let lowest = codex::rules_core::spell_resolver::spell_catalog_rows().iter().find(|row| row.key.eq_ignore_ascii_case(spell)).and_then(|row| row.level);
-    (lowest, true)
+    (lowest, list.is_none())
+}
+
+/// The name a spell prints: its key, else, for a key that is an internal stand-in, the name its
+/// converted rule states. A record whose book text states no name prints as its school and book
+/// (`Unnamed conjuration spell (Inner Sea Intrigue)`), never as the stand-in.
+fn printed_name(spell: &str) -> String {
+    let Some(source) = spell.strip_prefix(NAME_PREFIX) else { return spell.to_owned() };
+    let source = source.trim_start_matches(" (spell_");
+    let Some(package) = converted_prose::package() else { return "Unnamed spell".to_owned() };
+    let books = package.rules_of_kind("spell").map(|rule| rule.provenance.book.as_str());
+    let Some(book) = books.filter(|book| source.strip_prefix(book).is_some_and(|rest| rest.starts_with('_'))).max_by_key(|book| book.len()) else {
+        return "Unnamed spell".to_owned();
+    };
+    let rule = converted_prose::rule_id_by_source_row(book, "spell", spell).and_then(|id| package.rule(&id));
+    if let Some(rule) = rule.filter(|rule| !rule.label.starts_with(NAME_PREFIX)) {
+        return sheet_rule::display_label(rule);
+    }
+    let row = codex::rules_core::spell_resolver::spell_catalog_rows().iter().find(|row| row.key == spell);
+    let school = row.and_then(|row| row.school.as_ref()).map(|school| format!("{} ", school.to_lowercase())).unwrap_or_default();
+    format!("Unnamed {school}spell ({})", book.split('_').map(words_of).collect::<Vec<_>>().join(" "))
 }
 
 /// The class token of a spells-per-day row id, its spell level and whether it is the total (else the
@@ -118,14 +142,18 @@ struct Caster<'a> {
     lowest: bool,
 }
 
-/// The Spells block (SD-40 E3.3, section 2; the printed spell page, D-19): per class, its caster
-/// level, then per spell level the save DC, the spells per day (the engine's rows), how many spells
-/// it knows / has prepared at that level (`N of M / P` where the engine caps the number known at M),
-/// and the `spells` look's tick boxes, one per spell per day; then the spell names by level, each
-/// with its component codes; then "Spells from items": each `item_spell.*` row's rule, verbatim, with
-/// one tick box per daily use. A psionic class prints, under its line, its power point total with a
-/// blank box per point, the powers it knows of the engine's count and its highest power level; its
-/// powers print by power level as spells do. The page prints the rule; it does not track use.
+/// The Spells block (section 2): per class, its caster level, then per spell level the save DC, the
+/// spells per day (the engine's rows) and how many spells it knows / has prepared at that level
+/// (`N of M / P` where the engine caps the number known at M); then each spell it knows, with its
+/// component codes and its tick boxes: one per spell per day of its level, one at level 0, none at a
+/// level it has no slot for. A caster who prepares from the whole class list knows every spell of
+/// the list at its castable levels; that list is made here and never joins the character's picks. A
+/// caster who knows spells also has a tick box per spell per day on the level's own line, as it
+/// spends slots by level; a caster who prepares has none there. Then "Spells from items": each
+/// `item_spell.*` row's rule, verbatim, with one tick box per daily use. A psionic class prints,
+/// under its line, its power point total with a blank box per point, the powers it knows of the
+/// engine's count and its highest power level; its powers print by power level as spells do. The
+/// page prints the rule; it does not track use.
 pub fn spells(sources: &SheetSources) -> SheetBlock {
     let mut casters: Vec<Caster> = Vec::new();
     let caster = |casters: &mut Vec<Caster>, token: &str| -> usize {
@@ -191,7 +219,20 @@ pub fn spells(sources: &SheetSources) -> SheetBlock {
         }
     }
     let mut rows: Vec<SheetRow> = Vec::new();
-    for caster in &casters {
+    for caster in &mut casters {
+        let class_id = format!("class:{}", caster.token);
+        let whole_list = knows_whole_list(&class_id);
+        let list = if whole_list { class_spell_levels::class_spell_list_entries(&class_id).unwrap_or_default() } else { Vec::new() };
+        for (spell, level) in &list {
+            let castable = caster.per_day.get(level).is_some_and(|row| row.value > 0);
+            if castable && !caster.spells.iter().any(|(held, _, _)| held.eq_ignore_ascii_case(spell)) {
+                caster.spells.push(((*spell).to_owned(), Some(*level), vec!["Known"]));
+            }
+        }
+        // A held spell the whole list lacks, that no feature grants: its level is another class's, so
+        // this class's slots and counts do not apply to it.
+        let off_list = |spell: &str, modes: &[&str]| !list.is_empty() && !modes.contains(&"Granted") && !list.iter().any(|(key, _)| key.eq_ignore_ascii_case(spell));
+        let caster = &*caster;
         let name = if caster.token == OVERRIDE_SOURCE { "Outside the class list".to_owned() } else { words_of(&caster.token) };
         let mut class = match caster.caster_level {
             Some(row) => SheetRow::new(name, [row.value.to_string()]).derived(vec![derivation(row)]),
@@ -215,6 +256,8 @@ pub fn spells(sources: &SheetSources) -> SheetBlock {
         // known table is no per-level cap (the Spells tab's rule), and its levels are power levels.
         let manifester = !caster.powers.is_empty();
         let known_of = |level: u8| caster.known.get(&level).filter(|_| !manifester);
+        // A caster with slots and no spells-known row prepares its spells.
+        let prepares = !manifester && caster.known.is_empty() && !caster.per_day.is_empty();
         let known_levels = caster.known.iter().filter(|(_, row)| !manifester && row.value > 0).map(|(level, _)| *level);
         let levels: std::collections::BTreeSet<u8> = caster.per_day.keys().copied().chain(known_levels).chain(caster.spells.iter().filter_map(|(_, level, _)| *level)).collect();
         for level in levels {
@@ -225,11 +268,13 @@ pub fn spells(sources: &SheetSources) -> SheetBlock {
             let value = |row: Option<&&ExplanationDto>| row.map_or_else(|| NO_VALUE.to_owned(), |row| row.value.to_string());
             // A caster who knows spells: the number known is the engine's row, beside the count held.
             let held = match known {
+                None if whole_list => caster.spells.iter().filter(|(spell, at, modes)| *at == Some(level) && !off_list(spell, modes)).count().to_string(),
                 Some(row) => format!("{} of {} / {}", count("Known"), row.value, count("Prepared")),
                 None => format!("{} / {}", count("Known"), count("Prepared")),
             };
             let label = if manifester { format!("Power level {level}") } else { format!("Level {level}") };
-            let mut line = SheetRow::new(label,[value(dc), value(per_day), held]).of_kind("level");
+            let slots = if prepares { String::new() } else { value(per_day) };
+            let mut line = SheetRow::new(label, [value(dc), value(per_day), held, slots]).of_kind("level");
             if per_day.is_some_and(|row| !row.id.contains(".total_")) {
                 line = line.with_notes(["Spells per day: the class table only, bonus spells not included.".to_owned()]);
             }
@@ -239,9 +284,10 @@ pub fn spells(sources: &SheetSources) -> SheetBlock {
             }
             rows.push(line);
         }
-        let mut spells: Vec<&(String, Option<u8>, Vec<&'static str>)> = caster.spells.iter().collect();
-        spells.sort_by_key(|(_, level, _)| level.unwrap_or(u8::MAX));
-        for (spell, level, modes) in spells {
+        let mut spells: Vec<(String, &(String, Option<u8>, Vec<&'static str>))> = caster.spells.iter().map(|held| (printed_name(&held.0), held)).collect();
+        // The whole list prints by name; a character's own picks keep the order they were taken in.
+        spells.sort_by_cached_key(|(name, (_, level, _))| (level.unwrap_or(u8::MAX), if whole_list { name.to_lowercase() } else { String::new() }));
+        for (name, (spell, level, modes)) in spells {
             let mut tags = sources.override_tags(AdmittedKind::Spell, spell);
             if caster.token == OVERRIDE_SOURCE && tags.is_empty() {
                 tags.push(super::override_tag(crate::character_ledger::OverrideFlag::SpellsOutsideClassList));
@@ -250,8 +296,21 @@ pub fn spells(sources: &SheetSources) -> SheetBlock {
             if modes.contains(&"Granted") {
                 tags.push("Granted".to_owned());
             }
+            let outside = off_list(spell, modes);
+            if outside && tags.is_empty() {
+                tags.push("not on the class list".to_owned());
+            }
+            let slots = level.and_then(|level| caster.per_day.get(&level)).map_or(0, |row| row.value);
+            let boxes = match level {
+                _ if outside => 0,
+                // A level-0 spell is not used up; a class with a spells-known table states no count for it.
+                Some(0) if slots > 0 || known_of(0).is_some_and(|row| row.value > 0) => 1,
+                Some(0) | None => 0,
+                Some(_) => slots,
+            };
+            let boxes = if boxes > 0 { boxes.to_string() } else { String::new() };
             let level = level.map_or_else(|| NO_VALUE.to_owned(), |level| level.to_string());
-            rows.push(SheetRow::new(spell.clone(), [level, components(spell)]).of_kind("spell").with_notes(tags));
+            rows.push(SheetRow::new(name, [level, components(spell), boxes]).of_kind("spell").with_notes(tags));
         }
     }
     if rows.is_empty() {

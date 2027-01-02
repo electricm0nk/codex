@@ -3374,8 +3374,9 @@ fn print_pf_blocks_money_prints_four_coin_boxes() {
 
 /// E3.3 (`decisions.md §23.4`, §23.7 Q3: section 2's daily spells list, custom and pets): the Spells
 /// block prints in its own look, per class: the class and its caster level, then per spell level a
-/// line of the save DC, the spells per day, the known / prepared counts and one **used** write-in box
-/// per spell per day; then the spell names by level in two columns. Every number is the engine's
+/// heading of the save DC, the spells per day and the known / prepared counts, and under it each spell
+/// on a line of its own, in two columns: a box per spell per day of that level (one at level 0), then
+/// its name. A caster who prepares has no boxes on the heading. Every number is the engine's
 /// `explanations` row (`class_chassis.<class>.caster_level`, `.spell_save_dc.spell_level_<n>`,
 /// `class_spell.<class>.total_spells_per_day.spell_level_<n>`). Custom and Pets print as compact
 /// tables in looks of their own. Elowen (Wizard 5: Light, Fireball) and Aldric (no spell), Letter and A4.
@@ -3393,7 +3394,7 @@ fn print_pf_blocks_spells_print_used_boxes_per_level() {
         .collect();
     per_day.sort();
     assert!(per_day.iter().any(|(level, _)| *level == 3), "Elowen has third-level slots: {per_day:?}");
-    let boxes: u64 = per_day.iter().map(|(_, count)| count.parse::<u64>().expect("a count")).sum();
+    let third_boxes = per_day.iter().find(|(level, _)| *level == 3).expect("third-level slots").1.clone();
     for paper in [Paper::Letter, Paper::A4] {
         let tag = format!("elowen {paper:?}");
         let printed = PrintRequest { paper, ..request(false, false, false) };
@@ -3418,10 +3419,11 @@ fn print_pf_blocks_spells_print_used_boxes_per_level() {
             assert_eq!(row.values[2], held, "{tag}: level {level}'s known / prepared (Light at 0, Fireball at 3)");
         }
         let names: Vec<(&str, &str)> = spells.rows.iter().filter(|row| row.kind == "spell").map(|row| (row.label.as_str(), row.values[0].as_str())).collect();
-        assert!(spells.rows.iter().filter(|row| row.kind == "spell").all(|row| row.values[2..].iter().all(String::is_empty)), "{tag}: a spell line holds its level and its component codes: {:?}", spells.rows);
+        assert!(spells.rows.iter().filter(|row| row.kind == "spell").all(|row| row.values[3..].iter().all(String::is_empty)), "{tag}: a spell line holds its level, its component codes and its boxes: {:?}", spells.rows);
         assert_eq!(names, vec![("Light", "0"), ("Fireball", "3")], "{tag}: the spell names by level");
         let fact = look_fact(&document, "spells-look");
-        assert_eq!((fact["boxes"].as_u64(), fact["columns"].as_u64()), (Some(boxes), Some(2)), "{tag}: one used box per spell per day, names in two columns: {fact}");
+        assert_eq!((fact["boxes"].as_u64(), fact["columns"].as_u64()), (Some(0), Some(2)), "{tag}: no box on a level's heading, spells in two columns: {fact}");
+        assert_eq!(fact["spell-boxes"], serde_json::json!([1, third_boxes.parse::<u64>().expect("a count")]), "{tag}: Light one box, Fireball one per third-level spell per day: {fact}");
 
         let text = pdf_text(&render(&root, &printed));
         let block = text_between(&text, "Spells Wizard", "Custom");
@@ -3429,7 +3431,7 @@ fn print_pf_blocks_spells_print_used_boxes_per_level() {
         let caster = class.values[0].clone();
         assert!(bare.contains(&format!("Casterlevel{caster}")), "{tag}: the caster level prints: {block}");
         let third = levels.iter().find(|row| row.label == "Level 3").expect("level 3");
-        let line: String = format!("Level3{}{}", third.values[0], third.values[1]);
+        let line: String = format!("Level3·DC{}·{}perday", third.values[0], third.values[1]);
         assert!(bare.contains(&line), "{tag}: level 3's DC and per day print on its line: {block}");
         assert_in_order(&bare, &["Light", "Fireball"]);
 
@@ -3465,8 +3467,9 @@ fn print_pf_blocks_spells_print_used_boxes_per_level() {
 }
 
 /// The printed spell page (`decisions.md §11` "No screen for the day's spells", D-19): per spell
-/// level the number per day and that many tick boxes; for a caster who knows spells, the number
-/// known (the engine's `spells_known` row) beside the count held; each spell with its component
+/// level the number per day; for a caster who knows spells, that many tick boxes and the number
+/// known (the engine's `spells_known` row) beside the count held; each spell with a tick box per
+/// spell per day of its level (none when the character has no slot of that level) and its component
 /// codes (the spell catalog's, as the Spells tab shows them); and a part "Spells from items" with
 /// each item spell's rule (the engine's `item_spell.*` row, verbatim) and one tick box per daily use.
 /// A wizard (Elowen), a 1st-level sorcerer who knows Magic Missile, and Aldric wearing a Helm of
@@ -3495,14 +3498,20 @@ fn print_pf_blocks_spell_page_prints_per_day_boxes_number_known_codes_and_item_s
         text
     };
 
-    // The wizard: each spell's codes; per level, the per-day count and that many tick boxes.
+    // The wizard: each book spell's codes and boxes; a 9th-level spell in the book of a wizard 5 has none.
     let elowen = seeded("spell-page-elowen", ELOWEN_ID);
+    let mut envelope = SavedCharacterStore::load(&elowen).expect("the seed's envelope loads");
+    envelope.character_input.chosen.spells_selected.push(SpellSelection { spell_id: "Wish".to_owned(), source_class_id: "class:wizard".to_owned(), acquisition_mode: AcquisitionMode::Known });
+    SavedCharacterStore::save(&envelope, &elowen).expect("the wizard saves");
     let (document, spells) = block_of(&elowen);
     let fireball = spells.rows.iter().find(|row| row.kind == "spell" && row.label == "Fireball").expect("Fireball's line");
     assert_eq!(fireball.values[..2], ["3".to_owned(), codes("Fireball")], "the wizard's spell line: its level and component codes");
-    let per_day: u64 = spells.rows.iter().filter(|row| row.kind == "level").filter_map(|row| row.values[1].parse::<u64>().ok()).sum();
+    let third = spells.rows.iter().find(|row| row.kind == "level" && row.label == "Level 3").expect("the level-3 line").values[1].clone();
+    assert_eq!(fireball.values[2], third, "one tick box per third-level spell per day");
+    let wish = spells.rows.iter().find(|row| row.kind == "spell" && row.label == "Wish").expect("Wish's line");
+    assert_eq!((wish.values[0].as_str(), wish.values[2].as_str()), ("9", ""), "no box above the castable levels");
     let fact = look_fact(&document, "spells-look");
-    assert_eq!(fact["boxes"].as_u64(), Some(per_day), "one tick box per spell per day: {fact}");
+    assert_eq!(fact["boxes"].as_u64(), Some(0), "a caster who prepares has no box on a level's heading: {fact}");
     let text = printed(&elowen, "spell-page-wizard");
     assert!(text.split_whitespace().collect::<String>().contains(&format!("Fireball({})", codes("Fireball")).replace(' ', "")), "the codes print beside the name: {text}");
 
@@ -3516,13 +3525,16 @@ fn print_pf_blocks_spell_page_prints_per_day_boxes_number_known_codes_and_item_s
     SavedCharacterStore::save(&envelope, &sorcerer).expect("the sorcerer saves");
     let loaded = load_saved_character_at_root(&sorcerer).expect("the sorcerer loads");
     let known = loaded.explanations.iter().find(|row| row.id == "class_chassis.sorcerer.spontaneous.spells_known.spell_level_1").expect("the engine's spells-known row at level 1").value;
-    let (_, spells) = block_of(&sorcerer);
+    let (document, spells) = block_of(&sorcerer);
     let level_one = spells.rows.iter().find(|row| row.kind == "level" && row.label == "Level 1").unwrap_or_else(|| panic!("a level-1 line: {:?}", spells.rows));
     let dc = loaded.explanations.iter().find(|row| row.id == "class_chassis.sorcerer.spontaneous.spell_save_dc.spell_level_1").expect("the engine's save DC row at level 1").value;
     assert_eq!(level_one.values[0], dc.to_string(), "the sorcerer's level-1 save DC is the engine's row");
     assert_eq!(level_one.values[2], format!("1 of {known} / 0"), "the sorcerer's level 1: 1 known of the engine's {known}, none prepared");
     let missile = spells.rows.iter().find(|row| row.kind == "spell" && row.label == "Magic Missile").expect("Magic Missile's line");
-    assert_eq!(missile.values[..2], ["1".to_owned(), codes("Magic Missile")]);
+    let slots = loaded.explanations.iter().find(|row| row.id == "class_chassis.sorcerer.spontaneous.total_spells_per_day.spell_level_1").expect("the engine's per-day row at level 1").value;
+    assert_eq!(missile.values[..3], ["1".to_owned(), codes("Magic Missile"), slots.to_string()], "a known spell's line: level, codes, a box per spell per day");
+    let fact = look_fact(&document, "spells-look");
+    assert_eq!((fact["boxes"].as_u64(), &fact["spell-boxes"]), (u64::try_from(slots).ok(), &serde_json::json!([slots])), "a caster who knows spells keeps the heading's boxes: {fact}");
     let text = printed(&sorcerer, "spell-page-sorcerer");
     assert!(text.contains(&format!("1 of {known} / 0")), "the number known prints: {text}");
 
@@ -3543,6 +3555,72 @@ fn print_pf_blocks_spell_page_prints_per_day_boxes_number_known_codes_and_item_s
     assert_eq!(fact["item-boxes"].as_u64(), Some(u64::try_from(rule.value).expect("uses")), "one tick box per daily use: {fact}");
     let text = printed(&helmed, "spell-page-item");
     assert_in_order(&text, &["Spells", "Spells from items", &rule.detail]);
+}
+
+/// A caster who prepares from the whole class list (a Druid 11) on the printed spell page: one line
+/// per spell of the class list at each castable level, each with a box per spell per day of its level
+/// (one at level 0), and no boxes on the headings. A held spell of the list prints once; a held spell
+/// off the list prints with no box, and no note says the class has no list. The list is never the
+/// character's own picks: the saved picks and the Spellbook hold the three held spells only. No
+/// stand-in name prints, and Typst raises no diagnostic on either paper.
+///
+/// Does not cover: domain and spirit slots, and spells an archetype or a feat adds to the list.
+#[test]
+fn print_pf_blocks_a_caster_who_knows_the_whole_list_prints_each_spell_with_its_boxes() {
+    use codex::rules_core::character_input::{AcquisitionMode, CharacterClassLevel, SpellSelection};
+    use codex::rules_core::rules_catalog::class_spell_levels::class_spell_list_entries;
+    use codex::saved_character::local_store::SavedCharacterStore;
+    let root = seeded("spell-page-druid", ALDRIC_ID);
+    let mut envelope = SavedCharacterStore::load(&root).expect("the seed's envelope loads");
+    envelope.character_input.chosen.class_levels = vec![CharacterClassLevel { class_id: "class:druid".to_owned(), level: 11 }];
+    envelope.character_input.chosen.selected_feats.clear();
+    envelope.character_input.chosen.ability_scores.wisdom = 18;
+    envelope.character_input.chosen.selected_choices.extend(codex::rules_core::class_seeds::canonical_seeds_for("druid", 11).0);
+    envelope.character_input.chosen.spells_selected = ["Call Lightning", "Fireball", "Wish"]
+        .map(|spell| SpellSelection { spell_id: spell.to_owned(), source_class_id: "class:druid".to_owned(), acquisition_mode: AcquisitionMode::Known })
+        .to_vec();
+    SavedCharacterStore::save(&envelope, &root).expect("the druid saves");
+    let list = class_spell_list_entries("class:druid").expect("the druid's list");
+    assert!(list.iter().any(|(key, _)| *key == "Call Lightning") && !list.iter().any(|(key, _)| matches!(*key, "Fireball" | "Wish")), "one held spell on the list, two off it");
+
+    let document = sheet_document_at_root(&root, &request(true, false, false)).expect("the document builds");
+    let block = |id: &str| document.blocks.iter().find(|block| block.id == id).unwrap_or_else(|| panic!("the {id} block"));
+    let of_kind = |kind: &str| block("spells").rows.iter().filter(|row| row.kind == kind).collect::<Vec<_>>();
+    let loaded = load_saved_character_at_root(&root).expect("the druid loads");
+    let per_day = |level: u8| loaded.explanations.iter().find(|row| row.id.contains("druid.") && row.id.ends_with(&format!(".total_spells_per_day.spell_level_{level}"))).unwrap_or_else(|| panic!("the engine's per-day row at level {level}")).value;
+    let lines = of_kind("spell");
+    let (off_list, lines): (Vec<_>, Vec<_>) = lines.into_iter().partition(|row| row.notes.iter().any(|note| note == "not on the class list"));
+    for level in 0..=6u8 {
+        let at: Vec<_> = lines.iter().filter(|row| row.values[0] == level.to_string()).collect();
+        assert_eq!(at.len(), list.iter().filter(|(_, listed)| *listed == level).count(), "level {level}: a line per spell of the list");
+        let boxes = if level == 0 { 1 } else { per_day(level) };
+        assert!(boxes > 0 && at.iter().all(|row| row.values[2] == boxes.to_string()), "level {level}: {boxes} boxes on each line");
+        let heading = of_kind("level").into_iter().find(|row| row.label == format!("Level {level}")).expect("the level's heading");
+        assert_eq!(heading.values[1..], [per_day(level).to_string(), at.len().to_string(), String::new()], "level {level}: per day, known, and no boxes on the heading");
+    }
+    assert!(lines.iter().all(|row| row.values[0].parse::<u8>().is_ok_and(|level| level <= 6)), "no spell of the list above the castable levels");
+    // Fireball's level is another class's, so the druid's 3rd-level slots give it no box.
+    let off: Vec<_> = off_list.iter().map(|row| (row.label.as_str(), row.values[0].as_str(), row.values[2].as_str())).collect();
+    assert_eq!(off, [("Fireball", "3", ""), ("Wish", "9", "")], "a held spell off the list prints, with no box");
+    assert!(of_kind("class")[0].notes.is_empty(), "the druid has a list: {:?}", of_kind("class")[0].notes);
+
+    assert_eq!(loaded.spells_selected.len(), 3, "the list is not the character's picks");
+    assert_eq!(block("spellbook").rows.iter().filter(|row| row.kind == "spell").count(), 3, "the Spellbook holds the held spells only");
+
+    let fact = look_fact(&document, "spells-look");
+    let boxes: Vec<u64> = of_kind("spell").iter().map(|row| row.values[2].parse().unwrap_or(0)).collect();
+    assert_eq!((fact["boxes"].as_u64(), &fact["spell-boxes"]), (Some(0), &serde_json::json!(boxes)), "the look draws each line's boxes");
+    // The names are all different, so a player can tell two lines apart, and none is a stand-in.
+    let names: std::collections::BTreeSet<&str> = lines.iter().map(|row| row.label.as_str()).collect();
+    assert_eq!(names.len(), lines.len(), "each line has a name of its own");
+    for paper in [Paper::Letter, Paper::A4] {
+        let pdf = render(&root, &PrintRequest { paper, ..request(false, false, false) });
+        keep_pdf(&format!("spell-page-druid-{paper:?}"), &pdf);
+        println!("druid 11 {paper:?}: {} pages", page_count(&pdf));
+        let bare = pdf_text(&pdf).split_whitespace().collect::<String>().to_lowercase().replace('-', "");
+        assert!(!bare.contains("codexnamedunit"), "{paper:?}: no stand-in name prints");
+        assert!(bare.contains("gozreh'strident") || bare.contains("gozreh\u{2019}strident"), "{paper:?}: the converted rule's name prints for a stand-in key");
+    }
 }
 
 /// A psionic class on the printed spell page: under the Psion's line, its power point total (the
@@ -3569,7 +3647,7 @@ fn print_pf_blocks_spell_page_prints_a_psions_power_points_with_a_box_per_point(
     let document = sheet_document_at_root(&root, &request(false, false, false)).expect("the document builds");
     let spells = document.blocks.iter().find(|block| block.id == "spells").expect("the Spells block");
     let line = spells.rows.iter().find(|row| row.kind == "powers").unwrap_or_else(|| panic!("a power points line: {:?}", spells.rows));
-    assert_eq!((line.label.as_str(), line.values.clone()), ("Power points per day", vec![points.to_string(), format!("1 of {known}"), highest.to_string()]));
+    assert_eq!((line.label.as_str(), &line.values[..3]), ("Power points per day", &[points.to_string(), format!("1 of {known}"), highest.to_string()][..]));
     let printed = spells.rows.iter().find(|row| row.kind == "spell" && row.label == power).unwrap_or_else(|| panic!("{power}'s line: {:?}", spells.rows));
     assert_eq!(printed.values[0], "1", "{power} at power level 1");
     // The powers known is the one cap (the line above): the class record's per-level known table
@@ -3618,7 +3696,7 @@ fn print_pf_blocks_spell_page_prints_an_archetypes_granted_casting_class() {
         let classes: Vec<&str> = spells.rows.iter().filter(|row| row.kind == "class").map(|row| row.label.as_str()).collect();
         assert_eq!(classes, ["Psychic detective"], "level {level}: the granted class's line, no Investigator line");
         let level_one = spells.rows.iter().find(|row| row.kind == "level" && row.label == "Level 1").unwrap_or_else(|| panic!("level {level}: a level-1 line: {:?}", spells.rows));
-        assert_eq!(level_one.values[1..], [per_day.to_string(), format!("1 of {known} / 0")], "level {level}: the engine's per day and spells known");
+        assert_eq!(level_one.values[1..3], [per_day.to_string(), format!("1 of {known} / 0")], "level {level}: the engine's per day and spells known");
         if level == 4 {
             let pdf = render(&root, &request(false, false, false));
             keep_pdf("spell-page-psychic-detective", &pdf);
@@ -3659,7 +3737,7 @@ fn assert_monster_tabled_caster_prints_its_spell_rows(slug: &str, prefix: &str, 
     let classes: Vec<&str> = spells.rows.iter().filter(|row| row.kind == "class").map(|row| row.label.as_str()).collect();
     assert_eq!(classes, [super::words_of(slug)], "{slug}: the caster's line");
     let level_one = spells.rows.iter().find(|row| row.kind == "level" && row.label == "Level 1").unwrap_or_else(|| panic!("{slug}: a level-1 line: {:?}", spells.rows));
-    assert_eq!(level_one.values[1..], [per_day.to_string(), format!("1 of {known} / 0")], "{slug}: the engine's per day and spells known");
+    assert_eq!(level_one.values[1..3], [per_day.to_string(), format!("1 of {known} / 0")], "{slug}: the engine's per day and spells known");
     assert!(spells.rows.iter().any(|row| row.kind == "spell" && row.label == spell), "{slug}: {spell}'s line: {:?}", spells.rows);
 }
 
