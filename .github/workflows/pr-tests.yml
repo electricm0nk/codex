@@ -309,7 +309,8 @@ jobs:
       - name: Run desktop slow-tier tests
         run: python3 -u scripts/slow_tier.py run desktop --part ${{ matrix.part }}/2
 
-  # Every Python test of scripts/. No other gate runs them all, and no verify.sh stage does either.
+  # The Python tests of scripts/tests and of the character import parity harness. No other gate runs them all, and no
+  # verify.sh stage does either. scripts/tranche/tests runs in release-tooling-tests.yml.
   script-tests:
     name: Test scripts (Python)
     needs: changes
