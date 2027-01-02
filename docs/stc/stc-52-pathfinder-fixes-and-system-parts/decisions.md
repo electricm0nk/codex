@@ -419,7 +419,7 @@ E5.3 writes `artifacts/epic_5/split-plan.md` and `docs/architecture/parts.md`. T
 
 The scout's main finding, which the plan must face: shared code, not data, blocks parallel sessions. By its replay,
 563 of 1,091 commits since 2026-12-01 touched a shared part. Run again at package build, from the scout's own folder:
-`python3 replay.py`, third printed line (the rows whose second value is `True` sum to 563). The copy of that script in
+`python3 replay.py`, fourth printed line (the rows whose second value is `True` sum to 563). The copy of that script in
 `artifacts/cycle_0/scout-tools/owner-map-draft/` prints the same only after the third system's folder word is put
 back in its map, where `<t3>` stands for it.
 
