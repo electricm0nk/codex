@@ -1,9 +1,9 @@
 import subprocess,sys,tomllib
 from collections import Counter
-sys.path.insert(0,'.')
+import os;sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)))  # run from the repo root
 import owner_map as M
 import subprocess;R=subprocess.run(['git','rev-parse','--show-toplevel'],capture_output=True,text=True).stdout.strip()
-log=subprocess.run(["git","-c","diff.renameLimit=0","-C",R,"log","--since=2026-12-01","--until=2027-01-02","--no-merges","--no-renames","--format=\x01%h","--name-only"],capture_output=True,text=True).stdout
+log=subprocess.run(["git","-c","diff.renameLimit=0","-C",R,"log","--since=2026-12-01T00:00:00Z","--until=2027-01-02T00:00:00Z","--no-merges","--no-renames","--format=\x01%h","--name-only"],capture_output=True,text=True).stdout
 COLL={"docs/testing/test-inventory.md","docs/testing/test-inventory.tsv","docs/testing/ui-smoke-inventory.md","apps/desktop/scripts/ui-smoke/spec.json"}
 kind={p["name"].split(":")[0]:p["kind"] for p in M.MAP}
 a=Counter();b=Counter();sh=Counter();pair=Counter();n=0;shf=Counter();code=0;hub=0

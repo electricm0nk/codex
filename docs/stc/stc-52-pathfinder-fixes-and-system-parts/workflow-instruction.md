@@ -17,7 +17,8 @@ date: 2027-01-02
 Words used: **card** = one unit of work of `epic-breakdown.md`, section 4. **Lead** = the session that runs the
 package. **Door** = `scripts/run_tests.sh`. **Picker** = `scripts/affected_tests.py`. **Receipt** = the card's record
 of what it did, section 8. **P cards** = the six cards for the operator's problems P1 to P5: E1.1, E1.2, E2.1, E2.2,
-E2.3, E2.4. **Checkpoint** = one of the four fixed times of ruling 12, section 10.
+E2.3, E2.4. **Checkpoint** = one of the four fixed times of ruling 12, section 10. **Planning cut-off** = the fixed rule of
+section 10 that moves the open planning cards when E7.1 is complete.
 
 ## 0. Package at a glance
 
@@ -65,13 +66,19 @@ The column "At package build" is what the command printed on 2027-01-02 UTC in t
 
 - **Ready.** A card is dispatched only when: every card in its `depends_on` is `Done` in YouTrack; no card of its
   "Never at the same time as" line is `In Progress`; it is not listed in `progress.md`, "Open blockers"; and no
-  checkpoint has moved it out.
+  checkpoint has moved it out. One wait is met in another way: E7.2's wait for E4.3 is met when E4.3's receipt says
+  `partial` and its "Remainder" names item 5 only (section 8). A card that a checkpoint or the planning cut-off
+  moved is taken out of every `depends_on` list by the lead in the same step, so it holds no one.
+- **The start list keeps this rule.** E1.1 and E3.5 are not on each other's line. E3.5 starts on its own files and
+  takes `character_hub.rs` only by the lead's turn, after E1.1.
 - **Order when more cards are ready than lanes.** First goal first: P cards, then E3, then E4, then E5 and E6
   (`decisions.md` D-2). The first goal always gets a free lane before the second.
 - **Lanes.** At most 8 card agents at one time (the lead's pick: it is the size of the start list of
   `epic-breakdown.md`, section 1). At most 3 of them hold cargo at one time; the door enforces that, not the lead.
-- **One holder per shared file.** The waits and the "Never at the same time as" lines hold the order of every file
-  of `epic-breakdown.md`, section 3. `apps/desktop/src-tauri/src/character_hub.rs` is held by one card at a time, in
+- **One holder per file that is held by turn.** The waits and the "Never at the same time as" lines hold the order
+  of every file of `epic-breakdown.md`, section 3, that has an order (`->`). The rows marked "shared by merge" are
+  not held by turn: two architecture pages, the test inventory and `progress.md`. Cards that write them may run at
+  the same time; each edits its own lines and solves a conflict at its merge (section 5). `apps/desktop/src-tauri/src/character_hub.rs` is held by one card at a time, in
   the order E1.1, E3.5 (only if its probe needs the file), E3.3, E3.4. The lead gives the turn for a file; a card
   does not take it.
 - **Models.** The tier column of `epic-breakdown.md`, section 1. Every `agent()` call sets `model` by name: `opus`
@@ -91,11 +98,12 @@ The column "At package build" is what the command printed on 2027-01-02 UTC in t
 ```text
 STC-52, card <card id> = <CODEX-n>. Package: docs/stc/stc-52-pathfinder-fixes-and-system-parts/. Read AGENTS.md first.
 Then read only: your card in YouTrack and in epic-breakdown.md section 4; epic-breakdown.md section 3; the
-decisions.md entries your card names; the scout record your card names; workflow-instruction.md sections 4 to 9.
+decisions.md entries your card names; the scout record your card names; your card's row of
+acceptance-and-verification.md section 1, with the short forms above it; workflow-instruction.md sections 4 to 9.
 You are the only writer in your own tree. You get one turn.
  1. YouTrack start: get_issue <CODEX-n>. If it is Done, or progress.md "Open blockers" lists your card, stop and tell
     the lead. Else set State = In Progress and comment "Started. Worktree stc52-<key>. Base <short SHA of
-    origin/tranche-52>." A tag needs-todd alone does not stop you: the questions O-1 to O-14 carry it, and you work
+    origin/tranche-52>." A tag needs-todd alone does not stop you: the questions O-1 to O-15 carry it, and you work
     on the pick that decisions.md "Open for the operator" names. Never print the key.
  2. Own tree, from the tranche-52 worktree: git fetch origin && git worktree add ../stc52-<key> -b stc52/<key>
     origin/tranche-52. Work only in that tree. Check the base, with an exit code, not by eye:
@@ -119,7 +127,11 @@ You are the only writer in your own tree. You get one turn.
     (E5.3, E6.2, E6.3, E6.5) has no red step and says so.
  7. Tests. Start with python3 scripts/affected_tests.py --base origin/tranche-52 and paste its output in the receipt.
     It prints commands and runs nothing; it searches by name and can miss a test. Run what it prints, plus the
-    "Tests" lines of your card, plus what you know reads your change. Where they run:
+    "Tests" lines of your card, plus what you know reads your change.
+    Front end: a new worktree has no node_modules. Before your first npm command, once:
+    (cd apps/desktop && (test -d node_modules || npm ci --silent)). An npm test or typecheck that fails before
+    this install is not a red test: the runner prints FAIL for every file when tsx is missing.
+    Where they run:
     - Fast lane, tried first, only for a cargo run that reads no operator sample: commit, then
       LEASE_WAIT=60 ~/.local/bin/stc50-lease <the cargo command> (LEASE_TARGET=desktop for the desktop crate). It
       sends the HEAD commit only to test-01 or test-02; files written there are lost. Exit 75 (no machine) or exit
@@ -196,7 +208,9 @@ export const meta = { name: 'stc-52', description: 'STC-52 Pathfinder fixes and 
 
 The result of each call is checked against the receipt on `origin/tranche-52` and the card in YouTrack (section
 2.4), never against the agent's prose. A card whose receipt is `partial` is dispatched again with the remainder as
-its task. A `blocked-escalated` card waits for the operator; the cards that do not depend on it go on.
+its task. Not so a card that is `partial` by plan (section 8): E4.3 with only item 5 open is not dispatched again;
+its item 5 is done by the lead in E7.3. E3.5 with the pick screen open is not dispatched again before the
+operator's answer. A `blocked-escalated` card waits for the operator; the cards that do not depend on it go on.
 
 ### 2.4 The lead's reconcile (after every card, and at resume)
 
@@ -222,7 +236,7 @@ its task. A `blocked-escalated` card waits for the operator; the cards that do n
 
 Two kinds, and they differ.
 
-- **A question with a pick (O-1 to O-14, `decisions.md`, "Open for the operator").** It is a comment on its card,
+- **A question with a pick (O-1 to O-15, `decisions.md`, "Open for the operator").** It is a comment on its card,
   and the card carries the tag `needs-todd` so that the operator sees it. The card is dispatched all the same and
   works on the pick. The receipt and the release notes name the pick. When the operator answers, the lead copies the
   answer into `progress.md`, "Operator replies", with its date, writes it in `decisions.md`, and takes the tag off
@@ -291,8 +305,12 @@ The full text is `technical-requirements.md`, "Prerequisites" and "Test lanes".
 - The card agent lands its own branch: `git fetch origin && git merge --no-edit origin/tranche-52 && git push origin
   HEAD:tranche-52`. A merge, never a rebase, never a force push. On a rejected push, repeat fetch, merge, push, up
   to 5 times; then stop and report.
-- Files with more than one owner land in the order of `epic-breakdown.md`, section 3. The waits make that order:
-  the next holder is not dispatched before the last one is `Done`.
+- Files with more than one owner that are held by turn land in the order of `epic-breakdown.md`, section 3. The
+  waits and the "Never at the same time as" lines make that order: the next holder is not dispatched before the
+  last one is `Done`.
+- Files shared by merge (`docs/architecture/desktop-app.md`, `docs/architecture/testing.md`, the test inventory,
+  `progress.md`) have no order. Cards that write them may run at the same time. Each edits only its own lines; the
+  card that merges second solves the conflict at its merge and keeps the other card's lines.
 - **`docs/testing/test-inventory.tsv` is merged by the card that adds the row,** at its own merge, after a fetch
   (`decisions.md` D-22). It adds its row and runs `python3 scripts/test_inventory.py render` and
   `python3 scripts/test_inventory.py check`. On a conflict it takes the branch's file, adds its row again and renders
@@ -384,7 +402,9 @@ The three statuses:
 
 Needing more time is `partial`, never `blocked-escalated`. A `partial` whose parts do not sum to its total is a
 `complete` claim in disguise, and the lead sends it back. Two cards are `partial` by plan until closure: E4.3 (its
-last proof needs the package pull request) and E3.5 if its probe finds that a pick screen must be built.
+last proof needs the package pull request) and E3.5 if its probe finds that a pick screen must be built. Neither is
+dispatched again for that remainder (section 2.3). E4.3's planned `partial` meets E7.2's wait (section 2.1). For
+E3.5 the lead asks the operator at once, and checkpoint C2 counts it apart (section 10).
 
 ## 9. Blockers, and the one planned deferral
 
@@ -423,8 +443,8 @@ origin/tranche-52`. The receipts are read on the branch, not in a card's tree.
 |---|---|---|---|
 | C0 | Saturday 2027-01-02 11:00 | `grep -c -E '^- \*\*Status:\*\* complete' docs/stc/stc-52-pathfinder-fixes-and-system-parts/artifacts/epic_2/E2.1_cycle_receipt.md` | it prints `1` |
 | C1 | Saturday 2027-01-02 17:00 | `for c in E1.1 E1.2 E2.1 E2.2 E2.3 E2.4; do grep -l -E '^- \*\*Status:\*\* complete' docs/stc/stc-52-pathfinder-fixes-and-system-parts/artifacts/epic_${c:1:1}/${c}_cycle_receipt.md 2>/dev/null; done \| wc -l` | it prints `4` or more (of the 6 P cards) |
-| C2 | Saturday 2027-01-02 23:00 | `for c in E1.1 E1.2 E2.1 E2.2 E2.3 E2.4 E3.1 E3.2 E3.3 E3.4 E3.5; do grep -l -E '^- \*\*Status:\*\* complete' docs/stc/stc-52-pathfinder-fixes-and-system-parts/artifacts/epic_${c:1:1}/${c}_cycle_receipt.md 2>/dev/null; done \| wc -l` | it prints `11` (every card of E1, E2 and E3) |
-| C3 | Sunday 2027-01-03 04:00 | `gh pr list --head tranche-52 --base develop --json number,state` | it lists one open pull request |
+| C2 | Saturday 2027-01-02 23:00 | `for c in E1.1 E1.2 E2.1 E2.2 E2.3 E2.4 E3.1 E3.2 E3.3 E3.4 E3.5; do grep -l -E '^- \*\*Status:\*\* complete' docs/stc/stc-52-pathfinder-fixes-and-system-parts/artifacts/epic_${c:1:1}/${c}_cycle_receipt.md 2>/dev/null; done \| wc -l` | it prints `11` (every card of E1, E2 and E3); or `10`, when the one missing is E3.5 and `grep -c -E '^- \*\*Status:\*\* partial' docs/stc/stc-52-pathfinder-fixes-and-system-parts/artifacts/epic_3/E3.5_cycle_receipt.md` prints `1` (partial by plan) |
+| C3 | Sunday 2027-01-03 06:00 | `gh pr list --head tranche-52 --base develop --json number,state` | it lists one open pull request |
 
 **If a checkpoint fails.**
 
@@ -435,24 +455,35 @@ origin/tranche-52`. The receipts are read on the branch, not in a card's tree.
   1. No card of E5 or E6 is dispatched any more. A planning agent that still runs is told to commit, push its card
      branch (not `tranche-52`) and end `partial`.
   2. Every card of E5 and E6 that is not `Done` moves to STC-53. So does every E4 card that is not yet `In
-     Progress`. An E4 card that is `In Progress` finishes. Work that is merged stays merged. The lead does not pick
+     Progress`: that part is the lead's widening of ruling 12, question O-15 (`decisions.md` D-3); if the operator
+     has answered "no", no E4 card moves here. An E4 card that is `In Progress` finishes. Work that is merged stays merged. The lead does not pick
      single planning cards to finish.
   3. For each moved card, in one step: off the Epic, off the board, tag `STC-53-intake`, a comment with the
      checkpoint, the count and the branch that holds its work (or "no branch").
   4. An intake card that a moved card served (for example CODEX-521, CODEX-525 or CODEX-178 for an E4 card) is
      opened again and gets the tag `STC-53-intake`.
   5. The lead adds each moved card to `later_package` of `card-plan.json`, takes it out of `epic-breakdown.md` and
-     `youtrack.md`, runs `plan_check.py check` and `breakdown-check`, and takes E5.2 out of E4.3's waits if E4.3
-     stays.
+     `youtrack.md`, takes it out of every `depends_on` and `collides_with` list that names it (E7.2's waits; E5.2 on
+     E4.3's line if E4.3 stays), and runs `plan_check.py check` and `breakdown-check`.
   6. One retro event: `RETRO_ACTOR=stc52-lead python3 scripts/retro.py deferral ...` with the checkpoint as its
      cause (`python3 scripts/retro.py help deferral` for the fields).
   7. One message to the operator: which checkpoint, the count, what moved, what stays.
+- **The planning cut-off (a fixed rule; no test has to fail).** In the reconcile in which E7.1's receipt says
+  `complete`, before E7.2 is dispatched: the lead runs
+  `for c in E5.1 E5.2 E5.3 E5.4 E6.1 E6.2 E6.3 E6.4 E6.5; do grep -q -E '^- \*\*Status:\*\* complete' docs/stc/stc-52-pathfinder-fixes-and-system-parts/artifacts/epic_${c:1:1}/${c}_cycle_receipt.md 2>/dev/null || echo $c; done`.
+  Every card it prints moves to STC-53 as one block, by steps 1 to 7 of C1. An E4 card that is not yet `In
+  Progress` moves with it (O-15); one that is `In Progress` finishes and E7.2 waits for it. If it prints nothing,
+  nothing moves. The lead writes the printed list in `progress.md`, "Checkpoints", row "cut-off".
+- **E3.5 `partial` by plan:** when that receipt lands the lead asks the operator at once (tag `needs-todd`, an entry
+  in "Open blockers"): build the pick screen in STC-52, or move the rest to STC-53. C2 counts it apart (the table
+  above); it does not drop the planning.
 - **C2 fails:** no new card starts. The planning is dropped as at C1 if it still runs. A P card that is open keeps
   every free agent until it is `Done`; it never moves. For each open card of E3 the lead asks the operator, with the
   tag `needs-todd` and an entry in "Open blockers": hold the close for it, or move it to STC-53. Until the answer
   comes the card goes on. E7.1 starts on what is merged: the lead takes out of its waits every card that is not
   `Done` and is not a P card.
-- **C3 fails:** the lead tells the operator the new time and what is open.
+- **C3 fails:** the lead tells the operator the new time and what is open. For each E4 card that still holds E7.2
+  the lead asks the operator (tag `needs-todd`): hold the close for it, or move it.
 
 The lead writes each checkpoint in `progress.md`, "Checkpoints": the time it ran (`date -u`), the printed number,
 pass or fail, and what was done. The first goal never moves at a checkpoint.
@@ -473,18 +504,22 @@ The lead, in the reconcile after the epic's last card:
 
 In order; each card waits for the one before.
 
-1. **E7.1:** the scan first. Every card it waits for is `Done`, found cards included; a card that moved at a
-   checkpoint is off the Epic. If a card is short, E7.1 stops and reports with the command that shows it; it opens
-   nothing. Then the screen-test rows for every changed screen, and the one long local run of the package: the
+1. **E7.1:** the scan first. It waits for every card of E1, E2 and E3 and for E4.1. Each is `Done`, found cards
+   included; a card that moved at a checkpoint is off the Epic. If a card is short, E7.1 stops and reports with
+   the command that shows it; it opens nothing. When E7.1 is `complete` the lead runs the planning cut-off
+   (section 10) before it dispatches E7.2. Then the screen-test rows for every changed screen, and the one long local run of the package: the
    changed and new rows once, on the final code (`decisions.md` D-39). It runs in the background with a log file.
-2. **E7.2:** the architecture docs against the code; `release-notes.md` of this package, with the seven sections
+2. **E7.2:** it waits for E7.1 and for every card of E4, E5 and E6 that is still in the plan (E4.3 by its planned
+   `partial`). So no card lands after the notes are written. Then: the architecture docs against the code; `release-notes.md` of this package, with the seven sections
    the validator wants and, if E6.4 is `Done`, the section `## What changed for a player` with its one block
    `json player-changes` (ruling 10); the version surfaces at `0.52.0` and `docs/stc/current-release.json` on this
    package; `later_package` complete. The notes are written before the pull request opens: the check of the pull
    request reads them. No long run follows it.
 3. **E7.3, done by the lead** (it writes no shipping code; the lead may give the branch sweep to a `haiku` or
    `sonnet` agent):
-   - the board: every card `Done`, or moved with the tag `STC-53-intake` and off the Epic and the board;
+   - the board: every card `Done`, or moved with the tag `STC-53-intake` and off the Epic and the board. The check
+     before the pull request opens: the YouTrack search `subtask of: <the Epic> State: -Done` lists E4.3 and
+     nothing else;
    - the retrospective `docs/retro/stc-52-pathfinder-fixes-and-system-parts-retrospective.md` from
      `python3 scripts/retro.py summary --since 2027-01-01`, with a section on how the YouTrack steps worked and a
      line for CODEX-473, cited from `references/README.md` in the same commit;
@@ -494,7 +529,8 @@ In order; each card waits for the one before.
      prints nothing;
    - the pull request `tranche-52 -> develop`, with the line `Write-scope: lead <reason>` in its body if E5.2 is
      `Done` (`decisions.md` D-28); E4.3's last proof on it (one scratch commit with a failing script test turns the
-     check red, then it is reverted);
+     check red, then it is reverted); then E4.3's receipt says `complete` and its card goes to `Done`, before the
+     merge. That is three runs of the check: green, red, green;
    - the merge by the lead with `scripts/merge_pr.sh <n>` once `gh pr checks <n>` is green. A red check is a
      blocker: the lead reads every failed job by name before it calls a failure environmental;
    - the build watch: `gh run list -w publish-tester-release.yml -L 1`, then `gh run watch <id>`, to green;

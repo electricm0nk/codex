@@ -245,7 +245,10 @@ picks past the guard, so old and imported characters load.
 **Weapon feats that follow another feat (E3.4).** The list for Weapon Specialization and Greater Weapon Focus is the
 weapons of the character's Weapon Focus picks. The list for Greater Weapon Specialization is the weapons of the
 Weapon Specialization picks. The list function now needs the character's picks, so its two call sites in
-`character_hub.rs` change. Creation, the sheet and level-up use the same list.
+`character_hub.rs` change. The request from the front end changes too: today `listWeaponTargetsForFeat` carries only
+the Exotic Weapon Proficiency picks (`grep -n exoticPicks apps/desktop/src/boundary/listWeaponTargets.ts`), so the
+create form and the sheet must send the picks of the followed feat. Creation, the sheet and level-up use the same
+list.
 
 **The gnome's Knowledge skill (E3.5).** The card starts with a probe: on a saved gnome with the Academician trait,
 which parts does Knowledge (engineering) show, and is there a place to name the skill? The cause is half open
@@ -339,7 +342,10 @@ owns = ["apps/desktop/src-tauri/src/main.rs"]
 - **Where it runs.** In the dispatch prefix: before the first commit and before each push. In the job `changes` of
   the PR check: it reads a line `Write-scope: <parts>` from the pull request body. `Write-scope: lead <reason>`
   passes for a join or a package pull request. No line fails and says what to add. The body is untrusted text: it
-  reaches the script by an environment variable only.
+  reaches the script by an environment variable only. The job reads the body fresh at run time with `gh api`, as
+  it already reads the file list (`grep -n 'gh api' .github/workflows/pr-tests.yml`), not from the event payload.
+  The workflow has no `types:` line, so an edit of the body starts no run; after the session adds the line, a
+  re-run of the job sees it.
 - **No git hook** (`decisions.md` D-28).
 - **In STC-52 the check is built, not yet used on the cards.** The cards of this package are held apart by the
   serial-files table. STC-53 is its first real use.

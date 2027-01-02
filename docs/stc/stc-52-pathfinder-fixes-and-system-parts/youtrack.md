@@ -21,12 +21,12 @@ Card status lives only in YouTrack (`https://trantor.youtrack.cloud`, project `C
 | `depends on` links | one per wait of section 2 |
 | `relates to` links | one per entry of the last column of section 2 |
 | Tag `STC-53-intake` | new; shared with user `todd` (read and tag) |
-| Questions O-1 to O-14 | one comment per question on each of its cards, and the tag `needs-todd` on the card (section 3.3) |
+| Questions O-1 to O-15 | one comment per question on each of its cards, and the tag `needs-todd` on the card (section 3.3) |
 
-Counts the cards step must see, each from the card plan: 26 work cards in 7 epics (`python3 -c "import json;d=json.load(open('docs/stc/stc-52-pathfinder-fixes-and-system-parts/artifacts/cycle_0/card-plan.json'));print(len(d['epics']), d['card_count']['all'])"` prints `7 26`); 31
+Counts the cards step must see, each from the card plan: 26 work cards in 7 epics (`python3 -c "import json;d=json.load(open('docs/stc/stc-52-pathfinder-fixes-and-system-parts/artifacts/cycle_0/card-plan.json'));print(len(d['epics']), d['card_count']['all'])"` prints `7 26`); 46
 `depends on` links and 12 `relates to` links to intake cards
 (`python3 -c "import json,re;d=json.load(open('docs/stc/stc-52-pathfinder-fixes-and-system-parts/artifacts/cycle_0/card-plan.json'));cs=[c for e in d['epics'] for c in e['cards']];print(sum(len(c['depends_on']) for c in cs), sum(1 for c in cs for s in c['serves'] if re.match(r'CODEX-[0-9]+$',s)))"`
-prints `31 12`).
+prints `46 12`).
 
 The text of each card is its block of `epic-breakdown.md`, section 4, whole: "Serves", "Waits for", "Done when",
 "Owned files", "Tests", "Must not touch", "Notes". The card also names `workflow-instruction.md` as the procedure.
@@ -56,14 +56,14 @@ the cards step; the same ids then go into `epic-breakdown.md` and the snapshot o
 | E5.1 | The owner map: every tracked file has a part | to be filled | none | ruling 1, ruling 4 | none |
 | E5.2 | The write-scope check stops a session that writes outside its part | to be filled | E5.1 | ruling 1, ruling 4 | none |
 | E5.3 | The split plan, and the parts page a fresh session starts from | to be filled | E5.1 | ruling 1, ruling 4, intake row 5.15, intake row 5.9 | none |
-| E5.4 | A fresh cloud session starts from the parts page and passes the scope check, once | to be filled | E5.2, E5.3 | ruling 4 | none |
+| E5.4 | A fresh cloud session starts from the parts page and passes the scope check, once | to be filled | E4.1, E5.2, E5.3 | ruling 4 | none |
 | E6.1 | Count what the pack language cannot say, on three samples, in both directions | to be filled | none | ruling 7 | none |
 | E6.2 | The decision page for the one rule-data language | to be filled | E6.1 | ruling 7 | none |
-| E6.3 | One design for pack sameness levels 2 and 3 and the engine split | to be filled | E6.2, E5.3 | ruling 6, intake rows 5.1 to 5.4, intake row 5.9 | none |
+| E6.3 | One design for pack sameness levels 2 and 3 and the engine split | to be filled | E6.2, E5.3 | ruling 6, intake rows 5.1 to 5.4, intake row 5.9, STC-46 items L-1 to L-4 | none |
 | E6.4 | The run record: a player part a program can read, checked in both gates (ruling 10) | to be filled | none | ruling 10 | none |
 | E6.5 | The template and skill changes, prepared as a diff for the operator | to be filled | E6.4, E5.2 | ruling 10, intake row 5.15, intake item 8 | none |
-| E7.1 | Closure: screen-test rows for every changed screen, run once | to be filled | E1.1, E1.2, E2.2, E2.3, E2.4, E3.3, E3.4, E3.5 | P1, P2, P3, P5, intake row 5.10 | none |
-| E7.2 | Closure: the docs, the release notes and the version say what the code now does | to be filled | E7.1 | ruling 10, intake item 8 | none |
+| E7.1 | Closure: screen-test rows for every changed screen, run once | to be filled | E1.1, E1.2, E2.2, E2.3, E2.4, E3.1, E3.2, E3.3, E3.4, E3.5, E4.1 | P1, P2, P3, P5, intake row 5.10 | none |
+| E7.2 | Closure: the docs, the release notes and the version say what the code now does | to be filled | E4.2, E4.3, E5.1, E5.2, E5.3, E5.4, E6.1, E6.2, E6.3, E6.4, E6.5, E7.1 | ruling 10, intake item 8 | none |
 | E7.3 | Closure: board, branch sweep, pull request into develop, build watch | to be filled | E7.2 | CODEX-516, CODEX-517, CODEX-521, CODEX-525, CODEX-178, CODEX-436 | CODEX-516, CODEX-517, CODEX-521, CODEX-525, CODEX-178, CODEX-436 |
 
 ## 3. Cards that exist already
@@ -124,13 +124,14 @@ same and works on the pick (`workflow-instruction.md`, section 2.5). The questio
 | O-12 | E6.4 | STC-51 only |
 | O-13 | E6.5 | Yes, after the operator has read it |
 | O-14 | E7.3 | No, by default; the operator may change it |
+| O-15 | E4.3 | Yes: a tool card that has not started moves with the planning; one that runs finishes |
 
 ## 4. Read-back (the cards step, and the lead at every resume)
 
 1. `search_issues`, query `subtask of: <the Epic>`, with State and Type: 26 cards, all `Task`, all `Open` at go.
 2. The board by REST (section 5): it holds the Epic and the 26 cards, every card's state is one of the board's
    columns, swimlanes are off.
-3. Links: each card's `depends on` list equals its "Waits for" cell; the total is 31. The `relates to` total is 12.
+3. Links: each card's `depends on` list equals its "Waits for" cell; the total is 46. The `relates to` total is 12.
 4. `find_tags` for `STC-53-intake`: it exists and is shared with `todd`.
 5. `python3 docs/stc/stc-52-pathfinder-fixes-and-system-parts/artifacts/cycle_0/plan_check.py breakdown-check`
    still prints `ok` after the ids are written into `epic-breakdown.md`.
@@ -154,7 +155,7 @@ The cards step writes the result of each line here, with its date.
   and the card's database id, not its readable id.
 - **Links are easiest through `POST /api/commands`:** `subtask of <Epic>`, `depends on <card>`, `relates to
   <card>`. On a `Depend` link the inward side reads "depends on" and the outward side "is required for": read one
-  link back before making the other 30.
+  link back before making the others.
 - **YouTrack's default state is `Submitted`.** No board column shows it. Set every new card `Open`, and read it
   back.
 - **The key** comes from Vault (mount `hermes`, path `youtrack/cloud`) into a shell variable only. It is never
@@ -174,8 +175,10 @@ The cards step writes the result of each line here, with its date.
 | `Done` | the card agent | the receipt says `complete` and the work is on `origin/tranche-52` |
 | `Verified` | the operator | after his own read; no agent sets it |
 
-A card that a checkpoint moves to STC-53 leaves the Epic and the board in the same step and gets the tag
-`STC-53-intake` (`workflow-instruction.md`, section 10). At closure the board shows only `Done` and `Verified`.
+A card that a checkpoint or the planning cut-off moves to STC-53 leaves the Epic and the board in the same step,
+gets the tag `STC-53-intake`, and loses its `depends on` links to the cards that stay (`workflow-instruction.md`,
+section 10). E4.3 stays `In Progress` with a `partial` receipt until E7.3 proves its last item; no agent is
+dispatched for it in between. At closure the board shows only `Done` and `Verified`.
 
 ## 7. Found cards
 

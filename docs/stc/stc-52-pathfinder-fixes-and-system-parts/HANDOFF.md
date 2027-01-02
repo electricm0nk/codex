@@ -44,7 +44,8 @@ at risk the fixes stay and all planning moves to STC-53 as one block (ruling 12)
    `epic-breakdown.md` and `README.md`.
 5. Dispatch the start list side by side: E1.1, E2.1, E3.5, E4.1, E4.2, E5.1, E6.1, E6.4. Each prompt starts with
    the dispatch prefix of `workflow-instruction.md`, section 2.2, word for word, then the card's block. Tell E1.1
-   that `character_hub.rs` is its file now. If lanes are short, the first goal goes first.
+   that `character_hub.rs` is its file now. Tell E3.5 that the file is not its own yet. No two cards of the start
+   list are on each other's "Never at the same time as" line. If lanes are short, the first goal goes first.
 6. After every result: the reconcile of `workflow-instruction.md`, section 2.4. Then dispatch again in the same
    turn.
 
@@ -69,7 +70,7 @@ run in the `tranche-52` worktree. Check a row again before you rely on it.
 | Old board `Codex STC-52` | exists; it is the closed website package's (Epic CODEX-367); 17 cards, all `Done` | YouTrack search `has: {Board Codex STC-52}` |
 | Intake tag `STC-52-intake` | 6 cards: CODEX-516, CODEX-517, CODEX-525 and CODEX-473 `Open`; CODEX-521 `Submitted`; CODEX-368 `Done` | YouTrack search `project: CODEX tag: STC-52-intake` |
 | Tag `STC-53-intake` | does not exist | YouTrack `find_tags` for `STC-5` listed four tags, none of them this one |
-| Questions O-1 to O-14 | none answered; each has a pick | `decisions.md`, "Open for the operator"; `progress.md`, "Questions with a pick" |
+| Questions O-1 to O-15 | none answered; each has a pick | `decisions.md`, "Open for the operator"; `progress.md`, "Questions with a pick" |
 | The operator's go | the request to build the package and then start a workflow | `progress.md`, "Operator replies" |
 | Disk | 657 G free | `df -h --output=avail $HOME \| tail -1` |
 | The druid sample | a `.pcg` file is in the samples folder outside the repo; its content was not read at this step | `ls -t "$HOME"/workspace/outbox/codex/samples/*.pcg \| head -1` |
@@ -80,7 +81,9 @@ run in the `tranche-52` worktree. Check a row again before you rely on it.
 
 ## Operator rules (all binding; the source is the intake and `decisions.md`)
 
-- The first goal never moves. The planning moves only as one block, at a checkpoint (ruling 12).
+- The first goal never moves. The planning (E5, E6) moves only as one block: at a failed checkpoint, or at the
+  planning cut-off when E7.1 is complete (ruling 12; `decisions.md` D-3). A tool card (E4) that has not started
+  moves with it. That last part is the lead's widening of the ruling, not the operator's words: question O-15.
 - No new game system is wired in. No private-deal book. The installer stays unsigned. No paid service.
 - No day picker for spells: the app lists every known spell with its text; the print has boxes per spell
   (ruling 13).
@@ -104,9 +107,14 @@ run in the `tranche-52` worktree. Check a row again before you rely on it.
   author step. The fast lane is the broker's wrapper, and only for cargo runs that read no sample.
 - **A leased machine has no samples.** A test that reads the druid sample can pass there as skipped. Such a run
   goes on the host.
-- **`character_hub.rs` has one holder at a time.** The waits do not cover E3.5 against E1.1 by themselves: E3.5
-  starts beside E1.1 and takes the file only if its probe needs it, and only after E1.1 has landed. The lead gives
-  the turn.
+- **`character_hub.rs` has one holder at a time.** No wait and no collision line stands between E3.5 and E1.1: E3.5
+  starts beside E1.1 on its own files and takes the hub file only if its probe needs it, and only after E1.1 has
+  landed. The lead gives the turn.
+- **The closure chain waits for every card.** E7.1 waits for every fix card and E4.1. E7.2 waits for E7.1 and for
+  every card of E4, E5 and E6 still in the plan. When E7.1 is complete, run the planning cut-off before E7.2. E4.3
+  and (in one named case) E3.5 are `partial` by plan: do not dispatch them again for that remainder.
+- **A new worktree has no `node_modules`.** A front-end test that fails before `npm ci` is not a red test (prefix
+  step 7).
 - **E2.1 sits in front of five cards** (E2.2, E2.3, E2.4, E3.1, E3.2) and needs a whole-tree data write. C0 exists
   for that: at 11:00 UTC, if it is not complete, switch it to the derived rule.
 - **The converter lane is serial:** E2.1, then E3.1, then E3.2. Each writes the whole rule tree.
@@ -119,7 +127,7 @@ run in the `tranche-52` worktree. Check a row again before you rely on it.
 
 ## Open questions
 
-- **For the operator:** O-1 to O-14 (`decisions.md`). None blocks a card. The lead puts them on the cards with the
+- **For the operator:** O-1 to O-15 (`decisions.md`). None blocks a card. The lead puts them on the cards with the
   tag `needs-todd` at the cards step.
 - **For the lead, before the cards step:** the old board (rename it, or another name for the new one);
   whether CODEX-516 and CODEX-517 leave the STC-51 Epic (`youtrack.md`, section 5).

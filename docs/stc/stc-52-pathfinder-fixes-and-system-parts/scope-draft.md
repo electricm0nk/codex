@@ -78,9 +78,12 @@ prints the count by group: `fix-P` and `fix-other` are the first goal, `tools` a
    The ruled-rows tool and the ledgers agree (CODEX-525). The PR check runs the Python script tests (CODEX-178).
 9. **Planning.** The owner map and the write-scope check exist and stop a session that writes outside its part. The
    split plan, the parts page, the count for the one language, the pack design and the run record exist.
-   **Ruling 12 applies to this item and to item 8 only:** at a checkpoint of `epic-breakdown.md` the lead moves
-   every card of E5 and E6 that is not Done to STC-53 as one block. A moved card leaves the Epic and the board in the
-   same step and gets the tag `STC-53-intake`. Items 2 to 7 never move this way.
+   **Ruling 12 applies to this item:** at a failed checkpoint of `epic-breakdown.md`, and at the planning cut-off
+   (when E7.1 is complete), the lead moves every card of E5 and E6 that is not Done to STC-53 as one block. A moved
+   card leaves the Epic and the board in the same step and gets the tag `STC-53-intake`. Items 2 to 7 never move
+   this way. **For item 8 (the tool cards, E4) the lead widens the ruling:** a tool card that is not yet In Progress
+   moves with the planning; one that runs finishes. Ruling 12 names the planning only, so this is question O-15
+   (`decisions.md` D-3), and the lead works on the pick until the operator answers.
 10. **Closure.** One local screen-test run on the final code is green for the changed rows (E7.1). The docs say what
     the code now does (E7.2). The pull request `tranche-52 -> develop` is merged with `scripts/merge_pr.sh` after its
     check is green. The build after the merge (`publish-tester-release.yml`) is green. Each intake card names the
@@ -105,8 +108,9 @@ A card of items 2 to 7 that is not Done when the time is up is a blocker. The le
 ## Dispatch model
 
 - The lead session runs the package. It dispatches each card to one agent and never edits shipping code itself.
-- One card is one agent with its own git worktree (branch `stc52/<card id>`, cut from the newest
-  `origin/tranche-52`) and its own build folder under `$HOME/cargo-target/`. At most 3 cargo runs at one time on the
+- One card is one agent with its own git worktree (branch `stc52/<key>`, cut from the newest
+  `origin/tranche-52`; `<key>` is the card id in lower case with `-` for `.`, as `workflow-instruction.md`,
+  section 2.2, forms it) and its own build folder under `$HOME/cargo-target/`. At most 3 cargo runs at one time on the
   host. Every agent call sets its model by name; the tier per card is in `epic-breakdown.md`.
 - Order: the parallel and serial map in `epic-breakdown.md`. The cards of the first goal go first. The cards of the
   second goal run beside them on files that do not collide.
@@ -123,10 +127,35 @@ operator's zone. The end is taken as Sunday 2027-01-03 about 11:00 UTC; that is 
 morning", an estimate. That leaves about 30 hours of wall time, an estimate. The card sizes are estimates too: no
 card of this package has been run. The checkpoints of `epic-breakdown.md` exist because of that.
 
+**The longest chain, added up.** Sizes: small is about 2 hours, medium about 4 (estimates). The start is about
+05:00 UTC on Saturday, after the cards step (an estimate).
+
+| Step | Cards, in order | Hours | Ends about (UTC) |
+|---|---|---|---|
+| The form chain (the longest wait chain of the fixes) | E1.1, E1.2, E2.2, E3.3, E3.4 | 2 + 4 + 2 + 4 + 2 = 14 | Saturday 19:00 |
+| The screen run | E7.1 | 4 | Saturday 23:00 |
+| Docs, notes, version | E7.2 | 2 | Sunday 01:00: the pull request opens |
+| Board, sweep, retrospective | E7.3, its own work | 2 | Sunday 03:00 |
+| Three runs of the PR check (green; red on E4.3's scratch commit; green after the revert) | E7.3 | 3 x 0.81 = about 2.4 | Sunday 05:30 |
+| The build after the merge | E7.3 | about 1.3 | Sunday 06:45 |
+
+The sum is about 25.7 hours. It ends about Sunday 06:45 UTC, which leaves about 4 hours to 11:00 UTC. The sum uses
+the estimates and counts no slot wait, no rework and no red check. The other chain, the converter lane (E2.1, E3.1,
+E3.2: 4 + 4 + 4 = 12 hours), is shorter than the form chain. The two measured figures: the last green PR check of
+`tranche-51` took 0.81 hours (`gh run list -w pr-tests.yml -L 6 --json headBranch,conclusion,createdAt,updatedAt`:
+02:03:37 to 02:52:03 on 2026-12-31), and the build after that merge took 1.26 hours
+(`gh run list -w publish-tester-release.yml -L 4 --json headBranch,conclusion,createdAt,updatedAt`: the `develop`
+run from 02:53:00 to 04:08:31). One sample each; the scratch commit's red run can be shorter.
+
+**The checkpoints against this sum.** C2 (23:00) has about 4 hours of slack after the form chain. A C2 that passes
+exactly at 23:00 is followed by E7.1 and E7.2, about 6 hours, so the pull request then opens about 05:00; C3 is
+therefore at 06:00, not 04:00. From a pull request that opens at 06:00, E7.3 still needs about 3.7 hours of check
+runs and build plus its own work, which ends close to 11:00: at C3 there is no slack left.
+
 ## Does not cover
 
 - No build, no test and no app run was made at package build. Every "done when" is a plan, not a result.
 - The scouts read code and data; they opened no screen and made no print. Their "Does not cover" parts stand, in
   each `artifacts/cycle_0/scout-*.md`.
 - The YouTrack cards of this package are not made by this file; `youtrack.md` holds that step.
-- How long a card takes was not measured.
+- How long a card takes was not measured. The chain sum in "Time" rests on the size estimates.

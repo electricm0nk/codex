@@ -43,6 +43,9 @@ command was run on `tranche-52` at `88bceb19d6d` (`git rev-parse --short HEAD`) 
 - **The door.** Every test run goes through `scripts/run_tests.sh -- <command>`. It refuses a wide run (the slow
   tier, the full `verify.sh` set, a `cargo test` of a whole workspace) with exit 77 unless the picker says FULL or
   `RUN_TESTS_WIDE_REASON` states a reason.
+- **The front end installs first.** A new worktree has no `apps/desktop/node_modules`. Before its first npm
+  command a card runs `(cd apps/desktop && (test -d node_modules || npm ci --silent))`. A front-end test that fails
+  before that install is not a red test.
 - **The picker.** Each card starts its test step with `python3 scripts/affected_tests.py --base origin/tranche-52`.
   It prints the tests for the changed files and runs nothing. It searches by name and can miss a test; the card adds
   the tests it knows read its change. Exit 3 names a file that most tests read: the PR check is that full run, and
@@ -63,8 +66,8 @@ The run rules (R-1 to R-12) are the operator's frame and the standing rules of `
 `workflow-instruction.md` and in its dispatch prefix; `decisions.md` D-36 lists them.
 
 - **R-1. One card, one agent, one tree, one build folder.** Each card is one dispatched agent with its own git
-  worktree under the repo's `.worktrees/` folder, on branch `stc52/<card id>`, cut from the newest
-  `origin/tranche-52`. It has its own `CARGO_TARGET_DIR` under `$HOME/cargo-target/`, never under `/tmp`, and deletes
+  worktree under the repo's `.worktrees/` folder, on branch `stc52/<key>`, cut from the newest
+  `origin/tranche-52` (`<key>` is the card id in lower case with `-` for `.`; `workflow-instruction.md`, section 2.2). It has its own `CARGO_TARGET_DIR` under `$HOME/cargo-target/`, never under `/tmp`, and deletes
   it at the end. At most 3 cargo runs at one time on this host. The lead session never edits shipping code.
 - **R-2. The model is set by name on every dispatch:** opus for code and review, sonnet for mechanical work, haiku
   for housekeeping. The tier per card is in `epic-breakdown.md`, section 1.
@@ -77,7 +80,7 @@ The run rules (R-1 to R-12) are the operator's frame and the standing rules of `
   `git add .`; files are added by path.
 - **R-6. A new test adds its inventory row.** The card adds its row to `docs/testing/test-inventory.tsv` and runs
   `python3 scripts/test_inventory.py render` and `python3 scripts/test_inventory.py check`. The file collides
-  between cards. The card that adds the row merges it, at its own merge, after a fetch. On a conflict it takes the
+  between cards and is shared by merge, not by turn. The card that adds the row merges it, at its own merge, after a fetch. On a conflict it takes the
   branch's file, adds its row again and renders again (`decisions.md` D-22). The rendered page is never edited by
   hand.
 - **R-7. Retro events at the moment they happen,** with `scripts/retro.py`; `RETRO_ACTOR` is set per agent. A
@@ -127,8 +130,9 @@ The run rules (R-1 to R-12) are the operator's frame and the standing rules of `
 - **R-26. Three statuses.** A card ends `complete`, `partial` (every remaining item named by cause) or
   `blocked-escalated` (it needs a ruling of the operator). Needing more time is `partial`.
 - **R-27. A blocker is cleared or raised, never deferred** (`docs/governance/blocker-closure-doctrine.md`). The one
-  planned exception is ruling 12: at a checkpoint the lead moves the planning as one block
-  (`decisions.md` D-3). A card of the first goal never moves that way.
+  planned exception is ruling 12: at a failed checkpoint, and at the planning cut-off when E7.1 is complete, the
+  lead moves the open planning cards as one block (`decisions.md` D-3). A tool card that has not started moves with
+  them; that part is the lead's widening of the ruling (question O-15). A card of the first goal never moves that way.
 - **R-28. After E5.2 merges, every pull request into `develop` carries a `Write-scope:` line** (`decisions.md`
   D-28). This package's own pull request carries `Write-scope: lead <reason>`.
 

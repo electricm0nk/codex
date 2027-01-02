@@ -33,7 +33,7 @@ The card that meets one of these handles it inside its own scope and says so in 
 
 | # | Risk | Why it needs someone else | Who |
 |---|---|---|---|
-| R-16 | The time. About 30 hours were left at package build, and no card was timed; both are estimates (`scope-draft.md`, "Time") | The checkpoints C0 to C3 decide by a command, not by a feeling. At C1 the lead drops the planning as one block (ruling 12). | lead; the operator is told in one message |
+| R-16 | The time. About 30 hours were left at package build, and no card was timed; both are estimates (`scope-draft.md`, "Time") | The checkpoints C0 to C3 decide by a command, not by a feeling. At C1 the lead drops the planning as one block (ruling 12). When E7.1 is complete the planning cut-off moves what is still open of E5 and E6, so late planning cannot hold the close. The longest chain is added up in `scope-draft.md`, "Time": about 25.7 hours by the estimates. | lead; the operator is told in one message |
 | R-17 | E2.1 stands in front of five cards (E2.2, E2.3, E2.4, E3.1, E3.2), and it needs the pinned PCGen data and a whole-tree write | Checkpoint C0 switches it to the derived rule. That rule can make a wrong claim for a class whose known table is merely missing. | lead |
 | R-18 | The threshold of C1 (4 of 6) rests on size estimates | If the estimates are wrong the call comes too early or too late. The lead may make the call earlier; it says so in `progress.md` with the count. | lead |
 | R-19 | A card of the first goal is open when the time is up | It is a blocker, not a deferral. For an E3 card the lead asks the operator: hold the close, or move the card. A P card is never moved. | lead, then operator |
@@ -42,9 +42,9 @@ The card that meets one of these handles it inside its own scope and says so in 
 | R-22 | The druid sample holds a feat that adds spells to the druid list. Codex does not apply it, so the sample's list misses spells | Building it is question O-5. The pick is the next package. | operator |
 | R-23 | The derived rule or the new fact gives a wrong answer for a class that E2.1's test does not name | The test holds the classes it names. A class of another book is covered only by the fact from the source. | lead, then operator on the alpha |
 | R-24 | A card's proof names a file that another card holds (`character_hub.rs`, the form, the sheet file) | The order of a shared file is the lead's. The card stops and asks for the turn. | lead |
-| R-25 | E3.5's probe finds that a new pick screen must be built | The card ends `partial` with the import half done. The rest is a blocker for row 5.8; the lead asks the operator at C2. | lead, then operator |
-| R-26 | E4.3's last proof (a scratch commit turns the check red) needs the package pull request | It can only be done with E7.3. Until then E4.3 is `partial` with that one item named. | lead |
-| R-27 | After E5.2 merges into `develop`, every pull request into `develop` needs a `Write-scope:` line. A pull request of another session, opened before, turns red | The lead tells the operator at the merge. The other session adds the line. | lead, operator |
+| R-25 | E3.5's probe finds that a new pick screen must be built | The card ends `partial` with the import half done. The rest is a blocker for row 5.8; the lead asks the operator at once, when the receipt lands. C2 counts this card apart and does not drop the planning for it. | lead, then operator |
+| R-26 | E4.3's last proof (a scratch commit turns the check red) needs the package pull request | It can only be done with E7.3. Until then E4.3 is `partial` with that one item named; it is not dispatched again, and that `partial` meets E7.2's wait. | lead |
+| R-27 | After E5.2 merges into `develop`, every pull request into `develop` needs a `Write-scope:` line. A pull request of another session, opened before, turns red | The lead tells the operator at the merge. The other session adds the line to the body and runs the failed job again. That works only because the job reads the body fresh with `gh api` (E5.2, item 5): an edit of the body starts no run by itself, since `.github/workflows/pr-tests.yml` has no `types:` line (`grep -c 'types:' .github/workflows/pr-tests.yml` prints 0). That a re-run keeps the old event payload is GitHub's documented behaviour, not tested here. | lead, operator |
 | R-28 | GitHub itself does not refuse a merge when the check is red; only `scripts/merge_pr.sh` reads the result | The repo setting is the operator's (question O-9). | operator |
 | R-29 | E6.4 adds one section to the release notes of the closed STC-51 package | It is needed while `docs/stc/current-release.json` names STC-51. It is question O-12. | operator |
 | R-30 | The skills and templates are outside the repo | E6.5 prepares the diff. Applying it waits for the operator's yes (question O-13). | operator |
@@ -56,7 +56,7 @@ The card that meets one of these handles it inside its own scope and says so in 
 
 ## 3. Open questions
 
-The 14 questions for the operator are in `decisions.md`, "Open for the operator", each with at most 3 options and
+The 15 questions for the operator are in `decisions.md`, "Open for the operator", each with at most 3 options and
 the lead's pick (`python3 -c "import json;print(len(json.load(open('docs/stc/stc-52-pathfinder-fixes-and-system-parts/artifacts/cycle_0/card-plan.json'))['open_for_operator']))"`
 prints the count). On YouTrack each is a comment on its card with the tag `needs-todd`. No card waits: each works on
 the pick until the answer comes. None is answered at package build.
@@ -77,6 +77,7 @@ the pick until the answer comes. None is answered at package build.
 | O-12 | Which old release notes get the player part? | STC-51 only | E6.4 | open |
 | O-13 | May the package change the three skill and template files outside the repo? | yes, after the operator has read the diff | E6.5 | open |
 | O-14 | Refresh the graph at the end of this package? | no, by default; the operator may change it | E7.3 | open |
+| O-15 | Does a tool card (E4) that has not started move with the planning under ruling 12? | yes; one that runs finishes. It is the lead's widening of the ruling | E4.3 | open |
 
 Questions the authors could not settle, for the lead:
 
@@ -91,31 +92,34 @@ Questions the authors could not settle, for the lead:
 
 ## 4. File-touch partitions
 
-The full table is `epic-breakdown.md`, section 3. Its source is the key `serial_files` of the card plan: 22 files
+The full table is `epic-breakdown.md`, section 3. Its source is the key `serial_files` of the card plan: 25 files
 (`python3 -c "import json;print(len(json.load(open('docs/stc/stc-52-pathfinder-fixes-and-system-parts/artifacts/cycle_0/card-plan.json'))['serial_files']))"`).
 `python3 docs/stc/stc-52-pathfinder-fixes-and-system-parts/artifacts/cycle_0/plan_check.py check` fails when two
-cards own one file with no order between them. Two cards never hold one of these files at the same time.
+cards own one file with no order between them. Two cards never hold a file that is held by turn at the same time.
+The architecture pages `desktop-app.md` and `testing.md`, the test inventory and `progress.md` are shared by merge:
+cards that write them may run at the same time.
 
 The chains, in landing order:
 
 | Chain | Files | Order | What can go wrong |
 |---|---|---|---|
 | The hub file | `apps/desktop/src-tauri/src/character_hub.rs` | E1.1, then E3.5 (only if its probe needs the file), then E3.3, then E3.4 | Each card owns named functions only. A fifth card that needs the file asks the lead. E2.1 and E2.2 do not edit it. |
-| The form | `apps/desktop/src/characterHub/CreateCharacterForm.tsx`, `createLayout.test.ts` | E1.1, then E1.2, then E2.2, then E3.3 | E3.3 may go before E2.2 only while E2.1 is not Done. |
-| The sheet file | `apps/desktop/src/characterHub/CharacterSheet.tsx` | E1.2, then E2.3, then E3.3 | E2.3 owns `SpellsTab` only. |
+| The form | `apps/desktop/src/characterHub/CreateCharacterForm.tsx`, `createLayout.test.ts` | E1.1, then E1.2, then E2.2, then E3.3, then E3.4 (the form only) | E3.3 may go before E2.2 only while E2.1 is not Done. |
+| The sheet file | `apps/desktop/src/characterHub/CharacterSheet.tsx` | E1.2, then E2.3, then E3.3, then E3.4 | E2.3 owns `SpellsTab` only. E3.4 owns the weapon list request only. |
 | The converter lane | `crates/codex-ingest/src/pcgen_import/sheet_rule/convert.rs`, `data/sheet_rules/**`, `src/rules_core/sheet_rule.rs` | E2.1, then E3.1, then E3.2 | Each writes the whole rule tree. Two at one time would each overwrite the other's data. |
-| The spell model tests | `spellDialogModel.test.ts`, `spellsTabModel.test.ts` | E2.1 (the new DTO field), then E2.2 and E2.3 | E2.1 only makes the hand-built DTOs compile. |
-| The feat catalog | `apps/desktop/src-tauri/src/feat_catalog.rs` | E3.3, then E3.4 | The same agent if it is free. |
+| The spell model tests | `spellDialogModel.test.ts`, `spellsTabModel.test.ts`, `class_spell_levels.rs` (E2.3: tests only) | E2.1 (the new DTO field), then E2.2 and E2.3 | E2.1 only makes the hand-built DTOs compile. |
+| The feat catalog | `apps/desktop/src-tauri/src/feat_catalog.rs`, `featTargetOptions.ts` and its test | E3.3, then E3.4 | The same agent if it is free. |
 | The PR check | `.github/workflows/pr-tests.yml`, `scripts/tests/test_pr_tests_workflow.py` | E5.2, then E4.3 | E4.3 goes alone if E5.2 is dropped at a checkpoint. |
 | The owner map tool | `scripts/owner_map.py` | E5.1, then E5.2 | |
-| Architecture pages | `docs/architecture/desktop-app.md` (E1.2, E2.3, E2.4), `testing.md` (E5.2, E6.4), `getting-started.md` (E4.1, E5.4), `parts.md` (E5.3, E5.4) | each card owns its own lines | A conflict is solved at the merge by the later card. |
+| Architecture pages | `docs/architecture/desktop-app.md` (E1.2, E2.3, E2.4), `testing.md` (E5.2, E6.4), `getting-started.md` (E4.1, E5.4), `parts.md` (E5.3, E5.4) | `desktop-app.md` and `testing.md` are shared by merge: each card owns its own lines. `getting-started.md` and `parts.md` are held by turn: E5.4 waits for E4.1 and for E5.3 | On a page shared by merge a conflict is solved at the merge by the later card. |
 | The test inventory | `docs/testing/test-inventory.tsv` and its rendered page | every card that adds, moves or deletes a test file | The one file that fix cards and planning cards both edit (R-7). |
 | The screen-test spec | `apps/desktop/scripts/ui-smoke/spec.json` | E7.1 only | |
 | Package files | `decisions.md` (the lead, E6.2), `progress.md` (every card) | one writer at a time for `decisions.md`; `progress.md` is appended at each merge, after a fetch | |
 
 Other partitions:
 
-- **The fix cards and the planning cards meet in no file but the test inventory.** The planning writes scripts,
+- **The fix cards and the planning cards meet in no file but the test inventory.** E5.4 also waits for the tool card
+  E4.1, for one docs page. The planning writes scripts,
   workflows and docs. That is why it can run beside the fixes, and why it can be dropped as one block.
 - **Cross-package:** none. No other package branch is open at package build
   (`git branch -r --list 'origin/tranche-*'` lists only `origin/tranche-52`).

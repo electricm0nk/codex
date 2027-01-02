@@ -34,9 +34,9 @@ Start at `HANDOFF.md`.
 | Cards | 26 cards in 7 epics (`python3 -c "import json;d=json.load(open('docs/stc/stc-52-pathfinder-fixes-and-system-parts/artifacts/cycle_0/card-plan.json'));print(len(d['epics']), d['card_count']['all'])"` prints `7 26`); YouTrack ids to be filled by the cards step |
 | By group | 6 for P1 to P5, 5 other fixes, 3 tools, 9 planning, 3 closure (`python3 -c "import json;print(json.load(open('docs/stc/stc-52-pathfinder-fixes-and-system-parts/artifacts/cycle_0/card-plan.json'))['card_count']['by_group'])"`) |
 | Intake cards served | CODEX-516, CODEX-517, CODEX-521, CODEX-525; also CODEX-178, CODEX-389, CODEX-436 (`youtrack.md`, section 3). CODEX-473 gets no card |
-| Questions for the operator | O-1 to O-14, each with a pick; none answered yet; a card works on the pick (`decisions.md`, "Open for the operator") |
+| Questions for the operator | O-1 to O-15, each with a pick; none answered yet; a card works on the pick (`decisions.md`, "Open for the operator") |
 | The end | early Sunday 2027-01-03 (the operator); read as about 11:00 UTC, an estimate (`scope-draft.md`, "Time") |
-| Checkpoints (UTC) | C0 Saturday 2027-01-02 11:00, C1 17:00, C2 23:00, C3 Sunday 2027-01-03 04:00 (`workflow-instruction.md`, section 10) |
+| Checkpoints (UTC) | C0 Saturday 2027-01-02 11:00, C1 17:00, C2 23:00, C3 Sunday 2027-01-03 06:00; the planning cut-off when E7.1 is complete (`workflow-instruction.md`, section 10) |
 | Version | `0.52.<build>` (`decisions.md` D-38); E7.2 moves the version surfaces. Newest builds at package build: stable `v0.51.212`, beta `v0.51.211`, alpha `v0.51.210` (`gh release list --limit 3`) |
 | Dispatch | `Workflow` runs from the lead session; at most 8 card agents, at most 3 cargo runs at one time (`workflow-instruction.md`, section 2.1) |
 | Graph refresh at closure | no, by default; the operator may change it (`decisions.md` D-37) |
@@ -48,7 +48,7 @@ Start at `HANDOFF.md`.
 |---|---|
 | `HANDOFF.md` | start here |
 | `scope-draft.md` | intent, epics, Definition of Done, non-goals, time |
-| `decisions.md` | D-1 to D-41 and "Open for the operator", O-1 to O-14 |
+| `decisions.md` | D-1 to D-41 and "Open for the operator", O-1 to O-15 |
 | `forward-scope-register.md` | committed, implied, candidates for STC-53, excluded |
 | `technical-design.md` | the create form, the whole-list fact, the Spells view, the print, the converter lane, the tools, the owner map, the language count, the run record |
 | `technical-requirements.md` | prerequisites with their check commands, test lanes, R-1 to R-28, out of scope |
@@ -69,7 +69,7 @@ The package is closed only when all of this holds (`workflow-instruction.md`, se
 "Definition of Done"):
 
 1. Every card of the first goal is `Done` in YouTrack with a `complete` receipt. A card of the second goal is
-   `Done`, or a checkpoint moved it to STC-53 with the tag `STC-53-intake`, off the Epic and the board. The board
+   `Done`, or a checkpoint or the planning cut-off moved it to STC-53 with the tag `STC-53-intake`, off the Epic and the board. The board
    shows only `Done` and `Verified`. "Open blockers" in `progress.md` is empty.
 2. `release-notes.md` exists and passes `python3 scripts/tranche/validate-tranche-notes.py` (E7.2 gives the exact
    call). It names each fix in the words a player would use, and each question that was worked on a pick.

@@ -16,26 +16,26 @@ JSON.
 
 ## 1. Parallel and serial map
 
-A card starts when every card it waits for is `Done` and no card it collides with holds the shared file. Tier is the
+A card starts when every card it waits for is `Done` and no card of its "Never at the same time as" line is `In Progress`. Tier is the
 model set by name on the agent call. "one at a time with" names the cards that edit the same file (section 3).
 The YouTrack ids are in `youtrack.md`.
 
 | Epic / Cycle | Parallel? | Tier | Notes |
 |---|---|---|---|
 | **E1: The new-character form: no withheld lines, and Create opens the sheet** (first goal) | | | |
-| E1.1 Race roster: a creature held back by rule is not a fault line (P1) | yes, but one at a time with E3.3, E3.4, E3.5 | opus | small; waits for nothing; serves P1 |
+| E1.1 Race roster: a creature held back by rule is not a fault line (P1) | yes, but one at a time with E3.3, E3.4 | opus | small; waits for nothing; serves P1 |
 | E1.2 Create Character opens the new character's sheet (P2, Pathfinder) | no: after E1.1, one at a time with E2.2, E2.3, E3.3 | opus | medium; waits for E1.1; serves P2 |
 | **E2: A caster that prepares from its whole class list: the fact, the message, the Spells tab, the print** (first goal) | | | |
 | E2.1 The class record states "knows its whole list", and the app serves it | yes, but one at a time with E3.1, E3.2 | opus | medium; waits for nothing; serves P3, P4, P5, ruling 13 |
-| E2.2 Creation: a clear message for a caster that prepares from its whole list (P3) | no: after E2.1, one at a time with E3.3 | opus | small; waits for E1.2, E2.1; serves P3, ruling 13 |
-| E2.3 Spells tab: every known spell of a whole-list caster, with its description (P5) | no: after E2.1, one at a time with E3.3 | opus | medium; waits for E1.2, E2.1; serves P5, ruling 13 |
+| E2.2 Creation: a clear message for a caster that prepares from its whole list (P3) | no: after E2.1, one at a time with E3.3, E3.4 | opus | small; waits for E1.2, E2.1; serves P3, ruling 13 |
+| E2.3 Spells tab: every known spell of a whole-list caster, with its description (P5) | no: after E2.1, one at a time with E3.3, E3.4 | opus | medium; waits for E1.2, E2.1; serves P5, ruling 13 |
 | E2.4 Print: each known spell on its own line with its boxes (P4) | yes-after-E2.1 | opus | medium; waits for E2.1; serves P4, ruling 13 |
 | **E3: Pathfinder cards that waited: gates, the luck pool, chooser feats, the gnome's skill** (first goal) | | | |
 | E3.1 Converter: a count over fewer items than it asks for becomes a rule a player can meet, or a limit that works (CODEX-517) | no: after E2.1, one at a time with E3.2 | opus | medium; waits for E2.1; serves CODEX-517 |
 | E3.2 A sleuth's luck points print, and count in the combined pool (CODEX-516) | yes-after-E3.1 | opus | medium; waits for E3.1; serves CODEX-516 |
 | E3.3 Every chooser feat names a real target and can be taken at creation (intake row 5.10) | no: after E1.2, one at a time with E1.1, E2.2, E2.3, E3.4, E3.5 | opus | medium; waits for E1.2; serves intake row 5.10 |
-| E3.4 A weapon feat that follows another feat lists the weapons that feat holds (intake row 5.10) | no: after E3.3, one at a time with E1.1, E3.5 | opus | small; waits for E3.3; serves intake row 5.10 |
-| E3.5 A gnome's chosen Knowledge skill gets its +2, and the import reads the line (intake row 5.8) | yes, but one at a time with E1.1, E3.3, E3.4 | opus | medium; waits for nothing; serves intake row 5.8 |
+| E3.4 A weapon feat that follows another feat lists the weapons that feat holds (intake row 5.10) | no: after E3.3, one at a time with E1.1, E2.2, E2.3, E3.5 | opus | small; waits for E3.3; serves intake row 5.10 |
+| E3.5 A gnome's chosen Knowledge skill gets its +2, and the import reads the line (intake row 5.8) | yes, but one at a time with E3.3, E3.4 | opus | medium; waits for nothing; serves intake row 5.8 |
 | **E4: Tools a session needs to run alone** (second goal, tools) | | | |
 | E4.1 A launched app belongs to one agent, and the launch limit does not count the build (CODEX-521, cold build, CODEX-389) | yes-always | opus | medium; waits for nothing; serves CODEX-521, cold-build launch limit, CODEX-389 |
 | E4.2 The ruled-rows tool and the ledgers agree, and a test keeps them so (CODEX-525) | yes-always | sonnet | small; waits for nothing; serves CODEX-525 |
@@ -44,29 +44,35 @@ The YouTrack ids are in `youtrack.md`.
 | E5.1 The owner map: every tracked file has a part | yes-always | opus | medium; waits for nothing; serves ruling 1, ruling 4 |
 | E5.2 The write-scope check stops a session that writes outside its part | no: after E5.1, one at a time with E4.3 | opus | small; waits for E5.1; serves ruling 1, ruling 4 |
 | E5.3 The split plan, and the parts page a fresh session starts from | yes-after-E5.1 | opus | medium; waits for E5.1; serves ruling 1, ruling 4, intake row 5.15, intake row 5.9 |
-| E5.4 A fresh cloud session starts from the parts page and passes the scope check, once | yes-after-E5.3 | opus | medium; waits for E5.2, E5.3; serves ruling 4 |
+| E5.4 A fresh cloud session starts from the parts page and passes the scope check, once | yes-after-E5.3 | opus | medium; waits for E4.1, E5.2, E5.3; serves ruling 4 |
 | **E6: The one rule-data language, the pack design and the run record** (second goal, planning) | | | |
 | E6.1 Count what the pack language cannot say, on three samples, in both directions | yes-always | opus | medium; waits for nothing; serves ruling 7 |
 | E6.2 The decision page for the one rule-data language | yes-after-E6.1 | opus | small; waits for E6.1; serves ruling 7 |
-| E6.3 One design for pack sameness levels 2 and 3 and the engine split | yes-after-E5.3 | opus | medium; waits for E6.2, E5.3; serves ruling 6, intake rows 5.1 to 5.4, intake row 5.9 |
+| E6.3 One design for pack sameness levels 2 and 3 and the engine split | yes-after-E5.3 | opus | medium; waits for E6.2, E5.3; serves ruling 6, intake rows 5.1 to 5.4, intake row 5.9, STC-46 items L-1 to L-4 |
 | E6.4 The run record: a player part a program can read, checked in both gates (ruling 10) | yes-always | sonnet | small; waits for nothing; serves ruling 10 |
 | E6.5 The template and skill changes, prepared as a diff for the operator | yes-after-E5.2 | sonnet | small; waits for E6.4, E5.2; serves ruling 10, intake row 5.15, intake item 8 |
 | **E7: Closure** (closure) | | | |
-| E7.1 Closure: screen-test rows for every changed screen, run once | yes-after-E3.5 | opus | medium; waits for E1.1, E1.2, E2.2, E2.3, E2.4, E3.3, E3.4, E3.5; serves P1, P2, P3, P5, intake row 5.10 |
-| E7.2 Closure: the docs, the release notes and the version say what the code now does | yes-after-E7.1 | sonnet | small; waits for E7.1; serves ruling 10, intake item 8 |
+| E7.1 Closure: screen-test rows for every changed screen, run once | yes-after-E4.1 | opus | medium; waits for E1.1, E1.2, E2.2, E2.3, E2.4, E3.1, E3.2, E3.3, E3.4, E3.5, E4.1; serves P1, P2, P3, P5, intake row 5.10 |
+| E7.2 Closure: the docs, the release notes and the version say what the code now does | yes-after-E7.1 | sonnet | small; waits for E4.2, E4.3, E5.1, E5.2, E5.3, E5.4, E6.1, E6.2, E6.3, E6.4, E6.5, E7.1; serves ruling 10, intake item 8 |
 | E7.3 Closure: board, branch sweep, pull request into develop, build watch | yes-after-E7.2 | sonnet | small; waits for E7.2; serves CODEX-516, CODEX-517, CODEX-521, CODEX-525, CODEX-178, CODEX-436 |
 
 **How it runs, in words.**
 
-- **At the start, side by side:** E1.1, E2.1, E3.5, E4.1, E4.2, E5.1, E6.1 and E6.4. They share no file. Three of
-  them need cargo at once at most (the host's limit); the door makes a fourth wait.
-- **The form and hub chain:** E1.1, then E1.2, then E2.2, then E3.3, then E3.4. E3.5 takes `character_hub.rs` between E1.1 and E3.3 if its probe needs the file.
+- **At the start, side by side:** E1.1, E2.1, E3.5, E4.1, E4.2, E5.1, E6.1 and E6.4. No two of them are on each
+  other's "Never at the same time as" line. They share no file that is held by turn. E5.1 and E6.4 both add a row
+  to the test inventory, which is shared by merge (section 3). E3.5 starts on its own files; it takes
+  `character_hub.rs` only if its probe needs it, and only when the lead gives the turn after E1.1. Three of them
+  need cargo at once at most (the host's limit); the door makes a fourth wait.
+- **The form and hub chain:** E1.1, then E1.2, then E2.2, then E3.3, then E3.4. E3.5 takes `character_hub.rs` between E1.1 and E3.3 if its probe needs the file. E3.4 also changes the form and the sheet file, after E3.3.
 - **The converter lane:** E2.1, then E3.1, then E3.2. One at a time: each writes the whole rule tree.
 - **After E2.1:** E2.2, E2.3 and E2.4 side by side (E2.2 and E2.3 also wait for E1.2).
 - **The planning, beside all of that:** E5.1, then E5.2 and E5.3, then E5.4; E6.1, then E6.2, then E6.3; E6.4, then
   E6.5. Its files are scripts, workflows and docs. It meets the fix cards in no file but the test inventory
-  (section 3).
-- **Closure:** E7.1, then E7.2, then E7.3.
+  (section 3). E5.4 also waits for E4.1 (one docs page, E4.1 first).
+- **Closure:** E7.1, then E7.2, then E7.3. E7.1 waits for every fix card (E1, E2, E3) and for E4.1. E7.2 waits
+  for E7.1 and for every card of E4, E5 and E6 that is still in the plan. So the merge of E7.3 has every card of
+  the plan upstream: each is `Done`, or the lead moved it and took it out of the waits (section 2). E4.3 is the
+  one planned exception: its wait is met by its planned `partial`, and its last item is proven in E7.3.
 
 ## 2. The ruling-12 checkpoints
 
@@ -77,15 +83,28 @@ operator's zone is 5 hours behind. The full rule is `decisions.md` D-3.
 | Checkpoint | Time (UTC) | Test | If the test fails |
 |---|---|---|---|
 | C0 | Saturday 2027-01-02 11:00 | Is E2.1 `complete`? | The lead switches E2.1 to the derived rule (`decisions.md` D-8), so that E2.2, E2.3 and E2.4 can start |
-| **C1** | **Saturday 2027-01-02 17:00** | **How many of the 6 P cards (E1.1, E1.2, E2.1, E2.2, E2.3, E2.4) have a receipt with status `complete`?** | **Fewer than 4: the lead drops the planning. Every card of E5 and E6 that is not Done moves to STC-53 as one block, with every E4 card that is not yet In Progress** |
-| C2 | Saturday 2027-01-02 23:00 | Is every card of E1, E2 and E3 `complete`? | No new card starts. The planning is dropped as at C1 if it still runs. A P card that is open keeps every free agent. For each open card of E3 the lead asks the operator (tag `needs-todd`): hold the close, or move the card. E7.1 starts on what is merged |
-| C3 | Sunday 2027-01-03 04:00 | Is the pull request `tranche-52 -> develop` open? | The lead tells the operator the new time and what is open |
+| **C1** | **Saturday 2027-01-02 17:00** | **How many of the 6 P cards (E1.1, E1.2, E2.1, E2.2, E2.3, E2.4) have a receipt with status `complete`?** | **Fewer than 4: the lead drops the planning. Every card of E5 and E6 that is not Done moves to STC-53 as one block. A tool card (E4) that is not yet In Progress moves with it: the lead's widening of ruling 12, question O-15** |
+| C2 | Saturday 2027-01-02 23:00 | Is every card of E1, E2 and E3 `complete`? An E3.5 that is `partial` by plan is counted apart and does not fail the test | No new card starts. The planning is dropped as at C1 if it still runs. A P card that is open keeps every free agent. For each open card of E3 the lead asks the operator (tag `needs-todd`): hold the close, or move the card. E7.1 starts on what is merged |
+| C3 | Sunday 2027-01-03 06:00 | Is the pull request `tranche-52 -> develop` open? | The lead tells the operator the new time and what is open, and asks about each E4 card that still holds E7.2: hold the close, or move it |
+
+**The planning cut-off. It is not a clock time and it does not depend on a failed test.** At the moment E7.1 is
+`complete`, every card of E5 and E6 that is not `Done` moves to STC-53 as one block, by the steps of C1, before E7.2
+is dispatched. A tool card (E4) that is not yet `In Progress` moves with it (O-15); one that is `In Progress`
+finishes, and E7.2 waits for it. So a late planning card can neither hold the close without a limit nor be merged
+over. The cards that move are the ones this prints:
+`for c in E5.1 E5.2 E5.3 E5.4 E6.1 E6.2 E6.3 E6.4 E6.5; do grep -q -E '^- \*\*Status:\*\* complete' docs/stc/stc-52-pathfinder-fixes-and-system-parts/artifacts/epic_${c:1:1}/${c}_cycle_receipt.md 2>/dev/null || echo $c; done`.
+
+**E3.5 at C2.** E3.5 may end `partial` by plan (its item 5). The lead asks the operator about it at once, when the
+receipt lands, not at C2. At C2 the count then prints 10, the card that is missing is E3.5, and
+`grep -c -E '^- \*\*Status:\*\* partial' docs/stc/stc-52-pathfinder-fixes-and-system-parts/artifacts/epic_3/E3.5_cycle_receipt.md`
+prints `1`: C2 passes, and the planning is not dropped for it.
 
 The count for C1:
 `for c in E1.1 E1.2 E2.1 E2.2 E2.3 E2.4; do grep -l -E '^- \*\*Status:\*\* complete' docs/stc/stc-52-pathfinder-fixes-and-system-parts/artifacts/epic_${c:1:1}/${c}_cycle_receipt.md 2>/dev/null; done | wc -l`.
 
 The first goal never moves at a checkpoint. A planning card that moves leaves the Epic and the board in the same
-step, gets the tag `STC-53-intake`, and is added to `later_package` of the card plan.
+step, gets the tag `STC-53-intake`, is added to `later_package` of the card plan, and is taken out of the waits of
+E7.2 and, for E5.2, out of the "Never at the same time as" line of E4.3.
 
 Figures the cards start from, each run at package build on `tranche-52`:
 
@@ -101,14 +120,19 @@ Figures the cards start from, each run at package build on `tranche-52`:
 
 ## 3. Files with more than one owner, and their order
 
-Two cards never hold one of these files at the same time. The order is the landing order. Where a file is large,
-each card owns the functions named; it does not edit another card's functions.
+There are two kinds of rows. **By turn:** a row with an order (`->`). Two cards never hold such a file at the same
+time; the order is the landing order, and a wait or a "Never at the same time as" line holds it. Where a file is
+large, each card owns the functions named; it does not edit another card's functions. **By merge:** a row that says
+"shared by merge". Those cards may run at the same time; each edits its own lines, and the later card solves a
+conflict at its merge. The rows by merge are two architecture pages, the test inventory and `progress.md`. The pairs
+that can meet there: E1.2 and E2.4, and E2.3 and E2.4 (`docs/architecture/desktop-app.md`); E5.2 and E6.4
+(`docs/architecture/testing.md`); E5.1 and E6.4 (the test inventory).
 
 | File | Cards | Order |
 |---|---|---|
-| `apps/desktop/src-tauri/src/character_hub.rs` | E1.1, E3.5, E3.3, E3.4 | E1.1 -> E3.5 (only if its probe needs the file) -> E3.3 -> E3.4 |
-| `apps/desktop/src/characterHub/CreateCharacterForm.tsx` | E1.1, E1.2, E2.2, E3.3 | E1.1 -> E1.2 -> E2.2 -> E3.3 (E3.3 may go before E2.2 only while E2.1 is not Done) |
-| `apps/desktop/src/characterHub/CharacterSheet.tsx` | E1.2, E2.3, E3.3 | E1.2 -> E2.3 -> E3.3 |
+| `apps/desktop/src-tauri/src/character_hub.rs` | E1.1, E3.5, E3.3, E3.4 | E1.1 -> E3.5 (only if its probe needs the file; it starts beside E1.1 on other files) -> E3.3 -> E3.4 |
+| `apps/desktop/src/characterHub/CreateCharacterForm.tsx` | E1.1, E1.2, E2.2, E3.3, E3.4 | E1.1 -> E1.2 -> E2.2 -> E3.3 -> E3.4 (E3.3 may go before E2.2 only while E2.1 is not Done) |
+| `apps/desktop/src/characterHub/CharacterSheet.tsx` | E1.2, E2.3, E3.3, E3.4 | E1.2 -> E2.3 -> E3.3 -> E3.4 |
 | `apps/desktop/src/characterHub/createLayout.test.ts` | E1.1, E1.2 | E1.1 -> E1.2 |
 | `crates/codex-ingest/src/pcgen_import/sheet_rule/convert.rs` | E2.1, E3.1, E3.2 | E2.1 -> E3.1 -> E3.2 (the converter lane) |
 | `data/sheet_rules/**` (a whole-tree write) | E2.1, E3.1, E3.2 | E2.1 -> E3.1 -> E3.2; the program writes it, never a hand |
@@ -116,15 +140,18 @@ each card owns the functions named; it does not edit another card's functions.
 | `apps/desktop/src/characterHub/spellDialogModel.test.ts` | E2.1, E2.2 | E2.1 (the new DTO field) -> E2.2 |
 | `apps/desktop/src/characterHub/spellsTabModel.test.ts` | E2.1, E2.3 | E2.1 (the new DTO field) -> E2.3 |
 | `apps/desktop/src-tauri/src/feat_catalog.rs` | E3.3, E3.4 | E3.3 -> E3.4 |
+| `apps/desktop/src/characterHub/featTargetOptions.ts` | E3.3, E3.4 | E3.3 -> E3.4 |
+| `apps/desktop/src/characterHub/featTargetOptions.test.ts` | E3.3, E3.4 | E3.3 -> E3.4 |
+| `apps/desktop/src-tauri/src/class_spell_levels.rs` | E2.1, E2.3 | E2.1 -> E2.3 (tests only) |
 | `.github/workflows/pr-tests.yml` | E5.2, E4.3 | E5.2 -> E4.3 (E4.3 alone if E5.2 is dropped) |
 | `scripts/tests/test_pr_tests_workflow.py` | E5.2, E4.3 | E5.2 -> E4.3 |
 | `scripts/owner_map.py` | E5.1, E5.2 | E5.1 -> E5.2 |
-| `docs/architecture/desktop-app.md` | E1.2, E2.3, E2.4 | each owns its own lines (Character flow; the Spells tab line; the print's spells lines); a conflict is solved at the merge by the later card |
-| `docs/architecture/testing.md` | E5.2, E6.4 | each owns its own lines; a conflict is solved at the merge by the later card |
-| `docs/architecture/getting-started.md` | E4.1, E5.4 | E4.1 (the display lines) -> E5.4 (the cloud start) |
+| `docs/architecture/desktop-app.md` | E1.2, E2.3, E2.4 | shared by merge, not by turn: the cards may run at one time; each owns its own lines (Character flow; the Spells tab line; the print's spells lines); a conflict is solved at the merge by the later card |
+| `docs/architecture/testing.md` | E5.2, E6.4 | shared by merge, not by turn: the cards may run at one time; each owns its own lines; a conflict is solved at the merge by the later card |
+| `docs/architecture/getting-started.md` | E4.1, E5.4 | E4.1 (the display lines) -> E5.4 (the cloud start); E5.4 waits for E4.1 |
 | `docs/architecture/parts.md` | E5.3, E5.4 | E5.3 makes it -> E5.4 |
-| `docs/testing/test-inventory.md` | every card that adds, moves or deletes a test file | rendered from the .tsv by the same card in the same step; never edited by hand |
-| `docs/testing/test-inventory.tsv` | every card that adds, moves or deletes a test file | the card itself, at its merge, after a fetch: it adds its row, runs `python3 scripts/test_inventory.py render` and `check`, and on a conflict takes the branch's file, adds its row again and renders again |
+| `docs/testing/test-inventory.md` | every card that adds, moves or deletes a test file | shared by merge, not by turn; rendered from the .tsv by the same card in the same step; never edited by hand |
+| `docs/testing/test-inventory.tsv` | every card that adds, moves or deletes a test file | shared by merge, not by turn: the card itself, at its merge, after a fetch: it adds its row, runs `python3 scripts/test_inventory.py render` and `check`, and on a conflict takes the branch's file, adds its row again and renders again |
 | `apps/desktop/scripts/ui-smoke/spec.json` | E7.1 | E7.1 only |
 | `docs/stc/stc-52-pathfinder-fixes-and-system-parts/decisions.md` | the lead, E6.2 | one writer at a time; the lead gives the turn |
 | `docs/stc/stc-52-pathfinder-fixes-and-system-parts/progress.md` | every card | each card appends its own lines at its merge, after a fetch |
@@ -146,6 +173,7 @@ The same for `CreateCharacterForm.tsx`:
 | E1.2 | `handleSubmit`, the `onCreated` prop types, the saved panel |
 | E2.2 | the Spells box and the Spells dialog notice |
 | E3.3 | the Feats part |
+| E3.4 | the weapon list request in the Feats part |
 
 And for `CharacterSheet.tsx`:
 
@@ -154,9 +182,13 @@ And for `CharacterSheet.tsx`:
 | E1.2 | one optional prop and the first value of the alert |
 | E2.3 | `SpellsTab` |
 | E3.3 | the feat target step |
+| E3.4 | the weapon list request in the feat target step |
 
 E2.1 and E2.2 do not edit `character_hub.rs`: E2.1 serves the new fact through
 `apps/desktop/src-tauri/src/class_spell_levels.rs`, and E2.2 must not touch `draft_spell_options`.
+
+E4.3 owns the red script tests it finds, by claim (`scripts/tests/test_*.py`). That glob never takes in
+`scripts/tests/test_owner_map.py`, which E5.1 makes and E5.2 extends.
 
 The test inventory is the one file that fix cards and planning cards both edit. The card that adds a test merges its
 own row, at its merge, after a fetch (`decisions.md` D-22).
@@ -173,7 +205,7 @@ cause) or `blocked-escalated` (it needs a ruling of the operator). Needing more 
 #### E1.1 Race roster: a creature held back by rule is not a fault line (P1)
 
 - **Serves:** P1. **Size:** small. **Tier:** opus. **Group:** fix-P.
-- **Waits for:** nothing. **Never at the same time as:** E3.3, E3.4, E3.5.
+- **Waits for:** nothing. **Never at the same time as:** E3.3, E3.4.
 - **Done when:**
   1. Rust, red first: in a healthy checkout `build_race_creation_roster().diagnostics` is empty and a new field `withheld` names every monster-table creature that is not offered. The three tests that read the old mixed list hold the new split: `grep -n -E 'fn (creation_roster_offers_every_ingested_race|every_offered_monster_race_agrees|every_monster_table_creature_is_offered_or_withheld_by_name)' apps/desktop/src-tauri/src/character_hub.rs` lists them.
   2. Frontend, red first: `createLayout.test.ts` proves that an empty `rosterDiagnostics` draws no "Races not offered" block and that one real fault line still draws it.
@@ -228,7 +260,7 @@ cause) or `blocked-escalated` (it needs a ruling of the operator). Needing more 
 - **Waits for:** nothing. **Never at the same time as:** E3.1, E3.2.
 - **Done when:**
   1. Converter, red first: a PCGen class line with `KNOWNSPELLS` and any `LEVEL=n`, n of 1 or more, gives the class record the fact `KnowsWholeList`. `LEVEL=0` alone does not. The existing assert that no `#known_spell_` line is added still holds.
-  2. The data is written by the program: `cargo run --locked -p codex-ingest --bin sheet_rule_convert -- --write`, then `-- --check` exits 0. The receipt lists every changed file of `git diff --stat origin/tranche-52 -- data/`; a file that is not a class record or a stamp is named with its reason.
+  2. The data is written by the program: `cargo run --locked --release -p codex-ingest --bin sheet_rule_convert -- --write`, then `-- --check` exits 0. The receipt lists every changed file of `git diff --stat origin/tranche-52 -- data/`; a file that is not a class record or a stamp is named with its reason.
   3. Desktop, red first: `list_class_spell_levels` answers `knowsWholeList: true` for cleric, druid, paladin, ranger, warpriest, shaman, antipaladin and adept, and false for wizard, sorcerer, magus, witch, hunter, fighter and rogue (unit test in `class_spell_levels.rs`).
   4. One reader for all callers: `pub(crate) fn knows_whole_list(class_id)` in `class_spell_levels.rs`. The print (E2.4) and the DTO use it. The TypeScript twin holds the field; the four hand-built DTO tests compile.
 - **Owned files:**
@@ -253,13 +285,14 @@ cause) or `blocked-escalated` (it needs a ruling of the operator). Needing more 
 #### E2.2 Creation: a clear message for a caster that prepares from its whole list (P3)
 
 - **Serves:** P3, ruling 13. **Size:** small. **Tier:** opus. **Group:** fix-P.
-- **Waits for:** E1.2, E2.1. **Never at the same time as:** E3.3.
+- **Waits for:** E1.2, E2.1. **Never at the same time as:** E3.3, E3.4.
 - **Done when:**
   1. The Spells box of the form shows the message as soon as the class is chosen, with no need to open the dialog. Draft text: "A druid can prepare any spell on the druid list. There is nothing to choose now. All of them are listed on the character's Spells tab and on the printed sheet." Then the spells per day.
   2. For such a class the dialog's notice does not hold "knows no spells" and does not name innate abilities when there are none.
   3. The same holds for cleric, adept, ranger at class level 4, and ranger at class level 1 (where the text says that the class casts no spells at this level yet).
   4. A wizard and a sorcerer get the same picker as before (their existing model tests stay green, unchanged).
   5. The hand-written set is gone: `grep -rn WHOLE_LIST_CASTERS apps/desktop/src` prints nothing. The model takes the answer from `knowsWholeList`.
+  6. Screen: one screenshot of the built app's create form with druid chosen, taken with the run-desktop driver (`apps/desktop/.claude/skills/run-desktop/driver.sh`, commands `launch`, `click`, `screenshot`). It shows the message. Its path, outside the repo, is in the receipt. The lead gives the screen turn while E4.1 is not Done. The screen row is E7.1's.
 - **Owned files:**
   - `apps/desktop/src/characterHub/spellDialogModel.ts`
   - `apps/desktop/src/characterHub/spellDialogModel.test.ts`
@@ -274,7 +307,7 @@ cause) or `blocked-escalated` (it needs a ruling of the operator). Needing more 
 #### E2.3 Spells tab: every known spell of a whole-list caster, with its description (P5)
 
 - **Serves:** P5, ruling 13. **Size:** medium. **Tier:** opus. **Group:** fix-P.
-- **Waits for:** E1.2, E2.1. **Never at the same time as:** E3.3.
+- **Waits for:** E1.2, E2.1. **Never at the same time as:** E3.3, E3.4.
 - **Done when:**
   1. Model, red first, on a small hand list: for a class with `knowsWholeList` the tab lists every spell of the class list at each spell level whose per-day row is above 0, each with school, level, components and description.
   2. A listed spell carries no "Prepared" or "Known" word and no "Forget" button. Nothing is marked for the day in the app.
@@ -285,18 +318,20 @@ cause) or `blocked-escalated` (it needs a ruling of the operator). Needing more 
   7. The list opens as decisions.md O-1 says (the pick: all text open, one folding section per spell level, the Level and School filters on top).
   8. A wizard's and a sorcerer's tab are unchanged. The derived list is never written into the saved character.
   9. The druid sample is imported once by hand and the tab is read: the count per level goes in the receipt with its command.
+  10. Descriptions on the real list. A Rust test in `class_spell_levels.rs` joins the `class:druid` entries at levels 0 to 6 to the served spell catalog (`build_spell_catalog()` in `apps/desktop/src-tauri/src/spell_catalog.rs`) by spell key, and lists every entry with no catalog row or an empty description. The list is empty; or each name is in the receipt with its cause, the test holds exactly those names, and the tab says "No description in the app's data" for such a spell in place of a blank.
 - **Owned files:**
   - `apps/desktop/src/characterHub/spellsTabModel.ts`
   - `apps/desktop/src/characterHub/spellsTabModel.test.ts`
   - `apps/desktop/src/characterHub/CharacterSheet.tsx`
   - `docs/architecture/desktop-app.md`
+  - `apps/desktop/src-tauri/src/class_spell_levels.rs` (its test module only)
 - **Tests:**
   - python3 scripts/affected_tests.py --base origin/tranche-52 (run what it prints through scripts/run_tests.sh; the output goes in the receipt)
   - (cd apps/desktop && npm test -- src/characterHub/spellsTabModel.test.ts src/characterHub/spellPickerOffering.test.ts src/characterHub/sheetTabs.test.ts src/characterHub/sheetLayout.test.ts)
   - cargo test --manifest-path apps/desktop/src-tauri/Cargo.toml -p codex-desktop --bin codex-desktop -- class_spell_levels::
   - (cd apps/desktop && npm run typecheck)
 - **Must not touch:** the saved character; `addSpellSelection`; the print; apps/desktop/src/characterHub/spellRoutingModel.ts; apps/desktop/scripts/ui-smoke/spec.json (the druid row is E7.1's).
-- **Notes:** In CharacterSheet.tsx it owns `SpellsTab` only. Expected for a class level 11 druid: 474 spells at levels 0 to 6 (`python3 docs/stc/stc-52-pathfinder-fixes-and-system-parts/artifacts/cycle_0/scout-tools/count_class_list.py druid 6`, run at package build). Not measured: how fast the tab is with that many rows; the card measures it and writes the time in the receipt. "Add Spell" on such a caster shows only when the override is on.
+- **Notes:** In CharacterSheet.tsx it owns `SpellsTab` only. In class_spell_levels.rs it adds tests only, after E2.1. By the scout's reading 473 of the 474 have a text in the source table; the texts as served were not checked (scout record docs/stc/stc-52-pathfinder-fixes-and-system-parts/artifacts/cycle_0/scout-p3-p5-spells-app.md, "Does not cover"). Expected for a class level 11 druid: 474 spells at levels 0 to 6 (`python3 docs/stc/stc-52-pathfinder-fixes-and-system-parts/artifacts/cycle_0/scout-tools/count_class_list.py druid 6`, run at package build). Not measured: how fast the tab is with that many rows; the card measures it and writes the time in the receipt. "Add Spell" on such a caster shows only when the override is on.
 
 #### E2.4 Print: each known spell on its own line with its boxes (P4)
 
@@ -401,29 +436,36 @@ cause) or `blocked-escalated` (it needs a ruling of the operator). Needing more 
   - (cd apps/desktop && npm test -- src/characterHub/featTargetOptions.test.ts src/characterHub/manageItems.test.ts src/characterHub/createLayout.test.ts)
   - (cd apps/desktop && npm run typecheck)
 - **Must not touch:** the feat numbers in src/rules_core/feat_effects.rs; the Spells part of the form; `SpellsTab`.
-- **Notes:** In character_hub.rs it owns the two call sites of `weapon_target_refusal` and the tests that pin the guard. In the form it owns the Feats part; in CharacterSheet.tsx the feat target step. It takes the form after E2.2 when both are ready, and CharacterSheet.tsx after E2.3 when both are ready. The engine knows 15 chooser feats: `awk '/pub const CHOOSER_FEAT_CONTRACTS/,/^];/' src/rules_core/feat_effects.rs | grep -c 'feat_key:'`.
+- **Notes:** In character_hub.rs it owns the two call sites of `weapon_target_refusal` and the tests that pin the guard. In the form it owns the Feats part; in CharacterSheet.tsx the feat target step. E3.4 follows it on the form, the sheet file and featTargetOptions.ts. It takes the form after E2.2 when both are ready, and CharacterSheet.tsx after E2.3 when both are ready. The engine knows 15 chooser feats: `awk '/pub const CHOOSER_FEAT_CONTRACTS/,/^];/' src/rules_core/feat_effects.rs | grep -c 'feat_key:'`.
 
 #### E3.4 A weapon feat that follows another feat lists the weapons that feat holds (intake row 5.10)
 
 - **Serves:** intake row 5.10. **Size:** small. **Tier:** opus. **Group:** fix-other.
-- **Waits for:** E3.3. **Never at the same time as:** E1.1, E3.5.
+- **Waits for:** E3.3. **Never at the same time as:** E1.1, E2.2, E2.3, E3.5.
 - **Done when:**
   1. Red first: with Weapon Focus (Estoc) held, Weapon Specialization and Greater Weapon Focus list Estoc, and list no weapon the character has no Weapon Focus in.
   2. Greater Weapon Specialization lists the weapons of the character's Weapon Specialization picks.
-  3. Creation, the sheet and level-up use the same list. A pick outside the list is refused on save.
+  3. Creation, the sheet and level-up use the same list: the request of `listWeaponTargetsForFeat` carries the picks of the feat that is followed, and the create form and the sheet send them (today it carries only the Exotic Weapon Proficiency picks: `grep -n exoticPicks apps/desktop/src/boundary/listWeaponTargets.ts`). A pick outside the list is refused on save.
 - **Owned files:**
   - `apps/desktop/src-tauri/src/feat_catalog.rs`
   - `apps/desktop/src-tauri/src/character_hub.rs`
+  - `apps/desktop/src/boundary/listWeaponTargets.ts`
+  - `apps/desktop/src/characterHub/featTargetOptions.ts`
+  - `apps/desktop/src/characterHub/featTargetOptions.test.ts`
+  - `apps/desktop/src/characterHub/CreateCharacterForm.tsx`
+  - `apps/desktop/src/characterHub/CharacterSheet.tsx`
 - **Tests:**
   - python3 scripts/affected_tests.py --base origin/tranche-52 (run what it prints through scripts/run_tests.sh; the output goes in the receipt)
   - cargo test --manifest-path apps/desktop/src-tauri/Cargo.toml -p codex-desktop --bin codex-desktop -- feat_catalog::
+  - (cd apps/desktop && npm test -- src/characterHub/featTargetOptions.test.ts src/characterHub/createLayout.test.ts)
+  - (cd apps/desktop && npm run typecheck)
 - **Must not touch:** Improved Critical, Martial Weapon Proficiency, Rapid Reload and Improved Natural Attack (later_package).
-- **Notes:** Same agent as E3.3 if it is free. The list now needs the character's picks, so the call sites in character_hub.rs change again.
+- **Notes:** Same agent as E3.3 if it is free. The list now needs the character's picks, so the call sites in character_hub.rs change again, and so does the request from the front end. It takes the form, CharacterSheet.tsx and featTargetOptions.ts after E3.3; in the form and the sheet it owns only the weapon list request of the feat target step.
 
 #### E3.5 A gnome's chosen Knowledge skill gets its +2, and the import reads the line (intake row 5.8)
 
 - **Serves:** intake row 5.8. **Size:** medium. **Tier:** opus. **Group:** fix-other.
-- **Waits for:** nothing. **Never at the same time as:** E1.1, E3.3, E3.4.
+- **Waits for:** nothing. **Never at the same time as:** E3.3, E3.4.
 - **Done when:**
   1. Step 1, a probe, written in the receipt: on a saved gnome with the Academician trait, which parts does Knowledge (engineering) show? Is there a place to name the skill?
   2. Red first, on a made fixture (not an operator sample): importing a gnome file with the line `Gnome Knowledge Selection`, applied to Knowledge (Engineering), leaves no "kept as custom feat" line for it.
@@ -440,7 +482,7 @@ cause) or `blocked-escalated` (it needs a ruling of the operator). Needing more 
   - cargo test -p codex-ingest --lib -- pcg_import::map:: pcg_import::fixtures_tests::
   - cargo test --manifest-path apps/desktop/src-tauri/Cargo.toml -p codex-desktop --bin codex-desktop -- race_trait_picker::
 - **Must not touch:** converted data by hand; the operator samples.
-- **Notes:** It waits for nothing and starts with map.rs. If the probe shows that it must change `resolve_alternate_trait_choices` in character_hub.rs, it takes that file in the gap after E1.1 and before E3.3; the lead gives the turn. The name of the new test file is by role, with no package or card id in it. The same shape may exist for the default gnome trait (a +2 on one Craft or Profession); that is in later_package.
+- **Notes:** It waits for nothing and starts with map.rs, beside E1.1: its owned files do not hold character_hub.rs. If the probe shows that it must change `resolve_alternate_trait_choices` in character_hub.rs, it takes that file in the gap after E1.1 and before E3.3; the lead gives the turn, and until then the card does not open that file for writing (dispatch prefix, step 5). The name of the new test file is by role, with no package or card id in it. The same shape may exist for the default gnome trait (a +2 on one Craft or Profession); that is in later_package.
 
 ### E4: Tools a session needs to run alone
 
@@ -502,7 +544,7 @@ cause) or `blocked-escalated` (it needs a ruling of the operator). Needing more 
 - **Owned files:**
   - `.github/workflows/pr-tests.yml`
   - `scripts/tests/test_pr_tests_workflow.py`
-  - `scripts/tests/test_*.py` (each red test file found, by claim)
+  - `scripts/tests/test_*.py` (each red test file found, by claim; never `scripts/tests/test_owner_map.py`, which is E5.1's and E5.2's)
 - **Tests:**
   - python3 scripts/affected_tests.py --base origin/tranche-52 (run what it prints through scripts/run_tests.sh; the output goes in the receipt)
   - python3 -m unittest scripts/tests/test_fast_linker.py scripts/tests/test_local_test_profile.py scripts/tests/test_pr_tests_workflow.py
@@ -544,7 +586,7 @@ cause) or `blocked-escalated` (it needs a ruling of the operator). Needing more 
   2. Red first: a planted diff with one foreign file exits 1 and names it; a rename out of a foreign part exits 1; the same diff inside the part exits 0.
   3. Always allowed: the session's own package folder (`--package`) and its own retro event file. Not all of `docs/stc/`.
   4. The map is read from the base commit, so a session cannot widen its own part. If the base has no map, the check reads the tree and says so.
-  5. The `changes` job of `pr-tests.yml` runs the check from a line `Write-scope: <parts>` in the pull request body; `Write-scope: lead <reason>` passes for a join or a package pull request; no line fails and says what to add. The body reaches the script by an environment variable only. `test_pr_tests_workflow.py` covers no line, a wrong part, and `lead`.
+  5. The `changes` job of `pr-tests.yml` runs the check from a line `Write-scope: <parts>` in the pull request body; `Write-scope: lead <reason>` passes for a join or a package pull request; no line fails and says what to add. The job reads the body fresh at run time (`gh api "repos/$GITHUB_REPOSITORY/pulls/$PR" --jq .body`, as the job already reads the file list), not from the event payload: an edit of the body starts no run (the workflow has no `types:` line, so GitHub's default types apply), and a re-run of the job then sees the new line. The body reaches the script by an environment variable only. `test_pr_tests_workflow.py` covers no line, a wrong part, `lead`, and that the body comes from the `gh api` call.
   6. AGENTS.md (the dispatch section), `docs/architecture/testing.md` and the in-repo workflow template name the check.
 - **Owned files:**
   - `scripts/owner_map.py`
@@ -567,7 +609,7 @@ cause) or `blocked-escalated` (it needs a ruling of the operator). Needing more 
 - **Done when:**
   1. `docs/architecture/parts.md` says, for a fresh session: what a part is, the table of parts from the map, how to start, which checks to run, who owns shared files, and how work comes together.
   2. Every part has an owner rule, a check command that runs without the host, and a start text.
-  3. `docs/stc/stc-52-pathfinder-fixes-and-system-parts/artifacts/epic_5/split-plan.md` decides the points of decisions.md D-30: the lines of the first day of STC-53; engine and screens as one line or two; how a part asks for a shared change; the order of the folder move against the map. Each point that waits for the operator (O-8, O-9, O-10) is written for the pick and marked.
+  3. `docs/stc/stc-52-pathfinder-fixes-and-system-parts/artifacts/epic_5/split-plan.md` decides the points of decisions.md D-30: the lines of the first day of STC-53; engine and screens as one line or two; how a part asks for a shared change; the order of the folder move against the map; the plan for a run of 6 days and 1 closing day (D-30 point 6), with what each line delivers by day 6 and what the operator does on day 7. Each point that waits for the operator (O-8, O-9, O-10) is written for the pick and marked.
   4. The plan lists the opening cards of STC-53 from `later_package`: the lists every session edits, the test module of character_hub.rs, the join script.
   5. `python3 scripts/check_doc_links.py` passes.
 - **Owned files:**
@@ -582,7 +624,7 @@ cause) or `blocked-escalated` (it needs a ruling of the operator). Needing more 
 #### E5.4 A fresh cloud session starts from the parts page and passes the scope check, once
 
 - **Serves:** ruling 4. **Size:** medium. **Tier:** opus. **Group:** planning.
-- **Waits for:** E5.2, E5.3. **Never at the same time as:** no card.
+- **Waits for:** E4.1, E5.2, E5.3. **Never at the same time as:** no card.
 - **Done when:**
   1. One fresh cloud session, started from `docs/architecture/parts.md` alone, builds its part, runs its part's checks, pushes a branch and passes `owner_map.py check`. The receipt holds the session's own output lines and its times.
   2. The setup the session needed is a script in the repo (the linker, the desktop libraries), not a step told by hand.
@@ -594,7 +636,7 @@ cause) or `blocked-escalated` (it needs a ruling of the operator). Needing more 
 - **Tests:**
   - python3 scripts/affected_tests.py --base origin/tranche-52 (run what it prints through scripts/run_tests.sh; the output goes in the receipt)
 - **Must not touch:** .cargo/config.toml (the picker widens to the whole set for it).
-- **Notes:** The lead starts the cloud session; the card's agent prepares and reads. Known gaps before the run: the pinned PCGen fetch holds no data of the parked systems; no Vault, no YouTrack, no operator samples and no global skills in the cloud. Last card of E5 and the first to fall at a checkpoint.
+- **Notes:** The lead starts the cloud session; the card's agent prepares and reads. Known gaps before the run: the pinned PCGen fetch holds no data of the parked systems; no Vault, no YouTrack, no operator samples and no global skills in the cloud. Last card of E5 and the first to fall at a checkpoint. It waits for E4.1 because both write docs/architecture/getting-started.md, E4.1 first.
 
 ### E6: The one rule-data language, the pack design and the run record
 
@@ -638,7 +680,7 @@ cause) or `blocked-escalated` (it needs a ruling of the operator). Needing more 
 
 #### E6.3 One design for pack sameness levels 2 and 3 and the engine split
 
-- **Serves:** ruling 6, intake rows 5.1 to 5.4, intake row 5.9. **Size:** medium. **Tier:** opus. **Group:** planning.
+- **Serves:** ruling 6, intake rows 5.1 to 5.4, intake row 5.9, STC-46 items L-1 to L-4. **Size:** medium. **Tier:** opus. **Group:** planning.
 - **Waits for:** E6.2, E5.3. **Never at the same time as:** no card.
 - **Done when:**
   1. `pack-design.md` gives each of the 13 rows of `docs/stc/stc-51-ui-testing-fixes/pack-differences.md` a target state, an order and an owner part (`grep -c '^| [0-9]' docs/stc/stc-51-ui-testing-fixes/pack-differences.md` prints 13).
@@ -646,13 +688,14 @@ cause) or `blocked-escalated` (it needs a ruling of the operator). Needing more 
   3. It answers intake row 5.9: do the two other built-in systems count as packs.
   4. It is written for the language that E6.2's rule picks, and marks each part that changes if the operator picks the other.
   5. It lists its facts with commands: a field table of the two save formats, and the adapter methods against what each system does today.
+  6. The move of the existing core into the pack system: the page places the items L-1 to L-4 of `docs/stc/stc-46-rule-packs/forward-scope-register.md` (section 3, "Planned deferrals") in an order for STC-53, and says what Pathfinder first edition as a bundled pack needs: the data, the engine parts that are written for Pathfinder, the folder move, and which line does each step.
 - **Owned files:**
   - `docs/stc/stc-52-pathfinder-fixes-and-system-parts/artifacts/epic_6/pack-design.md` (new)
 - **Tests:**
   - python3 scripts/affected_tests.py --base origin/tranche-52 (run what it prints through scripts/run_tests.sh; the output goes in the receipt)
   - python3 scripts/check_doc_links.py
 - **Must not touch:** any code (ruling 6: built in STC-53).
-- **Notes:** Docs only. A pack never holds a program (the lead's rule in the intake).
+- **Notes:** Docs only. A pack never holds a program (the lead's rule in the intake). The operator's goal in the intake: "We also have a plan to move even the existing core into the pack system".
 
 #### E6.4 The run record: a player part a program can read, checked in both gates (ruling 10)
 
@@ -702,27 +745,28 @@ cause) or `blocked-escalated` (it needs a ruling of the operator). Needing more 
 #### E7.1 Closure: screen-test rows for every changed screen, run once
 
 - **Serves:** P1, P2, P3, P5, intake row 5.10. **Size:** medium. **Tier:** opus. **Group:** closure.
-- **Waits for:** E1.1, E1.2, E2.2, E2.3, E2.4, E3.3, E3.4, E3.5. **Never at the same time as:** no card.
+- **Waits for:** E1.1, E1.2, E2.2, E2.3, E2.4, E3.1, E3.2, E3.3, E3.4, E3.5, E4.1. **Never at the same time as:** no card.
 - **Done when:**
   1. Every row that clicks "Create character" in a Pathfinder flow, and every row that stands on one, is changed for the sheet that now opens. The rows of the two other systems stay as they are.
   2. Row `create-character-render` forbids "Races not offered".
   3. One new row: a druid's Spells tab lists spells under its level headings.
-  4. One ui-smoke run on the final code: every changed or new row is green. The run's result file is in the receipt. The inventory is rendered again.
+  4. One ui-smoke run on the final code: every changed or new row is green. Final code means that every card of E1, E2 and E3, and E4.1, is merged or was moved by the operator's answer; the receipt holds `git log -1 --format=%h origin/tranche-52` of the run. A fix card that lands after the run makes the rows of its screen run again. The run's result file is in the receipt. The inventory is rendered again.
   5. If E3.3 is Done: one row takes a skill feat at creation.
+  6. One new row for P3: at creation, with druid chosen as the class, the Spells box holds the message of E2.2, and the row forbids the text "knows no spells".
 - **Owned files:**
   - `apps/desktop/scripts/ui-smoke/spec.json`
   - `docs/testing/ui-smoke-inventory.md`
 - **Tests:**
   - python3 scripts/affected_tests.py --base origin/tranche-52 (run what it prints through scripts/run_tests.sh; the output goes in the receipt)
   - (cd apps/desktop && npm test -- scripts/ui-smoke/lib/resultsSkeleton.test.mjs src/testSupport/uiSmokeProbe.test.ts src/testSupport/uiSmokeSpecSchema.test.ts)
-  - the ui-smoke run of the changed rows (apps/desktop/scripts/ui-smoke; in the background, with `RUN_DESKTOP_LAUNCH_TIMEOUT=3600` if E4.1 is not Done)
+  - the ui-smoke run of the changed rows (apps/desktop/scripts/ui-smoke; in the background, with `RUN_DESKTOP_LAUNCH_TIMEOUT=3600` if E4.1 is not Done (it is in the waits; the lead takes it out only at checkpoint C2 or when a checkpoint moved it))
 - **Must not touch:** shipping code: a row that shows a defect is filed as a found card.
-- **Notes:** The only card that writes spec.json. This is the one long local run of the package: no workflow runs the screen tests (AGENTS.md rule 10). At checkpoint 2 the lead takes out of its waits every card that is not Done and is not a P card.
+- **Notes:** The only card that writes spec.json. This is the one long local run of the package: no workflow runs the screen tests (AGENTS.md rule 10). It waits for every fix card (E1, E2, E3) and for E4.1, whose driver it runs. At checkpoint C2 the lead takes out of its waits every card that is not Done and is not a P card (workflow-instruction.md section 10).
 
 #### E7.2 Closure: the docs, the release notes and the version say what the code now does
 
 - **Serves:** ruling 10, intake item 8. **Size:** small. **Tier:** sonnet. **Group:** closure.
-- **Waits for:** E7.1. **Never at the same time as:** no card.
+- **Waits for:** E4.2, E4.3, E5.1, E5.2, E5.3, E5.4, E6.1, E6.2, E6.3, E6.4, E6.5, E7.1. **Never at the same time as:** no card.
 - **Done when:**
   1. `release-notes.md` of this package holds the seven sections; if E6.4 is Done it also holds `## What changed for a player`, and the validator's last line is in the receipt.
   2. The version surfaces read `0.52.0` (decisions.md D-38): `git grep -l '0\.51\.0' -- . ':!docs'` prints nothing. `docs/stc/current-release.json` names this package.
@@ -735,7 +779,7 @@ cause) or `blocked-escalated` (it needs a ruling of the operator). Needing more 
   - `apps/desktop/package-lock.json`
   - `apps/desktop/src-tauri/Cargo.toml`
   - `apps/desktop/src-tauri/Cargo.lock`
-  - `apps/desktop/src/**/*.ts` (only the test files that pin the version)
+  - `apps/desktop/src/**/*.ts` (only the files that `git grep -l '0\.51\.0' -- . ':!docs'` lists: the tests that pin the version and the helper `apps/desktop/src/testSupport/makeSurface.ts`)
   - `docs/stc/stc-52-pathfinder-fixes-and-system-parts/README.md`
   - `docs/stc/stc-52-pathfinder-fixes-and-system-parts/progress.md`
   - `docs/stc/stc-52-pathfinder-fixes-and-system-parts/release-notes.md` (new)
@@ -743,7 +787,7 @@ cause) or `blocked-escalated` (it needs a ruling of the operator). Needing more 
   - python3 scripts/affected_tests.py --base origin/tranche-52 (run what it prints through scripts/run_tests.sh; the output goes in the receipt)
   - python3 scripts/tranche/validate-tranche-notes.py --release-notes-path docs/stc/stc-52-pathfinder-fixes-and-system-parts/release-notes.md
   - python3 scripts/check_doc_links.py
-- **Notes:** The lock file of the desktop crate is a file most tests read, so the picker answers FULL for it. The PR check is that full run; the card runs the tests that pin the version and says so in the receipt.
+- **Notes:** The lock file of the desktop crate is a file most tests read, so the picker answers FULL for it. The PR check is that full run; the card runs the tests that pin the version and says so in the receipt. It waits for every card of E4, E5 and E6 that is still in the plan: the release notes and the docs are written after the last of them. A card that a checkpoint or the planning cut-off moved is taken out of these waits by the lead in the same step (workflow-instruction.md section 10). E4.3's wait is met by its planned `partial`: every item but item 5 holds and is merged.
 
 #### E7.3 Closure: board, branch sweep, pull request into develop, build watch
 
@@ -756,6 +800,7 @@ cause) or `blocked-escalated` (it needs a ruling of the operator). Needing more 
   4. The build after the merge (`publish-tester-release.yml`) is green. Each intake card's comment names the alpha that holds its fix (`gh release list --limit 1`).
   5. CODEX-436 gets a comment with the measured time of the root job and its command (decisions.md D-26).
   6. The retrospective `docs/retro/stc-52-pathfinder-fixes-and-system-parts-retrospective.md` exists and is cited from `references/README.md`.
+  7. E4.3's item 5 is proven on this pull request, and E4.3's receipt says `complete`, before the merge. No card of the plan is open at the merge: each is Done, or moved with the tag `STC-53-intake`.
 - **Owned files:**
   - `docs/stc/stc-52-pathfinder-fixes-and-system-parts/progress.md`
   - `docs/stc/stc-52-pathfinder-fixes-and-system-parts/HANDOFF.md`
@@ -773,7 +818,8 @@ The list is the key `later_package` of `artifacts/cycle_0/card-plan.json`; its r
 ## 6. Does not cover
 
 - No card of this page was run. Each "done when" is a plan.
-- The collisions were found by comparing the owned files of the cards, and by the scouts' reading. A card that finds
+- The collisions were found by comparing the owned files of the cards, and by the scouts' reading. The compare reads
+  exact paths: a glob such as E4.3's is not matched against another card's file. A card that finds
   it must edit a file it does not own stops and asks the lead for the turn; it does not edit it.
 - The picker searches by name and can miss a test. Each card adds the tests it knows read its change.
 - The line numbers in the scout records are of `6e652fbbff3`; they move as cards land.

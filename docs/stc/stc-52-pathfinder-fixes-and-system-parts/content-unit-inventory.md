@@ -26,9 +26,9 @@ place before you run a command.
 | Epics | 7 (E1 to E7) | `python3 -c "import json;print(len(json.load(open('PLAN'))['epics']))"` |
 | Cards by model tier | 21 opus, 5 sonnet, of 26 | `python3 -c "import json,collections;print(collections.Counter(c['tier'] for e in json.load(open('PLAN'))['epics'] for c in e['cards']))"` |
 | Cards by size | 16 medium, 10 small, of 26 (sizes are estimates; no card was timed) | the same command with `c['size']` |
-| Files with more than one owner | 22 | `python3 -c "import json;print(len(json.load(open('PLAN'))['serial_files']))"` |
-| Open questions for the operator | 14 (O-1 to O-14) | `python3 -c "import json;print(len(json.load(open('PLAN'))['open_for_operator']))"` |
-| Items pushed to STC-53 at package build | 29 | `python3 -c "import json;print(len(json.load(open('PLAN'))['later_package']))"` |
+| Files with more than one owner | 25 | `python3 -c "import json;print(len(json.load(open('PLAN'))['serial_files']))"` |
+| Open questions for the operator | 15 (O-1 to O-15) | `python3 -c "import json;print(len(json.load(open('PLAN'))['open_for_operator']))"` |
+| Items pushed to STC-53 at package build | 34 | `python3 -c "import json;print(len(json.load(open('PLAN'))['later_package']))"` |
 | Intake parts with no card, each with its reason | 8 | `python3 -c "import json;print(len(json.load(open('PLAN'))['items_without_card']))"` |
 | Cards of the tag `STC-52-intake` | 6, read on 2027-01-01 | a YouTrack search, `project: CODEX tag: STC-52-intake`; not a shell command (`decisions.md` D-4) |
 | Open cards of the tag `STC-50-todo` | 58, read on 2027-01-01; 2 join this package, 56 go to STC-53 | a YouTrack search, `project: CODEX tag: STC-50-todo #Unresolved`; not a shell command (`decisions.md` D-4) |
@@ -115,19 +115,22 @@ one run (E7.1).
 | Unit | Baseline | Command |
 |---|---|---|
 | Owner map files in the repo | 0 | `git ls-files scripts/owner-map.toml scripts/owner_map.py \| wc -l` |
-| Tracked files | 254,951 (254,923 before the package's own commit) | `git ls-files \| wc -l` |
-| Tracked files that no rule of the scout's draft places | 0 of 254,951 | the draft's `owner_map.py count`, last line, run from the scout's own folder; its total equals the number of tracked files |
-| Tracked files that only a catch-all rule of the draft places | 1,546 of 254,951 | the draft's `replay.py`, last line, run from the scout's own folder |
-| Globs of the draft that match no file | 3 | the draft's `owner_map.py count`, the line `dead globs`, run from the scout's own folder |
-| Commits since 2026-12-01 that changed a file outside the records, no merges | 1,091 | the draft's `replay.py`, first line |
-| Of those, commits that touch a shared part | 563 of 1,091 | the same run, fourth line: the rows whose second value is `True` sum to 563 |
-| Of those, commits that touch exactly one part | 546 of 1,091 | the same run, second line |
+| Tracked files | 254,965 at `520d2e39866` (254,923 before the package's own commits) | `git ls-files \| wc -l` |
+| Tracked files that no rule of the scout's draft places | 0 of 254,965 | `python3 "$T"/owner_map.py count`, the line `total`: it equals `git ls-files \| wc -l`. `$T` is the copy outside the repo that the command of `decisions.md` D-30 makes; run at the review |
+| Tracked files that only a catch-all rule of the draft places | 1,546 of 254,965 | `python3 "$T"/replay.py`, last line, with `$T` as above; run again at the review |
+| Globs of the draft that match no file | 3 | the same `owner_map.py count` run, the line `dead globs` |
+| Commits dated 2026-12-01T00:00:00Z to 2027-01-02T00:00:00Z that changed a file outside the records, no merges | 1,104 | `python3 "$T"/replay.py`, first line; the whole command is in `decisions.md` D-30 (it puts the folder word back in a copy outside the repo) |
+| Of those, commits that touch a shared part | 575 of 1,104 | the same `python3 "$T"/replay.py` run, fourth line: the rows whose second value is `True` sum to 575 |
+| Of those, commits that touch exactly one part | 555 of 1,104 | the same `python3 "$T"/replay.py` run, second line |
 | Lines of `character_hub.rs` | 29,165 | `wc -l apps/desktop/src-tauri/src/character_hub.rs` |
 | Commits on that file since 2026-12-01, no merges | 115 | `git log --since=2026-12-01 --no-merges --format=%h -- apps/desktop/src-tauri/src/character_hub.rs \| wc -l` |
 | Parked systems | 10 | `ls data/pcgen-systems \| wc -l` |
 
 The draft's copy in `TOOLS/owner-map-draft/` holds a stand-in for the third system's folder word, so it does not run
-as committed. The four draft rows above were run from the scout's own folder, outside the repo. The 3 globs that
+as committed. The command of `decisions.md` D-30 puts the word back in a copy outside the repo; the three replay
+rows and the catch-all row were run that way at the review, with fixed times in the script. The scout's own figures
+were 1,091, 563 and 546: its window had no clock time and moved with the time of day. The two `owner_map.py count`
+rows were run again the same way. The 3 globs that
 match no file are a fault of the draft: `validate` of E5.1 must fail on each until it is fixed.
 
 **Target at closure:** `python3 scripts/owner_map.py validate` exits 0; `count` prints a total equal to

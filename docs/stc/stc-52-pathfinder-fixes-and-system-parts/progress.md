@@ -28,7 +28,8 @@ The rule is `workflow-instruction.md`, section 10. The lead fills a row when the
 | C0 | Saturday 2027-01-02 11:00 | | | | |
 | C1 | Saturday 2027-01-02 17:00 | | | | |
 | C2 | Saturday 2027-01-02 23:00 | | | | |
-| C3 | Sunday 2027-01-03 04:00 | | | | |
+| cut-off | when E7.1 is `complete` (not a clock time) | | | | |
+| C3 | Sunday 2027-01-03 06:00 | | | | |
 
 ## Preflight
 
@@ -123,14 +124,14 @@ line of the card's receipt. The group column is the one of `card-plan.json`: `fi
 | E5.1 | planning | opus | none | Open | none yet |
 | E5.2 | planning | opus | E5.1 | Open | none yet |
 | E5.3 | planning | opus | E5.1 | Open | none yet |
-| E5.4 | planning | opus | E5.2, E5.3 | Open | none yet |
+| E5.4 | planning | opus | E4.1, E5.2, E5.3 | Open | none yet |
 | E6.1 | planning | opus | none | Open | none yet |
 | E6.2 | planning | opus | E6.1 | Open | none yet |
 | E6.3 | planning | opus | E6.2, E5.3 | Open | none yet |
 | E6.4 | planning | sonnet | none | Open | none yet |
 | E6.5 | planning | sonnet | E6.4, E5.2 | Open | none yet |
-| E7.1 | closure | opus | E1.1, E1.2, E2.2, E2.3, E2.4, E3.3, E3.4, E3.5 | Open | none yet |
-| E7.2 | closure | sonnet | E7.1 | Open | none yet |
+| E7.1 | closure | opus | E1.1, E1.2, E2.2, E2.3, E2.4, E3.1, E3.2, E3.3, E3.4, E3.5, E4.1 | Open | none yet |
+| E7.2 | closure | sonnet | E4.2, E4.3, E5.1, E5.2, E5.3, E5.4, E6.1, E6.2, E6.3, E6.4, E6.5, E7.1 | Open | none yet |
 | E7.3 | closure | sonnet | E7.2 | Open | none yet |
 
 ## Open blockers
@@ -142,7 +143,7 @@ and 9). An entry names what blocks, what was tried and the ruling needed. It is 
 
 ## Questions with a pick
 
-The questions O-1 to O-14 of `decisions.md`, "Open for the operator". A card works on the pick; none of these stops
+The questions O-1 to O-15 of `decisions.md`, "Open for the operator". A card works on the pick; none of these stops
 a card. The lead writes the operator's answer and its date in the last column.
 
 | Question | Cards | Pick | The operator's answer |
@@ -161,6 +162,7 @@ a card. The lead writes the operator's answer and its date in the last column.
 | O-12 | E6.4 | STC-51 only | |
 | O-13 | E6.5 | Yes, after the operator has read it | |
 | O-14 | E7.3 | No, by default; the operator may change it | |
+| O-15 | E4.3 | Yes: a tool card that has not started moves with the planning; one that runs finishes | |
 
 ## Operator replies
 

@@ -65,21 +65,32 @@ All times are UTC; the operator's zone is 5 hours behind (`date +%z` on the host
 |---|---|---|---|
 | C0 | Saturday 2027-01-02 11:00 | Is E2.1 `complete`? | The lead switches E2.1 to the derived rule of D-8, so that E2.2, E2.3 and E2.4 can start |
 | C1 | Saturday 2027-01-02 17:00 | Of the 6 P cards (E1.1, E1.2, E2.1, E2.2, E2.3, E2.4), how many have a receipt with status `complete`? | Fewer than 4: the lead drops the planning |
-| C2 | Saturday 2027-01-02 23:00 | Is every card of E1, E2 and E3 `complete`? | No new card starts. The planning is dropped if it still runs. See below for E3 |
-| C3 | Sunday 2027-01-03 04:00 | Is the pull request `tranche-52 -> develop` open? | The lead tells the operator the new time and what is open |
+| cut-off | when E7.1 is `complete`; not a clock time | Which cards of E5 and E6 are not Done? | They move to STC-53 as one block before E7.2 starts. This is a fixed rule, not a failed test. See below |
+| C2 | Saturday 2027-01-02 23:00 | Is every card of E1, E2 and E3 `complete`? An E3.5 that is `partial` by plan is counted apart (below) | No new card starts. The planning is dropped if it still runs. See below for E3 |
+| C3 | Sunday 2027-01-03 06:00 | Is the pull request `tranche-52 -> develop` open? | The lead tells the operator the new time and what is open, and asks about each E4 card that still holds E7.2: hold the close, or move it |
 
 The test of C1 is a command, not a feeling:
 `for c in E1.1 E1.2 E2.1 E2.2 E2.3 E2.4; do grep -l -E '^- \*\*Status:\*\* complete' docs/stc/stc-52-pathfinder-fixes-and-system-parts/artifacts/epic_${c:1:1}/${c}_cycle_receipt.md 2>/dev/null; done | wc -l`.
-Why 4 of 6: by the size estimates (small about 2 hours, medium about 4; estimates, not measured) the chain E2.1,
-then E2.2, E2.3 and E2.4 side by side, ends about 8 hours after the start, and C1 is about 12 hours after it. Fewer
-than 4 then means that more than one card of the chain is late.
+Why 4 of 6: by the size estimates (small about 2 hours, medium about 4; estimates, not measured) the longest P chain
+is E1.1, then E1.2, then E2.3: 2 + 4 + 4 = about 10 hours after the start. E2.3 waits for E1.2 and for E2.1, and the
+form chain is the longer of the two. C1 is about 12 hours after the start (the start is about 05:00 UTC), so the
+margin is about 2 hours, not more. By the same estimates E1.1 is due at hour 2, E2.1 at 4, E1.2 at 6, E2.2 and E2.4
+at 8, E2.3 at 10. The test stays at 4 of 6: three cards (E1.1, E2.1, E1.2) are due 6 hours before C1, so fewer
+than 4 at C1 means that E1.2 or E2.1 is more than 6 hours late, or that all three cards behind them are more than
+2 to 4 hours late. A count of 4 or 5 is a pass with a warning: the lead writes in `progress.md` which P card is
+open and why.
 
 **What "drops the planning" means.**
 
 - Every card of E5 and E6 that is not Done moves to STC-53 as one block. The lead does not pick single planning
   cards to finish. A planning card that is In Progress stops; its branch stays and is named in `later_package`.
-- An E4 card (tools) that is not yet In Progress moves too. An E4 card that is In Progress finishes: the tool cards
-  are small and E7.1 uses E4.1.
+- **A tool card (E4) that is not yet In Progress moves too. This is the lead's widening of ruling 12, not the
+  operator's words.** Ruling 12 names the planning, and the intake's reading of it names rulings 1, 4, 6, 7 and 10.
+  The tool cards are in the second goal but are not planning. The lead's reason: a tool card that has not started
+  when the fixes are late takes an agent and a cargo slot from them. In practice this is E4.3 (CODEX-178), which
+  waits for E3.1; E4.1 and E4.2 are on the start list. It is question O-15, and the lead works on the pick until
+  the operator answers. An E4 card that is In Progress finishes: the tool cards are small and E7.1 uses E4.1.
+  An intake card that a moved E4 card served is opened again with the tag `STC-53-intake`.
 - Work that is already merged stays merged.
 - Each moved card leaves the Epic and the board in the same step and gets the tag `STC-53-intake`. The lead adds it
   to `later_package` of the card plan and writes one retro `deferral` event with the checkpoint as its cause.
@@ -88,6 +99,25 @@ than 4 then means that more than one card of the chain is late.
 **The first goal never moves this way.** A P card that is open at C2 keeps every free agent until it is Done. For
 each card of E3 that is open at C2 the lead asks the operator, with the tag `needs-todd`: hold the close for it, or
 move it to STC-53. Until the answer comes the card goes on.
+
+**The planning cut-off: a fixed rule for planning that is late while the fixes are on time.** The checkpoints drop
+the planning only when a test fails. Without one more rule a late planning card would hold the close with no limit,
+or be open at the merge. Ruling 12 is about missing Sunday, and late planning can cause that too. So: at the moment
+E7.1 is `complete`, whatever the checkpoints said, every card of E5 and E6 that is not Done moves to STC-53 as one
+block, by the steps above, before E7.2 is dispatched. A tool card that is not yet In Progress moves with it (O-15);
+one that is In Progress finishes and E7.2 waits for it; if it still holds E7.2 at C3 the lead asks the operator.
+The cards that move are the ones this prints:
+`for c in E5.1 E5.2 E5.3 E5.4 E6.1 E6.2 E6.3 E6.4 E6.5; do grep -q -E '^- \*\*Status:\*\* complete' docs/stc/stc-52-pathfinder-fixes-and-system-parts/artifacts/epic_${c:1:1}/${c}_cycle_receipt.md 2>/dev/null || echo $c; done`.
+E7.2 waits for every card of E4, E5 and E6 that is still in the plan, so the release notes and the merge come after
+the last of them (`epic-breakdown.md`, section 1).
+
+**E3.5 and C2.** E3.5 may end `partial` by plan: its probe can find that a pick screen must be built (its item 5).
+That is not lateness. The lead asks the operator about it at once, when the receipt lands (tag `needs-todd`): build
+the screen in STC-52, or move the rest. At C2 such an E3.5 is counted apart: the count prints 10, and C2 passes when
+the one missing card is E3.5 with a receipt that says `partial`. It does not drop the planning.
+
+**The times add up, by the estimates.** The sum is in `scope-draft.md`, "Time". C3 is at 06:00 because a C2 that
+passes exactly at 23:00 is followed by E7.1 (about 4 hours) and E7.2 (about 2 hours).
 
 ## D-4. What is in, and the sort of the waiting cards (lead, by ruling 8)
 
@@ -349,7 +379,9 @@ and by the scout's reading no workflow runs the other 20 either.
 
 ## D-26. Row 5.15, lesson by lesson (lead)
 
-The section is `docs/retro/stc-50-remaining-pf-books-in-lanes-retrospective.md`, section 8.
+The section is `docs/retro/stc-50-remaining-pf-books-in-lanes-retrospective.md`, section 8. It has 8 rows
+(`awk '/^## 8/,/^This retrospective/' docs/retro/stc-50-remaining-pf-books-in-lanes-retrospective.md | grep -c '^| [A-Z]'`
+prints 9: the 8 rows and the heading row). The slow-tier row holds two items, so the table below has 9 lines.
 
 | Lesson | In STC-52 |
 |---|---|
@@ -359,6 +391,9 @@ The section is `docs/retro/stc-50-remaining-pf-books-in-lanes-retrospective.md`,
 | A card is `Open` when made and `Done` at merge | A rule of `workflow-instruction.md` and `youtrack.md`; the skill text is in E6.5's diff. No tool: it would need the YouTrack key |
 | Split the root slow tier | Not done. The reason is mostly gone: the root job took 47 minutes on pull request 471 (the scout's figure, one sample: `gh api repos/electricm0nk/codex/actions/jobs/163717599016 --jq '.steps[]|[.name,.started_at,.completed_at]|@tsv'`). E7.3 puts that figure on CODEX-436 |
 | Lanes make the heavy record kinds | Replaced by the split plan (E5.3) |
+| A test that fails on a book id with no row in a generated map | Nothing to do, by the scout's reading: the wire codes are generated (its note: T-50 done) and the other maps that could panic were swept (CODEX-421 `Done`). The scout did not read deeper (scout record `scout-tools-521-525-cold-178.md`, part e) |
+| Teach the door to lease a test machine (CODEX-345, the second half of the slow-tier row) | Not done. The broker's wrapper is the fast lane today (`workflow-instruction.md`, section 4). In `later_package` |
+| Agents log events, not only receipts | A rule of this package: `technical-requirements.md` R-7 and the dispatch prefix, step 14 |
 
 ## D-27. The owner map (lead)
 
@@ -371,7 +406,7 @@ No owner map exists today. The scout's draft placed every tracked file: 254,923 
   `pf1e-join`, `pf1e-import`, `pf1e-engine`, `pf1e-screens`, `pf1e-print`. Shared, one owner each: `app-shell`,
   `converter`, `tools`. The card may change the list; it says why.
 - A catch-all rule says "not claimed by another part", not "proven Pathfinder". The tool lists the files that only a
-  catch-all places. The scout's count of those: 1,546 (its `replay.py`, last line).
+  catch-all places. The count of those: 1,546 (the draft's `replay.py`, last line; run again at this review, command in D-30).
 - `validate` also fails on a glob that matches no file. That keeps the map honest when a folder moves.
 - **The third built-in system's folder word is a guarded word.** The map does not spell it: its globs use a `?` for
   one letter, and `validate` proves that each glob still matches files. No entry is added to the name guard's
@@ -406,8 +441,8 @@ Both are in `later_package`, and E5.3 lists them as opening cards.
 
 E5.3 writes `artifacts/epic_5/split-plan.md` and `docs/architecture/parts.md`. The plan decides:
 
-1. The lines of the first day of STC-53. The scout's proposal, from a replay of the map on 1,091 commits (its
-   `replay.py`): a Pathfinder data line (converter, join, and book sessions below it), the Pathfinder engine, the
+1. The lines of the first day of STC-53. The scout's proposal, from a replay of the map on the commits since 2026-12-01 (the
+   draft's `replay.py`; the count and the command are below this list): a Pathfinder data line (converter, join, and book sessions below it), the Pathfinder engine, the
    Pathfinder screens and print, the PCGen import, rule packs and the one language, Starfinder, and one owner for the
    app shell and the tools.
 2. Engine and screens as one line or two.
@@ -418,10 +453,15 @@ E5.3 writes `artifacts/epic_5/split-plan.md` and `docs/architecture/parts.md`. T
    next.
 
 The scout's main finding, which the plan must face: shared code, not data, blocks parallel sessions. By its replay,
-563 of 1,091 commits since 2026-12-01 touched a shared part. Run again at package build, from the scout's own folder:
-`python3 replay.py`, fourth printed line (the rows whose second value is `True` sum to 563). The copy of that script in
-`artifacts/cycle_0/scout-tools/owner-map-draft/` prints the same only after the third system's folder word is put
-back in its map, where `<t3>` stands for it.
+575 of 1,104 commits touched a shared part. The 1,104 are the commits with no merges, dated from
+2026-12-01T00:00:00Z to 2027-01-02T00:00:00Z, that changed a file outside the records, on `tranche-52` at
+`520d2e39866`. The figures are the first printed line, and the fourth (the rows whose second value is `True` sum to
+575: 253 + 142 + 74 + 42 + 64). The command, from the repo root:
+`cd "$(git rev-parse --show-toplevel)" && T=$(mktemp -d "$HOME/owner-map-draft.XXXXXX"); cp docs/stc/stc-52-pathfinder-fixes-and-system-parts/artifacts/cycle_0/scout-tools/owner-map-draft/* "$T"/; W=$(basename "$(ls -d data/*-red)"); sed -i -e "s/<t3>/${W:0:1}${W:5:1}${W:10:1}/g" -e "s/<third system word>/${W:1:5}/g" "$T"/owner-map.toml; python3 "$T"/replay.py; rm -rf "$T"`.
+The copy in the package holds two stand-ins for the third system's folder word, `<t3>` and `<third system word>`;
+the `sed` puts the word back in a copy outside the repo, from the name of the system's data folder, so that the
+word is not spelled here. The script now holds fixed times. The scout's own figures were 563 of 1,091: its window had
+no clock time, so git used the time of day of the run and the window moved (the likely cause; not proven).
 
 ## D-31. The cloud start is proven once, or named as open (lead)
 
@@ -459,6 +499,13 @@ E6.3 does not wait for the operator's pick. It is written for the language the r
 part that changes with the other pick. It answers row 5.9 (do the two other built-in systems count as packs). It
 builds nothing: ruling 6 puts the build in STC-53.
 
+**The existing core moves into the pack system.** The operator, in the intake's goal: *"We also have a plan to move
+even the existing core into the pack system"*. STC-46 holds the ordered list for it: items L-1 to L-4 of
+`docs/stc/stc-46-rule-packs/forward-scope-register.md`, section 3 (packs on packs; Pathfinder and Starfinder first
+edition as bundled open packs, with the folder move of the existing data; the PCGen game modes as bundled packs; the
+second pack on the pack path). E6.3 places the four in an order for STC-53 and says what Pathfinder as a pack needs.
+E5.3 sets the folder move against the owner map (D-30, point 5). The four are in `later_package`.
+
 ## D-34. The run record (lead, on ruling 10)
 
 Ruling 10: one file per package, with a part "What changed for a player" in a form a program can read: what
@@ -490,7 +537,8 @@ O-13). If the answer is no, the rule still holds, because the checker is in the 
 ## D-36. Run rules (operator's frame and standing rules; written out in `workflow-instruction.md`)
 
 1. One card is one dispatched agent with its own git worktree under the repo's `.worktrees/` folder, on branch
-   `stc52/<card id>`, cut from the newest `origin/tranche-52`.
+   `stc52/<key>`, cut from the newest `origin/tranche-52`. `<key>` is the card id in lower case with `-` for `.`
+   (E2.1 gives `stc52/e2-1`; `workflow-instruction.md`, section 2.2).
 2. Its own `CARGO_TARGET_DIR` under `$HOME/cargo-target/`, never under `/tmp`, deleted at the end. At most 3 cargo
    runs at one time on the host.
 3. The model is set by name on every dispatch: opus for code and review, sonnet for mechanical work, haiku for
@@ -541,7 +589,8 @@ the build. The operator gates `test` and `main`. The repo settings on GitHub (O-
   opened and read: CODEX-385 and CODEX-389.
 - The druid sample was not imported.
 - The owner-map draft's copy in the package holds a stand-in for the third system's folder word, so it does not run
-  as it is. Its replay was run again from the scout's own folder (D-30); its other figures are marked "the scout's".
+  as it is. D-30 gives the command that puts the word back in a copy outside the repo; its replay was run that way at
+  this review. The draft's other figures are marked "the scout's".
 
 ## Open for the operator
 
@@ -564,6 +613,7 @@ On YouTrack each is a comment on its card with the tag `needs-todd`.
 | O-12 | Which old release notes get the new player part? | (a) STC-51 only; (b) STC-51 and STC-50; (c) none, the rule holds from STC-52 on | (a) | E6.4 |
 | O-13 | May the package change the three skill and template files outside the repo? | (a) yes, exactly the prepared diff; (b) yes, after the operator has read it; (c) no, the rule stays only in this repo | (b) | E6.5 |
 | O-14 | Refresh the graph at the end of this package? | (a) no; (b) yes, as the last card after the merge | (a): no, by default; the operator may change it | E7.3 |
+| O-15 | Ruling 12 moves the planning when Sunday is at risk. Does a tool card (E4) that has not started move with it? In practice this is E4.3 (CODEX-178), which waits for E3.1 (D-3) | (a) yes: an E4 card that is not yet In Progress moves with the planning, one that runs finishes; (b) no: a tool card never moves at a checkpoint, and if one is open at the end the lead asks the operator; (c) every E4 card that is not Done moves, a running one too | (a) | E4.3 |
 
 The count of questions: `python3 -c "import json;print(len(json.load(open('docs/stc/stc-52-pathfinder-fixes-and-system-parts/artifacts/cycle_0/card-plan.json'))['open_for_operator']))"`.
 

@@ -105,6 +105,15 @@ A card that a checkpoint moves under ruling 12 is added to that key by the lead,
 | Data of the parked systems in the pinned PCGen fetch | needed only when a cloud session works on a parked system | scout record `scout-owner-map-and-scope-check.md`, section 7 |
 | A tool that builds one change list from all release notes | ruling 10: it can follow later with no loss | intake ruling 10 |
 | The build cards of the pack language changes | after the operator's pick (O-11) | E6.1, E6.2 |
+| L-1: packs on packs (add-on packs) | the operator's goal: the existing core moves into the pack system; built after the design. E6.3 places L-1 to L-4 in order | `docs/stc/stc-46-rule-packs/forward-scope-register.md`, section 3 |
+| L-2: Pathfinder first edition and Starfinder first edition as bundled open packs; the folder move of the existing data | the same; E5.3 sets the folder move against the owner map | same |
+| L-3: the PCGen game modes as bundled packs | the same; after L-2 | same |
+| L-4: the second pack on the pack path; the cleanup of game names in existing files | the same | same |
+| CODEX-345: the door leases a test machine by itself | the broker's wrapper is the fast lane today | intake row 5.15; `decisions.md` D-26 |
+
+The operator's goal in the intake names the move of the core itself: *"We also have a plan to move even the existing
+core into the pack system"*. The rows L-1 to L-4 above are that move, in the order STC-46 gave them. E6.3's page
+places them for STC-53 and says what Pathfinder as a pack needs (`decisions.md` D-33).
 
 The intake's own list of what the operator wants from STC-53: the split into game systems as fast as possible;
 Pathfinder first edition itself cut into parts that several sessions work on at the same time; a rhythm of a run of
