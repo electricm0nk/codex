@@ -635,3 +635,18 @@ The count of questions: `python3 -c "import json;print(len(json.load(open('docs/
 
 Not a question, because the operator's words settle it: whether a player sees why a creature is not offered (D-5:
 no).
+
+## D-43. The lead's grant to E3.5: two files (lead, 2027-01-02 07:32 UTC)
+
+The E3.5 agent (attempt 3) asked for two files its card did not own. The lead grants both:
+
+- `src/rules_core/pilot_compute/feat_skill_bonus_sheet_rules.rs`. No other card owns it
+  (`grep -c feat_skill_bonus docs/stc/stc-52-pathfinder-fixes-and-system-parts/artifacts/cycle_0/card-plan.json`
+  printed 0 before this grant).
+- `apps/desktop/src-tauri/src/character_hub.rs`: only `sheet_lines_for` plus one test, beside
+  `resolve_alternate_trait_choices`. The turn is E3.5's by the order E1.1 (Done) -> E3.5 -> E3.3 -> E3.4.
+
+The +2 follows the book (question O-7, the lead's pick). Once it lands, the desktop parity gate that runs only on
+this host is red on one row until the operator allows that row in the samples' `parity/explained_desktop.tsv` in the
+outbox. No agent edits that file: it holds operator rulings. The row and the gate's command go in the E3.5 receipt
+and on CODEX-537 with the tag `needs-todd`.
