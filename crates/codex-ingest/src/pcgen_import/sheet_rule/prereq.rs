@@ -32,13 +32,31 @@ fn count_prefix(body: &str) -> (u8, Vec<String>) {
     }
 }
 
+/// `n` of the listed items. A count above the number of items asks for every one of them: PCGen counts each item
+/// once, so the row's number is an error no character can meet (`PREABILITY:3,CATEGORY=FEAT,Combat Expertise`,
+/// Kobold Style).
 fn at_least(n: u8, of: Vec<Applies>) -> Applies {
     match of.len() {
         0 => Applies::Never,
-        1 if n <= 1 => of.into_iter().next().unwrap(),
-        _ => Applies::AtLeast { n, of },
+        1 => of.into_iter().next().unwrap(),
+        len => Applies::AtLeast { n: n.min(u8::try_from(len).unwrap_or(u8::MAX)), of },
     }
 }
+
+/// `PREABILITY` bodies the pinned data misspells, each read as the one its record means: two names with no comma
+/// between them (`ui_abilities_class.lst:865`, `wmh_feats.lst:53`), and `Smite Evil`, which is no record's key and
+/// resolved to one archetype's smite (`isg_abilities_feat.lst:73`; other rows ask for the type).
+const MISSPELT_ABILITY_LISTS: [(&str, &str); 3] = [
+    (
+        "2,CATEGORY=Special Ability,Rogue Talent ~ Minor MagicPhantom Thief ~ Broad Education",
+        "2,CATEGORY=Special Ability,Rogue Talent ~ Minor Magic,Phantom Thief ~ Broad Education",
+    ),
+    (
+        "3,CATEGORY=FEAT,Spear Dancing Style,Two-Weapon Fighting Weapon Finesse",
+        "3,CATEGORY=FEAT,Spear Dancing Style,Two-Weapon Fighting,Weapon Finesse",
+    ),
+    ("2,CATEGORY=Special Ability,Smite Evil", "1,CATEGORY=Special Ability,TYPE.Smite Evil"),
+];
 
 /// A `Holds { RuleTag { pool, tag }, count }` term with the excluded rules that the tag count
 /// would otherwise include (same pool, carrying the tag -- read from the excluded record's own
@@ -222,6 +240,10 @@ pub fn convert_pre_token(ctx: &mut RecordCtx, token: &str) -> Result<Applies, St
             Applies::Always => Applies::Never,
             Applies::Never => Applies::Always,
             Applies::Situational { .. } => inner,
+            // A limit on copies reads "held below 3", not "not ... held at least 3".
+            Applies::Compare { lhs: lhs @ Expr::HeldCount { filter: HeldFilter::Rule(_), .. }, op: Cmp::Gte, rhs } => {
+                Applies::Compare { lhs, op: Cmp::Lt, rhs }
+            }
             other => Applies::Not(Box::new(other)),
         });
     }
@@ -312,8 +334,10 @@ fn convert_pre(ctx: &mut RecordCtx, kind: &str, body: &str) -> Result<Applies, S
         }
         // Row PREABILITY: AtLeast{N, Holds{Rule|RuleTag}}.
         "PREABILITY" => {
+            let body = MISSPELT_ABILITY_LISTS.iter().find(|(wrong, _)| *wrong == body).map_or(body, |(_, right)| *right);
             let (n, items) = count_prefix(body);
             let mut category = String::new();
+            let mut names_itself = false;
             let mut of = Vec::new();
             let mut excluded: Vec<RuleId> = Vec::new();
             for item in items {
@@ -339,15 +363,38 @@ fn convert_pre(ctx: &mut RecordCtx, kind: &str, body: &str) -> Result<Applies, S
                     }
                     continue;
                 }
-                of.push(holdable_gate(ctx, &category, &item));
+                let gate = holdable_gate(ctx, &category, &item);
+                // By key as well as by id: a reprinted record's own key resolves to its other printing.
+                names_itself |= names_own_row(ctx, &category, &item)
+                    || matches!(&gate, Applies::Holds { what: Holdable::Rule(id), .. } if *id == ctx.record.id);
+                of.push(gate);
             }
             if !excluded.is_empty() {
                 of = of.into_iter().map(|term| exclude_from_tag_count(ctx, term, &excluded)).collect();
             }
-            // One `TYPE.` item with a count: PCGen counts the held abilities of that type.
-            // shortcut: a count over several items (`PREABILITY:3,TYPE.A,TYPE.B`) still counts items, not abilities.
+            let held_of_type = |term: &Applies| match term {
+                Applies::Holds { what: Holdable::RuleTag { pool, tag }, count: 1 } => {
+                    Some(Expr::HeldCount { pool: pool.clone(), filter: HeldFilter::Tag(tag.clone()) })
+                }
+                _ => None,
+            };
+            let above = usize::from(n) > of.len();
             match of.as_slice() {
+                // One `TYPE.` item with a count: PCGen counts the held abilities of that type.
                 [Applies::Holds { what: what @ Holdable::RuleTag { .. }, count: 1 }] if n > 1 => Applies::Holds { what: what.clone(), count: n },
+                // The record's own key with a count (`!PREABILITY:3,CATEGORY=FEAT,Extra Stamina`): how often it is taken.
+                [_] if above && names_itself => Applies::Compare {
+                    lhs: Expr::HeldCount { pool: String::new(), filter: HeldFilter::Rule(ctx.record.id.clone()) },
+                    op: Cmp::Gte,
+                    rhs: Expr::Const(i32::from(n)),
+                },
+                // More than the types listed: the held abilities of all the types together.
+                // shortcut: a count at or below the number of types still counts types, and an ability of two listed types counts twice; count distinct abilities if a row needs it.
+                terms if above && !terms.is_empty() && terms.iter().all(|t| held_of_type(t).is_some()) => Applies::Compare {
+                    lhs: Expr::sum(terms.iter().filter_map(held_of_type).collect()),
+                    op: Cmp::Gte,
+                    rhs: Expr::Const(i32::from(n)),
+                },
                 _ => at_least(n, of),
             }
         }
@@ -402,6 +449,13 @@ fn convert_pre(ctx: &mut RecordCtx, kind: &str, body: &str) -> Result<Applies, S
         // Row PRESKILL: AtLeast{N, Compare{SkillRanks(skill) >= ranks}}.
         "PRESKILL" => {
             let (n, items) = count_prefix(body);
+            // Several skills of one type: the sheet does not count skills by type, so the words hold the count.
+            if let (2.., [item]) = (n, items.as_slice())
+                && let Some(typed) = item.strip_prefix("TYPE.").or_else(|| item.strip_prefix("TYPE="))
+            {
+                let (t, ranks) = typed.split_once('=').unwrap_or((typed, "1"));
+                return Ok(situational(&format!("requires {} ranks in each of {n} {} skills", ranks.trim(), t.trim().to_ascii_lowercase())));
+            }
             let mut of = Vec::new();
             for item in items {
                 let (skill, ranks) = item.split_once('=').map(|(a, b)| (a.trim(), b.trim())).unwrap_or((item.trim(), "1"));
@@ -627,6 +681,12 @@ fn convert_pre(ctx: &mut RecordCtx, kind: &str, body: &str) -> Result<Applies, S
         // Row PREWEAPONPROF: Weapon / TYPE.<x> / DEITYWEAPON.
         "PREWEAPONPROF" => {
             let (n, items) = count_prefix(body);
+            // Several weapons of one type (`PREWEAPONPROF:3,TYPE.Natural`, Multiattack): words, as for the skills above.
+            if let (2.., [item]) = (n, items.as_slice())
+                && let Some(t) = item.strip_prefix("TYPE.").or_else(|| item.strip_prefix("TYPE="))
+            {
+                return Ok(situational(&format!("requires {n} {} weapons", t.trim().to_ascii_lowercase())));
+            }
             let of = items
                 .into_iter()
                 .map(|w| {
@@ -1208,5 +1268,263 @@ mod tests {
         };
         assert_eq!(render(&["default", "grit", "panache"]), [Some(SheetLineValue::Resolved(7)), None], "one combined line, the pools' sum");
         assert_eq!(render(&["default", "panache"]), [None, Some(SheetLineValue::Resolved(6))], "panache alone reads as before");
+    }
+
+    fn rule_held(id: &str) -> Applies {
+        holds(Holdable::Rule(id.into()))
+    }
+
+    /// Converts `token` on a feat `Limited Feat` of the made-up book, with every key of `known` a converted record
+    /// `book:<kind>:<slug>` under its category.
+    fn convert_with(known: &[(&str, &str, &str)], token: &str) -> Applies {
+        let mut tree = tree_with_parent(&[]);
+        tree.files.push(super::super::closure::LstFile {
+            rel_path: "book/source.lst".into(),
+            book: "book".into(),
+            family: super::super::closure::FileFamily::Ability,
+            is_pfs: false,
+            lines: vec!["Limited Feat\tCATEGORY:FEAT".into()],
+        });
+        let mut index = CorpusIndex::default();
+        for (category, key, id) in known {
+            index.by_cat_key.insert((category.to_ascii_uppercase(), key.to_ascii_uppercase()), id.to_string());
+        }
+        let record = minimal_record("book:feat:limited_feat");
+        let closure = Closure::default();
+        let mut ctx = RecordCtx::new(&tree, &index, &record, &closure);
+        convert_pre_token(&mut ctx, token).expect(token)
+    }
+
+    /// Reading 1 (`pu_feats.lst:19`, `acg_feats.lst:22`): a count above 1 over the record's own key is a limit on
+    /// how often it is taken. It counts copies of this record, also when the key resolves to another book's printing
+    /// (`botb_feats.lst:96`), and reads the same with `CHECKMULT`.
+    #[test]
+    fn a_count_over_the_records_own_key_is_a_limit_on_its_copies() {
+        let copies = |op| Applies::Compare {
+            lhs: Expr::HeldCount { pool: String::new(), filter: HeldFilter::Rule("book:feat:limited_feat".into()) },
+            op,
+            rhs: Expr::Const(3),
+        };
+        for id in ["book:feat:limited_feat", "other_book:feat:limited_feat"] {
+            let known = [("FEAT", "Limited Feat", id)];
+            assert_eq!(convert_with(&known, "!PREABILITY:3,CATEGORY=FEAT,Limited Feat"), copies(Cmp::Lt), "{id}");
+            assert_eq!(convert_with(&known, "!PREABILITY:3,CHECKMULT,CATEGORY=FEAT,Limited Feat"), copies(Cmp::Lt), "{id}");
+            assert_eq!(convert_with(&known, "PREABILITY:3,CATEGORY=FEAT,Limited Feat"), copies(Cmp::Gte), "{id}");
+        }
+        // Taken once only: the gate as it was.
+        assert_eq!(
+            convert_with(&[("FEAT", "Limited Feat", "book:feat:limited_feat")], "!PREABILITY:1,CATEGORY=FEAT,Limited Feat"),
+            Applies::Not(Box::new(rule_held("book:feat:limited_feat")))
+        );
+    }
+
+    /// Reading 2 (`cr_classes_prestige.lst`, Loremaster): a count above the number of types counts the held records
+    /// of all the types together. At or below that number the gate stays as it was.
+    #[test]
+    fn a_count_above_its_types_counts_the_types_together() {
+        let count = |tag: &str| Expr::HeldCount { pool: "feat".into(), filter: HeldFilter::Tag(tag.into()) };
+        assert_eq!(
+            convert_with(&[], "PREABILITY:3,CATEGORY=FEAT,TYPE=Metamagic,TYPE=ItemCreation"),
+            Applies::Compare { lhs: Expr::Sum(vec![count("Metamagic"), count("ItemCreation")]), op: Cmp::Gte, rhs: Expr::Const(3) }
+        );
+        let tag = |tag: &str| holds(Holdable::RuleTag { pool: "feat".into(), tag: tag.into() });
+        assert_eq!(
+            convert_with(&[], "PREABILITY:2,CATEGORY=FEAT,TYPE=Metamagic,TYPE=ItemCreation"),
+            Applies::AtLeast { n: 2, of: vec![tag("Metamagic"), tag("ItemCreation")] }
+        );
+    }
+
+    /// Reading 3: the sheet does not count skills or weapon proficiencies by type, so a count over one type prints as
+    /// one sentence that holds the count. A count of 1 stays as it was.
+    #[test]
+    fn a_skill_or_weapon_count_over_one_type_is_a_sentence_with_the_count() {
+        assert_eq!(convert_with(&[], "PRESKILL:2,TYPE.Knowledge=4"), situational("requires 4 ranks in each of 2 knowledge skills"));
+        assert_eq!(convert_with(&[], "PREWEAPONPROF:3,TYPE.Natural"), situational("requires 3 natural weapons"));
+        assert_eq!(convert_with(&[], "PRESKILL:1,TYPE.Knowledge=4"), situational("requires 4 ranks in a knowledge skill"));
+        assert_eq!(convert_with(&[], "PREWEAPONPROF:1,TYPE.Natural"), holds(Holdable::Proficiency(ProfRef::WeaponTag("Natural".into()))));
+    }
+
+    /// Reading 4: a count above the number of named items asks for every item listed.
+    #[test]
+    fn a_count_above_its_named_items_asks_for_all_of_them() {
+        let known = [("FEAT", "Combat Expertise", "book:feat:combat_expertise"), ("FEAT", "Dodge", "book:feat:dodge")];
+        assert_eq!(convert_with(&known, "PREABILITY:3,CATEGORY=FEAT,Combat Expertise"), rule_held("book:feat:combat_expertise"));
+        assert_eq!(
+            convert_with(&known, "PREABILITY:12,CATEGORY=FEAT,Combat Expertise,Dodge"),
+            Applies::AtLeast { n: 2, of: vec![rule_held("book:feat:combat_expertise"), rule_held("book:feat:dodge")] }
+        );
+        assert!(matches!(convert_with(&[], "PRESKILL:4,Bluff=6,Disguise=8,Stealth=8"), Applies::AtLeast { n: 3, of } if of.len() == 3));
+        assert!(matches!(convert_with(&[], "PREMULT:2,[PRESKILL:1,Bluff=11,Stealth=11]"), Applies::AtLeast { n: 1, of } if of.len() == 2));
+    }
+
+    /// Reading 5: the three item lists the pinned data misspells, each as its row means it. The same words under a
+    /// count the list can meet are not touched.
+    #[test]
+    fn a_misspelt_item_list_reads_as_the_items_it_means() {
+        let known = [
+            ("SPECIAL ABILITY", "Rogue Talent ~ Minor Magic", "book:class_feature:minor_magic"),
+            ("SPECIAL ABILITY", "Phantom Thief ~ Broad Education", "book:class_feature:broad_education"),
+            ("SPECIAL ABILITY", "Smite Evil", "book:class_feature:hospitaler_smite_evil"),
+            ("FEAT", "Spear Dancing Style", "book:feat:spear_dancing_style"),
+            ("FEAT", "Two-Weapon Fighting", "book:feat:two_weapon_fighting"),
+            ("FEAT", "Weapon Finesse", "book:feat:weapon_finesse"),
+        ];
+        assert_eq!(
+            convert_with(&known, "PREABILITY:2,CATEGORY=Special Ability,Rogue Talent ~ Minor MagicPhantom Thief ~ Broad Education"),
+            Applies::AtLeast { n: 2, of: vec![rule_held("book:class_feature:minor_magic"), rule_held("book:class_feature:broad_education")] }
+        );
+        assert_eq!(
+            convert_with(&known, "PREABILITY:3,CATEGORY=FEAT,Spear Dancing Style,Two-Weapon Fighting Weapon Finesse"),
+            Applies::AtLeast { n: 3, of: ["spear_dancing_style", "two_weapon_fighting", "weapon_finesse"].map(|s| rule_held(&format!("book:feat:{s}"))).to_vec() }
+        );
+        assert_eq!(
+            convert_with(&known, "PREABILITY:2,CATEGORY=Special Ability,Smite Evil"),
+            holds(Holdable::RuleTag { pool: "special_ability".into(), tag: "Smite Evil".into() })
+        );
+        assert_eq!(convert_with(&known, "PREABILITY:1,CATEGORY=Special Ability,Smite Evil"), rule_held("book:class_feature:hospitaler_smite_evil"));
+    }
+}
+
+/// The converted data, read the way the app reads it: each gate that asked for more items than it listed now opens
+/// for the character who meets it, or stops the pick it limits.
+#[cfg(test)]
+mod converted_count_gate_tests {
+    use codex::rules_core::character_input::{AbilityScores, CharacterClassLevel, CharacterInput, ChosenCharacterState};
+    use codex::rules_core::corpus_loader::live_sheet_rules;
+    use codex::rules_core::feat_prereqs::converted_gate::{verdicts, TermVerdict};
+    use codex::rules_core::feat_prereqs::{character_prereq_facts, evaluate_feat_key_prerequisites, PrereqFacts};
+    use codex::rules_core::sheet_rule::{
+        evaluate_expr, held_set, render_sheet, var_id, CharacterFacts, EvalContext, Expr, HeldSeed, Rat, SheetRulePackage,
+    };
+
+    fn package() -> &'static SheetRulePackage {
+        live_sheet_rules().expect("data/sheet_rules loads in a checkout")
+    }
+
+    fn input(class: &str, level: u8, feats: &[&str]) -> CharacterInput {
+        CharacterInput {
+            case_id: None,
+            source_package_id: "count-gates".to_owned(),
+            chosen: ChosenCharacterState {
+                selected_traits: Vec::new(),
+                race_id: "race:human".to_owned(),
+                class_levels: vec![CharacterClassLevel { class_id: format!("class:{class}"), level }],
+                ability_scores: AbilityScores { strength: 14, dexterity: 14, constitution: 14, intelligence: 14, wisdom: 14, charisma: 14 },
+                selected_feats: feats.iter().map(|feat| (*feat).to_owned()).collect(),
+                skill_allocations: Vec::new(),
+                equipment_selections: Vec::new(),
+                selected_choices: Vec::new(),
+                spells_selected: Vec::new(),
+                class_ability_activations: Vec::new(),
+                ability_selections: Vec::new(),
+            },
+            selection_provenance: Vec::new(),
+        }
+    }
+
+    fn facts(class: &str, level: u8, feats: &[&str]) -> PrereqFacts {
+        character_prereq_facts(&input(class, level, feats)).expect("facts")
+    }
+
+    /// Why `feat` is refused to this character, or `None` when it is open.
+    fn refusal(feat: &str, facts: &PrereqFacts) -> Option<String> {
+        evaluate_feat_key_prerequisites(feat, facts).unwrap_or_else(|| panic!("{feat} is in the catalog")).unavailable_reason()
+    }
+
+    #[test]
+    fn kobold_style_is_open_to_a_character_with_combat_expertise() {
+        let small = |feats: &[&str]| {
+            let mut halfling = input("fighter", 5, feats);
+            halfling.chosen.race_id = "race:halfling".to_owned();
+            refusal("Kobold Style", &character_prereq_facts(&halfling).expect("facts"))
+        };
+        assert_eq!(small(&["Combat Expertise"]), None);
+        assert!(small(&[]).is_some_and(|why| why.contains("Combat Expertise")));
+    }
+
+    #[test]
+    fn protectors_strike_is_open_to_a_plain_paladin() {
+        assert_eq!(refusal("Protector's Strike", &facts("paladin", 5, &[])), None);
+        assert!(refusal("Protector's Strike", &facts("paladin", 4, &[])).is_some_and(|why| why.contains("base attack bonus")));
+    }
+
+    #[test]
+    fn a_loremaster_needs_three_metamagic_or_item_creation_feats() {
+        let feat_part = |feats: &[&str]| {
+            let facts = facts("wizard", 10, feats);
+            let gate = &package().rule("core_rulebook:class:loremaster").expect("loremaster").applies;
+            let mut found: Vec<TermVerdict> = verdicts(package(), facts.held(), facts.facts(), gate)
+                .into_iter()
+                .filter(|v| matches!(v, TermVerdict::Met(w) | TermVerdict::Unmet(w) if w.contains("Metamagic")))
+                .collect();
+            assert_eq!(found.len(), 1, "one feat part: {found:?}");
+            found.remove(0)
+        };
+        let three = feat_part(&["Empower Spell", "Extend Spell", "Silent Spell"]);
+        println!("{three:?}");
+        assert!(matches!(three, TermVerdict::Met(_)), "three metamagic feats: {three:?}");
+        let mixed = feat_part(&["Empower Spell", "Brew Potion", "Craft Wand"]);
+        assert!(matches!(mixed, TermVerdict::Met(_)), "one metamagic and two item creation feats: {mixed:?}");
+        for two in [&["Empower Spell", "Extend Spell"], &["Empower Spell", "Brew Potion"]] {
+            assert!(feat_part(two).blocks(), "{two:?}");
+        }
+    }
+
+    /// Both printings: each gate counts the copies of its own record. The character holds Combat Stamina by the id the
+    /// gate names.
+    #[test]
+    fn a_fourth_extra_stamina_is_refused_and_the_third_is_not_and_prints() {
+        for id in ["pathfinder_unchained:feat:extra_stamina", "blood_of_the_beast:feat:extra_stamina"] {
+            let rule = package().rule(id).expect(id);
+            let build = |copies: usize| {
+                let mut seed = HeldSeed { rule_ids: vec!["pathfinder_unchained:feat:combat_stamina".into()], ..Default::default() };
+                seed.rule_ids.extend(std::iter::repeat_n(id.to_string(), copies));
+                (seed, CharacterFacts { level: 10, base_attack: 10, ..Default::default() })
+            };
+            let refused = |copies: usize| {
+                let (seed, facts) = build(copies);
+                verdicts(package(), &held_set(package(), &seed, &facts), &facts, &rule.applies).into_iter().filter(TermVerdict::blocks).collect::<Vec<_>>()
+            };
+            for copies in 0..=2 {
+                assert_eq!(refused(copies), [], "{id}: pick {} is open", copies + 1);
+            }
+            assert_eq!(refused(3), [TermVerdict::Unmet("Extra Stamina held below 3".into())], "{id}: pick 4");
+            let (seed, facts) = build(3);
+            assert_eq!(render_sheet(package(), &seed, &facts).iter().filter(|l| l.id == id).count(), 1, "{id}: three copies held, one line");
+        }
+    }
+
+    /// The same limit, read the way the add path reads it: from the character's feat list.
+    #[test]
+    fn the_feat_picker_names_the_extra_stamina_limit_at_the_fourth_pick_only() {
+        let limited = |copies: usize| {
+            let mut feats = vec!["Combat Stamina"];
+            feats.extend(std::iter::repeat_n("Extra Stamina", copies));
+            refusal("Extra Stamina", &facts("fighter", 10, &feats)).is_some_and(|why| why.contains("held below 3"))
+        };
+        assert_eq!([0, 1, 2, 3].map(limited), [false, false, false, true]);
+    }
+
+    /// Each Terrain Mastery after the one that picked a terrain raises that terrain's bonus by 2
+    /// (`FavoredTerrain5` = `FavoredTerrainCount*2-10`).
+    #[test]
+    fn favored_terrain_cold_moves_when_cold_is_the_fifth_mastery_or_a_later_one() {
+        let bonus = |cold: u8, masteries: u8| {
+            let id = |n| format!("ultimate_combat:class_feature:terrain_mastery_{n}");
+            let mut seed = HeldSeed { rule_ids: (1..=masteries).map(id).collect(), ..Default::default() };
+            seed.rule_ids.push("ultimate_combat:class_feature:terrain_mastery_tracker".into());
+            seed.rule_ids.push("core_rulebook:class_feature:favored_terrain_cold".into());
+            let mut facts = CharacterFacts { level: 20, ..Default::default() };
+            for n in 1..=masteries {
+                let terrain = if n == cold { "cold" } else { "desert" };
+                facts.choices.insert(id(n), vec![(terrain.into(), terrain.into())]);
+            }
+            let held = held_set(package(), &seed, &facts);
+            evaluate_expr(&Expr::Var(var_id("FavoredTerrainCold")), &held, package(), &facts, EvalContext::default())
+        };
+        for cold in 1..=9 {
+            assert_eq!(bonus(cold, 10), Rat::int(i64::from(10 - cold) * 2), "Cold as mastery {cold} of 10");
+        }
+        assert_eq!([bonus(5, 5), bonus(5, 6)], [Rat::int(0), Rat::int(2)], "Cold as the fifth mastery, before and after the sixth");
     }
 }
