@@ -764,3 +764,17 @@ operator's own test, so it is STC-52 work (ruling 11). It has no row in `card-pl
   and are green; one new row covers the open line.
 - **Print.** A paper sheet may carry an empty line to fill in by pencil. The agent takes the smallest form that the
   existing print block allows, and shows it in the receipt.
+
+## D-50. Operator ruling on E3.5: the three rows are allowed; the pick screen goes to STC-53 (2027-01-02)
+
+The lead asked (options 1 to 3, `progress.md` "Open blockers", E3.5). The operator, 2027-01-02, verbatim: *"Allow the
+three rows in your compare file. The pick screen goes to STC-53. My pick."*
+
+- The three rows of `artifacts/epic_3/E3.5_cycle_receipt.md` ("The rows for the operator") are ruled: operator-2
+  `ability.obsessive` (held / absent), `skill.knowledgeengineering` (9 / 11), `skill.knowledgeengineering.misc` (7 / 9).
+  They go in by the tool that owns the lists (`scripts/oracle_harness/pcg_import_parity/ruled_rows.py`), not by a hand
+  edit of the file in the outbox. This replaces the sentence of D-43 that no agent adds them: the operator has ruled.
+- The pick screen (a gnome made in the app names the Knowledge skill) is not STC-52 work. It gets its own card with the
+  tag `STC-53-intake`, a line in `forward-scope-register.md` and a row in `later_package` of the card plan.
+- E3.5 (CODEX-537) closes when the rows are in, the desktop parity gate shows no operator-2 failure, and the receipt
+  says so. The operator-3 failure of that gate is CODEX-560 and is not this card's.
