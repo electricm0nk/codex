@@ -14,7 +14,9 @@ import { domainsFor, knownQuotas, spellFacets } from './spellDialogModel';
  * Pure logic backing `SpellsTab`: resolving each persisted
  * `spellsSelected` entry to its real spell-catalog record so the sheet can
  * render a name, school, level and effect text instead of a bare internal
- * id.
+ * id. A class that knows its whole class list picks no spell, so its rows are
+ * the class list itself (`withWholeClassLists`), derived for the view and
+ * never saved.
  *
  * Why this exists (traced against source, not assumed): `SpellsTab`
  * previously rendered *only* `corpusDerived.schoolCoverage`, and
@@ -85,7 +87,8 @@ export interface ResolvedSpellEntry {
   /** The exact `spellId` as persisted, unchanged. */
   raw: string;
   /**
-   * The catalog record's `key` when one resolved, else `raw` verbatim.
+   * The catalog record's `key` when one resolved, else `raw` verbatim; a
+   * stand-in key reads as an unnamed spell of its school (`shownName`).
    * Callers render this directly — a selection is never dropped or blanked
    * just because the catalog has no row for it.
    */
@@ -115,8 +118,8 @@ export interface ResolvedSpellEntry {
   components: string | null;
   /** Whether a real catalog record backed this row. */
   resolved: boolean;
-  /** Persisted verbatim — how the character holds the spell. */
-  acquisitionMode: AcquisitionModeDto;
+  /** Persisted verbatim — how the character holds the spell; `null` for a spell listed off the class list, not held. */
+  acquisitionMode: AcquisitionModeDto | null;
   /** Persisted verbatim — which held class the spell was learned from. */
   sourceClassId: string;
 }
@@ -151,6 +154,52 @@ export function spellSourceClassIds(spellsSelected: SpellSelectionDto[]): string
   return [...new Set(spellsSelected.map((selection) => selection.sourceClassId))].sort();
 }
 
+/** A spell the tab shows: a held pick, or (`acquisitionMode: null`) a spell of a whole class list. */
+export type ShownSpell = Omit<SpellSelectionDto, 'acquisitionMode'> & { acquisitionMode: AcquisitionModeDto | null };
+
+/** Every class with a spells-per-day engine row, as `class:<token>`. */
+export function castingClassIds(explanations: readonly ExplanationDto[]): string[] {
+  return [...new Set(buildSpellsPerDaySurface(explanations).rows.map((row) => `class:${row.classToken}`))];
+}
+
+/** The loaded classes that know their whole class list, where the app holds that list. */
+export function wholeListClassIds(classSpellLevels: readonly ClassSpellLevelsDto[]): string[] {
+  return classSpellLevels.filter((entry) => entry.knowsWholeList && entry.known).map((entry) => entry.classId);
+}
+
+/**
+ * The held picks, and before them every spell of each whole-list class at the spell levels it casts
+ * (a per-day row above 0). A held pick that is listed for its class is left out, so it shows once.
+ */
+export function withWholeClassLists(
+  held: SpellSelectionDto[],
+  classSpellLevels: readonly ClassSpellLevelsDto[],
+  explanations: readonly ExplanationDto[]
+): ShownSpell[] {
+  const wholeList = new Set(wholeListClassIds(classSpellLevels));
+  const listed = classSpellLevels
+    .filter((entry) => wholeList.has(entry.classId))
+    .flatMap((entry) => {
+      const castable = new Set(castableSpellLevels(explanations, entry.classId));
+      return entry.entries
+        .filter((spell) => castable.has(spell.level))
+        .map((spell): ShownSpell => ({ spellId: spell.key, sourceClassId: entry.classId, acquisitionMode: null }));
+    });
+  if (listed.length === 0) return held;
+  const identity = (spell: ShownSpell) => `${spell.sourceClassId}|${normalizeSpellIdentity(spell.spellId)}`;
+  const shown = new Set(listed.map(identity));
+  return [...listed, ...held.filter((spell) => !shown.has(identity(spell)))];
+}
+
+/** The corpus's internal stand-in for a name the book's licence holds back; never shown to a player. */
+const STAND_IN_NAME = 'Codex-Named Unit';
+
+/** The name a row shows: its key, or for a stand-in key what the record does say, its school. */
+function shownName(key: string, school: string | null): string {
+  if (!key.startsWith(STAND_IN_NAME)) return key;
+  return school === null ? 'Unnamed spell' : `Unnamed ${school.toLowerCase()} spell`;
+}
+
 /**
  * Resolves every persisted spell selection against the loaded catalog and
  * the per-class spell levels. Returns one row per input, in input order —
@@ -163,7 +212,7 @@ export function spellSourceClassIds(spellsSelected: SpellSelectionDto[]): string
  * level rather than a class level nobody verified.
  */
 export function resolveSelectedSpellEntries(
-  spellsSelected: SpellSelectionDto[],
+  spellsSelected: readonly ShownSpell[],
   catalog: SpellCatalogEntryDto[],
   classSpellLevels: ClassSpellLevelsDto[] = []
 ): ResolvedSpellEntry[] {
@@ -204,10 +253,10 @@ export function resolveSelectedSpellEntries(
 
     let classLevel: number | null = null;
     let classLevelStatus: SpellClassLevelStatus = 'class-list-unknown';
-    if (classList !== null && matched !== null) {
+    if (classList !== null && (matched !== null || selection.acquisitionMode === null)) {
       // Look up under the catalog record's canonical key as well as the
       // stored id's own fold, so either spelling reaches the same answer.
-      const found = classList.get(normalizeSpellIdentity(matched.key)) ?? classList.get(identity);
+      const found = classList.get(normalizeSpellIdentity(matched?.key ?? selection.spellId)) ?? classList.get(identity);
       if (found === undefined) {
         // The class has a real list and this spell is not on it — a fact,
         // not a gap. Saying so beats showing a level that is not theirs.
@@ -217,12 +266,13 @@ export function resolveSelectedSpellEntries(
         classLevelStatus = 'class-level';
       }
     }
-    // An unresolved row (matched === null) stays 'class-list-unknown':
-    // with no catalog record behind it, the row makes no claims at all.
+    // An unresolved held pick (matched === null) stays 'class-list-unknown':
+    // with no catalog record behind it, the row makes no claims at all. A
+    // listed spell came off the class list, so its level is known.
 
     return {
       raw: selection.spellId,
-      name: matched ? matched.key : selection.spellId,
+      name: shownName(matched?.key ?? selection.spellId, matched?.school ?? null),
       book: matched?.book ?? null,
       // These stay `null` both when nothing resolved AND when the resolved
       // record genuinely lacks the field (a real `apg_spells.lst` gap —
@@ -394,7 +444,7 @@ export function spellLevelSections(
   const bookClasses = new Set(resolved.map((row) => row.sourceClassId).filter((classId) => spellbookClass(explanations, classId)));
   const rows: SpellTabRow[] = resolved.map((row) => {
     const book = bookClasses.has(row.sourceClassId);
-    const castable = castableSpellLevels(explanations, row.sourceClassId);
+    const castable = book ? castableSpellLevels(explanations, row.sourceClassId) : [];
     return {
       ...row,
       wayIn: book && copied !== null && row.acquisitionMode === 'Known' ? (copied.has(`${row.sourceClassId}|${row.raw.toLowerCase()}`) ? 'copy' : 'add') : null,
@@ -474,8 +524,9 @@ function describeSourceClass(classId: string): string {
   return derived || classId;
 }
 
-/** How one spell row's provenance line reads, e.g. `"Prepared · Wizard"`, `"Known · Wizard · copied from a spellbook"`. */
-export function describeSpellAcquisition(entry: ResolvedSpellEntry & { wayIn?: SpellWayInDto | null }): string {
+/** How one held spell's provenance line reads, e.g. `"Prepared · Wizard"`, `"Known · Wizard · copied from a spellbook"`; `null` for a listed spell. */
+export function describeSpellAcquisition(entry: ResolvedSpellEntry & { wayIn?: SpellWayInDto | null }): string | null {
+  if (entry.acquisitionMode === null) return null;
   const way = entry.wayIn === 'copy' ? ' · copied from a spellbook' : entry.wayIn === 'add' ? ' · added to the spellbook' : '';
   return `${entry.acquisitionMode} · ${describeSourceClass(entry.sourceClassId)}${way}`;
 }
