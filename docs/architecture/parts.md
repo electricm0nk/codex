@@ -98,7 +98,8 @@ python3 scripts/affected_tests.py --base origin/develop
 - The first is the write-scope check. Run it before your first commit and before every push. Exit 0: every changed
   file is yours. Exit 1: it names each foreign file and its owner. Take the change out and ask the owner. Exit 2: a
   wrong part name or base. Your package folder and a new event file of your own are always allowed; to go on with an
-  event file that is in the base already, set `RETRO_ACTOR` to its name. The check reads the map of the base commit,
+  event file that is in the base already, set `RETRO_ACTOR` to its name (the pull request check cannot know that name,
+  so a second pull request writes its events under a new one). The check reads the map of the base commit,
   so a change of the map in your own branch does not widen your part.
 - The last one prints the tests that read your change. Run them through the door: `scripts/run_tests.sh -- <command>`.
   Exit 75 means no free slot, run it again. Exit 77 means the run is too wide: take a narrower one.
@@ -162,7 +163,8 @@ DESK="cargo test --locked --manifest-path apps/desktop/src-tauri/Cargo.toml -p c
 
 - **Read:** `docs/stc/system-lanes/README.md`.
 - **Check** (a full PCGen checkout, see "Start"): the helper of `pf1e-book`, then
-  `python3 scripts/book_lane.py check --id <book id>` for each book you changed.
+  `python3 scripts/book_lane.py check --id <book id>` for each book you changed. It prints
+  green, or yellow when units are named in a todo line; red fails.
 - **Start:** Records only. No engine reads them, so a green check proves that the records are complete against PCGen,
   not that a player can use them. Push the branch and open no pull request.
 
