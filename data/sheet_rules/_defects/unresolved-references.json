@@ -2564,7 +2564,6 @@
   "ultimate_combat\u003aspell\u003asun_metal\u003a Mythic Spell|Sun Metal",
   "ultimate_combat\u003aspell\u003atouch_injection\u003a Mythic Spell|Touch Injection",
   "ultimate_combat\u003aspell\u003awalk_through_space\u003a Mythic Spell|Walk Through Space",
-  "ultimate_intrigue\u003aclass_feature\u003aphantom_thief_talent_minor_magic\u003a Special Ability|Rogue Talent ~ Minor MagicPhantom Thief ~ Broad Education",
   "ultimate_intrigue\u003aclass_feature\u003asecret_seeker_detect_mind\u003a |Category\u003dSpecial Ability",
   "ultimate_intrigue\u003aclass_feature\u003asecret_seeker_detect_mind\u003a |Inquisition ~ Secrets",
   "ultimate_intrigue\u003amonster_ability\u003afey_unchained_eidolon_lvl01\u003a INTERNAL|Fey Eidolon ~ Skills",
@@ -3041,6 +3040,5 @@
   "ultimate_wilderness\u003arace_trait\u003afavored_class_bonus_witch_ghoran\u003a Internal|Ultimate Wilderness Favored Bonus Tracker",
   "ultimate_wilderness\u003arace_trait\u003aghoran_seed\u003a Internal|Ghoran ~ Seed (Negative Level)",
   "undead_slayers_handbook\u003aclass_feature\u003amonk_archetype_spirit_master\u003a Archetype|Monk Archetype ~ Medium",
-  "undead_slayers_handbook\u003afeat\u003aholy_water_assault\u003a Special Ability|Holy Water Assault Options",
-  "weapon_masters_handbook\u003afeat\u003aspear_dancing_spiral\u003a FEAT|Two-Weapon Fighting Weapon Finesse"
+  "undead_slayers_handbook\u003afeat\u003aholy_water_assault\u003a Special Ability|Holy Water Assault Options"
 ]

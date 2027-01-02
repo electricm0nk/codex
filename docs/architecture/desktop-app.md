@@ -190,7 +190,7 @@ Grouped by the Rust file that defines each command:
 | `feat_catalog.rs` | `list_feat_catalog`, `list_feats`, `list_weapon_targets`, `list_weapon_targets_for_feat` | Full feat catalog (2,227 entries across 23 books, see [rules-data-tables.md](./rules-data-tables.md)); filtered query; the weapon-name options a "Weapon Focus"-shaped feat's target picker offers | `FeatsTab`/`buildItemPickerConfig` |
 | `class_catalog.rs` | `list_class_catalog` | Class progression table, **1,318** rows test-pinned (`class_catalog.rs`'s own test) — the 11 CRB + 4 Pathfinder Unchained hand-tabled classes at 20 levels each, plus a much larger converted-corpus set of generic PC-class and prestige-class progressions; this is a reference/browse catalog, not a claim that every listed class/level reaches `Computed` (see [rules-engine.md](./rules-engine.md) §1 for which classes actually do) | `ClassCatalogScreen.tsx` |
 | `class_facts.rs` | `list_class_facts` | Each requested class-and-level's facts from the engine (weapon proficiency, caster level, class skills, hit die), never a desktop table | `boundary/listClassFacts.ts` (`classFactsModel.ts`, `skillsModel.ts`, `characterProgression.ts`) |
-| `class_spell_levels.rs` | `list_class_spell_levels` | Per-class spell levels (corrects the record's own MIN-across-classes `level`) | `SpellsTab`/`spellsTabModel.ts` |
+| `class_spell_levels.rs` | `list_class_spell_levels` | Per-class spell levels (corrects the record's own MIN-across-classes `level`), and whether the class knows its whole list (`knowsWholeList`). For such a class (a druid, a cleric) the Spells tab lists every spell of the class list at each level with spells per day, with its description, in folding sections with Level and School filters; the list is derived for the view (`withWholeClassLists`), never saved | `SpellsTab`/`spellsTabModel.ts` |
 | `race_catalog.rs` | `list_race_catalog` | Race trait table across **6** books (`RACE_CATALOG_BOOKS`: CRB, Bestiary 1, Bestiary 2, Bestiary 5, Bestiary 6, Advanced Race Guide), not CRB alone | `RaceCatalogScreen.tsx` |
 | `race_trait_picker.rs` | `list_alternate_racial_traits`, `resolve_race_alternate_selection` | Alternate-racial-trait swap menu and resolution | `CreateCharacterForm.tsx` racial-trait picker |
 | `trait_picker.rs` | `list_available_character_traits` | Pathfinder "character trait" (background trait) catalog | `TraitsTab` |
@@ -448,11 +448,15 @@ The printed sheet has three layers (`apps/desktop/src-tauri/src/print/`); the pr
 - **STC-45 print content.** Each weapon's line prints, under it, its full attack (`combat.weapon_iterative_attack.*`),
   its range bands (`combat.weapon_range_band.*`) and a firearm's misfire and capacity, each in the engine's words
   (`print_pf_blocks.rs` `attack_lines`; the Weapons tab shows the same). The Spells block prints, per class and spell level,
-  the spells per day with that many tick boxes, the number known beside the count held for a caster who knows spells,
-  each spell's component codes, a psionic class's power points with one box per point, and "Spells from items" (each
-  item spell's rule with one box per daily use); it prints the rule and tracks no use. A repeatable pick held more than
-  once prints once with its count (`x2`); each pooled Abilities sub-tab's pick count prints on the math sheet only
-  (`pick_counts`), with the note of any Custom tab grant that raised it. The free-text boxes (Biography, Notes, the
+  a heading with the save DC, the spells per day and the number known, then each known spell on its own line: a tick
+  box per spell per day of that level (one at level 0, none at a level with no slot), its name and its component
+  codes. A caster who prepares from the whole class list (`class_spell_levels.rs` `knows_whole_list`) gets a line for
+  every spell of the list at its castable levels (never put in `spells_selected`); a held spell off that list has no
+  box. A caster who knows spells also has the heading's own boxes, one per slot, and the number held of the number
+  known. The block prints too a psionic class's power points with one box per point, and "Spells from items" (each
+  item spell's rule with one box per daily use); it prints the rule and tracks no use. A repeatable pick held more
+  than once prints once with its count (`x2`); each pooled Abilities sub-tab's pick count prints on the math sheet
+  only (`pick_counts`), with the note of any Custom tab grant that raised it. The free-text boxes (Biography, Notes, the
   Custom record description, the GM's rest text) print their Markdown through `print/blocks/markdown.rs`: headings,
   paragraphs and list items with bold, italic and link spans, each printed as text, never as Typst markup.
 

@@ -1,6 +1,7 @@
 import {
   buildSpellPickerOffering,
   castableSpellLevels,
+  castingClassIds,
   copiedSpellKeys,
   describeSpellAcquisition,
   describeSpellSchoolAndLevel,
@@ -11,6 +12,8 @@ import {
   spellSourceClassIds,
   spellbookClass,
   spellsTabOpening,
+  wholeListClassIds,
+  withWholeClassLists,
 } from './spellsTabModel';
 import type { ProgressionLedgerDto } from '../boundary/listProgressionLedger';
 import type { ExplanationDto } from '../boundary/loadSavedCharacterDetail';
@@ -690,7 +693,100 @@ function verifiesAnArchetypesGrantedCastingClassReadsItsPerDayAndKnownRows() {
   assert(!sections.some((section) => section.perDay.some((line) => line.startsWith('Investigator'))), 'no extract line');
 }
 
+/** A druid's list beside the wizard's: one spell at level 0, two at 1, one at 2 (not castable below), one with no text. */
+const STAND_IN = 'Codex-Named Unit (spell_inner_sea_intrigue_isi_spells_lst_13)';
+const DRUID_LEVELS: ClassSpellLevelsDto = {
+  classId: 'class:druid',
+  known: true,
+  spellcasting: 'listIngested',
+  spellType: 'Divine',
+  knowsWholeList: true,
+  entries: [
+    { key: STAND_IN, level: 1 },
+    { key: 'Entangle', level: 1 },
+    { key: 'Light', level: 0 },
+    { key: 'Shield', level: 2 },
+    { key: 'No Catalog Row', level: 1 },
+  ],
+};
+const DRUID_CATALOG: SpellCatalogEntryDto[] = [
+  ...CATALOG,
+  { key: 'Entangle', book: 'CRB', school: 'Transmutation', level: 1, description: 'Plants entangle everyone in the area.', duration: null, range: null, components: 'V, S, DF' },
+  { key: 'Light', book: 'CRB', school: 'Evocation', level: 0, description: null, duration: null, range: null, components: 'V, M/DF' },
+  { key: STAND_IN, book: 'ISI', school: 'Transmutation', level: 1, description: 'You swallow a dose of poison.', duration: null, range: null, components: 'V, S' },
+];
+const DRUID_ONE = [
+  engineRow('class_spell.druid.total_spells_per_day.spell_level_0', 3),
+  engineRow('class_spell.druid.total_spells_per_day.spell_level_1', 2),
+  engineRow('class_spell.druid.total_spells_per_day.spell_level_2', 0),
+];
+
+function druidSections(held: SpellSelectionDto[], levels: ClassSpellLevelsDto[] = [...CLASS_LEVELS, DRUID_LEVELS], explanations = DRUID_ONE) {
+  return spellLevelSections(resolveSelectedSpellEntries(withWholeClassLists(held, levels, explanations), DRUID_CATALOG, levels), explanations);
+}
+
+function verifiesAWholeListCasterReadsEverySpellOfItsListAtTheLevelsItCasts() {
+  const sections = druidSections([]);
+  assertEqual(
+    sections.map((section) => `${section.heading}: ${section.rows.map((row) => row.raw).join(', ')}`).join('|'),
+    `Level 0: Light|Level 1: ${STAND_IN}, Entangle, No Catalog Row|Level 2: `,
+    'every spell of the list at a level with spells per day; none at a level with 0 per day'
+  );
+  const entangle = sections[1].rows[1];
+  assertEqual(describeSpellSchoolAndLevel(entangle), 'Core Rulebook · Transmutation · Druid level 1', 'school and level');
+  assertEqual(entangle.components, 'V, S, DF', 'components');
+  assertEqual(entangle.effectText, 'Plants entangle everyone in the area.', 'description');
+  assert(sections.every((section) => section.rows.every((row) => row.acquisitionMode === null)), 'a listed spell is not held: no Known or Prepared word, no Forget');
+  assertEqual(sections[1].rows[2].classLevel, 1, 'a listed spell with no catalog row stays at its level');
+}
+
+function verifiesAHeldPickOnTheListShowsOnceAndOneOffItStays() {
+  const held = [
+    selection('light', 'Known', 'class:druid'),
+    selection('Light', 'Prepared', 'class:druid'),
+    selection('Magic Missile', 'Known', 'class:druid'),
+    selection('Shield', 'Known', 'class:druid'),
+    selection('Shield'),
+  ];
+  const before = JSON.stringify(held);
+  const rows = druidSections(held).flatMap((section) => section.rows);
+  assertEqual(rows.filter((row) => row.name === 'Light').map((row) => row.acquisitionMode).join('|'), '', 'on the list: one listed row');
+  assertEqual(rows.filter((row) => row.name === 'Light').length, 1, 'on the list: shown once');
+  assertEqual(rows.find((row) => row.name === 'Magic Missile')?.acquisitionMode, 'Known', 'off the list: still a held pick');
+  assertEqual(
+    rows.filter((row) => row.name === 'Shield').map((row) => `${row.sourceClassId} ${row.acquisitionMode}`).join('|'),
+    'class:wizard Known|class:druid Known',
+    'on the list at a level it does not cast, or held by another class: still a held pick'
+  );
+  assertEqual(JSON.stringify(held), before, 'the saved picks are not changed');
+}
+
+function verifiesEveryCastingClassIsAskedAndAFighterDruidReadsTheDruidList() {
+  assertEqual(castingClassIds([...DRUID_ONE, engineRow('class_chassis.sorcerer.spontaneous.total_spells_per_day.spell_level_1', 4)]).join('|'), 'class:druid|class:sorcerer', 'each class with a per-day row, once');
+  const fighter: ClassSpellLevelsDto = { classId: 'class:fighter', known: false, entries: [], spellcasting: 'nonCaster', spellType: null, knowsWholeList: false };
+  assertEqual(druidSections([], [fighter, DRUID_LEVELS])[1].rows.length, 3, 'the druid list shows beside a fighter level');
+}
+
+function verifiesOnlyAWholeListClassGetsAList() {
+  const wizard = [engineRow('class_spell.wizard.total_spells_per_day.spell_level_1', 2)];
+  const held = [selection('Shield')];
+  assertEqual(withWholeClassLists(held, CLASS_LEVELS, wizard), held, "a wizard's picks are all it reads");
+  assertEqual(withWholeClassLists(held, [], DRUID_ONE), held, 'nothing is listed before the class list loads');
+  assertEqual(wholeListClassIds([...CLASS_LEVELS, DRUID_LEVELS, { ...DRUID_LEVELS, classId: 'class:adept', known: false, entries: [] }]).join('|'), 'class:druid', 'a class whose list is not in the app lists nothing');
+}
+
+function verifiesNoNameIsAnInternalStandIn() {
+  const names = [...druidSections([]).flatMap((section) => section.rows), ...resolveSelectedSpellEntries([selection(STAND_IN)], [])].map((row) => row.name);
+  assert(names.includes('Unnamed transmutation spell') && names.includes('Unnamed spell'), `the record's school names it: ${names.join('|')}`);
+  assert(!names.some((name) => name.startsWith('Codex-Named Unit')), `no stand-in name: ${names.join('|')}`);
+}
+
 async function main() {
+  verifiesAWholeListCasterReadsEverySpellOfItsListAtTheLevelsItCasts();
+  verifiesAHeldPickOnTheListShowsOnceAndOneOffItStays();
+  verifiesEveryCastingClassIsAskedAndAFighterDruidReadsTheDruidList();
+  verifiesOnlyAWholeListClassGetsAList();
+  verifiesNoNameIsAnInternalStandIn();
   verifiesAnArchetypesGrantedCastingClassReadsItsPerDayAndKnownRows();
   verifiesAPsionReadsItsPowerPointsKnownNOfMAndPowerLevelSections();
   verifiesAManifesterIgnoresTheClassRecordsPerLevelKnownTable();

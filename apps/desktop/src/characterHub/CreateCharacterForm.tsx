@@ -69,6 +69,7 @@ import {
   creationSpellDialog,
   keepOfferedSpells,
   spellClassTokens,
+  spellDialogNotice,
   spellOptionsKey,
   spellPicksLeft,
   spellQuotaOverruns,
@@ -579,13 +580,11 @@ export function CreateCharacterFields(props: {
     };
   }, [primaryClassId]);
 
-  // Spell quotas follow the draft (each class's level count, Intelligence/Wisdom/Charisma, race). Reload
-  // whenever the inputs change while the dialog is open, and drop picks that are no longer offered.
+  // Spell quotas follow the draft (each class's level count, Intelligence/Wisdom/Charisma, race). Load them
+  // as soon as a class is chosen: the Spells box says what the class does before the dialog is opened.
+  // Reload whenever the inputs change, and drop picks that are no longer offered.
   const spellKey = spellOptionsKey(heldClasses, raceId, ABILITY_KEYS.map((key) => calculatedScore(key)), selectedAlternateTraitKeys);
   useEffect(() => {
-    if (!spellDialogOpen && selectedSpellIds.length === 0) {
-      return undefined;
-    }
     const draft = buildRequest(true);
     if (draft === null) {
       setSpellDialog(null);
@@ -595,12 +594,12 @@ export function CreateCharacterFields(props: {
     setSpellDialogError(null);
     (async () => {
       const options = await loadDraftSpellOptions(draft);
-      const tokens = spellClassTokens(options.perDay, options.known);
+      const heldClassIds = heldClasses.map((held) => held.classId);
       const [levels, catalog] = await Promise.all([
-        tokens.length === 0 ? Promise.resolve({ classes: [] }) : loadClassSpellLevels(tokens),
+        loadClassSpellLevels(spellClassTokens(options.perDay, options.known, heldClassIds)),
         listSpells({ nameContains: null, school: null }),
       ]);
-      return creationSpellDialog({ perDay: options.perDay, known: options.known, classLevels: levels.classes, catalog: catalog.entries, innate: options.innate });
+      return creationSpellDialog({ heldClassIds, perDay: options.perDay, known: options.known, classLevels: levels.classes, catalog: catalog.entries, innate: options.innate });
     })()
       .then((dialog) => {
         if (cancelled) return;
@@ -1436,12 +1435,7 @@ export function CreateCharacterFields(props: {
                   ? `Spells could not be loaded for this character: ${spellDialogError}`
                   : spellDialog === null
                     ? 'Working out how many spells of each level this character may pick…'
-                    : [
-                        Object.keys(spellDialog.groupLimits).length === 0
-                          ? 'This character knows no spells it picks at this level, so there is nothing to pick. Innate abilities are listed below.'
-                          : 'Quotas are the spells this character knows at each level (a wizard: its spellbook). Picks are added as known spells.',
-                        ...spellDialog.readOnly.map((caster) => caster.text),
-                      ].join(' ')
+                    : spellDialogNotice(spellDialog)
               }
               items={spellDialog?.items ?? []}
               selected={selectedSpellIds}

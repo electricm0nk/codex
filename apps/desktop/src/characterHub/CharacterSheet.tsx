@@ -1,4 +1,4 @@
-import { Fragment, useEffect, useReducer, useRef, useState, type CSSProperties, type ReactNode } from 'react';
+import { Fragment, useEffect, useMemo, useReducer, useRef, useState, type CSSProperties, type ReactNode } from 'react';
 import type { CharacterHubListRowSurface } from './buildCharacterHubListSurface';
 import {
   loadSavedCharacterDetail,
@@ -93,6 +93,7 @@ import {
   powerLines,
   buildSpellPickerOffering,
   castableSpellLevels,
+  castingClassIds,
   copiedSpellKeys,
   describeSpellAcquisition,
   describeSpellSchoolAndLevel,
@@ -101,6 +102,9 @@ import {
   spellsTabOpening,
   spellSourceClassIds,
   spellbookClass,
+  wholeListClassIds,
+  withWholeClassLists,
+  type SpellTabRow,
 } from './spellsTabModel';
 import { buildPetsTabView } from './petsTabModel';
 import { buildSaveRows } from './defenseSavesModel';
@@ -114,6 +118,8 @@ import type { BaseSavesDto, CreateCharacterOutcome, PilotSnapshotDto } from '../
 import type { SpellCatalogEntryDto } from '../boundary/loadSpellCatalog';
 import { loadClassSpellLevels, type ClassSpellLevelsDto } from '../boundary/loadClassSpellLevels';
 import { ItemPickerModal, type ItemPickerEntry } from './ItemPickerModal';
+import { SpellFilterSelects } from './SpellFilterSelects';
+import { filterSpellRows, spellFacets } from './spellDialogModel';
 import { describeMarketEntry } from '../boundary/describeMarketEntry';
 import { MarketDialog, type MarketDeal, type MarketHeldCopy, type MarketOutcome } from './MarketDialog';
 import { mapMarketTableRows } from './marketModel';
@@ -1076,14 +1082,16 @@ function SpellsTab(props: {
     };
   }, []);
 
-  // Only the classes this character actually learned spells from, so a
+  // Only the classes this character learned spells from or casts from, so a
   // multiclass sheet pulls each of its lists and nothing else. Joined into
   // a string so the effect re-runs when the set changes, not on every
   // render of an equal array.
   // v0.8 F-10: the routed class is fetched alongside the source classes so
   // the "Add Spell" decision can read its `known` flag.
   const routedClassId = props.routedClass?.classId ?? null;
-  const sourceClassIds = [...new Set([...spellSourceClassIds(props.spellsSelected), ...(routedClassId ? [routedClassId] : [])])].sort();
+  const sourceClassIds = [
+    ...new Set([...spellSourceClassIds(props.spellsSelected), ...castingClassIds(props.explanations), ...(routedClassId ? [routedClassId] : [])]),
+  ].sort();
   const sourceClassKey = sourceClassIds.join('|');
   const [classSpellLevels, setClassSpellLevels] = useState<ClassSpellLevelsDto[]>([]);
   useEffect(() => {
@@ -1132,10 +1140,25 @@ function SpellsTab(props: {
     };
   }, [props.characterId, spellsKey]);
 
-  const rows = resolveSelectedSpellEntries(props.spellsSelected, catalog ?? [], classSpellLevels);
-  const sections = spellLevelSections(rows, props.explanations, copied);
+  // A class that knows its whole list reads that list here, derived for the view and never saved.
+  // Until the catalog has loaded there is no spell text to list it with.
+  const { rows, sections } = useMemo(() => {
+    const shown = catalog === null ? props.spellsSelected : withWholeClassLists(props.spellsSelected, classSpellLevels, props.explanations);
+    const resolved = resolveSelectedSpellEntries(shown, catalog ?? [], classSpellLevels);
+    return { rows: resolved, sections: spellLevelSections(resolved, props.explanations, copied) };
+  }, [props.spellsSelected, props.explanations, catalog, classSpellLevels, copied]);
+  const listsWholeClass = rows.some((row) => row.acquisitionMode === null);
+  const [filters, setFilters] = useState<Record<string, string | null>>({});
+  const withFacets = (spells: SpellTabRow[]) => spells.map((row) => ({ ...row, facets: spellFacets(row.classLevel, row.school) }));
+  const filtering = listsWholeClass && Object.values(filters).some((value) => value !== null);
+  const shownSections = filtering
+    ? sections.map((section) => ({ ...section, rows: filterSpellRows(withFacets(section.rows), filters) })).filter((section) => section.rows.length > 0)
+    : sections;
   const keepsSpellbook = routedClassId !== null && spellbookClass(props.explanations, routedClassId);
   const addSpell = resolveAddSpellAffordance(props.routedClass, classSpellLevels, props.admitsAnySpell);
+  // Every spell a whole-list class could add is listed already, so only the override leaves one to add.
+  const nothingToAdd =
+    !props.admitsAnySpell && ((routedClassId !== null && wholeListClassIds(classSpellLevels).includes(routedClassId)) || (listsWholeClass && addSpell.kind === 'Withheld'));
   const schools = props.corpusDerived?.schoolCoverage ?? [];
   const spellbook = props.snapshot?.spellbook;
 
@@ -1183,7 +1206,7 @@ function SpellsTab(props: {
         &ldquo;Lowest class level&rdquo; are classes with no spell list ingested yet &mdash; that
         number is the spell&rsquo;s lowest level across all classes, not this one&rsquo;s.
       </p>
-      {addSpell.kind === 'Withheld' ? (
+      {nothingToAdd ? null : addSpell.kind === 'Withheld' ? (
         <p style={{ color: 'var(--color-text-muted)', fontSize: '0.78rem', margin: '0 0 1.25rem', textAlign: 'center' }}>
           {addSpell.message}
         </p>
@@ -1220,18 +1243,29 @@ function SpellsTab(props: {
           ))}
         </section>
       )}
-      {sections.length === 0 ? (
-        <p style={{ color: 'var(--color-text-faint)', margin: 0, textAlign: 'center' }}>No spells selected yet.</p>
+      {listsWholeClass ? (
+        <div style={{ display: 'flex', flexWrap: 'wrap', gap: '1rem', justifyContent: 'center', marginBottom: '1rem' }}>
+          <SpellFilterSelects rows={sections.flatMap((section) => withFacets(section.rows))} chosen={filters} onChange={(label, value) => setFilters((current) => ({ ...current, [label]: value }))} />
+        </div>
+      ) : null}
+      {listsWholeClass && catalog?.length === 0 ? (
+        <p role="alert" style={{ color: 'var(--color-text-muted)', fontSize: '0.78rem', margin: '0 0 1rem', textAlign: 'center' }}>The spell descriptions could not be loaded.</p>
+      ) : null}
+      {shownSections.length === 0 ? (
+        <p style={{ color: 'var(--color-text-faint)', margin: 0, textAlign: 'center' }}>
+          {filtering ? 'No spell matches these filters.' : nothingToAdd ? 'No spells to cast at this level yet.' : 'No spells selected yet.'}
+        </p>
       ) : (
-        sections.map((section) => (
-          <section key={section.heading} aria-label={section.heading} style={{ marginBottom: '1rem' }}>
-            <h4 style={{ alignItems: 'baseline', borderBottom: '1px solid var(--color-border)', display: 'flex', gap: '0.6rem', margin: '0 0 0.25rem', paddingBottom: '0.2rem' }}>
+        shownSections.map((section) => {
+          const heading = (
+            <h4 style={{ alignItems: 'baseline', borderBottom: '1px solid var(--color-border)', display: listsWholeClass ? 'inline-flex' : 'flex', gap: '0.6rem', margin: '0 0 0.25rem', paddingBottom: '0.2rem', width: listsWholeClass ? 'calc(100% - 1.5rem)' : undefined }}>
               <span style={{ fontSize: '0.85rem', fontWeight: 800 }}>{section.heading}</span>
               {[...section.perDay, ...section.known, ...section.spellbook].map((line) => (
                 <span key={line} style={{ color: 'var(--color-text-muted)', fontSize: '0.72rem', fontWeight: 400 }}>{line}</span>
               ))}
             </h4>
-            {section.rows.map((row, index) => (
+          );
+          const spells = section.rows.map((row, index) => (
           <div key={`${row.raw}-${row.sourceClassId}-${index}`} style={{ borderBottom: '1px solid var(--color-border)', padding: '0.5rem 0' }}>
             <div style={{ alignItems: 'center', display: 'flex', gap: '0.6rem', justifyContent: 'space-between' }}>
               <span>
@@ -1248,32 +1282,49 @@ function SpellsTab(props: {
                   <span style={{ color: 'var(--color-warning, var(--color-accent))', fontSize: '0.7rem', fontWeight: 700, marginLeft: '0.5rem' }}>not castable yet</span>
                 ) : null}
               </span>
-              <button
-                type="button"
-                aria-label={`Forget ${row.name}`}
-                onClick={() => props.onRemoveSpell(row.raw, row.sourceClassId)}
-                style={removeItemButtonStyle}
-              >
-                Forget
-              </button>
+              {row.acquisitionMode === null ? null : (
+                <button
+                  type="button"
+                  aria-label={`Forget ${row.name}`}
+                  onClick={() => props.onRemoveSpell(row.raw, row.sourceClassId)}
+                  style={removeItemButtonStyle}
+                >
+                  Forget
+                </button>
+              )}
             </div>
-            <p style={{ color: 'var(--color-text-faint)', fontSize: '0.72rem', margin: '0.15rem 0 0' }}>
-              {describeSpellAcquisition(row)}
-            </p>
+            {row.acquisitionMode === null ? null : (
+              <p style={{ color: 'var(--color-text-faint)', fontSize: '0.72rem', margin: '0.15rem 0 0' }}>
+                {describeSpellAcquisition(row)}
+              </p>
+            )}
             {row.components === null ? null : (
               <p style={{ color: 'var(--color-text-muted)', fontSize: '0.72rem', margin: '0.15rem 0 0' }}>
                 Components: {row.components}
               </p>
             )}
-            {row.effectText === null ? null : (
+            {row.acquisitionMode === null && catalog?.length !== 0 && !row.effectText?.trim() ? (
+              <p style={{ color: 'var(--color-text-faint)', fontSize: '0.78rem', margin: '0.25rem 0 0' }}>No description in the app&rsquo;s data</p>
+            ) : row.effectText === null ? null : (
               <p style={{ color: 'var(--color-text-muted)', fontSize: '0.78rem', margin: '0.25rem 0 0' }}>
                 {row.effectText}
               </p>
             )}
           </div>
-            ))}
-          </section>
-        ))
+          ));
+          // A whole class list is long, so its sections fold; they start open.
+          return listsWholeClass ? (
+            <details key={section.heading} open aria-label={section.heading} style={{ marginBottom: '1rem' }}>
+              <summary style={{ cursor: 'pointer' }}>{heading}</summary>
+              {spells}
+            </details>
+          ) : (
+            <section key={section.heading} aria-label={section.heading} style={{ marginBottom: '1rem' }}>
+              {heading}
+              {spells}
+            </section>
+          );
+        })
       )}
       {itemSpellLines(props.explanations).length === 0 ? null : (
         <section aria-label="Items" style={{ marginBottom: '1rem' }}>

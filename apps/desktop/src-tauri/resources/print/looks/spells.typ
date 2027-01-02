@@ -1,12 +1,13 @@
-// The `spells` look (SD-40 E3.3, decisions.md §23.4: section 2, the daily spells list). Per class (a
-// row of kind `class`: the class, its caster level, any note): a table of its spell levels (rows of
-// kind `level`: the save DC, the spells per day, known / prepared) with one **used** write-in box per
-// spell per day, or a write-in line where the engine states no count; then the class's spell names
-// (rows of kind `spell`: name, level, component codes) by level in two columns. Last, "Spells from
-// items" (rows of kind `item`: the item spell's rule, its uses per day): one tick box per daily use.
+// The `spells` look (section 2, the daily spells list). Per class (a row of kind `class`: the class,
+// its caster level, any note): one table per spell level. Its heading, repeated after a page break, is
+// the level's row (kind `level`: the save DC, the spells per day, the number known, the slot boxes:
+// a count, "" for none, or no number for a write-in line); under it the level's spells (rows of kind
+// `spell`: name, level, component codes, box count), each on a line of its own, its tick boxes first,
+// in two columns. Last, "Spells from items" (rows of kind `item`: the item spell's rule, its uses per
+// day): one tick box per daily use.
 // A psionic class's row of kind `powers` (its power points per day, powers known "N of M", highest
 // power level) prints under its class line with one blank box per power point.
-// It formats strings it is given; the boxes are drawn as many as the per-day string says; it
+// It formats strings it is given; the boxes are drawn as many as the count string says; it
 // computes nothing (NR-2).
 
 #let columns = 2
@@ -22,24 +23,55 @@
 
 #let kind(r) = r.at("kind", default: "")
 
-// How many used boxes a level gets: its per-day count when that is a whole number, else none.
-#let box-count(r, at: 1) = {
+// How many boxes a row's value asks for: the value when it is a whole number, else none.
+#let box-count(r, at: 0) = {
   let per-day = r.values.at(at, default: "")
   if per-day.match(regex("^\d+$")) != none { int(per-day) } else { 0 }
 }
 
 #let used-box = box(width: 0.34cm, height: 0.34cm, stroke: 0.5pt + luma(60))
 
+#let boxes-of(n) = range(n).map(_ => used-box).join(h(2pt))
+
+// A level's slot boxes, or a write-in line where the engine states no count.
 #let used(r) = {
-  let n = box-count(r)
-  if n == 0 { box(width: 100%, height: 0.34cm, stroke: (bottom: 0.5pt + luma(60))) } else { range(n).map(_ => used-box).join(h(2pt)) }
+  let slots = r.values.at(3, default: "")
+  if slots == "" { none } else if box-count(r, at: 3) == 0 { box(width: 100%, height: 0.34cm, stroke: (bottom: 0.5pt + luma(60))) } else { boxes-of(box-count(r, at: 3)) }
 }
 
-// A line with words under it keeps both on one page (E3.MC): the table's zero-width first column
-// holds, beside such a line, one cell spanning its two rows that may not break across pages.
-#let keep(r) = if r.notes.len() == 0 { table.cell(inset: 0pt, []) } else { table.cell(rowspan: 2, breakable: false, inset: 0pt, []) }
+// A level's heading: its DC, spells per day and number known, its slot boxes, any note under them.
+#let level-heading(r) = {
+  let held = r.values.at(2)
+  grid(columns: (auto, 1fr), column-gutter: 0.5cm, align: horizon,
+    text(size: 9pt)[*#r.label* · DC #r.values.at(0) · *#r.values.at(1)* per day · #if held.contains("/") [Known / Prepared] else [Known] #held],
+    used(r))
+  for n in r.notes { block(above: 0.4em, below: 0pt, text(size: 8pt, fill: luma(40), n)) }
+}
 
-// One class: its line, its level table, its names by level.
+// A spell's two cells: its boxes, then its name, component codes and tags.
+#let spell-cells(r) = {
+  let extra = (r.values.at(1, default: ""), r.notes.join(", ")).filter(t => t not in ("", none)).map(t => " (" + t + ")").join()
+  let n = box-count(r, at: 2)
+  // A line with no box is as high as one with boxes.
+  (if n == 0 { box(height: 0.34cm) } else { boxes-of(n) }, text(size: 9pt, r.label + extra))
+}
+
+// One spell level: its heading, then its spells in pairs. The heading never stands alone at a page's foot.
+#let level-look(heading, spells) = {
+  let line = (bottom: 0.6pt + luma(60))
+  if spells.len() == 0 { block(width: 100%, above: 0.5em, below: 0.5em, inset: (x: 4pt, y: 3pt), stroke: line, heading) } else {
+    block(above: 0.5em, below: 0.5em, table(
+      columns: (auto, 1fr) * columns,
+      stroke: none,
+      inset: (x: 4pt, y: 2pt),
+      align: left + horizon,
+      table.header(table.cell(colspan: 2 * columns, inset: (x: 4pt, y: 3pt), stroke: line, heading)),
+      ..spells.map(spell-cells).flatten(),
+    ))
+  }
+}
+
+// One class: its line, then each spell level with its spells.
 #let class-look(rows) = {
   let class = rows.first()
   let levels = rows.filter(r => kind(r) == "level")
@@ -53,49 +85,24 @@
   for r in rows.filter(r => kind(r) == "powers") {
     block(above: 0.2em, below: 0.4em, stack(spacing: 0.3em,
       text(size: 9pt)[#r.label *#r.values.at(0)* · Powers known *#r.values.at(1)* · Highest power level *#r.values.at(2)*],
-      range(box-count(r, at: 0)).map(_ => used-box).join(h(2pt)),
+      boxes-of(box-count(r)),
     ))
   }
-  if levels.len() > 0 {
-    table(
-      columns: (0pt, 1.6cm, 1.3cm, 1.5cm, 2.6cm, 1fr),
-      stroke: (x, y) => if y == 0 { (bottom: 0.6pt + luma(60)) } else { (bottom: 0.4pt + luma(190)) },
-      inset: (x: 4pt, y: 3pt),
-      align: (x, y) => if x in (2, 3, 4) { center + horizon } else { left + horizon },
-      table.header([], ..("Level", "DC", "Per day", "Known / Prepared", "Used").map(caption)),
-      ..levels.map(r => {
-        let line = (keep(r), text(size: 9pt, weight: "bold", r.label), text(size: 9pt, r.values.at(0)), text(size: 9pt, weight: "bold", r.values.at(1)), text(size: 9pt, r.values.at(2)), used(r))
-        if r.notes.len() == 0 { line } else {
-          line + (table.cell(colspan: 5, inset: (left: 10pt, right: 4pt, top: 0pt, bottom: 3pt), stack(spacing: 0.4em, ..r.notes.map(n => text(size: 8pt, fill: luma(40), n)))),)
-        }
-      }).flatten(),
-    )
-  }
-  if spells.len() > 0 {
-    // The spell levels in the order the names are given (lowest first), each its names.
-    let at = ()
-    for r in spells { if not at.contains(r.values.at(0)) { at.push(r.values.at(0)) } }
-    block(above: 0.5em, grid(
-      columns: (1fr,) * columns,
-      column-gutter: 0.6cm,
-      row-gutter: 0.5em,
-      ..at.map(level => {
-        let named = r => { let codes = r.values.at(1, default: ""); if codes == "" { r.label } else { r.label + " (" + codes + ")" } }
-        let names = spells.filter(r => r.values.at(0) == level).map(r => if r.notes.len() == 0 { named(r) } else { named(r) + " (" + r.notes.join(", ") + ")" })
-        text(size: 9pt)[*Level #level:* #names.join(", ")]
-      }),
-    ))
-  }
+  for l in levels { level-look(level-heading(l), spells.filter(r => l.label.ends-with(" " + r.values.at(0)))) }
+  // A spell whose level no record states has no level line.
+  let unleveled = spells.filter(r => not levels.any(l => l.label.ends-with(" " + r.values.at(0))))
+  if unleveled.len() > 0 { level-look(text(size: 9pt, weight: "bold")[Level not stated], unleveled) }
 }
 
 #let look(b) = {
   let starts = b.rows.enumerate().filter(((i, r)) => kind(r) == "class").map(((i, r)) => i)
   let ends = starts.slice(calc.min(1, starts.len())) + (b.rows.len(),)
   let classes = starts.zip(ends).map(((s, e)) => b.rows.slice(s, e))
-  let boxes = b.rows.filter(r => kind(r) == "level").map(box-count).sum(default: 0)
+  let boxes = b.rows.filter(r => kind(r) == "level").map(r => box-count(r, at: 3)).sum(default: 0)
+  let spell-boxes = b.rows.filter(r => kind(r) == "spell").map(r => box-count(r, at: 2))
   let items = b.rows.filter(r => kind(r) == "item")
-  let item-boxes = items.map(r => box-count(r, at: 0)).sum(default: 0)
-  let power-boxes = b.rows.filter(r => kind(r) == "powers").map(r => box-count(r, at: 0)).sum(default: 0)
+  let item-boxes = items.map(box-count).sum(default: 0)
+  let power-boxes = b.rows.filter(r => kind(r) == "powers").map(box-count).sum(default: 0)
   block(breakable: true, width: 100%, above: 1em, below: 0.6em)[
     #heading-of(b)
     #for r in b.rows.filter(r => kind(r) == "") { block(below: 0.4em, text(size: 9pt, (r.label, ..r.values).filter(t => t != "").join(" "))) }
@@ -110,9 +117,9 @@
         stroke: (x, y) => (bottom: 0.4pt + luma(190)),
         inset: (x: 4pt, y: 3pt),
         align: left + horizon,
-        ..items.map(r => (text(size: 9pt, r.label), if box-count(r, at: 0) == 0 { [] } else { range(box-count(r, at: 0)).map(_ => used-box).join(h(2pt)) })).flatten(),
+        ..items.map(r => (text(size: 9pt, r.label), boxes-of(box-count(r)))).flatten(),
       )
     }
-    #metadata((boxes: boxes, columns: columns, item-boxes: item-boxes, power-boxes: power-boxes)) <spells-look>
+    #metadata((boxes: boxes, spell-boxes: spell-boxes, columns: columns, item-boxes: item-boxes, power-boxes: power-boxes)) <spells-look>
   ]
 }

@@ -576,6 +576,54 @@ mod tests {
         );
     }
 
+    /// The Spells tab lists a whole-list caster's class list, so the command must hand over all of it:
+    /// as many druid entries at levels 0 to 6 as the engine's own list holds there.
+    #[test]
+    fn the_druid_entries_at_levels_zero_to_six_are_all_of_the_engines() {
+        let served = levels_for("class:druid").entries.iter().filter(|entry| entry.level <= 6).count();
+        let engine = class_spell_levels::class_spell_list_entries("class:druid").expect("the druid has a list");
+        let held = engine.iter().filter(|(_, level)| *level <= 6).count();
+        assert!(held > 0);
+        assert_eq!(served, held);
+    }
+
+    /// Every druid spell of levels 0 to 6 has a description in the served catalog, but for the
+    /// spells named here: the source or the screen marks their text as product identity, so the
+    /// converted rule of the book the catalog serves holds none. The Spells tab says so for such a
+    /// spell, in place of a blank.
+    #[test]
+    fn the_druid_spells_the_catalog_serves_with_no_description_are_exactly_these() {
+        let described: std::collections::HashSet<String> = build_spell_catalog()
+            .entries
+            .into_iter()
+            .filter(|entry| entry.description.as_deref().is_some_and(|text| !text.trim().is_empty()))
+            .map(|entry| entry.key)
+            .collect();
+        let blank: Vec<String> = levels_for("class:druid")
+            .entries
+            .into_iter()
+            .filter(|entry| entry.level <= 6 && !described.contains(&entry.key))
+            .map(|entry| entry.key)
+            .collect();
+        assert_eq!(
+            blank,
+            [
+                "Blast Barrier",
+                "Bone Flense",
+                "Brightest Light",
+                "Codex-Named Unit (spell_inner_sea_gods_isg_spells_lst_32)",
+                "Deadeye's Arrow",
+                "Free Spirit",
+                "Geniekind",
+                "Ice Spears",
+                "Invoke Primal Power",
+                "Planar Inquiry",
+                "Soul Vault",
+                "Zone of Foul Flames",
+            ]
+        );
+    }
+
     #[test]
     fn a_multi_class_request_answers_each_class_in_request_order() {
         let response = build_class_spell_levels(&[
